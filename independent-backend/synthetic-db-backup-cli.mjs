@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {captureSnapshot,sealSnapshot,openSnapshot,rehearseSnapshot} from './synthetic-db-backup.mjs';
 
 let pool;
+let phase='input validation';
 try{
  const [action,file,...rest]=process.argv.slice(2);
  if(process.env.MANO_BACKUP_SYNTHETIC_ONLY!=='true'||!['backup','verify','rehearse'].includes(action)||!file||rest.length)throw Error('Explicit synthetic mode required');
@@ -22,23 +23,33 @@ try{
    max:1,connectionTimeoutMillis:5000,statement_timeout:10000,query_timeout:15000});
  }
  if(action==='backup'){
+  phase='database snapshot';
   snapshot=await captureSnapshot(pool);
+  phase='encryption';
   const blob=sealSnapshot(snapshot,pass);
   // Never overwrite an existing backup; protect the output before writing.
+  phase='write encrypted file';
   await writeFile(file,blob,{mode:0o600,flag:'wx'});
+  phase='verify encrypted file';
   const saved=await readFile(file);
   snapshot=openSnapshot(saved,pass);
   console.log('ENCRYPTED SNAPSHOT: PASS');
   console.log('SHA256:',createHash('sha256').update(saved).digest('hex'));
   console.log('BYTES:',saved.length);
  }else{
+  phase='verify encrypted file';
   snapshot=openSnapshot(await readFile(file),pass);
   console.log('BACKUP AUTHENTICATION: PASS');
-  if(action==='rehearse')console.log(JSON.stringify(await rehearseSnapshot(pool,snapshot)));
+  if(action==='rehearse'){phase='restore rehearsal';console.log(JSON.stringify(await rehearseSnapshot(pool,snapshot)));}
  }
  console.log('SCHEMA VERSION:',snapshot.version);
  console.log('TABLE COUNTS:',JSON.stringify(Object.fromEntries(Object.entries(snapshot.tables).map(([t,r])=>[t,r.length]))));
  console.log('AUTH RECORDS OMITTED:',JSON.stringify(snapshot.omitted));
  console.log('SYNTHETIC ONLY; NO PRODUCTION BACKUP OR CUTOVER');
-}catch(e){console.error('MANO SYNTHETIC BACKUP: FAIL',e.code||e.name);process.exitCode=1;}
+ }catch(e){
+ const safe=new Set(['Explicit synthetic mode required','Passphrase must be 16-256 characters','Explicit transport and operator password required','Dedicated schema owner required','Unknown schema tables','Unexpected schema columns','Table too large','Invalid snapshot','Invalid rows','Synthetic aliases required','Synthetic identities required','Synthetic consent/template required','Snapshot too large','Invalid backup','Schema version mismatch','Restore target must be empty','Restored rows differ','Auth state restored']);
+ const code=typeof e?.code==='string'&&/^[A-Z0-9_]{1,40}$/.test(e.code)?e.code:'ERROR';
+ console.error('MANO SYNTHETIC BACKUP: FAIL',phase, safe.has(e?.message)?e.message:code);
+ process.exitCode=1;
+}
 finally{if(pool)await pool.end();}
