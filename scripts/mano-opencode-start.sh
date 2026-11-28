@@ -22,13 +22,21 @@ fi
 [[ -n "$XINGCHI_API_KEY" ]] || { echo "API key required." >&2; exit 1; }
 export XINGCHI_API_KEY
 export MANO_GATEWAY_URL="${MANO_GATEWAY_URL:-https://api.xingchiapi.com/v1}"
-config_dir="$(mktemp -d)"
-trap 'rm -rf "$config_dir"' EXIT
-export OPENCODE_CONFIG="$config_dir/opencode.json"
-cat > "$OPENCODE_CONFIG" <<'JSON'
+cd "$(git rev-parse --show-toplevel)"
+config_dir=".opencode"
+mkdir -p "$config_dir"
+config="$config_dir/opencode.json"
+if [[ -e "$config" || -e "$config_dir/opencode.jsonc" ]]; then
+  echo "Existing OpenCode configuration found; refusing to overwrite it." >&2
+  exit 1
+fi
+trap 'rm -f "$config"' EXIT
+cat > "$config" <<'JSON'
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "mano-gateway/gpt-5.4-mini",
+  "permissions": [{"action":"shell","resource":"*","effect":"ask"},{"action":"shell","resource":"git push *","effect":"deny"}],
+  "agents": {"reviewer":{"description":"Review MANO code without editing","mode":"subagent","system":"Review security, correctness and tests. Do not access patient records or secrets.","permissions":[{"action":"edit","resource":"*","effect":"deny"}] }},
   "providers": {
     "mano-gateway": {
       "name": "MANO gateway (unverified)",
