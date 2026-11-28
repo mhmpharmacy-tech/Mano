@@ -100,6 +100,10 @@ jobs:
           MANO_TEST_TLS_URL: postgresql://mano_stage_app:ci-synthetic-only-password@127.0.0.1:5432/mano_stage
           MANO_TEST_TLS_CA: ${{ runner.temp }}/mano-ci-tls/ca.crt
         run: node browser-http-ci.mjs
+      - name: Verify encrypted Node snapshot and separate restore without pg_dump
+        env:
+          MANO_TEST_ADMIN_URL: postgresql://postgres:ci-admin-synthetic-only@127.0.0.1:5432/mano_stage
+        run: node --test synthetic-db-backup.test.mjs
       - name: Restore rehearsal on disposable CI database
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
