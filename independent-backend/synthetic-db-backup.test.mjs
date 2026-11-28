@@ -25,7 +25,11 @@ test('known schema snapshot, encryption, actual separate restore and rollback',a
   await source.query('CREATE DATABASE mano_stage_restore_check');
   url.pathname='/mano_stage_restore_check';
   target=new pg.Pool({connectionString:url.href});
-  for(const file of ['schema.sql','care-loop.sql'])await target.query(await readFile(new URL(file,import.meta.url),'utf8'));
+  await target.query(await readFile(new URL('schema.sql',import.meta.url),'utf8'));
+  const v1=structuredClone(s);v1.version=1;delete v1.tables.care_cards;delete v1.tables.care_events;
+  assert.equal((await rehearseSnapshot(target,openSnapshot(sealSnapshot(v1,pass),pass))).rehearsal,'pass');
+  await assert.rejects(rehearseSnapshot(target,s));
+  await target.query(await readFile(new URL('care-loop.sql',import.meta.url),'utf8'));
   const result=await rehearseSnapshot(target,openSnapshot(blob,pass));
   assert.equal(result.rehearsal,'pass');assert.equal(result.persisted,false);assert.equal(result.authRestored,false);
   for(const table of [...Object.keys(s.tables),'sessions','demo_challenge']){
