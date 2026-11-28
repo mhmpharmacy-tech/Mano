@@ -777,6 +777,14 @@ fun MyChildScreen(
       contentPadding = ManoTheme.spacing.screenContentPadding,
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap),
     ) {
+      if (com.example.BuildConfig.CARE_ORIGIN.isNotEmpty()) {
+        item {
+          val browser = androidx.compose.ui.platform.LocalUriHandler.current
+          TextButton(onClick = { browser.openUri(com.example.BuildConfig.CARE_ORIGIN + "/#/my-child") }) {
+            Text("ورود به حساب مستقل داروخانه در مرورگر")
+          }
+        }
+      }
       item {
         ManoCarePageIntro(
           titleFa = "پرونده کودک",

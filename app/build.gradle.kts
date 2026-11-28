@@ -13,6 +13,7 @@ android {
         applicationId = "com.aistudio.manokids.rnkvpx"
         minSdk = 26
         targetSdk = 36
+        buildConfigField("String", "CARE_ORIGIN", "\"\"")
         versionCode = 17
         versionName = "17.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -23,6 +24,9 @@ android {
             initWith(getByName("debug"))
             applicationIdSuffix = ".review"
             versionNameSuffix = "-review"
+            val careOrigin = providers.gradleProperty("manoCareOrigin").orNull.orEmpty()
+            require(careOrigin.isEmpty() || Regex("https://[a-zA-Z0-9.-]+(:[0-9]{1,5})?").matches(careOrigin))
+            buildConfigField("String", "CARE_ORIGIN", "\"$careOrigin\"")
             matchingFallbacks += listOf("debug")
         }
         release {
