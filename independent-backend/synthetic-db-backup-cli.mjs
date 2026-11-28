@@ -17,7 +17,9 @@ try{
   const tls=process.env.MANO_BACKUP_TLS||'verify-full';
   if(!['private-test','verify-full'].includes(tls)||!password)throw Error('Explicit transport and operator password required');
   // Hard-coded Liara private hostname and exact database. Never use a public endpoint.
-  pool=new pg.Pool({host:'mano-db',port:5432,user:'root',password,
+  const user=process.env.MANO_BACKUP_OWNER || 'root';
+  if(user==='mano_stage_app'||!user.trim())throw Error('Dedicated schema owner required');
+  pool=new pg.Pool({host:'mano-db',port:5432,user,password,
    database:action==='backup'?'mano_stage':'mano_stage_restore_check',
    ssl:tls==='private-test'?false:{rejectUnauthorized:true,...(process.env.MANO_BACKUP_CA?{ca:process.env.MANO_BACKUP_CA}:{})},
    max:1,connectionTimeoutMillis:5000,statement_timeout:10000,query_timeout:15000});
@@ -49,7 +51,7 @@ try{
  }catch(e){
  const safe=new Set(['Explicit synthetic mode required','Passphrase must be 16-256 characters','Explicit transport and operator password required','Dedicated schema owner required','Unknown schema tables','Unexpected schema columns','Table too large','Invalid snapshot','Invalid rows','Synthetic aliases required','Synthetic identities required','Synthetic consent/template required','Snapshot too large','Invalid backup','Schema version mismatch','Restore target must be empty','Restored rows differ','Auth state restored']);
  const code=typeof e?.code==='string'&&/^[A-Z0-9_]{1,40}$/.test(e.code)?e.code:'ERROR';
- console.error('MANO SYNTHETIC BACKUP: FAIL',phase, safe.has(e?.message)?e.message:code);
+ console.error('MANO SYNTHETIC BACKUP: FAIL',phase, code==='28P01'?'28P01: PostgreSQL rejected the schema-owner login. Check MANO_BACKUP_OWNER and PGPASSWORD for mano-db.':safe.has(e?.message)?e.message:code);
  process.exitCode=1;
 }
 finally{if(pool)await pool.end();}
