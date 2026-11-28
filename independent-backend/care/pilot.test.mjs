@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { X509Certificate,createHash } from 'node:crypto';
+import https from 'node:https';
+import { chromium } from 'playwright';
+import { careApp } from './host.mjs';
+import { connectDatabase,verifyDatabase } from './database.mjs';
+import { operate,sendFamilyInvite } from './operator.mjs';
+import { once } from 'node:events';
+
+const env=process.env;
+if(env.MANO_CARE_TEST_DISPOSABLE!=='true') throw Error('Disposable test database required');
+const admin=connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,true);
+const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
+let server,browser;
+try{
+  await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
+  await verifyDatabase(pool);
+  const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
+  const family=await operate(admin,'family',{label:'خانواده نمونه'});
+  const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
+  await sendFamilyInvite('09100000000',family.invitation,{MANO_CARE_SMS_ENABLED:'true',KAVENEGAR_API_KEY:'a'.repeat(64),MANO_CARE_SMS_TEMPLATE:'test'},async(_url,opts)=>{
+    assert.equal(opts.body.get('token'),family.invitation);return Response.json({return:{status:200},entries:[{messageid:1}]});});
+  const site=new URL('https://localhost:18348');
+  const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE);
+  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname));
+  server.listen(18348,'127.0.0.1');await once(server,'listening');
+  const pin=createHash('sha256').update(new X509Certificate(cert).publicKey.export({type:'spki',format:'der'})).digest('base64');
+  browser=await chromium.launch({executablePath:env.MANO_CHROMIUM,args:['--ignore-certificate-errors-spki-list='+pin]});
+  async function account(invitation,mobile){
+    const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
+    const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
+    await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
+    await page.goto(site.origin+'/?autostart=1#/my-child');
+    await page.getByLabel('کد دعوت داروخانه').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
+    await page.getByText(/کلید ثبت شد/).waitFor();
+    await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();await page.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
+    return page;
+  }
+  const f=await account(family.invitation,true),s=await account(staff.invitation,false);
+  const panel=p=>p.locator('section').filter({has:p.getByRole('heading',{name:'حساب مستقل مراقبت داروخانه',exact:true})}).last();
+  const familyPanel=panel(f),desk=panel(s);
+  await familyPanel.locator('[name=alias]').fill('کودک نمونه');await familyPanel.locator('[name=ageMonths]').fill('12');
+  await familyPanel.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await familyPanel.locator('[name=pharmacyId]').selectOption(pharmacy.id);await familyPanel.locator('[name=question]').fill('پرسش آزمایشی');await familyPanel.locator('[name=consent]').check();
+  await familyPanel.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await familyPanel.getByText('پرسش آزمایشی',{exact:true}).waitFor();
+  const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
+  await refresh(desk);
+  for(const name of ['medicine','strength','instructions','followUp'])await desk.locator('[name='+name+']').fill('نمونه '+name);
+  await desk.locator('[name=attested]').check();await desk.getByRole('button',{name:'صدور کارت مراقبت'}).click();
+  await desk.locator('[name=text]').waitFor();await refresh(familyPanel);
+  await familyPanel.locator('[name=text]').fill('پیگیری آزمایشی');await familyPanel.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
+  await familyPanel.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
+  await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
+  await desk.getByText(/داروساز · پاسخ آزمایشی/).waitFor();await f.reload();await familyPanel.getByText(/داروساز · پاسخ آزمایشی/).waitFor();
+  f.once('dialog',d=>d.accept());await familyPanel.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await familyPanel.getByText('دسترسی داروخانه لغو شده است.').waitFor();
+  await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
+  await familyPanel.getByRole('button',{name:'خروج از حساب مستقل'}).click();await familyPanel.getByText('ورود با کلید عبور',{exact:true}).waitFor();
+  console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, withdrawal and logout');
+}finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
