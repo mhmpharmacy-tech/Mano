@@ -3,6 +3,7 @@ import { startAuthentication, startRegistration } from '@simplewebauthn/browser'
 import { useMano } from '../state/ManoStore.tsx';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
+import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number };
@@ -61,6 +62,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       if (active.current && current.current === context && (response.status === 401 || error.code === 'SESSION_CHANGED')) clear();
       if (response.status === 401) throw Error('ورود یا دعوت‌نامه معتبر لازم است.');
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
+      if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
+      if (error.code === 'REVIEW_INCOMPLETE') throw Error('بازبینی داروساز یا ثبت مرجع کامل نیست.');
       throw Error('درخواست تأیید نشد. وضعیت پرونده و اتصال را بررسی کنید.');
     }
     return response.json() as Promise<T>;
@@ -163,6 +166,14 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if ('ageMonths' in body) body.ageMonths = Number(body.ageMonths);
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
+    if (path.endsWith('/card')) {
+      const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
+      const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
+      const mode=body.reviewMode;
+      body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
+        liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
+      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource']) delete body[k];
+    }
     if (path === 'children' || path === 'cases' || (path.endsWith('/message') || path.endsWith('/replacement'))) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
@@ -251,9 +262,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
             </> : !family && surface === 'desk' && !c.withdrawn ?
-              <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
+              <form className="space-y-2" onChange={e=>{
+                const target=e.target as HTMLInputElement;
+                if(target.type!=='checkbox') for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
+                  const item=e.currentTarget.elements.namedItem(name);
+                  if(item instanceof HTMLInputElement) item.checked=false;
+                }
+              }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
                 <Field name="medicine" max={120} /><Field name="strength" max={100} />
                 <Field name="instructions" max={1500} /><Field name="followUp" max={120} />
+                <PrivateCardReview />
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>
               </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}

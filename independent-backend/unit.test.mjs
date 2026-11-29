@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {createAuthLimiter} from './care/auth-limiter.mjs';
 import {checkLiquidConsistency} from './care/liquid-consistency.mjs';
+import {validateCardReview} from './care/card-review.mjs';
 import {bearer,databaseOptions,digest,sameToken,validProfile,validShare} from './policy.mjs';
 const token=()=>randomBytes(32).toString('base64url');
 test('session token and deployment gate reject malformed or mismatched credentials',()=>{
@@ -66,4 +67,18 @@ test('liquid guard rejects ambiguity, nonpositive values, hidden units, excess p
   assert.equal(checkLiquidConsistency({...a,weightKg:'0'}).status,'invalid');
   assert.equal(checkLiquidConsistency({...a,role:'pharmacist'}).status,'invalid');
   assert.equal(checkLiquidConsistency(null).status,'invalid');
+});
+
+test('card issuance requires explicit review and exact liquid agreement, not a claimed pass',()=>{
+  const base={mode:'liquid',source:'Synthetic reference fixture',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,
+    liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'}};
+  assert.equal(validateCardReview(base).status,'recordable');
+  assert.equal(validateCardReview({...base,liquid:{...base.liquid,enteredMl:'25'}}).status,'liquid-mismatch');
+  assert.equal(validateCardReview({...base,riskReviewed:false}).status,'incomplete');
+  assert.equal(validateCardReview({...base,source:'  '}).status,'incomplete');
+  assert.equal(validateCardReview({...base,pass:true}).status,'incomplete');
+  assert.equal(validateCardReview({...base,mode:'other'}).status,'incomplete');
+  assert.equal(validateCardReview({...base,mode:'other',liquid:null}).status,'recordable');
+  assert.equal(validateCardReview({...base,liquid:null}).status,'liquid-mismatch');
+  assert.equal(validateCardReview(null).status,'incomplete');
 });

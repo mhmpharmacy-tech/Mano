@@ -1,5 +1,6 @@
 import { uuidPattern } from '../policy.mjs';
 import { requireValue } from './database.mjs';
+import { validateCardReview } from './card-review.mjs';
 
 export function fields(body, names) {
   requireValue(body && typeof body === 'object' && !Array.isArray(body) &&
@@ -103,14 +104,16 @@ export async function updateCase(client, actor, caseId, action, body) {
     const recalled = await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
     requireValue(!recalled.rowCount,409,'CARD_RECALLED');
     requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
-    fields(body, ['medicine','strength','instructions','followUp','attested']);
+    fields(body, ['medicine','strength','instructions','followUp','attested','review']);
     requireValue(body.attested === true);
+    const review=validateCardReview(body.review);
+    requireValue(review.status==='recordable',400,review.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
     const values = [caseId, actor.id, textField(body.medicine, 120), textField(body.strength, 100),
-      textField(body.instructions, 1500), textField(body.followUp, 120)];
-    const inserted = await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested)
-      VALUES ($1,$2,$3,$4,$5,$6,true) ON CONFLICT(case_id) DO NOTHING`, values);
+      textField(body.instructions, 1500), textField(body.followUp, 120),JSON.stringify(review.review)];
+    const inserted = await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
+      VALUES ($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`, values);
     await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.cards WHERE case_id=$1 AND author_id=$2 AND medicine=$3
-      AND strength=$4 AND instructions=$5 AND follow_up=$6`, values);
+      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND review=$7::jsonb`, values);
     return;
   }
   requireValue(action === 'message',404,'NOT_FOUND');

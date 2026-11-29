@@ -93,6 +93,12 @@ CREATE TABLE cards (
   strength text NOT NULL CHECK(length(trim(strength)) BETWEEN 1 AND 100),
   instructions text NOT NULL CHECK(length(trim(instructions)) BETWEEN 1 AND 1500),
   follow_up text NOT NULL CHECK(length(trim(follow_up)) BETWEEN 1 AND 120),
+  review jsonb NOT NULL CHECK ((jsonb_typeof(review)='object' AND review->>'version'='review-v1'
+    AND review->>'mode' IN ('liquid','other') AND jsonb_typeof(review->'source')='string'
+    AND length(trim(review->>'source')) BETWEEN 3 AND 300
+    AND review @> '{"patientReviewed":true,"productReviewed":true,"regimenReviewed":true,"riskReviewed":true}'::jsonb
+    AND ((review->>'mode'='liquid' AND jsonb_typeof(review->'liquid')='object')
+      OR (review->>'mode'='other' AND review->'liquid'='null'::jsonb))) IS TRUE),
   attested boolean NOT NULL CHECK(attested), issued_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE TABLE messages (
@@ -146,7 +152,7 @@ GRANT SELECT ON children,cases,cards,messages TO mano_care_app;
 GRANT INSERT(id,family_id,alias,age_months) ON children TO mano_care_app;
 GRANT INSERT(id,child_id,family_id,pharmacy_id,question,consent_version) ON cases TO mano_care_app;
 GRANT UPDATE(withdrawn_at) ON cases TO mano_care_app;
-GRANT INSERT(case_id,author_id,medicine,strength,instructions,follow_up,attested) ON cards TO mano_care_app;
+GRANT INSERT(case_id,author_id,medicine,strength,instructions,follow_up,attested,review) ON cards TO mano_care_app;
 GRANT INSERT(id,case_id,author_id,author_role,body) ON messages TO mano_care_app;
 -- Immutable safety recall: never erase the original clinical instruction.
 CREATE TABLE card_recalls (
