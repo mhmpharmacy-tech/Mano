@@ -37,6 +37,60 @@ try{
     await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();await page.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
     return page;
   }
+  // Separate browser contexts represent two devices on the same family account.
+  const phone='09100000001', password='TEST family phrase 2026!';
+  const enrolled=await operate(admin,'family-password',{label:'خانواده مشترک آزمایشی',phone});
+  const a=await browser.newPage({viewport:{width:360,height:800}});
+  const b=await browser.newPage({viewport:{width:390,height:844}});
+  for(const page of [a,b]) await page.goto(site.origin+'/?autostart=1#/my-child');
+  await a.getByText('اولین ورود با دعوت داروخانه',{exact:true}).click();
+  const registration=a.getByTestId('family-password-register');
+  await registration.locator('[name=phone]').fill('۰۹۱۰۰۰۰۰۰۰۱');
+  await registration.locator('[name=familyInvitation]').fill(enrolled.invitation);
+  await registration.locator('[name=password]').fill(password);
+  await registration.locator('[name=repeatPassword]').fill(password);
+  await registration.getByRole('button',{name:'ساخت رمز خانواده'}).click();
+  await a.getByText(/رمز خانواده ثبت شد/).waitFor();
+  async function passwordLogin(page,secret){
+    const form=page.getByTestId('family-password-login');
+    await form.locator('[name=phone]').fill(phone);
+    await form.locator('[name=password]').fill(secret);
+    await form.getByRole('button',{name:'ورود خانواده',exact:true}).click();
+  }
+  await passwordLogin(a,'incorrect test password');
+  await a.getByText('ورود یا دعوت‌نامه معتبر لازم است.',{exact:true}).waitFor();
+  await passwordLogin(a,password);await a.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
+  const aProfile=a.getByTestId('private-care-profile');
+  for(const [alias,age] of [['فرزند اول آزمایشی','12'],['فرزند دوم آزمایشی','48']]){
+    await aProfile.locator('[name=alias]').fill(alias);
+    await aProfile.locator('[name=ageMonths]').fill(age);
+    await aProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+    await aProfile.getByText(new RegExp(alias+' ·')).waitFor();
+  }
+  await passwordLogin(b,password);await b.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
+  const bProfile=b.getByTestId('private-care-profile');
+  await bProfile.getByText(/فرزند اول آزمایشی ·/).waitFor();
+  await bProfile.getByText(/فرزند دوم آزمایشی ·/).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[enrolled.accountId])).rows[0].n,2);
+  const sessionInfo=async page=>page.evaluate(async()=>fetch('/api/care/session',{headers:{'x-mano-care':'1'}}).then(async r=>({status:r.status,body:await r.json()})));
+  const aa=await sessionInfo(a),bb=await sessionInfo(b);
+  assert.equal(aa.status,200);assert.equal(bb.status,200);
+  assert.notEqual(aa.body.context,bb.body.context);
+  await aProfile.getByRole('button',{name:'خروج از حساب مستقل'}).click();
+  await a.getByTestId('family-password-login').waitFor();
+  assert.equal((await sessionInfo(a)).status,401);
+  assert.equal((await sessionInfo(b)).status,200);
+  await passwordLogin(a,password);await a.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
+  b.once('dialog',d=>d.accept());
+  await bProfile.getByRole('button',{name:'خروج از همه دستگاه‌ها'}).click();
+  await b.getByTestId('family-password-login').waitFor();
+  assert.equal((await sessionInfo(a)).status,401);
+  assert.equal((await sessionInfo(b)).status,401);
+  const reset=await operate(admin,'recover',{accountId:enrolled.accountId,identityRechecked:true});
+  assert.equal(reset.accountId,enrolled.accountId);
+  assert.equal((await admin.query('SELECT verifier FROM mano_care.family_passwords WHERE account_id=$1',[enrolled.accountId])).rows[0].verifier,null);
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[enrolled.accountId])).rows[0].n,2);
+  await a.close();await b.close();
   const f=await account(family.invitation,true),s=await account(staff.invitation,false);
   const deniedCheck=await f.evaluate(async()=>{
     const headers={'x-mano-care':'1'};

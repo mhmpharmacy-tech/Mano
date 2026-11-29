@@ -211,3 +211,13 @@ test('GI evidence remains scoped to product and exact strength basis',()=>{
   assert.throws(()=>validateIntake(copy));
  }
 });
+
+import {normalizeFamilyPhone,validFamilyPassword} from './care/family-password.mjs';
+test('family password identity and password bounds',()=>{
+  assert.equal(normalizeFamilyPhone('۰۹۱۰۰۰۰۰۰۰۱'),'09100000001');
+  assert.equal(normalizeFamilyPhone('٠٩١٠٠٠٠٠٠٠١'),'09100000001');
+  for(const phone of [null,123,'+989100000001','091-00000001','0910000000','091000000012'])assert.equal(normalizeFamilyPhone(phone),null);
+  assert.equal(validFamilyPassword('family phrase for testing'),true);
+  assert.equal(validFamilyPassword('عبارت عبور طولانی خانواده'),true);
+  for(const pass of [null,123,'short',' '.repeat(20),'a'.repeat(129),'long family pass\u0000word'])assert.equal(validFamilyPassword(pass),false);
+});

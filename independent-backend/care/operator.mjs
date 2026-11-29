@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { digest } from '../policy.mjs';
 import { connectDatabase, transaction, verifyDatabase } from './database.mjs';
 import { fields, idField, textField } from './records.mjs';
+import { normalizeFamilyPhone } from './family-password.mjs';
 
 // This module is only imported by the operator CLI and tests, never by the HTTP service.
 export async function operate(pool, kind, data) {
@@ -11,6 +12,14 @@ export async function operate(pool, kind, data) {
       fields(data,['name']);
       const { rows: [result] } = await client.query('INSERT INTO mano_care.pharmacies(name) VALUES ($1) RETURNING id',[textField(data.name,100)]);
       return result;
+    }
+    if (kind==='family-password') {
+      fields(data,['label','phone']);
+      const phone=normalizeFamilyPhone(data.phone);
+      if(!phone)throw new Error('Invalid family phone');
+      const {rows:[account]}=await client.query("INSERT INTO mano_care.accounts(label,role) VALUES ($1,'family') RETURNING id",[textField(data.label,80)]);
+      await client.query('INSERT INTO mano_care.family_passwords(account_id,phone) VALUES ($1,$2)',[account.id,phone]);
+      return issueInvite(client,account.id);
     }
     if (['family','pharmacist'].includes(kind)) {
       const staff = kind === 'pharmacist';
@@ -31,6 +40,7 @@ export async function operate(pool, kind, data) {
     if (recheck) await client.query('UPDATE mano_care.accounts SET verification_ref=$1 WHERE id=$2',[textField(data.verificationRef,160),id]);
     await client.query('DELETE FROM mano_care.invitations WHERE account_id=$1',[id]);
     await client.query('DELETE FROM mano_care.credentials WHERE account_id=$1',[id]);
+    await client.query('UPDATE mano_care.family_passwords SET salt=NULL,verifier=NULL WHERE account_id=$1',[id]);
     await client.query('DELETE FROM mano_care.sessions WHERE account_id=$1',[id]);
     await client.query('DELETE FROM mano_care.challenges WHERE account_id=$1',[id]);
     if (kind === 'recover') return issueInvite(client,id);
@@ -65,14 +75,14 @@ async function main() {
     process.env.MANO_CARE_DB_CA_FILE, !check);
   try {
     if (check) { await verifyDatabase(pool); console.log('TLS and runtime role verified'); return; }
-    if (!['pharmacy','family','pharmacist','recover','disable','family-sms'].includes(kind)) throw new Error('Invalid command');
+    if (!['pharmacy','family','family-password','pharmacist','recover','disable','family-sms'].includes(kind)) throw new Error('Invalid command');
     const chunks = [];
     let bytes = 0;
     for await (const chunk of process.stdin) { bytes += chunk.length; if (bytes > 4096) throw new Error('Input too large'); chunks.push(chunk); }
     const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     if (kind !== 'family-sms') { console.log(JSON.stringify(await operate(pool,kind,data))); return; }
     fields(data,['label','phone']);
-    const issued = await operate(pool,'family',{label:data.label});
+    const issued = await operate(pool,'family-password',{label:data.label,phone:data.phone});
     try { await sendFamilyInvite(data.phone,issued.invitation,process.env); }
     catch { await operate(pool,'disable',{accountId:issued.accountId}); throw new Error('SMS acceptance not confirmed'); }
     console.log(JSON.stringify({accountId:issued.accountId,acceptedByProvider:true}));

@@ -66,7 +66,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       const error = await response.json().catch(() => ({}));
       if (active.current && current.current === context && (response.status === 401 || error.code === 'SESSION_CHANGED')) clear();
       if (response.status === 401) throw Error('ورود یا دعوت‌نامه معتبر لازم است.');
-      if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
+      if (response.status === 429) throw Error('تعداد تلاش‌ها زیاد است. چند دقیقه دیگر دوباره تلاش کنید.');
       if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
       if (error.code === 'REPORT_CHANGED') throw Error('سابقه ثبت تغییر کرده است. ابتدا به‌روزرسانی کنید و با مراقب دیگر هماهنگ شوید؛ دوباره مصرف نکنید صرفاً به دلیل خطای ثبت.');
       if (error.code === 'CARD_UNAVAILABLE') throw Error('این کارت برای ثبت جدید در دسترس نیست. وضعیت کارت را به‌روزرسانی کنید.');
@@ -148,6 +148,24 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     }
   }
 
+  function familyPassword(event: React.FormEvent<HTMLFormElement>, registerPassword: boolean) {
+    event.preventDefault();
+    const form=event.currentTarget;
+    const fields=new FormData(form);
+    const password=fields.get('password');
+    if(registerPassword && password!==fields.get('repeatPassword')){
+      setNotice('دو رمز عبور یکسان نیستند. دوباره بررسی کنید.');
+      return;
+    }
+    const body={phone:fields.get('phone'),password,...(registerPassword?{invitation:fields.get('familyInvitation')}:{})};
+    void run(async()=>{
+      await api('auth/password/'+(registerPassword?'register':'login'),body);
+      form.reset();
+      if(registerPassword) setNotice('رمز خانواده ثبت شد. با شماره همراه و همین رمز وارد شوید.');
+      else await load();
+    });
+  }
+
   async function login() {
     const optionsJSON = await api<Parameters<typeof startAuthentication>[0]['optionsJSON']>('auth/login/begin', {});
     const response = await startAuthentication({ optionsJSON });
@@ -220,6 +238,27 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     {notice && <p role="status">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
+        <div dir="rtl" className="space-y-3 rounded-xl border border-[#DCE7E1] p-4 dark:border-[#23344D]">
+          <h3 className="font-bold">ورود خانواده</h3>
+          <p className="text-sm leading-7">یک حساب برای همه فرزندان خانواده. با شماره همراه ثبت‌شده در داروخانه و رمز خانواده وارد شوید.</p>
+          <form data-testid="family-password-login" className="space-y-3" onSubmit={e=>familyPassword(e,false)}>
+            <label className="block text-sm">شماره همراه خانواده<input dir="ltr" name="phone" required inputMode="tel" autoComplete="username" maxLength={24} className={inputStyle}/></label>
+            <label className="block text-sm">رمز عبور خانواده<input dir="auto" name="password" type="password" required autoComplete="current-password" maxLength={256} className={inputStyle}/></label>
+            <button className="min-h-11 w-full rounded-xl bg-[#285C49] px-3 font-bold text-white">ورود خانواده</button>
+          </form>
+          <details className="space-y-3">
+            <summary className="cursor-pointer min-h-11 py-2 font-bold">اولین ورود با دعوت داروخانه</summary>
+            <form data-testid="family-password-register" className="space-y-3" onSubmit={e=>familyPassword(e,true)}>
+              <label className="block text-sm">شماره همراه ثبت‌شده<input dir="ltr" name="phone" required inputMode="tel" autoComplete="username" maxLength={24} className={inputStyle}/></label>
+              <label className="block text-sm">کد دعوت خانواده<input dir="ltr" name="familyInvitation" required autoComplete="off" maxLength={32} className={inputStyle}/></label>
+              <label className="block text-sm">رمز جدید خانواده (حداقل ۱۵ نویسه)<input name="password" type="password" required autoComplete="new-password" maxLength={256} className={inputStyle}/></label>
+              <label className="block text-sm">تکرار رمز جدید<input name="repeatPassword" type="password" required autoComplete="new-password" maxLength={256} className={inputStyle}/></label>
+              <button className={button}>ساخت رمز خانواده</button>
+            </form>
+          </details>
+          <p className="text-sm leading-7">رمز را فراموش کرده‌اید؟ برای بررسی هویت و دریافت دعوت جدید با داروخانه تماس بگیرید.</p>
+        </div>
+        <p className="text-sm">داروسازان و حساب‌های قبلی با کلید عبور</p>
         <button type="button" className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         <form onSubmit={register}>
           <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className="m-2 border bg-transparent" /></label>
@@ -230,6 +269,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <div className="flex flex-wrap gap-2">
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
+          {family && <button type="button" className={button} onClick={()=>{
+            if(window.confirm('از همه دستگاه‌های خانواده خارج شوید؟ برای ورود مجدد به رمز یا کلید عبور نیاز دارید.')) void run(async()=>{await api('logout-all-family',{confirmed:true});clear();});
+          }}>خروج از همه دستگاه‌ها</button>}
         </div>
         {family && surface !== 'profile' && (data ? <p className="text-sm leading-6" data-testid="family-refresh-status">
           {lastCheckedAt !== null && <>آخرین دریافت اطلاعات: <time dateTime={new Date(lastCheckedAt).toISOString()}>{dateFormat.format(new Date(lastCheckedAt))}</time>. </>}
