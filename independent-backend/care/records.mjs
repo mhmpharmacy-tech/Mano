@@ -55,7 +55,19 @@ export async function updateCase(client, actor, caseId, action, body) {
     return;
   }
   requireValue(!row.withdrawn_at, 409, 'CLOSED');
+  if (action === 'recall') {
+    requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
+    fields(body, ['reason','confirmed']);
+    requireValue(body.confirmed === true);
+    const values = [caseId,actor.id,textField(body.reason,600)];
+    const inserted = await client.query(`INSERT INTO mano_care.card_recalls(case_id,author_id,reason)
+      SELECT case_id,$2,$3 FROM mano_care.cards WHERE case_id=$1 ON CONFLICT(case_id) DO NOTHING`,values);
+    await matchesRetry(client,inserted,'SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1 AND author_id=$2 AND reason=$3',values);
+    return;
+  }
   if (action === 'card') {
+    const recalled = await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
+    requireValue(!recalled.rowCount,409,'CARD_RECALLED');
     requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
     fields(body, ['medicine','strength','instructions','followUp','attested']);
     requireValue(body.attested === true);
@@ -67,6 +79,7 @@ export async function updateCase(client, actor, caseId, action, body) {
       AND strength=$4 AND instructions=$5 AND follow_up=$6`, values);
     return;
   }
+  requireValue(action === 'message',404,'NOT_FOUND');
   fields(body, ['id','text']);
   const values = [idField(body.id), caseId, actor.id, actor.role, textField(body.text, 1000)];
   const inserted = await client.query(`INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body)
@@ -81,13 +94,15 @@ export async function workspace(client, actor) {
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
   const { rows: cases } = await client.query(`SELECT c.id, p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
-    CASE WHEN k.case_id IS NOT NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
+    CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
+    CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at) END AS recall,
     coalesce((SELECT jsonb_agg(q ORDER BY q.at,q.id) FROM (
       SELECT m.id,m.author_role AS role,m.body AS text,m.created_at AS at FROM mano_care.messages m
       WHERE m.case_id=c.id ORDER BY m.created_at DESC,m.id DESC LIMIT 20) q),'[]'::jsonb) AS messages
     FROM mano_care.cases c JOIN mano_care.children h ON h.id=c.child_id
     JOIN mano_care.pharmacies p ON p.id=c.pharmacy_id LEFT JOIN mano_care.cards k ON k.case_id=c.id
+    LEFT JOIN mano_care.card_recalls r ON r.case_id=c.id
     ORDER BY c.consent_at DESC,c.id DESC LIMIT 30`);
   return { children, pharmacies, cases };
 }
