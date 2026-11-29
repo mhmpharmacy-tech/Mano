@@ -6,12 +6,13 @@ import { installWebRuntime, serveProductionWeb, closeHttpServer } from '../../se
 import { tokenPattern } from '../policy.mjs';
 import { connectDatabase, verifyDatabase, transaction, setSession, requireValue, CareError } from './database.mjs';
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
+import { createAuthLimiter } from './auth-limiter.mjs';
 import { addChild, requestCare, updateCase, workspace } from './records.mjs';
 
 export function careApp(pool, site, dist) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
-  const attempts = new Map();
+  const allowAuth = createAuthLimiter();
   app.use((req,res,next) => {
     if (req.headers.host !== site.host) return res.sendStatus(400);
     next();
@@ -19,7 +20,15 @@ export function careApp(pool, site, dist) {
   app.use('/api/care', (req,res,next) => {
     if (req.headers['x-mano-care'] !== '1' || (req.method !== 'GET' && (req.headers.origin !== site.origin || !req.is('application/json')))) return res.sendStatus(403);
     next();
-  },express.json({limit:'24kb'}));
+  });
+  // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
+  app.use('/api/care/auth', (req,res,next) => {
+    if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
+      return res.set('Retry-After','60').status(429).json({code:'RATE_LIMIT'});
+    }
+    next();
+  });
+  app.use('/api/care', express.json({limit:'24kb'}));
   const cookieOptions = { secure:true,httpOnly:true,sameSite:'strict',path:'/' };
   function cookie(req,name) {
     const value=req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
@@ -28,11 +37,7 @@ export function careApp(pool, site, dist) {
   app.post('/api/care/auth/:purpose/:step',async(req,res) => {
     const {purpose,step}=req.params;
     requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
-    const now=Date.now(), ip=req.socket.remoteAddress;
-    for(const [k,v] of attempts) if(v.until<=now) attempts.delete(k);
-    const bucket=attempts.get(ip) ?? { count:0,until:now+60000 };
-    requireValue(attempts.size<4096 && ++bucket.count<=40,429,'RATE_LIMIT');
-    attempts.set(ip,bucket);
+    requireValue(req.body && typeof req.body === 'object' && !Array.isArray(req.body),400,'INVALID_INPUT');
     const flow=cookie(req,'__Host-mano-flow');
     if(step==='begin') {
       const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow);
@@ -69,7 +74,7 @@ export function careApp(pool, site, dist) {
     if(req.path==='/logout') res.clearCookie('__Host-mano-care',cookieOptions);
     res.json(value);
   });
-  app.use((err,_req,res,_next)=>res.status(err instanceof CareError ? err.status : err.status===413?413:500).json({code:err instanceof CareError?err.code:'UNAVAILABLE'}));
+  app.use((err,_req,res,_next)=>res.status(err instanceof CareError ? err.status : err.status===413?413:err.status===400?400:500).json({code:err instanceof CareError?err.code:err.status===400?'INVALID_INPUT':err.status===413?'PAYLOAD_TOO_LARGE':'UNAVAILABLE'}));
   serveProductionWeb(app,dist);
   return app;
 }
