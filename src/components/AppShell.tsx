@@ -36,6 +36,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     const nav = mobileNavRef.current;
     if (!header || !nav) return;
     let frame = 0;
+    let pendingKeyboardFocus = false;
     const measure = () => {
       root.style.setProperty('--mano-focus-top', `${Math.ceil(header.getBoundingClientRect().height) + 4}px`);
       root.style.setProperty('--mano-focus-bottom', `${Math.ceil(nav.getBoundingClientRect().height) + 4}px`);
@@ -56,16 +57,38 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     };
     const onFocus = () => {
       cancelAnimationFrame(frame);
+      measure();
       reveal();
-      frame = requestAnimationFrame(reveal);
+      // Native Tab scrolling may happen after focusin in Chromium. Recheck
+      // on keyup and the next two frames without interfering with manual scroll.
+      frame = requestAnimationFrame(() => {
+        reveal();
+        frame = requestAnimationFrame(reveal);
+      });
     };
-    const observer = new ResizeObserver(measure);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') pendingKeyboardFocus = true;
+    };
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !pendingKeyboardFocus) return;
+      pendingKeyboardFocus = false;
+      onFocus();
+    };
+    const onResize = () => {
+      measure();
+      if (document.activeElement?.matches(':focus-visible')) reveal();
+    };
+    const observer = new ResizeObserver(onResize);
     observer.observe(header); observer.observe(nav);
     measure();
     document.addEventListener('focusin', onFocus);
+    document.addEventListener('keydown', onKeyDown, true);
+    document.addEventListener('keyup', onKeyUp, true);
     return () => {
       cancelAnimationFrame(frame); observer.disconnect();
       document.removeEventListener('focusin', onFocus);
+      document.removeEventListener('keydown', onKeyDown, true);
+      document.removeEventListener('keyup', onKeyUp, true);
       root.style.removeProperty('--mano-focus-top');
       root.style.removeProperty('--mano-focus-bottom');
     };
