@@ -1,6 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
+import {createAuthLimiter} from './care/auth-limiter.mjs';
+import {checkLiquidConsistency} from './care/liquid-consistency.mjs';
+import {validateCardReview} from './care/card-review.mjs';
 import {bearer,databaseOptions,digest,sameToken,validProfile,validShare} from './policy.mjs';
 const token=()=>randomBytes(32).toString('base64url');
 test('session token and deployment gate reject malformed or mismatched credentials',()=>{
@@ -30,4 +33,52 @@ test('runtime rejects admin credentials, wrong databases, and SSL override in UR
   for(const u of [url.replace('mano_stage_app','root'),url.replace('/mano_stage','/postgres'),url+'?sslmode=disable',url.replace('mano-db','example.com')])
     assert.throws(()=>databaseOptions({...e,MANO_STAGE_DATABASE_URL:u}));
   assert.throws(()=>databaseOptions({MANO_STAGE_DATABASE_URL:url}));
+});
+
+test('private care authentication limits each peer and resets at the window boundary',()=>{
+  let now=0;
+  const allow=createAuthLimiter({perPeer:2,total:8,windowMs:100,clock:()=>now});
+  assert.equal(allow('a'),true);assert.equal(allow('a'),true);
+  assert.equal(allow('a'),false);assert.equal(allow('b'),true);
+  now=99;assert.equal(allow('a'),false);
+  now=100;assert.equal(allow('a'),true);
+});
+test('private care authentication bounds aggregate attempts and peer memory',()=>{
+  let now=0;
+  const allow=createAuthLimiter({perPeer:2,total:3,capacity:2,windowMs:100,clock:()=>now});
+  assert.equal(allow('a'),true);assert.equal(allow('b'),true);
+  assert.equal(allow('c'),false);assert.equal(allow('a'),true);
+  assert.equal(allow('b'),false);
+  now=100;assert.equal(allow('c'),true);assert.equal(allow('b'),true);
+});
+
+test('liquid arithmetic guard uses exact ratios and supports Persian decimal input',()=>{
+  const a={weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'};
+  assert.deepEqual(checkLiquidConsistency(a),{status:'consistent'});
+  assert.deepEqual(checkLiquidConsistency({...a,enteredMl:'25'}),{status:'mismatch'});
+  assert.deepEqual(checkLiquidConsistency({...a,enteredMl:'۲٫۵'}),{status:'consistent'});
+  assert.deepEqual(checkLiquidConsistency({weightKg:'۱',labelMg:'0.3',labelMl:'0.1',enteredMg:'0.9',enteredMl:'0.3'}),{status:'consistent'});
+});
+test('liquid guard rejects ambiguity, nonpositive values, hidden units, excess precision and missing fields',()=>{
+  const a={weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'};
+  for(const x of ['','0','-1','+1','1e2','1,5','1/5','2.5 mL',' 2.5','2.5001','0002','Infinity','NaN',2.5,null,'1000000']){
+    assert.deepEqual(checkLiquidConsistency({...a,enteredMl:x}),{status:'invalid',invalidFields:['enteredMl']});
+  }
+  assert.equal(checkLiquidConsistency({...a,weightKg:'0'}).status,'invalid');
+  assert.equal(checkLiquidConsistency({...a,role:'pharmacist'}).status,'invalid');
+  assert.equal(checkLiquidConsistency(null).status,'invalid');
+});
+
+test('card issuance requires explicit review and exact liquid agreement, not a claimed pass',()=>{
+  const base={mode:'liquid',source:'Synthetic reference fixture',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,
+    liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'}};
+  assert.equal(validateCardReview(base).status,'recordable');
+  assert.equal(validateCardReview({...base,liquid:{...base.liquid,enteredMl:'25'}}).status,'liquid-mismatch');
+  assert.equal(validateCardReview({...base,riskReviewed:false}).status,'incomplete');
+  assert.equal(validateCardReview({...base,source:'  '}).status,'incomplete');
+  assert.equal(validateCardReview({...base,pass:true}).status,'incomplete');
+  assert.equal(validateCardReview({...base,mode:'other'}).status,'incomplete');
+  assert.equal(validateCardReview({...base,mode:'other',liquid:null}).status,'recordable');
+  assert.equal(validateCardReview({...base,liquid:null}).status,'liquid-mismatch');
+  assert.equal(validateCardReview(null).status,'incomplete');
 });

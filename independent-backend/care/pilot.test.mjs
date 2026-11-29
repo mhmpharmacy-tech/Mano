@@ -38,8 +38,25 @@ try{
     return page;
   }
   const f=await account(family.invitation,true),s=await account(staff.invitation,false);
+  const deniedCheck=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return (await fetch('/api/care/liquid-consistency',{method:'POST',headers:{...headers,'x-mano-context':account.context,'content-type':'application/json'},
+      body:JSON.stringify({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'})})).status;
+  });
+  assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
   const desk=s.getByTestId('private-care-desk');
+  const guard=desk.getByTestId('private-liquid-consistency');
+  await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
+  for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await guard.locator('[name='+name+']').fill(value);
+  await guard.getByRole('button',{name:'بررسی سازگاری عددی'}).click();
+  await guard.getByText(/عدم تطابق mg و mL/).waitFor();
+  await guard.locator('[name=enteredMl]').fill('۲٫۵');
+  await guard.getByText(/عدم تطابق mg و mL/).waitFor({state:'hidden'});
+  await guard.getByRole('button',{name:'بررسی سازگاری عددی'}).click();
+  await guard.getByText(/این تأیید دوز درمانی نیست/).waitFor();
+  await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
   const request=f.getByTestId('private-care-desk');
   const cards=f.getByTestId('private-care-cards');
   await profile.locator('[name=alias]').fill('کودک نمونه');await profile.locator('[name=ageMonths]').fill('12');
@@ -49,8 +66,24 @@ try{
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
-  for(const name of ['medicine','strength','instructions','followUp'])await desk.locator('[name='+name+']').fill('نمونه '+name);
-  await desk.locator('[name=attested]').check();await desk.getByRole('button',{name:'صدور کارت مراقبت'}).click();
+  const issueForm=desk.getByTestId('private-care-issue-form');
+  await issueForm.waitFor({state:'visible'});
+  assert.equal(await issueForm.count(),1);
+  const attest=async form=>{for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) await form.locator('[name='+name+']').check();};
+  for(const name of ['medicine','strength','instructions','followUp'])await issueForm.locator('[name='+name+']').fill('نمونه '+name);
+  await issueForm.locator('[name=reviewMode]').selectOption('liquid');
+  await issueForm.locator('[name=reviewSource]').fill('Synthetic fixture reference v1');
+  for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await issueForm.locator('[name=review_'+name+']').fill(value);
+  await attest(issueForm);
+  await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
+  await desk.getByText(/صدور کارت متوقف شد/).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
+  await issueForm.locator('[name=review_enteredMl]').fill('۲٫۵');
+  for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) {
+    assert.equal(await issueForm.locator('[name='+name+']').isChecked(),false, name+' must be cleared after editing');
+  }
+  await attest(issueForm);
+  await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await desk.locator('[name=text]').waitFor();
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه',exact:true}).click();
@@ -59,8 +92,84 @@ try{
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await desk.getByText(/داروساز · پاسخ آزمایشی/).waitFor();await f.reload();await cards.getByText(/داروساز · پاسخ آزمایشی/).waitFor();
-  f.once('dialog',d=>d.accept());await cards.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await cards.getByText('دسترسی داروخانه لغو شده است.').waitFor();
+  // Family cannot recall a card; pharmacist can, and the original directions must disappear.
+  const deniedRecall=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    return (await fetch('/api/care/cases/'+ws.cases[0].id+'/recall',{
+      method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({reason:'unauthorized',confirmed:true})
+    })).status;
+  });
+  assert.equal(deniedRecall,403);
+  await desk.getByText('ابطال ایمنی کارت',{exact:true}).click();
+  await desk.locator('[name=reason]').fill('بازبینی ایمنی آزمایشی');
+  await desk.locator('[name=confirmed]').check();
+  await desk.getByRole('button',{name:'ابطال کارت مراقبت'}).click();
+  await desk.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
+  await refresh(cards);
+  await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
+  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
+  const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
+  assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
+  await desk.getByText('دریافت هشدار هنوز تأیید نشده؛ پیگیری مستقیم لازم است.').waitFor();
+  const staffAck=await s.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    return (await fetch('/api/care/cases/'+ws.cases[0].id+'/ack-recall',{
+      method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({confirmed:true})
+    })).status;
+  });
+  assert.equal(staffAck,403);
+  await cards.locator('[name=confirmed]').check();
+  await cards.getByRole('button',{name:'تأیید دریافت هشدار'}).click();
+  await cards.getByText(/دریافت هشدار توسط خانواده ثبت شده است/).waitFor();
+  await refresh(desk);
+  await desk.getByText(/دریافت هشدار توسط خانواده ثبت شده است/).waitFor();
+  const receipt=await admin.query('SELECT count(*)::int AS n FROM mano_care.recall_receipts');
+  assert.equal(receipt.rows[0].n,1);
+  const oldCard=cards.locator('article').filter({has:f.getByText('پرسش آزمایشی',{exact:true})});
+  const previousId=(await admin.query('SELECT case_id FROM mano_care.card_recalls')).rows[0].case_id;
+  const callReplacement=async(page,previous,body)=>page.evaluate(async({previous,body})=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return (await fetch('/api/care/cases/'+previous+'/replacement',{
+      method:'POST',headers:{...headers,'x-mano-context':account.context,'content-type':'application/json'},body:JSON.stringify(body)
+    })).status;
+  },{previous,body});
+  const candidate='d1111111-1111-4111-8111-111111111111';
+  assert.equal(await callReplacement(s,previousId,{id:candidate,question:'unauthorized',consent:'care-v1'}),403);
+  assert.equal(await callReplacement(f,previousId,{id:candidate,question:'no consent',consent:false}),400);
+  await oldCard.getByText('درخواست کارت اصلاحی',{exact:true}).click();
+  await oldCard.locator('[name=question]').fill('درخواست اصلاح آزمایشی');
+  await oldCard.locator('[name=consent]').check();
+  await oldCard.getByRole('button',{name:'ارسال درخواست کارت اصلاحی'}).click();
+  await oldCard.getByText('درخواست کارت اصلاحی ثبت شده است؛ کارت قبلی همچنان باطل است.').waitFor();
+  const link=(await admin.query('SELECT previous_case_id,next_case_id FROM mano_care.case_replacements')).rows;
+  assert.equal(link.length,1);assert.equal(link[0].previous_case_id,previousId);
+  assert.equal(await callReplacement(f,previousId,{id:link[0].next_case_id,question:'درخواست اصلاح آزمایشی',consent:'care-v1'}),200);
+  assert.equal(await callReplacement(f,previousId,{id:candidate,question:'duplicate',consent:'care-v1'}),409);
+  await refresh(desk);
+  const correction=desk.locator('article').filter({has:s.getByText('درخواست اصلاح آزمایشی',{exact:true})});
+  for(const name of ['medicine','strength','instructions','followUp'])await correction.locator('[name='+name+']').fill('اصلاح آزمایشی '+name);
+  await correction.locator('[name=reviewMode]').selectOption('other');
+  await correction.locator('[name=reviewSource]').fill('Synthetic fixture reference v2');
+  await attest(correction);
+  await correction.getByRole('button',{name:'صدور کارت مراقبت'}).click();
+  await correction.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
+  await refresh(cards);await cards.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
+  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await oldCard.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
+  const counts=(await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls')).rows[0];
+  assert.deepEqual(counts,{cards:2,recalls:1});
+  const reviewRows=(await admin.query("SELECT review->>'mode' AS mode,review->>'version' AS version FROM mano_care.cards ORDER BY issued_at")).rows;
+  assert.deepEqual(reviewRows,[{mode:'liquid',version:'review-v1'},{mode:'other',version:'review-v1'}]);
+  f.once('dialog',d=>d.accept());await oldCard.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await oldCard.getByText('دسترسی داروخانه لغو شده است.').waitFor();
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
   await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
-  console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, withdrawal and logout');
+  console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
