@@ -11,7 +11,11 @@ import com.example.ui.navigation.MedicineDetailRoute
 import com.example.ui.navigation.MedicinesRoute
 import com.example.ui.navigation.MyChildRoute
 import com.example.ui.navigation.NutritionRoute
-import com.example.ui.navigation.Pediatric3DStudioRoute
+import com.example.ui.navigation.CareCardsRoute
+import com.example.ui.navigation.FeverDoseCalculatorRoute
+import com.example.ui.navigation.SupplementsHygieneRoute
+import com.example.ui.navigation.SyrupScannerRoute
+import com.example.ui.navigation.TreatmentPlanRoute
 import com.example.ui.navigation.SkinRoute
 import com.example.ui.navigation.SymptomsRoute
 import com.example.ui.navigation.TopicDetailRoute
@@ -34,7 +38,6 @@ data class DeepLinkResolution(
 
 object ManoDeepLinkParser {
   private val validInfoSections = setOf("about", "sources", "privacy", "domain")
-  private val valid3dScenes = setOf("workbench", "weighing")
   private val validMedicineTabs = setOf("kb", "syringe", "overlap", "timeline", "checklist")
 
   fun resolve(
@@ -75,7 +78,7 @@ object ManoDeepLinkParser {
             )
           }
         } else {
-          val rawCat = query["category"]?.trim()
+          val rawCat = (query["category"] ?: query["cat"])?.trim()
           val validCat = rawCat?.let { id -> TopicCategory.entries.firstOrNull { it.id.equals(id, ignoreCase = true) }?.id }
           val q = query["q"]?.trim().orEmpty()
           DeepLinkResolution(
@@ -131,10 +134,11 @@ object ManoDeepLinkParser {
 
       "nutrition", "food" -> DeepLinkResolution(route = NutritionRoute)
 
-      "3d", "studio" -> {
-        val scene = query["scene"]?.trim()?.lowercase()?.takeIf { it in valid3dScenes } ?: "workbench"
-        DeepLinkResolution(route = Pediatric3DStudioRoute(initialScene = scene))
-      }
+      "3d", "studio", "fever-dose", "syringe" -> DeepLinkResolution(route = FeverDoseCalculatorRoute())
+      "care-cards", "care-card" -> DeepLinkResolution(route = CareCardsRoute)
+      "supplements", "hygiene" -> DeepLinkResolution(route = SupplementsHygieneRoute)
+      "treatment-plan" -> DeepLinkResolution(route = TreatmentPlanRoute)
+      "scanner", "syrup-scanner" -> DeepLinkResolution(route = SyrupScannerRoute)
 
       "skin", "diaper" -> DeepLinkResolution(route = SkinRoute)
 
@@ -149,9 +153,13 @@ object ManoDeepLinkParser {
         )
       }
 
-      "pharmacist", "ask-pharmacist", "consult" -> {
+      "pharmacist", "ask-pharmacist", "consult", "pharmacy-invite", "invite" -> {
         val cat = query["category"]?.trim()?.takeIf { it.isNotEmpty() }
-        val rawId = query["pharmacy"]?.trim().orEmpty()
+        val rawId = if (first == "pharmacy-invite" || first == "invite") {
+          (second ?: query["pharmacyId"]).orEmpty().trim()
+        } else {
+          query["pharmacy"].orEmpty().trim()
+        }
         // A pharmacy query parameter is only a hint; selection requires a
         // live positive match in the server's verified accepting-pharmacy list.
         val invitedId = rawId.takeIf { ManoDomainLinks.isValidPublicPharmacyId(it) }

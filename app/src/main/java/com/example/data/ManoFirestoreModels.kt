@@ -1,29 +1,9 @@
 package com.example.data
 
-import android.util.Log
 import androidx.annotation.Keep
-import com.example.domain.model.ChildProfileDemo
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.IgnoreExtraProperties
-import kotlinx.serialization.Serializable
-
-enum class OperationType {
-  GET,
-  LIST,
-  CREATE,
-  UPDATE,
-  WRITE,
-  DELETE,
-}
-
-fun handleFirestoreError(
-  error: Exception,
-  operationType: OperationType,
-  path: String,
-) {
-  Log.e("ManoFirestore", "Firestore $operationType failed at $path: ${error.localizedMessage}", error)
-}
 
 @Keep
 @IgnoreExtraProperties
@@ -145,45 +125,3 @@ data class SyrupScanCloud(
   val createdAt: Timestamp? = null,
   val updatedAt: Timestamp? = null,
 )
-
-@Serializable
-data class ScopedPendingChildProfile(
-  val profile: ChildProfileDemo,
-  val pendingCloudSync: Boolean = true,
-  val savedAtEpochMs: Long = System.currentTimeMillis(),
-)
-
-@Serializable
-data class PendingOfflineConsultation(
-  val id: String,
-  val categoryName: String,
-  val ageBandId: String,
-  val questionSummaryFa: String,
-  val createdAtLabelFa: String,
-  val savedAtEpochMs: Long = System.currentTimeMillis(),
-  val pendingCloudSync: Boolean = true,
-)
-
-@Serializable
-data class GalacticSelection(
-  val ringName: String,
-  val topicId: String,
-)
-
-enum class ManoThemeMode(val id: String, val labelFa: String) {
-  SYSTEM("system", "هماهنگ با سیستم"),
-  LIGHT("light", "حالت روشن"),
-  DARK("dark", "حالت تیره"),
-}
-
-enum class ManoHapticIntensity(val id: String, val labelFa: String) {
-  OFF("off", "خاموش"),
-  SUBTLE("subtle", "ملایم"),
-  STANDARD("standard", "معمولی"),
-}
-
-enum class ManoWebGlQuality(val id: String, val labelFa: String) {
-  LOW("low", "سبک"),
-  BALANCED("balanced", "متعادل"),
-  HIGH("high", "کیفیت بالا"),
-}

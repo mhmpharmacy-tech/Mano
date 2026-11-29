@@ -91,7 +91,7 @@ class ManoCloudRepository(
         if (firestoreError == null && error is CancellationException) throw error
         val toLog = firestoreError ?: (error as? Exception)
         if (toLog != null && auth.currentUser?.uid == userId) {
-          handleFirestoreError(toLog, OperationType.GET, docRef.path)
+          handleFirestoreError(toLog, OperationType.GET)
         }
         throw error
       }
@@ -141,7 +141,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.WRITE, docRef.path)
+      handleFirestoreError(e, OperationType.WRITE)
       Result.failure(e)
     }
   }
@@ -160,7 +160,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, OperationType.DELETE)
       Result.failure(e)
     }
   }
@@ -182,7 +182,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -225,7 +225,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.CREATE, docRef.path)
+      handleFirestoreError(e, OperationType.CREATE)
       Result.failure(e)
     }
   }
@@ -240,7 +240,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, OperationType.DELETE)
       Result.failure(e)
     }
   }
@@ -262,7 +262,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -296,7 +296,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.CREATE, docRef.path)
+      handleFirestoreError(e, OperationType.CREATE)
       Result.failure(e)
     }
   }
@@ -311,7 +311,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, OperationType.DELETE)
       Result.failure(e)
     }
   }
@@ -364,7 +364,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -495,7 +495,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.CREATE, docRef.path)
+      handleFirestoreError(e, OperationType.CREATE)
       Result.failure(e)
     }
   }
@@ -523,7 +523,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.UPDATE, docRef.path)
+      handleFirestoreError(e, OperationType.UPDATE)
       Result.failure(e)
     }
   }
@@ -547,7 +547,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -574,7 +574,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, if (bookmarked) OperationType.CREATE else OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, if (bookmarked) OperationType.CREATE else OperationType.DELETE)
       Result.failure(e)
     }
   }
@@ -611,7 +611,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -646,7 +646,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.CREATE, docRef.path)
+      handleFirestoreError(e, OperationType.CREATE)
       Result.failure(e)
     }
   }
@@ -673,7 +673,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.UPDATE, docRef.path)
+      handleFirestoreError(e, OperationType.UPDATE)
       Result.failure(e)
     }
   }
@@ -688,7 +688,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, OperationType.DELETE)
       Result.failure(e)
     }
   }
@@ -722,7 +722,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -770,7 +770,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.WRITE, docRef.path)
+      handleFirestoreError(e, OperationType.WRITE)
       Result.failure(e)
     }
   }
@@ -785,7 +785,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, OperationType.DELETE)
       Result.failure(e)
     }
   }
@@ -826,7 +826,7 @@ class ManoCloudRepository(
           if (firestoreError == null && error is CancellationException) throw error
           val toLog = firestoreError ?: (error as? Exception)
           if (toLog != null && auth.currentUser?.uid == userId) {
-            handleFirestoreError(toLog, OperationType.LIST, colRef.path)
+            handleFirestoreError(toLog, OperationType.LIST)
           }
           throw error
         }
@@ -907,7 +907,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.WRITE, docRef.path)
+      handleFirestoreError(e, OperationType.WRITE)
       Result.failure(e)
     }
   }
@@ -922,7 +922,7 @@ class ManoCloudRepository(
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
-      handleFirestoreError(e, OperationType.DELETE, docRef.path)
+      handleFirestoreError(e, OperationType.DELETE)
       Result.failure(e)
     }
   }

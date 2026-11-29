@@ -22,7 +22,7 @@ object PersianNormalizer {
       when (ch) {
         'ي', 'ى', 'ئ' -> sb.append('ی')
         'ك' -> sb.append('ک')
-        'ة' -> sb.append('ه')
+        'ة', 'ۀ' -> sb.append('ه')
         'أ', 'إ', 'آ' -> sb.append('ا')
         'ؤ' -> sb.append('و')
         in '۰'..'۹' -> sb.append(('0'.code + (ch.code - '۰'.code)).toChar())
@@ -94,6 +94,20 @@ object PersianNormalizer {
     val riskKeywords =
       listOf(
         "تبنوزاد",
+        "بی هوش",
+        "تنگی نفس",
+        "نفس تنگی",
+        "تورم لب",
+        "خوردن دارو",
+        "کم آبی شدید",
+        "لکه بنفش",
+        "پتشی",
+        "تب نوزاد",
+        "زیر ۳ ماه",
+        "زیر سه ماه",
+        "واکنش شدید",
+        "آنافیلاکسی",
+        "هذیان",
         "تب",
         "تشنج",
         "تنگینفس",
@@ -110,7 +124,7 @@ object PersianNormalizer {
         "ایبوپروفن",
         "دوز",
       )
-    return riskKeywords.any { compactQ.contains(it) }
+    return riskKeywords.any { compactQ.contains(compact(it)) }
   }
 
   private fun hasMildTypoMatch(needle: String, haystackNorm: String): Boolean {
