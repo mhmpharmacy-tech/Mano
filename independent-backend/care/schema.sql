@@ -33,7 +33,12 @@ CREATE TABLE credentials (
 -- Family-only password account; phone is operator-assigned, not proof of phone ownership.
 CREATE TABLE family_passwords (
   account_id uuid PRIMARY KEY REFERENCES accounts,
-  phone text NOT NULL UNIQUE CHECK(phone ~ '^09[0-9]{9}
+  phone text NOT NULL UNIQUE CHECK(phone ~ '^09[0-9]{9}$'),
+  salt bytea, verifier bytea,
+  CHECK ((salt IS NULL AND verifier IS NULL) OR
+    (salt IS NOT NULL AND verifier IS NOT NULL AND octet_length(salt)=16 AND octet_length(verifier)=32))
+);
+CREATE TABLE challenges (
   digest text PRIMARY KEY, purpose text NOT NULL CHECK (purpose IN ('register','login')),
   challenge text NOT NULL, account_id uuid REFERENCES accounts, invitation_digest text,
   expires_at timestamptz NOT NULL DEFAULT now() + interval '3 minutes'
@@ -70,9 +75,9 @@ LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
 $$;
 -- Family can revoke all its sessions, including the current one.
 CREATE FUNCTION logout_family_devices() RETURNS void
-LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
   DELETE FROM mano_care.sessions WHERE account_id IN (SELECT id FROM mano_care.actor() WHERE role='family')
-$;
+$$;
 CREATE FUNCTION prune_expired() RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 BEGIN

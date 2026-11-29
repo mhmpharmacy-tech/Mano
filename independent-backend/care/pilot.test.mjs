@@ -32,6 +32,7 @@ try{
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
     await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
     await page.goto(site.origin+'/?autostart=1#/'+(mobile?'my-child':'ask-pharmacist'));
+    await page.getByText('ورود داروساز یا حساب قبلی با کلید عبور',{exact:true}).click();
     await page.getByLabel('کد دعوت داروخانه').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
     await page.getByText(/کلید ثبت شد/).waitFor();
     await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();await page.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
@@ -57,6 +58,12 @@ try{
     await form.locator('[name=password]').fill(secret);
     await form.getByRole('button',{name:'ورود خانواده',exact:true}).click();
   }
+  const loginForm=a.getByTestId('family-password-login');
+  assert.equal(await loginForm.locator('[name=password]').getAttribute('type'),'password');
+  await loginForm.getByRole('button',{name:'نمایش رمز',exact:true}).click();
+  assert.equal(await loginForm.locator('[name=password]').getAttribute('type'),'text');
+  await loginForm.getByRole('button',{name:'پنهان کردن رمز',exact:true}).click();
+  assert.equal(await loginForm.locator('[name=password]').getAttribute('type'),'password');
   await passwordLogin(a,'incorrect test password');
   await a.getByText('ورود یا دعوت‌نامه معتبر لازم است.',{exact:true}).waitFor();
   await passwordLogin(a,password);await a.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
@@ -279,6 +286,7 @@ try{
   assert.deepEqual(reviewRows,[{mode:'liquid',version:'review-v1'},{mode:'other',version:'review-v1'}]);
   f.once('dialog',d=>d.accept());await oldCard.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await oldCard.getByText('دسترسی داروخانه لغو شده است.').waitFor();
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
-  await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
+  await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByTestId('family-password-login').waitFor();
+  await cards.getByTestId('passkey-access').getByText('ورود داروساز یا حساب قبلی با کلید عبور',{exact:true}).waitFor();
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}

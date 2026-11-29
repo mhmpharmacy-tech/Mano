@@ -42,6 +42,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [lastCheckedAt, setLastCheckedAt] = useState<number | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showFamilyPassword,setShowFamilyPassword] = useState(false);
   const active = useRef(true);
   const current = useRef('');
   const revision = useRef(0);
@@ -54,6 +55,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     current.current = '';
     setUser(null);
     setData(null);
+    setShowFamilyPassword(false);
   }
 
   async function api<T>(path: string, body?: object, context = current.current, signal?: AbortSignal): Promise<T> {
@@ -161,6 +163,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     void run(async()=>{
       await api('auth/password/'+(registerPassword?'register':'login'),body);
       form.reset();
+      setShowFamilyPassword(false);
       if(registerPassword) setNotice('رمز خانواده ثبت شد. با شماره همراه و همین رمز وارد شوید.');
       else await load();
     });
@@ -242,8 +245,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <h3 className="font-bold">ورود خانواده</h3>
           <p className="text-sm leading-7">یک حساب برای همه فرزندان خانواده. با شماره همراه ثبت‌شده در داروخانه و رمز خانواده وارد شوید.</p>
           <form data-testid="family-password-login" className="space-y-3" onSubmit={e=>familyPassword(e,false)}>
-            <label className="block text-sm">شماره همراه خانواده<input dir="ltr" name="phone" required inputMode="tel" autoComplete="username" maxLength={24} className={inputStyle}/></label>
-            <label className="block text-sm">رمز عبور خانواده<input dir="auto" name="password" type="password" required autoComplete="current-password" maxLength={256} className={inputStyle}/></label>
+            <label className="block text-sm font-medium">شماره همراه خانواده<input dir="ltr" name="phone" required inputMode="tel" autoComplete="username" maxLength={24} className={inputStyle+' min-h-11'} placeholder="09xxxxxxxxx"/></label>
+            <label className="block text-sm font-medium">رمز عبور خانواده<input dir="auto" name="password" type={showFamilyPassword?'text':'password'} required autoComplete="current-password" maxLength={256} className={inputStyle+' min-h-11'}/></label>
+            <button type="button" aria-pressed={showFamilyPassword} className="min-h-11 px-2 text-sm underline" onClick={()=>setShowFamilyPassword(v=>!v)}>{showFamilyPassword?'پنهان کردن رمز':'نمایش رمز'}</button>
             <button className="min-h-11 w-full rounded-xl bg-[#285C49] px-3 font-bold text-white">ورود خانواده</button>
           </form>
           <details className="space-y-3">
@@ -258,12 +262,14 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           </details>
           <p className="text-sm leading-7">رمز را فراموش کرده‌اید؟ برای بررسی هویت و دریافت دعوت جدید با داروخانه تماس بگیرید.</p>
         </div>
-        <p className="text-sm">داروسازان و حساب‌های قبلی با کلید عبور</p>
-        <button type="button" className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
-        <form onSubmit={register}>
-          <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className="m-2 border bg-transparent" /></label>
-          <button className={button}>ثبت کلید عبور</button>
-        </form>
+        <details className="space-y-3 rounded-xl border border-[#DCE7E1] p-3 dark:border-[#23344D]" data-testid="passkey-access">
+          <summary className="cursor-pointer min-h-11 py-2 font-bold text-sm">ورود داروساز یا حساب قبلی با کلید عبور</summary>
+          <button type="button" className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+          <form className="space-y-2" onSubmit={register}>
+            <label className="block text-sm">کد دعوت داروخانه<input dir="ltr" name="invitation" required autoComplete="off" className={inputStyle+' min-h-11'} /></label>
+            <button className={button}>ثبت کلید عبور</button>
+          </form>
+        </details>
       </> : <>
         <p>{user.label} · {family ? 'خانواده' : 'داروساز تأییدشده'}</p>
         <div className="flex flex-wrap gap-2">
