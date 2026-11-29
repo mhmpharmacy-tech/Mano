@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "release": "intake-only",
+  "topics": [
+    {
+      "legacySlug": "acetaminophen-pediatric",
+      "kind": "ingredient",
+      "ingredientIds": [
+        "acetaminophen"
+      ],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "aap_fever"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "ibuprofen-pediatric",
+      "kind": "ingredient",
+      "ingredientIds": [
+        "ibuprofen"
+      ],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "nice_ng143"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "ors-oral-rehydration",
+      "kind": "mixture",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "applied12_gastroenteritis"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "otc-cough-cold-caution",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "nice_ng143",
+        "applied12_cold"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "antibiotic-suspensions-pediatric",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "applied12_medication"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "cetirizine-antihistamine-pediatric",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "saline-nasal-drops-spray",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "nice_ng143",
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "simethicone-dimethicone-drops",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "vitamin-d3-iron-drops",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "topical-zinc-vs-steroid-cream",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_fever",
+        "aap_med_safety",
+        "applied12_diaper"
+      ],
+      "status": "unreviewed"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "acetaminophen",
+      "genericEn": "Acetaminophen",
+      "genericFa": "استامینوفن",
+      "synonyms": [
+        "Paracetamol",
+        "پاراستامول"
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "genericEn": "Ibuprofen",
+      "genericFa": "ایبوپروفن",
+      "synonyms": []
+    },
+    {
+      "id": "cetirizine-hydrochloride",
+      "genericEn": "Cetirizine hydrochloride",
+      "genericFa": "سیتریزین هیدروکلراید",
+      "synonyms": [
+        "Cetirizine HCl",
+        "سیتریزین"
+      ]
+    },
+    {
+      "id": "loratadine",
+      "genericEn": "Loratadine",
+      "genericFa": "لوراتادین",
+      "synonyms": []
+    },
+    {
+      "id": "dicyclomine-hydrochloride",
+      "genericEn": "Dicyclomine hydrochloride",
+      "genericFa": "دی‌سیکلومین هیدروکلراید",
+      "synonyms": [
+        "Dicycloverine",
+        "دی‌سیکلومین"
+      ]
+    },
+    {
+      "id": "promethazine-hydrochloride",
+      "genericEn": "Promethazine hydrochloride",
+      "genericFa": "پرومتازین هیدروکلراید",
+      "synonyms": [
+        "Promethazine HCl",
+        "پرومتازین"
+      ]
+    },
+    {
+      "id": "ondansetron",
+      "genericEn": "Ondansetron",
+      "genericFa": "اندانسترون",
+      "synonyms": [
+        "Ondansetron base equivalent"
+      ]
+    },
+    {
+      "id": "famotidine",
+      "genericEn": "Famotidine",
+      "genericFa": "فاموتیدین",
+      "synonyms": []
+    },
+    {
+      "id": "metoclopramide",
+      "genericEn": "Metoclopramide",
+      "genericFa": "متوکلوپرامید",
+      "synonyms": []
+    },
+    {
+      "id": "loperamide-hydrochloride",
+      "genericEn": "Loperamide hydrochloride",
+      "genericFa": "لوپرامید هیدروکلراید",
+      "synonyms": [
+        "Loperamide HCl",
+        "لوپرامید"
+      ]
+    }
+  ],
+  "labelExamples": [
+    {
+      "id": "us-acetaminophen-160-5",
+      "ingredientId": "acetaminophen",
+      "market": "US",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 160,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbc367cc-6c79-498e-8fca-1347e6ea1a8c",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-ibuprofen-100-5",
+      "ingredientId": "ibuprofen",
+      "market": "US",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb995c57-a2cc-4bc7-9c7d-f885c425be64",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-cetirizine-hcl-1-1",
+      "ingredientId": "cetirizine-hydrochloride",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 1,
+        "amountUnit": "mg",
+        "per": 1,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4de4f544-79cd-4a89-aafb-f2e2688b3c81",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-loratadine-5-5",
+      "ingredientId": "loratadine",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 5,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-dicyclomine-hcl-10-5",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 10,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb099db9-f635-4a64-8892-6236971dec45",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-promethazine-hcl-625-5",
+      "ingredientId": "promethazine-hydrochloride",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 6.25,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ca17cd4-460e-4d54-8c53-a58a2b80e5cb",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-ondansetron-4-5",
+      "ingredientId": "ondansetron",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 4,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2086bae8-7c3c-4663-93ac-c86407c524c2",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-famotidine-40-5-reconstituted",
+      "ingredientId": "famotidine",
+      "market": "US",
+      "route": "oral",
+      "form": "powder-for-suspension",
+      "strength": {
+        "amount": 40,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-metoclopramide-10-10",
+      "ingredientId": "metoclopramide",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 10,
+        "amountUnit": "mg",
+        "per": 10,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74358569-7a24-4a59-a7fc-500d2341d6cb",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-loperamide-hcl-1-75",
+      "ingredientId": "loperamide-hydrochloride",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 1,
+        "amountUnit": "mg",
+        "per": 7.5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f693cf6-dced-425f-b25e-37a9f8ec17d6",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    }
+  ],
+  "iranProducts": [],
+  "clinicalRules": []
+}

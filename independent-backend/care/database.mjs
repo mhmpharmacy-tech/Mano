@@ -33,9 +33,15 @@ export async function verifyDatabase(pool) {
       AND NOT has_schema_privilege(current_user,'mano_care','CREATE')
       AND NOT has_table_privilege(current_user,'mano_care.accounts','UPDATE')
       AND NOT has_table_privilege(current_user,'mano_care.sessions','SELECT')
+      AND NOT has_table_privilege(current_user,'mano_care.family_passwords','INSERT')
+      AND NOT has_table_privilege(current_user,'mano_care.family_passwords','DELETE')
+      AND NOT has_column_privilege(current_user,'mano_care.family_passwords','phone','UPDATE')
+      AND NOT has_column_privilege(current_user,'mano_care.family_passwords','account_id','UPDATE')
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='cards' AND column_name='review' AND data_type='jsonb' AND is_nullable='NO')
-      AND (SELECT count(*)=7 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-           WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements')
+      AND NOT has_table_privilege(current_user,'mano_care.administration_reports','UPDATE')
+      AND NOT has_table_privilege(current_user,'mano_care.administration_reports','DELETE')
+      AND (SELECT count(*)=8 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+           WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','administration_reports')
              AND c.relrowsecurity AND c.relowner<>r.oid) AS ok
     FROM pg_roles r CROSS JOIN pg_stat_ssl t WHERE r.rolname=current_user AND t.pid=pg_backend_pid()`);
   if (!r?.ok) throw new Error('Care database TLS, schema or runtime grants are unsuitable');

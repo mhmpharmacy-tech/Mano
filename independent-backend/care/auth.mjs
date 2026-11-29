@@ -15,7 +15,8 @@ export async function beginAuthentication(pool, site, purpose, invite, previous)
     invitation = digest(invite);
     const result = await pool.query(`SELECT a.id,a.label FROM mano_care.eligible_accounts a
       JOIN mano_care.invitations i ON i.account_id=a.id WHERE i.digest=$1 AND i.expires_at>now()
-      AND NOT EXISTS(SELECT 1 FROM mano_care.credentials k WHERE k.account_id=a.id)`, [invitation]);
+      AND NOT EXISTS(SELECT 1 FROM mano_care.credentials k WHERE k.account_id=a.id)
+      AND NOT EXISTS(SELECT 1 FROM mano_care.family_passwords p WHERE p.account_id=a.id)`, [invitation]);
     if (!(account = result.rows[0])) throw denied();
   }
   const options = account ? await generateRegistrationOptions({
@@ -49,7 +50,8 @@ export async function finishAuthentication(pool, site, purpose, flow, response, 
     await transaction(pool, async client => {
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[ceremony.account_id]);
       const result = await client.query(`DELETE FROM mano_care.invitations i USING mano_care.eligible_accounts a
-        WHERE i.digest=$1 AND i.account_id=$2 AND i.account_id=a.id AND i.expires_at>now() RETURNING i.account_id`,
+        WHERE i.digest=$1 AND i.account_id=$2 AND i.account_id=a.id AND i.expires_at>now()
+        AND NOT EXISTS(SELECT 1 FROM mano_care.family_passwords p WHERE p.account_id=a.id) RETURNING i.account_id`,
       [ceremony.invitation_digest, ceremony.account_id]);
       if (!result.rowCount) throw denied();
       await client.query('INSERT INTO mano_care.credentials(id,account_id,public_key,counter) VALUES ($1,$2,$3,$4)',
