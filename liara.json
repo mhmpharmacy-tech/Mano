@@ -12,6 +12,5 @@
       "name": "mano-backups",
       "mountTo": "/data/backups"
     }
-  ],
-  "app": "manokid"
+  ]
 }
