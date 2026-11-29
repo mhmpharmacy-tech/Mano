@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.CleanHands
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
@@ -30,7 +31,10 @@ import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -63,7 +67,6 @@ import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.SeverityAlert
-import com.example.ui.components.SupplementsHygieneRecommendedCard
 import com.example.ui.components.TopicAccentRole
 import com.example.ui.components.resolveAccentColor
 import com.example.ui.theme.ManoTheme
@@ -612,10 +615,15 @@ fun SupplementsHygieneScreen(
         }
       }
 
-      // 5B. Icon-driven Recommended Products Card + Dedicated Ask Pharmacist CTA
+      // 5B. Internal Commonly Used Child Supplements Section with "اطلاعات بیشتر" Buttons
       item {
-        SupplementsHygieneRecommendedCard(
-          onAskPharmacist = onNavigateAskPharmacist,
+        val popularSupplements =
+          remember {
+            CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES.filter { it.tab == CareGuideTab.SUPPLEMENTS }
+          }
+        CommonlyUsedSupplementsSection(
+          supplements = popularSupplements,
+          onMoreInfoClick = { guide -> selectedGuide = guide },
         )
       }
 
@@ -648,7 +656,7 @@ fun SupplementsHygieneScreen(
     }
   }
 
-  // Detail Flowchart Bottom Sheet for any tapped guide icon
+  // Detail Flowchart Bottom Sheet for any tapped guide icon or "اطلاعات بیشتر" button
   selectedGuide?.let { guide ->
     val accent = guide.accentRole.resolveAccentColor()
     ManoFlowDetailBottomSheet(
@@ -662,7 +670,7 @@ fun SupplementsHygieneScreen(
         color = manoCardSurface(),
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("supplement_guide_detail_sheet"),
       ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
@@ -745,6 +753,166 @@ fun SupplementsHygieneScreen(
         modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
       ) {
         Text("پرسش از داروساز درباره برنامه روزانه مکمل")
+      }
+    }
+  }
+}
+
+@Composable
+private fun CommonlyUsedSupplementsSection(
+  supplements: List<SupplementOrHygieneGuide>,
+  onMoreInfoClick: (SupplementOrHygieneGuide) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  if (supplements.isEmpty()) return
+  val primaryAccent = MaterialTheme.colorScheme.primary
+
+  Surface(
+    color = manoCardSurface(),
+    shape = RoundedCornerShape(20.dp),
+    border = BorderStroke(1.dp, manoBorderColor()),
+    shadowElevation = 1.dp,
+    modifier = modifier.fillMaxWidth().testTag("popular_supplements_section"),
+  ) {
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(14.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        Surface(
+          color = primaryAccent.copy(alpha = 0.12f),
+          shape = RoundedCornerShape(12.dp),
+          modifier = Modifier.size(38.dp),
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = Icons.Rounded.HealthAndSafety,
+              contentDescription = null,
+              tint = primaryAccent,
+              modifier = Modifier.size(20.dp),
+            )
+          }
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(
+            text = "مکمل‌های پرمصرف کودک",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+          Text(
+            text = "مرور سریع مکمل‌های رایج سنی با راهنمای مصرف و احتیاط‌ها",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
+      }
+
+      HorizontalDivider(color = manoBorderColor())
+
+      supplements.forEachIndexed { index, supplement ->
+        val accent = supplement.accentRole.resolveAccentColor()
+        Row(
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .padding(vertical = 4.dp)
+              .testTag("popular_supplement_item_${supplement.id}"),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          Surface(
+            color = accent.copy(alpha = 0.14f),
+            shape = RoundedCornerShape(12.dp),
+            border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
+            modifier = Modifier.size(40.dp),
+          ) {
+            Box(contentAlignment = Alignment.Center) {
+              Icon(
+                imageVector = supplement.icon,
+                contentDescription = null,
+                tint = accent,
+                modifier = Modifier.size(20.dp),
+              )
+            }
+          }
+
+          Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+          ) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              Text(
+                text = supplement.shortTitleFa,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+              )
+              Surface(
+                color = accent.copy(alpha = 0.12f),
+                shape = RoundedCornerShape(8.dp),
+              ) {
+                Text(
+                  text = supplement.ageLabelFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.SemiBold,
+                  color = accent,
+                  modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                  maxLines = 1,
+                )
+              }
+            }
+            Text(
+              text = supplement.subtitleFa,
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+
+          FilledTonalButton(
+            onClick = { onMoreInfoClick(supplement) },
+            shape = RoundedCornerShape(12.dp),
+            colors =
+              ButtonDefaults.filledTonalButtonColors(
+                containerColor = accent.copy(alpha = 0.14f),
+                contentColor = accent,
+              ),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+            modifier =
+              Modifier
+                .minimumInteractiveComponentSize()
+                .testTag("popular_supplement_more_btn_${supplement.id}"),
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.Info,
+              contentDescription = null,
+              modifier = Modifier.size(15.dp),
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+              text = "اطلاعات بیشتر",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.Bold,
+              maxLines = 1,
+            )
+          }
+        }
+
+        if (index < supplements.lastIndex) {
+          HorizontalDivider(color = manoBorderColor().copy(alpha = 0.7f))
+        }
       }
     }
   }

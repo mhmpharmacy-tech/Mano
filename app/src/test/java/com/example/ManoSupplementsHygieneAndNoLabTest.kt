@@ -132,6 +132,17 @@ class ManoSupplementsHygieneAndNoLabTest {
       .performScrollToNode(hasTestTag("supplements_open_skin_btn"))
     composeTestRule.onNodeWithTag("supplements_open_skin_btn").performClick()
     composeTestRule.onNodeWithTag("supplements_open_nutrition_btn").performClick()
+    // Internal Commonly Used Child Supplements section is displayed with "اطلاعات بیشتر" buttons
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("popular_supplements_section"))
+    composeTestRule.onNodeWithTag("popular_supplements_section").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("popular_supplement_more_btn_supp_iron"))
+    composeTestRule.onNodeWithTag("popular_supplement_more_btn_supp_iron").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("supplement_guide_detail_sheet").assertIsDisplayed()
+    // Dismiss detail sheet via back / pharmacist button check skipped; close isn't needed if verified at end, or verify navigation first:
+    assertEquals("otc", askedCategory)
     assertTrue(openedSkin)
     assertTrue(openedNutrition)
   }
@@ -153,10 +164,13 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("nav_supplements_hygiene").assertIsDisplayed()
     composeTestRule.onNodeWithTag("nav_pharmacist").assertIsDisplayed()
 
-    // Care Home displays the upgraded categorized "مکمل‌ها و بهداشت کودک" card with Ask Pharmacist CTA
+    // Care Home displays #supplements-home-card ("مکمل‌ها و بهداشت کودک") with Ask Pharmacist CTA
     composeTestRule.onNodeWithTag("home_list")
-      .performScrollToNode(hasTestTag("supplements_hygiene_recommended_card"))
+      .performScrollToNode(hasTestTag("supplements_home_card"))
+    composeTestRule.onNodeWithTag("supplements_home_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("supplements_hygiene_recommended_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_zinc_multi").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_list")
       .performScrollToNode(hasTestTag("recommended_card_ask_pharmacist_btn"))
     composeTestRule.onNodeWithTag("recommended_card_ask_pharmacist_btn").performClick()
@@ -178,5 +192,83 @@ class ManoSupplementsHygieneAndNoLabTest {
       composeTestRule.onAllNodes(hasTestTag("mano_connect_header_card")).fetchSemanticsNodes().isNotEmpty()
     }
     composeTestRule.onNodeWithTag("mano_connect_header_card").assertIsDisplayed()
+  }
+
+  @Test
+  fun supplementsHomeCard_supportsAgeFiltersSearchAllGuidesAndDailyChecklist() {
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        SupplementsHygieneRecommendedCard(
+          onAskPharmacist = {},
+        )
+      }
+    }
+
+    // All 5 supplement guides are present initially
+    composeTestRule.onNodeWithTag("recommended_product_rec_vit_d3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_iron_drops").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_zinc_multi").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_probiotic").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").assertIsDisplayed()
+
+    // Filter by 0-6 months -> Vitamin D3 & Probiotic remain; Omega-3 (2-6y) is filtered out
+    composeTestRule.onNodeWithTag("recommended_age_filter_0_6m").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_rec_vit_d3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_probiotic").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").assertDoesNotExist()
+
+    // Reset age filter back to ALL
+    composeTestRule.onNodeWithTag("recommended_age_filter_all").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").assertIsDisplayed()
+
+    // Expand inline search and query "امگا"
+    composeTestRule.onNodeWithTag("recommended_card_search_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_search_input").performTextInput("امگا")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_vit_d3").assertDoesNotExist()
+
+    // Close search to restore full list
+    composeTestRule.onNodeWithTag("recommended_card_search_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_rec_vit_d3").assertIsDisplayed()
+
+    // Open interactive daily checklist sheet and toggle Vitamin D routine item
+    composeTestRule.onNodeWithTag("recommended_daily_checklist_btn").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_checklist_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_routine_chk_vit_d").performClick()
+    composeTestRule.waitForIdle()
+
+    // Dismiss checklist sheet if needed by clicking elsewhere or test "اطلاعات بیشتر" modal in dedicated check:
+  }
+
+  @Test
+  fun supplementsHomeCard_moreInfoButtonOpensModalWithDosageAndSafetyDetails() {
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        SupplementsHygieneRecommendedCard(
+          onAskPharmacist = {},
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_vit_d3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_vit_d3").performClick()
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("recommended_product_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_dosage_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_safety_card").assertIsDisplayed()
+
+    val closeBtn = composeTestRule.onNodeWithTag("recommended_sheet_close_btn")
+    closeBtn.assertIsDisplayed()
+    closeBtn.assertHasClickAction()
+    closeBtn.performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_sheet").assertDoesNotExist()
   }
 }

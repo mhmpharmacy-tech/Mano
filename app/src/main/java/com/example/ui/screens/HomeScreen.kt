@@ -348,6 +348,7 @@ fun HomeScreen(
       onSyrupScanner = onNavigateSyrupScanner,
       onVaccines = onNavigateVaccines,
       onGrowth = onNavigateGrowth,
+      onSkin = onNavigateSkin,
       onNutrition = onNavigateNutrition,
       onFeverCalculator = onNavigateFeverCalculator,
       onOpenGlobalSearch = onOpenGlobalSearch,

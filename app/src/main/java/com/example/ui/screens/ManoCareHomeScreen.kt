@@ -319,6 +319,7 @@ fun ManoCareHomeScreen(
   onSyrupScanner: () -> Unit,
   onVaccines: () -> Unit,
   onGrowth: () -> Unit,
+  onSkin: () -> Unit = {},
   onNutrition: () -> Unit,
   onFeverCalculator: () -> Unit,
   onOpenGlobalSearch: () -> Unit,
@@ -666,11 +667,21 @@ fun ManoCareHomeScreen(
     }
 
     item {
-      SupplementsHygieneRecommendedCard(
-        onAskPharmacist = onAskPharmacistCategory,
-        onOpenAllGuides = onOpenSupplementsHygiene,
-        modifier = Modifier.fillMaxWidth().widthIn(max = 680.dp),
-      )
+      Box(
+        modifier =
+          Modifier
+            .fillMaxWidth()
+            .widthIn(max = 680.dp)
+            .testTag("supplements_home_card"),
+      ) {
+        SupplementsHygieneRecommendedCard(
+          onAskPharmacist = onAskPharmacistCategory,
+          onOpenAllGuides = onOpenSupplementsHygiene,
+          onNavigateSkinCare = onSkin,
+          onNavigateNutrition = onNutrition,
+          modifier = Modifier.fillMaxWidth(),
+        )
+      }
     }
 
     item {
