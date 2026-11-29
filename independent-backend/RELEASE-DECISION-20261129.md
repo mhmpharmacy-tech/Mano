@@ -1,0 +1,23 @@
+# MANO Kid — release decision, 2026-11-29
+**Internal review only. NO MERGE / NO DEPLOY / NO REAL PATIENT DATA.**
+
+## Evidence, not assumptions
+- Operator console evidence: dedicated persistent disk mounted, synthetic v1 encrypted data snapshot authenticated, 7 tables and 21 rows rehearsed in separate empty target; rehearsal reported pass, persisted false, authRestored false. This is not a full database backup or a recovery exercise for the private care schema.
+- Deployed configuration branch is separate from the independent integration branch. Do not replace the active application with the integration branch.
+- Integration baseline 76320839: PostgreSQL and web validation succeeded (46249489057, 46249489053); Kotlin failed on Maven HTTP 429 (46249489008); APK workflow failed with no jobs (46249484689), and its emulator shell block was malformed. New revisions require fresh evidence.
+- No verified Liara PostgreSQL TLS, off-host recovery copy, real-device test, or clinical approval has been established by this change.
+
+## Stop/go gates (all mandatory for patient use)
+| Gate | Evidence required |
+|---|---|
+| Transport | Provider-supported private PostgreSQL verify-full, correct hostname/CA; reject wrong CA; no private-test with patient data. Rotate exposed credentials. |
+| Recovery | Full care database backup including schema, roles/grants and sequence state; independent encrypted retention; approved RPO/RTO, successful timed restore; invalidate restored authentication state. |
+| Identity | Invitation delivery, verified pharmacist assignment, recovery and revocation, abuse controls beyond process-local limits. No root credentials in app runtime. |
+| Authorization | Negative tests for two families and two pharmacies, concurrent withdrawal vs issuance, replay, and stale account context; no cross-account visibility. |
+| Clinical safety | Pharmacist review before issue; medication, strength, dose units, age/weight and source verification; versioned corrections and withdrawal notifications; urgent symptom routing. No autonomous prescribing. |
+| UX | Real device end-to-end: child record, pharmacy request with consent, issued card, continue care, messages, logout; offline must not falsely report successful saves. |
+| Data lifecycle | Approved retention, deletion/export, access audit, incident response, privacy/legal review. |
+| Release | Exact candidate commit CI, approved private environment, no public ingress, rollback drill and human approval. Firebase remains untouched. |
+
+## Scope of this change
+Repair APK workflow without weakening checks. Bound private passkey auth attempts per peer and globally before JSON parsing; add expiry/capacity tests. In-memory limits reset on restart and are shared by users behind a proxy; production needs reviewed distributed and account-aware enforcement. No claim of release readiness.
