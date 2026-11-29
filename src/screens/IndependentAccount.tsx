@@ -38,6 +38,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const current = useRef('');
   const revision = useRef(0);
   const pending = useRef(false);
+  const refreshSequence = useRef(0);
   const attempts = useRef(new WeakMap<HTMLFormElement, { signature: string; id: string }>());
 
   function clear() {
@@ -47,11 +48,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     setData(null);
   }
 
-  async function api<T>(path: string, body?: object, context = current.current): Promise<T> {
+  async function api<T>(path: string, body?: object, context = current.current, signal?: AbortSignal): Promise<T> {
     const response = await fetch('/api/care/' + path, {
       method: body ? 'POST' : 'GET', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
       headers: { 'x-mano-care': '1', 'x-mano-context': context, ...(body ? { 'content-type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
+      body: body ? JSON.stringify(body) : undefined, signal,
     });
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
@@ -66,11 +67,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   async function refresh() {
     const ctx = current.current;
     const version = revision.current;
+    const sequence = ++refreshSequence.current;
     try {
-      const rows = await api<Workspace>('workspace', undefined, ctx);
-      if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current) setData(rows);
+      const rows = await api<Workspace>('workspace', undefined, ctx, AbortSignal.timeout(10000));
+      if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current && sequence === refreshSequence.current) setData(rows);
     } catch (error) {
-      if (active.current && ctx === current.current && version === revision.current) {
+      if (active.current && ctx === current.current && version === revision.current && sequence === refreshSequence.current) {
         setData(null);
         setNotice('وضعیت به‌روز کارت‌ها تأیید نشد. برای مشاهده دستور معتبر دوباره متصل شوید.');
       }
@@ -100,7 +102,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       if (document.visibilityState === 'visible' && current.current && !pending.current) void refresh().catch(() => {});
     }, 30000);
     const offline = () => { revision.current++; setData(null); setNotice('اتصال قطع است؛ اعتبار کارت مراقبت قابل بررسی نیست.'); };
+    const online = () => { if (document.visibilityState === 'visible' && current.current) void refresh().catch(() => {}); };
     window.addEventListener('offline', offline);
+    window.addEventListener('online', online);
     return () => {
       active.current = false;
       current.current = '';
@@ -108,6 +112,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       document.removeEventListener('visibilitychange', check);
       window.clearInterval(interval);
       window.removeEventListener('offline', offline);
+      window.removeEventListener('online', online);
     };
     // Requests validate account context on both the client and server.
     // eslint-disable-next-line react-hooks/exhaustive-deps
