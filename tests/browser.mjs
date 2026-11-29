@@ -693,9 +693,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       const element = document.activeElement;
       const rect = element.getBoundingClientRect();
       const nav = document.querySelector('nav[aria-label="ناوبری موبایل"]');
-      return { inMain: Boolean(element.closest('main')), top: rect.top, bottom: rect.bottom, headerBottom: document.querySelector('header').getBoundingClientRect().bottom, navTop: nav.getBoundingClientRect().top };
+      return { inMain: Boolean(element.closest('main')), tag: element.tagName, testId: element.getAttribute('data-testid'), top: rect.top, bottom: rect.bottom, headerBottom: document.querySelector('header').getBoundingClientRect().bottom, navTop: nav.getBoundingClientRect().top };
     });
-    if (focused.inMain) assert.ok(focused.top >= focused.headerBottom - 1 && focused.bottom <= focused.navTop + 1, "Keyboard focus must remain visible between the sticky header and fixed bottom navigation");
+    if (focused.inMain) assert.ok(focused.top >= focused.headerBottom - 1 && focused.bottom <= focused.navTop + 1, `Keyboard focus must remain visible between the sticky header and fixed bottom navigation (stop ${stop}: ${JSON.stringify(focused)})`);
   }
   await page.screenshot({ path: "web-artifacts/react-home-font-200.png", fullPage: true });
   await context.close();
