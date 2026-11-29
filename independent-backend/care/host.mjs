@@ -70,7 +70,7 @@ export function careApp(pool, site, dist) {
       if(req.path==='/children') await addChild(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement|administration)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);
       }

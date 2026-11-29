@@ -108,6 +108,36 @@ try{
   await refresh(cards);
   await familyGuide.getByTestId('family-instructions').waitFor();
   assert.equal(await familyGuide.getByTestId('family-instructions').textContent(),'نمونه instructions');
+  const reports=cards.getByTestId('private-administration-reports');
+  await reports.getByTestId('latest-administration').getByText('هنوز گزارشی برای این کارت ثبت نشده است.',{exact:true}).waitFor();
+  await reports.getByText('ثبت گزارشی از مصرف انجام‌شده',{exact:true}).click();
+  await reports.getByLabel('مصرف انجام شده و این ثبت مربوط به همین کارت است.').check();
+  await reports.getByRole('button',{name:'ثبت گزارش مصرف انجام‌شده'}).click();
+  await reports.getByTestId('latest-administration').getByText('خانواده مصرف را گزارش کرده است',{exact:true}).waitFor();
+  const reportCase=(await admin.query('SELECT case_id FROM mano_care.cards')).rows[0].case_id;
+  const initial=(await admin.query('SELECT id FROM mano_care.administration_reports WHERE case_id=$1',[reportCase])).rows[0].id;
+  const reportRequest=async(page,caseId,bodies)=>page.evaluate(async({caseId,bodies})=>{
+    const headers={'x-mano-care':'1'};
+    const a=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return Promise.all(bodies.map(body=>fetch('/api/care/cases/'+caseId+'/administration',{
+      method:'POST',headers:{...headers,'x-mano-context':a.context,'content-type':'application/json'},body:JSON.stringify(body)
+    }).then(r=>r.status)));
+  },{caseId,bodies});
+  const candidates=['c1111111-1111-4111-8111-111111111111','c2222222-2222-4222-8222-222222222222'].map(id=>({id,previousId:initial,kind:'reported',confirmed:true}));
+  assert.deepEqual(await reportRequest(s,reportCase,[candidates[0]]),[403]);
+  const statuses=await reportRequest(f,reportCase,candidates);
+  assert.deepEqual([...statuses].sort(),[200,409]);
+  const winner=candidates[statuses.indexOf(200)];
+  assert.deepEqual(await reportRequest(f,reportCase,[winner]),[200]);
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.administration_reports')).rows[0].n,2);
+  await refresh(cards);
+  await reports.getByText('آخرین ثبت اشتباه بود',{exact:true}).click();
+  await reports.getByLabel('فقط ثبت گزارش قبلی را اصلاح می‌کنم.').check();
+  await reports.getByRole('button',{name:'ثبت اصلاح گزارش'}).click();
+  await reports.getByTestId('latest-administration').getByText('آخرین گزارش با ثبت اصلاحی مشخص شده است',{exact:true}).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.administration_reports')).rows[0].n,3);
+  await refresh(desk);
+  await desk.getByTestId('private-administration-reports').getByTestId('latest-administration').getByText('آخرین گزارش با ثبت اصلاحی مشخص شده است',{exact:true}).waitFor();
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
@@ -133,6 +163,9 @@ try{
   await cards.getByTestId('family-case-status').getByText('کارت قبلی لغو شده است',{exact:true}).waitFor();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
   await familyGuide.waitFor({state:'hidden'});
+  await reports.getByText('سابقه قبلی؛ ثبت جدید در این کارت فعال نیست.',{exact:true}).waitFor();
+  assert.equal(await reports.getByRole('button',{name:'ثبت گزارش مصرف انجام‌شده'}).count(),0);
+  assert.deepEqual(await reportRequest(f,reportCase,[{id:'c3333333-3333-4333-8333-333333333333',previousId:null,kind:'reported',confirmed:true}]),[409]);
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});

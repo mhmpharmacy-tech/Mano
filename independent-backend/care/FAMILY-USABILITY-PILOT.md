@@ -21,3 +21,6 @@ Capture only participant code, device class, task, first-attempt success, elapse
 
 ## Handoff
 Pharmacist verifies synthetic fixture and wording; product lead records friction; engineering fixes high-risk issues; independent reviewer checks revised test results. Preserve established MANO visual identity and exact pharmacist-entered content. Do not use human testing as approval for unsourced dosing rules, production migration or public rollout.
+
+## Additional medication-report scenarios (not yet performed)
+Test a caregiver finding the latest report and correctly explaining that no report does not prove that medicine was not given. Test stale history on two authorized sessions, loss of connection during submit, and correction of an erroneous last report. The participant must not infer a next dose, repeat administration because a report failed, or treat correction as a reversal of actual administration. Use fictional, single-medication cards only. Independent parent accounts and verified medicine identity are future work; do not ask caregivers to share passkeys. Zero such critical misunderstandings is a proposed formative gate, not a measured outcome.

@@ -212,4 +212,31 @@ CREATE POLICY replacement_create ON case_replacements FOR INSERT WITH CHECK (
 REVOKE ALL ON case_replacements FROM PUBLIC;
 GRANT SELECT ON case_replacements TO mano_care_app;
 GRANT INSERT(previous_case_id,next_case_id) ON case_replacements TO mano_care_app;
+-- Append-only family reports: server receipt time, not verified administration time.
+-- A per-case predecessor chain prevents stale concurrent writes, including two first reports.
+CREATE TABLE administration_reports (
+  id uuid PRIMARY KEY, case_id uuid NOT NULL REFERENCES cards(case_id),
+  family_id uuid NOT NULL REFERENCES accounts,
+  event_seq bigint GENERATED ALWAYS AS IDENTITY UNIQUE,
+  previous_id uuid, kind text NOT NULL CHECK(kind IN ('reported','correction')),
+  recorded_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE(case_id,id), UNIQUE NULLS NOT DISTINCT(case_id,previous_id),
+  FOREIGN KEY(case_id,previous_id) REFERENCES administration_reports(case_id,id),
+  CHECK(previous_id IS NULL OR previous_id<>id),
+  CHECK(kind<>'correction' OR previous_id IS NOT NULL)
+);
+CREATE INDEX ON administration_reports(case_id,event_seq DESC);
+ALTER TABLE administration_reports ENABLE ROW LEVEL SECURITY;
+CREATE POLICY administration_read ON administration_reports FOR SELECT USING (
+  EXISTS(SELECT 1 FROM cases c WHERE c.id=administration_reports.case_id)
+);
+CREATE POLICY administration_create ON administration_reports FOR INSERT WITH CHECK (
+  family_id IN (SELECT id FROM actor() WHERE role='family')
+  AND EXISTS(SELECT 1 FROM cases c WHERE c.id=administration_reports.case_id
+    AND c.family_id=administration_reports.family_id AND c.withdrawn_at IS NULL)
+  AND NOT EXISTS(SELECT 1 FROM card_recalls r WHERE r.case_id=administration_reports.case_id)
+);
+REVOKE ALL ON administration_reports FROM PUBLIC;
+GRANT SELECT ON administration_reports TO mano_care_app;
+GRANT INSERT(id,case_id,family_id,previous_id,kind) ON administration_reports TO mano_care_app;
 COMMIT;

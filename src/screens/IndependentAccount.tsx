@@ -5,6 +5,8 @@ import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { PrivateFamilyCareCard } from '../components/PrivateFamilyCareCard.tsx';
+import { PrivateAdministrationReports } from '../components/PrivateAdministrationReports.tsx';
+import type { AdministrationReport } from '../components/PrivateAdministrationReports.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number };
@@ -12,6 +14,7 @@ type Card = { medicine: string; strength: string; instructions: string; followUp
 type Row = {
   id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
+  administrationReports: AdministrationReport[];
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
 type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
@@ -65,6 +68,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       if (response.status === 401) throw Error('ورود یا دعوت‌نامه معتبر لازم است.');
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
       if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
+      if (error.code === 'REPORT_CHANGED') throw Error('سابقه ثبت تغییر کرده است. ابتدا به‌روزرسانی کنید و با مراقب دیگر هماهنگ شوید؛ دوباره مصرف نکنید صرفاً به دلیل خطای ثبت.');
+      if (error.code === 'CARD_UNAVAILABLE') throw Error('این کارت برای ثبت جدید در دسترس نیست. وضعیت کارت را به‌روزرسانی کنید.');
       if (error.code === 'REVIEW_INCOMPLETE') throw Error('بازبینی داروساز یا ثبت مرجع کامل نیست.');
       throw Error('درخواست تأیید نشد. وضعیت پرونده و اتصال را بررسی کنید.');
     }
@@ -179,7 +184,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource']) delete body[k];
     }
-    if (path === 'children' || path === 'cases' || (path.endsWith('/message') || path.endsWith('/replacement'))) {
+    if (path.endsWith('/administration') && body.previousId === '') body.previousId = null;
+    if (path === 'children' || path === 'cases' || path.endsWith('/message') || path.endsWith('/replacement') || path.endsWith('/administration')) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
       if (attempt?.signature !== signature) {
@@ -189,7 +195,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.id = attempt.id;
     }
     void run(async () => {
-      await api(path, body, context);
+      try {
+        await api(path, body, context);
+      } catch (error) {
+        if (path.endsWith('/administration') && active.current && current.current === context) {
+          // Unknown outcome (e.g. lost response) is not permission to administer or submit again.
+          // Refresh canonical state before another intentional action.
+          try { await refresh(); } catch { /* refresh already hid stale data */ }
+          throw Error('ثبت جدید تأیید نشد. آخرین گزارش را بررسی کنید و با مراقب دیگر هماهنگ شوید. خطای ثبت به معنی نیاز به مصرف دوباره نیست.');
+        }
+        throw error;
+      }
       if (!active.current || current.current !== context) return;
       form.reset();
       attempts.current.delete(form);
@@ -301,6 +317,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button className={button}>ابطال کارت مراقبت</button>
               </form>
             </details>}
+            {(c.card || c.recall) && <PrivateAdministrationReports
+              key={c.id+':'+(c.administrationReports[0]?.id??'empty')+':'+String(c.withdrawn)+':'+String(!!c.recall)}
+              reports={c.administrationReports} historical={!c.card || c.withdrawn}
+              onSubmit={family && c.card && !c.withdrawn ? e=>send(e,'cases/'+c.id+'/administration'):undefined}/>}
             {c.recall && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
             {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
