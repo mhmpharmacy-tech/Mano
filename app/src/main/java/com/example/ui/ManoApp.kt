@@ -1703,8 +1703,8 @@ fun ManoApp(
                   childProfile = effectiveChildProfile,
                   childBirthDateEpochMs = resolvedChildBirthDateEpochMs,
                   timelineSnapshot = timelineSnapshot,
-                  prefillFormulationId = args.prefillFormulationId,
-                  prefillScannedDrugFa = args.prefillScannedDrugFa,
+                  prefillFormulationId = args.prefillFormulationId.orEmpty(),
+                  prefillScannedDrugFa = args.prefillScannedDrugFa.orEmpty(),
                   onLogDose = { slug, nameFa, formFa, volumeMl, timeLabel, noteFa, onDone ->
                     val activeCloudVm = cloudVm
                     if (currentUser != null && activeCloudVm != null) {

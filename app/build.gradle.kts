@@ -13,12 +13,22 @@ android {
         applicationId = "com.aistudio.manokids.rnkvpx"
         minSdk = 26
         targetSdk = 36
+        buildConfigField("String", "CARE_ORIGIN", "\"\"")
         versionCode = 17
         versionName = "17.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        create("internalReview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".review"
+            versionNameSuffix = "-review"
+            val careOrigin = providers.gradleProperty("manoCareOrigin").orNull.orEmpty()
+            require(careOrigin.isEmpty() || Regex("https://[a-zA-Z0-9.-]+(:[0-9]{1,5})?").matches(careOrigin))
+            buildConfigField("String", "CARE_ORIGIN", "\"$careOrigin\"")
+            matchingFallbacks += listOf("debug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -65,7 +75,7 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.functions)
     implementation(libs.firebase.appcheck.debug)
-    implementation(libs.firebase.appcheck.recaptcha)
+    implementation(libs.firebase.appcheck.playintegrity)
 
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)

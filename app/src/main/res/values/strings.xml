@@ -9,4 +9,15 @@
     <string name="mano_squad_section_badge">تیم همراه مانو</string>
     <string name="mano_squad_section_title">همکاران تخصصی سلامت کودک</string>
     <string name="mano_squad_section_subtitle">هر بخش از مراقبت کودک یک دستیار متمرکز، شفاف و قابل اتکا دارد</string>
+    <string name="vaccines_screen_title">برنامه واکسیناسیون کودک</string>
+    <string name="vaccines_reminder_channel_name">یادآوری واکسیناسیون کودک</string>
+    <string name="vaccines_reminder_channel_desc">اعلان یادآوری پیش از موعد نوبت واکسن کودک</string>
+    <string name="syrup_scanner_title">اسکنر هوشمند شربت و قطره</string>
+    <string name="syrup_scanner_subtitle">تشخیص غلظت بطری (mg/mL) با تصویرخوان هوشمند و تنظیم خودکار سرنگ سه‌بعدی پس از تایید والد</string>
+    <string name="syrup_scanner_badge">جدید • اسکن دوربین</string>
+    <string name="treatment_plan_reminder_channel_name">یادآوری برنامه درمانی کودک</string>
+    <string name="treatment_plan_reminder_channel_desc">اعلان یادآوری هوشمند نوبت داروهای نسخه کودک در مانو کید</string>
+    <string name="widget_fever_timeline_title">خط زمانی تب و داروی مانو</string>
+    <string name="widget_fever_timeline_desc">نمایش آخرین دمای ثبت‌شده، نوبت دارو و فاصله ایمن روی صفحه اصلی</string>
+    <string name="widget_open_timeline_action">ثبت دما / دارو</string>
 </resources>

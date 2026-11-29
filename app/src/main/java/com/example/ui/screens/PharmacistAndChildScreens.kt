@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.privateCareLink
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -562,6 +565,7 @@ fun AskPharmacistScreen(
       contentPadding = ManoTheme.spacing.screenContentPadding,
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap),
     ) {
+      privateCareLink(PrivateCareDestination.DESK)
       item {
         ManoCarePageIntro(
           titleFa = "پرسش دارویی و داروساز",
@@ -777,6 +781,7 @@ fun MyChildScreen(
       contentPadding = ManoTheme.spacing.screenContentPadding,
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap),
     ) {
+      privateCareLink(PrivateCareDestination.PROFILE)
       item {
         ManoCarePageIntro(
           titleFa = "پرونده کودک",

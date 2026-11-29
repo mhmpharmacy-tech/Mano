@@ -1,3 +1,4 @@
+import { PrivateCarePanel } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
   ArrowRight,
@@ -21,11 +22,13 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { LocalBackupPanel } from '../components/LocalBackupPanel.tsx';
 import { OnlineAccountPanel } from '../components/OnlineAccountPanel.tsx';
 
+
 export const MyChildScreen: React.FC = () => {
   const {
     childProfile,
     vaccineBirthDateEpochMs,
     updateChildProfile,
+    persistenceIssue,
     savedVisitDrafts,
     deleteVisitDraft,
     nutritionPlans,
@@ -83,6 +86,9 @@ export const MyChildScreen: React.FC = () => {
     });
     if (draftAge.source === 'birth-date') setAgeMonthsStr('');
     setClearBirthDate(false);
+    if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'care-card') {
+      navigate({ name: 'care-cards' });
+    }
   };
 
   return (
@@ -93,7 +99,7 @@ export const MyChildScreen: React.FC = () => {
             پرونده سلامت کودک و آرشیو ذخیره‌شده
           </h1>
           <p className="mt-1 text-xs text-[#546963] dark:text-[#9EB3C4]">
-            تنها مشخصات واقعی کودک را ثبت کنید؛ اطلاعات دقیق سن، وزن و حساسیت برای ایمنی تمام محاسبات استفاده می‌شوند.
+            در این پیش‌نمایش، مسیر مراقبت را با مشخصات یک کودک فرضی امتحان کنید.
           </p>
         </div>
         <button
@@ -112,6 +118,7 @@ export const MyChildScreen: React.FC = () => {
         title="سوابق و پیش‌نویس‌ها در مرورگر همین دستگاه ذخیره می‌شوند"
         body="این پرونده مستقل از حساب آنلاین است. ورود یا خروج از حساب، این ثبت‌ها را به سرور منتقل یا از دستگاه پاک نمی‌کند. در دستگاه مشترک، از اطلاعات واقعی بیمار استفاده نکنید. ارسال آنلاین فقط از فرم جداگانه و با رضایت شما انجام می‌شود؛ پاسخ هوش مصنوعی در این نسخه فعال نیست."
       />
+      <PrivateCarePanel surface="profile" />
       <OnlineAccountPanel />
       {(currentAge.status === 'conflict' || currentAge.status === 'invalid') && !clearBirthDate ? (
         <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={currentAge.messageFa ?? ''} testId="age-profile-conflict" />
@@ -244,6 +251,10 @@ export const MyChildScreen: React.FC = () => {
         >
           <Save className="h-4 w-4" />
           <span>ذخیره مشخصات کودک</span>
+        </button>
+        <button type="submit" value="care-card" disabled={!!persistenceIssue}
+          className="mx-2 min-h-[44px] rounded-xl border border-[#DCE7E1] px-4 text-xs font-bold dark:border-[#23344D]">
+          ذخیره و ساخت کارت مراقبت
         </button>
       </form>
 
