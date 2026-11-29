@@ -20,9 +20,9 @@ export function validateIntake(d){
     x.ingredientIds.every(y=>known.has(y))&&strings(x.legacySourceIds)&&x.legacySourceIds.length>0&&
     (x.kind==='ingredient'?x.ingredientIds.length===1:x.ingredientIds.length===0))||!unique(d.topics,'legacySlug'))fail();
   if(!d.labelExamples.every(x=>exact(x,['id','ingredientId','market','route','form','strength','evidence','status'])&&
-    id(x.id)&&known.has(x.ingredientId)&&x.market==='US'&&x.route==='oral'&&['suspension','solution'].includes(x.form)&&
+    id(x.id)&&known.has(x.ingredientId)&&x.market==='US'&&x.route==='oral'&&['suspension','solution','powder-for-suspension'].includes(x.form)&&
     x.status==='external-reference-only'&&exact(x.strength,['amount','amountUnit','per','perUnit'])&&
-    positiveLabelAmount(x.strength.amount)&&Number.isSafeInteger(x.strength.per)&&x.strength.per>0&&
+    positiveLabelAmount(x.strength.amount)&&positiveLabelAmount(x.strength.per)&&
     x.strength.amountUnit==='mg'&&x.strength.perUnit==='mL'&&exact(x.evidence,['kind','url','checkedOn'])&&
     x.evidence.kind==='label'&&typeof x.evidence.url==='string'&&
     /^https:\/\/dailymed\.nlm\.nih\.gov\/dailymed\/drugInfo\.cfm\?setid=[a-f0-9-]{36}$/.test(x.evidence.url)&&

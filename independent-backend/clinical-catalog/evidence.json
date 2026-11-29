@@ -89,6 +89,50 @@
       "labelId": "us-promethazine-hcl-625-5",
       "ingredientId": "promethazine-hydrochloride",
       "market": "US"
+    },
+    {
+      "id": "label-ondansetron-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2086bae8-7c3c-4663-93ac-c86407c524c2",
+      "updatedOn": "2026-01-02",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-ondansetron-4-5",
+      "ingredientId": "ondansetron",
+      "market": "US"
+    },
+    {
+      "id": "label-famotidine-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
+      "updatedOn": "2026-06-24",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-famotidine-40-5-reconstituted",
+      "ingredientId": "famotidine",
+      "market": "US"
+    },
+    {
+      "id": "label-metoclopramide-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74358569-7a24-4a59-a7fc-500d2341d6cb",
+      "updatedOn": "2024-05-28",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-metoclopramide-10-10",
+      "ingredientId": "metoclopramide",
+      "market": "US"
+    },
+    {
+      "id": "label-loperamide-hydrochloride-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f693cf6-dced-425f-b25e-37a9f8ec17d6",
+      "updatedOn": "2026-04-06",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-loperamide-hcl-1-75",
+      "ingredientId": "loperamide-hydrochloride",
+      "market": "US"
     }
   ],
   "entries": [
@@ -529,6 +573,206 @@
       "category": "renal-hepatic",
       "locator": "Precautions / General",
       "summaryFa": "در اختلال کبدی احتیاط لازم است؛ تعدیل عددی دوز در این رکورد ثبت نشده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-indication",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "indication",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "اندیکاسیون‌های برچسب خوراکی برای تهوع و استفراغ ناشی از درمان سرطان یا جراحی است؛ مصرف برای گاستروانتریت به بررسی جداگانه نیاز دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-qt",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "precaution",
+      "locator": "5.2 QT Prolongation",
+      "summaryFa": "خطر طولانی شدن QT و آریتمی؛ در سندرم مادرزادی QT طولانی اجتناب شود و در عوامل خطر نیاز به ارزیابی ECG وجود دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-apomorphine",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "contraindication",
+      "locator": "4 Contraindications",
+      "summaryFa": "مصرف هم‌زمان آپومورفین منع مصرف دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-serotonin",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "interaction",
+      "locator": "5.3 Serotonin Syndrome",
+      "summaryFa": "همراهی داروهای سروتونرژیک می‌تواند خطر سندرم سروتونین را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-hepatic",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "renal-hepatic",
+      "locator": "2.2 Dosage in Hepatic Impairment",
+      "summaryFa": "اختلال شدید کبدی به محدودیت دوز نیاز دارد؛ عدد دوز در این رکورد وارد نشده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-basis",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "administration",
+      "locator": "16 How Supplied",
+      "summaryFa": "قدرت برچسب معادل ۴ میلی‌گرم اندانسترون در ۵ میلی‌لیتر است، نه جرم نمک هیدروکلراید دی‌هیدرات.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-class",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "class",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "آنتاگونیست گیرنده هیستامین H2.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-indication",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "indication",
+      "locator": "2.2 Recommended Dosage in Pediatric Patients",
+      "summaryFa": "اندیکاسیون و گروه سنی در جدول اطفال متفاوت‌اند؛ دستور یک گروه سنی برای گروه دیگر قابل تعمیم نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-renal",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "renal-hepatic",
+      "locator": "2.3 Recommended Dosage in Adults with Renal Impairment",
+      "summaryFa": "در کودکان دچار اختلال کلیوی دوز ایمن و مؤثر اثبات نشده است؛ جدول تعدیل بزرگسالان نباید خودکار استفاده شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-prepare",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "administration",
+      "locator": "2.2; Dosage Forms and Strengths",
+      "summaryFa": "غلظت ۴۰ میلی‌گرم در ۵ میلی‌لیتر فقط مربوط به سوسپانسیون پس از آماده‌سازی طبق برچسب همین فرآورده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-pediatric",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "age-guidance",
+      "locator": "8.4 Pediatric Use",
+      "summaryFa": "برچسب آمریکا مصرف اطفال را به‌دلیل خطر عوارض حرکتی و متهموگلوبینمی در نوزادان توصیه نمی‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-td",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "adverse-effect",
+      "locator": "Boxed Warning; 5.1 Tardive Dyskinesia",
+      "summaryFa": "ریسک دیسکینزی دیررس ممکن است با طول مدت و دوز تجمعی بیشتر شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-eps",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "precaution",
+      "locator": "5.2 Other Extrapyramidal Symptoms",
+      "summaryFa": "واکنش‌های اکستراپیرامیدال در کودکان بیشتر از بزرگسالان گزارش شده‌اند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-interaction",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "interaction",
+      "locator": "7 Drug Interactions",
+      "summaryFa": "مصرف همراه برخی داروهای ضدروان‌پریشی می‌تواند خطر عوارض حرکتی را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-class",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "class",
+      "locator": "Purpose",
+      "summaryFa": "ضداسهال؛ برای کنترل علائم اسهال.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-age",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "age-guidance",
+      "locator": "Directions",
+      "summaryFa": "در برچسب OTC بررسی‌شده زیر دو سال مصرف نشود و در سن دو تا پنج سال نظر پزشک لازم است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-blood",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "contraindication",
+      "locator": "Warnings / Do not use",
+      "summaryFa": "در مدفوع خونی یا سیاه مصرف نشود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-cardiac",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Heart alert",
+      "summaryFa": "مصرف بیش از دستور ممکن است باعث مشکلات جدی قلبی یا مرگ شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-fever",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Ask a doctor before use",
+      "summaryFa": "تب یا موکوس در مدفوع نیازمند نظر پزشک پیش از مصرف است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-fluids",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "administration",
+      "locator": "Directions",
+      "summaryFa": "برچسب بر دریافت مایعات برای پیشگیری از کم‌آبی تأکید می‌کند؛ این دارو جایگزین جبران آب و الکترولیت نیست.",
       "status": "awaiting-clinical-review",
       "review": null
     }

@@ -87,8 +87,8 @@ import {loadIntake,validateIntake,resolveClinicalProduct} from './clinical-catal
 test('catalog separates legacy education, ingredients and foreign labels; clinical use stays blocked',()=>{
   const d=loadIntake();
   assert.equal(d.topics.length,10);
-  assert.equal(d.ingredients.length,6);
-  assert.equal(d.labelExamples.length,6);
+  assert.equal(d.ingredients.length,10);
+  assert.equal(d.labelExamples.length,10);
   for(const id of ['acetaminophen','us-acetaminophen-160-5','unknown',null]){
     assert.deepEqual(resolveClinicalProduct(d,id),{status:'blocked',reason:'NO_REVIEWED_IRAN_PRODUCT_OR_CLINICAL_RULE'});
   }
@@ -137,7 +137,7 @@ test('candidate importer rejects promotion, invented IRC, missing evidence and d
 
 import {loadEvidence,validateEvidence,researchCoverage} from './clinical-catalog/evidence.mjs';
 test('evidence is versioned, scoped, and never promoted to a treatment rule',()=>{
- const d=loadEvidence();assert.equal(d.sources.length,8);assert.equal(d.entries.length,44);
+ const d=loadEvidence();assert.equal(d.sources.length,12);assert.equal(d.entries.length,64);
  for(const id of ['acetaminophen','ibuprofen','cetirizine-hydrochloride','loratadine','dicyclomine-hydrochloride','promethazine-hydrochloride']){
    const r=researchCoverage(id,d);assert.equal(r.clinicalUse,'blocked');assert.equal(r.sections.length,15);
    assert.equal(r.sections.find(x=>x.section==='pediatric-dosing').status,'not-extracted');
@@ -194,5 +194,20 @@ test('research age boundaries never grant clinical clearance',()=>{
  assert.equal(inspectResearchRestriction('unknown',12,d).finding,'no-research-record');
  for(const change of [x=>x.release='clinical',x=>x.restrictions[0].exclusiveUpperAge=5,x=>x.restrictions[0].status='approved',x=>x.restrictions[0].evidenceId=x.restrictions[1].evidenceId,x=>x.restrictions.pop()]){
   const bad=structuredClone(d);change(bad);assert.throws(()=>validateRestrictions(bad));
+ }
+});
+
+test('GI evidence remains scoped to product and exact strength basis',()=>{
+ const d=loadIntake(),e=loadEvidence();
+ for(const id of ['ondansetron','famotidine','metoclopramide','loperamide-hydrochloride']){
+  assert.equal(researchCoverage(id,e,d).clinicalUse,'blocked');
+  assert.equal(resolveClinicalProduct(d,id).status,'blocked');
+ }
+ const l=d.labelExamples.find(x=>x.ingredientId==='loperamide-hydrochloride');
+ assert.equal(l.strength.per,7.5);
+ assert.equal(d.labelExamples.find(x=>x.ingredientId==='famotidine').form,'powder-for-suspension');
+ for(const invalid of [0,-7.5,7.5001,'7.5',Infinity]){
+  const copy=structuredClone(d);copy.labelExamples.find(x=>x.id===l.id).strength.per=invalid;
+  assert.throws(()=>validateIntake(copy));
  }
 });

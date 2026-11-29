@@ -4,6 +4,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
+import { PrivateFamilyCareCard } from '../components/PrivateFamilyCareCard.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number };
@@ -258,7 +259,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <button className={button}>ارسال درخواست کارت اصلاحی</button>
                 </form>
               </details>}
-            </div> : c.card ? <>
+            </div> : c.card ? family ? <PrivateFamilyCareCard card={c.card} pharmacy={c.pharmacy}
+              onQuestion={c.withdrawn?undefined:()=>document.getElementById('care-message-'+c.id)?.focus()} /> : <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
             </> : !family && surface === 'desk' && !c.withdrawn ?
@@ -269,6 +271,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   if(item instanceof HTMLInputElement) item.checked=false;
                 }
               }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
+                <p className="text-sm leading-7">دستور خانواده را با واژه‌های ساده بنویسید: نام و غلظت دقیق روی بسته، مقدار هر نوبت با واحد روشن، زمان و روش مصرف و اقدام بعدی. اصطلاح تخصصی یا مخفف نامفهوم را توضیح دهید. مانو متن دستور را بازنویسی نمی‌کند.</p>
                 <Field name="medicine" max={120} /><Field name="strength" max={100} />
                 <Field name="instructions" max={1500} /><Field name="followUp" max={120} />
                 <PrivateCardReview />
@@ -286,7 +289,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {c.recall && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
             {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
-              <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
+              <label className="block text-sm">{family?'سؤال یا تغییر وضعیت کودک':'متن پیام'}<textarea id={'care-message-'+c.id} name="text" required maxLength={1000} className={inputStyle}/></label><button className={button}>ارسال پیام پیگیری</button>
+              {family && <p className="text-xs">ارسال پیام به معنای پاسخ فوری نیست.</p>}
             </form>}
             {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={button} onClick={() => {
               if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟')) void run(async () => {

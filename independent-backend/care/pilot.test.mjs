@@ -87,7 +87,16 @@ try{
   await desk.locator('[name=text]').waitFor();
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه',exact:true}).click();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor();
+  const familyGuide=cards.getByTestId('private-family-care-card');
+  await familyGuide.getByTestId('family-instructions').waitFor();
+  assert.equal(await familyGuide.getByTestId('family-instructions').textContent(),'نمونه instructions');
+  assert.equal(await familyGuide.getByTestId('family-strength').textContent(),'نمونه strength');
+  assert.equal(await familyGuide.getByTestId('family-medicine').textContent(),'نمونه medicine');
+  assert.equal(await familyGuide.getByTestId('family-follow-up').textContent(),'نمونه followUp');
+  assert.equal(await familyGuide.getByText('Synthetic fixture reference v1',{exact:true}).count(),0);
+  await familyGuide.getByRole('button',{name:'دستور برایم روشن نیست؛ سؤال دارم'}).click();
+  assert.equal(await cards.locator('[name=text]').evaluate(el=>el===document.activeElement),true);
+  assert.equal(await familyGuide.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
@@ -111,6 +120,7 @@ try{
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await familyGuide.waitFor({state:'hidden'});
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});

@@ -154,6 +154,35 @@
         "Promethazine HCl",
         "پرومتازین"
       ]
+    },
+    {
+      "id": "ondansetron",
+      "genericEn": "Ondansetron",
+      "genericFa": "اندانسترون",
+      "synonyms": [
+        "Ondansetron base equivalent"
+      ]
+    },
+    {
+      "id": "famotidine",
+      "genericEn": "Famotidine",
+      "genericFa": "فاموتیدین",
+      "synonyms": []
+    },
+    {
+      "id": "metoclopramide",
+      "genericEn": "Metoclopramide",
+      "genericFa": "متوکلوپرامید",
+      "synonyms": []
+    },
+    {
+      "id": "loperamide-hydrochloride",
+      "genericEn": "Loperamide hydrochloride",
+      "genericFa": "لوپرامید هیدروکلراید",
+      "synonyms": [
+        "Loperamide HCl",
+        "لوپرامید"
+      ]
     }
   ],
   "labelExamples": [
@@ -267,6 +296,82 @@
       "evidence": {
         "kind": "label",
         "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ca17cd4-460e-4d54-8c53-a58a2b80e5cb",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-ondansetron-4-5",
+      "ingredientId": "ondansetron",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 4,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2086bae8-7c3c-4663-93ac-c86407c524c2",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-famotidine-40-5-reconstituted",
+      "ingredientId": "famotidine",
+      "market": "US",
+      "route": "oral",
+      "form": "powder-for-suspension",
+      "strength": {
+        "amount": 40,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-metoclopramide-10-10",
+      "ingredientId": "metoclopramide",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 10,
+        "amountUnit": "mg",
+        "per": 10,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74358569-7a24-4a59-a7fc-500d2341d6cb",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-loperamide-hcl-1-75",
+      "ingredientId": "loperamide-hydrochloride",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 1,
+        "amountUnit": "mg",
+        "per": 7.5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f693cf6-dced-425f-b25e-37a9f8ec17d6",
         "checkedOn": "2026-11-29"
       },
       "status": "external-reference-only"
