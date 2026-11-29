@@ -59,8 +59,30 @@ try{
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await desk.getByText(/داروساز · پاسخ آزمایشی/).waitFor();await f.reload();await cards.getByText(/داروساز · پاسخ آزمایشی/).waitFor();
+  // Family cannot recall a card; pharmacist can, and the original directions must disappear.
+  const deniedRecall=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    return (await fetch('/api/care/cases/'+ws.cases[0].id+'/recall',{
+      method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({reason:'unauthorized',confirmed:true})
+    })).status;
+  });
+  assert.equal(deniedRecall,403);
+  await desk.getByText('ابطال ایمنی کارت',{exact:true}).click();
+  await desk.locator('[name=reason]').fill('بازبینی ایمنی آزمایشی');
+  await desk.locator('[name=confirmed]').check();
+  await desk.getByRole('button',{name:'ابطال کارت مراقبت'}).click();
+  await desk.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
+  await refresh(cards);
+  await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
+  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
+  const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
+  assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
   f.once('dialog',d=>d.accept());await cards.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await cards.getByText('دسترسی داروخانه لغو شده است.').waitFor();
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
   await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
-  console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, withdrawal and logout');
+  console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
