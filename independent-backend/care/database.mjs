@@ -33,8 +33,8 @@ export async function verifyDatabase(pool) {
       AND NOT has_schema_privilege(current_user,'mano_care','CREATE')
       AND NOT has_table_privilege(current_user,'mano_care.accounts','UPDATE')
       AND NOT has_table_privilege(current_user,'mano_care.sessions','SELECT')
-      AND (SELECT count(*)=4 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-           WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages')
+      AND (SELECT count(*)=5 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+           WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls')
              AND c.relrowsecurity AND c.relowner<>r.oid) AS ok
     FROM pg_roles r CROSS JOIN pg_stat_ssl t WHERE r.rolname=current_user AND t.pid=pg_backend_pid()`);
   if (!r?.ok) throw new Error('Care database TLS, schema or runtime grants are unsuitable');
