@@ -148,4 +148,23 @@ GRANT INSERT(id,child_id,family_id,pharmacy_id,question,consent_version) ON case
 GRANT UPDATE(withdrawn_at) ON cases TO mano_care_app;
 GRANT INSERT(case_id,author_id,medicine,strength,instructions,follow_up,attested) ON cards TO mano_care_app;
 GRANT INSERT(id,case_id,author_id,author_role,body) ON messages TO mano_care_app;
+-- Immutable safety recall: never erase the original clinical instruction.
+CREATE TABLE card_recalls (
+  case_id uuid PRIMARY KEY REFERENCES cards(case_id),
+  author_id uuid NOT NULL REFERENCES accounts,
+  reason text NOT NULL CHECK(length(trim(reason)) BETWEEN 1 AND 600),
+  recalled_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE card_recalls ENABLE ROW LEVEL SECURITY;
+CREATE POLICY recall_read ON card_recalls FOR SELECT USING (
+  EXISTS(SELECT 1 FROM cases c WHERE c.id=card_recalls.case_id)
+);
+CREATE POLICY recall_issue ON card_recalls FOR INSERT WITH CHECK (
+  author_id IN (SELECT id FROM actor() WHERE role='pharmacist')
+  AND EXISTS(SELECT 1 FROM cases c WHERE c.id=card_recalls.case_id AND c.withdrawn_at IS NULL
+    AND c.pharmacy_id IN (SELECT pharmacy_id FROM actor()))
+);
+REVOKE ALL ON card_recalls FROM PUBLIC;
+GRANT SELECT ON card_recalls TO mano_care_app;
+GRANT INSERT(case_id,author_id,reason) ON card_recalls TO mano_care_app;
 COMMIT;
