@@ -87,8 +87,8 @@ import {loadIntake,validateIntake,resolveClinicalProduct} from './clinical-catal
 test('catalog separates legacy education, ingredients and foreign labels; clinical use stays blocked',()=>{
   const d=loadIntake();
   assert.equal(d.topics.length,10);
-  assert.equal(d.ingredients.length,2);
-  assert.equal(d.labelExamples.length,2);
+  assert.equal(d.ingredients.length,4);
+  assert.equal(d.labelExamples.length,4);
   for(const id of ['acetaminophen','us-acetaminophen-160-5','unknown',null]){
     assert.deepEqual(resolveClinicalProduct(d,id),{status:'blocked',reason:'NO_REVIEWED_IRAN_PRODUCT_OR_CLINICAL_RULE'});
   }
@@ -137,8 +137,8 @@ test('candidate importer rejects promotion, invented IRC, missing evidence and d
 
 import {loadEvidence,validateEvidence,researchCoverage} from './clinical-catalog/evidence.mjs';
 test('evidence is versioned, scoped, and never promoted to a treatment rule',()=>{
- const d=loadEvidence();assert.equal(d.sources.length,4);assert.equal(d.entries.length,11);
- for(const id of ['acetaminophen','ibuprofen']){
+ const d=loadEvidence();assert.equal(d.sources.length,6);assert.equal(d.entries.length,26);
+ for(const id of ['acetaminophen','ibuprofen','cetirizine-hydrochloride','loratadine']){
    const r=researchCoverage(id,d);assert.equal(r.clinicalUse,'blocked');assert.equal(r.sections.length,15);
    assert.equal(r.sections.find(x=>x.section==='pediatric-dosing').status,'not-extracted');
    assert.equal(resolveClinicalProduct(loadIntake(),id).status,'blocked');
@@ -155,4 +155,21 @@ test('reject invented reviews, cross-ingredient citations, altered label URLs an
   x=>x.entries.push(x.entries[0]),x=>x.entries[0].category='pediatric-dosing',
   x=>x.sources[2].url='https://www.healthychildren.org.evil.example/'
  ]){const copy=structuredClone(d);mutate(copy);assert.throws(()=>validateEvidence(copy));}
+});
+
+test('same numerical concentration does not imply same ingredient or interchangeable product',()=>{
+ const d=loadIntake(),e=loadEvidence();
+ const a=d.labelExamples.find(x=>x.id==='us-cetirizine-hcl-1-1');
+ const b=d.labelExamples.find(x=>x.id==='us-loratadine-5-5');
+ assert.equal(a.strength.amount*b.strength.per,b.strength.amount*a.strength.per);
+ assert.notEqual(a.ingredientId,b.ingredientId);
+ for(const id of [a.id,b.id,a.ingredientId,b.ingredientId])assert.equal(resolveClinicalProduct(d,id).status,'blocked');
+ for(const id of [a.ingredientId,b.ingredientId]){
+   const r=researchCoverage(id,e,d);
+   assert.equal(r.sections.find(x=>x.section==='renal-hepatic').status,'partial-research');
+   assert.equal(r.sections.find(x=>x.section==='pediatric-dosing').status,'not-extracted');
+ }
+ const bad=structuredClone(e);
+ bad.sources.find(x=>x.id==='label-cetirizine-hcl-us').labelId=b.id;
+ assert.throws(()=>validateEvidence(bad,d));
 });

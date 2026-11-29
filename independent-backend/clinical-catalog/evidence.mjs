@@ -30,7 +30,7 @@ export function validateEvidence(d,intake=loadIntake()){
  for(const e of d.entries){
    if(!exact(e,['id','sourceId','ingredientId','category','locator','summaryFa','status','review'])||
      !id(e.id)||ids.has(e.id)||!sources.has(e.sourceId)||sources.get(e.sourceId).ingredientId!==e.ingredientId||
-     !['interaction','precaution','contraindication','adverse-effect','age-guidance','administration'].includes(e.category)||
+     !['interaction','precaution','contraindication','adverse-effect','age-guidance','administration','class','indication','renal-hepatic'].includes(e.category)||
      !text(e.locator)||!text(e.summaryFa,600)||e.status!=='awaiting-clinical-review'||e.review!==null)bad();
    if(sources.get(e.sourceId).kind==='parent-guidance'&&!['age-guidance','administration'].includes(e.category))bad();
    ids.add(e.id);
@@ -45,7 +45,7 @@ export function researchCoverage(ingredientId,data=loadEvidence(),intake=loadInt
  const entries=data.entries.filter(x=>x.ingredientId===ingredientId);
  const sources=data.sources.filter(x=>x.ingredientId===ingredientId);
  const categories=new Set(entries.map(x=>x.category));
- const present={'contraindications':['contraindication','precaution'],'adverse-effects':['adverse-effect'],'interactions-monitoring':['interaction'],'administration-counseling':['administration']};
+ const present={'class':['class'],'indications':['indication'],'renal-hepatic':['renal-hepatic'],'contraindications':['contraindication','precaution'],'adverse-effects':['adverse-effect'],'interactions-monitoring':['interaction'],'administration-counseling':['administration']};
  return {ingredientId,sourceCount:sources.length,entryCount:entries.length,clinicalUse:'blocked',
  sections:monographSections.map(section=>({section,status:section==='formulations'&&sources.some(x=>x.kind==='product-label')||
  (present[section]||[]).some(x=>categories.has(x))?'partial-research':'not-extracted'}))};

@@ -45,6 +45,28 @@
       "labelId": null,
       "ingredientId": "ibuprofen",
       "market": "US"
+    },
+    {
+      "id": "label-cetirizine-hcl-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Aurohealth LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4de4f544-79cd-4a89-aafb-f2e2688b3c81",
+      "updatedOn": "2026-09-09",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-cetirizine-hcl-1-1",
+      "ingredientId": "cetirizine-hydrochloride",
+      "market": "US"
+    },
+    {
+      "id": "label-loratadine-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Aurohealth LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
+      "updatedOn": "2025-01-20",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-loratadine-5-5",
+      "ingredientId": "loratadine",
+      "market": "US"
     }
   ],
   "entries": [
@@ -155,6 +177,156 @@
       "category": "administration",
       "locator": "Table notes / Measuring the dose for liquid medicines",
       "summaryFa": "ابزار مدرج همراه فرآورده برای اندازه‌گیری حجم توصیه شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-class",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "class",
+      "locator": "Purpose",
+      "summaryFa": "در این برچسب، فرآورده به‌عنوان آنتی‌هیستامین معرفی شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-indication",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "indication",
+      "locator": "Uses",
+      "summaryFa": "تسکین موقت علائم رینیت آلرژیک و آلرژی راه تنفسی فوقانی.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-allergy",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "contraindication",
+      "locator": "Warnings / Do not use",
+      "summaryFa": "سابقه حساسیت به فرآورده، اجزای آن یا آنتی‌هیستامین حاوی هیدروکسی‌زین در بخش منع مصرف ذکر شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-organ",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "renal-hepatic",
+      "locator": "Ask a doctor before use",
+      "summaryFa": "در بیماری کلیوی یا کبدی تعیین نیاز به تغییر دوز باید توسط پزشک انجام شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-sedation",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "interaction",
+      "locator": "When using this product",
+      "summaryFa": "داروهای آرام‌بخش و الکل می‌توانند خواب‌آلودگی را افزایش دهند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-itch",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "adverse-effect",
+      "locator": "When using this product",
+      "summaryFa": "برچسب، احتمال نادر خارش پس از قطع سیتریزین را ذکر می‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-age",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "age-guidance",
+      "locator": "Directions",
+      "summaryFa": "این برچسب OTC برای سن کمتر از دو سال ارجاع به پزشک را تعیین می‌کند؛ این محدودیت معادل حداقل سن تمام اندیکاسیون‌های تجویزی نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-measure",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "administration",
+      "locator": "Directions",
+      "summaryFa": "از پیمانه مدرج همراه همین فرآورده استفاده شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-class",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "class",
+      "locator": "Purpose",
+      "summaryFa": "در این برچسب، فرآورده به‌عنوان آنتی‌هیستامین معرفی شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-indication",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "indication",
+      "locator": "Uses",
+      "summaryFa": "تسکین موقت علائم آلرژی فصلی یا سایر آلرژی‌های راه تنفسی فوقانی.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-allergy",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "contraindication",
+      "locator": "Warnings",
+      "summaryFa": "سابقه حساسیت به فرآورده یا اجزای آن در بخش منع مصرف ذکر شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-organ",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "renal-hepatic",
+      "locator": "Ask a doctor before use",
+      "summaryFa": "در بیماری کبدی یا کلیوی بررسی پزشک برای تعیین نیاز به تغییر دوز لازم است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-sedation",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "adverse-effect",
+      "locator": "When using this product",
+      "summaryFa": "مصرف بیش از دستور می‌تواند باعث خواب‌آلودگی شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-age",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "age-guidance",
+      "locator": "Directions",
+      "summaryFa": "این برچسب OTC برای کودکان زیر دو سال ارجاع به پزشک را تعیین می‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-measure",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "administration",
+      "locator": "Directions",
+      "summaryFa": "از پیمانه مدرج همراه همین فرآورده استفاده شود.",
       "status": "awaiting-clinical-review",
       "review": null
     }

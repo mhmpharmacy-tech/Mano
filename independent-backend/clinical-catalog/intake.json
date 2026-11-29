@@ -121,6 +121,21 @@
       "genericEn": "Ibuprofen",
       "genericFa": "ایبوپروفن",
       "synonyms": []
+    },
+    {
+      "id": "cetirizine-hydrochloride",
+      "genericEn": "Cetirizine hydrochloride",
+      "genericFa": "سیتریزین هیدروکلراید",
+      "synonyms": [
+        "Cetirizine HCl",
+        "سیتریزین"
+      ]
+    },
+    {
+      "id": "loratadine",
+      "genericEn": "Loratadine",
+      "genericFa": "لوراتادین",
+      "synonyms": []
     }
   ],
   "labelExamples": [
@@ -158,6 +173,44 @@
       "evidence": {
         "kind": "label",
         "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb995c57-a2cc-4bc7-9c7d-f885c425be64",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-cetirizine-hcl-1-1",
+      "ingredientId": "cetirizine-hydrochloride",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 1,
+        "amountUnit": "mg",
+        "per": 1,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4de4f544-79cd-4a89-aafb-f2e2688b3c81",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-loratadine-5-5",
+      "ingredientId": "loratadine",
+      "market": "US",
+      "route": "oral",
+      "form": "solution",
+      "strength": {
+        "amount": 5,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
         "checkedOn": "2026-11-29"
       },
       "status": "external-reference-only"

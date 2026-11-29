@@ -18,7 +18,7 @@ export function validateIntake(d){
     x.ingredientIds.every(y=>known.has(y))&&strings(x.legacySourceIds)&&x.legacySourceIds.length>0&&
     (x.kind==='ingredient'?x.ingredientIds.length===1:x.ingredientIds.length===0))||!unique(d.topics,'legacySlug'))fail();
   if(!d.labelExamples.every(x=>exact(x,['id','ingredientId','market','route','form','strength','evidence','status'])&&
-    id(x.id)&&known.has(x.ingredientId)&&x.market==='US'&&x.route==='oral'&&x.form==='suspension'&&
+    id(x.id)&&known.has(x.ingredientId)&&x.market==='US'&&x.route==='oral'&&['suspension','solution'].includes(x.form)&&
     x.status==='external-reference-only'&&exact(x.strength,['amount','amountUnit','per','perUnit'])&&
     Number.isSafeInteger(x.strength.amount)&&x.strength.amount>0&&Number.isSafeInteger(x.strength.per)&&x.strength.per>0&&
     x.strength.amountUnit==='mg'&&x.strength.perUnit==='mL'&&exact(x.evidence,['kind','url','checkedOn'])&&
