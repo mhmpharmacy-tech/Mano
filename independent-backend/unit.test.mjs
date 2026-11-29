@@ -82,3 +82,29 @@ test('card issuance requires explicit review and exact liquid agreement, not a c
   assert.equal(validateCardReview({...base,liquid:null}).status,'liquid-mismatch');
   assert.equal(validateCardReview(null).status,'incomplete');
 });
+
+import {loadIntake,validateIntake,resolveClinicalProduct} from './clinical-catalog/intake.mjs';
+test('catalog separates legacy education, ingredients and foreign labels; clinical use stays blocked',()=>{
+  const d=loadIntake();
+  assert.equal(d.topics.length,10);
+  assert.equal(d.ingredients.length,2);
+  assert.equal(d.labelExamples.length,2);
+  for(const id of ['acetaminophen','us-acetaminophen-160-5','unknown',null]){
+    assert.deepEqual(resolveClinicalProduct(d,id),{status:'blocked',reason:'NO_REVIEWED_IRAN_PRODUCT_OR_CLINICAL_RULE'});
+  }
+});
+test('intake rejects promotion, duplicate records, malformed references and fabricated local products',()=>{
+  const d=loadIntake();
+  for(const modify of [
+    x=>x.release='clinical',
+    x=>x.clinicalRules.push({enabled:true}),
+    x=>x.iranProducts.push({irc:'fake'}),
+    x=>x.ingredients.push(x.ingredients[0]),
+    x=>x.topics[2].ingredientIds.push('acetaminophen'),
+    x=>x.labelExamples[0].market='IR',
+    x=>x.labelExamples[0].strength.per=0,
+    x=>x.labelExamples[0].evidence.url='https://example.com',
+    x=>x.labelExamples[0].evidence.checkedOn='2026-02-31',
+    x=>x.labelExamples[0].status='approved'
+  ]){const bad=structuredClone(d);modify(bad);assert.throws(()=>validateIntake(bad));}
+});

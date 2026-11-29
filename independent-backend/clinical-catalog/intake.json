@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "release": "intake-only",
+  "topics": [
+    {
+      "legacySlug": "acetaminophen-pediatric",
+      "kind": "ingredient",
+      "ingredientIds": [
+        "acetaminophen"
+      ],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "aap_fever"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "ibuprofen-pediatric",
+      "kind": "ingredient",
+      "ingredientIds": [
+        "ibuprofen"
+      ],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "nice_ng143"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "ors-oral-rehydration",
+      "kind": "mixture",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "applied12_gastroenteritis"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "otc-cough-cold-caution",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "nice_ng143",
+        "applied12_cold"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "antibiotic-suspensions-pediatric",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety",
+        "applied12_medication"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "cetirizine-antihistamine-pediatric",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "saline-nasal-drops-spray",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "nice_ng143",
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "simethicone-dimethicone-drops",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "vitamin-d3-iron-drops",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_med_safety"
+      ],
+      "status": "unreviewed"
+    },
+    {
+      "legacySlug": "topical-zinc-vs-steroid-cream",
+      "kind": "topic",
+      "ingredientIds": [],
+      "legacySourceIds": [
+        "aap_fever",
+        "aap_med_safety",
+        "applied12_diaper"
+      ],
+      "status": "unreviewed"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "acetaminophen",
+      "genericEn": "Acetaminophen",
+      "genericFa": "استامینوفن",
+      "synonyms": [
+        "Paracetamol",
+        "پاراستامول"
+      ]
+    },
+    {
+      "id": "ibuprofen",
+      "genericEn": "Ibuprofen",
+      "genericFa": "ایبوپروفن",
+      "synonyms": []
+    }
+  ],
+  "labelExamples": [
+    {
+      "id": "us-acetaminophen-160-5",
+      "ingredientId": "acetaminophen",
+      "market": "US",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 160,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbc367cc-6c79-498e-8fca-1347e6ea1a8c",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    },
+    {
+      "id": "us-ibuprofen-100-5",
+      "ingredientId": "ibuprofen",
+      "market": "US",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "evidence": {
+        "kind": "label",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb995c57-a2cc-4bc7-9c7d-f885c425be64",
+        "checkedOn": "2026-11-29"
+      },
+      "status": "external-reference-only"
+    }
+  ],
+  "iranProducts": [],
+  "clinicalRules": []
+}
