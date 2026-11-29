@@ -134,3 +134,25 @@ test('candidate importer rejects promotion, invented IRC, missing evidence and d
     x=>x.candidates.push({...x.candidates[0],id:'candidate-duplicate'})
   ]){const bad=structuredClone(d);mutate(bad);assert.throws(()=>validateIranCandidates(bad));}
 });
+
+import {loadEvidence,validateEvidence,researchCoverage} from './clinical-catalog/evidence.mjs';
+test('evidence is versioned, scoped, and never promoted to a treatment rule',()=>{
+ const d=loadEvidence();assert.equal(d.sources.length,4);assert.equal(d.entries.length,11);
+ for(const id of ['acetaminophen','ibuprofen']){
+   const r=researchCoverage(id,d);assert.equal(r.clinicalUse,'blocked');assert.equal(r.sections.length,15);
+   assert.equal(r.sections.find(x=>x.section==='pediatric-dosing').status,'not-extracted');
+   assert.equal(resolveClinicalProduct(loadIntake(),id).status,'blocked');
+ }
+ assert.equal(researchCoverage('unknown',d),null);
+});
+test('reject invented reviews, cross-ingredient citations, altered label URLs and invalid dates',()=>{
+ const d=loadEvidence();
+ for(const mutate of [
+  x=>x.release='clinical',x=>x.entries[0].review={approved:true},x=>x.entries[0].status='approved',
+  x=>x.entries[0].ingredientId='ibuprofen',x=>x.entries[0].sourceId='aap-ibu',
+  x=>x.sources[0].updatedOn='2027-01-01',x=>x.sources[0].url='https://example.com',
+  x=>x.sources[0].labelId='us-ibuprofen-100-5',
+  x=>x.entries.push(x.entries[0]),x=>x.entries[0].category='pediatric-dosing',
+  x=>x.sources[2].url='https://www.healthychildren.org.evil.example/'
+ ]){const copy=structuredClone(d);mutate(copy);assert.throws(()=>validateEvidence(copy));}
+});

@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "release": "research-only",
+  "sources": [
+    {
+      "id": "label-apap-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / TOPCO ASSOCIATES LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbc367cc-6c79-498e-8fca-1347e6ea1a8c",
+      "updatedOn": "2026-10-21",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-acetaminophen-160-5",
+      "ingredientId": "acetaminophen",
+      "market": "US"
+    },
+    {
+      "id": "label-ibu-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / AptaPharma Inc.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb995c57-a2cc-4bc7-9c7d-f885c425be64",
+      "updatedOn": "2026-05-10",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-ibuprofen-100-5",
+      "ingredientId": "ibuprofen",
+      "market": "US"
+    },
+    {
+      "id": "aap-apap",
+      "kind": "parent-guidance",
+      "issuer": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx",
+      "updatedOn": "2026-01-30",
+      "checkedOn": "2026-11-29",
+      "labelId": null,
+      "ingredientId": "acetaminophen",
+      "market": "US"
+    },
+    {
+      "id": "aap-ibu",
+      "kind": "parent-guidance",
+      "issuer": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx",
+      "updatedOn": "2024-09-19",
+      "checkedOn": "2026-11-29",
+      "labelId": null,
+      "ingredientId": "ibuprofen",
+      "market": "US"
+    }
+  ],
+  "entries": [
+    {
+      "id": "apap-duplicate",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "interaction",
+      "locator": "Warnings / Do not use",
+      "summaryFa": "مصرف هم‌زمان سایر فرآورده‌های حاوی استامینوفن خطر آسیب کبدی دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-liver",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "precaution",
+      "locator": "Ask a doctor before use",
+      "summaryFa": "در بیماری کبدی، ارزیابی پزشک پیش از مصرف لازم است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-warfarin",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "interaction",
+      "locator": "Ask a doctor or pharmacist before use",
+      "summaryFa": "مصرف وارفارین نیازمند بررسی پزشک یا داروساز است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-skin",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "adverse-effect",
+      "locator": "Warnings / Allergy alert",
+      "summaryFa": "واکنش پوستی شدید از هشدارهای برچسب است و نیاز به اقدام پزشکی دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-gi",
+      "sourceId": "label-ibu-us",
+      "ingredientId": "ibuprofen",
+      "category": "precaution",
+      "locator": "Warnings / Stomach bleeding warning",
+      "summaryFa": "سابقه زخم یا خونریزی، مصرف ضدانعقاد، استروئید یا NSAID دیگر خطر خونریزی گوارشی را افزایش می‌دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-fluid",
+      "sourceId": "label-ibu-us",
+      "ingredientId": "ibuprofen",
+      "category": "precaution",
+      "locator": "Ask doctor",
+      "summaryFa": "کاهش دریافت مایعات، اتلاف مایع یا بیماری کلیه نیازمند بررسی پزشکی پیش از مصرف است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-allergy",
+      "sourceId": "label-ibu-us",
+      "ingredientId": "ibuprofen",
+      "category": "contraindication",
+      "locator": "Do not use",
+      "summaryFa": "سابقه واکنش حساسیتی به ایبوپروفن یا سایر مسکن‌ها و تب‌برها در بخش منع مصرف آمده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-age",
+      "sourceId": "aap-apap",
+      "ingredientId": "acetaminophen",
+      "category": "age-guidance",
+      "locator": "Table notes",
+      "summaryFa": "راهنمای خانواده AAP مصرف زیر دو سال را منوط به هدایت پزشک می‌داند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-measure",
+      "sourceId": "aap-apap",
+      "ingredientId": "acetaminophen",
+      "category": "administration",
+      "locator": "An oral syringe is best for liquid medicine / Table notes",
+      "summaryFa": "اندازه‌گیری با ابزار مدرج دارویی، نه قاشق آشپزخانه، توصیه شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-age",
+      "sourceId": "aap-ibu",
+      "ingredientId": "ibuprofen",
+      "category": "age-guidance",
+      "locator": "Table notes / Age of child",
+      "summaryFa": "راهنمای AAP مصرف زیر شش ماه را بدون دستور پزشک توصیه نمی‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-measure",
+      "sourceId": "aap-ibu",
+      "ingredientId": "ibuprofen",
+      "category": "administration",
+      "locator": "Table notes / Measuring the dose for liquid medicines",
+      "summaryFa": "ابزار مدرج همراه فرآورده برای اندازه‌گیری حجم توصیه شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    }
+  ]
+}
