@@ -67,6 +67,28 @@
       "labelId": "us-loratadine-5-5",
       "ingredientId": "loratadine",
       "market": "US"
+    },
+    {
+      "id": "label-dicyclomine-hcl-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Par Health USA, LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb099db9-f635-4a64-8892-6236971dec45",
+      "updatedOn": "2026-05-08",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-dicyclomine-hcl-10-5",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "market": "US"
+    },
+    {
+      "id": "label-promethazine-hcl-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Chartwell RX, LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ca17cd4-460e-4d54-8c53-a58a2b80e5cb",
+      "updatedOn": "2026-01-30",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-promethazine-hcl-625-5",
+      "ingredientId": "promethazine-hydrochloride",
+      "market": "US"
     }
   ],
   "entries": [
@@ -327,6 +349,186 @@
       "category": "administration",
       "locator": "Directions",
       "summaryFa": "از پیمانه مدرج همراه همین فرآورده استفاده شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-class",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "class",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "ضداسپاسم با اثر آنتی‌موسکارینی.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-indication",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "indication",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "برچسب برای اختلال عملکردی روده و سندرم روده تحریک‌پذیر است؛ دوز خوراکی ارائه‌شده مربوط به بزرگسالان است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-infant",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "contraindication",
+      "locator": "4 Contraindications; 8.4 Pediatric Use",
+      "summaryFa": "مصرف در شیرخوار زیر ۶ ماه ممنوع است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-pediatric",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "age-guidance",
+      "locator": "8.4 Pediatric Use",
+      "summaryFa": "ایمنی و اثربخشی در جمعیت اطفال اثبات نشده است؛ رسیدن به شش ماهگی به معنی مجاز بودن مصرف نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-respiratory",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "adverse-effect",
+      "locator": "8.4 Pediatric Use",
+      "summaryFa": "پس از مصرف در شیرخواران، موارد عوارض تنفسی شدید، تشنج و مرگ گزارش شده‌اند؛ رابطه علّی قطعی نشده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-obstruction",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "contraindication",
+      "locator": "4 Contraindications",
+      "summaryFa": "انسداد گوارشی یا ادراری، گلوکوم و میاستنی گراویس از موارد منع مصرف‌اند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-heat",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "precaution",
+      "locator": "5.3 Peripheral and Central Nervous System",
+      "summaryFa": "کاهش تعریق می‌تواند خطر گرمازدگی را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-organ",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "renal-hepatic",
+      "locator": "8.6 Renal Impairment; 8.7 Hepatic Impairment",
+      "summaryFa": "در اختلال عملکرد کلیه و کبد احتیاط لازم است؛ این داده الگوریتم تعدیل دوز نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-lactation",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "pregnancy-lactation",
+      "locator": "4 Contraindications; 8.3 Nursing Mothers",
+      "summaryFa": "برچسب مصرف در دوران شیردهی را ممنوع می‌داند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-class",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "class",
+      "locator": "Clinical Pharmacology",
+      "summaryFa": "آنتاگونیست گیرنده H1 با اثر آرام‌بخش و ضدتهوع.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-infant",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "contraindication",
+      "locator": "Contraindications; Boxed Warning",
+      "summaryFa": "مصرف زیر دو سال به دلیل خطر دپرسیون تنفسی کشنده ممنوع است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-older",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "age-guidance",
+      "locator": "Warnings / Use in Pediatric Patients",
+      "summaryFa": "در سن دو سال و بالاتر نیز خطر تنفسی جدی باقی می‌ماند و وزن به‌تنهایی ایمنی مصرف را تضمین نمی‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-respiratory",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "interaction",
+      "locator": "Boxed Warning; CNS Depression",
+      "summaryFa": "همراهی با داروهای مهارکننده تنفس یا سیستم عصبی مرکزی خطر را افزایش می‌دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-vomiting",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Use in Pediatric Patients",
+      "summaryFa": "ضدتهوع‌ها برای استفراغ بدون عارضه کودکان توصیه نشده‌اند؛ علت استفراغ باید مشخص باشد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-dehydration",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Use in Pediatric Patients",
+      "summaryFa": "بیماری حاد همراه کم‌آبی می‌تواند استعداد دیستونی را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-seizure",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Lower Seizure Threshold",
+      "summaryFa": "ممکن است آستانه تشنج را کاهش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-cns",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "adverse-effect",
+      "locator": "Adverse Reactions; Warnings / CNS Depression",
+      "summaryFa": "خواب‌آلودگی و حرکات غیرارادی از عوارض مهم هستند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-liver",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "renal-hepatic",
+      "locator": "Precautions / General",
+      "summaryFa": "در اختلال کبدی احتیاط لازم است؛ تعدیل عددی دوز در این رکورد ثبت نشده است.",
       "status": "awaiting-clinical-review",
       "review": null
     }

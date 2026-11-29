@@ -4,6 +4,8 @@ const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).
 const id=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
 const text=x=>typeof x==='string'&&x.trim().length>0&&x.length<=240;
 const strings=x=>Array.isArray(x)&&x.every(text)&&new Set(x).size===x.length;
+// Preserve decimal strengths as printed on a label; never round to an integer.
+const positiveLabelAmount=x=>typeof x==='number'&&x>0&&x<=999999&&/^(?:0|[1-9]\d{0,5})(?:\.\d{1,3})?$/.test(String(x));
 const fail=()=>{throw Error('Invalid or unauthorized catalog intake');};
 const unique=(rows,key)=>new Set(rows.map(x=>x[key])).size===rows.length;
 export function validateIntake(d){
@@ -20,7 +22,7 @@ export function validateIntake(d){
   if(!d.labelExamples.every(x=>exact(x,['id','ingredientId','market','route','form','strength','evidence','status'])&&
     id(x.id)&&known.has(x.ingredientId)&&x.market==='US'&&x.route==='oral'&&['suspension','solution'].includes(x.form)&&
     x.status==='external-reference-only'&&exact(x.strength,['amount','amountUnit','per','perUnit'])&&
-    Number.isSafeInteger(x.strength.amount)&&x.strength.amount>0&&Number.isSafeInteger(x.strength.per)&&x.strength.per>0&&
+    positiveLabelAmount(x.strength.amount)&&Number.isSafeInteger(x.strength.per)&&x.strength.per>0&&
     x.strength.amountUnit==='mg'&&x.strength.perUnit==='mL'&&exact(x.evidence,['kind','url','checkedOn'])&&
     x.evidence.kind==='label'&&typeof x.evidence.url==='string'&&
     /^https:\/\/dailymed\.nlm\.nih\.gov\/dailymed\/drugInfo\.cfm\?setid=[a-f0-9-]{36}$/.test(x.evidence.url)&&

@@ -87,8 +87,8 @@ import {loadIntake,validateIntake,resolveClinicalProduct} from './clinical-catal
 test('catalog separates legacy education, ingredients and foreign labels; clinical use stays blocked',()=>{
   const d=loadIntake();
   assert.equal(d.topics.length,10);
-  assert.equal(d.ingredients.length,4);
-  assert.equal(d.labelExamples.length,4);
+  assert.equal(d.ingredients.length,6);
+  assert.equal(d.labelExamples.length,6);
   for(const id of ['acetaminophen','us-acetaminophen-160-5','unknown',null]){
     assert.deepEqual(resolveClinicalProduct(d,id),{status:'blocked',reason:'NO_REVIEWED_IRAN_PRODUCT_OR_CLINICAL_RULE'});
   }
@@ -137,8 +137,8 @@ test('candidate importer rejects promotion, invented IRC, missing evidence and d
 
 import {loadEvidence,validateEvidence,researchCoverage} from './clinical-catalog/evidence.mjs';
 test('evidence is versioned, scoped, and never promoted to a treatment rule',()=>{
- const d=loadEvidence();assert.equal(d.sources.length,6);assert.equal(d.entries.length,26);
- for(const id of ['acetaminophen','ibuprofen','cetirizine-hydrochloride','loratadine']){
+ const d=loadEvidence();assert.equal(d.sources.length,8);assert.equal(d.entries.length,44);
+ for(const id of ['acetaminophen','ibuprofen','cetirizine-hydrochloride','loratadine','dicyclomine-hydrochloride','promethazine-hydrochloride']){
    const r=researchCoverage(id,d);assert.equal(r.clinicalUse,'blocked');assert.equal(r.sections.length,15);
    assert.equal(r.sections.find(x=>x.section==='pediatric-dosing').status,'not-extracted');
    assert.equal(resolveClinicalProduct(loadIntake(),id).status,'blocked');
@@ -172,4 +172,27 @@ test('same numerical concentration does not imply same ingredient or interchange
  const bad=structuredClone(e);
  bad.sources.find(x=>x.id==='label-cetirizine-hcl-us').labelId=b.id;
  assert.throws(()=>validateEvidence(bad,d));
+});
+
+import {loadRestrictions,validateRestrictions,inspectResearchRestriction} from './clinical-catalog/pediatric-restrictions.mjs';
+test('decimal label concentration stays exact and invalid strength forms are rejected',()=>{
+ const d=loadIntake(),p=d.labelExamples.find(x=>x.id==='us-promethazine-hcl-625-5');
+ assert.equal(p.strength.amount,6.25);assert.equal(p.strength.per,5);
+ for(const value of [0,-6.25,6.2501,'6.25',Infinity,NaN,1000000]){
+  const x=structuredClone(d);x.labelExamples.find(y=>y.id===p.id).strength.amount=value;
+  assert.throws(()=>validateIntake(x));
+ }
+});
+test('research age boundaries never grant clinical clearance',()=>{
+ const d=loadRestrictions();assert.equal(d.restrictions.length,2);
+ for(const [label,edge] of [['us-dicyclomine-hcl-10-5',6],['us-promethazine-hcl-625-5',24]]){
+  assert.deepEqual(inspectResearchRestriction(label,edge-1,d),{clinicalUse:'blocked',finding:'within-label-restriction'});
+  assert.deepEqual(inspectResearchRestriction(label,edge,d),{clinicalUse:'blocked',finding:'outside-recorded-age-restriction-not-clearance'});
+  assert.equal(inspectResearchRestriction(label,edge+1,d).clinicalUse,'blocked');
+  for(const age of [null,-1,'6',6.5,216])assert.equal(inspectResearchRestriction(label,age,d).finding,'invalid-input');
+ }
+ assert.equal(inspectResearchRestriction('unknown',12,d).finding,'no-research-record');
+ for(const change of [x=>x.release='clinical',x=>x.restrictions[0].exclusiveUpperAge=5,x=>x.restrictions[0].status='approved',x=>x.restrictions[0].evidenceId=x.restrictions[1].evidenceId,x=>x.restrictions.pop()]){
+  const bad=structuredClone(d);change(bad);assert.throws(()=>validateRestrictions(bad));
+ }
 });
