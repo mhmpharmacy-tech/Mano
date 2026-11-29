@@ -8,19 +8,19 @@ type Child = { id: string; alias: string; ageMonths: number };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
   id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
-  card: Card | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
+  card: Card | null; recall: { reason: string; recalledAt: string } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
 type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const button = 'min-h-11 rounded-xl border border-current px-3 text-sm font-bold';
 const section = 'space-y-3 rounded-2xl border border-[#DCE7E1] bg-white p-4 dark:border-[#23344D] dark:bg-[#111C2E]';
 const inputStyle = 'block w-full rounded-lg border bg-transparent p-2';
-const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام' };
+const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
 const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' });
 
 function Field({ name, max }: { name: keyof typeof labels; max: number }) {
-  const multiline = name === 'instructions' || name === 'question' || name === 'text';
+  const multiline = name === 'instructions' || name === 'question' || name === 'text' || name === 'reason';
   return <label className="block text-sm">{labels[name]}
     {multiline ? <textarea name={name} required maxLength={max} className={inputStyle} /> :
       <input name={name} required maxLength={max} type={name === 'ageMonths' ? 'number' : 'text'}
@@ -66,8 +66,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   async function refresh() {
     const ctx = current.current;
     const version = revision.current;
-    const rows = await api<Workspace>('workspace', undefined, ctx);
-    if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current) setData(rows);
+    try {
+      const rows = await api<Workspace>('workspace', undefined, ctx);
+      if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current) setData(rows);
+    } catch (error) {
+      if (active.current && ctx === current.current && version === revision.current) {
+        setData(null);
+        setNotice('وضعیت به‌روز کارت‌ها تأیید نشد. برای مشاهده دستور معتبر دوباره متصل شوید.');
+      }
+      throw error;
+    }
   }
 
   async function load() {
@@ -88,11 +96,18 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       else void load().catch(() => {});
     };
     document.addEventListener('visibilitychange', check);
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'visible' && current.current && !pending.current) void refresh().catch(() => {});
+    }, 30000);
+    const offline = () => { revision.current++; setData(null); setNotice('اتصال قطع است؛ اعتبار کارت مراقبت قابل بررسی نیست.'); };
+    window.addEventListener('offline', offline);
     return () => {
       active.current = false;
       current.current = '';
       revision.current++;
       document.removeEventListener('visibilitychange', check);
+      window.clearInterval(interval);
+      window.removeEventListener('offline', offline);
     };
     // Requests validate account context on both the client and server.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -140,6 +155,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     const body: Record<string, unknown> = Object.fromEntries(new FormData(form));
     if ('ageMonths' in body) body.ageMonths = Number(body.ageMonths);
     if ('attested' in body) body.attested = true;
+    if ('confirmed' in body) body.confirmed = true;
     if (path === 'children' || path === 'cases' || path.endsWith('/message')) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
@@ -201,7 +217,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
           {data.cases.map(c => <article className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
-            {c.card ? <>
+            {c.recall ? <div role="alert" className="rounded-xl border border-red-600 p-3">
+              <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
+              <p>{c.recall.reason}</p>
+              <time dateTime={c.recall.recalledAt}>{dateFormat.format(new Date(c.recall.recalledAt))}</time>
+              <p>برای دستور جایگزین با داروساز یا پزشک تماس بگیرید. تغییر خودسرانه درمان توصیه نمی‌شود.</p>
+            </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
             </> : !family && surface === 'desk' && !c.withdrawn ?
@@ -211,8 +232,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>
               </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+            {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
+              <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
+              <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
+                <Field name="reason" max={600} />
+                <label><input required type="checkbox" name="confirmed" /> ابطال دائمی کارت را تأیید می‌کنم.</label>
+                <button className={button}>ابطال کارت مراقبت</button>
+              </form>
+            </details>}
+            {c.recall && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
             {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
-            {c.card && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
+            {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
               <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
             </form>}
             {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={button} onClick={() => {
