@@ -8,6 +8,7 @@ import { connectDatabase, verifyDatabase, transaction, setSession, requireValue,
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
 import { addChild, requestCare, updateCase, workspace } from './records.mjs';
+import { checkLiquidConsistency } from './liquid-consistency.mjs';
 
 export function careApp(pool, site, dist) {
   const app = express();
@@ -61,6 +62,10 @@ export function careApp(pool, site, dist) {
       if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(req.path==='/liquid-consistency') {
+        requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
+        return checkLiquidConsistency(req.body);
+      }
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);

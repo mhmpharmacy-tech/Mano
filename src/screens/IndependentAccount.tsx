@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
 import { useMano } from '../state/ManoStore.tsx';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
+import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number };
@@ -198,6 +199,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
         </div>
+        {surface === 'desk' && !family && data && <PrivateLiquidConsistency key={user.context}
+          check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
         {surface === 'profile' && family && data && <>
           {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
           <form className={section} onSubmit={e => send(e, 'children')}>

@@ -38,8 +38,25 @@ try{
     return page;
   }
   const f=await account(family.invitation,true),s=await account(staff.invitation,false);
+  const deniedCheck=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return (await fetch('/api/care/liquid-consistency',{method:'POST',headers:{...headers,'x-mano-context':account.context,'content-type':'application/json'},
+      body:JSON.stringify({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'})})).status;
+  });
+  assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
   const desk=s.getByTestId('private-care-desk');
+  const guard=desk.getByTestId('private-liquid-consistency');
+  await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
+  for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await guard.locator('[name='+name+']').fill(value);
+  await guard.getByRole('button',{name:'بررسی سازگاری عددی'}).click();
+  await guard.getByText(/عدم تطابق mg و mL/).waitFor();
+  await guard.locator('[name=enteredMl]').fill('۲٫۵');
+  await guard.getByText(/عدم تطابق mg و mL/).waitFor({state:'hidden'});
+  await guard.getByRole('button',{name:'بررسی سازگاری عددی'}).click();
+  await guard.getByText(/این تأیید دوز درمانی نیست/).waitFor();
+  await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
   const request=f.getByTestId('private-care-desk');
   const cards=f.getByTestId('private-care-cards');
   await profile.locator('[name=alias]').fill('کودک نمونه');await profile.locator('[name=ageMonths]').fill('12');

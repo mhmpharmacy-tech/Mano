@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {createAuthLimiter} from './care/auth-limiter.mjs';
+import {checkLiquidConsistency} from './care/liquid-consistency.mjs';
 import {bearer,databaseOptions,digest,sameToken,validProfile,validShare} from './policy.mjs';
 const token=()=>randomBytes(32).toString('base64url');
 test('session token and deployment gate reject malformed or mismatched credentials',()=>{
@@ -48,4 +49,21 @@ test('private care authentication bounds aggregate attempts and peer memory',()=
   assert.equal(allow('c'),false);assert.equal(allow('a'),true);
   assert.equal(allow('b'),false);
   now=100;assert.equal(allow('c'),true);assert.equal(allow('b'),true);
+});
+
+test('liquid arithmetic guard uses exact ratios and supports Persian decimal input',()=>{
+  const a={weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'};
+  assert.deepEqual(checkLiquidConsistency(a),{status:'consistent'});
+  assert.deepEqual(checkLiquidConsistency({...a,enteredMl:'25'}),{status:'mismatch'});
+  assert.deepEqual(checkLiquidConsistency({...a,enteredMl:'۲٫۵'}),{status:'consistent'});
+  assert.deepEqual(checkLiquidConsistency({weightKg:'۱',labelMg:'0.3',labelMl:'0.1',enteredMg:'0.9',enteredMl:'0.3'}),{status:'consistent'});
+});
+test('liquid guard rejects ambiguity, nonpositive values, hidden units, excess precision and missing fields',()=>{
+  const a={weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'};
+  for(const x of ['','0','-1','+1','1e2','1,5','1/5','2.5 mL',' 2.5','2.5001','0002','Infinity','NaN',2.5,null,'1000000']){
+    assert.deepEqual(checkLiquidConsistency({...a,enteredMl:x}),{status:'invalid',invalidFields:['enteredMl']});
+  }
+  assert.equal(checkLiquidConsistency({...a,weightKg:'0'}).status,'invalid');
+  assert.equal(checkLiquidConsistency({...a,role:'pharmacist'}).status,'invalid');
+  assert.equal(checkLiquidConsistency(null).status,'invalid');
 });
