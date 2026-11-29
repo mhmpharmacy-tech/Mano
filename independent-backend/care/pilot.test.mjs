@@ -64,6 +64,8 @@ try{
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
+  await request.getByTestId('family-case-status').getByText('درخواست ارسال شده؛ هنوز دستور جدید صادر نشده است',{exact:true}).waitFor();
+  assert.equal(await request.getByTestId('private-family-care-card').count(),0);
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
   const issueForm=desk.getByTestId('private-care-issue-form');
@@ -97,6 +99,15 @@ try{
   await familyGuide.getByRole('button',{name:'دستور برایم روشن نیست؛ سؤال دارم'}).click();
   assert.equal(await cards.locator('[name=text]').evaluate(el=>el===document.activeElement),true);
   assert.equal(await familyGuide.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+  await cards.getByTestId('family-refresh-status').locator('time').waitFor();
+  await cards.getByTestId('family-case-status').getByText('کارت مراقبت صادر شده است',{exact:true}).waitFor();
+  await f.context().setOffline(true);
+  await cards.getByTestId('family-unavailable').waitFor();
+  await familyGuide.waitFor({state:'hidden'});
+  await f.context().setOffline(false);
+  await refresh(cards);
+  await familyGuide.getByTestId('family-instructions').waitFor();
+  assert.equal(await familyGuide.getByTestId('family-instructions').textContent(),'نمونه instructions');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
@@ -119,6 +130,7 @@ try{
   await desk.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
+  await cards.getByTestId('family-case-status').getByText('کارت قبلی لغو شده است',{exact:true}).waitFor();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
   await familyGuide.waitFor({state:'hidden'});
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});

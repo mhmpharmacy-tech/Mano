@@ -36,6 +36,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate } = useMano();
   const [user, setUser] = useState<Account | null>(null);
   const [data, setData] = useState<Workspace | null>(null);
+  const [lastCheckedAt, setLastCheckedAt] = useState<number | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const active = useRef(true);
@@ -76,7 +77,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     const sequence = ++refreshSequence.current;
     try {
       const rows = await api<Workspace>('workspace', undefined, ctx, AbortSignal.timeout(10000));
-      if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current && sequence === refreshSequence.current) setData(rows);
+      if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current && sequence === refreshSequence.current) {
+        setData(rows);
+        setLastCheckedAt(Date.now());
+      }
     } catch (error) {
       if (active.current && ctx === current.current && version === revision.current && sequence === refreshSequence.current) {
         setData(null);
@@ -211,6 +215,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
         </div>
+        {family && surface !== 'profile' && (data ? <p className="text-sm leading-6" data-testid="family-refresh-status">
+          {lastCheckedAt !== null && <>آخرین دریافت اطلاعات: <time dateTime={new Date(lastCheckedAt).toISOString()}>{dateFormat.format(new Date(lastCheckedAt))}</time>. </>}
+          این زمان، تأیید دوباره دستور درمان نیست. برای تغییرات جدید از دکمه به‌روزرسانی استفاده کنید.
+        </p> : <div role="status" className="rounded-xl border p-3 text-sm leading-7" data-testid="family-unavailable">
+          <p className="font-bold">اطلاعات کارت اکنون در دسترس نیست.</p>
+          <p>اتصال را بررسی و دوباره به‌روزرسانی کنید. اگر دستور فعلی روشن نیست، با داروساز یا پزشک تماس بگیرید. در وضعیت فوری منتظر پیام نمانید.</p>
+        </div>)}
         {surface === 'desk' && !family && data && <PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
         {surface === 'profile' && family && data && <>
@@ -238,6 +249,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
           {data.cases.map(c => <article className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
+            {family && <p data-testid="family-case-status" className="text-sm font-bold">
+              {c.recall ? 'کارت قبلی لغو شده است' : c.withdrawn ? 'اشتراک‌گذاری با داروخانه پایان یافته' :
+                c.card ? 'کارت مراقبت صادر شده است' : 'درخواست ارسال شده؛ هنوز دستور جدید صادر نشده است'}
+            </p>}
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-red-600 p-3">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
@@ -259,7 +274,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <button className={button}>ارسال درخواست کارت اصلاحی</button>
                 </form>
               </details>}
-            </div> : c.card ? family ? <PrivateFamilyCareCard card={c.card} pharmacy={c.pharmacy}
+            </div> : c.card ? family ? <PrivateFamilyCareCard card={c.card} pharmacy={c.pharmacy} sharingEnded={c.withdrawn}
               onQuestion={c.withdrawn?undefined:()=>document.getElementById('care-message-'+c.id)?.focus()} /> : <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
@@ -277,7 +292,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <PrivateCardReview />
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>
-              </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+              </form> : !c.withdrawn && <p>{family?'در انتظار بررسی داروساز. زمان پاسخ مشخص نیست؛ در صورت نیاز فوری تماس مستقیم بگیرید.':'در انتظار بررسی داروساز'}</p>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
