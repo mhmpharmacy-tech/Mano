@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 
 const checks=[
   ['patientReviewed','سن فعلی، وزن مرتبط و وضعیت کودک را بررسی کردم.'],

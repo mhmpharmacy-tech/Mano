@@ -66,7 +66,9 @@ try{
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
-  const issueForm=desk.locator('form').filter({has:desk.getByRole('button',{name:'صدور کارت مراقبت'})});
+  const issueForm=desk.getByTestId('private-care-issue-form');
+  await issueForm.waitFor({state:'visible'});
+  assert.equal(await issueForm.count(),1);
   const attest=async form=>{for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) await form.locator('[name='+name+']').check();};
   for(const name of ['medicine','strength','instructions','followUp'])await issueForm.locator('[name='+name+']').fill('نمونه '+name);
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
@@ -77,7 +79,9 @@ try{
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   await issueForm.locator('[name=review_enteredMl]').fill('۲٫۵');
-  assert.equal(await issueForm.locator('[name=attested]').isChecked(),false);
+  for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) {
+    assert.equal(await issueForm.locator('[name='+name+']').isChecked(),false, name+' must be cleared after editing');
+  }
   await attest(issueForm);
   await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await desk.locator('[name=text]').waitFor();

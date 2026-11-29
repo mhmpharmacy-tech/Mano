@@ -262,9 +262,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
             </> : !family && surface === 'desk' && !c.withdrawn ?
-              <form className="space-y-2" onChange={e=>{
-                const target=e.target as HTMLInputElement;
-                if(target.type!=='checkbox') for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
+              <form className="space-y-2" data-testid="private-care-issue-form" onChange={e=>{
+                const target=e.target;
+                if(!(target instanceof HTMLInputElement && target.type==='checkbox')) for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
                   const item=e.currentTarget.elements.namedItem(name);
                   if(item instanceof HTMLInputElement) item.checked=false;
                 }
