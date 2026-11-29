@@ -21,3 +21,9 @@
 
 ## Scope of this change
 Repair APK workflow without weakening checks. Bound private passkey auth attempts per peer and globally before JSON parsing; add expiry/capacity tests. In-memory limits reset on restart and are shared by users behind a proxy; production needs reviewed distributed and account-aware enforcement. No claim of release readiness.
+
+## Safety recall increment
+- Immutable card_recalls row with case-scoped RLS; authorized pharmacist in active consent case can recall once, with required reason and confirmation. Original card remains in database, workspace suppresses original instructions after recall. No deletion, no automatic replacement or dosing. Family sees invalidation and contact prompt; messages are historical context, not valid medication orders.
+- Browser test covers family denial, pharmacist recall, old instruction absent, original card retained, then consent withdrawal. UI polls visible workspace, bounds network requests, discards out-of-order responses and hides data when refresh fails/offline. This is not instant recall delivery, nor a substitute for direct contact.
+- Fresh disposable schema only; existing database requires separately reviewed migration. The prior v1 synthetic backup does NOT cover this schema. Do not apply to Liara or patient data.
+- Blocking residual risk: a recall after consent withdrawal requires a separately authorized safety-notification process; current implementation deliberately does not reopen access. Before patient use, add verified delivery/acknowledgment, versioned replacements, cross-pharmacy denial and concurrent recall tests, offline/stale-data and real-device validation. No inference of clinical safety from these commits alone.
