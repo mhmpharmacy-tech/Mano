@@ -1,3 +1,4 @@
+import { PrivateCarePanel } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
   ArrowRight,
@@ -21,7 +22,6 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { LocalBackupPanel } from '../components/LocalBackupPanel.tsx';
 import { OnlineAccountPanel } from '../components/OnlineAccountPanel.tsx';
 
-const IndependentAccount = React.lazy(() => import('./IndependentAccount.tsx').then(m => ({ default: m.IndependentAccount })));
 
 export const MyChildScreen: React.FC = () => {
   const {
@@ -118,7 +118,7 @@ export const MyChildScreen: React.FC = () => {
         title="سوابق و پیش‌نویس‌ها در مرورگر همین دستگاه ذخیره می‌شوند"
         body="این پرونده مستقل از حساب آنلاین است. ورود یا خروج از حساب، این ثبت‌ها را به سرور منتقل یا از دستگاه پاک نمی‌کند. در دستگاه مشترک، از اطلاعات واقعی بیمار استفاده نکنید. ارسال آنلاین فقط از فرم جداگانه و با رضایت شما انجام می‌شود؛ پاسخ هوش مصنوعی در این نسخه فعال نیست."
       />
-      {import.meta.env.VITE_MANO_PRIVATE_CARE === 'true' && <IndependentAccount />}
+      <PrivateCarePanel surface="profile" />
       <OnlineAccountPanel />
       {(currentAge.status === 'conflict' || currentAge.status === 'invalid') && !clearBirthDate ? (
         <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={currentAge.messageFa ?? ''} testId="age-profile-conflict" />

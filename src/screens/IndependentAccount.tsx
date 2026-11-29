@@ -1,92 +1,229 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { startRegistration, startAuthentication } from '@simplewebauthn/browser';
+import React, { useEffect, useRef, useState } from 'react';
+import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
+import { useMano } from '../state/ManoStore.tsx';
+import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 
-type Account = { role:'family'|'pharmacist'; label:string; context:string };
-type Child = { id:string; alias:string; ageMonths:number };
-type Row = { id:string; alias:string; ageMonths:number; pharmacy:string; question:string; withdrawn:boolean;
-  card:null|{medicine:string;strength:string;instructions:string;followUp:string};
-  messages:{id:string;role:string;text:string}[] };
-type Workspace = { children:Child[]; pharmacies:{id:string;name:string}[]; cases:Row[] };
-const button='min-h-11 rounded-xl border border-current px-3 text-sm font-bold';
-const section='space-y-3 rounded-2xl border border-[#DCE7E1] p-4';
-const labels={alias:'لقب کودک',ageMonths:'سن هنگام ثبت (ماه)',question:'پرسش غیرفوری',medicine:'نام دارو',strength:'غلظت یا قدرت',instructions:'دستور مصرف',followUp:'برنامه پیگیری',text:'متن پیام'};
-function field(name:keyof typeof labels,max:number){
-  return <label key={name} className="block text-sm">{labels[name]}<input name={name} required maxLength={max} type={name==='ageMonths'?'number':'text'} min={0} max={215} className="block w-full rounded-lg border bg-transparent p-2"/></label>;
+type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
+type Child = { id: string; alias: string; ageMonths: number };
+type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
+type Row = {
+  id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
+  card: Card | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
+};
+type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
+const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
+const button = 'min-h-11 rounded-xl border border-current px-3 text-sm font-bold';
+const section = 'space-y-3 rounded-2xl border border-[#DCE7E1] bg-white p-4 dark:border-[#23344D] dark:bg-[#111C2E]';
+const inputStyle = 'block w-full rounded-lg border bg-transparent p-2';
+const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام' };
+const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
+const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' });
+
+function Field({ name, max }: { name: keyof typeof labels; max: number }) {
+  const multiline = name === 'instructions' || name === 'question' || name === 'text';
+  return <label className="block text-sm">{labels[name]}
+    {multiline ? <textarea name={name} required maxLength={max} className={inputStyle} /> :
+      <input name={name} required maxLength={max} type={name === 'ageMonths' ? 'number' : 'text'}
+        min={name === 'ageMonths' ? 0 : undefined} max={name === 'ageMonths' ? 215 : undefined} className={inputStyle} />}
+  </label>;
 }
 
-export function IndependentAccount(){
-  const [user,setUser]=useState<Account|null>(null),[data,setData]=useState<Workspace|null>(null);
-  const [notice,setNotice]=useState(''),[busy,setBusy]=useState(false);
-  const active=useRef(true), current=useRef(''), pending=useRef(false);
-  const attempts=useRef(new WeakMap<HTMLFormElement,{signature:string;id:string}>());
-  function clear(){current.current='';setUser(null);setData(null);}
-  async function api<T>(path:string,body?:object,context=current.current):Promise<T>{
-    const r=await fetch('/api/care/'+path,{method:body?'POST':'GET',credentials:'same-origin',redirect:'error',cache:'no-store',
-      headers:{'x-mano-care':'1','x-mano-context':context,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
-    if(!r.ok){const err=await r.json().catch(()=>({}));
-      if(active.current && current.current===context && (r.status===401||err.code==='SESSION_CHANGED'))clear();
-      throw Error(r.status===401?'ورود یا دعوت‌نامه معتبر لازم است.':r.status===429?'پس از یک دقیقه دوباره تلاش کنید.':'درخواست تأیید نشد. وضعیت پرونده و اتصال را بررسی کنید.');}
-    return r.json() as Promise<T>;
+export function IndependentAccount({ surface }: { surface: CareSurface }) {
+  const { navigate } = useMano();
+  const [user, setUser] = useState<Account | null>(null);
+  const [data, setData] = useState<Workspace | null>(null);
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+  const active = useRef(true);
+  const current = useRef('');
+  const revision = useRef(0);
+  const pending = useRef(false);
+  const attempts = useRef(new WeakMap<HTMLFormElement, { signature: string; id: string }>());
+
+  function clear() {
+    revision.current++;
+    current.current = '';
+    setUser(null);
+    setData(null);
   }
-  async function refresh(){
-    const ctx=current.current, rows=await api<Workspace>('workspace',undefined,ctx);
-    if(active.current && ctx===current.current)setData(rows);
-  }
-  async function load(){
-    const account=await api<Account>('session');
-    if(!active.current)return;
-    if(current.current!==account.context)setData(null);
-    current.current=account.context;setUser(account);await refresh();
-  }
-  useEffect(()=>{active.current=true;void load().catch(()=>{});
-    const check=()=>{if(document.visibilityState==='hidden'){setData(null);}else void load().catch(()=>{if(active.current)clear();});};
-    document.addEventListener('visibilitychange',check);
-    return ()=>{active.current=false;current.current='';document.removeEventListener('visibilitychange',check);};
-    // All requests bind to the current session through refs.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[]);
-  async function run(fn:()=>Promise<void>){if(pending.current)return;pending.current=true;setBusy(true);setNotice('');
-    try{await fn();}catch(e){if(active.current)setNotice(e instanceof Error?e.message:'عملیات کامل نشد.');}
-    finally{pending.current=false;if(active.current)setBusy(false);}}
-  async function login(){const optionsJSON=await api<Parameters<typeof startAuthentication>[0]['optionsJSON']>('auth/login/begin',{});
-    const response=await startAuthentication({optionsJSON});await api('auth/login/finish',{response});await load();}
-  function send(e:React.FormEvent<HTMLFormElement>,path:string){
-    e.preventDefault();const form=e.currentTarget;const body:Record<string,unknown>=Object.fromEntries(new FormData(form));
-    if('ageMonths' in body)body.ageMonths=Number(body.ageMonths);
-    if('attested' in body)body.attested=true;
-    if(path==='children'||path==='cases'||path.endsWith('/message')){
-      const signature=JSON.stringify([current.current,path,body]);let a=attempts.current.get(form);
-      if(!a||a.signature!==signature){a={signature,id:crypto.randomUUID()};attempts.current.set(form,a);}body.id=a.id;
+
+  async function api<T>(path: string, body?: object, context = current.current): Promise<T> {
+    const response = await fetch('/api/care/' + path, {
+      method: body ? 'POST' : 'GET', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
+      headers: { 'x-mano-care': '1', 'x-mano-context': context, ...(body ? { 'content-type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      if (active.current && current.current === context && (response.status === 401 || error.code === 'SESSION_CHANGED')) clear();
+      if (response.status === 401) throw Error('ورود یا دعوت‌نامه معتبر لازم است.');
+      if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
+      throw Error('درخواست تأیید نشد. وضعیت پرونده و اتصال را بررسی کنید.');
     }
-    void run(async()=>{await api(path,body);form.reset();attempts.current.delete(form);setNotice('ثبت شد.');await refresh();});
+    return response.json() as Promise<T>;
   }
-  return <section className={section}><h2 className="font-bold">حساب مستقل مراقبت داروخانه</h2>
+
+  async function refresh() {
+    const ctx = current.current;
+    const version = revision.current;
+    const rows = await api<Workspace>('workspace', undefined, ctx);
+    if (active.current && document.visibilityState !== 'hidden' && ctx === current.current && version === revision.current) setData(rows);
+  }
+
+  async function load() {
+    const version = ++revision.current;
+    const account = await api<Account>('session');
+    if (!active.current || document.visibilityState === 'hidden' || version !== revision.current) return;
+    if (current.current !== account.context) setData(null);
+    current.current = account.context;
+    setUser(account);
+    await refresh();
+  }
+
+  useEffect(() => {
+    active.current = true;
+    void load().catch(() => {});
+    const check = () => {
+      if (document.visibilityState === 'hidden') { clear(); setNotice(''); }
+      else void load().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      active.current = false;
+      current.current = '';
+      revision.current++;
+      document.removeEventListener('visibilitychange', check);
+    };
+    // Requests validate account context on both the client and server.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function run(fn: () => Promise<void>) {
+    if (pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    setNotice('');
+    try { await fn(); }
+    catch (error) {
+      if (active.current) setNotice(error instanceof DOMException && error.name === 'NotAllowedError' ?
+        'تأیید کلید عبور کامل نشد. می‌توانید دوباره تلاش کنید.' : error instanceof Error ? error.message : 'عملیات کامل نشد.');
+    } finally {
+      pending.current = false;
+      if (active.current) setBusy(false);
+    }
+  }
+
+  async function login() {
+    const optionsJSON = await api<Parameters<typeof startAuthentication>[0]['optionsJSON']>('auth/login/begin', {});
+    const response = await startAuthentication({ optionsJSON });
+    await api('auth/login/finish', { response });
+    await load();
+  }
+
+  function register(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const invitation = new FormData(form).get('invitation');
+    void run(async () => {
+      const optionsJSON = await api<Parameters<typeof startRegistration>[0]['optionsJSON']>('auth/register/begin', { invitation });
+      const response = await startRegistration({ optionsJSON });
+      await api('auth/register/finish', { response });
+      form.reset();
+      if (active.current) setNotice('کلید ثبت شد. ورود با کلید عبور را انتخاب کنید.');
+    });
+  }
+
+  function send(event: React.FormEvent<HTMLFormElement>, path: string) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const context = current.current;
+    const body: Record<string, unknown> = Object.fromEntries(new FormData(form));
+    if ('ageMonths' in body) body.ageMonths = Number(body.ageMonths);
+    if ('attested' in body) body.attested = true;
+    if (path === 'children' || path === 'cases' || path.endsWith('/message')) {
+      const signature = JSON.stringify([context, path, body]);
+      let attempt = attempts.current.get(form);
+      if (attempt?.signature !== signature) {
+        attempt = { signature, id: crypto.randomUUID() };
+        attempts.current.set(form, attempt);
+      }
+      body.id = attempt.id;
+    }
+    void run(async () => {
+      await api(path, body, context);
+      if (!active.current || current.current !== context) return;
+      form.reset();
+      attempts.current.delete(form);
+      setNotice('ثبت شد.');
+      await refresh();
+    });
+  }
+
+  const family = user?.role === 'family';
+  return <section className={'no-print ' + section} aria-label={titles[surface]} data-testid={'private-care-' + surface}>
+    <h2 className="font-bold">{titles[surface]}</h2>
     {notice && <p role="status">{notice}</p>}
-    <fieldset disabled={busy} className="space-y-4">{!user ? <>
-      <button type="button" className={button} onClick={()=>void run(login)}>ورود با کلید عبور</button>
-      <form onSubmit={e=>{e.preventDefault();const form=e.currentTarget;const invitation=new FormData(form).get('invitation');
-        void run(async()=>{const optionsJSON=await api<Parameters<typeof startRegistration>[0]['optionsJSON']>('auth/register/begin',{invitation});
-          const response=await startRegistration({optionsJSON});await api('auth/register/finish',{response});form.reset();setNotice('کلید ثبت شد. ورود با کلید عبور را انتخاب کنید.');});}}>
-        <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className="m-2 border bg-transparent" /></label>
-        <button className={button}>ثبت کلید عبور</button></form></> : <>
-      <p>{user.label} · {user.role==='family'?'خانواده':'داروساز تأییدشده'}</p>
-      <button className={button} onClick={()=>void run(refresh)}>به‌روزرسانی پرونده‌ها</button>{' '}
-      <button className={button} onClick={()=>void run(async()=>{await api('logout',{});clear();})}>خروج از حساب مستقل</button>
-      {user.role==='family' && data && <>
-        <form className={section} onSubmit={e=>send(e,'children')}>{field('alias',80)}{field('ageMonths',3)}<button className={button}>ثبت کودک در حساب</button></form>
-        {data.children.length>0 && <form className={section} onSubmit={e=>send(e,'cases')}>
-          <label>کودک <select required name="childId">{data.children.map(c=><option key={c.id} value={c.id}>{c.alias}</option>)}</select></label>
-          <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-          {field('question',600)}<label><input required type="checkbox" name="consent" value="care-v1"/> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
-          <button className={button}>ارسال درخواست مراقبت</button></form>}</>}
-      {data && <h3>۳۰ درخواست اخیر</h3>}
-      {data?.cases.map(c=><article className={section} key={c.id}><h4>{c.alias} · {c.ageMonths} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
-        {c.card ? <dl>{Object.entries(c.card).filter(([k])=>k in labels).map(([k,v])=><div key={k}><dt>{labels[k as keyof typeof labels]}</dt><dd>{v}</dd></div>)}</dl>
-          : user.role==='pharmacist' && !c.withdrawn && <form className="space-y-2" onSubmit={e=>send(e,'cases/'+c.id+'/card')}>
-            {field('medicine',120)}{field('strength',100)}{field('instructions',1500)}{field('followUp',120)}
-            <label><input required type="checkbox" name="attested"/> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label><button className={button}>صدور کارت مراقبت</button></form>}
-        {c.messages.map(m=><p key={m.id}>{m.role==='family'?'خانواده':'داروساز'} · {m.text}</p>)}
-        {c.card && !c.withdrawn && <form onSubmit={e=>send(e,'cases/'+c.id+'/message')}>{field('text',1000)}<button className={button}>ارسال پیام پیگیری</button></form>}
-        {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : user.role==='family' && <button className={button} onClick={()=>{if(window.confirm('دسترسی این داروخانه به درخواست لغو شود؟'))void run(async()=>{await api('cases/'+c.id+'/withdraw',{confirmed:true});await refresh();});}}>لغو دسترسی داروخانه</button>}
-      </article>)}</>}</fieldset></section>;
+    <fieldset disabled={busy} className="space-y-4">
+      {!user ? <>
+        <button type="button" className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+        <form onSubmit={register}>
+          <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className="m-2 border bg-transparent" /></label>
+          <button className={button}>ثبت کلید عبور</button>
+        </form>
+      </> : <>
+        <p>{user.label} · {family ? 'خانواده' : 'داروساز تأییدشده'}</p>
+        <div className="flex flex-wrap gap-2">
+          <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
+          <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
+        </div>
+        {surface === 'profile' && family && data && <>
+          {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
+          <form className={section} onSubmit={e => send(e, 'children')}>
+            <Field name="alias" max={80} /><Field name="ageMonths" max={3} />
+            <button className={button}>ثبت کودک در حساب</button>
+          </form>
+        </>}
+        {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}
+        {surface !== 'cards' && <button className={button} onClick={() => navigate({ name: 'care-cards' })}>مشاهده کارت‌ها و پیگیری</button>}
+        {surface === 'desk' && family && data && (data.children.length === 0 ?
+          <button className={button} onClick={() => navigate({ name: 'my-child' })}>ثبت کودک برای درخواست مراقبت</button> :
+          data.pharmacies.length === 0 ? <p>در حال حاضر داروخانه‌ای برای پذیرش درخواست در دسترس نیست.</p> :
+          <form className={section} onSubmit={e => send(e, 'cases')}>
+            <label>کودک <select required name="childId">{data.children.map(c => <option key={c.id} value={c.id}>{c.alias}</option>)}</select></label>
+            <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+            <Field name="question" max={600} />
+            <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
+            <button className={button}>ارسال درخواست مراقبت</button>
+          </form>
+        )}
+        {surface !== 'profile' && data && <>
+          <h3>{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
+          {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
+          {data.cases.map(c => <article className={section} key={c.id}>
+            <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
+            {c.card ? <>
+              <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
+              <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
+            </> : !family && surface === 'desk' && !c.withdrawn ?
+              <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
+                <Field name="medicine" max={120} /><Field name="strength" max={100} />
+                <Field name="instructions" max={1500} /><Field name="followUp" max={120} />
+                <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
+                <button className={button}>صدور کارت مراقبت</button>
+              </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+            {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
+            {c.card && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
+              <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
+            </form>}
+            {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={button} onClick={() => {
+              if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟')) void run(async () => {
+                await api('cases/' + c.id + '/withdraw', { confirmed: true });
+                await refresh();
+              });
+            }}>لغو دسترسی داروخانه</button>}
+          </article>)}
+        </>}
+      </>}
+    </fieldset>
+  </section>;
 }

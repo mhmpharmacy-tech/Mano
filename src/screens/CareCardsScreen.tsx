@@ -1,3 +1,4 @@
+import { PrivateCarePanel } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import { ArrowRight, Copy, Plus, Printer, QrCode, Trash2 } from 'lucide-react';
 import type { CareCardEntry } from '../domain/models.ts';
@@ -128,6 +129,8 @@ export const CareCardsScreen: React.FC<{ cardId?: string }> = ({ cardId }) => {
           <span>خانه</span>
         </button>
       </div>
+
+      {!cardId && <PrivateCarePanel surface="cards" />}
 
       {/* Card Builder */}
       {!cardId && <form

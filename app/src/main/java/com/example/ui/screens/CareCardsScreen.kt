@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.privateCareLink
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -230,6 +233,7 @@ private fun CareCardsContent(
       contentPadding = PaddingValues(horizontal = spacing.screenHorizontal, vertical = 16.dp),
       verticalArrangement = Arrangement.spacedBy(spacing.sectionGap),
     ) {
+      privateCareLink(PrivateCareDestination.CARDS)
       item {
         SectionCard(modifier = Modifier.testTag("care_cards_hero")) {
           Row(
@@ -760,7 +764,7 @@ private fun CareCardPresentation(
           }
         }
         if (showQrSharePreview) {
-          val qrUrl = "${ManoDomainLinks.homeUrl()}/care-card/${card.shareToken}"
+          val qrUrl = "${ManoDomainLinks.homeUrl()}care-card/${android.net.Uri.encode(card.shareToken)}"
           val qrBitmap = remember(qrUrl) { PharmacyQrCard.createQrBitmap(qrUrl) }
           Surface(
             color = colors.background,
