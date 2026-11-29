@@ -8,6 +8,7 @@ type Child = { id: string; alias: string; ageMonths: number };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
   id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
+  isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
 type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
@@ -161,7 +162,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if ('ageMonths' in body) body.ageMonths = Number(body.ageMonths);
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
-    if (path === 'children' || path === 'cases' || path.endsWith('/message')) {
+    if (path === 'children' || path === 'cases' || (path.endsWith('/message') || path.endsWith('/replacement'))) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
       if (attempt?.signature !== signature) {
@@ -222,6 +223,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
           {data.cases.map(c => <article className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
+            {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-red-600 p-3">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
               <p>{c.recall.reason}</p>
@@ -233,6 +235,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <button className={button}>تأیید دریافت هشدار</button>
                 </form> : <p className="font-bold">دریافت هشدار هنوز تأیید نشده؛ پیگیری مستقیم لازم است.</p>}
 
+              {c.replacementRequested ? <p>درخواست کارت اصلاحی ثبت شده است؛ کارت قبلی همچنان باطل است.</p> : family && <details>
+                <summary className="cursor-pointer font-bold">درخواست کارت اصلاحی</summary>
+                <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/replacement')}>
+                  <Field name="question" max={600} />
+                  <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال مجدد لقب، سن و پرسش به همین داروخانه موافقم.</label>
+                  <p>این درخواست جایگزین تماس مستقیم در وضعیت فوری نیست و دستور مصرف جدید ایجاد نمی‌کند.</p>
+                  <button className={button}>ارسال درخواست کارت اصلاحی</button>
+                </form>
+              </details>}
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>

@@ -54,6 +54,29 @@ export async function updateCase(client, actor, caseId, action, body) {
     await client.query('UPDATE mano_care.cases SET withdrawn_at=now() WHERE id=$1 AND withdrawn_at IS NULL',[caseId]);
     return;
   }
+  // Fresh consent opens a new case; it never restores the withdrawn predecessor.
+  if (action === 'replacement') {
+    requireValue(actor.role === 'family' && row.family_id === actor.id,403,'NOT_ALLOWED');
+    fields(body,['id','question','consent']);
+    requireValue(body.consent === 'care-v1');
+    const nextId=idField(body.id),question=textField(body.question,600);
+    requireValue(nextId !== caseId);
+    const {rows:[existing]}=await client.query(`SELECT l.next_case_id,n.question FROM mano_care.case_replacements l
+      JOIN mano_care.cases n ON n.id=l.next_case_id WHERE l.previous_case_id=$1`,[caseId]);
+    if (existing) {
+      requireValue(existing.next_case_id===nextId && existing.question===question,409,'CONFLICT');
+      return;
+    }
+    const inserted=await client.query(`INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version)
+      SELECT $2,p.child_id,p.family_id,p.pharmacy_id,$3,'care-v1'
+      FROM mano_care.cases p JOIN mano_care.card_recalls r ON r.case_id=p.id
+      JOIN mano_care.pharmacies f ON f.id=p.pharmacy_id AND f.active
+      WHERE p.id=$1 AND p.family_id=$4
+      ON CONFLICT(id) DO NOTHING`,[caseId,nextId,question,actor.id]);
+    requireValue(inserted.rowCount===1,409,'CONFLICT');
+    await client.query('INSERT INTO mano_care.case_replacements(previous_case_id,next_case_id) VALUES ($1,$2)',[caseId,nextId]);
+    return;
+  }
   // Families retain access to warnings already issued even after withdrawing sharing.
   if (action === 'ack-recall') {
     requireValue(actor.role === 'family' && row.family_id === actor.id,403,'NOT_ALLOWED');
@@ -105,6 +128,8 @@ export async function workspace(client, actor) {
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
   const { rows: cases } = await client.query(`SELECT c.id, p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
+    incoming.next_case_id IS NOT NULL AS "isReplacement",
+    outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
     CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
@@ -115,6 +140,8 @@ export async function workspace(client, actor) {
     JOIN mano_care.pharmacies p ON p.id=c.pharmacy_id LEFT JOIN mano_care.cards k ON k.case_id=c.id
     LEFT JOIN mano_care.card_recalls r ON r.case_id=c.id
     LEFT JOIN mano_care.recall_receipts rr ON rr.case_id=c.id
+    LEFT JOIN mano_care.case_replacements incoming ON incoming.next_case_id=c.id
+    LEFT JOIN mano_care.case_replacements outgoing ON outgoing.previous_case_id=c.id
     ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`);
   return { children, pharmacies, cases };
 }

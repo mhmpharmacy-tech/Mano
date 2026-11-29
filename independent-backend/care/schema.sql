@@ -184,4 +184,26 @@ CREATE POLICY receipt_create ON recall_receipts FOR INSERT WITH CHECK (
 REVOKE ALL ON recall_receipts FROM PUBLIC;
 GRANT SELECT ON recall_receipts TO mano_care_app;
 GRANT INSERT(case_id,family_id) ON recall_receipts TO mano_care_app;
+-- Each recalled card can have at most one successor case, with fresh family consent.
+-- Historical instructions remain immutable; a successor is separately issued.
+CREATE TABLE case_replacements (
+  previous_case_id uuid PRIMARY KEY REFERENCES card_recalls(case_id),
+  next_case_id uuid NOT NULL UNIQUE REFERENCES cases(id),
+  CHECK (previous_case_id <> next_case_id)
+);
+ALTER TABLE case_replacements ENABLE ROW LEVEL SECURITY;
+CREATE POLICY replacement_read ON case_replacements FOR SELECT USING (
+  EXISTS(SELECT 1 FROM cases c WHERE c.id=case_replacements.previous_case_id)
+  AND EXISTS(SELECT 1 FROM cases c WHERE c.id=case_replacements.next_case_id)
+);
+CREATE POLICY replacement_create ON case_replacements FOR INSERT WITH CHECK (
+  EXISTS(SELECT 1 FROM cases p JOIN cases n
+    ON n.family_id=p.family_id AND n.child_id=p.child_id AND n.pharmacy_id=p.pharmacy_id
+    WHERE p.id=case_replacements.previous_case_id AND n.id=case_replacements.next_case_id
+      AND n.withdrawn_at IS NULL AND n.consent_version='care-v1'
+      AND n.family_id IN (SELECT id FROM actor() WHERE role='family'))
+);
+REVOKE ALL ON case_replacements FROM PUBLIC;
+GRANT SELECT ON case_replacements TO mano_care_app;
+GRANT INSERT(previous_case_id,next_case_id) ON case_replacements TO mano_care_app;
 COMMIT;
