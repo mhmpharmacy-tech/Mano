@@ -167,4 +167,21 @@ CREATE POLICY recall_issue ON card_recalls FOR INSERT WITH CHECK (
 REVOKE ALL ON card_recalls FROM PUBLIC;
 GRANT SELECT ON card_recalls TO mano_care_app;
 GRANT INSERT(case_id,author_id,reason) ON card_recalls TO mano_care_app;
+-- Acknowledgment means receipt of a warning, not treatment adherence.
+CREATE TABLE recall_receipts (
+  case_id uuid PRIMARY KEY REFERENCES card_recalls(case_id),
+  family_id uuid NOT NULL REFERENCES accounts,
+  acknowledged_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE recall_receipts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY receipt_read ON recall_receipts FOR SELECT USING (
+  EXISTS(SELECT 1 FROM cases c WHERE c.id=recall_receipts.case_id)
+);
+CREATE POLICY receipt_create ON recall_receipts FOR INSERT WITH CHECK (
+  family_id IN (SELECT id FROM actor() WHERE role='family')
+  AND EXISTS(SELECT 1 FROM cases c WHERE c.id=recall_receipts.case_id AND c.family_id=recall_receipts.family_id)
+);
+REVOKE ALL ON recall_receipts FROM PUBLIC;
+GRANT SELECT ON recall_receipts TO mano_care_app;
+GRANT INSERT(case_id,family_id) ON recall_receipts TO mano_care_app;
 COMMIT;

@@ -42,7 +42,7 @@ export async function requestCare(client, actor, body) {
 }
 
 export async function updateCase(client, actor, caseId, action, body) {
-  idField(caseId);
+  caseId = idField(caseId);
   // Coordinate a withdrawal, issuance and messages on the same case across connections.
   await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))',[caseId]);
   const { rows: [row] } = await client.query('SELECT family_id,pharmacy_id,withdrawn_at FROM mano_care.cases WHERE id=$1',[caseId]);
@@ -52,6 +52,17 @@ export async function updateCase(client, actor, caseId, action, body) {
     fields(body, ['confirmed']);
     requireValue(body.confirmed === true);
     await client.query('UPDATE mano_care.cases SET withdrawn_at=now() WHERE id=$1 AND withdrawn_at IS NULL',[caseId]);
+    return;
+  }
+  // Families retain access to warnings already issued even after withdrawing sharing.
+  if (action === 'ack-recall') {
+    requireValue(actor.role === 'family' && row.family_id === actor.id,403,'NOT_ALLOWED');
+    fields(body,['confirmed']);
+    requireValue(body.confirmed === true);
+    const values=[caseId,actor.id];
+    const inserted=await client.query(`INSERT INTO mano_care.recall_receipts(case_id,family_id)
+      SELECT case_id,$2 FROM mano_care.card_recalls WHERE case_id=$1 ON CONFLICT(case_id) DO NOTHING`,values);
+    await matchesRetry(client,inserted,'SELECT 1 FROM mano_care.recall_receipts WHERE case_id=$1 AND family_id=$2',values);
     return;
   }
   requireValue(!row.withdrawn_at, 409, 'CLOSED');
@@ -96,13 +107,14 @@ export async function workspace(client, actor) {
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
-    CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at) END AS recall,
+    CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
     coalesce((SELECT jsonb_agg(q ORDER BY q.at,q.id) FROM (
       SELECT m.id,m.author_role AS role,m.body AS text,m.created_at AS at FROM mano_care.messages m
       WHERE m.case_id=c.id ORDER BY m.created_at DESC,m.id DESC LIMIT 20) q),'[]'::jsonb) AS messages
     FROM mano_care.cases c JOIN mano_care.children h ON h.id=c.child_id
     JOIN mano_care.pharmacies p ON p.id=c.pharmacy_id LEFT JOIN mano_care.cards k ON k.case_id=c.id
     LEFT JOIN mano_care.card_recalls r ON r.case_id=c.id
-    ORDER BY c.consent_at DESC,c.id DESC LIMIT 30`);
+    LEFT JOIN mano_care.recall_receipts rr ON rr.case_id=c.id
+    ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`);
   return { children, pharmacies, cases };
 }

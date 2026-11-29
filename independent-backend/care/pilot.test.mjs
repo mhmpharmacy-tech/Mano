@@ -81,6 +81,24 @@ try{
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
+  await desk.getByText('دریافت هشدار هنوز تأیید نشده؛ پیگیری مستقیم لازم است.').waitFor();
+  const staffAck=await s.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    return (await fetch('/api/care/cases/'+ws.cases[0].id+'/ack-recall',{
+      method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({confirmed:true})
+    })).status;
+  });
+  assert.equal(staffAck,403);
+  await cards.locator('[name=confirmed]').check();
+  await cards.getByRole('button',{name:'تأیید دریافت هشدار'}).click();
+  await cards.getByText(/دریافت هشدار توسط خانواده ثبت شده است/).waitFor();
+  await refresh(desk);
+  await desk.getByText(/دریافت هشدار توسط خانواده ثبت شده است/).waitFor();
+  const receipt=await admin.query('SELECT count(*)::int AS n FROM mano_care.recall_receipts');
+  assert.equal(receipt.rows[0].n,1);
   f.once('dialog',d=>d.accept());await cards.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await cards.getByText('دسترسی داروخانه لغو شده است.').waitFor();
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
   await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();

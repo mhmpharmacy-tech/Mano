@@ -8,7 +8,7 @@ type Child = { id: string; alias: string; ageMonths: number };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
   id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
-  card: Card | null; recall: { reason: string; recalledAt: string } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
+  card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
 type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
@@ -227,6 +227,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>{c.recall.reason}</p>
               <time dateTime={c.recall.recalledAt}>{dateFormat.format(new Date(c.recall.recalledAt))}</time>
               <p>برای دستور جایگزین با داروساز یا پزشک تماس بگیرید. تغییر خودسرانه درمان توصیه نمی‌شود.</p>
+              {c.recall.acknowledgedAt ? <p>دریافت هشدار توسط خانواده ثبت شده است. <time dateTime={c.recall.acknowledgedAt}>{dateFormat.format(new Date(c.recall.acknowledgedAt))}</time></p> :
+                family ? <form onSubmit={e => send(e, 'cases/' + c.id + '/ack-recall')}>
+                  <label><input type="checkbox" name="confirmed" required /> هشدار ابطال را خواندم؛ این تأیید به معنی تغییر یا قطع درمان نیست.</label>
+                  <button className={button}>تأیید دریافت هشدار</button>
+                </form> : <p className="font-bold">دریافت هشدار هنوز تأیید نشده؛ پیگیری مستقیم لازم است.</p>}
+
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
