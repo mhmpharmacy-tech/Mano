@@ -90,6 +90,30 @@ export async function updateCase(client, actor, caseId, action, body) {
     return;
   }
   requireValue(!row.withdrawn_at, 409, 'CLOSED');
+  if (action === 'administration') {
+    requireValue(actor.role==='family' && row.family_id===actor.id,403,'NOT_ALLOWED');
+    fields(body,['id','previousId','kind','confirmed']);
+    requireValue(body.confirmed===true && ['reported','correction'].includes(body.kind));
+    const id=idField(body.id), previous=body.previousId===null?null:idField(body.previousId);
+    requireValue(id!==previous);
+    const card=await client.query(`SELECT 1 FROM mano_care.cards k WHERE k.case_id=$1
+      AND NOT EXISTS(SELECT 1 FROM mano_care.card_recalls r WHERE r.case_id=k.case_id)`,[caseId]);
+    requireValue(card.rowCount===1,409,'CARD_UNAVAILABLE');
+    // Retry a previously committed identical report without creating a new event.
+    const {rows:[old]}=await client.query('SELECT case_id,family_id,previous_id,kind FROM mano_care.administration_reports WHERE id=$1',[id]);
+    if(old){
+      requireValue(old.case_id===caseId && old.family_id===actor.id && old.previous_id===previous && old.kind===body.kind,409,'CONFLICT');
+      return;
+    }
+    const {rows:[latest]}=await client.query(`SELECT id,kind FROM mano_care.administration_reports WHERE case_id=$1
+      ORDER BY event_seq DESC LIMIT 1`,[caseId]);
+    requireValue((latest?.id??null)===previous,409,'REPORT_CHANGED');
+    requireValue(body.kind!=='correction'||latest?.kind==='reported',409,'REPORT_CHANGED');
+    const inserted=await client.query(`INSERT INTO mano_care.administration_reports(id,case_id,family_id,previous_id,kind)
+      VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`,[id,caseId,actor.id,previous,body.kind]);
+    requireValue(inserted.rowCount===1,409,'REPORT_CHANGED');
+    return;
+  }
   if (action === 'recall') {
     requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
     fields(body, ['reason','confirmed']);
@@ -136,6 +160,9 @@ export async function workspace(client, actor) {
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
     CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
+    coalesce((SELECT jsonb_agg(jsonb_build_object('id',q.id,'kind',q.kind,'at',q.recorded_at) ORDER BY q.event_seq DESC) FROM (
+      SELECT a.id,a.kind,a.recorded_at,a.event_seq FROM mano_care.administration_reports a
+      WHERE a.case_id=c.id ORDER BY a.event_seq DESC LIMIT 8) q),'[]'::jsonb) AS "administrationReports",
     coalesce((SELECT jsonb_agg(q ORDER BY q.at,q.id) FROM (
       SELECT m.id,m.author_role AS role,m.body AS text,m.created_at AS at FROM mano_care.messages m
       WHERE m.case_id=c.id ORDER BY m.created_at DESC,m.id DESC LIMIT 20) q),'[]'::jsonb) AS messages

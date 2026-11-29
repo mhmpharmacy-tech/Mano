@@ -9,11 +9,13 @@ import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
 import { addChild, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
+import { normalizeFamilyPhone, registerFamilyPassword, loginFamilyPassword } from './family-password.mjs';
 
 export function careApp(pool, site, dist) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
+  const allowPassword = createAuthLimiter({perPeer:8,total:30,capacity:2048,windowMs:300000});
   app.use((req,res,next) => {
     if (req.headers.host !== site.host) return res.sendStatus(400);
     next();
@@ -35,6 +37,21 @@ export function careApp(pool, site, dist) {
     const value=req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
     return value && tokenPattern.test(value) ? value : '';
   }
+  app.post('/api/care/auth/password/:step',async(req,res)=>{
+    const {step}=req.params;
+    requireValue(['register','login'].includes(step),404,'NOT_FOUND');
+    const phone=normalizeFamilyPhone(req.body?.phone);
+    if(!allowPassword(phone||'invalid')){
+      return res.set('Retry-After','300').status(429).json({code:'RATE_LIMIT'});
+    }
+    if(step==='register'){
+      await registerFamilyPassword(pool,req.body);
+    }else{
+      const session=await loginFamilyPassword(pool,req.body,cookie(req,'__Host-mano-care'));
+      res.cookie('__Host-mano-care',session,{...cookieOptions,maxAge:8*3600000});
+    }
+    res.json({ok:true});
+  });
   app.post('/api/care/auth/:purpose/:step',async(req,res) => {
     const {purpose,step}=req.params;
     requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
@@ -62,6 +79,13 @@ export function careApp(pool, site, dist) {
       if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(req.path==='/logout-all-family'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        requireValue(req.body && Object.keys(req.body).length===1 && req.body.confirmed===true);
+        await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[actor.id]);
+        await client.query('SELECT mano_care.logout_family_devices()');
+        return {ok:true};
+      }
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);
@@ -70,13 +94,13 @@ export function careApp(pool, site, dist) {
       if(req.path==='/children') await addChild(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement|administration)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);
       }
       return {ok:true};
     });
-    if(req.path==='/logout') res.clearCookie('__Host-mano-care',cookieOptions);
+    if(req.path==='/logout'||req.path==='/logout-all-family') res.clearCookie('__Host-mano-care',cookieOptions);
     res.json(value);
   });
   app.use((err,_req,res,_next)=>res.status(err instanceof CareError ? err.status : err.status===413?413:err.status===400?400:500).json({code:err instanceof CareError?err.code:err.status===400?'INVALID_INPUT':err.status===413?'PAYLOAD_TOO_LARGE':'UNAVAILABLE'}));

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "release": "research-only",
+  "restrictions": [
+    {
+      "id": "dicyclomine-infant-label-restriction",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "labelId": "us-dicyclomine-hcl-10-5",
+      "evidenceId": "dicyclomine-hydrochloride-infant",
+      "ageUnit": "months",
+      "exclusiveUpperAge": 6,
+      "classification": "label-contraindication",
+      "status": "awaiting-clinical-review"
+    },
+    {
+      "id": "promethazine-infant-label-restriction",
+      "ingredientId": "promethazine-hydrochloride",
+      "labelId": "us-promethazine-hcl-625-5",
+      "evidenceId": "promethazine-hydrochloride-infant",
+      "ageUnit": "months",
+      "exclusiveUpperAge": 24,
+      "classification": "label-contraindication",
+      "status": "awaiting-clinical-review"
+    }
+  ]
+}

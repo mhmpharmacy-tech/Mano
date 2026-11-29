@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 1,
+  "release": "research-only",
+  "sources": [
+    {
+      "id": "label-apap-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / TOPCO ASSOCIATES LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbc367cc-6c79-498e-8fca-1347e6ea1a8c",
+      "updatedOn": "2026-10-21",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-acetaminophen-160-5",
+      "ingredientId": "acetaminophen",
+      "market": "US"
+    },
+    {
+      "id": "label-ibu-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / AptaPharma Inc.",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb995c57-a2cc-4bc7-9c7d-f885c425be64",
+      "updatedOn": "2026-05-10",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-ibuprofen-100-5",
+      "ingredientId": "ibuprofen",
+      "market": "US"
+    },
+    {
+      "id": "aap-apap",
+      "kind": "parent-guidance",
+      "issuer": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx",
+      "updatedOn": "2026-01-30",
+      "checkedOn": "2026-11-29",
+      "labelId": null,
+      "ingredientId": "acetaminophen",
+      "market": "US"
+    },
+    {
+      "id": "aap-ibu",
+      "kind": "parent-guidance",
+      "issuer": "American Academy of Pediatrics",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx",
+      "updatedOn": "2024-09-19",
+      "checkedOn": "2026-11-29",
+      "labelId": null,
+      "ingredientId": "ibuprofen",
+      "market": "US"
+    },
+    {
+      "id": "label-cetirizine-hcl-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Aurohealth LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4de4f544-79cd-4a89-aafb-f2e2688b3c81",
+      "updatedOn": "2026-09-09",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-cetirizine-hcl-1-1",
+      "ingredientId": "cetirizine-hydrochloride",
+      "market": "US"
+    },
+    {
+      "id": "label-loratadine-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Aurohealth LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
+      "updatedOn": "2025-01-20",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-loratadine-5-5",
+      "ingredientId": "loratadine",
+      "market": "US"
+    },
+    {
+      "id": "label-dicyclomine-hcl-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Par Health USA, LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb099db9-f635-4a64-8892-6236971dec45",
+      "updatedOn": "2026-05-08",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-dicyclomine-hcl-10-5",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "market": "US"
+    },
+    {
+      "id": "label-promethazine-hcl-us",
+      "kind": "product-label",
+      "issuer": "DailyMed / Chartwell RX, LLC",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ca17cd4-460e-4d54-8c53-a58a2b80e5cb",
+      "updatedOn": "2026-01-30",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-promethazine-hcl-625-5",
+      "ingredientId": "promethazine-hydrochloride",
+      "market": "US"
+    },
+    {
+      "id": "label-ondansetron-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2086bae8-7c3c-4663-93ac-c86407c524c2",
+      "updatedOn": "2026-01-02",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-ondansetron-4-5",
+      "ingredientId": "ondansetron",
+      "market": "US"
+    },
+    {
+      "id": "label-famotidine-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
+      "updatedOn": "2026-06-24",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-famotidine-40-5-reconstituted",
+      "ingredientId": "famotidine",
+      "market": "US"
+    },
+    {
+      "id": "label-metoclopramide-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74358569-7a24-4a59-a7fc-500d2341d6cb",
+      "updatedOn": "2024-05-28",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-metoclopramide-10-10",
+      "ingredientId": "metoclopramide",
+      "market": "US"
+    },
+    {
+      "id": "label-loperamide-hydrochloride-us",
+      "kind": "product-label",
+      "issuer": "DailyMed",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f693cf6-dced-425f-b25e-37a9f8ec17d6",
+      "updatedOn": "2026-04-06",
+      "checkedOn": "2026-11-29",
+      "labelId": "us-loperamide-hcl-1-75",
+      "ingredientId": "loperamide-hydrochloride",
+      "market": "US"
+    }
+  ],
+  "entries": [
+    {
+      "id": "apap-duplicate",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "interaction",
+      "locator": "Warnings / Do not use",
+      "summaryFa": "مصرف هم‌زمان سایر فرآورده‌های حاوی استامینوفن خطر آسیب کبدی دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-liver",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "precaution",
+      "locator": "Ask a doctor before use",
+      "summaryFa": "در بیماری کبدی، ارزیابی پزشک پیش از مصرف لازم است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-warfarin",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "interaction",
+      "locator": "Ask a doctor or pharmacist before use",
+      "summaryFa": "مصرف وارفارین نیازمند بررسی پزشک یا داروساز است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-skin",
+      "sourceId": "label-apap-us",
+      "ingredientId": "acetaminophen",
+      "category": "adverse-effect",
+      "locator": "Warnings / Allergy alert",
+      "summaryFa": "واکنش پوستی شدید از هشدارهای برچسب است و نیاز به اقدام پزشکی دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-gi",
+      "sourceId": "label-ibu-us",
+      "ingredientId": "ibuprofen",
+      "category": "precaution",
+      "locator": "Warnings / Stomach bleeding warning",
+      "summaryFa": "سابقه زخم یا خونریزی، مصرف ضدانعقاد، استروئید یا NSAID دیگر خطر خونریزی گوارشی را افزایش می‌دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-fluid",
+      "sourceId": "label-ibu-us",
+      "ingredientId": "ibuprofen",
+      "category": "precaution",
+      "locator": "Ask doctor",
+      "summaryFa": "کاهش دریافت مایعات، اتلاف مایع یا بیماری کلیه نیازمند بررسی پزشکی پیش از مصرف است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-allergy",
+      "sourceId": "label-ibu-us",
+      "ingredientId": "ibuprofen",
+      "category": "contraindication",
+      "locator": "Do not use",
+      "summaryFa": "سابقه واکنش حساسیتی به ایبوپروفن یا سایر مسکن‌ها و تب‌برها در بخش منع مصرف آمده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-age",
+      "sourceId": "aap-apap",
+      "ingredientId": "acetaminophen",
+      "category": "age-guidance",
+      "locator": "Table notes",
+      "summaryFa": "راهنمای خانواده AAP مصرف زیر دو سال را منوط به هدایت پزشک می‌داند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "apap-measure",
+      "sourceId": "aap-apap",
+      "ingredientId": "acetaminophen",
+      "category": "administration",
+      "locator": "An oral syringe is best for liquid medicine / Table notes",
+      "summaryFa": "اندازه‌گیری با ابزار مدرج دارویی، نه قاشق آشپزخانه، توصیه شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-age",
+      "sourceId": "aap-ibu",
+      "ingredientId": "ibuprofen",
+      "category": "age-guidance",
+      "locator": "Table notes / Age of child",
+      "summaryFa": "راهنمای AAP مصرف زیر شش ماه را بدون دستور پزشک توصیه نمی‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ibu-measure",
+      "sourceId": "aap-ibu",
+      "ingredientId": "ibuprofen",
+      "category": "administration",
+      "locator": "Table notes / Measuring the dose for liquid medicines",
+      "summaryFa": "ابزار مدرج همراه فرآورده برای اندازه‌گیری حجم توصیه شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-class",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "class",
+      "locator": "Purpose",
+      "summaryFa": "در این برچسب، فرآورده به‌عنوان آنتی‌هیستامین معرفی شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-indication",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "indication",
+      "locator": "Uses",
+      "summaryFa": "تسکین موقت علائم رینیت آلرژیک و آلرژی راه تنفسی فوقانی.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-allergy",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "contraindication",
+      "locator": "Warnings / Do not use",
+      "summaryFa": "سابقه حساسیت به فرآورده، اجزای آن یا آنتی‌هیستامین حاوی هیدروکسی‌زین در بخش منع مصرف ذکر شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-organ",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "renal-hepatic",
+      "locator": "Ask a doctor before use",
+      "summaryFa": "در بیماری کلیوی یا کبدی تعیین نیاز به تغییر دوز باید توسط پزشک انجام شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-sedation",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "interaction",
+      "locator": "When using this product",
+      "summaryFa": "داروهای آرام‌بخش و الکل می‌توانند خواب‌آلودگی را افزایش دهند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-itch",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "adverse-effect",
+      "locator": "When using this product",
+      "summaryFa": "برچسب، احتمال نادر خارش پس از قطع سیتریزین را ذکر می‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-age",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "age-guidance",
+      "locator": "Directions",
+      "summaryFa": "این برچسب OTC برای سن کمتر از دو سال ارجاع به پزشک را تعیین می‌کند؛ این محدودیت معادل حداقل سن تمام اندیکاسیون‌های تجویزی نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "cetirizine-hydrochloride-measure",
+      "sourceId": "label-cetirizine-hcl-us",
+      "ingredientId": "cetirizine-hydrochloride",
+      "category": "administration",
+      "locator": "Directions",
+      "summaryFa": "از پیمانه مدرج همراه همین فرآورده استفاده شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-class",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "class",
+      "locator": "Purpose",
+      "summaryFa": "در این برچسب، فرآورده به‌عنوان آنتی‌هیستامین معرفی شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-indication",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "indication",
+      "locator": "Uses",
+      "summaryFa": "تسکین موقت علائم آلرژی فصلی یا سایر آلرژی‌های راه تنفسی فوقانی.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-allergy",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "contraindication",
+      "locator": "Warnings",
+      "summaryFa": "سابقه حساسیت به فرآورده یا اجزای آن در بخش منع مصرف ذکر شده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-organ",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "renal-hepatic",
+      "locator": "Ask a doctor before use",
+      "summaryFa": "در بیماری کبدی یا کلیوی بررسی پزشک برای تعیین نیاز به تغییر دوز لازم است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-sedation",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "adverse-effect",
+      "locator": "When using this product",
+      "summaryFa": "مصرف بیش از دستور می‌تواند باعث خواب‌آلودگی شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-age",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "age-guidance",
+      "locator": "Directions",
+      "summaryFa": "این برچسب OTC برای کودکان زیر دو سال ارجاع به پزشک را تعیین می‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loratadine-measure",
+      "sourceId": "label-loratadine-us",
+      "ingredientId": "loratadine",
+      "category": "administration",
+      "locator": "Directions",
+      "summaryFa": "از پیمانه مدرج همراه همین فرآورده استفاده شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-class",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "class",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "ضداسپاسم با اثر آنتی‌موسکارینی.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-indication",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "indication",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "برچسب برای اختلال عملکردی روده و سندرم روده تحریک‌پذیر است؛ دوز خوراکی ارائه‌شده مربوط به بزرگسالان است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-infant",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "contraindication",
+      "locator": "4 Contraindications; 8.4 Pediatric Use",
+      "summaryFa": "مصرف در شیرخوار زیر ۶ ماه ممنوع است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-pediatric",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "age-guidance",
+      "locator": "8.4 Pediatric Use",
+      "summaryFa": "ایمنی و اثربخشی در جمعیت اطفال اثبات نشده است؛ رسیدن به شش ماهگی به معنی مجاز بودن مصرف نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-respiratory",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "adverse-effect",
+      "locator": "8.4 Pediatric Use",
+      "summaryFa": "پس از مصرف در شیرخواران، موارد عوارض تنفسی شدید، تشنج و مرگ گزارش شده‌اند؛ رابطه علّی قطعی نشده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-obstruction",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "contraindication",
+      "locator": "4 Contraindications",
+      "summaryFa": "انسداد گوارشی یا ادراری، گلوکوم و میاستنی گراویس از موارد منع مصرف‌اند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-heat",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "precaution",
+      "locator": "5.3 Peripheral and Central Nervous System",
+      "summaryFa": "کاهش تعریق می‌تواند خطر گرمازدگی را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-organ",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "renal-hepatic",
+      "locator": "8.6 Renal Impairment; 8.7 Hepatic Impairment",
+      "summaryFa": "در اختلال عملکرد کلیه و کبد احتیاط لازم است؛ این داده الگوریتم تعدیل دوز نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "dicyclomine-hydrochloride-lactation",
+      "sourceId": "label-dicyclomine-hcl-us",
+      "ingredientId": "dicyclomine-hydrochloride",
+      "category": "pregnancy-lactation",
+      "locator": "4 Contraindications; 8.3 Nursing Mothers",
+      "summaryFa": "برچسب مصرف در دوران شیردهی را ممنوع می‌داند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-class",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "class",
+      "locator": "Clinical Pharmacology",
+      "summaryFa": "آنتاگونیست گیرنده H1 با اثر آرام‌بخش و ضدتهوع.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-infant",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "contraindication",
+      "locator": "Contraindications; Boxed Warning",
+      "summaryFa": "مصرف زیر دو سال به دلیل خطر دپرسیون تنفسی کشنده ممنوع است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-older",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "age-guidance",
+      "locator": "Warnings / Use in Pediatric Patients",
+      "summaryFa": "در سن دو سال و بالاتر نیز خطر تنفسی جدی باقی می‌ماند و وزن به‌تنهایی ایمنی مصرف را تضمین نمی‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-respiratory",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "interaction",
+      "locator": "Boxed Warning; CNS Depression",
+      "summaryFa": "همراهی با داروهای مهارکننده تنفس یا سیستم عصبی مرکزی خطر را افزایش می‌دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-vomiting",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Use in Pediatric Patients",
+      "summaryFa": "ضدتهوع‌ها برای استفراغ بدون عارضه کودکان توصیه نشده‌اند؛ علت استفراغ باید مشخص باشد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-dehydration",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Use in Pediatric Patients",
+      "summaryFa": "بیماری حاد همراه کم‌آبی می‌تواند استعداد دیستونی را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-seizure",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Lower Seizure Threshold",
+      "summaryFa": "ممکن است آستانه تشنج را کاهش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-cns",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "adverse-effect",
+      "locator": "Adverse Reactions; Warnings / CNS Depression",
+      "summaryFa": "خواب‌آلودگی و حرکات غیرارادی از عوارض مهم هستند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "promethazine-hydrochloride-liver",
+      "sourceId": "label-promethazine-hcl-us",
+      "ingredientId": "promethazine-hydrochloride",
+      "category": "renal-hepatic",
+      "locator": "Precautions / General",
+      "summaryFa": "در اختلال کبدی احتیاط لازم است؛ تعدیل عددی دوز در این رکورد ثبت نشده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-indication",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "indication",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "اندیکاسیون‌های برچسب خوراکی برای تهوع و استفراغ ناشی از درمان سرطان یا جراحی است؛ مصرف برای گاستروانتریت به بررسی جداگانه نیاز دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-qt",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "precaution",
+      "locator": "5.2 QT Prolongation",
+      "summaryFa": "خطر طولانی شدن QT و آریتمی؛ در سندرم مادرزادی QT طولانی اجتناب شود و در عوامل خطر نیاز به ارزیابی ECG وجود دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-apomorphine",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "contraindication",
+      "locator": "4 Contraindications",
+      "summaryFa": "مصرف هم‌زمان آپومورفین منع مصرف دارد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-serotonin",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "interaction",
+      "locator": "5.3 Serotonin Syndrome",
+      "summaryFa": "همراهی داروهای سروتونرژیک می‌تواند خطر سندرم سروتونین را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-hepatic",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "renal-hepatic",
+      "locator": "2.2 Dosage in Hepatic Impairment",
+      "summaryFa": "اختلال شدید کبدی به محدودیت دوز نیاز دارد؛ عدد دوز در این رکورد وارد نشده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "ondansetron-basis",
+      "sourceId": "label-ondansetron-us",
+      "ingredientId": "ondansetron",
+      "category": "administration",
+      "locator": "16 How Supplied",
+      "summaryFa": "قدرت برچسب معادل ۴ میلی‌گرم اندانسترون در ۵ میلی‌لیتر است، نه جرم نمک هیدروکلراید دی‌هیدرات.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-class",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "class",
+      "locator": "1 Indications and Usage",
+      "summaryFa": "آنتاگونیست گیرنده هیستامین H2.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-indication",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "indication",
+      "locator": "2.2 Recommended Dosage in Pediatric Patients",
+      "summaryFa": "اندیکاسیون و گروه سنی در جدول اطفال متفاوت‌اند؛ دستور یک گروه سنی برای گروه دیگر قابل تعمیم نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-renal",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "renal-hepatic",
+      "locator": "2.3 Recommended Dosage in Adults with Renal Impairment",
+      "summaryFa": "در کودکان دچار اختلال کلیوی دوز ایمن و مؤثر اثبات نشده است؛ جدول تعدیل بزرگسالان نباید خودکار استفاده شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "famotidine-prepare",
+      "sourceId": "label-famotidine-us",
+      "ingredientId": "famotidine",
+      "category": "administration",
+      "locator": "2.2; Dosage Forms and Strengths",
+      "summaryFa": "غلظت ۴۰ میلی‌گرم در ۵ میلی‌لیتر فقط مربوط به سوسپانسیون پس از آماده‌سازی طبق برچسب همین فرآورده است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-pediatric",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "age-guidance",
+      "locator": "8.4 Pediatric Use",
+      "summaryFa": "برچسب آمریکا مصرف اطفال را به‌دلیل خطر عوارض حرکتی و متهموگلوبینمی در نوزادان توصیه نمی‌کند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-td",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "adverse-effect",
+      "locator": "Boxed Warning; 5.1 Tardive Dyskinesia",
+      "summaryFa": "ریسک دیسکینزی دیررس ممکن است با طول مدت و دوز تجمعی بیشتر شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-eps",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "precaution",
+      "locator": "5.2 Other Extrapyramidal Symptoms",
+      "summaryFa": "واکنش‌های اکستراپیرامیدال در کودکان بیشتر از بزرگسالان گزارش شده‌اند.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "metoclopramide-interaction",
+      "sourceId": "label-metoclopramide-us",
+      "ingredientId": "metoclopramide",
+      "category": "interaction",
+      "locator": "7 Drug Interactions",
+      "summaryFa": "مصرف همراه برخی داروهای ضدروان‌پریشی می‌تواند خطر عوارض حرکتی را افزایش دهد.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-class",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "class",
+      "locator": "Purpose",
+      "summaryFa": "ضداسهال؛ برای کنترل علائم اسهال.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-age",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "age-guidance",
+      "locator": "Directions",
+      "summaryFa": "در برچسب OTC بررسی‌شده زیر دو سال مصرف نشود و در سن دو تا پنج سال نظر پزشک لازم است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-blood",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "contraindication",
+      "locator": "Warnings / Do not use",
+      "summaryFa": "در مدفوع خونی یا سیاه مصرف نشود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-cardiac",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Heart alert",
+      "summaryFa": "مصرف بیش از دستور ممکن است باعث مشکلات جدی قلبی یا مرگ شود.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-fever",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "precaution",
+      "locator": "Warnings / Ask a doctor before use",
+      "summaryFa": "تب یا موکوس در مدفوع نیازمند نظر پزشک پیش از مصرف است.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    },
+    {
+      "id": "loperamide-hydrochloride-fluids",
+      "sourceId": "label-loperamide-hydrochloride-us",
+      "ingredientId": "loperamide-hydrochloride",
+      "category": "administration",
+      "locator": "Directions",
+      "summaryFa": "برچسب بر دریافت مایعات برای پیشگیری از کم‌آبی تأکید می‌کند؛ این دارو جایگزین جبران آب و الکترولیت نیست.",
+      "status": "awaiting-clinical-review",
+      "review": null
+    }
+  ]
+}

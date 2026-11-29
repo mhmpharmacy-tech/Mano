@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "release": "research-only",
+  "candidates": [
+    {
+      "id": "candidate-apap-daroupakhsh-drops",
+      "ingredientId": "acetaminophen",
+      "reportedNameFa": "استامینوفن دارو پخش",
+      "reportedCompanyFa": "کارخانجات دارو پخش",
+      "market": "IR",
+      "route": "oral",
+      "form": "oral-drops-solution",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 1,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": 15,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://pillix.ir/medicine/med-qo0u",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-apap-amin-syrup",
+      "ingredientId": "acetaminophen",
+      "reportedNameFa": "استامینوفن امین",
+      "reportedCompanyFa": "داروسازی امین",
+      "market": "IR",
+      "route": "oral",
+      "form": "syrup",
+      "strength": {
+        "amount": 120,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": null,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://dr-koja.ir/drug/%D8%A7%D8%B3%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%88%D9%81%D9%86-18",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-apap-zahravi-syrup",
+      "ingredientId": "acetaminophen",
+      "reportedNameFa": "استامینوفن زهراوی",
+      "reportedCompanyFa": "داروسازی زهراوی",
+      "market": "IR",
+      "route": "oral",
+      "form": "syrup",
+      "strength": {
+        "amount": 120,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": null,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://www.daroosazi.com/drugs/acetaminophen/",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-ibu-tehranshimi-ibupain",
+      "ingredientId": "ibuprofen",
+      "reportedNameFa": "ایبوپین",
+      "reportedCompanyFa": "داروسازی تهران شیمی",
+      "market": "IR",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": null,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://www.daroosazi.com/drug-brands/ibupain-100mg-5ml-susp/",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-ibu-pharmachimi",
+      "ingredientId": "ibuprofen",
+      "reportedNameFa": "ایبوپروفن",
+      "reportedCompanyFa": "فارماشیمی",
+      "market": "IR",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": 120,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://pillix.ir/medicine/med-o487",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-ibu-alhavi-advikid",
+      "ingredientId": "ibuprofen",
+      "reportedNameFa": "ادوی کید",
+      "reportedCompanyFa": "الحاوی",
+      "market": "IR",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": 120,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://pillix.ir/medicine/med-94u6",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-ibu-hakim-ibukim",
+      "ingredientId": "ibuprofen",
+      "reportedNameFa": "ایبوکیم",
+      "reportedCompanyFa": "داروسازی حکیم",
+      "market": "IR",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": 120,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://pillix.ir/medicine/med-bbmc",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    },
+    {
+      "id": "candidate-ibu-daroupakhsh",
+      "ingredientId": "ibuprofen",
+      "reportedNameFa": "ایبوپروفن دارو پخش",
+      "reportedCompanyFa": "کارخانجات دارو پخش",
+      "market": "IR",
+      "route": "oral",
+      "form": "suspension",
+      "strength": {
+        "amount": 100,
+        "amountUnit": "mg",
+        "per": 5,
+        "perUnit": "mL"
+      },
+      "reportedPackMl": 120,
+      "irc": null,
+      "officialLabelUrl": null,
+      "source": {
+        "kind": "secondary-directory",
+        "url": "https://pillix.ir/medicine/med-rvda",
+        "retrievedOn": "2026-11-29"
+      },
+      "status": "pending-official-verification"
+    }
+  ]
+}
