@@ -805,8 +805,8 @@ fun ManoApp(
           val isDrawerDark = LocalManoDarkTheme.current
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Surface(
-              color = if (isDrawerDark) com.example.ui.theme.DarkSurface else com.example.ui.theme.CleanWhite,
-              shape = RoundedCornerShape(14.dp),
+              color = ManoTheme.colors.elevated,
+              shape = ManoTheme.shapes.chip,
               border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.40f)),
               shadowElevation = 3.dp,
               modifier = Modifier.size(48.dp),
@@ -986,8 +986,9 @@ fun ManoApp(
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = maxWidth >= 720.dp
         val isDark = LocalManoDarkTheme.current
-        val topChipBg = if (isDark) DarkSurface.copy(alpha = 0.92f) else PureWhite.copy(alpha = 0.94f)
-        val topChipBorder = if (isDark) DarkBorder else HairlineBorder.copy(alpha = 0.80f)
+        val colors = ManoTheme.colors
+        val topChipBg = colors.card.copy(alpha = 0.94f)
+        val topChipBorder = colors.border.copy(alpha = 0.85f)
         val topChipShadow = ShadowSlate.copy(alpha = if (isDark) 0.16f else 0.07f)
 
         Scaffold(
@@ -2431,9 +2432,10 @@ private fun ManoFloatingBottomNavBar(
   onSelectTab: (NavTab) -> Unit,
 ) {
   val isDark = LocalManoDarkTheme.current
+  val colors = ManoTheme.colors
   val spacing = ManoTheme.spacing
-  val pillShape = RoundedCornerShape(28.dp)
-  val borderColor = if (isDark) DarkBorder else HairlineBorder.copy(alpha = 0.85f)
+  val pillShape = ManoTheme.shapes.floatingDock
+  val borderColor = colors.border.copy(alpha = 0.88f)
 
   Box(
     modifier =
@@ -2444,7 +2446,7 @@ private fun ManoFloatingBottomNavBar(
     contentAlignment = Alignment.Center,
   ) {
     Surface(
-      color = if (isDark) DarkSurface.copy(alpha = 0.96f) else PureWhite.copy(alpha = 0.97f),
+      color = colors.card.copy(alpha = 0.97f),
       shape = pillShape,
       border = BorderStroke(0.9.dp, borderColor),
       modifier =

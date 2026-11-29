@@ -99,9 +99,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.example.R
 import com.example.domain.model.ReviewStatus
-import com.example.ui.theme.AccentGold
 import com.example.ui.theme.AquaSurface
-import com.example.ui.theme.DarkGold
 import com.example.ui.theme.DarkOnPrimary
 import com.example.ui.theme.DarkSky
 import com.example.ui.theme.DarkSurface
@@ -109,6 +107,7 @@ import com.example.ui.theme.DarkSurfaceHigh
 import com.example.ui.theme.DeepTeal
 import com.example.ui.theme.LightMint
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.PureWhite
 import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.TealGlow
@@ -164,7 +163,7 @@ fun ManoOrbitalHeroStage(
   val isDark = LocalManoDarkTheme.current
   val heroShape = RoundedCornerShape(28.dp)
   val primaryGlow = MaterialTheme.colorScheme.primary
-  val goldAccent = manoSemanticAccent(AccentGold, DarkGold)
+  val goldAccent = ManoTheme.colors.gold.accent
   val skyAccent = manoSemanticAccent(DeepTeal, DarkSky)
 
   val innerCount = innerList.size

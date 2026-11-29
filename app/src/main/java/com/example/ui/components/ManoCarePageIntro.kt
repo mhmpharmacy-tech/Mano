@@ -45,14 +45,14 @@ fun ManoCarePageIntro(
 ) {
   val colors = ManoTheme.colors
   val dark = colors.isDark
-  val surface = if (dark) colors.card else colors.cyan.container
+  val surface = if (dark) colors.card else colors.elevated
   val ink = colors.ink
   val muted = colors.muted
-  val border = colors.cyan.border
+  val border = if (dark) colors.border else colors.sage.border
   val rimColor = colors.cyan.accent
   Surface(
     color = surface,
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoTheme.shapes.card,
     border = BorderStroke(1.dp, border),
     shadowElevation = 2.dp,
     modifier = modifier.fillMaxWidth(),
@@ -68,13 +68,13 @@ fun ManoCarePageIntro(
       ) {
         Text(
           titleFa,
-          style = MaterialTheme.typography.titleLarge,
+          style = ManoTheme.typeScale.sectionHeader,
           fontWeight = FontWeight.Bold,
           color = ink,
         )
         Text(
           descriptionFa,
-          style = MaterialTheme.typography.bodySmall,
+          style = ManoTheme.typeScale.cardSubtitle,
           color = muted,
         )
       }

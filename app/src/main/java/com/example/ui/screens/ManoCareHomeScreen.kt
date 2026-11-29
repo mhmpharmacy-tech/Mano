@@ -51,6 +51,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -148,14 +150,15 @@ private fun CareSectionTitle(title: String, onMore: (() -> Unit)? = null, moreTe
       Surface(
         onClick = onMore,
         color = Color.Transparent,
-        modifier = Modifier.testTag("care_section_more"),
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.minimumInteractiveComponentSize().testTag("care_section_more"),
       ) {
         Text(
           moreText,
-          modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+          modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
           style = MaterialTheme.typography.labelLarge,
           fontWeight = FontWeight.Bold,
-          color = p.accent,
+          color = p.forest,
         )
       }
     }
@@ -275,7 +278,7 @@ private fun CareCompactTool(
     shape = RoundedCornerShape(18.dp),
     color = if (dark) p.surface else tint,
     border = BorderStroke(1.dp, if (dark) p.outline else accent.copy(alpha = 0.20f)),
-    modifier = modifier.testTag(tag),
+    modifier = modifier.minimumInteractiveComponentSize().testTag(tag),
     shadowElevation = 1.dp,
   ) {
     Column(
@@ -362,7 +365,7 @@ fun ManoCareHomeScreen(
           ManoKidWordmark(isDark = isDark, fontSize = 22.sp)
         }
         Text(
-          "حلقه مراقبت کودک و داروساز • Warm Clinical Futurism",
+          "حلقه مراقبت کودک و داروساز",
           color = p.muted,
           style = MaterialTheme.typography.labelMedium,
         )
@@ -515,14 +518,14 @@ fun ManoCareHomeScreen(
                   Icon(
                     Icons.Rounded.Add,
                     contentDescription = null,
-                    tint = if (isDark) Color(0xFF0F1B1C) else PureWhite,
+                    tint = colors.onPrimary,
                     modifier = Modifier.size(16.dp),
                   )
                   Text(
                     "ثبت",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = if (isDark) Color(0xFF0F1B1C) else PureWhite,
+                    color = colors.onPrimary,
                   )
                 }
               }
@@ -623,9 +626,16 @@ fun ManoCareHomeScreen(
     }
 
     item {
+      val fontScale = LocalDensity.current.fontScale
+      val maxColumns = if (fontScale >= 1.3f) 2 else 4
       Column(modifier = Modifier.fillMaxWidth().widthIn(max = 680.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         CareSectionTitle("ابزارهای کودک", onMore = onOpenGlobalSearch, moreText = "جست‌وجوی ابزارها")
-        Row(modifier = Modifier.fillMaxWidth().testTag("home_specialized_strip"), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        FlowRow(
+          modifier = Modifier.fillMaxWidth().testTag("home_specialized_strip"),
+          maxItemsInEachRow = maxColumns,
+          horizontalArrangement = Arrangement.spacedBy(9.dp),
+          verticalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
           CareCompactTool(
             text = "رشد کودک",
             iconResId = R.drawable.ic_brand_family_health,

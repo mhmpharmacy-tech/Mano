@@ -72,7 +72,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.PediatricTreatmentPlan
@@ -87,19 +86,8 @@ import com.example.ui.theme.DarkCoral
 import com.example.ui.theme.DarkErrorContainer
 import com.example.ui.theme.DarkOnErrorContainer
 import com.example.ui.theme.LocalManoDarkTheme
-import com.example.ui.theme.PureWhite
-import com.example.ui.theme.RxDarkCard
-import com.example.ui.theme.RxDarkCardHighlight
-import com.example.ui.theme.RxDarkGold
-import com.example.ui.theme.RxDarkHeader
-import com.example.ui.theme.RxDarkSurface
-import com.example.ui.theme.RxDarkTextMuted
-import com.example.ui.theme.RxDarkTextPrimary
-import com.example.ui.theme.RxEmeraldDeep
-import com.example.ui.theme.RxEmeraldMid
-import com.example.ui.theme.RxGoldClassic
-import com.example.ui.theme.RxInkObsidian
-import com.example.ui.theme.RxIvoryPaper
+import com.example.ui.theme.ManoIdentityPalette
+import com.example.ui.theme.ManoTheme
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -116,18 +104,21 @@ fun TreatmentPlanScreen(
   onAskPharmacist: () -> Unit,
 ) {
   val isDark = LocalManoDarkTheme.current
+  val colors = ManoTheme.colors
   var editingMedication by remember { mutableStateOf<TreatmentMedicationItem?>(null) }
   var showAddMedicationSheet by remember { mutableStateOf(false) }
   var showHeaderEditor by remember { mutableStateOf(false) }
 
-  val cardShellBg = if (isDark) RxDarkSurface else RxIvoryPaper
-  val cardShellBorder = if (isDark) RxDarkGold.copy(alpha = 0.28f) else RxEmeraldDeep.copy(alpha = 0.22f)
-  val headerBg = if (isDark) RxDarkHeader else RxEmeraldDeep
-  val goldAccent = if (isDark) RxDarkGold else RxGoldClassic
-  val primaryText = if (isDark) RxDarkTextPrimary else RxInkObsidian
-  val mutedText = if (isDark) RxDarkTextMuted else RxEmeraldDeep.copy(alpha = 0.78f)
-  val itemCardBg = if (isDark) RxDarkCard else PureWhite
-  val itemCardBorder = if (isDark) RxDarkGold.copy(alpha = 0.20f) else RxEmeraldDeep.copy(alpha = 0.16f)
+  val cardShellBg = colors.background
+  val cardShellBorder = if (isDark) colors.border else colors.sage.border
+  val headerBg = if (isDark) colors.background else colors.sage.accent
+  val headerFg = if (isDark) colors.ink else colors.onPrimary
+  val headerAccent = if (isDark) colors.cyan.accent else ManoIdentityPalette.OrbitCyan
+  val sageAccent = colors.sage.accent
+  val primaryText = colors.ink
+  val mutedText = colors.muted
+  val itemCardBg = colors.card
+  val itemCardBorder = colors.border
 
   val childSummaryFa = remember(plan, childProfile) { TreatmentPlanFormatter.resolveChildDisplaySummary(plan, childProfile) }
   val allergySummaryFa = remember(childProfile) { TreatmentPlanFormatter.resolveAllergySummary(childProfile) }
@@ -181,13 +172,13 @@ fun TreatmentPlanScreen(
                       Modifier
                         .size(8.dp)
                         .clip(CircleShape)
-                        .background(goldAccent),
+                        .background(headerAccent),
                   )
                   Text(
                     text = plan.pharmacyNameFa,
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = RxIvoryPaper,
+                    color = headerFg,
                     maxLines = 2,
                   )
                 }
@@ -199,7 +190,7 @@ fun TreatmentPlanScreen(
                   Icon(
                     imageVector = Icons.Rounded.Edit,
                     contentDescription = "ویرایش مشخصات داروخانه و نسخه",
-                    tint = goldAccent,
+                    tint = headerAccent,
                     modifier = Modifier.size(18.dp),
                   )
                 }
@@ -211,9 +202,9 @@ fun TreatmentPlanScreen(
                 verticalArrangement = Arrangement.spacedBy(6.dp),
               ) {
                 Surface(
-                  color = RxInkObsidian.copy(alpha = 0.36f),
+                  color = ManoIdentityPalette.MidnightInk.copy(alpha = 0.36f),
                   shape = RoundedCornerShape(50),
-                  border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.55f)),
+                  border = BorderStroke(1.dp, headerAccent.copy(alpha = 0.55f)),
                 ) {
                   Row(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
@@ -223,31 +214,31 @@ fun TreatmentPlanScreen(
                     Icon(
                       imageVector = Icons.Rounded.Verified,
                       contentDescription = null,
-                      tint = goldAccent,
+                      tint = headerAccent,
                       modifier = Modifier.size(14.dp),
                     )
                     Text(
                       text = plan.pharmacistBadgeFa,
                       style = MaterialTheme.typography.labelSmall,
                       fontWeight = FontWeight.SemiBold,
-                      color = goldAccent,
+                      color = headerAccent,
                     )
                   }
                 }
                 Surface(
-                  color = RxIvoryPaper.copy(alpha = 0.10f),
+                  color = headerFg.copy(alpha = 0.12f),
                   shape = RoundedCornerShape(50),
                 ) {
                   Text(
                     text = plan.prescriptionDateFa,
                     style = MaterialTheme.typography.labelSmall,
-                    color = RxIvoryPaper.copy(alpha = 0.88f),
+                    color = headerFg.copy(alpha = 0.90f),
                     modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp),
                   )
                 }
               }
 
-              HorizontalDivider(color = RxIvoryPaper.copy(alpha = 0.14f))
+              HorizontalDivider(color = headerFg.copy(alpha = 0.16f))
 
               // Row 2: Real MANO Kid Mascot Avatar + Child Profile + Medication Count Pill
               Row(
@@ -260,7 +251,7 @@ fun TreatmentPlanScreen(
                     Modifier
                       .size(54.dp)
                       .clip(RoundedCornerShape(16.dp))
-                      .background(Brush.linearGradient(listOf(goldAccent, RxIvoryPaper)))
+                      .background(Brush.linearGradient(listOf(headerAccent, headerFg)))
                       .padding(2.dp),
                 ) {
                   Box(
@@ -268,7 +259,7 @@ fun TreatmentPlanScreen(
                       Modifier
                         .fillMaxSize()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(RxEmeraldMid),
+                        .background(ManoIdentityPalette.MutedSageAccent),
                     contentAlignment = Alignment.Center,
                   ) {
                     Image(
@@ -285,30 +276,30 @@ fun TreatmentPlanScreen(
                   verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                   Text(
-                    text = "برنامه درمانی اختصاصی کودک",
+                    text = "برنامه مراقبت و مصرف داروی کودک",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = goldAccent,
+                    color = headerAccent,
                   )
                   Text(
                     text = childSummaryFa,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.ExtraBold,
-                    color = RxIvoryPaper,
+                    color = headerFg,
                     maxLines = 2,
                     modifier = Modifier.testTag("rx_child_summary"),
                   )
                 }
 
                 Surface(
-                  color = goldAccent,
+                  color = headerAccent,
                   shape = RoundedCornerShape(12.dp),
                 ) {
                   Text(
                     text = "$medCountFa قلم دارو",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.ExtraBold,
-                    color = RxInkObsidian,
+                    color = ManoIdentityPalette.MidnightInk,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp).testTag("rx_med_count_badge"),
                   )
                 }
@@ -316,9 +307,9 @@ fun TreatmentPlanScreen(
 
               // Row 3: Allergy Safety Pill + Today's Dose Adherence Bar
               Surface(
-                color = RxIvoryPaper.copy(alpha = 0.09f),
+                color = headerFg.copy(alpha = 0.10f),
                 shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, RxIvoryPaper.copy(alpha = 0.14f)),
+                border = BorderStroke(1.dp, headerFg.copy(alpha = 0.16f)),
                 modifier = Modifier.fillMaxWidth(),
               ) {
                 Column(
@@ -332,13 +323,13 @@ fun TreatmentPlanScreen(
                     Icon(
                       imageVector = Icons.Rounded.Shield,
                       contentDescription = null,
-                      tint = goldAccent,
+                      tint = headerAccent,
                       modifier = Modifier.size(15.dp),
                     )
                     Text(
                       text = allergySummaryFa,
                       style = MaterialTheme.typography.labelSmall,
-                      color = RxIvoryPaper.copy(alpha = 0.94f),
+                      color = headerFg.copy(alpha = 0.94f),
                       fontWeight = FontWeight.Medium,
                     )
                   }
@@ -350,7 +341,7 @@ fun TreatmentPlanScreen(
                     Text(
                       text = "پیشرفت مصرف امروز",
                       style = MaterialTheme.typography.labelSmall,
-                      color = RxIvoryPaper.copy(alpha = 0.82f),
+                      color = headerFg.copy(alpha = 0.84f),
                     )
                     Text(
                       text =
@@ -359,29 +350,29 @@ fun TreatmentPlanScreen(
                         } نوبت ثبت‌شده",
                       style = MaterialTheme.typography.labelSmall,
                       fontWeight = FontWeight.Bold,
-                      color = goldAccent,
+                      color = headerAccent,
                       modifier = Modifier.testTag("rx_daily_progress_label"),
                     )
                   }
                   LinearProgressIndicator(
                     progress = { progressFraction },
-                    color = goldAccent,
-                    trackColor = RxIvoryPaper.copy(alpha = 0.18f),
+                    color = headerAccent,
+                    trackColor = headerFg.copy(alpha = 0.20f),
                     modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)),
                   )
                 }
               }
             }
 
-            // Gold 4dp luxury accent divider
-            Box(modifier = Modifier.fillMaxWidth().height(4.dp).background(goldAccent))
+            // Orbit Cyan / Muted Sage 3dp accent divider
+            Box(modifier = Modifier.fillMaxWidth().height(3.dp).background(headerAccent.copy(alpha = 0.72f)))
 
             // 2. Upgraded Pediatric Safety Measure Guide (Syringe-first, NO household spoons!)
             Column(
               modifier =
                 Modifier
                   .fillMaxWidth()
-                  .background(if (isDark) RxDarkCardHighlight else RxEmeraldDeep.copy(alpha = 0.06f))
+                  .background(colors.elevated)
                   .padding(horizontal = 14.dp, vertical = 10.dp)
                   .testTag("rx_measure_safety_bar"),
               verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -393,14 +384,14 @@ fun TreatmentPlanScreen(
                 Icon(
                   imageVector = Icons.Rounded.Straighten,
                   contentDescription = null,
-                  tint = if (isDark) goldAccent else RxEmeraldDeep,
+                  tint = sageAccent,
                   modifier = Modifier.size(16.dp),
                 )
                 Text(
                   text = "راهنمای ایمن پیمانه (استاندارد کودکان):",
                   style = MaterialTheme.typography.labelMedium,
                   fontWeight = FontWeight.ExtraBold,
-                  color = if (isDark) RxDarkTextPrimary else RxEmeraldDeep,
+                  color = primaryText,
                 )
               }
               FlowRow(
@@ -447,7 +438,7 @@ fun TreatmentPlanScreen(
                     Icon(
                       imageVector = Icons.Rounded.Medication,
                       contentDescription = null,
-                      tint = goldAccent,
+                      tint = sageAccent,
                       modifier = Modifier.size(34.dp),
                     )
                     Text(
@@ -473,7 +464,7 @@ fun TreatmentPlanScreen(
                     isDark = isDark,
                     cardBg = itemCardBg,
                     cardBorder = itemCardBorder,
-                    goldAccent = goldAccent,
+                    sageAccent = sageAccent,
                     primaryText = primaryText,
                     mutedText = mutedText,
                     onToggleSlot = { slotIdx -> onToggleDoseSlot(med.id, slotIdx) },
@@ -486,11 +477,11 @@ fun TreatmentPlanScreen(
               // Add Medication Button
               OutlinedButton(
                 onClick = { showAddMedicationSheet = true },
-                shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.4.dp, if (isDark) goldAccent.copy(alpha = 0.55f) else RxEmeraldDeep.copy(alpha = 0.35f)),
+                shape = ManoTheme.shapes.innerSurface,
+                border = BorderStroke(1.4.dp, sageAccent.copy(alpha = 0.45f)),
                 colors =
                   ButtonDefaults.outlinedButtonColors(
-                    contentColor = if (isDark) goldAccent else RxEmeraldDeep,
+                    contentColor = sageAccent,
                   ),
                 modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("rx_add_medication_btn"),
               ) {
@@ -501,9 +492,9 @@ fun TreatmentPlanScreen(
 
               // 4. Unified Storage Instruction Box
               Surface(
-                color = if (isDark) RxDarkGold.copy(alpha = 0.12f) else RxGoldClassic.copy(alpha = 0.15f),
+                color = colors.gold.container,
                 shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, goldAccent.copy(alpha = 0.50f)),
+                border = BorderStroke(1.dp, colors.gold.accent.copy(alpha = 0.40f)),
                 modifier = Modifier.fillMaxWidth().testTag("rx_storage_box"),
               ) {
                 Row(
@@ -514,7 +505,7 @@ fun TreatmentPlanScreen(
                   Icon(
                     imageVector = Icons.Rounded.Thermostat,
                     contentDescription = null,
-                    tint = if (isDark) goldAccent else RxEmeraldDeep,
+                    tint = colors.gold.accent,
                     modifier = Modifier.size(20.dp).padding(top = 2.dp),
                   )
                   Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -522,13 +513,12 @@ fun TreatmentPlanScreen(
                       text = "شرایط نگهداری داروهای این نسخه:",
                       style = MaterialTheme.typography.labelLarge,
                       fontWeight = FontWeight.ExtraBold,
-                      color = if (isDark) goldAccent else RxEmeraldDeep,
+                      color = colors.gold.accent,
                     )
                     Text(
                       text = plan.storageInstructionFa,
                       style = MaterialTheme.typography.bodySmall,
-                      color = primaryText.copy(alpha = 0.88f),
-                      lineHeight = 19.sp,
+                      color = primaryText.copy(alpha = 0.90f),
                     )
                   }
                 }
@@ -554,10 +544,8 @@ fun TreatmentPlanScreen(
                   )
                   Text(
                     text = "هشدار قطع فوری: در صورت بروز کهیر، تورم لب یا پلک، خس‌خس یا تنگی نفس، مصرف دارو را متوقف کرده و فوراً با اورژانس ۱۱۵ یا پزشک تماس بگیرید.",
-                    style = MaterialTheme.typography.labelSmall,
+                    style = ManoTheme.typeScale.microCaption.copy(fontWeight = FontWeight.SemiBold),
                     color = if (isDark) DarkOnErrorContainer else DangerCrimson,
-                    fontWeight = FontWeight.SemiBold,
-                    lineHeight = 17.sp,
                   )
                 }
               }
@@ -567,10 +555,10 @@ fun TreatmentPlanScreen(
                 onClick = { onToggleSmartReminders(!plan.smartRemindersEnabled) },
                 colors =
                   ButtonDefaults.buttonColors(
-                    containerColor = if (plan.smartRemindersEnabled) RxEmeraldMid else if (isDark) goldAccent else RxEmeraldDeep,
-                    contentColor = if (plan.smartRemindersEnabled) RxIvoryPaper else if (isDark) RxDarkHeader else RxIvoryPaper,
+                    containerColor = if (plan.smartRemindersEnabled) ManoIdentityPalette.MutedSageAccent else MaterialTheme.colorScheme.primary,
+                    contentColor = if (plan.smartRemindersEnabled) ManoIdentityPalette.PureWhite else MaterialTheme.colorScheme.onPrimary,
                   ),
-                shape = RoundedCornerShape(16.dp),
+                shape = ManoTheme.shapes.innerSurface,
                 modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("rx_smart_reminder_btn"),
               ) {
                 Icon(
@@ -594,12 +582,12 @@ fun TreatmentPlanScreen(
               ) {
                 OutlinedButton(
                   onClick = onAskPharmacist,
-                  shape = RoundedCornerShape(14.dp),
-                  border = BorderStroke(1.4.dp, if (isDark) goldAccent.copy(alpha = 0.50f) else RxEmeraldDeep.copy(alpha = 0.30f)),
+                  shape = ManoTheme.shapes.chip,
+                  border = BorderStroke(1.4.dp, sageAccent.copy(alpha = 0.42f)),
                   colors =
                     ButtonDefaults.outlinedButtonColors(
-                      containerColor = if (isDark) RxDarkCard else PureWhite,
-                      contentColor = if (isDark) RxDarkTextPrimary else RxEmeraldDeep,
+                      containerColor = itemCardBg,
+                      contentColor = primaryText,
                     ),
                   modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("rx_ask_pharmacist_btn"),
                 ) {
@@ -609,12 +597,12 @@ fun TreatmentPlanScreen(
                 }
                 OutlinedButton(
                   onClick = onShareForCaregiver,
-                  shape = RoundedCornerShape(14.dp),
-                  border = BorderStroke(1.4.dp, goldAccent.copy(alpha = 0.60f)),
+                  shape = ManoTheme.shapes.chip,
+                  border = BorderStroke(1.4.dp, sageAccent.copy(alpha = 0.42f)),
                   colors =
                     ButtonDefaults.outlinedButtonColors(
-                      containerColor = if (isDark) RxDarkCard else PureWhite,
-                      contentColor = if (isDark) goldAccent else RxEmeraldDeep,
+                      containerColor = itemCardBg,
+                      contentColor = sageAccent,
                     ),
                   modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("rx_share_caregiver_btn"),
                 ) {
@@ -661,26 +649,24 @@ private fun MeasureGuideChip(
   highlighted: Boolean,
   isDark: Boolean,
 ) {
+  val colors = ManoTheme.colors
   val bg =
     when {
       highlighted && isDark -> DarkErrorContainer
       highlighted -> DangerSurface
-      isDark -> RxDarkCard
-      else -> PureWhite
+      else -> colors.card
     }
   val border =
     when {
       highlighted && isDark -> DarkCoral.copy(alpha = 0.55f)
       highlighted -> DangerCrimson.copy(alpha = 0.35f)
-      isDark -> RxDarkGold.copy(alpha = 0.25f)
-      else -> RxEmeraldDeep.copy(alpha = 0.16f)
+      else -> colors.border
     }
   val textColor =
     when {
       highlighted && isDark -> DarkOnErrorContainer
       highlighted -> DangerCrimson
-      isDark -> RxDarkTextPrimary
-      else -> RxEmeraldDeep
+      else -> colors.ink
     }
 
   Surface(
@@ -706,20 +692,21 @@ private fun TreatmentMedicationCard(
   isDark: Boolean,
   cardBg: Color,
   cardBorder: Color,
-  goldAccent: Color,
+  sageAccent: Color,
   primaryText: Color,
   mutedText: Color,
   onToggleSlot: (Int) -> Unit,
   onEdit: () -> Unit,
   onDelete: () -> Unit,
 ) {
+  val colors = ManoTheme.colors
   val numberFa = TreatmentPlanFormatter.toPersianDigits(index.toString())
   val formIcon = resolveDosageFormIcon(item.form)
 
   Surface(
     color = cardBg,
-    shape = RoundedCornerShape(20.dp),
-    border = BorderStroke(1.4.dp, cardBorder),
+    shape = ManoTheme.shapes.compactCard,
+    border = BorderStroke(1.2.dp, cardBorder),
     shadowElevation = if (isDark) 1.dp else 2.dp,
     modifier = Modifier.fillMaxWidth().testTag("rx_med_card_${item.id}"),
   ) {
@@ -736,10 +723,10 @@ private fun TreatmentMedicationCard(
         Box(
           modifier =
             Modifier
-              .size(62.dp)
-              .clip(RoundedCornerShape(14.dp))
-              .background(if (isDark) RxDarkCardHighlight else RxIvoryPaper)
-              .border(1.dp, if (isDark) goldAccent.copy(alpha = 0.28f) else RxEmeraldDeep.copy(alpha = 0.14f), RoundedCornerShape(14.dp)),
+              .size(66.dp)
+              .clip(ManoTheme.shapes.chip)
+              .background(colors.elevated)
+              .border(1.dp, colors.border, ManoTheme.shapes.chip),
         ) {
           Column(
             modifier = Modifier.fillMaxSize().padding(top = 6.dp, bottom = 4.dp, start = 4.dp, end = 4.dp),
@@ -749,13 +736,13 @@ private fun TreatmentMedicationCard(
             Icon(
               imageVector = formIcon,
               contentDescription = item.form.labelFa,
-              tint = if (isDark) goldAccent else RxEmeraldMid,
-              modifier = Modifier.size(24.dp),
+              tint = sageAccent,
+              modifier = Modifier.size(22.dp),
             )
             Spacer(Modifier.height(2.dp))
             Text(
               text = item.form.labelFa.substringBefore(" /"),
-              style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+              style = ManoTheme.typeScale.microCaption,
               fontWeight = FontWeight.Bold,
               color = mutedText,
               maxLines = 1,
@@ -769,13 +756,13 @@ private fun TreatmentMedicationCard(
                 .align(Alignment.TopStart)
                 .size(22.dp)
                 .clip(RoundedCornerShape(bottomEnd = 10.dp))
-                .background(if (isDark) goldAccent else RxEmeraldDeep),
+                .background(sageAccent),
           ) {
             Text(
               text = numberFa,
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.ExtraBold,
-              color = if (isDark) RxDarkHeader else goldAccent,
+              color = colors.onPrimary,
             )
           }
         }
@@ -794,7 +781,7 @@ private fun TreatmentMedicationCard(
               text = item.nameWithStrengthFa,
               style = MaterialTheme.typography.titleSmall,
               fontWeight = FontWeight.ExtraBold,
-              color = if (isDark) RxDarkTextPrimary else RxEmeraldDeep,
+              color = primaryText,
               maxLines = 2,
               modifier = Modifier.weight(1f),
             )
@@ -826,14 +813,14 @@ private fun TreatmentMedicationCard(
 
           // Food Timing Pill
           Surface(
-            color = if (isDark) RxDarkGold.copy(alpha = 0.16f) else RxGoldClassic.copy(alpha = 0.20f),
+            color = colors.elevated,
             shape = RoundedCornerShape(8.dp),
           ) {
             Text(
               text = item.foodRelationFa,
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.Bold,
-              color = if (isDark) goldAccent else RxEmeraldDeep,
+              color = sageAccent,
               modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
             )
           }
@@ -846,21 +833,21 @@ private fun TreatmentMedicationCard(
         verticalArrangement = Arrangement.spacedBy(6.dp),
       ) {
         Surface(
-          color = if (isDark) RxEmeraldMid else RxEmeraldDeep,
+          color = MaterialTheme.colorScheme.primary,
           shape = RoundedCornerShape(10.dp),
         ) {
           Text(
             text = item.doseAmountFa,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
-            color = RxIvoryPaper,
+            color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
           )
         }
         Surface(
-          color = if (isDark) RxDarkCardHighlight else RxIvoryPaper,
+          color = colors.background,
           shape = RoundedCornerShape(10.dp),
-          border = BorderStroke(1.dp, if (isDark) goldAccent.copy(alpha = 0.25f) else RxEmeraldDeep.copy(alpha = 0.20f)),
+          border = BorderStroke(1.dp, colors.border),
         ) {
           Row(
             modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
@@ -870,14 +857,14 @@ private fun TreatmentMedicationCard(
             Icon(
               imageVector = Icons.Rounded.Schedule,
               contentDescription = null,
-              tint = if (isDark) goldAccent else RxEmeraldDeep,
+              tint = sageAccent,
               modifier = Modifier.size(14.dp),
             )
             Text(
               text = item.scheduleLabelFa,
               style = MaterialTheme.typography.labelMedium,
               fontWeight = FontWeight.SemiBold,
-              color = if (isDark) RxDarkTextPrimary else RxEmeraldDeep,
+              color = primaryText,
             )
           }
         }
@@ -892,14 +879,13 @@ private fun TreatmentMedicationCard(
           Icon(
             imageVector = if (item.isWarningHighlight) Icons.Rounded.WarningAmber else Icons.Rounded.Lightbulb,
             contentDescription = null,
-            tint = goldAccent,
+            tint = if (item.isWarningHighlight) colors.gold.accent else sageAccent,
             modifier = Modifier.size(16.dp).padding(top = 2.dp),
           )
           Text(
             text = item.counselingNoteFa,
             style = MaterialTheme.typography.bodySmall,
-            color = primaryText.copy(alpha = 0.80f),
-            lineHeight = 18.sp,
+            color = primaryText.copy(alpha = 0.85f),
           )
         }
       }
@@ -916,17 +902,12 @@ private fun TreatmentMedicationCard(
           val slotFa = TreatmentPlanFormatter.toPersianDigits(slot.toString())
           Surface(
             onClick = { onToggleSlot(slot) },
-            color =
-              if (isDone) {
-                if (isDark) RxEmeraldMid else RxEmeraldDeep
-              } else {
-                if (isDark) RxDarkSurface else RxIvoryPaper
-              },
+            color = if (isDone) MaterialTheme.colorScheme.primary else colors.background,
             shape = RoundedCornerShape(12.dp),
             border =
               BorderStroke(
                 width = 1.dp,
-                color = if (isDone) goldAccent else if (isDark) goldAccent.copy(alpha = 0.30f) else RxEmeraldDeep.copy(alpha = 0.24f),
+                color = if (isDone) MaterialTheme.colorScheme.primary else colors.border,
               ),
             modifier = Modifier.minimumInteractiveComponentSize().testTag("rx_dose_slot_${item.id}_$slot"),
           ) {
@@ -938,14 +919,14 @@ private fun TreatmentMedicationCard(
               Icon(
                 imageVector = Icons.Rounded.CheckCircle,
                 contentDescription = null,
-                tint = if (isDone) goldAccent else mutedText.copy(alpha = 0.55f),
+                tint = if (isDone) MaterialTheme.colorScheme.onPrimary else mutedText.copy(alpha = 0.65f),
                 modifier = Modifier.size(15.dp),
               )
               Text(
                 text = if (isDone) "نوبت $slotFa • $checkedTime" else "ثبت نوبت $slotFa",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = if (isDone) FontWeight.Bold else FontWeight.SemiBold,
-                color = if (isDone) RxIvoryPaper else primaryText,
+                color = if (isDone) MaterialTheme.colorScheme.onPrimary else primaryText,
               )
             }
           }

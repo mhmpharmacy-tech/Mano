@@ -134,7 +134,6 @@ import com.example.ui.components.TopicAccentRole
 import com.example.ui.components.manoFloatingGlass
 import com.example.ui.components.resolveAccentColor
 import com.example.ui.theme.CalmAquaSurface
-import com.example.ui.theme.CleanWhite
 import com.example.ui.theme.ConciergeDarkMid
 import com.example.ui.theme.ConciergeDarkStart
 import com.example.ui.theme.ConciergeLightMid
@@ -481,7 +480,7 @@ fun HomeScreen(
           if (isDark) {
             Brush.verticalGradient(listOf(DarkBackground, HeroDarkMid, DarkBackground))
           } else {
-            Brush.verticalGradient(listOf(CleanWhite, HeroWarmCream, WarmIvory))
+            Brush.verticalGradient(listOf(ManoTheme.colors.card, HeroWarmCream, ManoTheme.colors.background))
           }
 
         Column(
