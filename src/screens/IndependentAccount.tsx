@@ -52,7 +52,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     const response = await fetch('/api/care/' + path, {
       method: body ? 'POST' : 'GET', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
       headers: { 'x-mano-care': '1', 'x-mano-context': context, ...(body ? { 'content-type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined, signal,
+      body: body ? JSON.stringify(body) : undefined, signal: signal ?? AbortSignal.timeout(15000),
     });
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
@@ -99,7 +99,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     };
     document.addEventListener('visibilitychange', check);
     const interval = window.setInterval(() => {
-      if (document.visibilityState === 'visible' && current.current && !pending.current) void refresh().catch(() => {});
+      if (document.visibilityState === 'visible' && current.current) void refresh().catch(() => {});
     }, 30000);
     const offline = () => { revision.current++; setData(null); setNotice('اتصال قطع است؛ اعتبار کارت مراقبت قابل بررسی نیست.'); };
     const online = () => { if (document.visibilityState === 'visible' && current.current) void refresh().catch(() => {}); };
