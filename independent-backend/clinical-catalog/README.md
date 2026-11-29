@@ -14,3 +14,6 @@ Two US DailyMed labels were consulted on 2026-11-29 solely for ingredient, oral 
 - Fail closed if reference expires, is revoked, missing, conflicting, unverified or out of scope. No production deployment before real TLS, care backup/recovery, privacy/security review and device validation.
 
 Run the existing unit suite in independent-backend. CI must validate the exact candidate SHA. This branch is not approval to merge or deploy.
+
+## Iranian candidate inventory (2026-11-29)
+Eight secondary-directory candidates are recorded separately in iran-candidates.json. The official NFI portal https://nfi.ttac.ir/ could not be inspected through the research environment. The reported names, companies, forms, strengths and any reported pack volumes are research leads only; exact company role and Iranian registration are not verified. IRC and official label URL are intentionally null. The validator rejects attempts to fill or promote those fields in this research-only schema. No automatic name-based product matching, dosing or clinical card integration. Duplicate candidate detection is limited to exact reported identity; manual registry reconciliation remains necessary. Clinical resolver still blocks every ID. Independent review and authoritative product evidence are required before a future separate verified registry is designed.

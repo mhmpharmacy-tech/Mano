@@ -108,3 +108,29 @@ test('intake rejects promotion, duplicate records, malformed references and fabr
     x=>x.labelExamples[0].status='approved'
   ]){const bad=structuredClone(d);modify(bad);assert.throws(()=>validateIntake(bad));}
 });
+
+import {loadIranCandidates,validateIranCandidates,findResearchCandidate} from './clinical-catalog/iran-candidates.mjs';
+test('Iranian secondary-source candidates remain outside the clinical registry',()=>{
+  const d=loadIranCandidates();
+  assert.equal(d.candidates.length,8);
+  assert.equal(d.candidates.filter(x=>x.ingredientId==='acetaminophen').length,3);
+  assert.equal(d.candidates.filter(x=>x.ingredientId==='ibuprofen').length,5);
+  for(const x of d.candidates){
+    assert.equal(x.irc,null);assert.equal(x.officialLabelUrl,null);
+    assert.equal(findResearchCandidate(d,x.id).clinicalUse,'blocked');
+    assert.equal(resolveClinicalProduct(loadIntake(),x.id).status,'blocked');
+  }
+  assert.equal(findResearchCandidate(d,'ایبوپین'),null);
+  assert.equal(findResearchCandidate(d,'unknown'),null);
+});
+test('candidate importer rejects promotion, invented IRC, missing evidence and duplicate identities',()=>{
+  const d=loadIranCandidates();
+  for(const mutate of [
+    x=>x.release='clinical',x=>x.candidates[0].status='approved',
+    x=>x.candidates[0].irc='1234567890123456',x=>x.candidates[0].officialLabelUrl='https://nfi.ttac.ir/',
+    x=>x.candidates[0].source.url='https://pillix.ir.evil.example/medicine',
+    x=>x.candidates[0].source.retrievedOn='2026-02-30',
+    x=>x.candidates[0].ingredientId='unknown',x=>x.candidates[0].strength.per=0,
+    x=>x.candidates.push({...x.candidates[0],id:'candidate-duplicate'})
+  ]){const bad=structuredClone(d);mutate(bad);assert.throws(()=>validateIranCandidates(bad));}
+});
