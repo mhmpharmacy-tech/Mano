@@ -202,7 +202,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           // Unknown outcome (e.g. lost response) is not permission to administer or submit again.
           // Refresh canonical state before another intentional action.
           try { await refresh(); } catch { /* refresh already hid stale data */ }
-          throw Error('ثبت جدید تأیید نشد. آخرین گزارش را بررسی کنید و با مراقب دیگر هماهنگ شوید. خطای ثبت به معنی نیاز به مصرف دوباره نیست.');
+          throw Error('ثبت جدید تأیید نشد. آخرین گزارش را بررسی کنید و با مراقب دیگر هماهنگ شوید. خطای ثبت به معنی نیاز به مصرف دوباره نیست.', { cause: error });
         }
         throw error;
       }
