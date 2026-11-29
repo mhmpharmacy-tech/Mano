@@ -20,6 +20,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.1'
+          cache-disabled: true
       - name: Build isolated review application
         env:
           ORG_GRADLE_PROJECT_manoCareOrigin: ${{ vars.MANO_PRIVATE_CARE_ORIGIN }}
@@ -30,7 +31,10 @@ jobs:
           cat >app/src/internalReview/google-services.json <<'JSON'
           {"project_info":{"project_number":"100000000001","project_id":"demo-mano-local","storage_bucket":"demo-mano-local.invalid"},"client":[{"client_info":{"mobilesdk_app_id":"1:100000000001:android:0000000000000000000000","android_client_info":{"package_name":"com.aistudio.manokids.rnkvpx.review"}},"api_key":[{"current_key":"synthetic-review-only"}]}],"configuration_version":"1"}
           JSON
-          gradle :app:assembleInternalReview --no-daemon
+          test -s "$ANDROID_HOME/platforms/android-36/android.jar"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" version
+          gradle --version
+          gradle :app:assembleInternalReview --no-daemon --no-build-cache --no-configuration-cache --stacktrace
           apk=$(find app/build/outputs/apk/internalReview -name '*.apk' -type f -print -quit)
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
           sha256sum "$apk"
