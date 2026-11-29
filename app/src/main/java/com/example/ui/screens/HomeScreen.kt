@@ -763,13 +763,12 @@ private fun ContinueCareRow(care: PreviousCare, onClick: () -> Unit) {
   }
   Surface(
     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.44f),
-    shape = RoundedCornerShape(20.dp),
-    border = BorderStroke(0.85.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)),
+    shape = RoundedCornerShape(18.dp),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)),
     modifier =
       Modifier
         .fillMaxWidth()
-        .padding(horizontal = spacing.screenHorizontal, vertical = spacing.xs)
-        .manoFloatingGlass(intensity = 0.55f, enableSheen = true),
+        .padding(horizontal = spacing.screenHorizontal, vertical = spacing.xs),
   ) {
     Column(modifier = Modifier.clickable(role = Role.Button, onClick = onClick)
       .testTag("home_continue_care").padding(horizontal = spacing.cardPadding, vertical = spacing.cardPaddingCompact),
@@ -846,9 +845,20 @@ fun OrbitalMenu(
     )
   }
 
-  // Coupled organic Spring Animation cycle for MANO's natural breathing, buoyant floating & subtle sway
+  val reduceMotion = remember(context) {
+    runCatching {
+      android.provider.Settings.Global.getFloat(
+        context.contentResolver,
+        android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f,
+      ) == 0f
+    }.getOrDefault(false)
+  }
+
+  // Gentle Spring cycle for MANO's calm presence (disabled under reduced motion)
   var isInhalePhase by remember { mutableStateOf(false) }
-  LaunchedEffect(Unit) {
+  LaunchedEffect(reduceMotion) {
+    if (reduceMotion) return@LaunchedEffect
     delay(900L)
     while (isActive) {
       isInhalePhase = !isInhalePhase
@@ -858,66 +868,41 @@ fun OrbitalMenu(
 
   val mascotBreathScale by
     animateFloatAsState(
-      targetValue = if (isInhalePhase) 1.048f else 0.986f,
-      animationSpec = spring(dampingRatio = 0.60f, stiffness = 48f, visibilityThreshold = 0.002f),
+      targetValue = if (!reduceMotion && isInhalePhase) 1.032f else 1.0f,
+      animationSpec = spring(dampingRatio = 0.72f, stiffness = 48f, visibilityThreshold = 0.002f),
       label = "manoSpringBreathScale",
     )
   val mascotFloatY by
     animateDpAsState(
-      targetValue = if (isInhalePhase) (-4.8).dp else 3.4.dp,
-      animationSpec = spring(dampingRatio = 0.56f, stiffness = 44f, visibilityThreshold = 0.1.dp),
+      targetValue = if (!reduceMotion && isInhalePhase) (-3.0).dp else 2.0.dp,
+      animationSpec = spring(dampingRatio = 0.70f, stiffness = 44f, visibilityThreshold = 0.1.dp),
       label = "manoSpringBuoyantFloatY",
     )
-  val mascotGentleTiltDeg by
-    animateFloatAsState(
-      targetValue = if (isInhalePhase) 1.4f else -1.2f,
-      animationSpec = spring(dampingRatio = 0.62f, stiffness = 46f, visibilityThreshold = 0.05f),
-      label = "manoSpringGentleTilt",
-    )
-  val breathLuminescence = ((mascotBreathScale - 0.986f) / (1.048f - 0.986f)).coerceIn(0f, 1f)
+  val mascotGentleTiltDeg = 0f
+  val breathLuminescence = ((mascotBreathScale - 1.0f) / 0.032f).coerceIn(0f, 1f)
 
   val mascotTapScale = remember { Animatable(1f) }
   // Interactive 360° circular drag rotation offset with smooth Spring 60° harmonic snap on release
   val userDragRotationDeg = remember { Animatable(0f) }
-  val infiniteTransition = rememberInfiniteTransition(label = "orbitalRingPhase")
-  val orbitalDriftPhaseRad by
-    infiniteTransition.animateFloat(
-      initialValue = 0f,
-      targetValue = (2.0 * PI).toFloat(),
-      animationSpec =
-        infiniteRepeatable(
-          animation = tween(durationMillis = 4800, easing = LinearEasing),
-          repeatMode = RepeatMode.Restart,
-        ),
-      label = "orbitalDriftPhaseRad",
-    )
-  // Smooth continuous circular orbit revolution around MANO (360° every 44s)
-  val ambientOrbitRotationDeg by
-    infiniteTransition.animateFloat(
-      initialValue = 0f,
-      targetValue = 360f,
-      animationSpec =
-        infiniteRepeatable(
-          animation = tween(durationMillis = 44000, easing = LinearEasing),
-          repeatMode = RepeatMode.Restart,
-        ),
-      label = "ambientOrbitRotationDeg",
-    )
-  // Serene ambient particle buoyancy & shimmer cycle
-  val particlePhaseRad by
-    infiniteTransition.animateFloat(
-      initialValue = 0f,
-      targetValue = (2.0 * PI).toFloat(),
-      animationSpec =
-        infiniteRepeatable(
-          animation = tween(durationMillis = 11000, easing = LinearEasing),
-          repeatMode = RepeatMode.Restart,
-        ),
-      label = "ambientParticlePhaseRad",
-    )
+  val ambientOrbitRotationDeg =
+    if (reduceMotion) {
+      0f
+    } else {
+      val infiniteTransition = rememberInfiniteTransition(label = "orbitalRingPhase")
+      val angle by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec =
+          infiniteRepeatable(
+            animation = tween(durationMillis = 56000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+          ),
+        label = "ambientOrbitRotationDeg",
+      )
+      angle
+    }
   val totalRotationDeg = ambientOrbitRotationDeg + userDragRotationDeg.value
 
-  val ambientParticles = remember { buildAmbientOrbitalParticles() }
   val resolvedAccents = items.map { it.accentRole.resolveAccentColor() }
   val density = LocalDensity.current
 
@@ -978,7 +963,7 @@ fun OrbitalMenu(
         val centerY = metrics.stageHeightDp / 2f
         val angleStepDeg = 360.0 / items.size
 
-        // 1. Golden Ratio Concentric Constellation Canvas & Spring-Coupled Breathing Aura
+        // 1. Lightweight Golden Ratio Concentric Constellation Canvas (zero per-frame gradient allocations)
         Canvas(modifier = Modifier.fillMaxSize()) {
           val cx = size.width / 2f
           val cy = size.height / 2f
@@ -989,147 +974,46 @@ fun OrbitalMenu(
           val mascotRadiusPx = metrics.mascotRadiusDp.dp.toPx() * mascotBreathScale
           val mascotCenterY = cy + mascotFloatY.toPx()
 
-          // Full-bleed atmospheric halo expanding gently with MANO's spring breath
-          val auraRadius = orbitRadiusPx * (1.24f + 0.06f * breathLuminescence)
+          // Calm flat concentric tint disc behind MANO
           drawCircle(
-            brush =
-              Brush.radialGradient(
-                colors =
-                  if (isDark) {
-                    listOf(
-                      TealGlow.copy(alpha = 0.22f + 0.09f * breathLuminescence),
-                      SkyCare.copy(alpha = 0.11f + 0.04f * breathLuminescence),
-                      Color.Transparent,
-                    )
-                  } else {
-                    listOf(
-                      SoftMintHalo.copy(alpha = 0.86f + 0.11f * breathLuminescence),
-                      SoftSkyHalo.copy(alpha = 0.40f + 0.08f * breathLuminescence),
-                      Color.Transparent,
-                    )
-                  },
-                center = Offset(cx, mascotCenterY),
-                radius = auraRadius,
-              ),
-            radius = auraRadius,
+            color = (if (isDark) TealGlow else SoftMintHalo).copy(alpha = if (isDark) 0.08f else 0.26f),
+            radius = orbitRadiusPx * 0.96f,
             center = Offset(cx, mascotCenterY),
           )
 
-          // Multi-depth floating ambient particles synchronized with MANO's breathing & subtle drag parallax
-          val particlePalette =
-            if (isDark) {
-              listOf(TealGlow, DarkAqua, SkyCare)
-            } else {
-              listOf(SeaGreen, SkyCare, ParticleTealTint)
-            }
-          ambientParticles.forEach { particle ->
-            val twinkle = 0.68f + 0.32f * sin(particlePhaseRad.toDouble() * 2.0 + particle.phaseOffsetRad).toFloat()
-            val breathExpandPx = (4.2f * particle.breathCoupling * breathLuminescence).dp.toPx()
-            val radialPx = orbitRadiusPx * particle.radiusFactor + breathExpandPx
-            val angleDeg = particle.baseAngleDeg + totalRotationDeg * particle.parallaxFactor
-            val angleRad = Math.toRadians(angleDeg.toDouble())
-            val floatY = sin(particlePhaseRad.toDouble() + particle.phaseOffsetRad).toFloat() * particle.floatAmplitudeDp.dp.toPx()
-            val floatX = cos(particlePhaseRad.toDouble() * 0.5 + particle.phaseOffsetRad).toFloat() * (particle.floatAmplitudeDp * 0.42f).dp.toPx()
-            val anchorY = if (particle.layer == ParticleDepthLayer.INNER_BREATH) mascotCenterY else cy
-            val px = cx + radialPx * cos(angleRad).toFloat() + floatX
-            val py = anchorY + radialPx * sin(angleRad).toFloat() + floatY
-
-            // Skip drawing if outside canvas bounds
-            if (px in 4f..(size.width - 4f) && py in 4f..(size.height - 4f)) {
-              val tint = particlePalette[particle.colorIndex % particlePalette.size]
-              val baseAlpha = if (isDark) particle.baseAlphaDark else particle.baseAlphaLight
-              val alpha = (baseAlpha * twinkle * (0.82f + 0.28f * breathLuminescence * particle.breathCoupling)).coerceIn(0.06f, 0.72f)
-              val haloR = particle.haloRadiusDp.dp.toPx() * (0.90f + 0.18f * breathLuminescence)
-              val coreR = particle.coreRadiusDp.dp.toPx() * (0.92f + 0.14f * twinkle)
-
-              // Diffused atmospheric bokeh halo
-              drawCircle(
-                brush =
-                  Brush.radialGradient(
-                    colors = listOf(tint.copy(alpha = alpha * 0.55f), Color.Transparent),
-                    center = Offset(px, py),
-                    radius = haloR,
-                  ),
-                radius = haloR,
-                center = Offset(px, py),
-              )
-
-              // Crisp luminous core mote
-              drawCircle(
-                color = if (isDark) PureWhite.copy(alpha = alpha * 0.85f) else tint.copy(alpha = alpha),
-                radius = coreR,
-                center = Offset(px, py),
-              )
-
-              // Delicate 4-point starlight micro-glint on select breathing & corridor motes
-              if (particle.isStarGlint) {
-                val glintLen = coreR * (2.6f + 1.0f * breathLuminescence)
-                val glintColor = if (isDark) PureWhite.copy(alpha = alpha * 0.70f) else tint.copy(alpha = alpha * 0.75f)
-                drawLine(
-                  color = glintColor,
-                  start = Offset(px - glintLen, py),
-                  end = Offset(px + glintLen, py),
-                  strokeWidth = 0.85.dp.toPx(),
-                  cap = StrokeCap.Round,
-                )
-                drawLine(
-                  color = glintColor,
-                  start = Offset(px, py - glintLen),
-                  end = Offset(px, py + glintLen),
-                  strokeWidth = 0.85.dp.toPx(),
-                  cap = StrokeCap.Round,
-                )
-              }
-            }
-          }
-
-          // Outer Golden Ratio whisper-dashed halo ring: R * (1 + 1/φ⁵)
+          // Outer Golden Ratio subtle ring
           drawCircle(
-            color = (if (isDark) DarkAqua else SeaGreen).copy(alpha = if (isDark) 0.18f else 0.14f),
+            color = (if (isDark) DarkAqua else SeaGreen).copy(alpha = if (isDark) 0.16f else 0.12f),
             radius = outerHaloPx,
             center = Offset(cx, cy),
-            style =
-              Stroke(
-                width = 0.9.dp.toPx(),
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 13f), phase = orbitalDriftPhaseRad * 5f + totalRotationDeg * 0.4f),
-              ),
+            style = Stroke(width = 0.9.dp.toPx()),
           )
 
-          // Primary luminous Golden Ratio orbital track (R_orbit)
+          // Primary Golden Ratio orbital track (R_orbit)
           drawCircle(
-            brush =
-              Brush.sweepGradient(
-                colors =
-                  listOf(
-                    SeaGreen.copy(alpha = if (isDark) 0.48f else 0.34f),
-                    SkyCare.copy(alpha = if (isDark) 0.44f else 0.30f),
-                    TealGlow.copy(alpha = if (isDark) 0.52f else 0.38f),
-                    SeaGreen.copy(alpha = if (isDark) 0.48f else 0.34f),
-                  ),
-                center = Offset(cx, cy),
-              ),
+            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.36f else 0.26f),
             radius = orbitRadiusPx,
             center = Offset(cx, cy),
-            style = Stroke(width = 1.5.dp.toPx()),
+            style = Stroke(width = 1.4.dp.toPx()),
           )
 
-          // Inner Golden Section harmonic circle: R_orbit / φ (≈ 0.618 * R)
+          // Inner Golden Section harmonic circle: R_orbit / φ
           drawCircle(
-            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = (if (isDark) 0.16f else 0.13f) + 0.06f * breathLuminescence),
+            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.16f else 0.12f),
             radius = goldenInnerPx,
             center = Offset(cx, cy),
             style = Stroke(width = 0.95.dp.toPx()),
           )
 
-          // Spring-coupled breathing ring gliding seamlessly with MANO
+          // Subtle ring framing MANO mascot
           drawCircle(
-            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = (if (isDark) 0.24f else 0.18f) + 0.14f * breathLuminescence),
-            radius = mascotRadiusPx + (6.5f + 2.8f * breathLuminescence).dp.toPx(),
+            color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.22f else 0.18f),
+            radius = mascotRadiusPx + 6.5.dp.toPx(),
             center = Offset(cx, mascotCenterY),
-            style = Stroke(width = 1.15.dp.toPx()),
+            style = Stroke(width = 1.1.dp.toPx()),
           )
 
-          // Rotating radial Golden filaments, anchor glow pools & midpoint compass pearls
+          // Lightweight radial spokes & anchor markers
           items.indices.forEach { index ->
             val angleRad = Math.toRadians(-90.0 + index * angleStepDeg + totalRotationDeg)
             val accent = resolvedAccents[index]
@@ -1140,11 +1024,7 @@ fun OrbitalMenu(
               val ex = cx + endR * cos(angleRad).toFloat()
               val ey = cy + endR * sin(angleRad).toFloat()
               drawLine(
-                brush = Brush.linearGradient(
-                  colors = listOf(accent.copy(alpha = 0.04f), accent.copy(alpha = if (isDark) 0.26f else 0.18f)),
-                  start = Offset(sx, sy),
-                  end = Offset(ex, ey),
-                ),
+                color = accent.copy(alpha = if (isDark) 0.22f else 0.16f),
                 start = Offset(sx, sy),
                 end = Offset(ex, ey),
                 strokeWidth = 1.0.dp.toPx(),
@@ -1152,28 +1032,11 @@ fun OrbitalMenu(
               )
             }
 
-            val anchorX = cx + orbitRadiusPx * cos(angleRad).toFloat()
-            val anchorY = cy + orbitRadiusPx * sin(angleRad).toFloat()
-            drawCircle(
-              brush = Brush.radialGradient(
-                colors = listOf(accent.copy(alpha = if (isDark) 0.14f else 0.08f), Color.Transparent),
-                center = Offset(anchorX, anchorY),
-                radius = 28.dp.toPx(),
-              ),
-              radius = 28.dp.toPx(),
-              center = Offset(anchorX, anchorY),
-            )
-
             val midAngleRad = Math.toRadians(-90.0 + (index + 0.5) * angleStepDeg + totalRotationDeg)
             val dotX = cx + orbitRadiusPx * cos(midAngleRad).toFloat()
             val dotY = cy + orbitRadiusPx * sin(midAngleRad).toFloat()
             drawCircle(
-              color = (if (isDark) TealGlow else SeaGreen).copy(alpha = if (isDark) 0.18f else 0.14f),
-              radius = 5.dp.toPx(),
-              center = Offset(dotX, dotY),
-            )
-            drawCircle(
-              color = (if (isDark) DarkAqua else SeaGreen).copy(alpha = if (isDark) 0.65f else 0.44f),
+              color = (if (isDark) DarkAqua else SeaGreen).copy(alpha = if (isDark) 0.48f else 0.34f),
               radius = 2.1.dp.toPx(),
               center = Offset(dotX, dotY),
             )
@@ -1262,9 +1125,8 @@ fun OrbitalMenu(
 
         items.forEachIndexed { index, item ->
           val angleRad = Math.toRadians(-90.0 + index * angleStepDeg + totalRotationDeg)
-          val floatOffsetY = (sin(orbitalDriftPhaseRad.toDouble() + index * (PI / 3.0)) * maxNodeFloatDp).toFloat()
           val nodeLeft = (centerX + activeRadius * cos(angleRad).toFloat() - metrics.nodeWidthDp / 2f).dp
-          val nodeTop = (centerY + activeRadius * sin(angleRad).toFloat() + floatOffsetY - metrics.nodeHeightDp / 2f).dp
+          val nodeTop = (centerY + activeRadius * sin(angleRad).toFloat() - metrics.nodeHeightDp / 2f).dp
 
           OrbitalCareNode(
             item = item,
@@ -1428,22 +1290,20 @@ private fun PharmacistConciergeDock(
   onNavigateFollowUp: () -> Unit,
 ) {
   val scheme = MaterialTheme.colorScheme
+  val colors = ManoTheme.colors
   val spacing = ManoTheme.spacing
-  val dockBg = if (isDark) DarkSurface.copy(alpha = 0.94f) else PureWhite.copy(alpha = 0.96f)
-  val dockBorder =
-    if (isDark) DarkBorder.copy(alpha = 0.90f)
-    else scheme.primary.copy(alpha = 0.16f)
+  val dockBg = colors.card
+  val dockBorder = if (isDark) DarkBorder else colors.border
 
   Surface(
     color = dockBg,
-    shape = RoundedCornerShape(24.dp),
-    border = BorderStroke(0.95.dp, dockBorder),
-    shadowElevation = if (isDark) 2.5.dp else 2.dp,
+    shape = RoundedCornerShape(18.dp),
+    border = BorderStroke(1.dp, dockBorder),
+    shadowElevation = 0.dp,
     modifier =
       Modifier
         .fillMaxWidth()
         .padding(start = spacing.screenHorizontal, end = spacing.screenHorizontal, top = 0.dp, bottom = spacing.xs)
-        .manoFloatingGlass(intensity = 0.72f, enableSheen = true)
         .testTag("home_pharmacist_hero_card"),
   ) {
     Column(
@@ -1451,13 +1311,13 @@ private fun PharmacistConciergeDock(
       verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap),
     ) {
       Surface(
-        color = scheme.primary.copy(alpha = if (isDark) 0.16f else 0.10f),
-        shape = RoundedCornerShape(50),
+        color = colors.sage.container,
+        shape = RoundedCornerShape(10.dp),
       ) {
         Text(
           text = "مشاوره تخصصی و مستند",
           style = ManoTheme.typeScale.sectionKicker,
-          color = scheme.primary,
+          color = colors.sage.accentInk,
           modifier = Modifier.padding(horizontal = spacing.sm, vertical = spacing.xxs),
         )
       }

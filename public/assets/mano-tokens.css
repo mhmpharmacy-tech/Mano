@@ -1,0 +1,239 @@
+/* MANO Kid Shared Design Tokens (1:1 Parity with Android ColorTheme.kt & Type.kt) */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Foundational Identity Palette */
+  --mano-bg: #F8F7F2;
+  --mano-surface: #FFFFFF;
+  --mano-soft-sage: #DCE8DF;
+  --mano-sage-wash: #EDF4EF;
+  --mano-primary: #426B59;
+  --mano-primary-hover: #335547;
+  --mano-ink: #243D35;
+  --mano-muted: #52675D;
+  --mano-soft-lavender: #E9E5F2;
+  --mano-lavender-ink: #473A68;
+  --mano-intelligent-cyan: #DCEFF0;
+  --mano-border: #E3DFD3;
+  --mano-sky-surface: #DCEAF4;
+
+  /* Semantic Clinical Colors (WCAG AA Checked) */
+  --mano-success: #287451;
+  --mano-success-bg: #EDF4EF;
+  --mano-caution: #A36B19;
+  --mano-caution-ink: #8A530B;
+  --mano-caution-bg: #FDF5E6;
+  --mano-danger: #B93838;
+  --mano-danger-bg: #FDECEE;
+  --mano-info: #356B96;
+  --mano-info-ink: #2A587D;
+  --mano-info-bg: #DCEAF4;
+
+  /* Typography & Hierarchy */
+  --mano-font-sans: "Vazirmatn", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  --mano-line-reading: 1.75;
+  --mano-line-heading: 1.42;
+
+  /* Restrained Geometry, Spacing & Accessibility */
+  --mano-radius-badge: 10px;
+  --mano-radius-control: 14px;
+  --mano-radius-card: 18px;
+  --mano-space-1: 4px;
+  --mano-space-2: 8px;
+  --mano-space-3: 12px;
+  --mano-space-4: 16px;
+  --mano-space-6: 24px;
+  --mano-touch-min: 48px;
+  --mano-focus-ring: 3px solid #426B59;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background: var(--mano-bg);
+  color: var(--mano-ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--mano-font-sans);
+  font-size: 0.9375rem;
+  line-height: var(--mano-line-reading);
+  background: var(--mano-bg);
+  color: var(--mano-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mano-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 24px) 56px;
+}
+
+.mano-card {
+  background: var(--mano-surface);
+  border: 1px solid var(--mano-border);
+  border-radius: var(--mano-radius-card);
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.mano-card--sage {
+  background: var(--mano-soft-sage);
+  border-color: rgba(66, 107, 89, 0.22);
+}
+
+.mano-card--lavender {
+  background: var(--mano-soft-lavender);
+  border-color: rgba(71, 58, 104, 0.22);
+}
+
+.mano-card--cyan {
+  background: var(--mano-intelligent-cyan);
+  border-color: rgba(66, 107, 89, 0.20);
+}
+
+.mano-alert {
+  border-radius: var(--mano-radius-control);
+  border: 1px solid var(--mano-border);
+  padding: 12px 16px;
+  font-size: 0.875rem;
+}
+
+.mano-alert--danger {
+  background: var(--mano-danger-bg);
+  border-color: rgba(185, 56, 56, 0.28);
+  color: var(--mano-danger);
+}
+
+.mano-alert--caution {
+  background: var(--mano-caution-bg);
+  border-color: rgba(163, 107, 25, 0.34);
+  color: var(--mano-caution-ink);
+}
+
+.mano-alert--info {
+  background: var(--mano-info-bg);
+  border-color: rgba(53, 107, 150, 0.26);
+  color: var(--mano-info-ink);
+}
+
+.mano-btn,
+button,
+a.mano-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mano-space-2);
+  min-height: var(--mano-touch-min);
+  padding: 10px 18px;
+  border-radius: var(--mano-radius-control);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--mano-primary);
+  background: var(--mano-primary);
+  color: var(--mano-surface);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button:hover:not(:disabled),
+a.mano-btn:hover {
+  background: var(--mano-primary-hover);
+  border-color: var(--mano-primary-hover);
+}
+
+.mano-btn--secondary,
+button.secondary,
+a.mano-btn--secondary {
+  background: var(--mano-soft-sage);
+  border-color: rgba(66, 107, 89, 0.28);
+  color: var(--mano-ink);
+}
+
+.mano-btn--secondary:hover:not(:disabled),
+button.secondary:hover:not(:disabled),
+a.mano-btn--secondary:hover {
+  background: var(--mano-sage-wash);
+}
+
+.mano-btn--outlined,
+a.mano-btn--outlined {
+  background: var(--mano-surface);
+  border-color: var(--mano-border);
+  color: var(--mano-primary);
+}
+
+.mano-btn--outlined:hover:not(:disabled),
+a.mano-btn--outlined:hover {
+  background: var(--mano-sage-wash);
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: var(--mano-focus-ring);
+  outline-offset: 2px;
+}
+
+.mano-ltr-code {
+  direction: ltr;
+  unicode-bidi: plaintext;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -258,7 +258,7 @@ private fun CareCardsContent(
               Text(
                 text = "کارت مراقبت مانو",
                 style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.SemiBold,
                 color = colors.ink,
               )
               Text(

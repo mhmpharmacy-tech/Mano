@@ -78,7 +78,7 @@ object ManoIdentityPalette {
   val PlumCare = Color(0xFF5E4E86)
   val PlumInk = Color(0xFF473A68)
   val SuccessSage = Success
-  val SuccessSurface = SoftSage
+  val SuccessSurface = MutedSageWash
 
   // Synchronized Dark Clinical Palette
   val DarkBackground = Color(0xFF0F1B1C)
@@ -388,13 +388,13 @@ val LocalManoSpacing = staticCompositionLocalOf { DefaultManoSpacing }
 
 @Immutable
 data class ManoComponentShapes(
-  val chip: RoundedCornerShape = RoundedCornerShape(14.dp),
-  val innerSurface: RoundedCornerShape = RoundedCornerShape(16.dp),
-  val compactCard: RoundedCornerShape = RoundedCornerShape(20.dp),
-  val card: RoundedCornerShape = RoundedCornerShape(22.dp),
-  val featuredCard: RoundedCornerShape = RoundedCornerShape(24.dp),
-  val heroCard: RoundedCornerShape = RoundedCornerShape(26.dp),
-  val floatingDock: RoundedCornerShape = RoundedCornerShape(28.dp),
+  val chip: RoundedCornerShape = RoundedCornerShape(12.dp),
+  val innerSurface: RoundedCornerShape = RoundedCornerShape(14.dp),
+  val compactCard: RoundedCornerShape = RoundedCornerShape(16.dp),
+  val card: RoundedCornerShape = RoundedCornerShape(18.dp),
+  val featuredCard: RoundedCornerShape = RoundedCornerShape(18.dp),
+  val heroCard: RoundedCornerShape = RoundedCornerShape(20.dp),
+  val floatingDock: RoundedCornerShape = RoundedCornerShape(22.dp),
   val pill: RoundedCornerShape = RoundedCornerShape(50),
 )
 
@@ -402,10 +402,10 @@ val DefaultManoComponentShapes = ManoComponentShapes()
 val LocalManoComponentShapes = staticCompositionLocalOf { DefaultManoComponentShapes }
 
 val ManoShapes = Shapes(
-  small = RoundedCornerShape(14.dp),
-  medium = RoundedCornerShape(20.dp),
-  large = RoundedCornerShape(24.dp),
-  extraLarge = RoundedCornerShape(30.dp),
+  small = RoundedCornerShape(12.dp),
+  medium = RoundedCornerShape(18.dp),
+  large = RoundedCornerShape(20.dp),
+  extraLarge = RoundedCornerShape(24.dp),
 )
 
 @Immutable

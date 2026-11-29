@@ -391,49 +391,13 @@ fun ManoBannerFrame(
   val isDark = LocalManoDarkTheme.current
   val shape = RoundedCornerShape(cornerRadius)
   val borderColor = manoBorderColor()
-  val tiltState = LocalManoDeviceTilt.current
-  var scrollNormalized by remember { mutableFloatStateOf(0f) }
-  val smoothInnerScroll by
-    animateFloatAsState(
-      targetValue = scrollNormalized,
-      animationSpec = spring(dampingRatio = 0.82f, stiffness = 130f),
-      label = "bannerInnerScrollParallax",
-    )
-  val glassRimBrush =
-    Brush.linearGradient(
-      colors =
-        if (isDark) {
-          listOf(
-            MinimalTealDark.copy(alpha = 0.30f),
-            PureWhite.copy(alpha = 0.16f),
-            borderColor.copy(alpha = 0.72f),
-          )
-        } else {
-          listOf(
-            PureWhite.copy(alpha = 0.94f),
-            MinimalTeal.copy(alpha = 0.22f),
-            borderColor.copy(alpha = 0.72f),
-          )
-        }
-    )
-
-  val floatingModifier =
-    if (floatingEnabled) {
-      Modifier.manoFloatingGlass(
-        intensity = 1f,
-        enableSheen = true,
-        onScrollNormalized = { norm -> scrollNormalized = norm },
-      )
-    } else {
-      Modifier
-    }
 
   Surface(
     color = MaterialTheme.colorScheme.surfaceVariant,
     shape = shape,
-    border = BorderStroke(0.95.dp, glassRimBrush),
-    shadowElevation = if (isDark) 3.dp else 2.dp,
-    modifier = modifier.fillMaxWidth().aspectRatio(aspectRatio).then(floatingModifier),
+    border = BorderStroke(1.dp, if (isDark) borderColor else borderColor.copy(alpha = 0.85f)),
+    shadowElevation = 0.dp,
+    modifier = modifier.fillMaxWidth().aspectRatio(aspectRatio),
   ) {
     Box(modifier = Modifier.fillMaxSize().clip(shape)) {
       Image(
@@ -441,23 +405,7 @@ fun ManoBannerFrame(
         contentDescription = contentDescription,
         contentScale = contentScale,
         alignment = Alignment.Center,
-        modifier =
-          Modifier
-            .fillMaxSize()
-            .then(
-              if (floatingEnabled) {
-                Modifier.graphicsLayer {
-                  // Subtle multi-plane inner artwork parallax inside the overscanned frosted-glass window
-                  val tilt = tiltState.value
-                  scaleX = 1.05f
-                  scaleY = 1.05f
-                  translationX = (-tilt.tiltX * 5.2f).dp.toPx()
-                  translationY = ((-tilt.tiltY * 4.2f) + (smoothInnerScroll * 5.5f)).dp.toPx()
-                }
-              } else {
-                Modifier
-              }
-            ),
+        modifier = Modifier.fillMaxSize(),
       )
       // Gentle pastel frosted-glass top mist veil for calm low-contrast depth
       Box(
@@ -737,12 +685,6 @@ fun TopicCard(
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = if (isDark) accentColor.copy(alpha = 0.22f) else ShadowSlate.copy(alpha = 0.13f),
-          spotColor = if (isDark) accentColor.copy(alpha = 0.20f) else ShadowSlate.copy(alpha = 0.11f),
-        )
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -841,12 +783,6 @@ fun ArticleCard(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = if (isDark) glowTint.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-          spotColor = if (isDark) glowTint.copy(alpha = 0.16f) else ShadowSlate.copy(alpha = 0.10f),
-        )
         .testTag("article_card_${article.slug}"),
   ) {
     val spacing = ManoTheme.spacing
@@ -957,12 +893,6 @@ fun MedicineCard(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = if (isDark) accentTint.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-          spotColor = if (isDark) accentTint.copy(alpha = 0.16f) else ShadowSlate.copy(alpha = 0.10f),
-        )
         .testTag("medicine_card_${medication.slug}"),
   ) {
     val spacing = ManoTheme.spacing
@@ -1158,7 +1088,7 @@ fun PharmacistCtaCard(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val shape = RoundedCornerShape(24.dp)
+  val shape = ManoTheme.shapes.card
   val isDark = LocalManoDarkTheme.current
   val connectAccent = if (isDark) DarkPlum else PlumCare
   val connectTextAccent = if (isDark) DarkPlum else PlumCareInk
@@ -1166,29 +1096,14 @@ fun PharmacistCtaCard(
   Card(
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
-    border = BorderStroke(1.2.dp, connectAccent.copy(alpha = if (isDark) 0.36f else 0.24f)),
+    border = BorderStroke(1.dp, connectAccent.copy(alpha = if (isDark) 0.34f else 0.22f)),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    modifier =
-      modifier
-        .fillMaxWidth()
-        .shadow(
-          elevation = 9.dp,
-          shape = shape,
-          ambientColor = connectAccent.copy(alpha = if (isDark) 0.28f else 0.14f),
-          spotColor = connectAccent.copy(alpha = if (isDark) 0.24f else 0.12f),
-        ),
+    modifier = modifier.fillMaxWidth(),
   ) {
     Column(
       modifier =
         Modifier
           .fillMaxWidth()
-          .drawBehind {
-            drawCircle(
-              brush = Brush.radialGradient(listOf(connectAccent.copy(alpha = if (isDark) 0.16f else 0.10f), Color.Transparent)),
-              center = Offset(size.width * 0.16f, size.height * 0.18f),
-              radius = size.width * 0.45f,
-            )
-          }
           .padding(ManoTheme.spacing.cardPadding),
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.cardItemGap),
     ) {
@@ -1197,13 +1112,7 @@ fun PharmacistCtaCard(
           contentAlignment = Alignment.Center,
           modifier =
             Modifier
-              .size(64.dp)
-              .shadow(
-                elevation = 8.dp,
-                shape = CircleShape,
-                ambientColor = connectAccent.copy(alpha = if (isDark) 0.40f else 0.22f),
-                spotColor = connectAccent.copy(alpha = if (isDark) 0.36f else 0.20f),
-              )
+              .size(60.dp)
               .clip(CircleShape)
               .background(
                 Brush.radialGradient(
@@ -1521,7 +1430,7 @@ fun CoreNavigationCard(
   iconKind: PediatricIconKind? = null,
 ) {
   val isDark = LocalManoDarkTheme.current
-  val shape = RoundedCornerShape(24.dp)
+  val shape = ManoTheme.shapes.card
   val borderColor = if (isDark) accentColor.copy(alpha = 0.30f) else HairlineBorder
   Card(
     onClick = onClick,
@@ -1532,12 +1441,6 @@ fun CoreNavigationCard(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 9.dp,
-          shape = shape,
-          ambientColor = if (isDark) accentColor.copy(alpha = 0.24f) else ShadowSlate.copy(alpha = 0.13f),
-          spotColor = if (isDark) accentColor.copy(alpha = 0.20f) else ShadowSlate.copy(alpha = 0.11f),
-        )
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -1545,13 +1448,6 @@ fun CoreNavigationCard(
       modifier =
         Modifier
           .fillMaxWidth()
-          .drawBehind {
-            drawCircle(
-              brush = Brush.radialGradient(listOf(accentColor.copy(alpha = if (isDark) 0.15f else 0.08f), Color.Transparent)),
-              center = Offset(size.width * 0.90f, size.height * 0.50f),
-              radius = size.height * 1.15f,
-            )
-          }
           .padding(ManoTheme.spacing.cardPadding),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(ManoTheme.spacing.inlineGap),
@@ -1621,7 +1517,6 @@ fun CoreNavigationCard(
         modifier =
           Modifier
             .size(38.dp)
-            .shadow(4.dp, CircleShape, ambientColor = accentColor.copy(alpha = 0.2f), spotColor = accentColor.copy(alpha = 0.2f))
             .testTag("${testTag}_arrow"),
       ) {
         Box(contentAlignment = Alignment.Center) {
@@ -1649,35 +1544,14 @@ fun SectionCard(
   Card(
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
-    border = BorderStroke(1.1.dp, if (isDark) glowTint.copy(alpha = 0.28f) else manoBorderColor()),
+    border = BorderStroke(1.dp, if (isDark) glowTint.copy(alpha = 0.28f) else manoBorderColor()),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    modifier =
-      modifier
-        .fillMaxWidth()
-        .shadow(
-          elevation = 9.dp,
-          shape = shape,
-          ambientColor = if (isDark) glowTint.copy(alpha = 0.20f) else ShadowSlate.copy(alpha = 0.11f),
-          spotColor = if (isDark) glowTint.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.09f),
-        ),
+    modifier = modifier.fillMaxWidth(),
   ) {
     Column(
       modifier =
         Modifier
           .fillMaxWidth()
-          .drawBehind {
-            drawCircle(
-              brush =
-                Brush.radialGradient(
-                  listOf(
-                    if (isDark) glowTint.copy(alpha = 0.11f) else SoftSkyHalo.copy(alpha = 0.48f),
-                    Color.Transparent,
-                  )
-                ),
-              center = Offset(size.width * 0.85f, size.height * 0.12f),
-              radius = size.width * 0.58f,
-            )
-          }
           .padding(ManoTheme.spacing.cardPadding),
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.cardItemGap),
       content = content,

@@ -158,7 +158,7 @@ fun InteractiveOralSyringeLabCard(
     label = "syringeLiquidTint",
   )
 
-  val shape = RoundedCornerShape(24.dp)
+  val shape = ManoComponentDefaults.CardShape
 
   Card(
     shape = shape,
@@ -168,12 +168,6 @@ fun InteractiveOralSyringeLabCard(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = ShadowSlate.copy(alpha = 0.12f),
-          spotColor = ShadowSlate.copy(alpha = 0.10f),
-        )
         .testTag("interactive_syringe_lab_card"),
   ) {
     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -611,19 +605,13 @@ fun InteractiveThermometerLabCard(
   )
 
   Card(
-    shape = shape,
+    shape = ManoComponentDefaults.CardShape,
     colors = CardDefaults.cardColors(containerColor = cardSurface),
     border = BorderStroke(1.dp, borderColor),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = ShadowSlate.copy(alpha = 0.12f),
-          spotColor = ShadowSlate.copy(alpha = 0.10f),
-        )
         .testTag("interactive_thermometer_lab_card"),
   ) {
     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

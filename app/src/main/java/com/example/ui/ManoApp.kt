@@ -987,9 +987,8 @@ fun ManoApp(
         val useNavigationRail = maxWidth >= 720.dp
         val isDark = LocalManoDarkTheme.current
         val colors = ManoTheme.colors
-        val topChipBg = colors.card.copy(alpha = 0.94f)
-        val topChipBorder = colors.border.copy(alpha = 0.85f)
-        val topChipShadow = ShadowSlate.copy(alpha = if (isDark) 0.16f else 0.07f)
+        val topChipBg = colors.card
+        val topChipBorder = colors.border
 
         Scaffold(
           containerColor = Color.Transparent,
@@ -1010,12 +1009,9 @@ fun ManoApp(
                   ) {
                     Surface(
                       color = topChipBg,
-                      shape = RoundedCornerShape(13.dp),
-                      border = BorderStroke(0.9.dp, topChipBorder),
-                      modifier =
-                        Modifier
-                          .size(38.dp)
-                          .shadow(2.dp, RoundedCornerShape(13.dp), ambientColor = topChipShadow, spotColor = topChipShadow),
+                      shape = RoundedCornerShape(14.dp),
+                      border = BorderStroke(1.dp, topChipBorder),
+                      modifier = Modifier.size(38.dp),
                     ) {
                       Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -1034,12 +1030,9 @@ fun ManoApp(
                   ) {
                     Surface(
                       color = topChipBg,
-                      shape = RoundedCornerShape(13.dp),
-                      border = BorderStroke(0.9.dp, topChipBorder),
-                      modifier =
-                        Modifier
-                          .size(38.dp)
-                          .shadow(2.dp, RoundedCornerShape(13.dp), ambientColor = topChipShadow, spotColor = topChipShadow),
+                      shape = RoundedCornerShape(14.dp),
+                      border = BorderStroke(1.dp, topChipBorder),
+                      modifier = Modifier.size(38.dp),
                     ) {
                       Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -1058,11 +1051,8 @@ fun ManoApp(
                   Surface(
                     color = topChipBg,
                     shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(0.9.dp, topChipBorder),
-                    modifier =
-                      Modifier
-                        .size(36.dp)
-                        .shadow(2.dp, RoundedCornerShape(12.dp), ambientColor = topChipShadow, spotColor = topChipShadow),
+                    border = BorderStroke(1.dp, topChipBorder),
+                    modifier = Modifier.size(36.dp),
                   ) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(3.dp)) {
                       ManoBrandCrest(size = 30.dp, isDark = isDark)
@@ -1078,12 +1068,9 @@ fun ManoApp(
                 ) {
                   Surface(
                     color = topChipBg,
-                    shape = RoundedCornerShape(13.dp),
-                    border = BorderStroke(0.9.dp, topChipBorder),
-                    modifier =
-                      Modifier
-                        .size(38.dp)
-                        .shadow(2.dp, RoundedCornerShape(13.dp), ambientColor = topChipShadow, spotColor = topChipShadow),
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, topChipBorder),
+                    modifier = Modifier.size(38.dp),
                   ) {
                     Box(contentAlignment = Alignment.Center) {
                       Icon(
@@ -1101,12 +1088,9 @@ fun ManoApp(
                 ) {
                   Surface(
                     color = topChipBg,
-                    shape = RoundedCornerShape(13.dp),
-                    border = BorderStroke(0.9.dp, topChipBorder),
-                    modifier =
-                      Modifier
-                        .size(38.dp)
-                        .shadow(2.dp, RoundedCornerShape(13.dp), ambientColor = topChipShadow, spotColor = topChipShadow),
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, topChipBorder),
+                    modifier = Modifier.size(38.dp),
                   ) {
                     Box(contentAlignment = Alignment.Center) {
                       Icon(
@@ -1124,12 +1108,9 @@ fun ManoApp(
                 ) {
                   Surface(
                     color = topChipBg,
-                    shape = RoundedCornerShape(13.dp),
-                    border = BorderStroke(0.9.dp, topChipBorder),
-                    modifier =
-                      Modifier
-                        .size(38.dp)
-                        .shadow(2.dp, RoundedCornerShape(13.dp), ambientColor = topChipShadow, spotColor = topChipShadow),
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, topChipBorder),
+                    modifier = Modifier.size(38.dp),
                   ) {
                     Box(contentAlignment = Alignment.Center) {
                       Icon(
@@ -2446,18 +2427,11 @@ private fun ManoFloatingBottomNavBar(
     contentAlignment = Alignment.Center,
   ) {
     Surface(
-      color = colors.card.copy(alpha = 0.97f),
+      color = colors.card.copy(alpha = 0.98f),
       shape = pillShape,
-      border = BorderStroke(0.9.dp, borderColor),
-      modifier =
-        Modifier
-          .fillMaxWidth()
-          .shadow(
-            elevation = 8.dp,
-            shape = pillShape,
-            ambientColor = ShadowSlate.copy(alpha = if (isDark) 0.22f else 0.10f),
-            spotColor = ShadowSlate.copy(alpha = if (isDark) 0.18f else 0.08f),
-          ),
+      border = BorderStroke(1.dp, borderColor),
+      shadowElevation = 0.dp,
+      modifier = Modifier.fillMaxWidth(),
     ) {
       Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.xs, vertical = spacing.xxs),
