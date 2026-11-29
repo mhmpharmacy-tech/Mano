@@ -79,6 +79,8 @@ import com.example.domain.model.PediatricTreatmentPlan
 import com.example.domain.model.TreatmentDosageForm
 import com.example.domain.model.TreatmentMedicationItem
 import com.example.domain.model.TreatmentPlanFormatter
+import com.example.ui.components.TreatmentHeaderEditorSheet
+import com.example.ui.components.TreatmentMedicationEditorSheet
 import com.example.ui.theme.DangerCrimson
 import com.example.ui.theme.DangerSurface
 import com.example.ui.theme.DarkCoral

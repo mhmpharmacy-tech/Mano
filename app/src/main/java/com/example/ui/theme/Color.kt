@@ -46,7 +46,7 @@ val PaleWarmSand = Color(0xFFFDF5E6) // Warm Warning Surface
 val PureWhite = Color(0xFFFFFFFF) // Pure White Card Surface
 
 val DarkInk = DeepScreen // #142C35 Midnight Ink (WCAG AAA >= 10:1 on PureWhite & WarmIvory)
-val MutedSlate = Color(0xFF53645D) // Secondary Clinical Ink (#53645D)
+val MutedSlate = Color(0xFF46564F) // Secondary Clinical Ink (#46564F, WCAG AAA >= 7.7:1 on PureWhite)
 val HairlineBorder = WarmSand // #EADFCB Warm Sand Hairline Border
 val ShadowSlate = DeepScreen // #142C35 Deep Ink Shadow
 

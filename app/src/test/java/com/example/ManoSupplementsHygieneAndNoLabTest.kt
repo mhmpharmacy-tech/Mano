@@ -1,11 +1,14 @@
 package com.example
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import com.example.ui.ManoApp
 import com.example.ui.components.SupplementsHygieneRecommendedCard
@@ -57,7 +60,11 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("recommended_product_rec_zinc_cream").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("recommended_product_sheet").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_sheet_ask_pharmacist_btn").performClick()
+    val btnNode = composeTestRule.onNodeWithTag("recommended_sheet_ask_pharmacist_btn")
+    btnNode.assertIsDisplayed()
+    btnNode.assertHasClickAction()
+    btnNode.performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.waitForIdle()
     assertEquals("skin", askedCategory)
 
     // Switch back to Supplements and tap main Ask Pharmacist CTA

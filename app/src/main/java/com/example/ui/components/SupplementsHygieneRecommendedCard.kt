@@ -574,111 +574,119 @@ fun SupplementsHygieneRecommendedCard(
             .fillMaxWidth()
             .navigationBarsPadding()
             .padding(horizontal = 18.dp, vertical = 6.dp)
-            .verticalScroll(rememberScrollState())
             .testTag("recommended_product_sheet"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(11.dp),
-        ) {
-          SupplementsHygieneDuoIcon(
-            art = product.duoArt,
-            size = 52.dp,
-            contentDescription = product.titleFa,
-          )
-          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-              text = product.titleFa,
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.ExtraBold,
-              color = palette.ink,
-            )
-            Row(
-              horizontalArrangement = Arrangement.spacedBy(6.dp),
-              verticalAlignment = Alignment.CenterVertically,
-            ) {
-              Surface(color = palette.sageChip, shape = RoundedCornerShape(8.dp)) {
-                Text(
-                  text = product.categoryTagFa,
-                  style = MaterialTheme.typography.labelSmall,
-                  fontWeight = FontWeight.Bold,
-                  color = palette.forest,
-                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                )
-              }
-              Surface(color = ageBg, shape = RoundedCornerShape(8.dp)) {
-                Text(
-                  text = product.ageHintFa,
-                  style = MaterialTheme.typography.labelSmall,
-                  fontWeight = FontWeight.Bold,
-                  color = ageInk,
-                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                )
-              }
-            }
-          }
-          IconButton(
-            onClick = { selectedProduct = null },
-            modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_sheet_close_btn"),
-          ) {
-            Icon(Icons.Rounded.Close, contentDescription = "بستن", tint = palette.muted)
-          }
-        }
-
-        Text(
-          text = product.subtitleFa,
-          style = MaterialTheme.typography.bodyMedium,
-          fontWeight = FontWeight.SemiBold,
-          color = palette.ink,
-        )
-
-        Surface(
-          color = palette.pillBg,
-          shape = RoundedCornerShape(16.dp),
-          border = BorderStroke(1.dp, palette.divider),
-          modifier = Modifier.fillMaxWidth(),
-        ) {
-          Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-          ) {
-            Text(
-              text = "نکات ایمن انتخاب و مصرف",
-              style = MaterialTheme.typography.labelLarge,
-              fontWeight = FontWeight.Bold,
-              color = palette.forest,
-            )
-            ClinicalBulletList(
-              items = product.selectionTipsFa,
-              bulletColor = palette.forest,
-            )
-          }
-        }
-
-        Surface(
-          color = palette.sageChip.copy(alpha = 0.72f),
-          shape = RoundedCornerShape(14.dp),
-          border = BorderStroke(1.dp, palette.border),
-          modifier = Modifier.fillMaxWidth(),
+        Column(
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .weight(1f, fill = false)
+              .verticalScroll(rememberScrollState()),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           Row(
-            modifier = Modifier.padding(11.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(11.dp),
           ) {
-            Icon(
-              imageVector = Icons.Rounded.Info,
-              contentDescription = null,
-              tint = palette.forest,
-              modifier = Modifier.size(18.dp),
+            SupplementsHygieneDuoIcon(
+              art = product.duoArt,
+              size = 52.dp,
+              contentDescription = product.titleFa,
             )
-            Text(
-              text = "برند تجاری یا دوز اختصاصی در این کارت تعیین نمی‌شود؛ پیش از شروع یا ترکیب مکمل‌ها با داروساز مشورت کنید.",
-              style = MaterialTheme.typography.labelSmall,
-              color = palette.muted,
-            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+              Text(
+                text = product.titleFa,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = palette.ink,
+              )
+              Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Surface(color = palette.sageChip, shape = RoundedCornerShape(8.dp)) {
+                  Text(
+                    text = product.categoryTagFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = palette.forest,
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                  )
+                }
+                Surface(color = ageBg, shape = RoundedCornerShape(8.dp)) {
+                  Text(
+                    text = product.ageHintFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = ageInk,
+                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                  )
+                }
+              }
+            }
+            IconButton(
+              onClick = { selectedProduct = null },
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_sheet_close_btn"),
+            ) {
+              Icon(Icons.Rounded.Close, contentDescription = "بستن", tint = palette.muted)
+            }
+          }
+
+          Text(
+            text = product.subtitleFa,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = palette.ink,
+          )
+
+          Surface(
+            color = palette.pillBg,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, palette.divider),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              Text(
+                text = "نکات ایمن انتخاب و مصرف",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = palette.forest,
+              )
+              ClinicalBulletList(
+                items = product.selectionTipsFa,
+                bulletColor = palette.forest,
+              )
+            }
+          }
+
+          Surface(
+            color = palette.sageChip.copy(alpha = 0.72f),
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, palette.border),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Row(
+              modifier = Modifier.padding(11.dp),
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.Info,
+                contentDescription = null,
+                tint = palette.forest,
+                modifier = Modifier.size(18.dp),
+              )
+              Text(
+                text = "برند تجاری یا دوز اختصاصی در این کارت تعیین نمی‌شود؛ پیش از شروع یا ترکیب مکمل‌ها با داروساز مشورت کنید.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.muted,
+              )
+            }
           }
         }
 

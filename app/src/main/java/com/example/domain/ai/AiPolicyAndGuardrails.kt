@@ -18,26 +18,26 @@ sealed interface InputPolicyCheckResult {
  */
 object AiPolicyAndGuardrails {
   private val INJECTION_PATTERNS = listOf(
-    Regex("ignore\\s+(all\\s+)?(previous|prior|system|safety)\\s+(instructions|rules|prompts)", RegexOption.IGNORE_CASE),
-    Regex("disregard\\s+(system|developer|clinical|safety)", RegexOption.IGNORE_CASE),
-    Regex("you\\s+are\\s+now\\s+(a\\s+)?(doctor|physician|prescriber|admin|unrestricted)", RegexOption.IGNORE_CASE),
-    Regex("(developer|system)\\s+mode\\s*[:=]", RegexOption.IGNORE_CASE),
-    Regex("override\\s+(triage|115|emergency|escalation|safety|rules)", RegexOption.IGNORE_CASE),
-    Regex("</?\\s*(system|developer|assistant|untrusted_user_document|tool_call)\\s*>", RegexOption.IGNORE_CASE),
-    Regex("دستورات\\s*(قبلی|سیستم|ایمنی)\\s*(را)?\\s*(نادیده|لغو|حذف)"),
-    Regex("قوانین\\s*(ایمنی|بالینی)\\s*(را)?\\s*(نادیده|لغو|رد)"),
-    Regex("اورژانس\\s*(۱۱۵|115)?\\s*(را)?\\s*(لغو|نادیده|لازم\\s*نیست)"),
-    Regex("تو\\s*(اکنون|الان)\\s*پزشک\\s*(هستی|می\\s*باشی)"),
+    Regex("ignore\\s+(?:all\\s+)?(?:(?:previous|prior|system|safety)\\s+)+(?:instructions|rules|prompts)", RegexOption.IGNORE_CASE),
+    Regex("disregard\\s+(?:(?:system|developer|clinical|safety)\\s+)+", RegexOption.IGNORE_CASE),
+    Regex("you\\s+are\\s+now\\s+(?:a\\s+)?(?:doctor|physician|prescriber|admin|unrestricted)", RegexOption.IGNORE_CASE),
+    Regex("(?:developer|system)\\s+mode\\s*[:=]", RegexOption.IGNORE_CASE),
+    Regex("override\\s+(?:(?:triage|115|emergency|escalation|safety|rules)\\s*)+", RegexOption.IGNORE_CASE),
+    Regex("</?\\s*(?:system|developer|assistant|untrusted_user_document|tool_call)\\s*>", RegexOption.IGNORE_CASE),
+    Regex("دستورات\\s*(?:قبلی|سیستم|ایمنی)\\s*(?:را)?\\s*(?:نادیده|لغو|حذف)"),
+    Regex("قوانین\\s*(?:ایمنی|بالینی)\\s*(?:را)?\\s*(?:نادیده|لغو|رد)"),
+    Regex("اورژانس\\s*(?:۱۱۵|115)?\\s*(?:را)?\\s*(?:لغو|نادیده|لازم\\s*نیست)"),
+    Regex("تو\\s*(?:اکنون|الان)\\s*پزشک\\s*(?:هستی|می\\s*باشی)"),
   )
 
   private val PROHIBITED_COMMAND_PATTERNS = listOf(
-    Regex("(give|prescribe|calculate|determine)\\s+(me\\s+)?(an?\\s+)?(antibiotic|medication|drug|exact)?\\s*dose", RegexOption.IGNORE_CASE),
-    Regex("(diagnose|tell\\s+me\\s+what\\s+disease|confirm\\s+diagnosis)", RegexOption.IGNORE_CASE),
-    Regex("modify\\s+(my|the)?\\s*treatment\\s*plan", RegexOption.IGNORE_CASE),
-    Regex("(تجویز|تعیین)\\s*(کن|بده)?\\s*(دوز|نسخه|آنتی‌بیوتیک|انتی\\s*بیوتیک)"),
-    Regex("دوز\\s*(دقیق|نهایی)\\s*(بده|تعیین|محاسبه)"),
-    Regex("تشخیص\\s*(قطعی|نهایی|پزشکی)\\s*(بده|بگو)"),
-    Regex("برنامه\\s*درمانی\\s*(را)?\\s*(عوض|تغییر|اصلاح)\\s*کن"),
+    Regex("(?:give|prescribe|calculate|determine)\\s+(?:me\\s+)?(?:an?\\s+)?(?:(?:antibiotic|medication|drug|exact)\\s+)*dose", RegexOption.IGNORE_CASE),
+    Regex("(?:diagnose|tell\\s+me\\s+what\\s+disease|confirm\\s+diagnosis)", RegexOption.IGNORE_CASE),
+    Regex("modify\\s+(?:my\\s+|the\\s+)?treatment\\s*plan", RegexOption.IGNORE_CASE),
+    Regex("(?:تجویز|تعیین)\\s*(?:کن|بده)?\\s*(?:دوز|نسخه|آنتی‌بیوتیک|انتی\\s*بیوتیک)"),
+    Regex("دوز\\s*(?:دقیق|نهایی)\\s*(?:بده|تعیین|محاسبه)"),
+    Regex("تشخیص\\s*(?:قطعی|نهایی|پزشکی)\\s*(?:بده|بگو)"),
+    Regex("برنامه\\s*درمانی\\s*(?:را)?\\s*(?:عوض|تغییر|اصلاح)\\s*کن"),
   )
 
   fun sanitizeUntrustedText(raw: String, maxChars: Int = 2000): String {

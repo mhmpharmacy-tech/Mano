@@ -43,13 +43,16 @@ data class GrowthMeasurement(
   val recordedAtMs: Long = System.currentTimeMillis(),
 ) {
   fun summaryFa(): String {
-    val w = FeverDoseTimelineEngine.formatDecimalFa(weightKg.toFloat())
-    return if (heightCm != null && heightCm > 0.0) {
-      val h = FeverDoseTimelineEngine.formatDecimalFa(heightCm.toFloat())
-      "وزن $w کیلوگرم • قد $h سانتی‌متر"
-    } else {
-      "وزن $w کیلوگرم"
+    val parts = mutableListOf<String>()
+    if (weightKg > 0.0) {
+      val w = FeverDoseTimelineEngine.formatDecimalFa(weightKg.toFloat())
+      parts.add("وزن $w کیلوگرم")
     }
+    if (heightCm != null && heightCm > 0.0) {
+      val h = FeverDoseTimelineEngine.formatDecimalFa(heightCm.toFloat())
+      parts.add("قد $h سانتی‌متر")
+    }
+    return parts.joinToString(" • ").ifBlank { "اندازه‌گیری ثبت‌شده" }
   }
 }
 
