@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'independent-backend/**'
+      - 'src/**'
+      - 'server/**'
+      - 'server.ts'
+      - 'package*.json'
+      - '.github/workflows/mano-android-recovery.yml'
       - '.github/workflows/mano-independent-stage.yml'
   workflow_dispatch:
 permissions:
