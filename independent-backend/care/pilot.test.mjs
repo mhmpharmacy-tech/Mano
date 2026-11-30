@@ -5,9 +5,10 @@ import https from 'node:https';
 import { chromium } from 'playwright';
 import { careApp } from './host.mjs';
 import { connectionPreflight, checkedOrigin, probeCare } from './connection-preflight.mjs';
-import { connectDatabase,verifyDatabase } from './database.mjs';
+import { connectDatabase,verifyDatabase,transaction,setSession } from './database.mjs';
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
+import { workspace } from './records.mjs';
 
 const env=process.env;
 if(env.MANO_CARE_TEST_DISPOSABLE!=='true') throw Error('Disposable test database required');
@@ -17,6 +18,21 @@ let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   await verifyDatabase(pool);
+  const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
+  const audit=(await admin.query(auditSql)).rows;
+  assert.equal(audit.length,16);
+  assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));
+  // Negative test on the disposable database only; always roll back the temporary grant.
+  const auditClient=await admin.connect();
+  try {
+    await auditClient.query('BEGIN');
+    await auditClient.query('REVOKE USAGE ON SCHEMA mano_care FROM mano_care_app');
+    const changed=(await auditClient.query(auditSql)).rows;
+    assert.equal(changed.find(row=>row.check_name==='06_schema_usage').passed,false);
+  } finally {
+    try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
+  }
+  console.log('PASS: installation audit required grants, restricted roles and RLS; missing schema grant detected');
   const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
   const family=await operate(admin,'family',{label:'خانواده نمونه'});
   const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
@@ -251,6 +267,26 @@ try{
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
   assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  // A new runtime pool must read the committed records from the same durable store.
+  // This is a reconnect test, not a backup restore or server-crash simulation.
+  const reconnected=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
+  try {
+    await verifyDatabase(reconnected);
+    const currentSession=await fresh.context().cookies(site.origin);
+    const token=currentSession.find(cookie=>cookie.name==='__Host-mano-care')?.value;
+    assert.ok(token);
+    const saved=await transaction(reconnected,async client=>{
+      await setSession(client,token);
+      const {rows:[actor]}=await client.query('SELECT * FROM mano_care.actor()');
+      assert.ok(actor);
+      return workspace(client,actor);
+    });
+    assert.equal(saved.children.length,2);
+    assert.equal(saved.cases.length,2);
+    assert.equal(saved.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
+    assert.equal(saved.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  } finally {await reconnected.end();}
+  console.log('PASS: committed care records remain available after a fresh authenticated database connection');
   await fresh.getByRole('button',{name:'خروج از حساب مستقل'}).click();
   await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
