@@ -71,12 +71,10 @@ jobs:
           # Fail promptly if the emulator exits instead of waiting for ADB.
           for i in $(seq 1 90); do
             if ! kill -0 "$emulator_pid" 2>/dev/null; then tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; fi
-            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device[[:space:]]*
-; then break; fi
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device[[:space:]]*$'; then break; fi
             sleep 2
           done
-          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device[[:space:]]*
- || { tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device[[:space:]]*$' || { tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; }
           timeout 240 bash -c 'until adb shell getprop sys.boot_completed | tr -d "\r" | grep -qx 1; do sleep 2; done' || { tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; }
           adb shell input keyevent 82
           python3 scripts/android-review-smoke.py app/build/outputs/apk/debug
