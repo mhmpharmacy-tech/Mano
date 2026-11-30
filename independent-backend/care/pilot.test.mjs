@@ -170,6 +170,24 @@ try{
   assert.deepEqual(reviewRows,[{mode:'liquid',version:'review-v1'},{mode:'other',version:'review-v1'}]);
   f.once('dialog',d=>d.accept());await oldCard.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await oldCard.getByText('دسترسی داروخانه لغو شده است.').waitFor();
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
+  // Withdrawal of a non-recalled, issued card must not expose directions as current.
+  const issued=cards.locator('article').filter({has:f.getByText('درخواست اصلاح آزمایشی',{exact:true})});
+  f.once('dialog',d=>d.accept());
+  await issued.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();
+  await issued.getByText('اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.',{exact:true}).waitFor();
+  await issued.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor({state:'hidden'});
+  await f.reload();
+  await issued.getByText('اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.',{exact:true}).waitFor();
+  const withdrawn=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+  });
+  assert.equal(withdrawn.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  assert.equal(withdrawn.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').withdrawn,true);
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,2);
+  await refresh(desk);
+  await desk.getByText('درخواست اصلاح آزمایشی',{exact:true}).waitFor({state:'hidden'});
   await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
