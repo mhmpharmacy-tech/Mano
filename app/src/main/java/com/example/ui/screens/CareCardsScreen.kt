@@ -1,7 +1,8 @@
 package com.example.ui.screens
 
 import com.example.ui.components.PrivateCareDestination
-import com.example.ui.components.privateCareLink
+import com.example.ui.components.PrivateCareReviewScreen
+import com.example.BuildConfig
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -145,6 +146,10 @@ fun CareCardsScreen(
   onAskPharmacist: () -> Unit = {},
   onShowFeedback: (String) -> Unit = {},
 ) {
+  if (BuildConfig.CARE_REVIEW_BUILD) {
+    PrivateCareReviewScreen(PrivateCareDestination.CARDS)
+    return
+  }
   key(uid) {
     CareCardsContent(
       uid = uid,
@@ -345,8 +350,6 @@ private fun CareCardsContent(
           }
         }
       }
-
-      privateCareLink(PrivateCareDestination.CARDS)
 
       if (loading) {
         item {

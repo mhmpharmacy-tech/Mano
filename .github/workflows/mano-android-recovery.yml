@@ -8,6 +8,7 @@ on:
       - 'gradle.properties'
       - 'scripts/android-review-smoke.py'
       - 'scripts/prepare-android-review.py'
+      - 'scripts/prefetch-robolectric.sh'
       - 'src/**'
       - 'server/**'
       - 'independent-backend/**'
@@ -31,9 +32,11 @@ jobs:
         with:
           gradle-version: '9.3.1'
           cache-disabled: true
+      - name: Prefetch exact Robolectric Android runtimes with checksum verification
+        run: bash scripts/prefetch-robolectric.sh "$RUNNER_TEMP/mano-robolectric"
       - name: Build and run Android unit tests with synthetic configuration
         env:
-          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.dir=${{ runner.temp }}/mano-robolectric -Drobolectric.offline=true
         run: |
           set -euo pipefail
           sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
