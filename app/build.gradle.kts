@@ -16,9 +16,25 @@ android {
         versionCode = 17
         versionName = "17.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "CARE_REVIEW_ORIGIN", "\"\"")
+        buildConfigField("boolean", "CARE_REVIEW_BUILD", "false")
     }
 
     buildTypes {
+        create("internalReview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".review"
+            versionNameSuffix = "-review"
+            matchingFallbacks += listOf("debug")
+            val origin = providers.gradleProperty("manoCareOrigin").orNull.orEmpty()
+            val pattern = Regex("https://(?:care-review[.]invalid|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?[.]manokid[.](?:ir|com))(?::[0-9]{1,5})?")
+            require(origin.isEmpty() || (pattern.matches(origin) &&
+                (origin.substringAfterLast(':').toIntOrNull()?.let { it in 1..65535 } ?: true))) {
+                "Private care origin must be an approved HTTPS subdomain or synthetic review host"
+            }
+            buildConfigField("String", "CARE_REVIEW_ORIGIN", "\"$origin\"")
+            buildConfigField("boolean", "CARE_REVIEW_BUILD", "true")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
