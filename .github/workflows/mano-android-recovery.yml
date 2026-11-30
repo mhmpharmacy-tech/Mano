@@ -31,6 +31,8 @@ jobs:
           gradle-version: '9.3.1'
           cache-disabled: true
       - name: Build and run Android unit tests with synthetic configuration
+        env:
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
         run: |
           set -euo pipefail
           sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
@@ -79,3 +81,11 @@ jobs:
           adb shell input keyevent 82
           python3 scripts/android-review-smoke.py app/build/outputs/apk/debug
 
+      - name: Preserve unit-test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-android-test-diagnostics
+          path: app/build/test-results/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7
