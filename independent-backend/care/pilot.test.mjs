@@ -5,7 +5,7 @@ import https from 'node:https';
 import { chromium } from 'playwright';
 import { careApp } from './host.mjs';
 import { connectionPreflight, checkedOrigin, probeCare } from './connection-preflight.mjs';
-import { connectDatabase,verifyDatabase,transaction,setSession } from './database.mjs';
+import { connectDatabase,verifyDatabase,verifyOperatorDatabase,transaction,setSession } from './database.mjs';
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
 import { workspace } from './records.mjs';
@@ -19,7 +19,7 @@ try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   assert.deepEqual(await verifyDatabase(pool),{databaseTls:true});
   // Only the disposable PostgreSQL fixture is used here. Production configuration
-  // is never read, and operator access retains authenticated TLS.
+  // is never read, and operator access has a separate explicit opt-in.
   const plainEnv={MANO_CARE_DB_TRANSPORT:'liara-private',MANO_CARE_ACCEPT_UNENCRYPTED_DB:'true',MANO_CARE_TEST_DISPOSABLE:'true'};
   assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,{...plainEnv,MANO_CARE_ACCEPT_UNENCRYPTED_DB:'false'}));
   assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,plainEnv));
@@ -33,6 +33,25 @@ try{
     assert.equal(denied.permitted,false);
   } finally {await privatePool.end();}
   console.log('PASS: explicitly opted-in private runtime transport is unencrypted and retains limited role');
+  // A runtime opt-in alone must not change operator transport.
+  const defaultOperator=connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,true,plainEnv);
+  try {assert.deepEqual(await verifyOperatorDatabase(defaultOperator),{databaseTls:true});}
+  finally {await defaultOperator.end();}
+  const operatorEnv={MANO_CARE_OPERATOR_TRANSPORT:'liara-private',MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:'true',MANO_CARE_TEST_DISPOSABLE:'true'};
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL,undefined,true,{...operatorEnv,MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,true,operatorEnv));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL,undefined,true,{...operatorEnv,MANO_CARE_TEST_DISPOSABLE:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL.replace('@localhost','@example.invalid'),undefined,true,operatorEnv));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,true,operatorEnv));
+  const privateOperator=connectDatabase(env.MANO_CARE_OPERATOR_URL,undefined,true,operatorEnv);
+  try {
+    assert.deepEqual(await verifyOperatorDatabase(privateOperator),{databaseTls:false});
+    // Verify that the existing operator action works with the explicit transport.
+    const demo=await operate(privateOperator,'family',{label:'Synthetic operator transport'});
+    assert.ok(demo.accountId && demo.invitation);
+    await operate(privateOperator,'disable',{accountId:demo.accountId});
+  } finally {await privateOperator.end();}
+  console.log('PASS: independently opted-in private operator transport and synthetic enrollment/disable; runtime-only opt-in leaves operator TLS enabled');
   const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
   const audit=(await admin.query(auditSql)).rows;
   assert.equal(audit.length,16);
