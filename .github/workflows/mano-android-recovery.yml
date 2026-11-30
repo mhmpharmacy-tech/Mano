@@ -1,0 +1,45 @@
+name: MANO Android recovery build and tests
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'src/**'
+      - 'server/**'
+      - 'independent-backend/**'
+      - '.github/workflows/mano-android-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+          cache-disabled: true
+      - name: Build and run Android unit tests with synthetic configuration
+        run: |
+          set -euo pipefail
+          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+          mkdir -p app/src/debug
+          cat >app/src/debug/google-services.json <<'JSON'
+          {"project_info":{"project_number":"100000000001","project_id":"demo-mano-local","storage_bucket":"demo-mano-local.invalid"},"client":[{"client_info":{"mobilesdk_app_id":"1:100000000001:android:0000000000000000000000","android_client_info":{"package_name":"com.aistudio.manokids.rnkvpx"}},"api_key":[{"current_key":"synthetic-review-only"}]}],"configuration_version":"1"}
+          JSON
+          gradle :app:assembleDebug :app:testDebugUnitTest --no-daemon --no-build-cache --no-configuration-cache --stacktrace
+          apk=$(find app/build/outputs/apk/debug -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+      # No APK upload, deployment, installation or production credentials.
