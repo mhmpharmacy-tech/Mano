@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { X509Certificate,createHash } from 'node:crypto';
 import https from 'node:https';
+import http from 'node:http';
 import { chromium } from 'playwright';
 import { careApp } from './host.mjs';
 import { connectionPreflight, checkedOrigin, probeCare } from './connection-preflight.mjs';
@@ -9,6 +10,7 @@ import { connectDatabase,verifyDatabase,verifyOperatorDatabase,transaction,setSe
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
 import { workspace } from './records.mjs';
+import { createLiaraReviewServer,readLiaraReviewConfig,trustedPeers } from './liara-host.mjs';
 
 const env=process.env;
 if(env.MANO_CARE_TEST_DISPOSABLE!=='true') throw Error('Disposable test database required');
@@ -52,7 +54,36 @@ try{
     await operate(privateOperator,'disable',{accountId:demo.accountId});
   } finally {await privateOperator.end();}
   console.log('PASS: independently opted-in private operator transport and synthetic enrollment/disable; runtime-only opt-in leaves operator TLS enabled');
-  const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
+  // Exercise the same HTTP listener intended for a verified PaaS HTTPS edge.
+  const reviewEnv={MANO_CARE_ENABLED:'true',MANO_CARE_LIARA_REVIEW:'true',MANO_CARE_EDGE_CONFIRMED:'true',
+    MANO_CARE_ORIGIN:'https://manokid.com',MANO_CARE_EDGE_PROXY_IPS:'127.0.0.2',PORT:'3000'};
+  const reviewConfig=readLiaraReviewConfig(reviewEnv);
+  assert.equal(reviewConfig.site.origin,'https://manokid.com');
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_EDGE_CONFIRMED:'false'}));
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_OPERATOR_URL:'not-permitted'}));
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_EDGE_PROXY_IPS:'0.0.0.0'}));
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_ORIGIN:'http://manokid.com'}));
+  const edgeServer=createLiaraReviewServer(pool,reviewConfig.site,new URL('../../dist',import.meta.url).pathname,trustedPeers('127.0.0.2'));
+  edgeServer.listen(0,'127.0.0.1');await once(edgeServer,'listening');
+  try {
+    async function edgeRequest(localAddress,host,proto,path){
+      return new Promise((resolve,reject)=>{
+        const headers={host,'x-mano-care':'1',...(proto?{'x-forwarded-proto':proto}:{})};
+        const req=http.request({hostname:'127.0.0.1',port:edgeServer.address().port,path,headers,localAddress,agent:false,timeout:5000},res=>{
+          let body='';res.setEncoding('utf8');res.on('data',c=>body+=c);res.on('end',()=>resolve({status:res.statusCode,body}));res.on('error',reject);
+        });req.on('error',reject);req.on('timeout',()=>req.destroy(Error('edge test timeout')));req.end();
+      });
+    }
+    assert.equal((await edgeRequest('127.0.0.1','manokid.com','https','/api/care/ready')).status,403);
+    assert.equal((await edgeRequest('127.0.0.2','manokid.com',undefined,'/api/care/ready')).status,403);
+    assert.equal((await edgeRequest('127.0.0.2','manokid.com','http','/api/care/ready')).status,403);
+    assert.equal((await edgeRequest('127.0.0.2','untrusted.invalid','https','/api/care/ready')).status,403);
+    const accepted=await edgeRequest('127.0.0.2','manokid.com','https','/api/care/ready');
+    assert.equal(accepted.status,200);assert.equal(JSON.parse(accepted.body).databaseTls,true);
+    assert.equal((await edgeRequest('127.0.0.2','manokid.com','https','/api/care/session')).status,401);
+  } finally {await new Promise(r=>edgeServer.close(r));}
+  console.log('PASS: Liara review ingress requires exact trusted peer, HTTPS scheme and origin; anonymous session denied');
+    const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
   const audit=(await admin.query(auditSql)).rows;
   assert.equal(audit.length,16);
   assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));

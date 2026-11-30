@@ -4,12 +4,13 @@ import { pathToFileURL } from 'node:url';
 import { connectDatabase, verifyDatabase } from './database.mjs';
 
 // Read-only connection gate. No invitation, session, child or clinical record is created.
-export function checkedOrigin(value, disposable = false) {
+export function checkedOrigin(value, disposable = false, liaraReview = false) {
   if (typeof value !== 'string') throw Error('ORIGIN');
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.origin !== value || url.username || url.password) throw Error('ORIGIN');
   const privateHost = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.manokid\.(?:ir|com)$/.test(url.hostname);
-  if (!privateHost && !(disposable && url.hostname === 'localhost')) throw Error('ORIGIN');
+  const reviewApex=liaraReview && ['manokid.com','manokid.ir'].includes(url.hostname) && !url.port;
+  if (!privateHost && !reviewApex && !(disposable && url.hostname === 'localhost')) throw Error('ORIGIN');
   return url;
 }
 
@@ -54,7 +55,7 @@ export async function connectionPreflight(env=process.env) {
   let phase='configuration',pool;
   try {
     need(env.MANO_CARE_PREFLIGHT_READONLY==='true','EXPLICIT_READONLY');
-    const site=checkedOrigin(env.MANO_CARE_ORIGIN,env.MANO_CARE_TEST_DISPOSABLE==='true');
+    const site=checkedOrigin(env.MANO_CARE_ORIGIN,env.MANO_CARE_TEST_DISPOSABLE==='true',env.MANO_CARE_LIARA_REVIEW==='true');
     phase='database';
     pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
     const {databaseTls}=await verifyDatabase(pool);
