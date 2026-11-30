@@ -1,0 +1,66 @@
+name: MANO cross-platform synthetic care contract
+on:
+  pull_request:
+    paths:
+      - 'independent-backend/**'
+      - 'src/online/**'
+      - 'app/src/main/java/com/example/data/IndependentStageClient.kt'
+      - 'app/src/test/java/com/example/data/IndependentStage*.kt'
+      - 'android-integration-test/**'
+      - '.github/workflows/mano-cross-platform-care.yml'
+      - 'server/**'
+      - 'server.ts'
+      - 'package*.json'
+      - '.github/workflows/mano-android-recovery.yml'
+      - '.github/workflows/mano-independent-stage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres-synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-admin-synthetic-only
+          POSTGRES_DB: mano_stage
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: independent-backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test unit.test.mjs migration.test.mjs backup.test.mjs reconcile.test.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+          cache-disabled: true
+      - run: node --experimental-transform-types --test integration.test.mjs
+        env:
+          MANO_CROSS_PLATFORM_REQUIRED: 'true'
+          MANO_TEST_ADMIN_URL: postgresql://postgres:ci-admin-synthetic-only@127.0.0.1:5432/mano_stage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cross-platform-stage-lockfile-review
+          path: independent-backend/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
