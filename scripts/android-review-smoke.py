@@ -7,7 +7,8 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PACKAGE = "com.aistudio.manokids.rnkvpx"
+REVIEW = "--review" in sys.argv
+PACKAGE = "com.aistudio.manokids.rnkvpx" + (".review" if REVIEW else "")
 ACTIVITY = PACKAGE + "/com.example.MainActivity"
 
 
@@ -42,7 +43,7 @@ def check_screen(path, label):
         for node in nodes:
             content = node.get("text", "") + " " + node.get("content-desc", "")
             if label in content:
-                print("Opened " + path, flush=True)
+                print("Opened " + path + " (" + ("review" if REVIEW else "standard") + "): " + label, flush=True)
                 return
             if "فعلاً رد کن" in content:
                 match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
@@ -62,11 +63,12 @@ if __name__ == "__main__":
     adb("install", "-r", str(apk), timeout=120)
     adb("shell", "pm", "clear", PACKAGE)
     adb("shell", "am", "start", "-W", "-n", ACTIVITY)
-    for path, label in [
-        ("my-child", "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی"),
-        ("care-cards", "کارت مراقبت مانو"),
-        ("pharmacist", "ثبت پرسش غیرفوری"),
-    ]:
+    routes = [
+        ("my-child", "حساب مستقل کودک در مرورگر" if REVIEW else "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی"),
+        ("care-cards", "کارت مراقبت خصوصی در مرورگر" if REVIEW else "کارت مراقبت مانو"),
+        ("pharmacist", "ارتباط خصوصی با داروساز در مرورگر" if REVIEW else "ثبت پرسش غیرفوری"),
+    ]
+    for path, label in routes:
         check_screen(path, label)
     adb("shell", "am", "force-stop", PACKAGE)
-    check_screen("my-child", "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی")
+    check_screen(*routes[0])

@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.PrivateCareReviewScreen
+import com.example.BuildConfig
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -168,6 +172,10 @@ fun AskPharmacistScreen(
   onRetryOfflineSync: () -> Unit = {},
   onOpenCareCards: () -> Unit = {},
 ) {
+  if (BuildConfig.CARE_REVIEW_BUILD) {
+    PrivateCareReviewScreen(PrivateCareDestination.DESK)
+    return
+  }
   val normalizedInitial =
     remember(initialMode) {
       when (initialMode.lowercase()) {
@@ -714,6 +722,10 @@ fun MyChildScreen(
   onRetryCloudSync: () -> Unit = {},
   profileSyncDiagnostic: ProfileSyncDiagnostic = ProfileSyncDiagnostic(),
 ) {
+  if (BuildConfig.CARE_REVIEW_BUILD) {
+    PrivateCareReviewScreen(PrivateCareDestination.PROFILE)
+    return
+  }
   var alias by remember(profile) { mutableStateOf(profile?.aliasFa ?: "") }
   var birthOrAge by remember(profile) { mutableStateOf(profile?.birthDateOrAgeFa ?: "") }
   var ageBand by remember(profile) { mutableStateOf(profile?.ageBand ?: AgeBand.TODDLER_1_3Y) }
