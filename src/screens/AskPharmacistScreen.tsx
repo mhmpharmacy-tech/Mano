@@ -1,4 +1,4 @@
-import { PrivateCarePanel } from '../components/PrivateCarePanel.tsx';
+import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -38,7 +38,8 @@ const SYMPTOM_CHIPS = [
   { label: 'بی‌حالی شدید یا کم‌آبی', urgent: true },
 ];
 
-export const AskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initialTopic }) => {
+export const AskPharmacistScreen: React.FC<{ initialTopic?: string }> = props => privateCareEnabled ? <PrivateCareScreen surface="desk"/> : <LegacyAskPharmacistScreen {...props}/>;
+const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initialTopic }) => {
   const {
     childProfile,
     pharmacistConsultations,
@@ -115,7 +116,6 @@ export const AskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initi
         </button>
       </div>
 
-      <PrivateCarePanel surface="desk" />
       <OnlineConsultationPanel />
 
       {/* Local notes stay independent of the optional online account. */}
