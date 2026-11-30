@@ -1,0 +1,99 @@
+import https from 'node:https';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { installWebRuntime, serveProductionWeb, closeHttpServer } from '../../server/webRuntime.ts';
+import { tokenPattern } from '../policy.mjs';
+import { connectDatabase, verifyDatabase, transaction, setSession, requireValue, CareError } from './database.mjs';
+import { beginAuthentication, finishAuthentication } from './auth.mjs';
+import { createAuthLimiter } from './auth-limiter.mjs';
+import { addChild, requestCare, updateCase, workspace } from './records.mjs';
+import { checkLiquidConsistency } from './liquid-consistency.mjs';
+
+export function careApp(pool, site, dist) {
+  const app = express();
+  installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
+  const allowAuth = createAuthLimiter();
+  app.use((req,res,next) => {
+    if (req.headers.host !== site.host) return res.sendStatus(400);
+    next();
+  });
+  app.use('/api/care', (req,res,next) => {
+    if (req.headers['x-mano-care'] !== '1' || (req.method !== 'GET' && (req.headers.origin !== site.origin || !req.is('application/json')))) return res.sendStatus(403);
+    next();
+  });
+  // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
+  app.use('/api/care/auth', (req,res,next) => {
+    if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
+      return res.set('Retry-After','60').status(429).json({code:'RATE_LIMIT'});
+    }
+    next();
+  });
+  app.use('/api/care', express.json({limit:'24kb'}));
+  const cookieOptions = { secure:true,httpOnly:true,sameSite:'strict',path:'/' };
+  function cookie(req,name) {
+    const value=req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
+    return value && tokenPattern.test(value) ? value : '';
+  }
+  app.post('/api/care/auth/:purpose/:step',async(req,res) => {
+    const {purpose,step}=req.params;
+    requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
+    requireValue(req.body && typeof req.body === 'object' && !Array.isArray(req.body),400,'INVALID_INPUT');
+    const flow=cookie(req,'__Host-mano-flow');
+    if(step==='begin') {
+      const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow);
+      res.cookie('__Host-mano-flow',result.flow,{...cookieOptions,maxAge:180000}).json(result.options);
+    } else {
+      const token=await finishAuthentication(pool,site,purpose,flow,req.body.response,cookie(req,'__Host-mano-care'));
+      res.clearCookie('__Host-mano-flow',cookieOptions);
+      if(token) res.cookie('__Host-mano-care',token,{...cookieOptions,maxAge:8*3600000});
+      res.json({ok:true});
+    }
+  });
+  app.use('/api/care',async(req,res)=>{
+    const token=cookie(req,'__Host-mano-care');
+    requireValue(token,401,'LOGIN_REQUIRED');
+    const value=await transaction(pool,async client=>{
+      await setSession(client,token);
+      const {rows:[actor]}=await client.query('SELECT * FROM mano_care.actor()');
+      requireValue(actor,401,'LOGIN_REQUIRED');
+      if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
+      requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
+      if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
+      requireValue(req.method==='POST',404,'NOT_FOUND');
+      if(req.path==='/logout') {await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(req.path==='/liquid-consistency') {
+        requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
+        return checkLiquidConsistency(req.body);
+      }
+      await client.query('SELECT mano_care.touch_session()');
+      if(req.path==='/children') await addChild(client,actor,req.body);
+      else if(req.path==='/cases') await requestCare(client,actor,req.body);
+      else {
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        requireValue(match,404,'NOT_FOUND');
+        await updateCase(client,actor,match[1],match[2],req.body);
+      }
+      return {ok:true};
+    });
+    if(req.path==='/logout') res.clearCookie('__Host-mano-care',cookieOptions);
+    res.json(value);
+  });
+  app.use((err,_req,res,_next)=>res.status(err instanceof CareError ? err.status : err.status===413?413:err.status===400?400:500).json({code:err instanceof CareError?err.code:err.status===400?'INVALID_INPUT':err.status===413?'PAYLOAD_TOO_LARGE':'UNAVAILABLE'}));
+  serveProductionWeb(app,dist);
+  return app;
+}
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const env=process.env;
+  if(env.MANO_CARE_ENABLED!=='true')throw Error('Care service disabled');
+  const site=new URL(env.MANO_CARE_ORIGIN);
+  if(site.protocol!=='https:'||site.origin!==env.MANO_CARE_ORIGIN)throw Error('Exact HTTPS origin required');
+  const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
+  await verifyDatabase(pool);
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)));
+  const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
+  server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
+  const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
+  const stop=async()=>{clearInterval(timer);await closeHttpServer(server);await pool.end();};
+  process.once('SIGTERM',stop);process.once('SIGINT',stop);
+}

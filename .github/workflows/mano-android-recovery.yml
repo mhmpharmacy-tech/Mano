@@ -89,3 +89,13 @@ jobs:
           path: app/build/test-results/testDebugUnitTest/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Preserve synthetic emulator failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-offline-emulator-failure
+          path: |
+            ${{ runner.temp }}/mano-emulator-evidence/
+            ${{ runner.temp }}/emulator.log
+          if-no-files-found: ignore
+          retention-days: 7

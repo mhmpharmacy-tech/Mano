@@ -1,5 +1,6 @@
 """Check the installed internal APK on a disposable offline Android emulator."""
 import re
+import os
 import subprocess
 import sys
 import time
@@ -12,6 +13,17 @@ ACTIVITY = PACKAGE + "/com.example.MainActivity"
 
 def adb(*args, timeout=35):
     return subprocess.check_output(["adb", *args], text=True, stderr=subprocess.STDOUT, timeout=timeout)
+
+
+def capture_failure(path):
+    evidence = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "mano-emulator-evidence"
+    evidence.mkdir(parents=True, exist_ok=True)
+    try:
+        adb("shell", "uiautomator", "dump", "/data/local/tmp/mano-screen.xml", timeout=15)
+        (evidence / (path + ".xml")).write_text(adb("exec-out", "cat", "/data/local/tmp/mano-screen.xml"), encoding="utf-8")
+        (evidence / (path + ".png")).write_bytes(subprocess.check_output(["adb", "exec-out", "screencap", "-p"], timeout=15))
+    except (subprocess.SubprocessError, OSError):
+        pass
 
 
 def check_screen(path, label):
@@ -39,6 +51,7 @@ def check_screen(path, label):
                     adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
                     break
         time.sleep(1)
+    capture_failure(path)
     raise RuntimeError("Expected screen did not appear for " + path)
 
 
