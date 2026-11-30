@@ -52,11 +52,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   async function api<T>(path: string, body?: object, context = current.current, signal?: AbortSignal): Promise<T> {
-    const response = await fetch('/api/care/' + path, {
+    let response: Response;
+    try {
+      response = await fetch('/api/care/' + path, {
       method: body ? 'POST' : 'GET', credentials: 'same-origin', redirect: 'error', cache: 'no-store',
       headers: { 'x-mano-care': '1', 'x-mano-context': context, ...(body ? { 'content-type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined, signal: signal ?? AbortSignal.timeout(15000),
-    });
+      });
+    } catch {
+      throw Error(body && !path.startsWith('auth/') ? 'نتیجه ثبت مشخص نیست؛ ممکن است ثبت انجام شده باشد. اگر همین فرم باز است، بدون تغییر اطلاعات دوباره تلاش کنید؛ در غیر این صورت ابتدا پرونده‌ها را بررسی کنید.' : 'ارتباط با سرور برقرار نشد. اتصال را بررسی و دوباره تلاش کنید.');
+    }
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
       if (active.current && current.current === context && (response.status === 401 || error.code === 'SESSION_CHANGED')) clear();
@@ -189,7 +194,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       form.reset();
       attempts.current.delete(form);
       setNotice('ثبت شد.');
-      await refresh();
+      try { await refresh(); }
+      catch {
+        if (active.current && current.current === context) setNotice('ثبت انجام شد، اما نمایش پرونده به‌روز نشد. پس از اتصال، پرونده‌ها را به‌روزرسانی کنید؛ دوباره ثبت نکنید.');
+      }
     });
   }
 
