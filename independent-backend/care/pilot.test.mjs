@@ -95,8 +95,26 @@ try{
   let lostId, upstreamStatus;
   await f.route('**/api/care/children',async route=>{
     lostId=route.request().postDataJSON().id;
-    const upstream=await route.fetch();
-    upstreamStatus=upstream.status();
+    // Forward only this synthetic browser request through the disposable CA.
+    // Chromium's certificate pin does not configure Node's TLS trust.
+    const request=route.request();
+    assert.equal(new URL(request.url()).origin,site.origin);
+    const payload=request.postDataBuffer();
+    const headers=await request.allHeaders();
+    delete headers['content-length'];
+    upstreamStatus=await new Promise((resolve,reject)=>{
+      const req=https.request(request.url(),{
+        method:'POST',headers:{...headers,'content-length':payload.length},
+        ca:readFileSync(env.MANO_CARE_DB_CA_FILE),rejectUnauthorized:true,timeout:10000
+      },res=>{
+        res.resume();
+        res.on('end',()=>resolve(res.statusCode));
+        res.on('error',reject);
+      });
+      req.on('timeout',()=>req.destroy(Error('synthetic request timeout')));
+      req.on('error',reject);
+      req.end(payload);
+    });
     await route.abort('failed');
   },{times:1});
   await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
