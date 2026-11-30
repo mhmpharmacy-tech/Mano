@@ -17,3 +17,5 @@ The existing Liara database may be checked using the read-only installation-audi
 - Release remains blocked on actual restore verification, clinical review, privacy review and real-device tests. This file authorizes no deployment or changes to the provider.
 
 A disposable CI reconnect check now verifies committed child records and historical recall visibility through a newly created authenticated runtime connection. This is not a database restore or power-loss test.
+
+The browser now distinguishes an uncertain write response from a confirmed write followed by a failed refresh. Identical retries of supported operations in the same mounted form reuse the operation ID. A disposable browser test simulates a committed child creation followed by a lost HTTP response. No persistent offline storage of clinical data is introduced; navigation/reload may discard unsent form input. Review existing records before resubmitting after navigation. This is not a guarantee of delivery or backup restoration.
