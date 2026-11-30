@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.privateCareLink
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -571,6 +574,7 @@ fun AskPharmacistScreen(
           modifier = Modifier.testTag("care_pharmacist_intro"),
         )
       }
+      privateCareLink(PrivateCareDestination.DESK)
       item {
         SectionCard(modifier = Modifier.testTag("mano_connect_header_card")) {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -787,6 +791,7 @@ fun MyChildScreen(
           withMascot = false,
         )
       }
+      privateCareLink(PrivateCareDestination.PROFILE)
       item {
         SectionCard {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

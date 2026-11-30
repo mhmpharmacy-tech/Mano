@@ -7,6 +7,7 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - 'scripts/android-review-smoke.py'
+      - 'scripts/prepare-android-review.py'
       - 'src/**'
       - 'server/**'
       - 'independent-backend/**'
@@ -45,7 +46,15 @@ jobs:
           apk=$(find app/build/outputs/apk/debug -name '*.apk' -type f -print -quit)
           test -n "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
-      # No APK upload, deployment or production credentials. Emulator only.
+      - name: Build isolated installable review APK with synthetic origin
+        run: |
+          set -euo pipefail
+          python3 scripts/prepare-android-review.py
+          gradle :app:assembleInternalReview -PmanoCareOrigin=https://care-review.invalid --no-daemon --no-build-cache --no-configuration-cache --stacktrace
+          apk=$(find app/build/outputs/apk/internalReview -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+      # No APK upload to the public repository, deployment or production credentials. Emulator only.
       - name: Open the child record, care cards and pharmacist screens on Android
         run: |
           set -euo pipefail
@@ -80,6 +89,7 @@ jobs:
           timeout 240 bash -c 'until adb shell getprop sys.boot_completed | tr -d "\r" | grep -qx 1; do sleep 2; done' || { tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; }
           adb shell input keyevent 82
           python3 scripts/android-review-smoke.py app/build/outputs/apk/debug
+          python3 scripts/android-review-smoke.py app/build/outputs/apk/internalReview --review
 
       - name: Preserve unit-test diagnostics
         if: always()

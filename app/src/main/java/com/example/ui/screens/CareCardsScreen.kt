@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.privateCareLink
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -342,6 +345,8 @@ private fun CareCardsContent(
           }
         }
       }
+
+      privateCareLink(PrivateCareDestination.CARDS)
 
       if (loading) {
         item {

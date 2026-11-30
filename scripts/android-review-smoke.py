@@ -7,7 +7,8 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PACKAGE = "com.aistudio.manokids.rnkvpx"
+REVIEW = "--review" in sys.argv
+PACKAGE = "com.aistudio.manokids.rnkvpx" + (".review" if REVIEW else "")
 ACTIVITY = PACKAGE + "/com.example.MainActivity"
 
 
@@ -68,5 +69,12 @@ if __name__ == "__main__":
         ("pharmacist", "ثبت پرسش غیرفوری"),
     ]:
         check_screen(path, label)
+    if REVIEW:
+        for path, label in [
+            ("my-child", "حساب مستقل کودک در مرورگر"),
+            ("care-cards", "کارت مراقبت خصوصی در مرورگر"),
+            ("pharmacist", "ارتباط خصوصی با داروساز در مرورگر"),
+        ]:
+            check_screen(path, label)
     adb("shell", "am", "force-stop", PACKAGE)
     check_screen("my-child", "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی")
