@@ -26,6 +26,55 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const [hubOpen, setHubOpen] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
 
+  // Native focus scrolling can leave controls behind sticky/fixed chrome,
+  // particularly in Firefox when text is enlarged. Use actual viewport
+  // geometry rather than assuming a fixed header or navigation height.
+  const headerRef = React.useRef<HTMLElement>(null);
+  const mainRef = React.useRef<HTMLElement>(null);
+  const mobileNavRef = React.useRef<HTMLElement>(null);
+
+  React.useEffect(() => {
+    let frame = 0;
+    const revealFocusedControl = () => {
+      const main = mainRef.current;
+      const focused = document.activeElement;
+      if (!(focused instanceof HTMLElement) || !main || focused === main ||
+          !main.contains(focused) || !focused.matches(':focus-visible')) return;
+
+      const rect = focused.getBoundingClientRect();
+      const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+      const nav = mobileNavRef.current;
+      const navTop = nav && nav.getClientRects().length
+        ? nav.getBoundingClientRect().top : window.innerHeight;
+      const top = Math.max(0, headerBottom) + 7;
+      const bottom = Math.min(window.innerHeight, navTop) - 7;
+      if (bottom <= top || !rect.height) return;
+
+      // For an exceptionally tall control, expose its start instead of
+      // oscillating between two edges that cannot both fit on screen.
+      let delta = 0;
+      if (rect.height > bottom - top || rect.top < top) delta = rect.top - top;
+      else if (rect.bottom > bottom) delta = rect.bottom - bottom;
+      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+    };
+    const scheduleReveal = () => {
+      cancelAnimationFrame(frame);
+      revealFocusedControl();
+      // Some engines perform their native focus scroll after focusin.
+      frame = requestAnimationFrame(revealFocusedControl);
+    };
+    const onTabUp = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') scheduleReveal();
+    };
+    document.addEventListener('focusin', scheduleReveal);
+    document.addEventListener('keyup', onTabUp);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('focusin', scheduleReveal);
+      document.removeEventListener('keyup', onTabUp);
+    };
+  }, []);
+
   const isNavActive = (name: AppRoute['name']) => route.name === name;
 
   const navLinkClass = (active: boolean) =>
@@ -49,7 +98,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         رفتن به محتوای اصلی
       </a>
       {/* Strict 3-Zone Top Header Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#DCE7E1] bg-[#FFFBF6]/92 backdrop-blur-md dark:border-[#23344D] dark:bg-[#0B1220]/92">
+      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[#DCE7E1] bg-[#FFFBF6]/92 backdrop-blur-md dark:border-[#23344D] dark:bg-[#0B1220]/92">
         <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
           {/* Zone 1: Single-line Brand Title */}
           <button
@@ -111,10 +160,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       ) : null}
 
       {/* Main Content Container */}
-      <main id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-24 pt-5 outline-none sm:px-6 md:pb-12">{children}</main>
+      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-24 pt-5 outline-none sm:px-6 md:pb-12">{children}</main>
 
       {/* Mobile Bottom Tab Bar (5 tabs, compact 56px height) */}
       <nav
+        ref={mobileNavRef}
         aria-label="ناوبری موبایل"
         className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#DCE7E1] bg-[#FFFFFF]/95 backdrop-blur-md dark:border-[#23344D] dark:bg-[#111C2E]/95 md:hidden"
       >
