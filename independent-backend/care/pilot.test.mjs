@@ -17,6 +17,21 @@ let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   await verifyDatabase(pool);
+  const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
+  const audit=(await admin.query(auditSql)).rows;
+  assert.equal(audit.length,16);
+  assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));
+  // Negative test on the disposable database only; always roll back the temporary grant.
+  const auditClient=await admin.connect();
+  try {
+    await auditClient.query('BEGIN');
+    await auditClient.query('REVOKE USAGE ON SCHEMA mano_care FROM mano_care_app');
+    const changed=(await auditClient.query(auditSql)).rows;
+    assert.equal(changed.find(row=>row.check_name==='06_schema_usage').passed,false);
+  } finally {
+    try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
+  }
+  console.log('PASS: installation audit required grants, restricted roles and RLS; missing schema grant detected');
   const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
   const family=await operate(admin,'family',{label:'خانواده نمونه'});
   const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});

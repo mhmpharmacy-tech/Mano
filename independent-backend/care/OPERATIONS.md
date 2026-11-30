@@ -1,0 +1,17 @@
+# MANO Kid — operational acceptance (private, not a deployment)
+
+The existing Liara database may be checked using the read-only installation-audit.sql in pgAdmin while connected as its owner to mano_care. Every check must be true. An error or false result is a blocker; do not blindly grant all permissions or re-run the one-time schema migration. This audit does not certify TLS, policy behavior, backups or clinical safety.
+
+## Backup and recovery
+- Confirm the provider's daily backup schedule, retention, encryption, access controls and logical database coverage. A listed backup or successful download alone does not demonstrate completeness or restorability.
+- Keep a protected independent copy, with access restricted to the designated operator; no clinical backup or credential belongs in GitHub or chat.
+- Ask the provider for a supported isolated restore target. Do not select restore on the running database and do not purchase a new service without authorization.
+- Validate a synthetic recovery drill before actual data: compare expected tables and policies, check record and relationship integrity, verify roles and account recovery with new passkeys, revoke old sessions as appropriate, and record recovery duration and potential data loss. Confirm recoverability of encryption keys separately if used.
+- Define a backup cadence and acceptable recovery point/time with the operator; daily backup alone can lose up to a day's changes. No guarantee of zero data loss.
+
+## Live connection
+- Keep the runtime account NOLOGIN until the provider supplies a supported TLS configuration, trusted CA and matching server name. Never place the owner URL in the web environment.
+- Confirm TLS with certificate and hostname validation on the actual runtime and preserve the existing connection-preflight gate. Private network and website HTTPS are not substitutes.
+- Rotate any exposed administrator credential with coordinated update of existing services. No plaintext passwords, certificates containing private keys or connection strings in public code or chat.
+- Application-level encryption would require a separately designed key lifecycle, authenticated encryption, migration, backups and recovery tests. Do not claim that it substitutes for authenticated database transport.
+- Release remains blocked on actual restore verification, clinical review, privacy review and real-device tests. This file authorizes no deployment or changes to the provider.
