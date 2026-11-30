@@ -4,6 +4,7 @@ import { X509Certificate,createHash } from 'node:crypto';
 import https from 'node:https';
 import { chromium } from 'playwright';
 import { careApp } from './host.mjs';
+import { connectionPreflight, checkedOrigin, probeCare } from './connection-preflight.mjs';
 import { connectDatabase,verifyDatabase } from './database.mjs';
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
@@ -25,6 +26,16 @@ try{
   const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE);
   server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname));
   server.listen(18348,'127.0.0.1');await once(server,'listening');
+  const preflightEnv={...env,MANO_CARE_ORIGIN:site.origin,MANO_CARE_PREFLIGHT_READONLY:'true',MANO_CARE_WEB_CA_FILE:env.MANO_CARE_DB_CA_FILE};
+  const readiness=await connectionPreflight(preflightEnv);
+  assert.equal(readiness.ok,true,JSON.stringify(readiness));
+  assert.equal((await connectionPreflight({...preflightEnv,MANO_CARE_PREFLIGHT_READONLY:'false'})).ok,false);
+  assert.throws(()=>checkedOrigin('https://care.manokid.ir.evil.invalid'));
+  assert.throws(()=>checkedOrigin('https://care.manokid.ir/path'));
+  assert.throws(()=>checkedOrigin(site.origin));
+  assert.equal(checkedOrigin('https://care.manokid.ir').origin,'https://care.manokid.ir');
+  await assert.rejects(probeCare(site)); // the disposable CA is not in the system trust store
+  console.log('PASS: read-only database TLS, HTTPS trust and fail-closed API connection preflight');
   const pin=createHash('sha256').update(new X509Certificate(cert).publicKey.export({type:'spki',format:'der'})).digest('base64');
   browser=await chromium.launch({executablePath:env.MANO_CHROMIUM,args:['--ignore-certificate-errors-spki-list='+pin]});
   async function account(invitation,mobile){
