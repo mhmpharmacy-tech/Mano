@@ -196,6 +196,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const family = user?.role === 'family';
   return <section className={'no-print ' + section} aria-label={titles[surface]} data-testid={'private-care-' + surface}>
     <h2 className="font-bold">{titles[surface]}</h2>
+    <p className="text-sm" role="note">پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</p>
     {notice && <p role="status">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
@@ -258,6 +259,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <button className={button}>ارسال درخواست کارت اصلاحی</button>
                 </form>
               </details>}
+            </div> : c.withdrawn ? <div role="note" className="rounded-xl border border-current p-3">
+              <p className="font-bold">اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.</p>
+              <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
@@ -283,7 +287,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button className={button}>ابطال کارت مراقبت</button>
               </form>
             </details>}
-            {c.recall && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
+            {(c.recall || c.withdrawn) && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
             {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
               <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
