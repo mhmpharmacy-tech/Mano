@@ -90,7 +90,44 @@ try{
   const request=f.getByTestId('private-care-desk');
   const cards=f.getByTestId('private-care-cards');
   await profile.locator('[name=alias]').fill('کودک نمونه');await profile.locator('[name=ageMonths]').fill('12');
-  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();await profile.getByText(/کودک نمونه ·/).waitFor();
+  // The server commits but the browser loses the response. Repeating the unchanged
+  // form must reuse the same operation ID and must not create a duplicate child.
+  let lostId, upstreamStatus;
+  await f.route('**/api/care/children',async route=>{
+    lostId=route.request().postDataJSON().id;
+    // Forward only this synthetic browser request through the disposable CA.
+    // Chromium's certificate pin does not configure Node's TLS trust.
+    const request=route.request();
+    assert.equal(new URL(request.url()).origin,site.origin);
+    const payload=request.postDataBuffer();
+    const headers=await request.allHeaders();
+    delete headers['content-length'];
+    upstreamStatus=await new Promise((resolve,reject)=>{
+      const req=https.request(request.url(),{
+        method:'POST',headers:{...headers,'content-length':payload.length},
+        ca:readFileSync(env.MANO_CARE_DB_CA_FILE),rejectUnauthorized:true,timeout:10000
+      },res=>{
+        res.resume();
+        res.on('end',()=>resolve(res.statusCode));
+        res.on('error',reject);
+      });
+      req.on('timeout',()=>req.destroy(Error('synthetic request timeout')));
+      req.on('error',reject);
+      req.end(payload);
+    });
+    await route.abort('failed');
+  },{times:1});
+  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await profile.getByText(/نتیجه ثبت مشخص نیست/).waitFor();
+  assert.equal(upstreamStatus,200);
+  assert.ok(lostId);
+  assert.equal(await profile.locator('[name=alias]').inputValue(),'کودک نمونه');
+  const retryRequest=f.waitForRequest(req=>req.url().endsWith('/api/care/children')&&req.method()==='POST');
+  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  assert.equal((await retryRequest).postDataJSON().id,lostId);
+  await profile.getByText(/کودک نمونه ·/).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
+  console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
