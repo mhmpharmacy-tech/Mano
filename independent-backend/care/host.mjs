@@ -25,8 +25,8 @@ export function careApp(pool, site, dist) {
   // Report only a boolean; validate the database actually used by this HTTP service.
   app.get('/api/care/ready', async (_req,res) => {
     try {
-      await verifyDatabase(pool);
-      res.json({ready:true,contract:'mano-care-v1'});
+      const {databaseTls}=await verifyDatabase(pool);
+      res.json({ready:true,contract:'mano-care-v1',databaseTls});
     } catch {
       res.status(503).json({ready:false});
     }

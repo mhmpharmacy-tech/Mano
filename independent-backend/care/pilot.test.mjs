@@ -17,7 +17,22 @@ const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
 let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
-  await verifyDatabase(pool);
+  assert.deepEqual(await verifyDatabase(pool),{databaseTls:true});
+  // Only the disposable PostgreSQL fixture is used here. Production configuration
+  // is never read, and operator access retains authenticated TLS.
+  const plainEnv={MANO_CARE_DB_TRANSPORT:'liara-private',MANO_CARE_ACCEPT_UNENCRYPTED_DB:'true',MANO_CARE_TEST_DISPOSABLE:'true'};
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,{...plainEnv,MANO_CARE_ACCEPT_UNENCRYPTED_DB:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,plainEnv));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,{...plainEnv,MANO_CARE_TEST_DISPOSABLE:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL.replace('@localhost','@example.invalid'),undefined,false,plainEnv));
+  const privatePool=connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,plainEnv);
+  try {
+    assert.deepEqual(await verifyDatabase(privatePool),{databaseTls:false});
+    // A plaintext runtime still cannot bypass role/schema checks.
+    const {rows:[denied]}=await privatePool.query("SELECT has_any_column_privilege(current_user,'mano_care.sessions','SELECT') AS permitted");
+    assert.equal(denied.permitted,false);
+  } finally {await privatePool.end();}
+  console.log('PASS: explicitly opted-in private runtime transport is unencrypted and retains limited role');
   const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
   const audit=(await admin.query(auditSql)).rows;
   assert.equal(audit.length,16);

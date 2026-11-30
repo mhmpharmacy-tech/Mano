@@ -10,10 +10,13 @@ The existing Liara database may be checked using the read-only installation-audi
 - Define a backup cadence and acceptable recovery point/time with the operator; daily backup alone can lose up to a day's changes. No guarantee of zero data loss.
 
 ## Live connection
-- Keep the runtime account NOLOGIN until the provider supplies a supported TLS configuration, trusted CA and matching server name. Never place the owner URL in the web environment.
+- Default to authenticated TLS and keep the runtime account NOLOGIN until a reviewed connection is configured. Never place the owner URL in the web environment.
 - Confirm TLS with certificate and hostname validation on the actual runtime and preserve the existing connection-preflight gate. Private network and website HTTPS are not substitutes.
 - Rotate any exposed administrator credential with coordinated update of existing services. No plaintext passwords, certificates containing private keys or connection strings in public code or chat.
 - Application-level encryption would require a separately designed key lifecycle, authenticated encryption, migration, backups and recovery tests. Do not claim that it substitutes for authenticated database transport.
 - Release remains blocked on actual restore verification, clinical review, privacy review and real-device tests. This file authorizes no deployment or changes to the provider.
 
 A disposable CI reconnect check now verifies committed child records and historical recall visibility through a newly created authenticated runtime connection. This is not a database restore or power-loss test.
+
+## Explicit Liara private runtime transport exception (review only)
+For the existing mano-db hostname and port 5432, the runtime can be configured with MANO_CARE_DB_TRANSPORT=liara-private and MANO_CARE_ACCEPT_UNENCRYPTED_DB=true, with MANO_CARE_DB_CA_FILE unset. The mode does not encrypt or authenticate the database connection, is not a fallback, and preserves runtime role checks. The readiness result explicitly reports databaseTls=false. Operator connections still require TLS. The site still requires HTTPS and secure cookies. This exception is intended for synthetic private-network review pending privacy and security assessment; it does not certify suitability for real children's medical data. A single-label hostname does not itself prove network isolation. Confirm the provider network separately. Do not remove the pilot warning or enable real records merely because connectivity succeeds. No live configuration is modified by this change.

@@ -30,13 +30,13 @@ function request(site, path, {method='GET',headers={},body,ca}={}) {
   });
 }
 function need(ok,code){if(!ok)throw Error(code);}
-export async function probeCare(site,ca) {
+export async function probeCare(site,ca,expectedDatabaseTls=true) {
   const root=await request(site,'/',{ca});
   need(root.status===200&&String(root.headers['content-type']).includes('text/html'),'WEB_ENTRY');
   need(String(root.headers['content-security-policy']).includes("frame-ancestors 'none'"),'WEB_CSP');
   const ready=await request(site,'/api/care/ready',{ca,headers:{'x-mano-care':'1'}});
   const health=JSON.parse(ready.body);
-  need(ready.status===200&&health.ready===true&&health.contract==='mano-care-v1','SERVICE_DATABASE');
+  need(ready.status===200&&health.ready===true&&health.contract==='mano-care-v1'&&health.databaseTls===expectedDatabaseTls,'SERVICE_DATABASE');
   need(String(ready.headers['cache-control']).includes('no-store')&&!ready.headers['set-cookie'],'READY_CACHE');
   const denied=await request(site,'/api/care/session',{ca});
   need(denied.status===403,'API_GATE');
@@ -56,12 +56,12 @@ export async function connectionPreflight(env=process.env) {
     need(env.MANO_CARE_PREFLIGHT_READONLY==='true','EXPLICIT_READONLY');
     const site=checkedOrigin(env.MANO_CARE_ORIGIN,env.MANO_CARE_TEST_DISPOSABLE==='true');
     phase='database';
-    pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
-    await verifyDatabase(pool);
+    pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
+    const {databaseTls}=await verifyDatabase(pool);
     phase='https';
     const ca=env.MANO_CARE_WEB_CA_FILE?readFileSync(env.MANO_CARE_WEB_CA_FILE,'utf8'):undefined;
-    const checks=await probeCare(site,ca);
-    return {ok:true,databaseTls:true,databaseRuntimeRole:true,...checks};
+    const checks=await probeCare(site,ca,databaseTls);
+    return {ok:true,databaseTls,databaseRuntimeRole:true,...checks};
   } catch {
     // Never report a connection string, host, key, response body or raw error.
     return {ok:false,phase};
