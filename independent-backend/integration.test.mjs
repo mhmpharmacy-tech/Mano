@@ -14,6 +14,7 @@ test('real PostgreSQL: protected stage, parent isolation, pharmacist consent and
   t.after(()=>admin.end());
   await admin.query("CREATE ROLE mano_stage_app LOGIN PASSWORD 'ci-synthetic-only-password'");
   await admin.query(await readFile(new URL('./schema.sql',import.meta.url),'utf8'));
+  await admin.query(await readFile(new URL('./care-loop.sql',import.meta.url),'utf8'));
   const env={MANO_INDEPENDENT_STAGE_ENABLED:'true',MANO_STAGE_ACCESS_TOKEN:token(),
     MANO_STAGE_DATABASE_URL:'postgresql://mano_stage_app:ci-synthetic-only-password@'+adminUrl.host+'/mano_stage',
     MANO_STAGE_DB_TLS:'private-test'};
@@ -87,12 +88,44 @@ test('real PostgreSQL: protected stage, parent isolation, pharmacist consent and
   assert.equal((await call('POST',path,p,consent)).status,403);
   assert.equal((await call('POST',path,a,consent)).status,200);
   assert.deepEqual(await list(p),[id]);assert.deepEqual(await list(q),[]);
+  // Care loop remains separately disabled unless explicitly enabled.
+  const care='/v1/profiles/'+id+'/care-cards';
+  const draft={pharmacyId:f,template:'demo-care-v1'};
+  assert.equal((await call('GET',care,a)).status,404);
+  env.MANO_STAGE_CARE_ENABLED='true';
+  assert.equal((await call('GET',care,b)).status,404);
+  assert.equal((await call('POST',care,a,draft)).status,403);
+  assert.equal((await call('POST',care,q,draft)).status,404);
+  assert.equal((await call('POST',care,p,{...draft,note:'not allowed'})).status,400);
+  const card=await call('POST',care,p,draft);
+  assert.equal(card.status,201);
+  const cid=card.data.id, state=care+'/'+cid+'/state';
+  assert.equal((await call('GET',care,a)).data.cards[0].state,'issued');
+  assert.equal((await call('POST',state,a,{state:'closed'})).status,404);
+  assert.equal((await call('POST',state,p,{state:'acknowledged'})).status,404);
+  assert.equal((await call('POST',state,b,{state:'acknowledged'})).status,404);
+  assert.equal((await call('POST',state,a,{state:'acknowledged'})).status,200);
+  assert.equal((await call('POST',state,a,{state:'acknowledged'})).status,404);
+  assert.equal((await call('POST',state,a,{state:'followup_requested'})).status,200);
+  // Even if the other pharmacy has consent to this child, it cannot access this card.
+  await admin.query("INSERT INTO mano_stage.shares(profile_id,pharmacy_id,consent_version) VALUES($1,$2,'synthetic-v1')",[id,other]);
+  assert.deepEqual((await call('GET',care,q)).data.cards,[]);
+  assert.equal((await call('POST',state,q,{state:'closed'})).status,404);
+  await admin.query('UPDATE mano_stage.shares SET revoked_at=now() WHERE profile_id=$1 AND pharmacy_id=$2',[id,other]);
+  assert.equal((await call('POST',state,p,{state:'closed'})).status,200);
+  assert.equal((await call('GET',care,a)).data.cards[0].state,'closed');
+  assert.deepEqual((await admin.query('SELECT state FROM mano_stage.care_events WHERE card_id=$1 ORDER BY id',[cid])).rows.map(r=>r.state),['issued','acknowledged','followup_requested','closed']);
+  await assert.rejects(pool.query('SELECT * FROM mano_stage.care_cards'),{code:'42501'});
+  await assert.rejects(pool.query('SELECT * FROM mano_stage.care_events'),{code:'42501'});
   await admin.query('UPDATE mano_stage.memberships SET active=false WHERE account_id=$1',[p.id]);
   assert.deepEqual(await list(p),[]);
   await admin.query('UPDATE mano_stage.memberships SET active=true WHERE account_id=$1',[p.id]);
   assert.equal((await call('DELETE',path+'/'+f,b)).status,404);
   assert.equal((await call('DELETE',path+'/'+f,a)).status,200);
   assert.deepEqual(await list(p),[]);
+  assert.equal((await call('GET',care,p)).status,404);
+  assert.equal((await call('POST',care,p,draft)).status,404);
+  assert.equal((await call('GET',care,a)).data.cards[0].state,'closed');
   await admin.query('UPDATE mano_stage.sessions SET revoked_at=now() WHERE account_id=$1',[a.id]);
   assert.equal((await call('GET','/v1/profiles',a)).status,401);
   await assert.rejects(pool.query('UPDATE mano_stage.accounts SET role=\'pharmacist\' WHERE id=$1',[b.id]),{code:'42501'});
@@ -103,4 +136,45 @@ test('real PostgreSQL: protected stage, parent isolation, pharmacist consent and
   assert.equal(events.filter(e=>e.action==='share.grant').length,1);
   assert.equal(events.filter(e=>e.action==='share.revoke').length,1);
   assert.ok(events.some(e=>e.actor_id===b.id&&e.action==='session.logout'));
+  // Mandatory in the dedicated cross-platform CI, never on a real patient database.
+  if(process.env.MANO_CROSS_PLATFORM_REQUIRED==='true'){
+    const {IndependentStageClient}=await import('../src/online/independentStageClient.ts');
+    const transport=async req=>{
+      assert.ok(req.path.startsWith('/internal/mano/v1/'));
+      const response=await fetch(base+req.path.replace(/^\/internal\/mano/,''),{
+        method:req.method,redirect:'error',signal:req.signal,
+        headers:{'x-mano-stage-token':env.MANO_STAGE_ACCESS_TOKEN,authorization:'Bearer '+req.bearer,
+          ...(req.body?{'content-type':'application/json'}:{})},
+        ...(req.body?{body:JSON.stringify(req.body)}:{})});
+      return {status:response.status,data:await response.json()};
+    };
+    const parent=await account('parent'),otherParent=await account('parent'),staff=await account('pharmacist');
+    await admin.query('INSERT INTO mano_stage.memberships(account_id,pharmacy_id,active) VALUES($1,$2,true)',[staff.id,f]);
+    const ap=new IndependentStageClient(true,transport),bp=new IndependentStageClient(true,transport),sp=new IndependentStageClient(true,transport);
+    ap.setSession(parent.secret);bp.setSession(otherParent.secret);sp.setSession(staff.secret);
+    const profile=await ap.create('demo-web-contract',24);
+    assert.ok((await ap.list()).some(row=>row.id===profile));
+    assert.ok(!(await bp.list()).some(row=>row.id===profile));
+    await ap.grant(profile,f,true);
+    const cardId=await sp.issueCare(profile,f,true);
+    await assert.rejects(bp.listCare(profile));
+    await ap.transitionCare(profile,cardId,'acknowledged');
+    await ap.transitionCare(profile,cardId,'followup_requested');
+    await sp.transitionCare(profile,cardId,'closed');
+    assert.ok((await ap.listCare(profile)).some(row=>row.id===cardId&&row.state==='closed'));
+    await ap.revoke(profile,f);await assert.rejects(sp.listCare(profile));
+    await ap.logout();await bp.logout();await sp.logout();
+    const ka=await account('parent'),kb=await account('parent'),kp=await account('pharmacist');
+    await admin.query('INSERT INTO mano_stage.memberships(account_id,pharmacy_id,active) VALUES($1,$2,true)',[kp.id,f]);
+    const {spawn}=await import('node:child_process');
+    const child=spawn('gradle',['-p','../android-integration-test','test','--no-daemon','--rerun-tasks'],{
+      stdio:'inherit',env:{...process.env,MANO_KOTLIN_HTTP_REQUIRED:'true',MANO_KOTLIN_HTTP_BASE:base,
+        MANO_KOTLIN_HTTP_GATE:env.MANO_STAGE_ACCESS_TOKEN,MANO_KOTLIN_HTTP_PARENT:ka.secret,
+        MANO_KOTLIN_HTTP_OTHER:kb.secret,MANO_KOTLIN_HTTP_PHARMACIST:kp.secret,MANO_KOTLIN_HTTP_PHARMACY:f}
+    });
+    const code=await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',resolve);});
+    assert.equal(code,0,'Kotlin unit and HTTP lifecycle tests');
+    const revoked=await admin.query('SELECT count(*)::int AS n FROM mano_stage.sessions WHERE account_id=ANY($1::uuid[]) AND revoked_at IS NOT NULL',[[ka.id,kb.id,kp.id]]);
+    assert.equal(revoked.rows[0].n,3);
+  }
 });
