@@ -6,6 +6,7 @@ on:
       - 'gradle/**'
       - '*.gradle.kts'
       - 'gradle.properties'
+      - 'scripts/android-review-smoke.py'
       - 'src/**'
       - 'server/**'
       - 'independent-backend/**'
@@ -16,7 +17,7 @@ permissions:
 jobs:
   android-recovery:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +31,8 @@ jobs:
           gradle-version: '9.3.1'
           cache-disabled: true
       - name: Build and run Android unit tests with synthetic configuration
+        env:
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
         run: |
           set -euo pipefail
           sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
@@ -42,4 +45,57 @@ jobs:
           apk=$(find app/build/outputs/apk/debug -name '*.apk' -type f -print -quit)
           test -n "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
-      # No APK upload, deployment, installation or production credentials.
+      # No APK upload, deployment or production credentials. Emulator only.
+      - name: Open the child record, care cards and pharmacist screens on Android
+        run: |
+          set -euo pipefail
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          "$sdk/sdkmanager" "$image" "emulator" "platform-tools"
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          adb version
+          adb start-server
+          # Both avdmanager and emulator must resolve the same writable AVD home.
+          export ANDROID_USER_HOME="$RUNNER_TEMP/mano-android-user"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          unset ANDROID_SDK_HOME
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$sdk/avdmanager" create avd --force -n mano-review -k "$image" -p "$ANDROID_AVD_HOME/mano-review.avd"
+          test -s "$ANDROID_AVD_HOME/mano-review.ini"
+          test -s "$ANDROID_AVD_HOME/mano-review.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx mano-review
+          sudo chmod a+rw /dev/kvm
+          "$ANDROID_HOME/emulator/emulator" -avd mano-review -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          emulator_pid=$!
+          trap 'adb emu kill >/dev/null 2>&1 || true; kill "$emulator_pid" 2>/dev/null || true' EXIT
+          # Fail promptly if the emulator exits instead of waiting for ADB.
+          for i in $(seq 1 90); do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; fi
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device[[:space:]]*$'; then break; fi
+            sleep 2
+          done
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device[[:space:]]*$' || { tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          timeout 240 bash -c 'until adb shell getprop sys.boot_completed | tr -d "\r" | grep -qx 1; do sleep 2; done' || { tail -100 "$RUNNER_TEMP/emulator.log"; exit 1; }
+          adb shell input keyevent 82
+          python3 scripts/android-review-smoke.py app/build/outputs/apk/debug
+
+      - name: Preserve unit-test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-android-test-diagnostics
+          path: app/build/test-results/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Preserve synthetic emulator failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-offline-emulator-failure
+          path: |
+            ${{ runner.temp }}/mano-emulator-evidence/
+            ${{ runner.temp }}/emulator.log
+          if-no-files-found: ignore
+          retention-days: 7

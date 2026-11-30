@@ -3,6 +3,7 @@ package com.example.domain.util
 import android.net.Uri
 import com.example.domain.model.PublicPharmacyOption
 import com.example.ui.navigation.AskPharmacistRoute
+import com.example.ui.navigation.CareCardsRoute
 import com.example.ui.navigation.DevicesRoute
 import com.example.ui.navigation.FaqRoute
 import com.example.ui.navigation.FeverDoseCalculatorRoute
@@ -183,7 +184,7 @@ object ManoDeepLinkParser {
       "fever-dose", "syringe" -> ManoDeepLinkResolution(route = FeverDoseCalculatorRoute())
       "treatment-plan" -> ManoDeepLinkResolution(route = TreatmentPlanRoute)
       "supplements", "hygiene" -> ManoDeepLinkResolution(route = SupplementsHygieneRoute)
-      "care-cards", "care-card" -> ManoDeepLinkResolution(route = HomeRoute)
+      "care-cards", "care-card" -> ManoDeepLinkResolution(route = CareCardsRoute)
       "faq" -> {
         val q = uri.getQueryParameter("q").orEmpty()
         ManoDeepLinkResolution(
