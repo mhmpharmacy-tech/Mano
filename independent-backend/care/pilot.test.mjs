@@ -203,6 +203,56 @@ try{
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,2);
   await refresh(desk);
   await desk.getByText('درخواست اصلاح آزمایشی',{exact:true}).waitFor({state:'hidden'});
-  await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
+  // A verified recovery must preserve clinical history but revoke the old login.
+  await assert.rejects(operate(admin,'recover',{accountId:family.accountId,identityRechecked:false}));
+  const statusBefore=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+  assert.equal(statusBefore,200);
+  const recovered=await operate(admin,'recover',{accountId:family.accountId,identityRechecked:true});
+  assert.equal(recovered.accountId,family.accountId);
+  const oldStatus=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+  assert.equal(oldStatus,401);
+  await f.reload();
+  await cards.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+  const oldAssertion=f.waitForResponse(r=>r.url().endsWith('/api/care/auth/login/finish'));
+  await cards.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();
+  assert.equal((await oldAssertion).status(),401);
+  const fresh=await account(recovered.invitation,true);
+  const freshProfile=fresh.getByTestId('private-care-profile');
+  await freshProfile.getByText(/کودک نمونه ·/).waitFor();
+  await freshProfile.locator('[name=alias]').fill('کودک دوم آزمایشی');
+  await freshProfile.locator('[name=ageMonths]').fill('48');
+  await freshProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await freshProfile.getByText(/کودک دوم آزمایشی ·/).waitFor();
+  await freshProfile.getByRole('button',{name:'درخواست از داروخانه'}).click();
+  const freshDesk=fresh.getByTestId('private-care-desk');
+  await freshDesk.locator('[name=childId]').waitFor();
+  assert.equal(await freshDesk.locator('[name=childId]').inputValue(),'','Do not preselect a child in a multi-child family');
+  assert.equal(await freshDesk.locator('[name=childId]').evaluate(el=>el.checkValidity()),false);
+  assert.equal(await freshDesk.locator('[name=childId] option').count(),3);
+  const freshData=await fresh.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+  });
+  assert.equal(freshData.children.length,2);
+  assert.equal(freshData.cases.length,2);
+  assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
+  assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  // A different family must see none of these records, even with a known child ID.
+  const second=await operate(admin,'family',{label:'خانواده دوم آزمایشی'});
+  const other=await account(second.invitation,true);
+  const isolation=await other.evaluate(async({childId,pharmacyId})=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
+    return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
+  },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
+  assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  await fresh.getByRole('button',{name:'خروج از حساب مستقل'}).click();
+  await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+  console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
