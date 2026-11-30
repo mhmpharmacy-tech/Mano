@@ -125,14 +125,14 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className="rounded-3xl border border-[#DCE7E1] bg-[#FFFFFF] p-5 dark:border-[#23344D] dark:bg-[#111C2E]"
+      className="rounded-[18px] border border-[#E3DFD3] bg-[#FFFFFF] p-5 dark:border-[#2A4244] dark:bg-[#172728]"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+          <h2 className="text-base font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
             خط زمانی ۲۴ ساعته تب و داروها
           </h2>
-          <p className="mt-0.5 text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <p className="mt-0.5 text-xs text-[#52675D] dark:text-[#B2C2BC]">
             ثبت ساعت دقیق دما و نوبت تب‌بر برای پیشگیری از تداخل و تکرار زودتر از موعد
           </p>
         </div>
@@ -142,7 +142,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             type="button"
             onClick={openTemperatureForm}
             data-testid="timeline-add-temp-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#105B48] px-3.5 text-xs font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#426B59] px-3.5 text-xs font-bold text-white hover:bg-[#335547] dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
           >
             <Plus className="h-4 w-4" />
             <span>ثبت دما</span>
@@ -152,9 +152,9 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             type="button"
             onClick={openDoseForm}
             data-testid="timeline-add-dose-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3.5 text-xs font-bold text-[#122823] hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3.5 text-xs font-bold text-[#243D35] hover:border-[#426B59] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#F8F7F2]"
           >
-            <Pill className="h-4 w-4 text-[#105B48] dark:text-[#00D7C7]" />
+            <Pill className="h-4 w-4 text-[#426B59] dark:text-[#A7E1DF]" />
             <span>ثبت نوبت دارو</span>
           </button>
 
@@ -162,7 +162,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-semibold text-[#546963] hover:text-[#105B48] dark:border-[#23344D] dark:text-[#9EB3C4]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-semibold text-[#52675D] hover:text-[#426B59] dark:border-[#2A4244] dark:text-[#B2C2BC]"
             >
               <Copy className="h-4 w-4" />
               <span>کپی گزارش پزشک</span>
@@ -178,10 +178,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             key={st.medicationKey}
             className={`rounded-2xl border p-3 text-xs leading-5 ${
               st.severity === 'danger'
-                ? 'border-[#E7B5BC] bg-[#FDF0F1] text-[#4C1119] dark:border-[#6A2C3B] dark:bg-[#2F161E] dark:text-[#FFDDE2]'
+                ? 'border-[#EABAC0] bg-[#FDECEE] text-[#6B1D1D] dark:border-[#72443B] dark:bg-[#4A1D22] dark:text-[#FDECEE]'
                 : st.severity === 'success'
-                  ? 'border-[#B6DFC1] bg-[#EBF7EE] text-[#113C27] dark:border-[#21594B] dark:bg-[#102B25] dark:text-[#CBEFD9]'
-                  : 'border-[#DCE7E1] bg-[#F5F9F6] text-[#546963] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#9EB3C4]'
+                  ? 'border-[#BEDAC9] bg-[#EDF4EF] text-[#1D4D37] dark:border-[#366852] dark:bg-[#1C382B] dark:text-[#DDF5E8]'
+                  : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#B2C2BC]'
             }`}
           >
             <div className="flex items-center justify-between font-bold">
@@ -198,19 +198,19 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       {/* Chronological Event Feed */}
       <div className="mt-4">
         {displayEvents.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#DCE7E1] p-5 text-center text-xs text-[#546963] dark:border-[#23344D] dark:text-[#9EB3C4]">
+          <div className="rounded-2xl border border-dashed border-[#E3DFD3] p-5 text-center text-xs text-[#52675D] dark:border-[#2A4244] dark:text-[#B2C2BC]">
             هنوز دما یا دارویی در ۲۴ ساعت گذشته ثبت نشده است. با دکمه‌های بالا اولین نوبت را ثبت کنید.
           </div>
         ) : (
-          <ul className="divide-y divide-[#DCE7E1] dark:divide-[#23344D]">
+          <ul className="divide-y divide-[#E3DFD3] dark:divide-[#2A4244]">
             {displayEvents.map((ev) => (
               <li key={ev.key} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="flex items-center gap-3">
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                       ev.kind === 'temp'
-                        ? 'bg-[#FDF4E4] text-[#9F5F0D] dark:bg-[#312617] dark:text-[#F0B85C]'
-                        : 'bg-[#E9F5EB] text-[#105B48] dark:bg-[#0F333A] dark:text-[#00D7C7]'
+                        ? 'bg-[#FDF5E6] text-[#8A530B] dark:bg-[#332917] dark:text-[#E0C997]'
+                        : 'bg-[#DCE8DF] text-[#426B59] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
                     }`}
                   >
                     {ev.kind === 'temp' ? (
@@ -222,10 +222,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   <div>
                     {ev.kind === 'temp' ? (
                       <>
-                        <div className="font-bold tabular-nums text-[#122823] dark:text-[#EDF4F7]">
+                        <div className="font-bold tabular-nums text-[#243D35] dark:text-[#F8F7F2]">
                           {formatTempC(ev.temp.tempCelsius)} · {ev.temp.siteFa}
                         </div>
-                        <div className="text-xs text-[#546963] dark:text-[#9EB3C4] flex items-center gap-1.5">
+                        <div className="text-xs text-[#52675D] dark:text-[#B2C2BC] flex items-center gap-1.5">
                           <Clock className="h-3 w-3" />
                           <span className="tabular-nums">{ev.temp.timeLabelFa}</span>
                           <span>·</span>
@@ -235,13 +235,13 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                       </>
                     ) : (
                       <>
-                        <div className="font-bold text-[#122823] dark:text-[#EDF4F7]">
+                        <div className="font-bold text-[#243D35] dark:text-[#F8F7F2]">
                           {ev.dose.medicationNameFa} ·{' '}
-                          <span className="tabular-nums text-[#105B48] dark:text-[#00D7C7]">
+                          <span className="tabular-nums text-[#426B59] dark:text-[#A7E1DF]">
                             {ev.dose.volumeMlText}
                           </span>
                         </div>
-                        <div className="text-xs text-[#546963] dark:text-[#9EB3C4] flex items-center gap-1.5">
+                        <div className="text-xs text-[#52675D] dark:text-[#B2C2BC] flex items-center gap-1.5">
                           <Clock className="h-3 w-3" />
                           <span className="tabular-nums">{ev.dose.givenAtLabelFa}</span>
                           <span>·</span>
@@ -259,7 +259,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                     ev.kind === 'temp' ? deleteTempLog(ev.temp.id) : deleteDoseLog(ev.dose.id)
                   }
                   aria-label="حذف ثبت"
-                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#546963] hover:bg-[#FDF0F1] hover:text-[#B32334] dark:text-[#9EB3C4]"
+                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#52675D] hover:bg-[#FDECEE] hover:text-[#B93838] dark:text-[#B2C2BC]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -277,28 +277,28 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           initialFocusRef={tempTitleRef}
           fallbackFocusId="mano-main-content"
           onClose={() => setTempModalOpen(false)}
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl border border-[#DCE7E1] bg-white p-5 outline-none dark:border-[#23344D] dark:bg-[#111C2E] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1B1C]/70 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[18px] border border-[#E3DFD3] bg-white p-5 outline-none dark:border-[#2A4244] dark:bg-[#172728] sm:p-6"
         >
           <form
             onSubmit={handleSaveTemp}
             className="space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 ref={tempTitleRef} tabIndex={-1} className="min-w-0 break-words text-base font-extrabold text-[#122823] outline-none dark:text-[#EDF4F7]">ثبت دمای جدید</h3>
+              <h3 ref={tempTitleRef} tabIndex={-1} className="min-w-0 break-words text-base font-extrabold text-[#243D35] outline-none dark:text-[#F8F7F2]">ثبت دمای جدید</h3>
               <button
                 type="button"
                 onClick={() => setTempModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#546963]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#52675D]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            {tempError ? <p role="alert" className="rounded-xl bg-[#FDF0F1] p-3 text-xs leading-6 text-[#B32334]">{tempError}</p> : null}
+            {tempError ? <p role="alert" className="rounded-xl bg-[#FDECEE] p-3 text-xs leading-6 text-[#B93838]">{tempError}</p> : null}
 
             <div>
-              <label htmlFor="timeline-temp-input" className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <label htmlFor="timeline-temp-input" className="block text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">
                 عدد دماسنج (°C)
               </label>
               <input
@@ -309,12 +309,12 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 value={tempInput}
                 onChange={(e) => setTempInput(e.target.value)}
                 placeholder="مثلاً 38.4"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm tabular-nums dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm tabular-nums dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
 
             <div>
-              <label htmlFor="timeline-temp-site-select" className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <label htmlFor="timeline-temp-site-select" className="block text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">
                 روش و محل اندازه‌گیری
               </label>
               <select
@@ -322,7 +322,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 data-testid="timeline-temp-site-select"
                 value={tempSite}
                 onChange={(e) => setTempSite(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               >
                 <option value="" disabled>روش واقعی اندازه‌گیری را انتخاب کنید</option>
                 {TIMELINE_TEMPERATURE_SITES.map((site) => <option key={site} value={site}>{site}</option>)}
@@ -338,12 +338,12 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 value={tempTime}
                 max={formatTimelineDateTimeInput(entryNowMs)}
                 onChange={(e) => { setEntryNowMs(Date.now()); setTempTime(e.target.value); }}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
 
             <div>
-              <p className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <p className="block text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">
                 ثبت‌کننده و یادداشت (اختیاری)
               </p>
               <div className="mt-1.5 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
@@ -353,7 +353,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   value={tempCaregiver}
                   onChange={(e) => setTempCaregiver(e.target.value)}
                   placeholder="مادر / پدر"
-                  className="min-h-[44px] rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                  className="min-h-[44px] rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
                 />
                 <input
                   type="text"
@@ -361,7 +361,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   value={tempNote}
                   onChange={(e) => setTempNote(e.target.value)}
                   placeholder="حال عمومی..."
-                  className="min-h-[44px] rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                  className="min-h-[44px] rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
                 />
               </div>
             </div>
@@ -370,7 +370,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               type="submit"
               data-testid="timeline-temp-save-btn"
               disabled={!validTemperature}
-              className="min-h-[44px] w-full rounded-xl bg-[#105B48] px-4 text-sm font-bold text-white hover:bg-[#0C493A] disabled:opacity-50 dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              className="min-h-[44px] w-full rounded-xl bg-[#426B59] px-4 text-sm font-bold text-white hover:bg-[#335547] disabled:opacity-50 dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
             >
               ذخیره دما در جدول ۲۴ ساعته
             </button>
@@ -387,29 +387,29 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           initialFocusRef={doseTitleRef}
           fallbackFocusId="mano-main-content"
           onClose={() => setDoseModalOpen(false)}
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl border border-[#DCE7E1] bg-white p-5 outline-none dark:border-[#23344D] dark:bg-[#111C2E] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1B1C]/70 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[18px] border border-[#E3DFD3] bg-white p-5 outline-none dark:border-[#2A4244] dark:bg-[#172728] sm:p-6"
         >
           <form
             onSubmit={handleSaveDose}
             className="space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 ref={doseTitleRef} tabIndex={-1} className="min-w-0 break-words text-base font-extrabold text-[#122823] outline-none dark:text-[#EDF4F7]">ثبت مصرف واقعی دارو</h3>
+              <h3 ref={doseTitleRef} tabIndex={-1} className="min-w-0 break-words text-base font-extrabold text-[#243D35] outline-none dark:text-[#F8F7F2]">ثبت مصرف واقعی دارو</h3>
               <button
                 type="button"
                 onClick={() => setDoseModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#546963]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#52675D]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p id="mano-dose-entry-description" className="text-xs leading-6 text-[#546963] dark:text-[#9EB3C4]">
+            <p id="mano-dose-entry-description" className="text-xs leading-6 text-[#52675D] dark:text-[#B2C2BC]">
               فقط مقداری را ثبت کنید که واقعاً مصرف شده است. این فرم پیشنهاد یا تأیید دوز نیست؛ مقدار، غلظت و زمان را از مصرف واقعی ثبت کنید.
             </p>
-            {doseError ? <p role="alert" className="rounded-xl bg-[#FDF0F1] p-3 text-xs leading-6 text-[#B32334]">{doseError}</p> : null}
+            {doseError ? <p role="alert" className="rounded-xl bg-[#FDECEE] p-3 text-xs leading-6 text-[#B93838]">{doseError}</p> : null}
 
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -422,8 +422,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 }}
                 className={`min-h-[44px] rounded-xl border text-xs font-bold ${
                   doseMedSlug === 'acetaminophen'
-                    ? 'border-[#105B48] bg-[#E9F5EB] text-[#105B48] dark:border-[#00D7C7] dark:bg-[#0F333A] dark:text-[#00D7C7]'
-                    : 'border-[#DCE7E1] text-[#546963] dark:border-[#23344D]'
+                    ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
+                    : 'border-[#E3DFD3] text-[#52675D] dark:border-[#2A4244]'
                 }`}
               >
                 خانواده استامینوفن
@@ -438,8 +438,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 }}
                 className={`min-h-[44px] rounded-xl border text-xs font-bold ${
                   doseMedSlug === 'ibuprofen'
-                    ? 'border-[#105B48] bg-[#E9F5EB] text-[#105B48] dark:border-[#00D7C7] dark:bg-[#0F333A] dark:text-[#00D7C7]'
-                    : 'border-[#DCE7E1] text-[#546963] dark:border-[#23344D]'
+                    ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
+                    : 'border-[#E3DFD3] text-[#52675D] dark:border-[#2A4244]'
                 }`}
               >
                 خانواده ایبوپروفن
@@ -455,12 +455,12 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 value={doseForm}
                 onChange={(e) => setDoseForm(e.target.value)}
                 placeholder="عیناً مطابق برچسب داروی مصرف‌شده"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-amount-input" className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <label htmlFor="timeline-dose-amount-input" className="block text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">
                 حجم یا مقدار مصرف‌شده
               </label>
               <input
@@ -471,7 +471,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 value={doseMl}
                 onChange={(e) => setDoseMl(e.target.value)}
                 placeholder="عدد مقدار واقعاً مصرف‌شده"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
 
@@ -482,7 +482,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 data-testid="timeline-dose-unit-select"
                 value={doseUnit}
                 onChange={(e) => setDoseUnit(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               >
                 <option value="" disabled>واحد واقعی را انتخاب کنید</option>
                 {TIMELINE_DOSE_UNITS.map((unit) => <option key={unit} value={unit}>{unit}</option>)}
@@ -498,19 +498,19 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 value={doseTime}
                 max={formatTimelineDateTimeInput(entryNowMs)}
                 onChange={(e) => { setEntryNowMs(Date.now()); setDoseTime(e.target.value); }}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-note-input" className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">یادداشت (اختیاری)</label>
+              <label htmlFor="timeline-dose-note-input" className="block text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">یادداشت (اختیاری)</label>
               <input
                 id="timeline-dose-note-input"
                 type="text"
                 value={doseNote}
                 onChange={(e) => setDoseNote(e.target.value)}
                 placeholder="پس از غذا / سرنگ مدرج..."
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
 
@@ -518,7 +518,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               type="submit"
               data-testid="timeline-dose-save-btn"
               disabled={!validDose}
-              className="min-h-[44px] w-full rounded-xl bg-[#105B48] px-4 text-sm font-bold text-white hover:bg-[#0C493A] disabled:opacity-50 dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              className="min-h-[44px] w-full rounded-xl bg-[#426B59] px-4 text-sm font-bold text-white hover:bg-[#335547] disabled:opacity-50 dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
             >
               ثبت نوبت در جدول ایمنی
             </button>

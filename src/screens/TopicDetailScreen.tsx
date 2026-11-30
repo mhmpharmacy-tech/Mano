@@ -17,7 +17,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         <button
           type="button"
           onClick={() => navigate({ name: 'topics' })}
-          className="min-h-[44px] rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white"
+          className="min-h-[44px] rounded-xl bg-[#426B59] px-4 text-xs font-bold text-white"
         >
           بازگشت به کتابخانه
         </button>
@@ -31,24 +31,24 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
     <article className="space-y-6" data-testid="topic-detail-screen">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <div className="text-xs text-[#52675D] dark:text-[#B2C2BC]">
             {article.categoryFa} · {article.ageRelevanceFa} · {toPersianDigits(article.readingTimeMin)} دقیقه
           </div>
-          <h1 className="mt-1 text-xl font-extrabold text-[#122823] dark:text-[#EDF4F7]">{article.titleFa}</h1>
+          <h1 className="mt-1 text-xl font-extrabold text-[#243D35] dark:text-[#F8F7F2]">{article.titleFa}</h1>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => toggleBookmark(article.slug)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
           >
-            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[#105B48]" /> : <Bookmark className="h-4 w-4" />}
+            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[#426B59]" /> : <Bookmark className="h-4 w-4" />}
             <span>{bookmarked ? 'نشان‌شده' : 'ذخیره'}</span>
           </button>
           <button
             type="button"
             onClick={() => navigate({ name: 'topics' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>مقالات</span>
@@ -66,12 +66,12 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         {article.sections.map((sec, idx) => (
           <section
             key={idx}
-            className="rounded-3xl border border-[#DCE7E1] bg-white p-5 space-y-2.5 dark:border-[#23344D] dark:bg-[#111C2E]"
+            className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-2.5 dark:border-[#2A4244] dark:bg-[#172728]"
           >
-            <h2 className="text-base font-extrabold text-[#105B48] dark:text-[#00D7C7]">{sec.headingFa}</h2>
-            <p className="text-sm leading-7 text-[#122823] dark:text-[#EDF4F7]">{sec.bodyFa}</p>
+            <h2 className="text-base font-extrabold text-[#426B59] dark:text-[#A7E1DF]">{sec.headingFa}</h2>
+            <p className="text-sm leading-7 text-[#243D35] dark:text-[#F8F7F2]">{sec.bodyFa}</p>
             {sec.bulletsFa && sec.bulletsFa.length > 0 ? (
-              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#122823] dark:text-[#EDF4F7]">
+              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#243D35] dark:text-[#F8F7F2]">
                 {sec.bulletsFa.map((b, bIdx) => (
                   <li key={bIdx}>{b}</li>
                 ))}

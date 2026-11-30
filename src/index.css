@@ -66,33 +66,77 @@
 }
 
 :root {
-  --mano-bg: #fffbf6;
-  --mano-surface: #ffffff;
-  --mano-surface-soft: #f5f9f6;
-  --mano-ink: #122823;
-  --mano-muted: #546963;
-  --mano-border: #dce7e1;
-  --mano-primary: #105b48;
-  --mano-primary-soft: #e9f5eb;
-  --mano-gold: #c6862e;
-  --mano-gold-soft: #fdf4e4;
-  --mano-danger: #c42b3c;
-  --mano-danger-soft: #fdf0f1;
+  color-scheme: light;
+  --mano-bg: #F8F7F2;
+  --mano-surface: #FFFFFF;
+  --mano-surface-soft: #EDF4EF;
+  --mano-soft-sage: #DCE8DF;
+  --mano-intelligent-cyan: #DCEFF0;
+  --mano-soft-lavender: #E9E5F2;
+  --mano-sky-surface: #DCEAF4;
+  --mano-ink: #243D35;
+  --mano-muted: #52675D;
+  --mano-border: #E3DFD3;
+  --mano-primary: #426B59;
+  --mano-primary-hover: #335547;
+  --mano-on-primary: #FFFFFF;
+  --mano-primary-soft: #DCE8DF;
+  --mano-gold: #A36B19;
+  --mano-gold-ink: #8A530B;
+  --mano-gold-soft: #FDF5E6;
+  --mano-gold-border: #EEDBBE;
+  --mano-danger: #B93838;
+  --mano-danger-hover: #9A2B2B;
+  --mano-danger-soft: #FDECEE;
+  --mano-danger-border: #EABAC0;
+  --mano-success: #287451;
+  --mano-success-soft: #EDF4EF;
+  --mano-success-border: #BEDAC9;
+  --mano-info: #356B96;
+  --mano-info-ink: #2A587D;
+  --mano-info-soft: #DCEAF4;
+  --mano-plum: #5E4E86;
+  --mano-plum-ink: #473A68;
+  --mano-radius-badge: 10px;
+  --mano-radius-control: 14px;
+  --mano-radius-card: 18px;
+  --mano-radius-hero: 20px;
+  --mano-radius-dock: 22px;
+  --mano-touch-min: 48px;
 }
 
 .dark {
-  --mano-bg: #0b1220;
-  --mano-surface: #111c2e;
-  --mano-surface-soft: #16243b;
-  --mano-ink: #edf4f7;
-  --mano-muted: #9eb3c4;
-  --mano-border: #23344d;
-  --mano-primary: #00d7c7;
-  --mano-primary-soft: #0f333a;
-  --mano-gold: #f0b85c;
-  --mano-gold-soft: #312617;
-  --mano-danger: #ff6b7d;
-  --mano-danger-soft: #3a1a23;
+  color-scheme: dark;
+  --mano-bg: #0F1B1C;
+  --mano-surface: #172728;
+  --mano-surface-soft: #1F3436;
+  --mano-soft-sage: #1F3436;
+  --mano-intelligent-cyan: #1F3436;
+  --mano-soft-lavender: #2B2742;
+  --mano-sky-surface: #1A3142;
+  --mano-ink: #F8F7F2;
+  --mano-muted: #B2C2BC;
+  --mano-border: #2A4244;
+  --mano-primary: #A7E1DF;
+  --mano-primary-hover: #8FD5D3;
+  --mano-on-primary: #0F1B1C;
+  --mano-primary-soft: #1F3436;
+  --mano-gold: #E0C997;
+  --mano-gold-ink: #F4DFB8;
+  --mano-gold-soft: #332917;
+  --mano-gold-border: #5A4929;
+  --mano-danger: #F28B95;
+  --mano-danger-hover: #E27984;
+  --mano-danger-soft: #4A1D22;
+  --mano-danger-border: #72443B;
+  --mano-success: #84C4A8;
+  --mano-success-soft: #1C382B;
+  --mano-success-border: #366852;
+  --mano-info: #7CC6EE;
+  --mano-info-ink: #D8EEFA;
+  --mano-info-soft: #1A3142;
+  --mano-plum: #C9BEDE;
+  --mano-plum-ink: #ECE7F8;
 }
 
 @layer base {
@@ -109,8 +153,17 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--mano-bg);
+    background-image:
+      radial-gradient(ellipse 92% 42% at 52% 0%, rgba(220, 232, 223, 0.55) 0%, transparent 68%),
+      radial-gradient(ellipse 64% 36% at 12% 10%, rgba(220, 239, 240, 0.45) 0%, transparent 65%);
     color: var(--mano-ink);
     overflow-x: hidden;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 90% 42% at 52% 0%, rgba(167, 225, 223, 0.08) 0%, transparent 68%),
+      radial-gradient(ellipse 62% 36% at 14% 12%, rgba(31, 52, 54, 0.45) 0%, transparent 65%);
   }
 
   :focus-visible {
@@ -141,28 +194,29 @@
 }
 
 .font-display-fa {
-  font-family: "Lalezar", "Vazirmatn", sans-serif;
+  font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-weight: 800;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Official Pediatric Treatment Plan Paper Theme */
+/* Official Pediatric Treatment Plan Paper Theme (Aligned with RxIvoryPaper / RxDarkSurface) */
 .rx-paper {
-  background-color: #faf7f0;
-  color: #133b2e;
-  border-color: #d6c9a5;
+  background-color: #F8F7F2;
+  color: #243D35;
+  border-color: #E3DFD3;
 }
 
 .dark .rx-paper {
-  background-color: #12202b;
-  color: #edf4f7;
-  border-color: #2f4b56;
+  background-color: #172728;
+  color: #F8F7F2;
+  border-color: #2A4244;
 }
 
 .rx-gold-rule {
-  background: linear-gradient(90deg, transparent, #b99137, transparent);
+  background: linear-gradient(90deg, transparent, var(--mano-primary), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

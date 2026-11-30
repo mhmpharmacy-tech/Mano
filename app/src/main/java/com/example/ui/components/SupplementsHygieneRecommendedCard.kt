@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -42,7 +44,9 @@ import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Button
@@ -142,10 +146,17 @@ data class RecommendedChildCareProduct(
   val pharmacistCategoryId: String,
   val icon: ImageVector,
   val duoArt: DuoProductArt,
+  @DrawableRes val photoResId: Int? = null,
   val accentRole: TopicAccentRole,
   val recommendedDosageTitleFa: String,
   val recommendedDosageFa: String,
   val dosageTimingFa: String,
+  val indicationTitleFa: String,
+  val indicationFa: String,
+  val maxDoseTitleFa: String,
+  val maxDoseFa: String,
+  val commonInteractionsTitleFa: String,
+  val commonInteractionsFa: String,
   val howToUseTitleFa: String,
   val howToUsePointsFa: List<String>,
   val cautionPointsFa: List<String>,
@@ -169,10 +180,17 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       pharmacistCategoryId = "supplement",
       icon = Icons.Rounded.WbSunny,
       duoArt = DuoProductArt.VITAMIN_D,
+      photoResId = R.drawable.img_supp_vit_d3,
       accentRole = TopicAccentRole.GOLD,
       recommendedDosageTitleFa = "دوز مرجع پیشنهادی (کشوری / AAP)",
       recommendedDosageFa = "نیاز روزانه رایج از ۱۵ روزگی تا ۲ سالگی: ۴۰۰ واحد بین‌المللی (IU) ویتامین D در روز (معمولاً ۲۵ قطره یا ۱ میلی‌لیتر بسته به غلظت روی بطری).",
       dosageTimingFa = "یک‌بار در روز، در ساعت ثابت همراه وعده شیر یا غذا",
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "پیشگیری از راشیتیسم (نرمی استخوان)، کمک به جذب کلسیم، رشد استخوان و دندان و تقویت ایمنی شیرخوار و کودک.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "ویتامین D: ۰ تا ۶ ماه حداکثر ۱۰۰۰ IU، ۷ تا ۱۲ ماه ۱۵۰۰ IU، ۱ تا ۳ سال ۲۵۰۰ IU و ۴ تا ۸ سال ۳۰۰۰ IU در روز. در قطره A+D، سقف ایمن ویتامین A زیر ۳ سال حدود ۲۰۰۰ IU (۶۰۰ میکروگرم) در روز است.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "هم‌زمانی با شیرخشک غنی‌شده یا مولتی‌ویتامین باعث تجمع بیش از حد ویتامین A و D می‌شود؛ داروهای ضدتشنج (فنوباربیتال، فنی‌توئین) و کورتون‌ها نیاز به ویتامین D را تغییر می‌دهند؛ با دیورتیک‌های تیازیدی و دوز بالای کلسیم نیاز به پایش پزشک دارد.",
       howToUseTitleFa = "اصول مصرف ایمن و روزانه",
       howToUsePointsFa = listOf(
         "طبق برنامه کشوری مراقبت کودک، معمولاً از ۱۵ روزگی شروع می‌شود (نیاز روزانه رایج نوزادان ۴۰۰ واحد ویتامین D).",
@@ -196,10 +214,17 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       pharmacistCategoryId = "supplement",
       icon = Icons.Rounded.WaterDrop,
       duoArt = DuoProductArt.IRON_DROPS,
+      photoResId = R.drawable.img_supp_iron,
       accentRole = TopicAccentRole.CORAL,
       recommendedDosageTitleFa = "دوز مرجع پیشنهادی (بر اساس وزن و غلظت)",
       recommendedDosageFa = "دوز رایج پیشگیری در شیرخوار تمام‌مدت (۶ تا ۲۴ ماه): حدود ۱ میلی‌گرم آهن المنتال به ازای هر کیلوگرم وزن در روز (حداکثر حدود ۱۵ میلی‌گرم/روز). تعداد قطره بسته به غلظت برند متفاوت است.",
       dosageTimingFa = "روزانه با ۱ تا ۲ ساعت فاصله از شیر و لبنیات",
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "پیشگیری و کمک به درمان کم‌خونی فقر آهن، حمایت از خون‌سازی، اکسیژن‌رسانی، انرژی و تکامل شناختی کودک.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "سقف قابل تحمل (UL) آهن المنتال در کودکان ۱ ماه تا ۱۳ سال: حداکثر ۴۰ میلی‌گرم در روز از تمام منابع (غذا و مکمل). مقادیر بالاتر خطر مسمومیت حاد دارد و فقط با تجویز پزشک مجاز است.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "شیر، ماست، مکمل کلسیم و چای جذب آهن را کم می‌کنند (۱ تا ۲ ساعت فاصله)؛ زینک با دوز بالا با جذب آهن رقابت دارد؛ با لووتیروکسین، آنتی‌اسیدها و آنتی‌بیوتیک‌های کینولونی/تتراسایکلینی تداخل دارد (حداقل ۲ ساعت فاصله). ویتامین C جذب آن را بهتر می‌کند.",
       howToUseTitleFa = "نحوه دادن قطره آهن بدون سیاه شدن دندان",
       howToUsePointsFa = listOf(
         "معمولاً هم‌زمان با شروع غذای کمکی (پایان ۶ ماهگی) آغاز می‌شود؛ در نوزادان نارس زمان شروع ممکن است زودتر (معمولاً ۲ میلی‌گرم/کیلوگرم) و با نظر پزشک باشد.",
@@ -223,10 +248,17 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       pharmacistCategoryId = "supplement",
       icon = Icons.Rounded.HealthAndSafety,
       duoArt = DuoProductArt.ZINC_MULTI,
+      photoResId = R.drawable.img_supp_zinc_multi,
       accentRole = TopicAccentRole.TEAL,
       recommendedDosageTitleFa = "دوز مرجع پیشنهادی (WHO / AAP)",
       recommendedDosageFa = "در دوره اسهال حاد با نظر پزشک یا داروساز: زیر ۶ ماه معمولاً ۱۰ میلی‌گرم و ۶ ماه تا ۵ سال ۲۰ میلی‌گرم زینک المنتال روزانه به مدت ۱۰ تا ۱۴ روز. مصرف روزمره مولتی‌ویتامین در کودک سالم ضروری نیست.",
       dosageTimingFa = "با پیمانه مدرج استاندارد؛ پرهیز از هم‌پوشانی با سایر مکمل‌ها",
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "کاهش طول و شدت اسهال حاد کودک (پروتکل WHO)، جبران کمبود روی، کمک به ترمیم پوست و مخاط و حمایت از رشد و ایمنی.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "سقف ایمنی مصرف مزمن زینک (IOM/NIH): ۰ تا ۶ ماه ۴ میلی‌گرم، ۷ تا ۱۲ ماه ۵ میلی‌گرم، ۱ تا ۳ سال ۷ میلی‌گرم و ۴ تا ۸ سال ۱۲ میلی‌گرم/روز (در اسهال حاد کوتاه‌مدت ۱۰–۱۴ روزه زیر نظر پزشک تا ۲۰ میلی‌گرم/روز).",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "مصرف هم‌زمان با قطره آهن یا کلسیم جذب هر دو را کاهش می‌دهد (۱ تا ۲ ساعت فاصله)؛ مصرف طولانی‌مدت دوز بالای زینک جذب مس را مختل می‌کند؛ با آنتی‌بیوتیک‌های کینولونی و تتراسایکلین تداخل جذب دارد (۲ تا ۴ ساعت فاصله).",
       howToUseTitleFa = "راهنمای انتخاب آگاهانه",
       howToUsePointsFa = listOf(
         "برای کودکان با رشد طبیعی و تغذیه متنوع، مصرف خودسرانه شربت‌های مولتی‌ویتامین یا اشتهاآور ضروری نیست.",
@@ -250,10 +282,17 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       pharmacistCategoryId = "supplement",
       icon = Icons.Rounded.ChildCare,
       duoArt = DuoProductArt.PROBIOTIC,
+      photoResId = R.drawable.img_supp_probiotic,
       accentRole = TopicAccentRole.SKY,
       recommendedDosageTitleFa = "مقدار مصرف مرجع (وابسته به سویه و برند)",
       recommendedDosageFa = "بسته به سویه باکتریایی روی بروشور محصول: در بسیاری از قطره‌های استاندارد شیرخواران ۵ قطره (حدود ۱۰۰ میلیون تا ۱ میلیارد CFU) یک‌بار در روز توصیه می‌شود.",
       dosageTimingFa = "یک‌بار در روز در دمای ولرم یا خنک؛ حداقل ۲ ساعت فاصله از آنتی‌بیوتیک",
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "کمک به حفظ تعادل فلور مفید روده، کاهش اسهال ویروسی یا اسهال ناشی از آنتی‌بیوتیک و کمک به آرامش گوارش شیرخوار با مشورت پزشک یا داروساز.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "سقف واحد جهانی (UL) بر حسب CFU تعریف نشده است؛ ایمن‌ترین حد، رعایت دقیق دوز روی برچسب همان سویه (معمولاً ۱۰⁸ تا ۱۰¹⁰ CFU/روز). از ترکیب چند محصول پروبیوتیک هم‌زمان پرهیز شود.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "آنتی‌بیوتیک‌های خوراکی باکتری‌های مفید زنده را غیرفعال می‌کنند (حداقل ۲ ساعت فاصله)؛ شیر یا غذای داغ پروبیوتیک را از بین می‌برد؛ داروهای ضدقارچ برای سویه‌های مخمری (مانند ساکارومایسس بولاردی) تداخل دارند و در نقص ایمنی نباید خودسرانه مصرف شود.",
       howToUseTitleFa = "نکات کلیدی مصرف و نگهداری",
       howToUsePointsFa = listOf(
         "پروبیوتیک‌ها باکتری‌های مفید زنده هستند؛ پیش از دادن، شیشه قطره را به‌آرامی تکان دهید تا سوسپانسیون یکنواخت شود.",
@@ -277,10 +316,17 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       pharmacistCategoryId = "supplement",
       icon = Icons.Rounded.Spa,
       duoArt = DuoProductArt.OMEGA3,
+      photoResId = R.drawable.img_supp_omega3,
       accentRole = TopicAccentRole.PLUM,
       recommendedDosageTitleFa = "مقدار مرجع پیشنهادی (AAP Nutrition)",
       recommendedDosageFa = "در کودکان ۲ تا ۶ سال که ماهی کم مصرف می‌کنند: حدود ۱۰۰ تا ۲۵۰ میلی‌گرم ترکیبی EPA+DHA در روز طبق برچسب فرآورده مخصوص کودک و تأیید داروساز.",
       dosageTimingFa = "همراه وعده اصلی غذا برای جذب بهتر و کاهش طعم ماهی",
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "تأمین اسیدهای چرب ضروری DHA و EPA برای حمایت از رشد مغز، تمرکز و تکامل بینایی در کودکانی که مصرف ماهی پایینی دارند.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "در کودکان بدون تجویز تخصصی، مجموع EPA+DHA نباید از حدود ۵۰۰ تا ۱۰۰۰ میلی‌گرم در روز فراتر رود (بسته به سن و وزن)؛ از دادن دوز یا کپسول بزرگسالان به کودک خودداری شود.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "داروهای رقیق‌کننده خون، ضدپلاکت‌ها (مانند آسپرین) و مصرف مداوم NSAIDها (مثل ایبوپروفن) ممکن است احتمال کبودی یا خونریزی را بیشتر کنند؛ در حساسیت به ماهی و غذاهای دریایی منع مصرف دارد.",
       howToUseTitleFa = "اصول انتخاب و مصرف ایمن",
       howToUsePointsFa = listOf(
         "بهترین منبع امگا-۳، مصرف هفتگی ماهی‌های کم‌جیوه در برنامه غذایی است؛ مکمل امگا-۳ برای کودکانی مطرح می‌شود که ماهی نمی‌خورند.",
@@ -309,6 +355,12 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       recommendedDosageTitleFa = "میزان و تواتر مصرف موضعی",
       recommendedDosageFa = "در هر نوبت تعویض پوشک، پس از شست‌وشو و خشک‌کردن کامل پوست، لایه نازک و یکنواخت از کرم محافظ فاقد عطر استفاده شود.",
       dosageTimingFa = "در هر تعویض پوشک + نوبت‌های کوتاه هواخوری روزانه",
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "ایجاد سد فیزیکی محافظ در برابر رطوبت و آنزیم‌های ادرار و مدفوع برای پیشگیری از التهاب و سوختگی ناحیه پوشک.",
+      maxDoseTitleFa = "سقف مصرف ایمن",
+      maxDoseFa = "مصرف لایه نازک در هر تعویض پوشک ایمن است؛ در پوست زخم‌شده یا مشکوک به قارچ، از پوشاندن ضخیم یا افزودن پماد کورتونی بدون نسخه پرهیز شود.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "از ترکیب هم‌زمان با پودر تالک، دستمال‌های الکلی/عطردار و پمادهای کورتونی قوی بدون تجویز پزشک روی پوست پوشک پرهیز کنید.",
       howToUseTitleFa = "گام‌های طلایی تعویض پوشک",
       howToUsePointsFa = listOf(
         "شست‌وشو را همیشه از جلو به عقب با آب ولرم انجام دهید و با حوله نخی نرم (به‌صورت ضربه‌ای، نه کشیدنی) خشک کنید.",
@@ -336,6 +388,12 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       recommendedDosageTitleFa = "مقدار و برنامه حمام ایمن",
       recommendedDosageFa = "مقدار کم شوینده سندت بدون عطر در حمام ۵ تا ۱۰ دقیقه‌ای با آب ولرم حدود ۳۷ درجه؛ برای نوزاد ۲ تا ۳ بار در هفته کافی است.",
       dosageTimingFa = "ظرف ۳ دقیقه پس از حمام، کرم مرطوب‌کننده ساده زده شود",
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "پاکسازی ملایم پوست و موی حساس نوزاد بدون تخریب سد چربی طبیعی پوست و مراقبت خشک از بند ناف.",
+      maxDoseTitleFa = "سقف و تکرار ایمن",
+      maxDoseFa = "در نوزادان ۲ تا ۳ حمام ۵ تا ۱۰ دقیقه‌ای در هفته با مقدار کم شوینده بدون سولفات کافی است؛ شست‌وشوی مکرر و داغ خشکی پوست را تشدید می‌کند.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "روی بند ناف الکل، بتادین یا پودرهای سنتی نزنید و از صابون‌های قلیایی یا شوینده‌های عطردار هم‌زمان با پوست ملتهب پرهیز کنید.",
       howToUseTitleFa = "راهنمای حمام ایمن در خانه",
       howToUsePointsFa = listOf(
         "تا پیش از افتادن کامل بند ناف، نوزاد را به‌صورت اسفنجی (Sponge Bath) تمیز کنید و بند ناف را خشک و باز نگه دارید.",
@@ -362,6 +420,12 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       recommendedDosageTitleFa = "مقدار استاندارد خمیردندان فلورایددار",
       recommendedDosageFa = "رویش اولین دندان تا ۳ سالگی: به اندازه «یک دانه برنج»؛ ۳ تا ۶ سالگی: به اندازه «یک نخود کوچک» با نظارت والدین.",
       dosageTimingFa = "روزی ۲ بار (صبح و پیش از خواب شبانه)",
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "پیشگیری از پوسیدگی زودرس دندان‌های شیری و حفظ سلامت لثه از نوزادی تا ۶ سالگی.",
+      maxDoseTitleFa = "سقف ایمن مصرف فلوراید",
+      maxDoseFa = "تجاوز نکردن از اندازه «دانه برنج» زیر ۳ سال و «یک نخود» در ۳ تا ۶ سالگی (روزی ۲ بار) برای جلوگیری از بلع اضافی فلوراید و فلوئوروزیس دندانی.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "در صورت مصرف قطره یا قرص فلوراید یا آب آشامیدنی پرفلوراید، مصرف خمیردندان باید با نظر دندانپزشک هماهنگ شود؛ خوابیدن با شیشه‌شیر با سلامت دندان تداخل جدی دارد.",
       howToUseTitleFa = "مراقبت سنی مرحله‌به‌مرحله",
       howToUsePointsFa = listOf(
         "پیش از رویش دندان: روزی یک‌بار لثه نوزاد را با گاز استریل مرطوب و تمیز به‌آرامی پاک کنید.",
@@ -388,6 +452,12 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       recommendedDosageTitleFa = "مقدار استاندارد محلول شست‌وشو",
       recommendedDosageFa = "در گرفتگی بینی شیرخوار: ۱ تا ۲ قطره سرم کلرید سدیم ۰.۹٪ (نرمال سالین) در هر سوراخ بینی و در صورت نیاز مکش بسیار ملایم.",
       dosageTimingFa = "پیش از شیر خوردن یا خواب؛ در صورت نیاز تکرار ایمن",
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "باز کردن ملایم راه تنفسی بینی پیش از شیر خوردن و پاکسازی بی‌خطر ترشحات چشم و لاله گوش.",
+      maxDoseTitleFa = "سقف ایمن مصرف",
+      maxDoseFa = "نرمال سالین ۰.۹٪ فاقد دارو است و ۱ تا ۲ قطره پیش از تغذیه یا خواب ایمن است؛ اسپری‌های ضداحتقان دارویی (مثل فنیل‌افرین/اکسی‌متازولین) در خردسالان بدون تجویز ممنوع هستند.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "از قطره‌های چشمی یا گوشی دارویی باقی‌مانده یا قطره‌های ضداحتقان بزرگسالان همراه سالین استفاده نکنید و هرگز گوش‌پاک‌کن وارد مجرای گوش نکنید.",
       howToUseTitleFa = "روش بی‌خطر پاکسازی",
       howToUsePointsFa = listOf(
         "گرفتگی بینی شیرخوار: چند قطره سرم کلرید سدیم ۰.۹٪ (نرمال سالین) پیش از شیر خوردن یا خواب و در صورت نیاز مکش بسیار ملایم با پوآر تمیز.",
@@ -414,6 +484,12 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       recommendedDosageTitleFa = "استاندارد زمانی شست‌وشو و نگهداری",
       recommendedDosageFa = "شستن دست‌ها با آب و صابون ملایم دست‌کم ۲۰ ثانیه؛ شست‌وشوی کامل شیشه‌شیر و سرشیشه بلافاصله پس از هر وعده و خشک‌کردن در هوای آزاد.",
       dosageTimingFa = "پیش از غذا، پس از بازی و پس از بازگشت به منزل",
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "قطع زنجیره انتقال ویروس‌ها و باکتری‌های گوارشی و تنفسی و پیشگیری از خراشیدگی پوست با ناخن نوزاد.",
+      maxDoseTitleFa = "حد ایمن استفاده از ضدعفونی‌کننده‌ها",
+      maxDoseFa = "شست‌وشو با آب و صابون در اولویت است؛ محلول‌های الکلی فقط در نبود آب، با مقدار کم و نظارت مستقیم بزرگسال استفاده شود و هرگز در دسترس بلع کودک قرار نگیرد.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "به‌کارگیری هم‌زمان مواد سفیدکننده یا شوینده‌های قوی برای ظروف شیرخوار بدون آبکشی کامل یا استفاده از ژل الکلی پیش از مکیدن انگشت توسط نوزاد خطرناک است.",
       howToUseTitleFa = "عادت‌های ایمن و ساده روزمره",
       howToUsePointsFa = listOf(
         "ناخن‌های نوزاد را هنگام خواب و با ناخن‌گیر یا سوهان نرم مخصوص کودک به شکل صاف و بدون لبه‌های تیز کوتاه کنید.",
@@ -515,6 +591,7 @@ fun SupplementsHygieneRecommendedCard(
             val haystack =
               PersianNormalizer.normalize(
                 "${product.titleFa} ${product.subtitleFa} ${product.categoryTagFa} ${product.ageHintFa} " +
+                  "${product.indicationFa} ${product.maxDoseFa} ${product.commonInteractionsFa} " +
                   "${product.howToUsePointsFa.joinToString(" ")} ${product.cautionPointsFa.joinToString(" ")}",
               )
             haystack.contains(normQuery)
@@ -579,7 +656,7 @@ fun SupplementsHygieneRecommendedCard(
             )
           }
           Text(
-            text = "راهنمای سنی، روش مصرف ایمن و نکات احتیاطی",
+            text = "کاربرد، سقف مجاز روزانه، تداخل رایج و روش مصرف ایمن",
             style = MaterialTheme.typography.labelSmall,
             color = palette.muted,
             maxLines = 1,
@@ -828,11 +905,26 @@ fun SupplementsHygieneRecommendedCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
               ) {
-                SupplementsHygieneDuoIcon(
-                  art = product.duoArt,
-                  size = 42.dp,
-                  contentDescription = product.titleFa,
-                )
+                if (product.photoResId != null) {
+                  Surface(
+                    shape = RoundedCornerShape(13.dp),
+                    border = BorderStroke(1.dp, palette.divider),
+                    modifier = Modifier.size(46.dp).testTag("recommended_product_photo_${product.id}"),
+                  ) {
+                    Image(
+                      painter = painterResource(id = product.photoResId),
+                      contentDescription = product.titleFa,
+                      contentScale = ContentScale.Crop,
+                      modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(13.dp)),
+                    )
+                  }
+                } else {
+                  SupplementsHygieneDuoIcon(
+                    art = product.duoArt,
+                    size = 46.dp,
+                    contentDescription = product.titleFa,
+                  )
+                }
 
                 Column(
                   modifier = Modifier.weight(1f),
@@ -1104,6 +1196,25 @@ fun SupplementsHygieneRecommendedCard(
             }
           }
 
+          if (product.photoResId != null) {
+            Surface(
+              shape = RoundedCornerShape(18.dp),
+              border = BorderStroke(1.dp, accentColor.copy(alpha = 0.28f)),
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .height(164.dp)
+                  .testTag("recommended_sheet_photo_${product.id}"),
+            ) {
+              Image(
+                painter = painterResource(id = product.photoResId),
+                contentDescription = product.titleFa,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)),
+              )
+            }
+          }
+
           Text(
             text = product.subtitleFa,
             style = MaterialTheme.typography.bodyMedium,
@@ -1111,7 +1222,43 @@ fun SupplementsHygieneRecommendedCard(
             color = palette.ink,
           )
 
-          // Recommended Dosage / Reference Intake Card
+          // Primary Clinical Use / Indication Card
+          Surface(
+            color = palette.pillBg,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, palette.divider),
+            modifier = Modifier.fillMaxWidth().testTag("recommended_sheet_use_card"),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Rounded.HealthAndSafety,
+                  contentDescription = null,
+                  tint = palette.forest,
+                  modifier = Modifier.size(18.dp),
+                )
+                Text(
+                  text = product.indicationTitleFa,
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = palette.forest,
+                )
+              }
+              Text(
+                text = product.indicationFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.ink,
+              )
+            }
+          }
+
+          // Recommended Dosage & Maximum Safe Daily Limit Card
           Surface(
             color = accentColor.copy(alpha = if (isDark) 0.14f else 0.08f),
             shape = RoundedCornerShape(16.dp),
@@ -1146,6 +1293,40 @@ fun SupplementsHygieneRecommendedCard(
                 color = palette.ink,
               )
               Surface(
+                color = palette.surface.copy(alpha = 0.9f),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, ManoTheme.colors.coral.border),
+                modifier = Modifier.fillMaxWidth().testTag("recommended_sheet_max_dose_card"),
+              ) {
+                Column(
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                  verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.Rounded.WarningAmber,
+                      contentDescription = null,
+                      tint = ManoTheme.colors.coral.accent,
+                      modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                      text = product.maxDoseTitleFa,
+                      style = MaterialTheme.typography.labelMedium,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = ManoTheme.colors.coral.accent,
+                    )
+                  }
+                  Text(
+                    text = product.maxDoseFa,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.ink,
+                  )
+                }
+              }
+              Surface(
                 color = palette.surface.copy(alpha = 0.85f),
                 shape = RoundedCornerShape(10.dp),
                 border = BorderStroke(0.75.dp, palette.divider),
@@ -1158,6 +1339,42 @@ fun SupplementsHygieneRecommendedCard(
                   modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                 )
               }
+            }
+          }
+
+          // Common Drug & Food Interactions Card
+          Surface(
+            color = ManoTheme.colors.gold.container,
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, ManoTheme.colors.gold.border),
+            modifier = Modifier.fillMaxWidth().testTag("recommended_sheet_interactions_card"),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(5.dp),
+            ) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Rounded.SwapHoriz,
+                  contentDescription = null,
+                  tint = ManoTheme.colors.gold.accent,
+                  modifier = Modifier.size(18.dp),
+                )
+                Text(
+                  text = product.commonInteractionsTitleFa,
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = ManoTheme.colors.gold.accentInk,
+                )
+              }
+              Text(
+                text = product.commonInteractionsFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.ink,
+              )
             }
           }
 

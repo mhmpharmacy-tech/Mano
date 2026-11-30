@@ -78,14 +78,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isNavActive = (name: AppRoute['name']) => route.name === name;
 
   const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 text-sm font-semibold transition-colors underline-offset-8 ${
+    `whitespace-nowrap shrink-0 rounded-[12px] px-2.5 py-1.5 text-sm font-semibold transition-colors ${
       active
-        ? 'text-[#105B48] underline decoration-2 dark:text-[#00D7C7]'
-        : 'text-[#546963] hover:text-[#122823] hover:underline dark:text-[#9EB3C4] dark:hover:text-[#EDF4F7]'
+        ? 'bg-[#DCE8DF] text-[#426B59] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
+        : 'text-[#52675D] hover:bg-[#EDF4EF] hover:text-[#243D35] dark:text-[#B2C2BC] dark:hover:bg-[#1F3436]/70 dark:hover:text-[#F8F7F2]'
     }`;
 
   return (
-    <div className="min-h-screen bg-[#FFFBF6] text-[#122823] dark:bg-[#0B1220] dark:text-[#EDF4F7]">
+    <div className="min-h-screen bg-transparent text-[#243D35] dark:text-[#F8F7F2]">
       <a
         href="#mano-main-content"
         data-testid="skip-to-main-link"
@@ -93,24 +93,30 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           event.preventDefault();
           document.getElementById('mano-main-content')?.focus();
         }}
-        className="sr-only right-4 top-3 z-[60] rounded-xl bg-[#105B48] text-sm font-bold text-white focus:not-sr-only focus:fixed focus:px-4 focus:py-3 dark:bg-[#00D7C7] dark:text-[#0B1220]"
+        className="sr-only right-4 top-3 z-[60] rounded-[14px] bg-[#426B59] text-sm font-bold text-white focus:not-sr-only focus:fixed focus:px-4 focus:py-3 dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
       >
         رفتن به محتوای اصلی
       </a>
       {/* Strict 3-Zone Top Header Bar */}
-      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[#DCE7E1] bg-[#FFFBF6]/92 backdrop-blur-md dark:border-[#23344D] dark:bg-[#0B1220]/92">
+      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[#E3DFD3] bg-[#F8F7F2]/92 backdrop-blur-md dark:border-[#2A4244] dark:bg-[#0F1B1C]/92">
         <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          {/* Zone 1: Single-line Brand Title */}
+          {/* Zone 1: Single-line Brand Title with synchronized crest mark */}
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="font-display-fa whitespace-nowrap shrink-0 text-xl tracking-tight text-[#105B48] dark:text-[#00D7C7]"
+            className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-[14px] py-1 text-[#426B59] dark:text-[#A7E1DF]"
           >
-            مانو کید
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-[#426B59]/20 bg-[#DCE8DF] text-xs font-black text-[#426B59] dark:border-[#A7E1DF]/25 dark:bg-[#1F3436] dark:text-[#A7E1DF]"
+            >
+              م
+            </span>
+            <span className="font-display-fa text-xl tracking-tight">مانو کید</span>
           </button>
 
           {/* Zone 2: 5 concise single-line text nav links (Desktop) */}
-          <nav aria-label="ناوبری اصلی" className="hidden flex-wrap items-center justify-center gap-x-4 gap-y-2 md:flex">
+          <nav aria-label="ناوبری اصلی" className="hidden flex-wrap items-center justify-center gap-x-2 gap-y-2 md:flex">
             <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
               خانه
             </button>
@@ -137,7 +143,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-[14px] bg-[#426B59] px-4 text-xs font-bold text-white shadow-sm hover:bg-[#335547] dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
             >
               <LayoutGrid className="h-4 w-4" />
               <span>ابزارها و پرونده</span>
@@ -146,7 +152,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </div>
       </header>
 
-      <div className="border-b border-[#DCE7E1] bg-[#FDF4E4] px-4 py-2 text-center text-[11px] leading-5 text-[#122823] dark:border-[#23344D] dark:bg-[#312617] dark:text-[#EDF4F7]" role="note">
+      <div className="border-b border-[#E3DFD3] bg-[#FDF5E6] px-4 py-2 text-center text-[11px] leading-5 text-[#243D35] dark:border-[#2A4244] dark:bg-[#332917] dark:text-[#F8F7F2]" role="note">
         <p>پیش‌نمایش آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود.</p>
         <details className="mx-auto max-w-3xl">
           <summary className="cursor-pointer font-semibold underline underline-offset-4">درباره این پیش‌نمایش</summary>
@@ -154,7 +160,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </details>
       </div>
       {persistenceIssue ? (
-        <div role="alert" className="border-b border-[#E7B5BC] bg-[#FDF0F1] px-4 py-3 text-center text-xs leading-6 text-[#B32334]">
+        <div role="alert" className="border-b border-[#EABAC0] bg-[#FDECEE] px-4 py-3 text-center text-xs leading-6 text-[#B93838]">
           {persistenceIssue}
         </div>
       ) : null}
@@ -162,13 +168,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Main Content Container */}
       <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-24 pt-5 outline-none sm:px-6 md:pb-12">{children}</main>
 
-      {/* Mobile Bottom Tab Bar (5 tabs, compact 56px height) */}
+      {/* Mobile Bottom Tab Bar (5 tabs, rounded 22px dock matching Android bottom bar) */}
       <nav
         ref={mobileNavRef}
         aria-label="ناوبری موبایل"
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#DCE7E1] bg-[#FFFFFF]/95 backdrop-blur-md dark:border-[#23344D] dark:bg-[#111C2E]/95 md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[22px] border-t border-[#E3DFD3] bg-[#FFFFFF]/95 px-1.5 shadow-[0_-4px_20px_rgba(36,61,53,0.06)] backdrop-blur-md dark:border-[#2A4244] dark:bg-[#172728]/95 dark:shadow-[0_-4px_20px_rgba(0,0,0,0.32)] md:hidden"
       >
-        <div className="grid h-14 grid-cols-5">
+        <div className="grid h-14 grid-cols-5 gap-1 py-1">
           {[
             { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), Icon: Home },
             { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), Icon: Stethoscope },
@@ -180,13 +186,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               type="button"
               onClick={() => navigate(tab.route)}
               aria-current={tab.active ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-[10px] font-bold transition-colors ${
                 tab.active
-                  ? 'text-[#105B48] dark:text-[#00D7C7]'
-                  : 'text-[#546963] dark:text-[#9EB3C4]'
+                  ? 'bg-[#DCE8DF] text-[#426B59] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
+                  : 'text-[#52675D] dark:text-[#B2C2BC]'
               }`}
             >
-              <tab.Icon className="h-5 w-5" />
+              <tab.Icon className="h-[18px] w-[18px]" />
               <span>{tab.label}</span>
             </button>
           ))}
@@ -196,9 +202,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             aria-haspopup="dialog"
             aria-expanded={Boolean(hubVisible)}
             aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-            className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#546963] dark:text-[#9EB3C4]"
+            className="flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-[10px] font-bold text-[#52675D] dark:text-[#B2C2BC]"
           >
-            <LayoutGrid className="h-5 w-5" />
+            <LayoutGrid className="h-[18px] w-[18px]" />
             <span>همه</span>
           </button>
         </div>
@@ -212,27 +218,27 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           describedBy="mano-tools-description"
           onClose={() => setHubOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[#0B1220]/70 backdrop-blur-sm"
-          panelClassName="flex h-full w-full max-w-md flex-col border-r border-[#DCE7E1] bg-[#FFFFFF] outline-none dark:border-[#23344D] dark:bg-[#111C2E]"
+          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[#0F1B1C]/70 backdrop-blur-sm"
+          panelClassName="flex h-full w-full max-w-md flex-col border-r border-[#E3DFD3] bg-[#FFFFFF] outline-none dark:border-[#2A4244] dark:bg-[#172728]"
         >
-            <div className="flex items-center justify-between border-b border-[#DCE7E1] px-5 py-4 dark:border-[#23344D]">
+            <div className="flex items-center justify-between border-b border-[#E3DFD3] px-5 py-4 dark:border-[#2A4244]">
               <div>
-                <h2 className="text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+                <h2 className="text-base font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
                   ابزارها و پرونده
                 </h2>
-                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
+                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
               </div>
               <button
                 type="button"
                 onClick={() => setHubOpen(false)}
                 aria-label="بستن منو"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#546963] hover:bg-[#F5F9F6] dark:hover:bg-[#16243B]"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[14px] text-[#52675D] hover:bg-[#EDF4EF] dark:hover:bg-[#1F3436]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex items-center gap-2 border-b border-[#DCE7E1] px-5 py-3 dark:border-[#23344D]">
+            <div className="flex items-center gap-2 border-b border-[#E3DFD3] px-5 py-3 dark:border-[#2A4244]">
               <button
                 type="button"
                 onClick={() => {
@@ -240,9 +246,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   setSearchOpen(true);
                 }}
                 data-testid="drawer-search-btn"
-                className="flex min-h-[44px] flex-1 items-center gap-2 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-xs font-bold text-[#122823] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
+                className="flex min-h-[48px] flex-1 items-center gap-2 rounded-[14px] border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-xs font-bold text-[#243D35] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#F8F7F2]"
               >
-                <Search className="h-4 w-4 text-[#105B48] dark:text-[#00D7C7]" />
+                <Search className="h-4 w-4 text-[#426B59] dark:text-[#A7E1DF]" />
                 <span>جست‌وجوی مطالب</span>
               </button>
 
@@ -251,9 +257,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 onClick={toggleTheme}
                 data-testid="theme-toggle-btn"
                 aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3.5 text-xs font-bold text-[#122823] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[14px] border border-[#E3DFD3] bg-[#EDF4EF] px-3.5 text-xs font-bold text-[#243D35] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#F8F7F2]"
               >
-                {theme === 'dark' ? <Sun className="h-4 w-4 text-[#F0B85C]" /> : <Moon className="h-4 w-4 text-[#105B48]" />}
+                {theme === 'dark' ? <Sun className="h-4 w-4 text-[#E0C997]" /> : <Moon className="h-4 w-4 text-[#426B59]" />}
                 <span>{theme === 'dark' ? 'حالت روشن' : 'حالت تیره'}</span>
               </button>
             </div>
@@ -261,7 +267,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
               {FEATURE_GROUPS.map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>
-                  <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[#546963] dark:text-[#9EB3C4]">{group.titleFa}</h3>
+                  <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[#52675D] dark:text-[#B2C2BC]">{group.titleFa}</h3>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {group.featureIds.map((id) => {
                     const dest = FEATURES[id];
@@ -276,12 +282,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                       setHubOpen(false);
                       navigate(dest.route);
                     }}
-                    className="flex items-start gap-2.5 rounded-2xl border border-[#DCE7E1] bg-[#FAF7F0]/40 p-3 text-right hover:border-[#105B48] hover:bg-[#E9F5EB]/50 dark:border-[#23344D] dark:bg-[#16243B]/60 dark:hover:border-[#00D7C7]"
+                    className="flex items-start gap-2.5 rounded-[18px] border border-[#E3DFD3] bg-[#F8F7F2]/60 p-3 text-right hover:border-[#426B59] hover:bg-[#DCE8DF]/50 dark:border-[#2A4244] dark:bg-[#1F3436]/60 dark:hover:border-[#A7E1DF]"
                   >
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#DCE8DF]/75 text-[#426B59] dark:bg-[#172728] dark:text-[#A7E1DF]">
+                      <Icon className="h-4 w-4" />
+                    </span>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">{dest.labelFa}</div>
-                      <div className="mt-0.5 text-[11px] leading-5 text-[#546963] dark:text-[#9EB3C4]">{dest.descriptionFa}</div>
+                      <div className="text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">{dest.labelFa}</div>
+                      <div className="mt-0.5 text-[11px] leading-5 text-[#52675D] dark:text-[#B2C2BC]">{dest.descriptionFa}</div>
                     </div>
                   </button>
                     );
@@ -307,10 +315,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             key={t.id}
             className={`pointer-events-auto max-w-md rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-lg ${
               t.tone === 'danger'
-                ? 'border-[#E7B5BC] bg-[#FDF0F1] text-[#B32334] dark:border-[#6A2C3B] dark:bg-[#2F161E] dark:text-[#FF8594]'
+                ? 'border-[#EABAC0] bg-[#FDECEE] text-[#B93838] dark:border-[#72443B] dark:bg-[#4A1D22] dark:text-[#F28B95]'
                 : t.tone === 'success'
-                  ? 'border-[#B6DFC1] bg-[#EBF7EE] text-[#105B48] dark:border-[#21594B] dark:bg-[#102B25] dark:text-[#35E0C9]'
-                  : 'border-[#DCE7E1] bg-white text-[#122823] dark:border-[#23344D] dark:bg-[#111C2E] dark:text-[#EDF4F7]'
+                  ? 'border-[#BEDAC9] bg-[#EDF4EF] text-[#426B59] dark:border-[#366852] dark:bg-[#1C382B] dark:text-[#84C4A8]'
+                  : 'border-[#E3DFD3] bg-white text-[#243D35] dark:border-[#2A4244] dark:bg-[#172728] dark:text-[#F8F7F2]'
             }`}
           >
             {t.text}

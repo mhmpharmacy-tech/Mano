@@ -230,6 +230,58 @@ summary:focus-visible {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --mano-bg: #0F1B1C;
+    --mano-surface: #172728;
+    --mano-soft-sage: #1F3436;
+    --mano-sage-wash: #1F3436;
+    --mano-primary: #A7E1DF;
+    --mano-primary-hover: #8FD5D3;
+    --mano-ink: #F8F7F2;
+    --mano-muted: #B2C2BC;
+    --mano-soft-lavender: #2B2742;
+    --mano-lavender-ink: #C9BEDE;
+    --mano-intelligent-cyan: #1F3436;
+    --mano-border: #2A4244;
+    --mano-sky-surface: #1A3142;
+
+    --mano-success: #84C4A8;
+    --mano-success-bg: #1C382B;
+    --mano-caution: #E0C997;
+    --mano-caution-ink: #F4DFB8;
+    --mano-caution-bg: #332917;
+    --mano-danger: #F28B95;
+    --mano-danger-bg: #4A1D22;
+    --mano-info: #7CC6EE;
+    --mano-info-ink: #D8EEFA;
+    --mano-info-bg: #1A3142;
+    --mano-focus-ring: 3px solid #A7E1DF;
+  }
+
+  .mano-btn,
+  button,
+  a.mano-btn {
+    color: #0F1B1C;
+  }
+
+  .mano-btn--secondary,
+  button.secondary,
+  a.mano-btn--secondary {
+    background: var(--mano-soft-sage);
+    border-color: var(--mano-border);
+    color: var(--mano-ink);
+  }
+
+  .mano-btn--outlined,
+  a.mano-btn--outlined {
+    background: var(--mano-surface);
+    border-color: var(--mano-border);
+    color: var(--mano-primary);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

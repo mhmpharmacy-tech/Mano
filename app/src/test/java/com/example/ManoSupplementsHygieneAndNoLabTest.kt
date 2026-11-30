@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -98,10 +99,17 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("tab_supplements").assertIsDisplayed()
     composeTestRule.onNodeWithTag("tab_hygiene").assertIsDisplayed()
 
-    // Supplements tab shows Vitamin A+D and Iron guides
+    // Supplements tab shows Vitamin A+D and Iron guides with their photos
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
       .performScrollToNode(hasTestTag("guide_card_supp_vit_ad_d3"))
     composeTestRule.onNodeWithTag("guide_card_supp_vit_ad_d3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_supp_vit_ad_d3", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_supp_iron", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("guide_card_supp_omega3"))
+    composeTestRule.onNodeWithTag("guide_card_photo_supp_zinc_multi", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_supp_probiotic", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_supp_omega3", useUnmergedTree = true).assertIsDisplayed()
 
     // Switch to Hygiene tab
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
@@ -132,15 +140,21 @@ class ManoSupplementsHygieneAndNoLabTest {
       .performScrollToNode(hasTestTag("supplements_open_skin_btn"))
     composeTestRule.onNodeWithTag("supplements_open_skin_btn").performClick()
     composeTestRule.onNodeWithTag("supplements_open_nutrition_btn").performClick()
-    // Internal Commonly Used Child Supplements section is displayed with "اطلاعات بیشتر" buttons
+    // Internal Commonly Used Child Supplements section is displayed with photos and "اطلاعات بیشتر" buttons
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
       .performScrollToNode(hasTestTag("popular_supplements_section"))
     composeTestRule.onNodeWithTag("popular_supplements_section").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("popular_supplement_photo_supp_vit_ad_d3"))
+    composeTestRule.onNodeWithTag("popular_supplement_photo_supp_vit_ad_d3").assertIsDisplayed()
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
       .performScrollToNode(hasTestTag("popular_supplement_more_btn_supp_iron"))
     composeTestRule.onNodeWithTag("popular_supplement_more_btn_supp_iron").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("supplement_guide_detail_sheet").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplement_guide_sheet_photo_supp_iron").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplement_guide_sheet_max_dose_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplement_guide_sheet_interactions_card").performScrollTo().assertIsDisplayed()
     // Dismiss detail sheet via back / pharmacist button check skipped; close isn't needed if verified at end, or verify navigation first:
     assertEquals("otc", askedCategory)
     assertTrue(openedSkin)
@@ -256,13 +270,23 @@ class ManoSupplementsHygieneAndNoLabTest {
       }
     }
 
+    composeTestRule.onNodeWithTag("recommended_product_photo_rec_vit_d3", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_photo_rec_iron_drops", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_photo_rec_zinc_multi", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_photo_rec_probiotic", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_photo_rec_omega3", useUnmergedTree = true).assertIsDisplayed()
+
     composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_vit_d3").assertIsDisplayed()
     composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_vit_d3").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("recommended_product_sheet").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_sheet_dosage_card").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_sheet_safety_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_photo_rec_vit_d3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_use_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_dosage_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_max_dose_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_interactions_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_safety_card").performScrollTo().assertIsDisplayed()
 
     val closeBtn = composeTestRule.onNodeWithTag("recommended_sheet_close_btn")
     closeBtn.assertIsDisplayed()

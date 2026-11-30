@@ -12,17 +12,17 @@ export const SkinScreen: React.FC = () => {
     <div className="space-y-6" data-testid="skin-screen">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+          <h1 className="text-xl font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
             مراقبت پوست کودک و پیشگیری از سوختگی پوشک
           </h1>
-          <p className="mt-1 text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <p className="mt-1 text-xs text-[#52675D] dark:text-[#B2C2BC]">
             انتخاب صحیح محافظ زینک اکساید، پرهیز از کورتون خودسرانه زیر پوشک و بررسی علائم عفونت پوستی
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -30,13 +30,13 @@ export const SkinScreen: React.FC = () => {
       </div>
 
       {/* Hero Care Card */}
-      <section className="grid grid-cols-1 items-center gap-5 rounded-3xl border border-[#DCE7E1] bg-white p-5 dark:border-[#23344D] dark:bg-[#111C2E] md:grid-cols-3">
+      <section className="grid grid-cols-1 items-center gap-5 rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728] md:grid-cols-3">
         <div className="md:col-span-2 space-y-3">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-[#105B48] dark:text-[#00D7C7]">
+          <h2 className="flex items-center gap-2 text-base font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
             <Baby className="h-5 w-5" />
             <span>چهار اصل طلایی مراقبت از سد محافظتی پوست نوزاد</span>
           </h2>
-          <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[#122823] dark:text-[#EDF4F7]">
+          <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[#243D35] dark:text-[#F8F7F2]">
             <li>تعویض منظم پوشک و شست‌وشوی ملایم با آب ولرم و خشک کردن ضربه‌ای با حوله نخی نرم.</li>
             <li>هواخوری کوتاه‌مدت پوست بین تعویض‌ها و پرهیز از دستمال مرطوب عطردار یا الکلی روی پوست ملتهب.</li>
             <li>استفاده از لایه محافظ زینک اکساید بدون عطر یا پترولاتوم خالص در هر تعویض پوشک.</li>
@@ -46,7 +46,7 @@ export const SkinScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'diaper_rash' })}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#426B59] px-4 text-xs font-bold text-white dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
             >
               <Stethoscope className="h-4 w-4" />
               <span>بررسی علائم سوختگی پوشک</span>
@@ -54,9 +54,9 @@ export const SkinScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate({ name: 'medicine-detail', slug: 'topical-zinc-vs-steroid-cream' })}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-4 text-xs font-bold dark:border-[#23344D]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-4 text-xs font-bold dark:border-[#2A4244]"
             >
-              <Pill className="h-4 w-4 text-[#105B48] dark:text-[#00D7C7]" />
+              <Pill className="h-4 w-4 text-[#426B59] dark:text-[#A7E1DF]" />
               <span>تفاوت زینک اکساید و پماد کورتونی</span>
             </button>
           </div>
@@ -66,7 +66,7 @@ export const SkinScreen: React.FC = () => {
           <img
             src="/assets/images/ic_brand_skin.png"
             alt="مراقبت پوست و ناحیه پوشک کودک"
-            className="h-44 w-44 rounded-3xl border border-[#DCE7E1] bg-[#F5F9F6] object-contain p-4 dark:border-[#23344D] dark:bg-[#16243B]"
+            className="h-44 w-44 rounded-[18px] border border-[#E3DFD3] bg-[#EDF4EF] object-contain p-4 dark:border-[#2A4244] dark:bg-[#1F3436]"
           />
         </div>
       </section>
@@ -105,14 +105,14 @@ export const SkinScreen: React.FC = () => {
                 ? navigate({ name: 'topic-detail', slug: card.articleSlug })
                 : navigate({ name: 'medicine-detail', slug: card.slug })
             }
-            className="rounded-3xl border border-[#DCE7E1] bg-white p-4 text-right transition-colors hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#111C2E] dark:hover:border-[#00D7C7]"
+            className="rounded-[18px] border border-[#E3DFD3] bg-white p-4 text-right transition-colors hover:border-[#426B59] dark:border-[#2A4244] dark:bg-[#172728] dark:hover:border-[#A7E1DF]"
           >
-            <div className="flex items-center gap-2 text-xs font-bold text-[#105B48] dark:text-[#00D7C7]">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#426B59] dark:text-[#A7E1DF]">
               <ShieldCheck className="h-4 w-4" />
               <span>راهنمای تخصصی</span>
             </div>
-            <h3 className="mt-1.5 text-sm font-extrabold text-[#122823] dark:text-[#EDF4F7]">{card.title}</h3>
-            <p className="mt-1 text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">{card.desc}</p>
+            <h3 className="mt-1.5 text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">{card.title}</h3>
+            <p className="mt-1 text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">{card.desc}</p>
           </button>
         ))}
       </section>

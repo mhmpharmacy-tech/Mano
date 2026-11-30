@@ -170,17 +170,17 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
     <div className="space-y-6" data-testid="symptom-navigator-screen">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+          <h1 className="text-xl font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
             راهنمای بررسی علائم و نشانه‌های خطر کودک
           </h1>
-          <p className="mt-1 text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <p className="mt-1 text-xs text-[#52675D] dark:text-[#B2C2BC]">
             غربالگری علائم فوری پیش از هر توصیه مراقبت خانگی · ابزار تشخیصی نیست
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>بازگشت به خانه</span>
@@ -193,8 +193,8 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] font-bold underline">اصلاح سن در پرونده کودک</button>
         </SeverityAlert>
       ) : null}
-      <section className="rounded-3xl border border-[#DCE7E1] bg-white p-5 dark:border-[#23344D] dark:bg-[#111C2E]">
-        <h2 className="mb-3 text-sm font-extrabold text-[#105B48] dark:text-[#00D7C7]">
+      <section className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728]">
+        <h2 className="mb-3 text-sm font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
           ۱. علامت اصلی کودک را انتخاب کنید
         </h2>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -212,14 +212,14 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 }}
                 className={`flex items-start gap-3 rounded-2xl border p-3.5 text-right transition-colors ${
                   active
-                    ? 'border-[#105B48] bg-[#E9F5EB] dark:border-[#00D7C7] dark:bg-[#0F333A]'
-                    : 'border-[#DCE7E1] bg-[#FAF7F0]/50 hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B]'
+                    ? 'border-[#426B59] bg-[#DCE8DF] dark:border-[#A7E1DF] dark:bg-[#1F3436]'
+                    : 'border-[#E3DFD3] bg-[#F8F7F2]/50 hover:border-[#426B59] dark:border-[#2A4244] dark:bg-[#1F3436]'
                 }`}
               >
-                <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
+                <Stethoscope className="mt-0.5 h-5 w-5 shrink-0 text-[#426B59] dark:text-[#A7E1DF]" />
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[#122823] dark:text-[#EDF4F7]">{f.titleFa}</div>
-                  <div className="mt-0.5 line-clamp-2 text-xs text-[#546963] dark:text-[#9EB3C4]">
+                  <div className="text-sm font-bold text-[#243D35] dark:text-[#F8F7F2]">{f.titleFa}</div>
+                  <div className="mt-0.5 line-clamp-2 text-xs text-[#52675D] dark:text-[#B2C2BC]">
                     {f.shortDescFa}
                   </div>
                 </div>
@@ -231,13 +231,13 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
 
       {/* Step 2: Child Age Band, Temperature & Red Flags */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="space-y-4 rounded-3xl border border-[#DCE7E1] bg-white p-5 lg:col-span-6 dark:border-[#23344D] dark:bg-[#111C2E]">
-          <h2 className="text-sm font-extrabold text-[#105B48] dark:text-[#00D7C7]">
+        <div className="space-y-4 rounded-[18px] border border-[#E3DFD3] bg-white p-5 lg:col-span-6 dark:border-[#2A4244] dark:bg-[#172728]">
+          <h2 className="text-sm font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
             ۲. سن کودک و بررسی نشانه‌های خطر
           </h2>
 
           <div>
-            <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">بازه سنی کودک</label>
+            <label className="block text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">بازه سنی کودک</label>
             <div className="mt-2 flex flex-wrap gap-2">
               {AGE_BANDS.map((b) => (
                 <button
@@ -252,15 +252,15 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   }}
                   className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold ${
                     ageBand === b.id
-                      ? 'border-[#105B48] bg-[#E9F5EB] text-[#105B48] dark:border-[#00D7C7] dark:bg-[#0F333A] dark:text-[#00D7C7]'
-                      : 'border-[#DCE7E1] bg-[#F5F9F6] text-[#546963] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#9EB3C4]'
+                      ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
+                      : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#B2C2BC]'
                   }`}
                 >
                   {b.labelFa}
                 </button>
               ))}
             </div>
-            <p data-testid="triage-age-status" className="mt-2 text-xs text-[#546963] dark:text-[#9EB3C4]">
+            <p data-testid="triage-age-status" className="mt-2 text-xs text-[#52675D] dark:text-[#B2C2BC]">
               {profileAgeMonths !== null
                 ? `سن واقعی ثبت‌شده در پرونده (${profileAgeMonths} ماه) برای ارزیابی استفاده می‌شود.`
                 : ageBand === null
@@ -268,7 +268,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   : 'بازه سنی انتخاب‌شده برای این ارزیابی استفاده می‌شود.'}
             </p>
             {profileAgeMonths !== null ? (
-              <button type="button" onClick={() => navigate({ name: 'my-child' })} className="mt-2 min-h-[40px] text-xs font-bold text-[#105B48] dark:text-[#00D7C7]">
+              <button type="button" onClick={() => navigate({ name: 'my-child' })} className="mt-2 min-h-[40px] text-xs font-bold text-[#426B59] dark:text-[#A7E1DF]">
                 اصلاح سن در پرونده کودک
               </button>
             ) : null}
@@ -291,7 +291,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     setTempText(e.target.value);
                   }}
                   placeholder="مثلاً 38.3"
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm tabular-nums dark:border-[#23344D] dark:bg-[#16243B]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm tabular-nums dark:border-[#2A4244] dark:bg-[#1F3436]"
                 />
               </div>
             ) : null}
@@ -311,29 +311,29 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   setDurationHoursText(e.target.value);
                 }}
                 placeholder="مثلاً 12"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm tabular-nums dark:border-[#23344D] dark:bg-[#16243B]"
+                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm tabular-nums dark:border-[#2A4244] dark:bg-[#1F3436]"
               />
             </div>
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-[#DCE7E1] dark:border-[#23344D]">
-            <div className="text-xs font-bold text-[#B32334] dark:text-[#FF8594]">
+          <div className="space-y-2 pt-2 border-t border-[#E3DFD3] dark:border-[#2A4244]">
+            <div className="text-xs font-bold text-[#B93838] dark:text-[#F28B95]">
               آیا هیچ‌یک از این نشانه‌ها وجود دارد؟ (در صورت مشاهده تیک بزنید)
             </div>
             {flow.redFlags.map((rf) => (
               <label
                 key={rf.id}
-                className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[#DCE7E1] bg-[#FAF7F0]/50 p-3 text-xs leading-5 dark:border-[#23344D] dark:bg-[#16243B]"
+                className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[#E3DFD3] bg-[#F8F7F2]/50 p-3 text-xs leading-5 dark:border-[#2A4244] dark:bg-[#1F3436]"
               >
                 <input
                   type="checkbox"
                   checked={checkedFlags.has(rf.id)}
                   onChange={() => toggleFlag(rf.id)}
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-[#C42B3C]"
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-[#B93838]"
                 />
                 <div>
-                  <div className="font-bold text-[#122823] dark:text-[#EDF4F7]">{rf.labelFa}</div>
-                  <div className="text-[#546963] dark:text-[#9EB3C4]">{rf.detailFa}</div>
+                  <div className="font-bold text-[#243D35] dark:text-[#F8F7F2]">{rf.labelFa}</div>
+                  <div className="text-[#52675D] dark:text-[#B2C2BC]">{rf.detailFa}</div>
                 </div>
               </label>
             ))}
@@ -360,7 +360,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 <div className="flex flex-wrap gap-2 pt-2">
                   <a
                     href="tel:115"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#B32334] px-4 text-xs font-bold text-white"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#B93838] px-4 text-xs font-bold text-white"
                   >
                     <PhoneCall className="h-4 w-4" />
                     <span>تماس فوری با اورژانس ۱۱۵</span>
@@ -370,18 +370,18 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
             </SeverityAlert>
 
             {evaluation.canShowSelfCare ? (
-              <section className="rounded-3xl border border-[#DCE7E1] bg-white p-5 space-y-3 dark:border-[#23344D] dark:bg-[#111C2E]">
-                <h3 className="text-sm font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+              <section className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-3 dark:border-[#2A4244] dark:bg-[#172728]">
+                <h3 className="text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
                   موارد نیازمند مراجعه و پیگیری پزشکی
                 </h3>
-                <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#546963] dark:text-[#9EB3C4]">
+                <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#52675D] dark:text-[#B2C2BC]">
                   {evaluation.escalationCriteriaFa.map((c, idx) => (
                     <li key={idx}>{c}</li>
                   ))}
                 </ul>
 
                 {flow.avoidActionsFa.length > 0 ? (
-                  <div className="rounded-2xl bg-[#FDF4E4] p-3 text-xs leading-6 text-[#4B3410] dark:bg-[#2B2112] dark:text-[#FCE7C0]">
+                  <div className="rounded-2xl bg-[#FDF5E6] p-3 text-xs leading-6 text-[#6A4008] dark:bg-[#332917] dark:text-[#F4DFB8]">
                     <div className="font-bold flex items-center gap-1.5">
                       <AlertOctagon className="h-4 w-4" />
                       <span>موارد پرهیز:</span>
@@ -399,7 +399,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     <button
                       type="button"
                       onClick={() => navigate({ name: 'fever-dose' })}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white dark:bg-[#00D7C7] dark:text-[#0B1220]"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#426B59] px-4 text-xs font-bold text-white dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
                     >
                       <Calculator className="h-4 w-4" />
                       <span>محاسبه دوز ایمن تب‌بر</span>
@@ -409,7 +409,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   <button
                     type="button"
                     onClick={() => navigate({ name: 'topic-detail', slug: flow.relatedArticleSlug })}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-4 text-xs font-bold dark:border-[#23344D]"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-4 text-xs font-bold dark:border-[#2A4244]"
                   >
                     <span>مطالعه مقاله مرتبط</span>
                   </button>
@@ -418,7 +418,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     <button
                       type="button"
                       onClick={() => navigate({ name: 'ask-pharmacist', initialTopic: flow.titleFa })}
-                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-4 text-xs font-bold dark:border-[#23344D]"
+                      className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-4 text-xs font-bold dark:border-[#2A4244]"
                     >
                       <span>ثبت پرسش برای داروساز</span>
                     </button>
@@ -429,13 +429,13 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
 
             {/* AI Safety Checklist Add-on (disabled during immediate emergency bypass) */}
             {canUseAi ? (
-              <section className="rounded-3xl border border-[#DCE7E1] bg-white p-5 space-y-3 dark:border-[#23344D] dark:bg-[#111C2E]">
+              <section className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-3 dark:border-[#2A4244] dark:bg-[#172728]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+                    <h3 className="text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
                       چک‌لیست پایش ایمنی هوشمند
                     </h3>
-                    <p className="text-xs text-[#546963] dark:text-[#9EB3C4]">
+                    <p className="text-xs text-[#52675D] dark:text-[#B2C2BC]">
                       تهیه فهرست پایش خانگی و پرسش‌های مطب با هوش مصنوعی
                     </p>
                   </div>
@@ -445,7 +445,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                       data-testid="triage-ai-checklist-btn"
                       disabled={aiLoading}
                       onClick={handleRequestChecklist}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white disabled:opacity-60 dark:bg-[#00D7C7] dark:text-[#0B1220]"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#426B59] px-4 text-xs font-bold text-white disabled:opacity-60 dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
                     >
                       {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                       <span>توضیح چک‌لیست ایمنی</span>
@@ -454,7 +454,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                       <button
                         type="button"
                         onClick={handleCancelChecklist}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E7B5BC] bg-[#FDF0F1] px-3 text-xs font-bold text-[#B32334] dark:border-[#6A2C3B] dark:bg-[#2F161E] dark:text-[#FF8594]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#EABAC0] bg-[#FDECEE] px-3 text-xs font-bold text-[#B93838] dark:border-[#72443B] dark:bg-[#4A1D22] dark:text-[#F28B95]"
                       >
                         <XCircle className="h-4 w-4" />
                         <span>لغو</span>
@@ -467,8 +467,8 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
 
                 {aiChecklist ? (
-                  <div className="space-y-3 rounded-2xl bg-[#F5F9F6] p-4 text-xs leading-6 dark:bg-[#16243B]">
-                    <div className="font-extrabold text-[#105B48] dark:text-[#00D7C7]">
+                  <div className="space-y-3 rounded-2xl bg-[#EDF4EF] p-4 text-xs leading-6 dark:bg-[#1F3436]">
+                    <div className="font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
                       {aiChecklist.checklistTitleFa}
                     </div>
                     <p>{aiChecklist.urgencySummaryFa}</p>
@@ -488,7 +488,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                         ))}
                       </ul>
                     </div>
-                    <p className="text-[11px] text-[#546963] dark:text-[#9EB3C4]">
+                    <p className="text-[11px] text-[#52675D] dark:text-[#B2C2BC]">
                       {aiChecklist.clinicalSourceCitationFa}
                     </p>
                   </div>

@@ -10,19 +10,19 @@ export const ProductComparisonSection: React.FC = () => {
   return (
     <section
       data-testid="scientific-product-comparison-section"
-      className="space-y-4 rounded-3xl border border-[#DCE7E1] bg-white p-5 dark:border-[#23344D] dark:bg-[#111C2E]"
+      className="space-y-4 rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728]"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">
-            <ArrowLeftRight className="h-5 w-5 text-[#105B48] dark:text-[#00D7C7]" />
+          <h2 className="flex items-center gap-2 text-base font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+            <ArrowLeftRight className="h-5 w-5 text-[#426B59] dark:text-[#A7E1DF]" />
             <span>مقایسه علمی محصولات سلامت کودک (بدون تبلیغ تجاری)</span>
           </h2>
-          <p className="mt-1 text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">
+          <p className="mt-1 text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">
             مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، اشکال تب‌بر، محلول‌های آبرسانی و وسایل تنفسی بر پایه AAP، WHO و FDA.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#105B48] dark:text-[#00D7C7]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#426B59] dark:text-[#A7E1DF]">
           <Verified className="h-4 w-4" />
           <span>مستند بالینی</span>
         </span>
@@ -38,8 +38,8 @@ export const ProductComparisonSection: React.FC = () => {
             onClick={() => setSelectedIdx(idx)}
             className={`min-h-[40px] whitespace-nowrap rounded-xl border px-3.5 text-xs font-bold transition-colors ${
               idx === selectedIdx
-                ? 'border-[#105B48] bg-[#E9F5EB] text-[#105B48] dark:border-[#00D7C7] dark:bg-[#0F333A] dark:text-[#00D7C7]'
-                : 'border-[#DCE7E1] bg-[#F5F9F6] text-[#546963] hover:text-[#122823] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#9EB3C4]'
+                ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
+                : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] hover:text-[#243D35] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#B2C2BC]'
             }`}
           >
             {cat.chipLabelFa}
@@ -47,10 +47,10 @@ export const ProductComparisonSection: React.FC = () => {
         ))}
       </div>
 
-      <div className="border-t border-[#DCE7E1] pt-3 dark:border-[#23344D]">
-        <h3 className="text-sm font-bold text-[#105B48] dark:text-[#00D7C7]">{activeCategory.titleFa}</h3>
-        <p className="mt-1 text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">{activeCategory.summaryFa}</p>
-        <div className="mt-1.5 text-[11px] text-[#546963] dark:text-[#9EB3C4]">
+      <div className="border-t border-[#E3DFD3] pt-3 dark:border-[#2A4244]">
+        <h3 className="text-sm font-bold text-[#426B59] dark:text-[#A7E1DF]">{activeCategory.titleFa}</h3>
+        <p className="mt-1 text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">{activeCategory.summaryFa}</p>
+        <div className="mt-1.5 text-[11px] text-[#52675D] dark:text-[#B2C2BC]">
           مرجع علمی: {activeCategory.sourceCitationFa} · {CLINICAL_REVIEWER_IDENTITY_FA}
         </div>
       </div>
@@ -59,25 +59,25 @@ export const ProductComparisonSection: React.FC = () => {
         {activeCategory.options.map((option, idx) => {
           const isDanger = option.prosFa.length === 0;
           const borderStyle = option.isGoldStandard
-            ? 'border-[#B6DFC1] bg-[#F5FBF6] dark:border-[#21594B] dark:bg-[#102B25]'
+            ? 'border-[#BEDAC9] bg-[#EDF4EF] dark:border-[#366852] dark:bg-[#1C382B]'
             : isDanger
-              ? 'border-[#E7B5BC] bg-[#FDF6F6] dark:border-[#6A2C3B] dark:bg-[#2F161E]'
-              : 'border-[#E8CC99] bg-[#FDF9F1] dark:border-[#664F27] dark:bg-[#2B2112]';
+              ? 'border-[#EABAC0] bg-[#FDECEE] dark:border-[#72443B] dark:bg-[#4A1D22]'
+              : 'border-[#EEDBBE] bg-[#FDF5E6] dark:border-[#5A4929] dark:bg-[#332917]';
 
           return (
             <div key={idx} className={`rounded-2xl border p-4 space-y-2.5 ${borderStyle}`}>
               <div className="flex items-start gap-2">
                 {option.isGoldStandard ? (
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#426B59] dark:text-[#A7E1DF]" />
                 ) : isDanger ? (
-                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B32334] dark:text-[#FF8594]" />
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B93838] dark:text-[#F28B95]" />
                 ) : (
-                  <Shield className="mt-0.5 h-5 w-5 shrink-0 text-[#9F5F0D] dark:text-[#F5C169]" />
+                  <Shield className="mt-0.5 h-5 w-5 shrink-0 text-[#8A530B] dark:text-[#E0C997]" />
                 )}
                 <div>
-                  <h4 className="text-sm font-bold text-[#122823] dark:text-[#EDF4F7]">{option.nameFa}</h4>
-                  <div className="mt-0.5 text-xs text-[#546963] dark:text-[#9EB3C4]">{option.technicalSpecFa}</div>
-                  <div className="mt-1 text-xs font-bold text-[#105B48] dark:text-[#00D7C7]">
+                  <h4 className="text-sm font-bold text-[#243D35] dark:text-[#F8F7F2]">{option.nameFa}</h4>
+                  <div className="mt-0.5 text-xs text-[#52675D] dark:text-[#B2C2BC]">{option.technicalSpecFa}</div>
+                  <div className="mt-1 text-xs font-bold text-[#426B59] dark:text-[#A7E1DF]">
                     نتیجه علمی: {option.clinicalVerdictFa}
                   </div>
                 </div>
@@ -85,8 +85,8 @@ export const ProductComparisonSection: React.FC = () => {
 
               {option.prosFa.length > 0 ? (
                 <div>
-                  <div className="text-xs font-bold text-[#105B48] dark:text-[#35E0C9]">مزایای بالینی و ایمنی:</div>
-                  <ul className="mt-1 space-y-1 text-xs leading-5 text-[#122823] dark:text-[#EDF4F7]">
+                  <div className="text-xs font-bold text-[#426B59] dark:text-[#84C4A8]">مزایای بالینی و ایمنی:</div>
+                  <ul className="mt-1 space-y-1 text-xs leading-5 text-[#243D35] dark:text-[#F8F7F2]">
                     {option.prosFa.map((pro, pIdx) => (
                       <li key={pIdx}>✓ {pro}</li>
                     ))}
@@ -98,12 +98,12 @@ export const ProductComparisonSection: React.FC = () => {
                 <div>
                   <div
                     className={`text-xs font-bold ${
-                      isDanger ? 'text-[#B32334] dark:text-[#FF8594]' : 'text-[#9F5F0D] dark:text-[#F5C169]'
+                      isDanger ? 'text-[#B93838] dark:text-[#F28B95]' : 'text-[#8A530B] dark:text-[#E0C997]'
                     }`}
                   >
                     هشدارها و محدودیت‌های ایمنی:
                   </div>
-                  <ul className="mt-1 space-y-1 text-xs leading-5 text-[#122823] dark:text-[#EDF4F7]">
+                  <ul className="mt-1 space-y-1 text-xs leading-5 text-[#243D35] dark:text-[#F8F7F2]">
                     {option.cautionsFa.map((warn, wIdx) => (
                       <li key={wIdx}>• {warn}</li>
                     ))}

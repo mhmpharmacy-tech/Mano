@@ -117,6 +117,32 @@ class ManoDesignTokenParityTest {
     }
     assertFalse("Public CSS must not depend on external Google Fonts CDN", css.contains("fonts.googleapis.com"))
     assertFalse("Public CSS must not depend on gstatic CDN", css.contains("fonts.gstatic.com"))
+
+    val indexCss = File(root, "src/index.css").readText()
+    listOf(
+      "--mano-bg: #F8F7F2",
+      "--mano-surface: #FFFFFF",
+      "--mano-primary: #426B59",
+      "--mano-ink: #243D35",
+      "--mano-muted: #52675D",
+      "--mano-bg: #0F1B1C",
+      "--mano-primary: #A7E1DF",
+      "\"Vazirmatn\"",
+    ).forEach { expected ->
+      assertTrue("src/index.css missing unified token: $expected", indexCss.contains(expected))
+    }
+
+    val appCss = File(root, "src/app.css").readText()
+    listOf("--cream: #F8F7F2", "--teal: #426B59", "--ink: #243D35", "--teal: #A7E1DF").forEach { expected ->
+      assertTrue("src/app.css missing unified token: $expected", appCss.contains(expected))
+    }
+
+    listOf("vit_d3", "iron", "zinc_multi", "probiotic", "omega3").forEach { key ->
+      val webImg = File(root, "public/assets/images/img_supp_$key.jpg")
+      val androidImg = File(root, "app/src/main/res/drawable/img_supp_$key.jpg")
+      assertTrue("Missing web supplement image: ${webImg.path}", webImg.exists() && webImg.length() > 0L)
+      assertTrue("Missing Android supplement drawable: ${androidImg.path}", androidImg.exists() && androidImg.length() > 0L)
+    }
   }
 
   @Test

@@ -18,30 +18,30 @@ const STYLE_MAP: Record<
 > = {
   danger: {
     container:
-      'bg-[#FDF0F1] dark:bg-[#2F161E] border-[#E7B5BC] dark:border-[#6A2C3B] text-[#4C1119] dark:text-[#FFDDE2]',
-    title: 'text-[#B32334] dark:text-[#FF8594]',
-    iconWrap: 'bg-[#FBE0E4] dark:bg-[#491F2B] text-[#B32334] dark:text-[#FF8594]',
+      'bg-[#FDECEE] dark:bg-[#4A1D22] border-[#EABAC0] dark:border-[#72443B] text-[#6B1D1D] dark:text-[#FDECEE]',
+    title: 'text-[#B93838] dark:text-[#F28B95]',
+    iconWrap: 'bg-[#FADADF] dark:bg-[#5E282E] text-[#B93838] dark:text-[#F28B95]',
     Icon: ShieldAlert,
   },
   caution: {
     container:
-      'bg-[#FDF4E4] dark:bg-[#2B2112] border-[#E8CC99] dark:border-[#664F27] text-[#4B3410] dark:text-[#FCE7C0]',
-    title: 'text-[#9F5F0D] dark:text-[#F5C169]',
-    iconWrap: 'bg-[#FAE8C8] dark:bg-[#3E2F18] text-[#9F5F0D] dark:text-[#F5C169]',
+      'bg-[#FDF5E6] dark:bg-[#332917] border-[#EEDBBE] dark:border-[#5A4929] text-[#6A4008] dark:text-[#F4DFB8]',
+    title: 'text-[#8A530B] dark:text-[#E0C997]',
+    iconWrap: 'bg-[#F4DFB8] dark:bg-[#473920] text-[#8A530B] dark:text-[#E0C997]',
     Icon: AlertTriangle,
   },
   success: {
     container:
-      'bg-[#EBF7EE] dark:bg-[#102B25] border-[#B6DFC1] dark:border-[#21594B] text-[#113C27] dark:text-[#CBEFD9]',
-    title: 'text-[#105B48] dark:text-[#35E0C9]',
-    iconWrap: 'bg-[#D5EEDF] dark:bg-[#174137] text-[#105B48] dark:text-[#35E0C9]',
+      'bg-[#EDF4EF] dark:bg-[#1C382B] border-[#BEDAC9] dark:border-[#366852] text-[#1D4D37] dark:text-[#DDF5E8]',
+    title: 'text-[#426B59] dark:text-[#84C4A8]',
+    iconWrap: 'bg-[#DCE8DF] dark:bg-[#244838] text-[#426B59] dark:text-[#84C4A8]',
     Icon: CheckCircle2,
   },
   info: {
     container:
-      'bg-[#EEF6FB] dark:bg-[#112438] border-[#C1DCEB] dark:border-[#25496B] text-[#14374F] dark:text-[#D1E8FA]',
-    title: 'text-[#1B5C85] dark:text-[#6CC0F5]',
-    iconWrap: 'bg-[#DAECF7] dark:bg-[#1A3550] text-[#1B5C85] dark:text-[#6CC0F5]',
+      'bg-[#DCEAF4] dark:bg-[#1A3142] border-[#B8D2E3] dark:border-[#335C7B] text-[#1D405C] dark:text-[#D8EEFA]',
+    title: 'text-[#2A587D] dark:text-[#7CC6EE]',
+    iconWrap: 'bg-[#DCEAF4] dark:bg-[#223F54] text-[#2A587D] dark:text-[#7CC6EE]',
     Icon: Info,
   },
 };
