@@ -1,3 +1,4 @@
+import { PrivateCarePanel } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
@@ -114,6 +115,7 @@ export const AskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initi
         </button>
       </div>
 
+      <PrivateCarePanel surface="desk" />
       <OnlineConsultationPanel />
 
       {/* Local notes stay independent of the optional online account. */}

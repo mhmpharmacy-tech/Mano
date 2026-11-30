@@ -1,3 +1,4 @@
+import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
   ArrowLeft, Baby, Calculator, ChevronDown, Moon, Search, Stethoscope, Sun,
@@ -130,6 +131,13 @@ export const HomeScreen: React.FC = () => {
         <span className="shrink-0 text-xs font-bold text-[#105B48] dark:text-[#00D7C7]">{profileHasDetails ? 'ویرایش' : 'ثبت مشخصات'}</span>
         <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
       </button>
+
+      {privateCareEnabled && (
+        <button type="button" onClick={() => navigate({ name: 'care-cards' })}
+          className="block min-h-[44px] text-sm font-bold text-[#105B48] underline dark:text-[#00D7C7]">
+          ادامهٔ مراقبت داروخانه
+        </button>
+      )}
 
       <section aria-labelledby="home-daily-tools-heading" className="space-y-3">
         <h2 id="home-daily-tools-heading" className="text-base font-extrabold">ابزارهای روزانه</h2>
