@@ -9,24 +9,37 @@ export class CareError extends Error {
 export function requireValue(condition, status = 400, code = 'INVALID_INPUT') {
   if (!condition) throw new CareError(status, code);
 }
-export function connectDatabase(connectionString, caFile, operator = false) {
+// Default is authenticated TLS. Runtime and operator private-network exceptions
+// are separate explicit settings; neither encrypts traffic or falls back automatically.
+const transportByPool = new WeakMap();
+export function connectDatabase(connectionString, caFile, operator = false, env = process.env) {
   const url = new URL(connectionString);
   if (!['postgres:', 'postgresql:'].includes(url.protocol) || url.search || url.hash || !url.password ||
       url.pathname !== '/mano_care' || (operator ? url.username === 'mano_care_app' : url.username !== 'mano_care_app')) {
     throw new Error('Invalid care database or role');
   }
+  const transport = (operator ? env.MANO_CARE_OPERATOR_TRANSPORT : env.MANO_CARE_DB_TRANSPORT) ?? 'tls';
+  const accepted = operator ? env.MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB : env.MANO_CARE_ACCEPT_UNENCRYPTED_DB;
+  if (!['tls','liara-private'].includes(transport)) throw new Error('Invalid care database transport');
+  const plaintext = transport === 'liara-private';
+  if (plaintext && (accepted !== 'true' || caFile ||
+      (url.port && url.port !== '5432') ||
+      !(url.hostname === 'mano-db' || (env.MANO_CARE_TEST_DISPOSABLE === 'true' && url.hostname === 'localhost')))) {
+    throw new Error('Unencrypted care database transport not explicitly authorized for this private host');
+  }
   const pool = new pg.Pool({
-    connectionString, ssl: { rejectUnauthorized: true, ...(caFile && { ca: readFileSync(caFile, 'utf8') }),
+    connectionString, ssl: plaintext ? false : { rejectUnauthorized: true, ...(caFile && { ca: readFileSync(caFile, 'utf8') }),
       checkServerIdentity: (_name, certificate) => checkServerIdentity(url.hostname, certificate) },
     max: 6, connectionTimeoutMillis: 4000, idleTimeoutMillis: 15000,
     statement_timeout: 5000, idle_in_transaction_session_timeout: 10000, application_name: 'mano-care',
   });
+  transportByPool.set(pool, plaintext ? 'liara-private' : 'tls');
   pool.on('error', () => console.error('Care database connection unavailable'));
   return pool;
 }
 export async function verifyDatabase(pool) {
   const { rows: [r] } = await pool.query(`
-    SELECT current_database()='mano_care' AND current_user='mano_care_app' AND ssl
+    SELECT ssl AS database_tls, current_database()='mano_care' AND current_user='mano_care_app'
       AND NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls OR rolreplication)
       AND NOT EXISTS (SELECT 1 FROM pg_auth_members WHERE member=r.oid)
       AND NOT has_database_privilege(current_user,current_database(),'CREATE')
@@ -38,7 +51,22 @@ export async function verifyDatabase(pool) {
            WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements')
              AND c.relrowsecurity AND c.relowner<>r.oid) AS ok
     FROM pg_roles r CROSS JOIN pg_stat_ssl t WHERE r.rolname=current_user AND t.pid=pg_backend_pid()`);
-  if (!r?.ok) throw new Error('Care database TLS, schema or runtime grants are unsuitable');
+  const expectedTls = transportByPool.get(pool) !== 'liara-private';
+  if (!r?.ok || r.database_tls !== expectedTls) throw new Error('Care database transport, schema or runtime grants are unsuitable');
+  return { databaseTls: r.database_tls };
+}
+
+// Operator verification is separate from the restricted web role verification.
+export async function verifyOperatorDatabase(pool) {
+  const {rows:[r]}=await pool.query(`
+    SELECT t.ssl AS database_tls,
+      current_database()='mano_care' AND current_user<>'mano_care_app'
+      AND (r.rolsuper OR n.nspowner=r.oid) AS ok
+    FROM pg_roles r CROSS JOIN pg_stat_ssl t CROSS JOIN pg_namespace n
+    WHERE r.rolname=current_user AND t.pid=pg_backend_pid() AND n.nspname='mano_care'`);
+  const expectedTls=transportByPool.get(pool)!=='liara-private';
+  if(!r?.ok || r.database_tls!==expectedTls) throw new Error('Care operator database or transport unsuitable');
+  return {databaseTls:r.database_tls};
 }
 
 export async function transaction(pool, fn) {
