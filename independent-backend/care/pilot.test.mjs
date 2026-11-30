@@ -5,9 +5,10 @@ import https from 'node:https';
 import { chromium } from 'playwright';
 import { careApp } from './host.mjs';
 import { connectionPreflight, checkedOrigin, probeCare } from './connection-preflight.mjs';
-import { connectDatabase,verifyDatabase } from './database.mjs';
+import { connectDatabase,verifyDatabase,transaction,setSession } from './database.mjs';
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
+import { workspace } from './records.mjs';
 
 const env=process.env;
 if(env.MANO_CARE_TEST_DISPOSABLE!=='true') throw Error('Disposable test database required');
@@ -17,6 +18,21 @@ let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   await verifyDatabase(pool);
+  const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
+  const audit=(await admin.query(auditSql)).rows;
+  assert.equal(audit.length,16);
+  assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));
+  // Negative test on the disposable database only; always roll back the temporary grant.
+  const auditClient=await admin.connect();
+  try {
+    await auditClient.query('BEGIN');
+    await auditClient.query('REVOKE USAGE ON SCHEMA mano_care FROM mano_care_app');
+    const changed=(await auditClient.query(auditSql)).rows;
+    assert.equal(changed.find(row=>row.check_name==='06_schema_usage').passed,false);
+  } finally {
+    try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
+  }
+  console.log('PASS: installation audit required grants, restricted roles and RLS; missing schema grant detected');
   const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
   const family=await operate(admin,'family',{label:'خانواده نمونه'});
   const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
@@ -203,6 +219,76 @@ try{
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,2);
   await refresh(desk);
   await desk.getByText('درخواست اصلاح آزمایشی',{exact:true}).waitFor({state:'hidden'});
-  await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
+  // A verified recovery must preserve clinical history but revoke the old login.
+  await assert.rejects(operate(admin,'recover',{accountId:family.accountId,identityRechecked:false}));
+  const statusBefore=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+  assert.equal(statusBefore,200);
+  const recovered=await operate(admin,'recover',{accountId:family.accountId,identityRechecked:true});
+  assert.equal(recovered.accountId,family.accountId);
+  const oldStatus=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+  assert.equal(oldStatus,401);
+  await f.reload();
+  await cards.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+  const oldAssertion=f.waitForResponse(r=>r.url().endsWith('/api/care/auth/login/finish'));
+  await cards.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();
+  assert.equal((await oldAssertion).status(),401);
+  const fresh=await account(recovered.invitation,true);
+  const freshProfile=fresh.getByTestId('private-care-profile');
+  await freshProfile.getByText(/کودک نمونه ·/).waitFor();
+  await freshProfile.locator('[name=alias]').fill('کودک دوم آزمایشی');
+  await freshProfile.locator('[name=ageMonths]').fill('48');
+  await freshProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await freshProfile.getByText(/کودک دوم آزمایشی ·/).waitFor();
+  await freshProfile.getByRole('button',{name:'درخواست از داروخانه'}).click();
+  const freshDesk=fresh.getByTestId('private-care-desk');
+  await freshDesk.locator('[name=childId]').waitFor();
+  assert.equal(await freshDesk.locator('[name=childId]').inputValue(),'','Do not preselect a child in a multi-child family');
+  assert.equal(await freshDesk.locator('[name=childId]').evaluate(el=>el.checkValidity()),false);
+  assert.equal(await freshDesk.locator('[name=childId] option').count(),3);
+  const freshData=await fresh.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+  });
+  assert.equal(freshData.children.length,2);
+  assert.equal(freshData.cases.length,2);
+  assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
+  assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  // A different family must see none of these records, even with a known child ID.
+  const second=await operate(admin,'family',{label:'خانواده دوم آزمایشی'});
+  const other=await account(second.invitation,true);
+  const isolation=await other.evaluate(async({childId,pharmacyId})=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
+    return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
+  },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
+  assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  // A new runtime pool must read the committed records from the same durable store.
+  // This is a reconnect test, not a backup restore or server-crash simulation.
+  const reconnected=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
+  try {
+    await verifyDatabase(reconnected);
+    const currentSession=await fresh.context().cookies(site.origin);
+    const token=currentSession.find(cookie=>cookie.name==='__Host-mano-care')?.value;
+    assert.ok(token);
+    const saved=await transaction(reconnected,async client=>{
+      await setSession(client,token);
+      const {rows:[actor]}=await client.query('SELECT * FROM mano_care.actor()');
+      assert.ok(actor);
+      return workspace(client,actor);
+    });
+    assert.equal(saved.children.length,2);
+    assert.equal(saved.cases.length,2);
+    assert.equal(saved.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
+    assert.equal(saved.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  } finally {await reconnected.end();}
+  console.log('PASS: committed care records remain available after a fresh authenticated database connection');
+  await fresh.getByRole('button',{name:'خروج از حساب مستقل'}).click();
+  await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+  console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}

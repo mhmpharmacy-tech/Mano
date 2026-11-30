@@ -226,7 +226,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <button className={button} onClick={() => navigate({ name: 'my-child' })}>ثبت کودک برای درخواست مراقبت</button> :
           data.pharmacies.length === 0 ? <p>در حال حاضر داروخانه‌ای برای پذیرش درخواست در دسترس نیست.</p> :
           <form className={section} onSubmit={e => send(e, 'cases')}>
-            <label>کودک <select required name="childId">{data.children.map(c => <option key={c.id} value={c.id}>{c.alias}</option>)}</select></label>
+            <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
             <Field name="question" max={600} />
             <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
