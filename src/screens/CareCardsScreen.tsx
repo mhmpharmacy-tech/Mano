@@ -1,4 +1,4 @@
-import { PrivateCarePanel } from '../components/PrivateCarePanel.tsx';
+import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import { ArrowRight, Copy, Plus, Printer, QrCode, Trash2 } from 'lucide-react';
 import type { CareCardEntry } from '../domain/models.ts';
@@ -7,7 +7,8 @@ import { currentTimeFa } from '../domain/treatmentPlan.ts';
 import { formatTempC } from '../domain/feverDoseTimelineEngine.ts';
 import { useMano } from '../state/ManoStore.tsx';
 
-export const CareCardsScreen: React.FC = () => {
+export const CareCardsScreen: React.FC = () => privateCareEnabled ? <PrivateCareScreen surface="cards"/> : <LegacyCareCardsScreen/>;
+const LegacyCareCardsScreen: React.FC = () => {
   const {
     childProfile,
     timelineSnapshot,
@@ -124,7 +125,6 @@ export const CareCardsScreen: React.FC = () => {
         </button>
       </div>
 
-      <PrivateCarePanel surface="cards" />
 
       {/* Card Builder */}
       <form

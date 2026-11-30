@@ -34,6 +34,10 @@ export async function probeCare(site,ca) {
   const root=await request(site,'/',{ca});
   need(root.status===200&&String(root.headers['content-type']).includes('text/html'),'WEB_ENTRY');
   need(String(root.headers['content-security-policy']).includes("frame-ancestors 'none'"),'WEB_CSP');
+  const ready=await request(site,'/api/care/ready',{ca,headers:{'x-mano-care':'1'}});
+  const health=JSON.parse(ready.body);
+  need(ready.status===200&&health.ready===true&&health.contract==='mano-care-v1','SERVICE_DATABASE');
+  need(String(ready.headers['cache-control']).includes('no-store')&&!ready.headers['set-cookie'],'READY_CACHE');
   const denied=await request(site,'/api/care/session',{ca});
   need(denied.status===403,'API_GATE');
   const anonymous=await request(site,'/api/care/session',{ca,headers:{'x-mano-care':'1'}});
@@ -44,7 +48,7 @@ export async function probeCare(site,ca) {
     'x-mano-care':'1','origin':'https://untrusted.invalid','content-type':'application/json'
   },body:'{}'});
   need(cross.status===403&&!cross.headers['set-cookie'],'ORIGIN_GATE');
-  return {https:true,webEntry:true,contentSecurityPolicy:true,apiGate:true,anonymousDenied:true,noStore:true,crossOriginDenied:true};
+  return {https:true,webEntry:true,contentSecurityPolicy:true,serviceDatabase:true,apiGate:true,anonymousDenied:true,noStore:true,crossOriginDenied:true};
 }
 export async function connectionPreflight(env=process.env) {
   let phase='configuration',pool;

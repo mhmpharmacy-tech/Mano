@@ -43,6 +43,9 @@ try{
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
     await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
     await page.goto(site.origin+'/?autostart=1#/'+(mobile?'my-child':'ask-pharmacist'));
+    const accountSurface=page.getByTestId(mobile?'private-care-profile':'private-care-desk');
+    await accountSurface.waitFor();
+    assert.equal(await page.locator('form').count(),1,'Private route must not mount legacy profile or consultation forms');
     await page.getByLabel('کد دعوت داروخانه').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
     await page.getByText(/کلید ثبت شد/).waitFor();
     await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();await page.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
@@ -99,6 +102,7 @@ try{
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه',exact:true}).click();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor();
+  assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
