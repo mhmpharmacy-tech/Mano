@@ -45,6 +45,7 @@ function snapshot(): LocalBackupSnapshot {
       birthDateEpochMs: null,
       weightKgText: '',
       allergiesFa: 'صرفاً متن ساختگی آزمایش',
+      currentMedsFa: 'داروی ساختگی آزمایش',
       updatedAtLabelFa: '',
     },
     feverLogs: [{
@@ -54,7 +55,7 @@ function snapshot(): LocalBackupSnapshot {
     doseLogs: [{
       id: 'dose_sample', medicationSlug: 'recorded-label', medicationNameFa: 'نام ثبت‌شده',
       dosageFormFa: 'شکل ثبت‌شده', volumeMlText: 'مقدار واردشده', timestampMs: NOW - 360_000,
-      recordedAtMs: NOW - 60_000, givenAtLabelFa: 'زمان نمونه', noteFa: 'صرفاً دادهٔ ساختگی',
+      recordedAtMs: NOW - 60_000, givenAtLabelFa: 'زمان نمونه', caregiverFa: 'مراقب نمونه', noteFa: 'صرفاً دادهٔ ساختگی',
     }],
     growthMeasurements: [{
       id: 'growth_sample', metricId: 'weight_for_age', sex: 'girl', ageMonths: 18,

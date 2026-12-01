@@ -217,6 +217,7 @@ export interface ChildProfile {
   birthDateEpochMs?: number | null;
   weightKgText: string;
   allergiesFa: string;
+  currentMedsFa?: string;
   updatedAtLabelFa: string;
 }
 

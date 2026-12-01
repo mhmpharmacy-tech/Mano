@@ -194,6 +194,12 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
       <p className="border-s-2 border-[#82B6AF] ps-3 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]" data-testid="compare-serving-basis-note">
         مقادیر هر محصول بر اساس واحد درج‌شده در جدول همان محصول است. یک میلی‌لیتر، یک قطره یا یک پیمانه لزوماً معادل هم نیستند؛ از روی این جدول دوز را تبدیل یا جایگزین نکنید.
       </p>
+      {concentrationMismatchFa ? (
+        <div role="alert" data-testid="compare-concentration-mismatch" className="flex items-start gap-2 rounded-[10px] border border-[#EAD19E] bg-[#FBF1DC] px-3 py-2 text-xs font-bold leading-6 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{concentrationMismatchFa}</span>
+        </div>
+      ) : null}
       {/* Side-by-Side Comparison Panels */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {[

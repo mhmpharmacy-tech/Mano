@@ -195,6 +195,7 @@ const childProfile = object<ChildProfile>({
   birthDateEpochMs: optional(nullable(pastTimestamp)),
   weightKgText: text(64),
   allergiesFa: text(4_000),
+  currentMedsFa: optional(text(4_000)),
   updatedAtLabelFa: text(256),
 });
 
@@ -219,6 +220,7 @@ const dose = object<TimelineDosePoint>({
   timestampMs: pastTimestamp,
   recordedAtMs: optional(pastTimestamp),
   givenAtLabelFa: text(256),
+  caregiverFa: optional(text(256)),
   noteFa: text(4_000),
   isSyncedCloud: optional(bool),
 });

@@ -30,15 +30,15 @@ test('PEDIATRIC_SUSPENSION_GUIDES covers core Iranian pediatric suspensions and 
   const coAmox = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_co_amoxiclav');
   assert.ok(coAmox);
   assert.ok(coAmox.concentrationsFa.length >= 4, 'Co-Amoxiclav must list 156/228/312/457 strengths');
-  assert.ok(coAmox.shelfLifeBadgeFa.includes('۷ روز') || coAmox.reconstitutionAndStorageFa.includes('یخچال'));
+  assert.ok(coAmox.openedShelfLifeFa.includes('۷ روز') && coAmox.openedShelfLifeFa.includes('یخچال'));
 
   const azithro = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_azithromycin');
   assert.ok(azithro);
-  assert.ok(azithro.reconstitutionAndStorageFa.includes('دمای اتاق'));
+  assert.ok(azithro.openedShelfLifeFa.includes('دمای اتاق'));
 
   const cetirizine = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_cetirizine_ketotifen');
   assert.ok(cetirizine);
-  assert.ok(cetirizine.safetyAlertFa.includes('۱۰'));
+  assert.ok(cetirizine.concentrationAlertFa.includes('۱۰'));
 });
 
 test('VERIFIED_INFANT_FORMULA_MATRIX distinguishes 0-6m, 6-12m, 12m+, AR/Comfort and HA/LF/Soy', () => {
@@ -51,7 +51,7 @@ test('VERIFIED_INFANT_FORMULA_MATRIX distinguishes 0-6m, 6-12m, 12m+, AR/Comfort
   assert.equal(recommendFormulaGroupByAgeMonths(null), null);
 
   const specialtyAllergy = VERIFIED_INFANT_FORMULA_MATRIX.find((f) => f.id === 'specialty_allergy_lf_soy');
-  assert.ok(specialtyAllergy?.requiresDoctorReview);
+  assert.ok(specialtyAllergy?.requiresClinicianOrder);
 });
 
 test('OFFLINE_EMERGENCY_PROTOCOLS provides 4 deterministic offline protocols and child emergency summary', () => {
@@ -68,7 +68,7 @@ test('OFFLINE_EMERGENCY_PROTOCOLS provides 4 deterministic offline protocols and
     childProfile: {
       id: 'demo_child',
       aliasFa: 'آراد',
-      ageBand: 'TODDLER',
+      ageBand: 'TODDLER_1_3Y',
       ageMonthsExact: 18,
       birthDateOrAgeFa: '۱۸ ماه',
       weightKgText: '9.5',
