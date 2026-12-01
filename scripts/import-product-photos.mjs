@@ -1,5 +1,5 @@
 import { readFile, mkdir, writeFile, stat } from 'node:fs/promises';
-import { resolve, dirname } from 'node:path';
+import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 
 // Import only the three explicit existing mappings. No clinical or photo approval is implied.
