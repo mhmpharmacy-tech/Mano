@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, CheckSquare, ClipboardCopy, Minus, Plus, Save, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckSquare, ClipboardCopy, Save, ShieldCheck } from 'lucide-react';
 import {
   LIQUID_FORMULATION_LIST,
   evaluateLiquidDose,
   formatAgeFa,
   formatKg,
-  initialAgeMonthsFromProfile,
-  initialWeightKgFromProfile,
+  parseLiquidDoseInputs,
+  canRevealLiquidDose,
   type LiquidFormulation,
 } from '../domain/liquidDoseVisualizerEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
@@ -21,47 +21,26 @@ import { SourceBadge } from '../components/SourceBadge.tsx';
 export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({
   prefillFormulationId,
 }) => {
-  const { childProfile, vaccineBirthDateEpochMs, addDoseLog, navigate, notify } = useMano();
-  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
-  const profileAgeBlocked = profileAge.status === 'conflict' || profileAge.status === 'invalid';
+  const { addDoseLog, navigate, notify } = useMano();
 
   const initialFormulation =
     LIQUID_FORMULATION_LIST.find((f) => f.id === prefillFormulationId) ??
     LIQUID_FORMULATION_LIST[1];
 
   const [formulation, setFormulation] = useState<LiquidFormulation>(initialFormulation);
-  const [ageInput, setAgeInput] = useState<string>(() => {
-    const inferred = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
-    return inferred === null ? '' : String(inferred);
-  });
-  const [weightInput, setWeightInput] = useState<string>(() => {
-    const inferred = initialWeightKgFromProfile(childProfile);
-    return inferred === null ? '' : String(inferred);
-  });
+  // Explicit, current measurements only. Never infer a dose from an empty profile.
+  const [ageText, setAgeText] = useState('');
+  const [weightText, setWeightText] = useState('');
   const [labelConfirmed, setLabelConfirmed] = useState(false);
-  const [administeredConfirmed, setAdministeredConfirmed] = useState(false);
-  const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
-  const weightKg = parseClinicalDecimal(weightInput);
-  const canAdjustAge = profileAge.status === 'unknown' && ageMonths !== null && ageMonths >= 0 && ageMonths <= 144;
-  const canAdjustWeight = weightKg !== null && weightKg >= 3 && weightKg <= 40;
-
-  const updateAge = (value: string) => {
-    setAgeInput(value);
-    setLabelConfirmed(false);
-    setAdministeredConfirmed(false);
-  };
-  const updateWeight = (value: string) => {
-    setWeightInput(value);
-    setLabelConfirmed(false);
-    setAdministeredConfirmed(false);
-  };
-
+  const { ageMonths, weightKg } = useMemo(
+    () => parseLiquidDoseInputs(ageText, weightText),
+    [ageText, weightText],
+  );
   const result = useMemo(
     () => evaluateLiquidDose(formulation, profileAgeBlocked ? null : ageMonths, weightKg),
     [formulation, ageMonths, weightKg, profileAgeBlocked],
   );
-
-  const canRevealDose = labelConfirmed && !result.isBlocked;
+  const canRevealDose = canRevealLiquidDose(result, labelConfirmed);
 
   const handleSaveToTimeline = () => {
     if (!canRevealDose || !administeredConfirmed) return;
@@ -154,113 +133,21 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
         </div>
       </section>
 
-      {/* Step 2: Age & Weight Inputs */}
-      {profileAgeBlocked ? (
-        <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
-          <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] font-bold underline">اصلاح سن در پرونده کودک</button>
-        </SeverityAlert>
-      ) : null}
+      {/* Step 2: Explicit age and measured weight; no sliders or sample presets. */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">۲. سن دقیق کودک (به ماه)</h2>
-            <span data-testid="dose-age-display" className="tabular-nums text-sm font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
-              {formatAgeFa(ageMonths)}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              data-testid="dose-age-minus"
-              aria-label="کاهش سن به ماه"
-              disabled={!canAdjustAge || ageMonths === 0}
-              onClick={() => {
-                if (ageMonths !== null) updateAge(String(Math.max(0, ageMonths - 1)));
-              }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-            <input
-              type="text"
-              inputMode="decimal"
-              dir="ltr"
-              data-testid="dose-age-input"
-              value={profileAge.status === 'known' ? String(profileAge.ageMonths) : ageInput}
-              readOnly={profileAge.status !== 'unknown'}
-              aria-label="سن دقیق کودک به ماه"
-              aria-describedby="dose-age-help"
-              placeholder="سن به ماه"
-              onChange={(e) => updateAge(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-center tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
-            />
-            <button
-              type="button"
-              data-testid="dose-age-plus"
-              aria-label="افزایش سن به ماه"
-              disabled={!canAdjustAge || ageMonths === 144}
-              onClick={() => {
-                if (ageMonths !== null) updateAge(String(Math.min(144, ageMonths + 1)));
-              }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
-          <p id="dose-age-help" className="text-xs text-[#476260] dark:text-[#A4BEB9]">
-            {profileAge.status === 'known' ? 'سن از پرونده کودک خوانده می‌شود؛ برای تغییر سن، ابتدا پرونده را اصلاح کنید.' : 'سن واقعی کودک را از ۰ تا ۱۴۴ ماه وارد کنید. تا ثبت سن، محاسبه دوز قفل است.'}
-          </p>
-          {profileAge.status === 'known' ? <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] text-xs font-bold underline">اصلاح سن در پرونده کودک</button> : null}
+        <div className="rounded-3xl border border-[#DCE7E1] bg-white p-5 space-y-3 dark:border-[#23344D] dark:bg-[#111C2E]">
+          <label htmlFor="dose-age-input" className="block text-sm font-extrabold text-[#122823] dark:text-[#EDF4F7]">۲. سن واقعی کودک (ماه کامل)</label>
+          <input id="dose-age-input" data-testid="dose-age-input" type="text" inputMode="numeric"
+            value={ageText} autoComplete="off" onChange={(e) => { setAgeText(e.target.value); setLabelConfirmed(false); }}
+            className="min-h-[48px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] p-3 dark:border-[#23344D] dark:bg-[#16243B]" />
+          <p className="text-xs text-[#546963] dark:text-[#9EB3C4]">سن را به ماه کامل وارد کنید؛ اگر مطمئن نیستید، از داروساز کمک بگیرید.</p>
         </div>
-
-        <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">۳. وزن واقعی کودک (کیلوگرم)</h2>
-            <span data-testid="dose-weight-display" className="tabular-nums text-sm font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
-              {formatKg(weightKg)}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              data-testid="dose-weight-minus"
-              aria-label="کاهش وزن"
-              disabled={!canAdjustWeight || weightKg === 3}
-              onClick={() => {
-                if (weightKg !== null) updateWeight(String(Math.max(3.0, Math.round((weightKg - 0.5) * 10) / 10)));
-              }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
-            >
-              <Minus className="h-4 w-4" />
-            </button>
-            <input
-              type="text"
-              inputMode="decimal"
-              dir="ltr"
-              data-testid="dose-weight-input"
-              value={weightInput}
-              aria-label="وزن اندازه‌گیری‌شده کودک به کیلوگرم"
-              aria-describedby="dose-weight-help"
-              placeholder="وزن به کیلوگرم"
-              onChange={(e) => updateWeight(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-center tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
-            />
-            <button
-              type="button"
-              data-testid="dose-weight-plus"
-              aria-label="افزایش وزن"
-              disabled={!canAdjustWeight || weightKg === 40}
-              onClick={() => {
-                if (weightKg !== null) updateWeight(String(Math.min(40.0, Math.round((weightKg + 0.5) * 10) / 10)));
-              }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
-            >
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
-          <p id="dose-weight-help" className="text-xs text-[#476260] dark:text-[#A4BEB9]">
-            وزن اندازه‌گیری‌شده از ۳ تا ۴۰ کیلوگرم را وارد کنید. در صورت نبود ترازو، وزن را حدس نزنید و به داروخانه یا مرکز بهداشت مراجعه کنید.
-          </p>
+        <div className="rounded-3xl border border-[#DCE7E1] bg-white p-5 space-y-3 dark:border-[#23344D] dark:bg-[#111C2E]">
+          <label htmlFor="dose-weight-input" className="block text-sm font-extrabold text-[#122823] dark:text-[#EDF4F7]">۳. وزن اندازه‌گیری‌شده کودک (کیلوگرم)</label>
+          <input id="dose-weight-input" data-testid="dose-weight-input" type="text" inputMode="decimal"
+            value={weightText} autoComplete="off" onChange={(e) => { setWeightText(e.target.value); setLabelConfirmed(false); }}
+            className="min-h-[48px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] p-3 dark:border-[#23344D] dark:bg-[#16243B]" />
+          <p className="text-xs text-[#546963] dark:text-[#9EB3C4]">وزن را حدس نزنید؛ اگر اندازه‌گیری نشده است، محاسبه را ادامه ندهید.</p>
         </div>
       </section>
 
@@ -286,18 +173,16 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               className="mt-1 h-5 w-5 shrink-0 accent-[#0F5C58]"
             />
             <span>
-              برچسب روی بطری دارو را خوانده‌ام و مطمئن هستم دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
+              تأیید می‌کنم سن و وزن واردشده واقعی و متعلق به همین کودک است و برچسب دارو دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
             </span>
           </label>
         </section>
       )}
 
       {/* Step 4: Visual Syringe & Numeric Output */}
-      <VisualSyringeCanvas
-        formulation={formulation}
-        result={result}
-        showExactValues={canRevealDose}
-      />
+      {canRevealDose && (
+        <VisualSyringeCanvas formulation={formulation} result={result} showExactValues={true} />
+      )}
 
       {canRevealDose ? (
         <section

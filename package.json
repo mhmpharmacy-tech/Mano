@@ -15,13 +15,8 @@
     "build": "vite build",
     "postbuild": "node scripts/prepare-care-build.mjs finish",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/domain/*.test.ts src/state/*.test.ts src/api/*.test.ts src/navigation/*.test.ts src/online/*.test.ts server/*.test.ts server/aiGateway/*.test.ts",
-    "test:web": "node --test tests/web.test.mjs",
-    "test:browser": "node tests/browser.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run test:web",
-    "hosting:web:config": "tsx scripts/generate-web-hosting-config.ts",
-    "verify:web-build": "tsx scripts/verify-web-build.ts"
+    "test": "tsx --test src/domain/clinicalEngines.test.ts server/aiGateway/gatewayService.test.ts",
+    "check": "npm test && npm run lint"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

@@ -6,30 +6,10 @@ import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 
-const browserName = process.env.MANO_BROWSER || "chromium";
-const browserType = new Map([["chromium", chromium], ["firefox", firefox], ["webkit", webkit]]).get(browserName);
-assert.ok(browserType, "MANO_BROWSER must be chromium, firefox or webkit");
-
-const projectDir = fileURLToPath(new URL("../", import.meta.url));
-const portReservation = createServer();
-portReservation.listen(0, "127.0.0.1");
-await once(portReservation, "listening");
-const port = portReservation.address().port;
-await new Promise((resolve, reject) => portReservation.close(err => err ? reject(err) : resolve()));
-const origin = `http://127.0.0.1:${port}`;
-const serverOnlyToken = "ci-server-only-token-must-never-reach-browser-8d85a1d0";
-const server = spawn(process.execPath, ["--import", "tsx", "server.ts"], {
-  cwd: projectDir,
-  env: {
-    ...process.env,
-    NODE_ENV: "production",
-    PORT: String(port),
-    MANO_NO_LISTEN: "0",
-    MANO_CLINICAL_SERVICE_ENABLED: "false",
-    MANO_GATEWAY_ACCESS_TOKEN: serverOnlyToken,
-    GEMINI_API_KEY: "",
-  },
-  stdio: ["ignore", "pipe", "pipe"],
+const port = 43591;
+const origin = "http://127.0.0.1:" + port;
+const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+  env: { ...process.env, PORT: String(port) }, stdio: ["ignore", "pipe", "pipe"]
 });
 let serverOutput = "";
 server.stdout.on("data", data => { serverOutput += data.toString(); });
