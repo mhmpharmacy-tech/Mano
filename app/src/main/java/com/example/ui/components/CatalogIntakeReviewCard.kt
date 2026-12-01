@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -24,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -139,6 +139,13 @@ internal fun searchIntakeCatalog(categories: List<IntakeCategory>, categoryId: S
     filterIntakeProducts(category.products, query).map { IntakeSearchResult(category, it) }
   }
 
+internal fun formulaSubFilterFromAgeMonths(ageMonths: Int?): IntakeFormulaSubFilter? = when {
+  ageMonths == null || ageMonths < 0 -> null
+  ageMonths < 6 -> IntakeFormulaSubFilter.STAGE_1_0_6M
+  ageMonths < 12 -> IntakeFormulaSubFilter.STAGE_2_6_12M
+  else -> IntakeFormulaSubFilter.STAGE_3_12M_PLUS
+}
+
 private fun intakeDigits(value: Int): String =
   value.toString().map { if (it in '0'..'9') ('۰'.code + it.digitToInt()).toChar() else it }.joinToString("")
 
@@ -157,6 +164,8 @@ fun CatalogIntakeReviewCard(
   }
   var opened by rememberSaveable { mutableStateOf(false) }
   var categoryId by rememberSaveable { mutableStateOf("all") }
+  var formulaFilterId by rememberSaveable { mutableStateOf(IntakeFormulaSubFilter.ALL.id) }
+  val recommendedFormulaFilter = formulaSubFilterFromAgeMonths(childAgeMonths)
   var query by rememberSaveable { mutableStateOf("") }
   var visibleCount by rememberSaveable { mutableStateOf(20) }
   Surface(
@@ -183,18 +192,21 @@ fun CatalogIntakeReviewCard(
           Text("کاتالوگ بازبینی در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
         } else {
           val category = categories.firstOrNull { it.id == categoryId }
-          val items = remember(categories, categoryId, query) { searchIntakeCatalog(categories, categoryId, query) }
+          val appliedFilter = if (category?.id == "infant_formula") IntakeFormulaSubFilter.entries.firstOrNull { it.id == formulaFilterId } ?: IntakeFormulaSubFilter.ALL else IntakeFormulaSubFilter.ALL
+          val items = remember(categories, categoryId, query, appliedFilter) {
+            searchIntakeCatalog(categories, categoryId, query).filter { appliedFilter == IntakeFormulaSubFilter.ALL || appliedFilter in classifyIntakeFormula(it.product).tags }
+          }
           val total = category?.products?.size ?: 97
           Text("دسته‌بندی محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
           val categoryIcons = rememberCatalogCategoryIcons()
           FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            FilterChip(selected = categoryId == "all", onClick = { categoryId = "all"; visibleCount = 20 },
+            FilterChip(selected = categoryId == "all", onClick = { categoryId = "all"; formulaFilterId = IntakeFormulaSubFilter.ALL.id; visibleCount = 20 },
               label = { Text("همه دسته‌ها (۹۷)", style = MaterialTheme.typography.labelMedium) },
               modifier = Modifier.testTag("intake_category_all"))
             categories.forEach { cat ->
               FilterChip(
                 selected = categoryId == cat.id,
-                onClick = { categoryId = cat.id; visibleCount = 20 },
+                onClick = { categoryId = cat.id; formulaFilterId = IntakeFormulaSubFilter.ALL.id; visibleCount = 20 },
                 label = { Text(cat.titleFa + " (" + intakeDigits(cat.products.size) + ")", style = MaterialTheme.typography.labelMedium) },
                 leadingIcon = if (categoryIcons.containsKey(cat.id)) {
                   { CatalogCategoryIcon(categoryIcons.getValue(cat.id), Modifier.size(20.dp)) }
@@ -203,7 +215,7 @@ fun CatalogIntakeReviewCard(
               )
             }
           }
-          if (isFormulaCategory) {
+          if (category != null && category.id == "infant_formula") {
             Text(
               "تفکیک سنی و کاربرد بالینی شیرخشک (جهت بازبینی)",
               style = MaterialTheme.typography.labelLarge,
@@ -218,6 +230,7 @@ fun CatalogIntakeReviewCard(
                   formulaFilterId =
                     if (appliedFilter == recommendedFormulaFilter) IntakeFormulaSubFilter.ALL.id
                     else recommendedFormulaFilter.id
+                  visibleCount = 20
                 },
                 label = {
                   Text(
@@ -236,7 +249,7 @@ fun CatalogIntakeReviewCard(
                   else filterIntakeProducts(category.products, "", subFilter).size
                 FilterChip(
                   selected = appliedFilter == subFilter,
-                  onClick = { formulaFilterId = subFilter.id },
+                  onClick = { formulaFilterId = subFilter.id; visibleCount = 20 },
                   label = { Text("${subFilter.labelFa} (${intakeDigits(count)})", style = MaterialTheme.typography.labelSmall) },
                   modifier = Modifier.testTag("intake_formula_filter_${subFilter.id}"),
                 )
@@ -249,7 +262,7 @@ fun CatalogIntakeReviewCard(
             modifier = Modifier.fillMaxWidth().testTag("intake_search"),
           )
           if (query.isNotEmpty() || category != null) {
-            OutlinedButton(onClick = { query = ""; categoryId = "all"; visibleCount = 20 },
+            OutlinedButton(onClick = { query = ""; categoryId = "all"; formulaFilterId = IntakeFormulaSubFilter.ALL.id; visibleCount = 20 },
               modifier = Modifier.testTag("intake_reset")) { Text("پاک کردن جستجو و فیلتر") }
           }
           Text(category?.titleFa ?: "همه محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)

@@ -135,6 +135,7 @@ fun ManoCareHomeScreen(
   val isDark = LocalManoDarkTheme.current
   val listState = rememberLazyListState()
   val glyphs = rememberManoFeatureGlyphs()
+  var showEmergencyDialog by rememberSaveable { mutableStateOf(false) }
 
   LaunchedEffect(scrollToTopTrigger) {
     if (scrollToTopTrigger > 0) listState.scrollToItem(0)
