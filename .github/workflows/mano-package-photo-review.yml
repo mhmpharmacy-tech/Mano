@@ -1,0 +1,92 @@
+name: MANO package photo review integration (disposable)
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/stage-candidate-packshots.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'review/catalog-package-photos-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: darukade-photo-candidates-unverified
+          run-id: 46697792495
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch1
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-photo-candidates-unverified
+          run-id: 46707176683
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch2
+      - uses: actions/download-artifact@v4
+        with:
+          name: last-three-photo-candidates-unverified
+          run-id: 46708294472
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/stage-candidate-packshots.py "$RUNNER_TEMP/batch1" "$RUNNER_TEMP/batch2" "$RUNNER_TEMP/batch3"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Build review web app with actual candidate photos
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'true'
+        run: npm run build
+      - name: Check exact 92 candidate image bytes included in the web build
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          expected={r["sha256"] for r in json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]}
+          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist").rglob("*.webp")}
+          assert len(expected)==92 and expected <= hashes
+          print("Web review build contains all 92 candidate images by checksum.")
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+          cache-disabled: true
+      - name: Build Android internal review using the same local candidate assets
+        run: |
+          set -euo pipefail
+          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+          python3 scripts/prepare-android-review.py
+          gradle :app:assembleInternalReview -PmanoCareOrigin=https://care-review.invalid --no-daemon --no-build-cache --no-configuration-cache --stacktrace
+          apk=$(find app/build/outputs/apk/internalReview -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          APK="$apk" python - <<'PY'
+          import os,json,hashlib,zipfile
+          from pathlib import Path
+          records=json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]
+          with zipfile.ZipFile(os.environ["APK"]) as z:
+              for r in records:
+                  data=z.read("assets/candidate-photos/"+r["category"]+"/"+r["id"]+".webp")
+                  assert hashlib.sha256(data).hexdigest()==r["sha256"]
+          assert len(records)==92
+          print("Android review APK contains the same 92 candidate images by checksum.")
+          PY
+      # Intentionally no upload of binaries or photos, no repository writes, no deployment.

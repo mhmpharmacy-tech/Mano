@@ -4,6 +4,8 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,18 +30,27 @@ import org.json.JSONObject
 @Composable
 internal fun ApprovedPackagePhoto(category: String, productId: String, name: String) {
   val context = LocalContext.current
-  val bitmap = remember(context, category, productId) {
-    if (!BuildConfig.CARE_REVIEW_BUILD) null else runCatching {
-      val root = context.assets.open("photo-approvals.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
-      require(root.getInt("schemaVersion") == 1)
-      val list = root.getJSONArray("approved")
-      val approved = (0 until list.length()).any { i ->
-        val entry = list.getJSONObject(i)
-        entry.getString("category") == category && entry.getString("id") == productId
-      }
-      if (!approved) null else context.assets.open("photos/$category/$productId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
-    }.getOrNull()
+  val photo = remember(context, category, productId) {
+    if (!BuildConfig.CARE_REVIEW_BUILD) null else {
+      fun readPhoto(registry: String, listName: String, folder: String, candidate: Boolean) = runCatching {
+        val root = context.assets.open(registry).bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+        require(root.getInt("schemaVersion") == 1)
+        if (candidate) require(root.getString("status") == "visual_review_only")
+        val list = root.getJSONArray(listName)
+        val match = (0 until list.length()).any { i ->
+          val entry = list.getJSONObject(i)
+          entry.getString("category") == category && entry.getString("id") == productId
+        }
+        if (!match) null else context.assets.open("$folder/$category/$productId.webp").use {
+          BitmapFactory.decodeStream(it)?.asImageBitmap()?.let { bitmap -> bitmap to candidate }
+        }
+      }.getOrNull()
+      readPhoto("photo-approvals.json", "approved", "photos", false)
+        ?: readPhoto("photo-candidates.json", "candidates", "candidate-photos", true)
+    }
   }
+  val bitmap = photo?.first
+  Column(modifier = Modifier.width(80.dp), horizontalAlignment = Alignment.CenterHorizontally) {
   Surface(
     color = if (bitmap == null) manoCardSurface() else Color.White,
     shape = RoundedCornerShape(12.dp),
@@ -48,11 +59,16 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   ) {
     Box(contentAlignment = Alignment.Center) {
       if (bitmap != null) {
-        Image(bitmap = bitmap, contentDescription = "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
+        Image(bitmap = bitmap, contentDescription = if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
       } else {
         Text("تصویر تأیید نشده", style = MaterialTheme.typography.labelSmall,
           textAlign = TextAlign.Center, modifier = Modifier.padding(4.dp))
       }
+    }
+  }
+    if (photo?.second == true) {
+      Text("در حال بازبینی", style = MaterialTheme.typography.labelSmall,
+        textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
     }
   }
 }

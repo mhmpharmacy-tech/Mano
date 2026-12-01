@@ -20,6 +20,7 @@ export function CatalogIntakeReview() {
         <div className="rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] p-3 text-xs leading-6 text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]">
           <p className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">{toPersianDigits(97)} محصول در {toPersianDigits(10)} دسته مستقل</p>
           <p role="note">فقط برای بازبینی؛ نام و هویت فرآورده، دوز، تصویر و ادعاها هنوز تأیید نشده‌اند. برای انتخاب یا تجویز استفاده نشود.</p>
+          <p>تصاویر دارای برچسب در حال بازبینی، صرفاً برای تطبیق بسته‌بندی هستند و تأیید نهایی ندارند.</p>
         </div>
         <div className="space-y-2" role="group" aria-label="دسته‌بندی محصولات کودک">
           <h3 className="font-display-fa text-xs font-extrabold">دسته‌بندی محصولات</h3>
