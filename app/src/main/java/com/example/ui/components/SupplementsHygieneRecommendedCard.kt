@@ -570,6 +570,7 @@ fun SupplementsHygieneRecommendedCard(
 ) {
   val isDark = LocalManoDarkTheme.current
   val palette = rememberCardCarePalette()
+  val supplementGlyphs = rememberManoSupplementGlyphs()
   var activeGroupId by rememberSaveable { mutableStateOf(ChildCareProductGroup.SUPPLEMENTS.id) }
   var selectedAgeFilterId by rememberSaveable { mutableStateOf(ChildCareAgeFilter.ALL.id) }
   var searchExpanded by rememberSaveable { mutableStateOf(false) }
@@ -911,7 +912,20 @@ fun SupplementsHygieneRecommendedCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
               ) {
-                if (product.photoResId != null) {
+                val supplementGlyph = supplementGlyphs[product.id]
+                if (supplementGlyph != null) {
+                  val accent = product.accentRole.resolveAccentColor()
+                  Surface(
+                    color = accent.copy(alpha = 0.10f),
+                    shape = RoundedCornerShape(13.dp),
+                    border = BorderStroke(1.dp, accent.copy(alpha = 0.22f)),
+                    modifier = Modifier.size(46.dp).testTag("recommended_product_glyph_${product.id}"),
+                  ) {
+                    Box(contentAlignment = Alignment.Center) {
+                      CatalogCategoryIcon(supplementGlyph, Modifier.size(24.dp), tint = accent)
+                    }
+                  }
+                } else if (product.photoResId != null) {
                   Surface(
                     shape = RoundedCornerShape(13.dp),
                     border = BorderStroke(1.dp, palette.divider),

@@ -294,11 +294,11 @@ class ManoSupplementsHygieneAndNoLabTest {
       }
     }
 
-    composeTestRule.onNodeWithTag("recommended_product_photo_rec_vit_d3", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_product_photo_rec_iron_drops", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_product_photo_rec_zinc_multi", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_product_photo_rec_probiotic", useUnmergedTree = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_product_photo_rec_omega3", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_glyph_rec_vit_d3", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_glyph_rec_iron_drops", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_glyph_rec_zinc_multi", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_glyph_rec_probiotic", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_glyph_rec_omega3", useUnmergedTree = true).assertIsDisplayed()
 
     composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_vit_d3").assertIsDisplayed()
     composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_vit_d3").performClick()

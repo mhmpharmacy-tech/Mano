@@ -9,6 +9,7 @@ import { getTreatmentSlotCounts } from '../domain/treatmentPlan.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
 import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
+import { ManoSupplementGlyph } from '../components/ManoSupplementGlyph.tsx';
 import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
 import { getFeatureTheme } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
@@ -35,7 +36,7 @@ const GUIDE_GROUPS = FEATURE_GROUPS.map((group) => ({
   featureIds: group.featureIds.filter((id) => !VISIBLE_FEATURE_IDS.has(id)),
 })).filter((group) => group.featureIds.length > 0);
 
-const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements' && p.photoPath);
+const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements');
 const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
   rec_vit_d3: 'supp_vit_ad_d3',
   rec_iron_drops: 'supp_iron',
@@ -377,13 +378,7 @@ export const HomeScreen: React.FC = () => {
                 }
                 className="flex min-w-0 items-center gap-3 rounded-[14px] border border-[#E5E0D5]/80 bg-[#FBF9F4]/70 p-2.5 text-right transition-colors hover:border-[#EAD19E] hover:bg-[#FBF1DC]/55 dark:border-[#264148] dark:bg-[#192F34]/55 dark:hover:border-[#5C4624] dark:hover:bg-[#192F34]"
               >
-                {item.photoPath ? (
-                  <img
-                    src={item.photoPath}
-                    alt={item.titleFa}
-                    className="mano-product-photo h-12 w-12 shrink-0 rounded-[10px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
-                  />
-                ) : null}
+                <ManoSupplementGlyph productId={item.id} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{item.categoryTagFa}</div>
                   <div className="mt-0.5 truncate text-[11px] text-[#476260] dark:text-[#A4BEB9]">{item.ageHintFa}</div>

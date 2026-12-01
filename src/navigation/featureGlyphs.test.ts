@@ -44,3 +44,27 @@ test('home copy reflects current educational functionality without unsupported c
     assert.doesNotMatch(source, /محاسبه‌گر ایمن دوز تب‌بر|بر پایه شواهد بالینی|شواهد‌محور کودک/);
   }
 });
+
+test('five supplement category glyphs share one production asset without replacing detail photos', () => {
+  const spec = JSON.parse(readFileSync(new URL('../data/feature-glyphs/supplement-glyphs.json', import.meta.url), 'utf8'));
+  const ids = ['rec_vit_d3', 'rec_iron_drops', 'rec_zinc_multi', 'rec_probiotic', 'rec_omega3'];
+  assert.equal(spec.schemaVersion, 1);
+  assert.equal(spec.viewBox, 24);
+  assert.equal(spec.strokeWidth, 1.75);
+  assert.deepEqual(Object.keys(spec.icons).sort(), ids.sort());
+  assert.equal(new Set(Object.values(spec.icons).map(p => JSON.stringify(p))).size, 5);
+  for (const paths of Object.values(spec.icons) as string[][]) {
+    for (const path of paths) assert.match(path, /^M[0-9A-Za-z. ,-]+$/);
+  }
+  const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  assert.match(home, /ManoSupplementGlyph productId=\{item.id\}/);
+  const web = readFileSync(new URL('../components/ManoSupplementGlyph.tsx', import.meta.url), 'utf8');
+  assert.match(web, /supplement-glyphs\.json\?raw/);
+  const android = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/ManoFeatureGlyph.kt', import.meta.url), 'utf8');
+  assert.match(android, /rememberManoGlyphAsset\("supplement-glyphs\.json"\)/);
+  const card = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/SupplementsHygieneRecommendedCard.kt', import.meta.url), 'utf8');
+  assert.match(card, /supplementGlyphs\[product.id\]/);
+  assert.match(card, /recommended_sheet_photo_/);
+  const webCard = readFileSync(new URL('../components/SupplementsHygieneRecommendedCard.tsx', import.meta.url), 'utf8');
+  assert.match(webCard, /selectedProduct\.photoPath/);
+});

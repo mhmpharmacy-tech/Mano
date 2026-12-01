@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { ManoSupplementGlyph, hasManoSupplementGlyph } from './ManoSupplementGlyph.tsx';
 import {
   AlertTriangle,
   Baby,
@@ -122,7 +123,9 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
             className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[14px] px-2 py-3 text-right transition-colors hover:bg-[#F1F7F5] dark:hover:bg-[#192F34]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              {product.photoPath ? (
+              {hasManoSupplementGlyph(product.id) ? (
+                <ManoSupplementGlyph productId={product.id} />
+              ) : product.photoPath ? (
                 <img
                   src={product.photoPath}
                   alt={product.titleFa}
