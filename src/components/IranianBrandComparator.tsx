@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeftRight,
   FlaskConical,
@@ -21,22 +21,33 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   preferredLeftVariantId = null,
   defaultHygiene = false,
 }) => {
-  const [activeCategoryId, setActiveCategoryId] = useState<string>(
-    preferredCategoryId ?? (defaultHygiene ? 'cmp_diaper' : 'cmp_iron'),
+  const preferredCategory = IRANIAN_COMPARE_CATEGORIES.find(
+    (category) => category.id === preferredCategoryId && category.variants.length >= 2,
   );
-  const [leftId, setLeftId] = useState<string>('');
-  const [rightId, setRightId] = useState<string>('');
+  const preferredLeft = preferredCategory?.variants.find(
+    (variant) => variant.id === preferredLeftVariantId,
+  ) ?? preferredCategory?.variants[0];
+  const preferredRight = preferredCategory?.variants.find(
+    (variant) => variant.id !== preferredLeft?.id,
+  );
+  const preferenceKey = JSON.stringify([preferredCategoryId, preferredLeftVariantId]);
+  const [previousPreferenceKey, setPreviousPreferenceKey] = useState(preferenceKey);
+  const [activeCategoryId, setActiveCategoryId] = useState<string>(
+    preferredCategory?.id ?? (defaultHygiene ? 'cmp_diaper' : 'cmp_iron'),
+  );
+  const [leftId, setLeftId] = useState<string>(preferredLeft?.id ?? '');
+  const [rightId, setRightId] = useState<string>(preferredRight?.id ?? '');
 
-  useEffect(() => {
-    if (!preferredCategoryId) return;
-    const cat = IRANIAN_COMPARE_CATEGORIES.find((c) => c.id === preferredCategoryId);
-    if (!cat || cat.variants.length < 2) return;
-    setActiveCategoryId(cat.id);
-    const left = cat.variants.find((v) => v.id === preferredLeftVariantId) ?? cat.variants[0];
-    const right = cat.variants.find((v) => v.id !== left.id) ?? cat.variants[1];
-    setLeftId(left.id);
-    setRightId(right.id);
-  }, [preferredCategoryId, preferredLeftVariantId]);
+  // Reconcile a changed external selection before rendering, not in an effect.
+  // Unchanged or absent preferences must not override manual brand selections.
+  if (preferenceKey !== previousPreferenceKey) {
+    setPreviousPreferenceKey(preferenceKey);
+    if (preferredCategory && preferredLeft && preferredRight) {
+      setActiveCategoryId(preferredCategory.id);
+      setLeftId(preferredLeft.id);
+      setRightId(preferredRight.id);
+    }
+  }
 
   const activeCategory =
     IRANIAN_COMPARE_CATEGORIES.find((c) => c.id === activeCategoryId) ?? IRANIAN_COMPARE_CATEGORIES[0];
