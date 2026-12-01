@@ -20,6 +20,7 @@ import {
 import type { SupplementOrHygieneGuide } from '../domain/models.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygieneRecommendedCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
@@ -338,6 +339,8 @@ export const SupplementsHygieneScreen: React.FC<{
           childAliasFa={childDisplayName}
         />
       </div>
+
+      <SupplementsHygieneRecommendedCard onAskPharmacist={(category) => navigate({ name: 'ask-pharmacist', initialTopic: category === 'skin' ? 'skin' : 'supplement' })} />
 
       {/* Daily Routine Progress Card */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
