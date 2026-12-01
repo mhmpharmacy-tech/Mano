@@ -22,7 +22,8 @@
     "check": "npm run typecheck && npm run lint && npm test && npm run test:web",
     "hosting:web:config": "tsx scripts/generate-web-hosting-config.ts",
     "verify:web-build": "tsx scripts/verify-web-build.ts",
-    "predev": "node scripts/prepare-mascot.mjs"
+    "predev": "node scripts/prepare-mascot.mjs",
+    "photos:import": "node scripts/import-product-photos.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

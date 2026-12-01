@@ -57,3 +57,48 @@ test('canonical orbital mascot restores the missing cap and lower body while pre
   for (const [x,y] of [[0,0],[511,0],[0,511],[511,511],[100,360],[438,330]]) assert.equal(after.data[(y*512+x)*4+3],before.data[(y*512+x)*4+3], 'Do not fill background or ring openings');
   for(let i=0;i<before.data.length;i+=4) if(before.data[i+3]===255) assert.ok(before.data.subarray(i,i+4).equals(after.data.subarray(i,i+4)), 'Original opaque pixels must be preserved');
 });
+
+
+test('dedicated iron packaging photos are installed before release', async () => {
+  const catalog=await readFile(new URL('../src/data/iranianPediatricCatalog.ts',import.meta.url),'utf8');
+  const products={"var_iron_sideral":"sideral-gocce","var_iron_ferrofort":"ferro-fort-children","var_iron_pediabest":"pediabest-iron"};
+  for(const [id,name] of Object.entries(products)){
+    const path='/assets/images/products/'+name+'.webp';
+    const segment=catalog.slice(catalog.indexOf("id: '"+id+"'"));
+    assert.ok(segment.slice(0,segment.indexOf('servingUnitFa')).includes(path), 'Wrong packaging association: '+id);
+    const bytes=await readFile(new URL('../public'+path,import.meta.url));
+    assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+    assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+  }
+});
+
+
+test('product photo review covers each catalog variant and approved images match reviewed hashes', async () => {
+  const {createHash} = await import('node:crypto');
+  const catalog=await readFile(new URL('../src/data/iranianPediatricCatalog.ts',import.meta.url),'utf8');
+  const review=JSON.parse(await readFile(new URL('../docs/product-photo-review.json',import.meta.url),'utf8'));
+  const ids=[...catalog.matchAll(/id: '((?:var_|hyg_)[^']+)'/g)].map(m=>m[1]).sort();
+  assert.deepEqual(review.records.map(r=>r.id).sort(),ids);
+  assert.equal(new Set(review.records.map(r=>r.id)).size,ids.length);
+  for(const record of review.records){
+    if(record.status!=='approved') continue;
+    assert.match(record.localPath,/^\/assets\/images\/products\/[a-z0-9-]+\.webp$/);
+    assert.match(record.approvedSha256,/^[a-f0-9]{64}$/);
+    const bytes=await readFile(new URL('../public'+record.localPath,import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),record.approvedSha256);
+  }
+  for(const path of ['IranianBrandComparator','IranianProductVariantsSection']){
+    const source=await readFile(new URL('../src/components/'+path+'.tsx',import.meta.url),'utf8');
+    assert.match(source,/<VerifiedProductPhoto variant=\{variant\}/);
+    assert.doesNotMatch(source,/<img\s+src=\{variant.photoPath\}/);
+  }
+});
+
+
+test('seven proposed product additions remain separate from clinical catalog until reviewed', async () => {
+  const pending=JSON.parse(await readFile(new URL('../docs/product-candidates.json',import.meta.url),'utf8'));
+  assert.equal(pending.length,7);
+  assert.equal(pending.find(r=>r.id==='candidate_folimax').category,'folic-acid');
+  assert.equal(pending.find(r=>r.id==='candidate_multi_avifer').category,'multivitamin-iron-zinc');
+  assert.ok(pending.every(r=>r.publicCatalogEnabled===false && r.status==='clinical-review-required'));
+});

@@ -265,7 +265,36 @@ export const SupplementsHygieneScreen: React.FC<{
               }}
               className="min-h-[44px] rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white dark:bg-[#66DFD1] dark:text-[#0B1618]"
             >
-              نمایش همه موارد
+              {guide.photoPath ? (
+                <img
+                  src={guide.photoPath}
+                  alt={guide.titleFa}
+                  className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
+                />
+              ) : null}
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="text-xs font-semibold text-[#266B45] dark:text-[#7ED4A3]">
+                  {guide.ageGroupFa} · {guide.sourceLabelFa}
+                </div>
+                <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{guide.titleFa}</h3>
+                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{guide.summaryFa}</p>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {catalogCount > 0 ? (
+                    <span className="inline-block rounded-[10px] bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                      {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
+                    </span>
+                  ) : null}
+                  {guide.shortHighlightFa ? (
+                    <span className="inline-block rounded-[10px] bg-[#E7F3E8] px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+                      {guide.shortHighlightFa}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                <span>جدول ترکیبات</span>
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </span>
             </button>
           </div>
         ) : (
@@ -413,7 +442,7 @@ export const SupplementsHygieneScreen: React.FC<{
               <img
                 src={selectedGuide.photoPath}
                 alt={selectedGuide.titleFa}
-                className="h-36 w-full rounded-[16px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                className="mano-product-photo h-36 w-full rounded-[16px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
               />
             ) : null}
 

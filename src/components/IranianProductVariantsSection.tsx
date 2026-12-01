@@ -1,3 +1,4 @@
+import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import {
   ArrowLeftRight,
@@ -47,7 +48,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
       </div>
 
       {/* Product Cards with Studio 4:3 Photos & Per-Dose Ingredient Tables */}
-      <div className="space-y-3 rounded-[16px] border border-[#E5E0D5] bg-[#FBF9F4] p-3.5 dark:border-[#264148] dark:bg-[#0F1D21]">
+      <div className="space-y-3 border-y border-[#D2E7E3] py-4 dark:border-[#264148]">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
             <Pill className="h-4 w-4" />
@@ -57,7 +58,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               محصولات داروخانه‌ای ایران ({catalog.formsBadgeFa})
             </h4>
             <p className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">
-              تصویر استودیویی، جدول دقیق ترکیبات هر دوز، نحوه مصرف و هشدارهای هم‌پوشانی
+              عکس بسته‌بندی تأییدشده در صورت وجود، ترکیبات بر اساس واحد درج‌شده و هشدارهای هم‌پوشانی
             </p>
           </div>
         </div>
@@ -73,14 +74,10 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               <article
                 key={variant.id}
                 data-testid={`iranian-variant-${variant.id}`}
-                className="space-y-3 rounded-[14px] border border-[#E5E0D5] bg-white p-3.5 dark:border-[#264148] dark:bg-[#122226]"
+                className="space-y-3 border-b border-[#D2E7E3] px-1 pb-5 pt-3 last:border-b-0 sm:px-3 dark:border-[#264148]"
               >
                 <div className="flex items-start gap-3">
-                  <img
-                    src={variant.photoPath}
-                    alt={variant.nameFa}
-                    className="aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
-                  />
+                  <VerifiedProductPhoto variant={variant} />
                   <div className="min-w-0 flex-1 space-y-1">
                     <h5 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
                       {variant.nameFa}
@@ -151,11 +148,11 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     <div className="divide-y divide-[#E5E0D5]/70 dark:divide-[#264148]/70">
                       {variant.ingredients.map((ing, ingIdx) => (
                         <div key={ingIdx} className="px-3 py-2">
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
                             <span className="text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                               {ing.nameFa}
                             </span>
-                            <span className="shrink-0 rounded-md bg-[#E1F1F7] px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
+                            <span className="max-w-full break-words rounded-md bg-[#E1F1F7] px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
                               {ing.amountPerDoseFa}
                             </span>
                           </div>
