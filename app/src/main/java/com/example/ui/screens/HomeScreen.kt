@@ -148,6 +148,11 @@ import com.example.ui.theme.HeroDarkMid
 import com.example.ui.theme.HeroWarmCream
 import com.example.ui.theme.MascotOrbDarkEdge
 import com.example.ui.theme.MascotOrbDarkMid
+import com.example.ui.theme.MascotOrbLightMid
+import com.example.ui.theme.MascotOrbLightEdge
+import com.example.ui.theme.MascotOrbLightRim
+import com.example.ui.theme.MascotOrbLightAqua
+import com.example.ui.theme.MascotOrbLightLavender
 import com.example.ui.theme.MutedSlate
 import com.example.ui.theme.ParticleTealTint
 import com.example.ui.theme.WarmIvory
@@ -1062,18 +1067,18 @@ fun OrbitalMenu(
               .scale(mascotBreathScale * mascotTapScale.value)
               .rotate(mascotGentleTiltDeg)
               .shadow(
-                elevation = (12f + 5f * breathLuminescence).dp,
+                elevation = (if (isDark) 12f + 5f * breathLuminescence else 5f + 2f * breathLuminescence).dp,
                 shape = CircleShape,
-                ambientColor = SeaGreen.copy(alpha = if (isDark) 0.42f else 0.28f),
-                spotColor = SkyCare.copy(alpha = if (isDark) 0.36f else 0.24f),
+                ambientColor = SeaGreen.copy(alpha = if (isDark) 0.42f else 0.16f),
+                spotColor = SkyCare.copy(alpha = if (isDark) 0.36f else 0.12f),
               )
               .clip(CircleShape)
               .background(
                 Brush.radialGradient(
                   listOf(
                     PureWhite,
-                    if (isDark) MascotOrbDarkMid else CalmAquaSurface.copy(alpha = 0.88f),
-                    if (isDark) MascotOrbDarkEdge else SkySurface.copy(alpha = 0.84f),
+                    if (isDark) MascotOrbDarkMid else MascotOrbLightMid,
+                    if (isDark) MascotOrbDarkEdge else MascotOrbLightEdge,
                   )
                 )
               )
@@ -1082,9 +1087,9 @@ fun OrbitalMenu(
                 brush = Brush.linearGradient(
                   listOf(
                     PureWhite.copy(alpha = if (isDark) 0.55f else 0.92f),
-                    SeaGreen.copy(alpha = 0.84f),
-                    TealGlow.copy(alpha = 0.88f),
-                    SkyCare.copy(alpha = 0.78f),
+                    if (isDark) SeaGreen.copy(alpha = 0.84f) else MascotOrbLightRim,
+                    if (isDark) TealGlow.copy(alpha = 0.88f) else MascotOrbLightAqua,
+                    if (isDark) SkyCare.copy(alpha = 0.78f) else MascotOrbLightLavender,
                   )
                 ),
                 shape = CircleShape,

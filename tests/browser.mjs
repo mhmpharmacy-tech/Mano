@@ -612,7 +612,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   for (const [id, screenId] of destinations) {
     await trigger.click();
     await tools.waitFor();
-    assert.equal(await tools.locator("section[aria-labelledby]").count(), 4, "The complete catalog must remain grouped by user task");
+    assert.equal(await tools.locator("section[aria-labelledby^=\"mano-tools-group-\"]").count(), 4, "The complete family catalog must remain grouped by user task");
+    assert.equal(await tools.getByTestId("open-pharmacist-portal-link").getAttribute("href"), "/pharmacist/", "Separate staff portal must remain reachable");
     assert.equal(await tools.locator('[data-testid^="hub-destination-"]').count(), 16);
     await tools.getByTestId(`hub-destination-${id}`).click();
     await page.getByTestId(screenId).waitFor();

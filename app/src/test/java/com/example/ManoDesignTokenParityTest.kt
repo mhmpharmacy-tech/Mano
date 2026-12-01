@@ -212,9 +212,15 @@ class ManoDesignTokenParityTest {
     val pharmacistHtml = File(root, "public/pharmacist/index.html").readText()
     assertTrue(pharmacistHtml.contains("/assets/mano-tokens.css"))
     assertTrue(pharmacistHtml.contains("default-src 'none'"))
-    assertTrue(pharmacistHtml.contains("connect-src 'none'"))
+    // The redesigned portal uses a same-origin, read-only health probe and an external script.
+    assertTrue(pharmacistHtml.contains("connect-src 'self'"))
     assertTrue(pharmacistHtml.contains("font-src 'self'"))
-    assertTrue(pharmacistHtml.contains("com.aistudio.manokids.rnkvpx"))
+    assertTrue(pharmacistHtml.contains("script-src 'self'"))
+    assertTrue(!pharmacistHtml.contains("'unsafe-inline'"))
+    assertTrue(pharmacistHtml.contains("src=\"/pharmacist/portal.js\""))
+    val pharmacistJs = File(root, "public/pharmacist/portal.js").readText()
+    assertTrue(pharmacistJs.contains("fetch('/api/health'"))
+    assertTrue(pharmacistJs.contains("com.aistudio.manokids.rnkvpx"))
 
     val careHtml = File(root, "public/care/index.html").readText()
     assertTrue(careHtml.contains("/assets/mano-tokens.css"))

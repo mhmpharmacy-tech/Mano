@@ -107,3 +107,14 @@ test("eye, nasal and wet cough pathways preserve infant and duration referrals",
 test("ear symptoms in an infant require clinician review", () => {
   assert.equal(evaluateServerTriage({ageBandId: "infant_3_12m", symptomFlowId: "ear"}).outcome, "NEEDS_TIMELY_REVIEW");
 });
+
+
+test("new abdominal pain and skin rash pathways cannot issue a nonurgent pass before clinical validation", () => {
+  for (const symptomFlowId of ["abdominal_pain", "skin_rash"]) {
+    for (const ageBandId of ["newborn", "infant_3_12m", "toddler_1_3y", "preschool_3_6y", "school_6_plus"]) {
+      assert.equal(evaluateServerTriage({ ageBandId, symptomFlowId }).outcome, "NEEDS_TIMELY_REVIEW");
+    }
+  }
+  assert.equal(evaluateServerTriage({ageBandId: "toddler_1_3y", symptomFlowId: "abdominal_pain", selectedRedFlagIds: ["abd_rlq_severe"]}).outcome, "URGENT_EMERGENCY");
+  assert.equal(evaluateServerTriage({ageBandId: "toddler_1_3y", symptomFlowId: "skin_rash", selectedRedFlagIds: ["rash_anaphylaxis"]}).outcome, "URGENT_EMERGENCY");
+});

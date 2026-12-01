@@ -156,6 +156,7 @@ test('public health reflects release and access configuration without exposing i
       ok: true,
       clinicalServiceEnabled: policy.clinicalServiceEnabled,
       aiServiceAvailable: policy.clinicalServiceEnabled && policy.accessToken !== null,
+      gatewayConfigured: policy.clinicalServiceEnabled && policy.accessToken !== null,
       offlineEnginesIndependent: true,
     });
     assert.equal(JSON.stringify(body).includes(ACCESS_TOKEN), false);

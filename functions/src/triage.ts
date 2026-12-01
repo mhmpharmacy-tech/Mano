@@ -57,6 +57,10 @@ const CRITICAL_RED_FLAG_IDS = new Set<string>([
   "stridor_rest", "choking_history", "fever_blisters", "severe_dehyd",
   "mastoid_swelling", "ear_battery", "nasal_battery", "heavy_blood_sputum", "eye_vision", "eye_injury", "eye_chemical", "eye_orbital",
   "green_vomit", "unable_fluids", "infant_no_meconium",
+  // Match the newly shipped web warning IDs without reducing urgency.
+  "abd_rlq_severe", "abd_bilious_blood_vomit", "abd_intussusception",
+  "abd_rigid_swollen", "abd_groin_scrotum",
+  "rash_glass_nonblanch", "rash_anaphylaxis", "rash_newborn_fever",
 ]);
 
 const REVIEW_RED_FLAG_IDS = new Set([
@@ -64,6 +68,7 @@ const REVIEW_RED_FLAG_IDS = new Set([
   "nasal_foreign_body", "poor_feeding", "blood_in_sputum", "eye_contact",
   "ear_pain_or_crying", "painful_fissure", "prolonged_2w",
   "spreading_severe", "no_improve_3d", "bloody_diarrhea",
+  "abd_urinary_or_24h", "rash_infected_cellulitis", "rash_eye_mouth",
 ]);
 
 const HIGH_RISK_COMPACT_KEYWORDS = [
@@ -269,7 +274,9 @@ export function evaluateServerTriage(
   const youngInfant = ageBandId === "newborn" && ["eye", "runny_nose", "wet_cough"].includes(symptomFlowId);
   const earReview = symptomFlowId === "ear" &&
     (ageBandId === "newborn" || ageBandId === "infant_3_12m" || (duration ?? 0) >= 72);
-  if (earReview || youngInfant || redFlags.some((id) => REVIEW_RED_FLAG_IDS.has(id)) || infantHighFever || prolonged) {
+  // New pathways require clinician review until their server eligibility rules are validated.
+  const newPathwayReview = symptomFlowId === "abdominal_pain" || symptomFlowId === "skin_rash";
+  if (newPathwayReview || earReview || youngInfant || redFlags.some((id) => REVIEW_RED_FLAG_IDS.has(id)) || infantHighFever || prolonged) {
     return {
       outcome: "NEEDS_TIMELY_REVIEW",
       ageBandId, symptomFlowId,

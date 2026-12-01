@@ -218,7 +218,7 @@ try{
   await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await desk.locator('[name=text]').waitFor();
   await f.goto(site.origin+'/?autostart=1#/');
-  await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه',exact:true}).click();
+  await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor();
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();

@@ -34,6 +34,8 @@ export const VALID_SYMPTOM_FLOWS = [
   "diarrhea",
   "constipation",
   "rash",
+  "abdominal_pain",
+  "skin_rash",
   "otc_question",
   "supplement_question",
   "general",

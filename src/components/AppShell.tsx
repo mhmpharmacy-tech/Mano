@@ -40,11 +40,31 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   React.useEffect(() => {
     let frame = 0;
+    const root = document.documentElement;
+    const previousTop = root.style.scrollPaddingTop;
+    const previousBottom = root.style.scrollPaddingBottom;
+    const observedMain = mainRef.current;
+    const previousMainPadding = observedMain?.style.paddingBottom ?? '';
+    const updateChromeInsets = () => {
+      const header = headerRef.current;
+      const nav = mobileNavRef.current;
+      const top = header?.getBoundingClientRect().height ?? 0;
+      const bottom = nav && nav.getClientRects().length ? nav.getBoundingClientRect().height : 0;
+      root.style.scrollPaddingTop = `${Math.ceil(top) + 8}px`;
+      root.style.scrollPaddingBottom = `${Math.ceil(bottom) + 8}px`;
+      if (mainRef.current) mainRef.current.style.paddingBottom = `${Math.ceil(bottom) + 32}px`;
+    };
+    updateChromeInsets();
+    const observer = new ResizeObserver(updateChromeInsets);
+    if (headerRef.current) observer.observe(headerRef.current);
+    if (mobileNavRef.current) observer.observe(mobileNavRef.current);
+    window.addEventListener('resize', updateChromeInsets);
     const revealFocusedControl = () => {
       const main = mainRef.current;
       const focused = document.activeElement;
       if (!(focused instanceof HTMLElement) || !main || focused === main ||
-          !main.contains(focused) || !focused.matches(':focus-visible')) return;
+          !main.contains(focused)) return;
+      updateChromeInsets();
 
       const rect = focused.getBoundingClientRect();
       const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
@@ -72,6 +92,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     document.addEventListener('keyup', onTabUp);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('resize', updateChromeInsets);
+      root.style.scrollPaddingTop = previousTop;
+      root.style.scrollPaddingBottom = previousBottom;
+      if (observedMain) observedMain.style.paddingBottom = previousMainPadding;
       document.removeEventListener('focusin', scheduleReveal);
       document.removeEventListener('keyup', onTabUp);
     };
@@ -102,18 +127,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
       {/* Editorial Top Header Bar */}
       <header ref={headerRef} className="sticky top-0 z-30 border-b border-[#E5E0D5] bg-[#FBF9F4]/95 backdrop-blur-md dark:border-[#264148] dark:bg-[#0B1618]/95">
-        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
           {/* Brand Lockup: Framed MANO Mascot + Readex Pro Wordmark */}
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-[14px] py-1 text-[#0F5C58] dark:text-[#66DFD1]"
+            className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-[14px] py-1 text-[#0F5C58] dark:text-[#66DFD1]"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border border-[#BCE2DC] bg-[#E1F3F0] p-1 shadow-xs dark:border-[#265553] dark:bg-[#143232]">
+            <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[13px] border border-[#BCE2DC] bg-[#E1F3F0] p-1 shadow-xs dark:border-[#265553] dark:bg-[#143232]">
               <img
                 src="/assets/images/img_mano_hero_clean.png"
                 alt=""
-                className="h-8 w-8 shrink-0 object-contain"
+                className="h-[32px] w-[32px] shrink-0 object-contain"
                 referrerPolicy="no-referrer"
               />
             </span>
@@ -121,7 +146,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           </button>
 
           {/* Desktop Quick Nav Links */}
-          <nav aria-label="ناوبری اصلی" className="hidden items-center justify-center gap-1 lg:flex">
+          <nav aria-label="ناوبری اصلی" className="hidden min-w-0 flex-wrap items-center justify-center gap-1 lg:flex">
             <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
               خانه
             </button>
@@ -140,7 +165,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           </nav>
 
           {/* End Actions: Solid Emerald-Teal "ابزارها و پرونده" Pill + Iris-Tinted Profile Button */}
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setHubOpen(true)}
@@ -148,10 +173,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
             >
-              <LayoutGrid className="h-4 w-4" />
-              <span>ابزارها و پرونده</span>
+              <LayoutGrid aria-hidden="true" className="h-[16px] w-[16px] shrink-0" />
+              <span className="min-w-0 break-words">ابزارها و پرونده</span>
             </button>
 
             <button
