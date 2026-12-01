@@ -9,7 +9,7 @@ import { getTreatmentSlotCounts } from '../domain/treatmentPlan.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
 import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
-import { FEATURE_ICONS } from '../components/featureIcons.ts';
+import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
 import { getFeatureTheme } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
@@ -58,7 +58,6 @@ export const HomeScreen: React.FC = () => {
 
   const renderFeature = (id: FeatureId) => {
     const feature = FEATURES[id];
-    const Icon = FEATURE_ICONS[feature.iconKey];
     const family = getFeatureTheme(id);
     return (
       <button
@@ -68,8 +67,8 @@ export const HomeScreen: React.FC = () => {
         data-testid={`home-tool-${id}`}
         className={`group grid min-h-[72px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-[8px] rounded-[16px] border border-[#E5E0D5]/75 bg-[#FBF9F4]/70 px-[8px] py-[10px] text-right transition-all hover:shadow-xs dark:border-[#264148]/80 dark:bg-[#192F34]/55 ${family.cardHoverClass}`}
       >
-        <span className={`flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[13px] transition-colors ${family.iconTileClass}`}>
-          <Icon aria-hidden="true" className="h-[20px] w-[20px]" />
+        <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
+          <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[22px] w-[22px]" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-display-fa block text-sm font-bold leading-[1.4] text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
@@ -110,9 +109,9 @@ export const HomeScreen: React.FC = () => {
           {/* Right Column (RTL Start): Eyebrow, Readex Pro Headline, High-Contrast CTAs, Frosted Child Strip */}
           <div className="space-y-4 md:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[11px] font-bold text-[#E0F4F2] backdrop-blur-md">
-                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#F2A679]" />
-                <span>دستیار مراقبت هوشمند و شواهد‌محور کودک</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D2E7E3] bg-white/70 px-3 py-1 text-[11px] font-bold text-[#0F5C58] dark:border-white/25 dark:bg-white/14 dark:text-[#E0F4F2] backdrop-blur-md">
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#317F79] dark:text-[#F2A679]" />
+                <span>ابزارهای آموزشی و ثبت مراقبت کودک</span>
               </span>
 
               {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
@@ -132,10 +131,10 @@ export const HomeScreen: React.FC = () => {
                 id="home-heading"
                 className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
               >
-                مراقبت دقیق و آرام کودک در خانه، بر پایه شواهد بالینی
+                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم
               </h1>
-              <p className="max-w-xl text-xs leading-6 text-[#E0F4F2]/92 sm:text-sm sm:leading-7">
-                بررسی ساختاریافته علائم هشدار، محاسبه‌گر ایمن دوز تب‌بر و پیگیری ۲۴ ساعته داروهای کودک؛ همراه خانواده در کنار پزشک و داروساز.
+              <p className="max-w-xl text-xs leading-6 text-[#476260] dark:text-[#E0F4F2]/92 sm:text-sm sm:leading-7">
+                مرور آموزشی علائم هشدار، نمایش حجم داروی مایع بر پایه اطلاعات واردشده و مرور ثبت‌های مصرف؛ در کنار پزشک و داروساز.
               </p>
             </div>
 
@@ -158,7 +157,7 @@ export const HomeScreen: React.FC = () => {
                 className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-white/35 bg-white/14 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/22"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
-                <span>محاسبه دوز تب‌بر</span>
+                <span>نمایش حجم تب‌بر</span>
               </button>
             </div>
 
@@ -342,7 +341,7 @@ export const HomeScreen: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[#EAD19E] bg-[#FBF1DC] text-[#945B10] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">
-                <Sparkles aria-hidden="true" className="h-5 w-5" />
+                <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />
               </span>
               <div>
                 <h2 id="home-supplements-heading" className="font-display-fa text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">

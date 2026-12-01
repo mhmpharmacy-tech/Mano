@@ -379,7 +379,7 @@ export const SupplementsHygieneScreen: React.FC<{
       </section>
 
       {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && (
-        <CatalogIntakeReview childAgeMonths={effectiveChildAgeMonths} childAliasFa={childDisplayName} />
+        <CatalogIntakeReview />
       )}
 
       {/* Guide Detail Modal */}

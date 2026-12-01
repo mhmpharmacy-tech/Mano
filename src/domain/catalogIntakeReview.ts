@@ -83,3 +83,18 @@ export function filterIntakeProducts(
     return classifyIntakeFormula(p).tags.includes(formulaFilter);
   });
 }
+
+export interface IntakeCategory {
+  id: string;
+  titleFa: string;
+  products: IntakeProduct[];
+}
+export type IntakeSearchResult = IntakeProduct & { categoryId: string; categoryTitleFa: string };
+
+export function searchIntakeCatalog(categories: IntakeCategory[], categoryId: string, query: string): IntakeSearchResult[] {
+  return categories
+    .filter(c => categoryId === 'all' || c.id === categoryId)
+    .flatMap(c => filterIntakeProducts(c.products, query).map(p => ({
+      ...p, categoryId: c.id, categoryTitleFa: c.titleFa,
+    })));
+}

@@ -1,22 +1,18 @@
 import React, { useState } from 'react';
 import {
   AlertOctagon,
-  Calculator,
   ExternalLink,
-  Home,
   LayoutGrid,
   Moon,
-  Scale,
   Search,
   ShieldCheck,
-  Stethoscope,
   Sun,
   User,
   X,
 } from 'lucide-react';
 import { useMano, type AppRoute } from '../state/ManoStore.tsx';
 import { FEATURES, FEATURE_GROUPS } from '../navigation/featureCatalog.ts';
-import { FEATURE_ICONS } from './featureIcons.ts';
+import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { getFeatureTheme, HARMONIC_FAMILIES } from './featureTheme.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { GlobalSearchModal } from './GlobalSearchModal.tsx';
@@ -258,10 +254,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       >
         <div className="grid h-16 grid-cols-5 gap-1 py-1.5">
           {[
-            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), Icon: Home, family: HARMONIC_FAMILIES.emerald },
-            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), Icon: Stethoscope, family: HARMONIC_FAMILIES.coral },
-            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), Icon: Calculator, family: HARMONIC_FAMILIES.emerald },
-            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), Icon: Scale, family: HARMONIC_FAMILIES.olive },
+            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
+            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
+            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), iconKey: 'Calculator' as const, family: HARMONIC_FAMILIES.emerald },
+            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), iconKey: 'Scale' as const, family: HARMONIC_FAMILIES.olive },
           ].map((tab) => (
             <button
               key={tab.label}
@@ -274,7 +270,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
               }`}
             >
-              <tab.Icon className="h-[19px] w-[19px]" />
+              <ManoFeatureGlyph iconKey={tab.iconKey} className="h-[22px] w-[22px]" />
               <span>{tab.label}</span>
             </button>
           ))}
@@ -290,7 +286,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
             }`}
           >
-            <LayoutGrid className="h-[19px] w-[19px]" />
+            <ManoFeatureGlyph iconKey="GridView" className="h-[19px] w-[19px]" />
             <span>همه</span>
           </button>
         </div>
@@ -372,7 +368,6 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {group.featureIds.map((id) => {
                     const dest = FEATURES[id];
-                    const Icon = FEATURE_ICONS[dest.iconKey];
                     const family = getFeatureTheme(id);
                     return (
                   <button
@@ -387,7 +382,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     className={`group flex items-start gap-2.5 rounded-[18px] border border-[#E5E0D5] bg-[#FBF9F4]/85 p-3 text-right transition-colors dark:border-[#264148] dark:bg-[#192F34]/65 ${family.cardHoverClass}`}
                   >
                     <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] transition-colors ${family.iconTileClass}`}>
-                      <Icon className="h-4 w-4" />
+                      <ManoFeatureGlyph iconKey={dest.iconKey} className="h-[20px] w-[20px]" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">{dest.labelFa}</div>
