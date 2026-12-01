@@ -9,6 +9,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.ui.components.OfflineEmergencyDialog
@@ -35,13 +36,13 @@ class ManoSuspensionsAndEmergencyTest {
 
   @Test
   fun catalogDefinitions_coverSuspensionsFormulasAndEmergencyProtocols() {
-    assertEquals(6, PediatricSuspensionAndFormulaCatalog.suspensionGuides.size)
+    assertEquals(6, PediatricSuspensionAndFormulaCatalog.SUSPENSIONS.size)
     val coAmox =
-      PediatricSuspensionAndFormulaCatalog.suspensionGuides.first { it.id == "susp_co_amoxiclav" }
+      PediatricSuspensionAndFormulaCatalog.SUSPENSIONS.first { it.id == "susp_co_amoxiclav" }
     assertTrue(coAmox.concentrationsFa.size >= 4)
-    assertTrue(coAmox.reconstitutionAndStorageFa.contains("یخچال"))
+    assertTrue(coAmox.openedShelfLifeFa.contains("یخچال"))
 
-    assertEquals(5, PediatricSuspensionAndFormulaCatalog.formulaGroups.size)
+    assertEquals(5, PediatricSuspensionAndFormulaCatalog.VERIFIED_FORMULA_GROUPS.size)
     assertEquals("stage_1_0_6m", PediatricSuspensionAndFormulaCatalog.recommendFormulaGroupId(3))
     assertEquals("stage_2_6_12m", PediatricSuspensionAndFormulaCatalog.recommendFormulaGroupId(9))
     assertEquals("stage_3_12m_plus", PediatricSuspensionAndFormulaCatalog.recommendFormulaGroupId(18))
@@ -50,7 +51,7 @@ class ManoSuspensionsAndEmergencyTest {
     assertEquals(4, OfflineEmergencyGuideCatalog.protocols.size)
     val summary =
       OfflineEmergencyGuideCatalog.buildEmergencySummaryTextFa(
-        childProfile = ChildProfileDemo(aliasFa = "آراد", weightKgText = "8.5", allergiesFa = "ندارد"),
+        childProfile = ChildProfileDemo(aliasFa = "آراد", birthDateOrAgeFa = "۸ ماه", ageBand = AgeBand.INFANT_3_12M, weightKgText = "8.5", weightDateFa = "امروز", allergiesFa = "ندارد", currentMedsFa = "ندارد", consentGranted = true, ageMonthsExact = 8),
         childBirthDateEpochMs = null,
         timelineSnapshot = FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList()),
       )
@@ -89,7 +90,7 @@ class ManoSuspensionsAndEmergencyTest {
     composeTestRule.setContent {
       ManoKidsTheme {
         OfflineEmergencyDialog(
-          childProfile = ChildProfileDemo(aliasFa = "هلیا", weightKgText = "11", allergiesFa = "پنی‌سیلین"),
+          childProfile = ChildProfileDemo(aliasFa = "هلیا", birthDateOrAgeFa = "۱۸ ماه", ageBand = AgeBand.TODDLER_1_3Y, weightKgText = "11", weightDateFa = "امروز", allergiesFa = "پنی‌سیلین", currentMedsFa = "ندارد", consentGranted = true, ageMonthsExact = 18),
           childBirthDateEpochMs = null,
           timelineSnapshot = snapshot,
           onDismiss = {},

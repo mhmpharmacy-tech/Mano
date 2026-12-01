@@ -44,6 +44,7 @@ android {
         }
     }
 
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
 
     compileOptions {

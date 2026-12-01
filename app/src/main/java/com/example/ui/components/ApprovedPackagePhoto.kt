@@ -1,0 +1,116 @@
+package com.example.ui.components
+
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import com.example.BuildConfig
+import com.example.ui.theme.manoBorderColor
+import com.example.ui.theme.manoCardSurface
+import org.json.JSONObject
+
+@Composable
+internal fun ApprovedPackagePhoto(category: String, productId: String, name: String) {
+  val context = LocalContext.current
+  var opened by remember(category, productId) { mutableStateOf(false) }
+  var zoomed by remember(category, productId) { mutableStateOf(false) }
+  val photo = remember(context, category, productId) {
+    if (!BuildConfig.CARE_REVIEW_BUILD) null else {
+      fun readPhoto(registry: String, listName: String, folder: String, candidate: Boolean) = runCatching {
+        val root = context.assets.open(registry).bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+        require(root.getInt("schemaVersion") == 1)
+        if (candidate) require(root.getString("status") == "visual_review_only")
+        val list = root.getJSONArray(listName)
+        val match = (0 until list.length()).any { i ->
+          val entry = list.getJSONObject(i)
+          entry.getString("category") == category && entry.getString("id") == productId
+        }
+        if (!match) null else context.assets.open("$folder/$category/$productId.webp").use {
+          BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 })?.asImageBitmap()?.let { bitmap -> bitmap to candidate }
+        }
+      }.getOrNull()
+      readPhoto("photo-approvals.json", "approved", "photos", false)
+        ?: readPhoto("photo-candidates.json", "candidates", "candidate-photos", true)
+    }
+  }
+  val bitmap = photo?.first
+  Column(modifier = Modifier.width(80.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+  Surface(
+    color = if (bitmap == null) manoCardSurface() else Color.White,
+    shape = RoundedCornerShape(12.dp),
+    border = BorderStroke(1.dp, manoBorderColor()),
+    modifier = Modifier.size(80.dp).then(if (bitmap != null) Modifier.clickable(onClickLabel = "بزرگ‌نمایی تصویر") { zoomed = false; opened = true } else Modifier),
+  ) {
+    Box(contentAlignment = Alignment.Center) {
+      if (bitmap != null) {
+        Image(bitmap = bitmap, contentDescription = if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
+      } else {
+        Text("تصویر تأیید نشده", style = MaterialTheme.typography.labelSmall,
+          textAlign = TextAlign.Center, modifier = Modifier.padding(4.dp))
+      }
+    }
+  }
+    if (photo?.second == true) {
+      Text("در حال بازبینی", style = MaterialTheme.typography.labelSmall,
+        textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+    }
+  }
+  if (opened && photo != null) {
+    val full = remember(context, category, productId, photo.second) {
+      runCatching {
+        val folder = if (photo.second) "candidate-photos" else "photos"
+        context.assets.open("$folder/$category/$productId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+      }.getOrNull()
+    }
+    Dialog(onDismissRequest = { opened = false }) {
+      Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
+        Column(modifier = Modifier.padding(14.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          Text(name, style = MaterialTheme.typography.titleSmall)
+          Text("مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست.", style = MaterialTheme.typography.bodySmall)
+          if (full != null) {
+            OutlinedButton(onClick = { zoomed = !zoomed }) { Text(if (zoomed) "نمایش متناسب با صفحه" else "بزرگ‌نمایی جزئیات") }
+            if (zoomed) {
+              Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
+                Image(bitmap = full, contentDescription = name, contentScale = ContentScale.Fit, modifier = Modifier.size(640.dp))
+              }
+            } else {
+              Image(bitmap = full, contentDescription = name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp))
+            }
+          } else Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+          TextButton(onClick = { opened = false }, modifier = Modifier.align(Alignment.End)) { Text("بستن تصویر") }
+        }
+      }
+    }
+  }
+}

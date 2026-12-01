@@ -1,4 +1,5 @@
-import type { ChildProfile, FeverDoseTimelineSnapshot } from '../domain/models.ts';
+import type { ChildProfile } from '../domain/models.ts';
+import type { FeverDoseTimelineSnapshot } from '../domain/feverDoseTimelineEngine.ts';
 import { buildPharmacyClinicSummary } from '../domain/pharmacyClinicSummary.ts';
 
 export interface OfflineEmergencyProtocol {

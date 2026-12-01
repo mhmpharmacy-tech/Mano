@@ -1,10 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import {
-  classifyIntakeFormula,
-  filterIntakeProducts,
-} from './catalogIntakeReview.ts';
+import { filterIntakeProducts, searchIntakeCatalog } from './catalogIntakeReview.ts';
 
 test('intake is a neutral shared 97-product index, not a clinical catalog', () => {
   const data = JSON.parse(readFileSync(new URL('../data/catalog-review/pediatric-products.json', import.meta.url), 'utf8'));
@@ -32,33 +29,16 @@ test('search stays within its selected category and normalizes Persian/Arabic le
   assert.deepEqual(filterIntakeProducts(items, 'zinc-5'), [items[1]]);
 });
 
-test('all 22 infant formulas classify into age stage or specialty clinical sub-filters', () => {
+test('all-category search includes category metadata and never duplicates or widens an explicit filter', () => {
   const data = JSON.parse(readFileSync(new URL('../data/catalog-review/pediatric-products.json', import.meta.url), 'utf8'));
-  const formulaCategory = data.categories.find((c: {id: string}) => c.id === 'infant_formula');
-  assert.equal(formulaCategory.products.length, 22);
-
-  for (const formula of formulaCategory.products) {
-    const info = classifyIntakeFormula(formula);
-    assert.ok(info.tags.length > 0, `Formula ${formula.id} must match at least one age/clinical tag`);
-    assert.ok(info.badgeFa.trim().length > 0);
+  const all = searchIntakeCatalog(data.categories, 'all', '');
+  assert.equal(all.length, 97);
+  assert.equal(new Set(all.map(p => p.id)).size, 97);
+  for (const item of all) {
+    const matches = searchIntakeCatalog(data.categories, 'all', item.id);
+    assert.ok(matches.some(p => p.id === item.id && p.categoryId === item.categoryId && p.categoryTitleFa));
   }
-
-  const stage1 = filterIntakeProducts(formulaCategory.products, '', 'STAGE_1_0_6M');
-  const stage2 = filterIntakeProducts(formulaCategory.products, '', 'STAGE_2_6_12M');
-  const stage3 = filterIntakeProducts(formulaCategory.products, '', 'STAGE_3_12M_PLUS');
-  const reflux = filterIntakeProducts(formulaCategory.products, '', 'SPECIALTY_REFLUX_COMFORT');
-  const allergyLfSoy = filterIntakeProducts(formulaCategory.products, '', 'SPECIALTY_ALLERGY_LF_SOY');
-
-  assert.equal(stage1.length, 8);
-  assert.equal(stage2.length, 6);
-  assert.equal(stage3.length, 3);
-  assert.deepEqual(reflux.map((p) => p.id), ['bebelac-ar', 'bebelac-comfort']);
-  assert.deepEqual(allergyLfSoy.map((p) => p.id), [
-    'aptamil-pepti-1',
-    'aptamil-pepti-2',
-    'nan-ha-1',
-    'nan-al110',
-    'bebelac-lf',
-    'biomil-soy',
-  ]);
+  assert.equal(searchIntakeCatalog(data.categories, 'iron', '').length, 8);
+  assert.equal(searchIntakeCatalog(data.categories, 'unknown', '').length, 0);
+  assert.equal(searchIntakeCatalog(data.categories, 'all', 'no-such-product-abc123').length, 0);
 });
