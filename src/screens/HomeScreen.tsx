@@ -76,7 +76,7 @@ export const HomeScreen: React.FC = () => {
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-hidden rounded-t-[42px] px-3 pb-6 pt-5 text-[#122B2A] dark:text-white sm:px-7 sm:pt-7"
+        className="relative isolate overflow-clip rounded-t-[42px] px-3 pb-6 pt-5 text-[#122B2A] dark:text-white sm:px-7 sm:pt-7"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img

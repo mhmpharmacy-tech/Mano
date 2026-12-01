@@ -40,6 +40,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   React.useEffect(() => {
     let frame = 0;
+    let remainingChecks = 0;
     const root = document.documentElement;
     const previousTop = root.style.scrollPaddingTop;
     const previousBottom = root.style.scrollPaddingBottom;
@@ -66,6 +67,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           !main.contains(focused)) return;
       updateChromeInsets();
 
+      // Native scrolling and sticky layout may settle on different frames.
+      // Read the actual rectangles after updating the scroll insets.
       const rect = focused.getBoundingClientRect();
       const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
       const nav = mobileNavRef.current;
@@ -78,18 +81,31 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       let delta = 0;
       if (rect.height > bottom - top || rect.top < top) delta = rect.top - top;
       else if (rect.bottom > bottom) delta = rect.bottom - bottom;
-      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+      if (Math.abs(delta) >= 1) {
+        const scrollingElement = document.scrollingElement;
+        if (scrollingElement) {
+          scrollingElement.scrollTo({ top: scrollingElement.scrollTop + delta, behavior: 'instant' });
+        }
+      }
+    };
+    // Correct immediately (including on keyup, after native Tab scrolling),
+    // then check a bounded number of frames for delayed layout/font changes.
+    // Do not install a scroll listener that would fight a user's manual scroll.
+    const settleFocus = () => {
+      revealFocusedControl();
+      if (--remainingChecks > 0) frame = requestAnimationFrame(settleFocus);
     };
     const scheduleReveal = () => {
       cancelAnimationFrame(frame);
       revealFocusedControl();
-      frame = requestAnimationFrame(revealFocusedControl);
+      remainingChecks = 3;
+      frame = requestAnimationFrame(settleFocus);
     };
     const onTabUp = (event: KeyboardEvent) => {
       if (event.key === 'Tab') scheduleReveal();
     };
-    document.addEventListener('focusin', scheduleReveal);
-    document.addEventListener('keyup', onTabUp);
+    document.addEventListener('focusin', scheduleReveal, true);
+    document.addEventListener('keyup', onTabUp, true);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -97,8 +113,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       root.style.scrollPaddingTop = previousTop;
       root.style.scrollPaddingBottom = previousBottom;
       if (observedMain) observedMain.style.paddingBottom = previousMainPadding;
-      document.removeEventListener('focusin', scheduleReveal);
-      document.removeEventListener('keyup', onTabUp);
+      document.removeEventListener('focusin', scheduleReveal, true);
+      document.removeEventListener('keyup', onTabUp, true);
     };
   }, []);
 

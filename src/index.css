@@ -188,7 +188,9 @@
       radial-gradient(ellipse 58% 36% at 88% 4%, rgba(251, 241, 220, 0.42) 0%, transparent 62%),
       radial-gradient(ellipse 46% 28% at 52% 100%, rgba(239, 235, 248, 0.34) 0%, transparent 68%);
     color: var(--mano-ink);
-    overflow-x: hidden;
+    /* Clip decorative horizontal overflow without creating a scrolling ancestor
+       for the sticky header or intercepting native keyboard focus scrolling. */
+    overflow-x: clip;
   }
 
   .dark body {
