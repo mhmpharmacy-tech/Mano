@@ -64,14 +64,16 @@ object TriageEngine {
     }
 
     val hasNonImmediateFlag = selectedFlags.isNotEmpty()
+    val prolongedAbdominalPain = flow.id == "abdominal_pain" && durationHours != null && durationHours >= 24
     val prolongedDuration = durationHours != null && durationHours >= 48
     val highFever = temperatureCelsius != null && temperatureCelsius >= 39.0f
 
-    if (hasNonImmediateFlag || prolongedDuration || highFever || isUnderThreeMonths) {
+    if (hasNonImmediateFlag || prolongedAbdominalPain || prolongedDuration || highFever || isUnderThreeMonths) {
       val reasonFa =
         when {
           isUnderThreeMonths -> "سن زیر ۳ ماه نیازمند احتیاط و ارزیابی پزشک حتی در علائم خفیف است."
           highFever -> "دمای ۳۹ درجه یا بالاتر نیازمند پیگیری پزشکی در همان روز است."
+          prolongedAbdominalPain -> "تداوم دل‌درد کودک بیش از ۲۴ ساعت نیازمند معاینه پزشک در همان روز است."
           prolongedDuration -> "تداوم علائم به مدت ۴۸ ساعت یا بیشتر نیازمند ویزیت پزشک است."
           else -> selectedFlags.firstOrNull()?.labelFa ?: "علائم انتخاب‌شده نیازمند بررسی پزشک است."
         }

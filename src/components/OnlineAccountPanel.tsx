@@ -7,8 +7,8 @@ import {
 } from '../online/contracts.ts';
 import { parseDeletionPolicy, parseDeletionSummary } from '../online/responses.ts';
 
-const inputClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 py-2 text-sm dark:border-[#23344D] dark:bg-[#16243B]';
-const buttonClass = 'min-h-[44px] rounded-xl border border-[#DCE7E1] px-3 py-2 text-sm font-bold disabled:opacity-50 dark:border-[#23344D]';
+const inputClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 py-2 text-sm dark:border-[#264148] dark:bg-[#192F34]';
+const buttonClass = 'min-h-[44px] rounded-xl border border-[#E5E0D5] px-3 py-2 text-sm font-bold disabled:opacity-50 dark:border-[#264148]';
 
 function downloadReceipt(receipt: DeletionReceipt) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }));
@@ -54,7 +54,7 @@ const AccountForm: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <p className="text-xs leading-6 text-[#546963] dark:text-[#9EB3C4]">ورود، اطلاعات محلی کودک را به حساب یا سرور منتقل نمی‌کند. اطلاعات ورود در حافظهٔ همین تب است و با بستن آن باقی نمی‌ماند. در دستگاه مشترک، پیش از واگذاری دستگاه از حساب خارج شوید و اطلاعات محلی را جداگانه پاک کنید.</p>
+      <p className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">ورود، اطلاعات محلی کودک را به حساب یا سرور منتقل نمی‌کند. اطلاعات ورود در حافظهٔ همین تب است و با بستن آن باقی نمی‌ماند. در دستگاه مشترک، پیش از واگذاری دستگاه از حساب خارج شوید و اطلاعات محلی را جداگانه پاک کنید.</p>
       {session.user ? (
         <div className="space-y-3">
           <p className="break-words text-sm" dir="ltr">{session.user.email}</p>
@@ -64,7 +64,7 @@ const AccountForm: React.FC = () => {
             <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(async () => { await controller.refreshUser(); if (isCurrent()) setNotice('وضعیت حساب تازه شد.'); })}>تازه‌کردن وضعیت حساب</button>
             <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => controller.signOut())} data-testid="online-signout-btn">خروج از حساب آنلاین</button>
           </div>
-          <details className="rounded-2xl border border-[#E7B5BC] p-3 dark:border-[#6A2C3B]">
+          <details className="rounded-2xl border border-[#F2C9BE] p-3 dark:border-[#6B3934]">
             <summary className="min-h-[44px] cursor-pointer text-sm font-bold">درخواست حذف حساب آنلاین</summary>
             <div className="space-y-3 pt-3">
               <p className="text-xs leading-6">حذف حساب آنلاین با پاک‌کردن همین مرورگر فرق دارد. ابتدا سیاست نگهداری و امکان حذف را بررسی کنید. سوابق حرفه‌ای ممکن است تا زمان مشخصی نگه داشته شوند؛ حذف حساب، وعدهٔ پاک‌شدن فوری تمام نسخه‌های پشتیبان نیست.</p>
@@ -83,7 +83,7 @@ const AccountForm: React.FC = () => {
                 <label className="flex items-start gap-2 text-xs leading-6"><input type="checkbox" checked={retentionAccepted} onChange={e => setRetentionAccepted(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />از باقی‌ماندن سوابق مشمول سیاست نگهداری و جدا بودن داده‌های این مرورگر آگاه هستم.</label>
                 <label className="block text-xs font-bold">برای تأیید، عبارت DELETE_MY_ACCOUNT را وارد کنید<input className={inputClass} value={confirmation} onChange={e => setConfirmation(e.target.value)} dir="ltr" autoComplete="off" /></label>
                 <label className="block text-xs font-bold">گذرواژه برای تأیید دوبارهٔ هویت<input className={inputClass} type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
-                <button type="button" className={`${buttonClass} border-[#B32334] text-[#B32334]`} disabled={busy || !receipt || !receiptSaved || !retentionAccepted || confirmation !== 'DELETE_MY_ACCOUNT' || !password} onClick={() => void perform(async () => {
+                <button type="button" className={`${buttonClass} border-[#B84231] text-[#B84231]`} disabled={busy || !receipt || !receiptSaved || !retentionAccepted || confirmation !== 'DELETE_MY_ACCOUNT' || !password} onClick={() => void perform(async () => {
                   if (!receipt || !policy.policyVersion) return;
                   await controller.reauthenticate(password);
                   if (!isCurrent()) return;
@@ -112,7 +112,7 @@ const AccountForm: React.FC = () => {
           </div>
         </form>
       )}
-      <details className="rounded-2xl border border-[#DCE7E1] p-3 dark:border-[#23344D]">
+      <details className="rounded-2xl border border-[#E5E0D5] p-3 dark:border-[#264148]">
         <summary className="min-h-[44px] cursor-pointer text-sm font-bold">پیگیری حذف با رسید خصوصی</summary>
         <label className="block pt-2 text-xs leading-6">فایل رسید ذخیره‌شده را انتخاب کنید؛ از این فایل فقط برای خواندن وضعیت همان درخواست استفاده می‌شود. اگر حساب پیش‌تر حذف یا غیرفعال شده ولی هنوز وارد آن هستید، ابتدا از حساب خارج شوید.
           <input type="file" accept="application/json,.json" disabled={busy} className="mt-2 block max-w-full text-xs" onChange={event => {
@@ -131,14 +131,14 @@ const AccountForm: React.FC = () => {
           }} />
         </label>
       </details>
-      {summary && <div role="status" className="space-y-2 rounded-2xl bg-[#F5F9F6] p-3 text-xs leading-6 dark:bg-[#16243B]">
+      {summary && <div role="status" className="space-y-2 rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
         <p>{STATUS_FA[summary.status] ?? 'وضعیت نامشخص؛ دوباره پیگیری کنید.'}</p>
         {summary.retainedScopes.includes('clinical-case-and-audit-records') && <p>مهلت ثبت‌شده برای نگهداری سوابق حرفه‌ای: {new Date(summary.retainedUntilMs).toLocaleDateString('fa-IR')}.</p>}
         {summary.retainedScopes.includes('managed-backups-declared-policy-not-verified-by-this-job') && <p>مهلت اعلام‌شدهٔ نسخه‌های پشتیبان: {new Date(summary.backupRetentionUntilMs).toLocaleDateString('fa-IR')}. این رسید، پاک‌سازی فیزیکی نسخه‌های پشتیبان را تأیید نمی‌کند.</p>}
         <p>اطلاعات این مرورگر و فایل‌های دانلودشده با حذف حساب آنلاین پاک نمی‌شوند.</p>
         {summary.failureCode && <p>پردازش به پیگیری نیاز دارد؛ موفقیت کامل اعلام نشده است.</p>}
       </div>}
-      {error && <p role="alert" className="text-xs leading-6 text-[#B32334] dark:text-[#FF8594]">{error}</p>}
+      {error && <p role="alert" className="text-xs leading-6 text-[#B84231] dark:text-[#F49586]">{error}</p>}
       {notice && <p role="status" className="text-xs leading-6">{notice}</p>}
     </div>
   );
@@ -146,7 +146,7 @@ const AccountForm: React.FC = () => {
 
 export const OnlineAccountPanel: React.FC = () => {
   const { enabled, session } = useOnline();
-  return <section className="space-y-3 rounded-3xl border border-[#DCE7E1] bg-white p-5 dark:border-[#23344D] dark:bg-[#111C2E]" data-testid="online-account-panel">
+  return <section className="space-y-3 rounded-[18px] border border-[#E5E0D5] bg-white p-5 dark:border-[#264148] dark:bg-[#122226]" data-testid="online-account-panel">
     <h2 className="text-base font-extrabold">حساب آنلاین</h2>
     {enabled ? <AccountForm key={session.generation} /> : <p role="note" className="text-xs leading-6" data-testid="online-unavailable-note">خدمات حساب و ارسال آنلاین در این نسخه فعال نیستند. ابزارها و یادداشت‌های محلی بدون حساب قابل مرورند؛ ثبت اطلاعات واقعی بیمار در این پیش‌نمایش مجاز نیست.</p>}
   </section>;

@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { digest } from '../policy.mjs';
-import { connectDatabase, transaction, verifyDatabase } from './database.mjs';
+import { connectDatabase, transaction, verifyDatabase, verifyOperatorDatabase } from './database.mjs';
 import { fields, idField, textField } from './records.mjs';
 
 // This module is only imported by the operator CLI and tests, never by the HTTP service.
@@ -60,12 +60,23 @@ export async function sendFamilyInvite(phone, invitation, env, send = fetch) {
 
 async function main() {
   const kind = process.argv[2];
-  const check = kind === 'check-tls';
-  const pool = connectDatabase(check ? process.env.MANO_CARE_DATABASE_URL : process.env.MANO_CARE_OPERATOR_URL,
-    process.env.MANO_CARE_DB_CA_FILE, !check);
+  const env=process.env;
+  const check = kind === 'check-tls' || kind === 'check-connection';
+  const checkOperator = kind === 'check-operator';
+  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms'].includes(kind)) throw new Error('Invalid command');
+  const caFile=check ? env.MANO_CARE_DB_CA_FILE :
+    (env.MANO_CARE_OPERATOR_DB_CA_FILE ?? (env.MANO_CARE_OPERATOR_TRANSPORT==='liara-private' ? undefined : env.MANO_CARE_DB_CA_FILE));
+  const pool=connectDatabase(check ? env.MANO_CARE_DATABASE_URL : env.MANO_CARE_OPERATOR_URL,
+    caFile,!check,env);
   try {
-    if (check) { await verifyDatabase(pool); console.log('TLS and runtime role verified'); return; }
-    if (!['pharmacy','family','pharmacist','recover','disable','family-sms'].includes(kind)) throw new Error('Invalid command');
+    if (check) {
+      const result=await verifyDatabase(pool);
+      if(kind==='check-tls' && !result.databaseTls) throw new Error('TLS required by check-tls');
+      console.log(JSON.stringify({ok:true,...result})); return;
+    }
+    const result=await verifyOperatorDatabase(pool);
+    if(checkOperator) {console.log(JSON.stringify({ok:true,...result}));return;}
+    if(!result.databaseTls) console.error('Warning: operator database traffic is not encrypted');
     const chunks = [];
     let bytes = 0;
     for await (const chunk of process.stdin) { bytes += chunk.length; if (bytes > 4096) throw new Error('Input too large'); chunks.push(chunk); }

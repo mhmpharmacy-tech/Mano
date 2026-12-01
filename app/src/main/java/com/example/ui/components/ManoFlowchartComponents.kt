@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -40,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -226,6 +228,8 @@ fun ManoFlowchartIconTile(
   accentColor: Color,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
+  @DrawableRes photoResId: Int? = null,
+  photoTestTag: String? = null,
   badgeFa: String? = null,
   stepNumberFa: String? = null,
   selected: Boolean = false,
@@ -251,20 +255,38 @@ fun ManoFlowchartIconTile(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Box(
-          contentAlignment = Alignment.Center,
-          modifier =
-            Modifier
-              .size(38.dp)
-              .clip(RoundedCornerShape(12.dp))
-              .background(accentColor.copy(alpha = 0.14f)),
-        ) {
-          Icon(
-            imageVector = icon,
-            contentDescription = titleFa,
-            tint = accentColor,
-            modifier = Modifier.size(22.dp),
-          )
+        if (photoResId != null) {
+          Surface(
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.28f)),
+            modifier =
+              Modifier
+                .size(52.dp)
+                .then(if (photoTestTag != null) Modifier.testTag(photoTestTag) else Modifier),
+          ) {
+            Image(
+              painter = painterResource(id = photoResId),
+              contentDescription = titleFa,
+              contentScale = ContentScale.Crop,
+              modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)),
+            )
+          }
+        } else {
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+              Modifier
+                .size(38.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(accentColor.copy(alpha = 0.14f)),
+          ) {
+            Icon(
+              imageVector = icon,
+              contentDescription = titleFa,
+              tint = accentColor,
+              modifier = Modifier.size(22.dp),
+            )
+          }
         }
         val tagText = badgeFa ?: stepNumberFa?.let { PersianNormalizer.toPersianDigits(it) }
         if (!tagText.isNullOrBlank()) {

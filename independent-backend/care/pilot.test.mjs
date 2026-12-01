@@ -2,11 +2,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { X509Certificate,createHash } from 'node:crypto';
 import https from 'node:https';
+import http from 'node:http';
 import { chromium } from 'playwright';
 import { careApp } from './host.mjs';
-import { connectDatabase,verifyDatabase } from './database.mjs';
+import { connectionPreflight, checkedOrigin, probeCare } from './connection-preflight.mjs';
+import { connectDatabase,verifyDatabase,verifyOperatorDatabase,transaction,setSession } from './database.mjs';
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
+import { workspace } from './records.mjs';
+import { createLiaraReviewServer,readLiaraReviewConfig,trustedPeers } from './liara-host.mjs';
 
 const env=process.env;
 if(env.MANO_CARE_TEST_DISPOSABLE!=='true') throw Error('Disposable test database required');
@@ -15,7 +19,85 @@ const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
 let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
-  await verifyDatabase(pool);
+  assert.deepEqual(await verifyDatabase(pool),{databaseTls:true});
+  // Only the disposable PostgreSQL fixture is used here. Production configuration
+  // is never read, and operator access has a separate explicit opt-in.
+  const plainEnv={MANO_CARE_DB_TRANSPORT:'liara-private',MANO_CARE_ACCEPT_UNENCRYPTED_DB:'true',MANO_CARE_TEST_DISPOSABLE:'true'};
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,{...plainEnv,MANO_CARE_ACCEPT_UNENCRYPTED_DB:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,plainEnv));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,{...plainEnv,MANO_CARE_TEST_DISPOSABLE:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL.replace('@localhost','@example.invalid'),undefined,false,plainEnv));
+  const privatePool=connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,false,plainEnv);
+  try {
+    assert.deepEqual(await verifyDatabase(privatePool),{databaseTls:false});
+    // A plaintext runtime still cannot bypass role/schema checks.
+    const {rows:[denied]}=await privatePool.query("SELECT has_any_column_privilege(current_user,'mano_care.sessions','SELECT') AS permitted");
+    assert.equal(denied.permitted,false);
+  } finally {await privatePool.end();}
+  console.log('PASS: explicitly opted-in private runtime transport is unencrypted and retains limited role');
+  // A runtime opt-in alone must not change operator transport.
+  const defaultOperator=connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,true,plainEnv);
+  try {assert.deepEqual(await verifyOperatorDatabase(defaultOperator),{databaseTls:true});}
+  finally {await defaultOperator.end();}
+  const operatorEnv={MANO_CARE_OPERATOR_TRANSPORT:'liara-private',MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:'true',MANO_CARE_TEST_DISPOSABLE:'true'};
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL,undefined,true,{...operatorEnv,MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,true,operatorEnv));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL,undefined,true,{...operatorEnv,MANO_CARE_TEST_DISPOSABLE:'false'}));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_OPERATOR_URL.replace('@localhost','@example.invalid'),undefined,true,operatorEnv));
+  assert.throws(()=>connectDatabase(env.MANO_CARE_DATABASE_URL,undefined,true,operatorEnv));
+  const privateOperator=connectDatabase(env.MANO_CARE_OPERATOR_URL,undefined,true,operatorEnv);
+  try {
+    assert.deepEqual(await verifyOperatorDatabase(privateOperator),{databaseTls:false});
+    // Verify that the existing operator action works with the explicit transport.
+    const demo=await operate(privateOperator,'family',{label:'Synthetic operator transport'});
+    assert.ok(demo.accountId && demo.invitation);
+    await operate(privateOperator,'disable',{accountId:demo.accountId});
+  } finally {await privateOperator.end();}
+  console.log('PASS: independently opted-in private operator transport and synthetic enrollment/disable; runtime-only opt-in leaves operator TLS enabled');
+  // Exercise the same HTTP listener intended for a verified PaaS HTTPS edge.
+  const reviewEnv={MANO_CARE_ENABLED:'true',MANO_CARE_LIARA_REVIEW:'true',MANO_CARE_EDGE_CONFIRMED:'true',
+    MANO_CARE_ORIGIN:'https://manokid.com',MANO_CARE_EDGE_PROXY_IPS:'127.0.0.2',PORT:'3000'};
+  const reviewConfig=readLiaraReviewConfig(reviewEnv);
+  assert.equal(reviewConfig.site.origin,'https://manokid.com');
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_EDGE_CONFIRMED:'false'}));
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_OPERATOR_URL:'not-permitted'}));
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_EDGE_PROXY_IPS:'0.0.0.0'}));
+  assert.throws(()=>readLiaraReviewConfig({...reviewEnv,MANO_CARE_ORIGIN:'http://manokid.com'}));
+  const edgeServer=createLiaraReviewServer(pool,reviewConfig.site,new URL('../../dist',import.meta.url).pathname,trustedPeers('127.0.0.2'));
+  edgeServer.listen(0,'127.0.0.1');await once(edgeServer,'listening');
+  try {
+    async function edgeRequest(localAddress,host,proto,path){
+      return new Promise((resolve,reject)=>{
+        const headers={host,'x-mano-care':'1',...(proto?{'x-forwarded-proto':proto}:{})};
+        const req=http.request({hostname:'127.0.0.1',port:edgeServer.address().port,path,headers,localAddress,agent:false,timeout:5000},res=>{
+          let body='';res.setEncoding('utf8');res.on('data',c=>body+=c);res.on('end',()=>resolve({status:res.statusCode,body}));res.on('error',reject);
+        });req.on('error',reject);req.on('timeout',()=>req.destroy(Error('edge test timeout')));req.end();
+      });
+    }
+    assert.equal((await edgeRequest('127.0.0.1','manokid.com','https','/api/care/ready')).status,403);
+    assert.equal((await edgeRequest('127.0.0.2','manokid.com',undefined,'/api/care/ready')).status,403);
+    assert.equal((await edgeRequest('127.0.0.2','manokid.com','http','/api/care/ready')).status,403);
+    assert.equal((await edgeRequest('127.0.0.2','untrusted.invalid','https','/api/care/ready')).status,403);
+    const accepted=await edgeRequest('127.0.0.2','manokid.com','https','/api/care/ready');
+    assert.equal(accepted.status,200);assert.equal(JSON.parse(accepted.body).databaseTls,true);
+    assert.equal((await edgeRequest('127.0.0.2','manokid.com','https','/api/care/session')).status,401);
+  } finally {await new Promise(r=>edgeServer.close(r));}
+  console.log('PASS: Liara review ingress requires exact trusted peer, HTTPS scheme and origin; anonymous session denied');
+    const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
+  const audit=(await admin.query(auditSql)).rows;
+  assert.equal(audit.length,16);
+  assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));
+  // Negative test on the disposable database only; always roll back the temporary grant.
+  const auditClient=await admin.connect();
+  try {
+    await auditClient.query('BEGIN');
+    await auditClient.query('REVOKE USAGE ON SCHEMA mano_care FROM mano_care_app');
+    const changed=(await auditClient.query(auditSql)).rows;
+    assert.equal(changed.find(row=>row.check_name==='06_schema_usage').passed,false);
+  } finally {
+    try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
+  }
+  console.log('PASS: installation audit required grants, restricted roles and RLS; missing schema grant detected');
   const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
   const family=await operate(admin,'family',{label:'خانواده نمونه'});
   const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
@@ -25,6 +107,16 @@ try{
   const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE);
   server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname));
   server.listen(18348,'127.0.0.1');await once(server,'listening');
+  const preflightEnv={...env,MANO_CARE_ORIGIN:site.origin,MANO_CARE_PREFLIGHT_READONLY:'true',MANO_CARE_WEB_CA_FILE:env.MANO_CARE_DB_CA_FILE};
+  const readiness=await connectionPreflight(preflightEnv);
+  assert.equal(readiness.ok,true,JSON.stringify(readiness));
+  assert.equal((await connectionPreflight({...preflightEnv,MANO_CARE_PREFLIGHT_READONLY:'false'})).ok,false);
+  assert.throws(()=>checkedOrigin('https://care.manokid.ir.evil.invalid'));
+  assert.throws(()=>checkedOrigin('https://care.manokid.ir/path'));
+  assert.throws(()=>checkedOrigin(site.origin));
+  assert.equal(checkedOrigin('https://care.manokid.ir').origin,'https://care.manokid.ir');
+  await assert.rejects(probeCare(site)); // the disposable CA is not in the system trust store
+  console.log('PASS: read-only database TLS, HTTPS trust and fail-closed API connection preflight');
   const pin=createHash('sha256').update(new X509Certificate(cert).publicKey.export({type:'spki',format:'der'})).digest('base64');
   browser=await chromium.launch({executablePath:env.MANO_CHROMIUM,args:['--ignore-certificate-errors-spki-list='+pin]});
   async function account(invitation,mobile){
@@ -32,6 +124,9 @@ try{
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
     await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
     await page.goto(site.origin+'/?autostart=1#/'+(mobile?'my-child':'ask-pharmacist'));
+    const accountSurface=page.getByTestId(mobile?'private-care-profile':'private-care-desk');
+    await accountSurface.waitFor();
+    assert.equal(await page.locator('form').count(),1,'Private route must not mount legacy profile or consultation forms');
     await page.getByLabel('کد دعوت داروخانه').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
     await page.getByText(/کلید ثبت شد/).waitFor();
     await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();await page.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
@@ -60,7 +155,44 @@ try{
   const request=f.getByTestId('private-care-desk');
   const cards=f.getByTestId('private-care-cards');
   await profile.locator('[name=alias]').fill('کودک نمونه');await profile.locator('[name=ageMonths]').fill('12');
-  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();await profile.getByText(/کودک نمونه ·/).waitFor();
+  // The server commits but the browser loses the response. Repeating the unchanged
+  // form must reuse the same operation ID and must not create a duplicate child.
+  let lostId, upstreamStatus;
+  await f.route('**/api/care/children',async route=>{
+    lostId=route.request().postDataJSON().id;
+    // Forward only this synthetic browser request through the disposable CA.
+    // Chromium's certificate pin does not configure Node's TLS trust.
+    const request=route.request();
+    assert.equal(new URL(request.url()).origin,site.origin);
+    const payload=request.postDataBuffer();
+    const headers=await request.allHeaders();
+    delete headers['content-length'];
+    upstreamStatus=await new Promise((resolve,reject)=>{
+      const req=https.request(request.url(),{
+        method:'POST',headers:{...headers,'content-length':payload.length},
+        ca:readFileSync(env.MANO_CARE_DB_CA_FILE),rejectUnauthorized:true,timeout:10000
+      },res=>{
+        res.resume();
+        res.on('end',()=>resolve(res.statusCode));
+        res.on('error',reject);
+      });
+      req.on('timeout',()=>req.destroy(Error('synthetic request timeout')));
+      req.on('error',reject);
+      req.end(payload);
+    });
+    await route.abort('failed');
+  },{times:1});
+  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await profile.getByText(/نتیجه ثبت مشخص نیست/).waitFor();
+  assert.equal(upstreamStatus,200);
+  assert.ok(lostId);
+  assert.equal(await profile.locator('[name=alias]').inputValue(),'کودک نمونه');
+  const retryRequest=f.waitForRequest(req=>req.url().endsWith('/api/care/children')&&req.method()==='POST');
+  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  assert.equal((await retryRequest).postDataJSON().id,lostId);
+  await profile.getByText(/کودک نمونه ·/).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
+  console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
@@ -88,6 +220,7 @@ try{
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه',exact:true}).click();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor();
+  assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
@@ -188,6 +321,76 @@ try{
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,2);
   await refresh(desk);
   await desk.getByText('درخواست اصلاح آزمایشی',{exact:true}).waitFor({state:'hidden'});
-  await cards.getByRole('button',{name:'خروج از حساب مستقل'}).click();await cards.getByText('ورود با کلید عبور',{exact:true}).waitFor();
+  // A verified recovery must preserve clinical history but revoke the old login.
+  await assert.rejects(operate(admin,'recover',{accountId:family.accountId,identityRechecked:false}));
+  const statusBefore=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+  assert.equal(statusBefore,200);
+  const recovered=await operate(admin,'recover',{accountId:family.accountId,identityRechecked:true});
+  assert.equal(recovered.accountId,family.accountId);
+  const oldStatus=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+  assert.equal(oldStatus,401);
+  await f.reload();
+  await cards.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+  const oldAssertion=f.waitForResponse(r=>r.url().endsWith('/api/care/auth/login/finish'));
+  await cards.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();
+  assert.equal((await oldAssertion).status(),401);
+  const fresh=await account(recovered.invitation,true);
+  const freshProfile=fresh.getByTestId('private-care-profile');
+  await freshProfile.getByText(/کودک نمونه ·/).waitFor();
+  await freshProfile.locator('[name=alias]').fill('کودک دوم آزمایشی');
+  await freshProfile.locator('[name=ageMonths]').fill('48');
+  await freshProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await freshProfile.getByText(/کودک دوم آزمایشی ·/).waitFor();
+  await freshProfile.getByRole('button',{name:'درخواست از داروخانه'}).click();
+  const freshDesk=fresh.getByTestId('private-care-desk');
+  await freshDesk.locator('[name=childId]').waitFor();
+  assert.equal(await freshDesk.locator('[name=childId]').inputValue(),'','Do not preselect a child in a multi-child family');
+  assert.equal(await freshDesk.locator('[name=childId]').evaluate(el=>el.checkValidity()),false);
+  assert.equal(await freshDesk.locator('[name=childId] option').count(),3);
+  const freshData=await fresh.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+  });
+  assert.equal(freshData.children.length,2);
+  assert.equal(freshData.cases.length,2);
+  assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
+  assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  // A different family must see none of these records, even with a known child ID.
+  const second=await operate(admin,'family',{label:'خانواده دوم آزمایشی'});
+  const other=await account(second.invitation,true);
+  const isolation=await other.evaluate(async({childId,pharmacyId})=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
+    return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
+  },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
+  assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  // A new runtime pool must read the committed records from the same durable store.
+  // This is a reconnect test, not a backup restore or server-crash simulation.
+  const reconnected=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
+  try {
+    await verifyDatabase(reconnected);
+    const currentSession=await fresh.context().cookies(site.origin);
+    const token=currentSession.find(cookie=>cookie.name==='__Host-mano-care')?.value;
+    assert.ok(token);
+    const saved=await transaction(reconnected,async client=>{
+      await setSession(client,token);
+      const {rows:[actor]}=await client.query('SELECT * FROM mano_care.actor()');
+      assert.ok(actor);
+      return workspace(client,actor);
+    });
+    assert.equal(saved.children.length,2);
+    assert.equal(saved.cases.length,2);
+    assert.equal(saved.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
+    assert.equal(saved.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
+  } finally {await reconnected.end();}
+  console.log('PASS: committed care records remain available after a fresh authenticated database connection');
+  await fresh.getByRole('button',{name:'خروج از حساب مستقل'}).click();
+  await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+  console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}

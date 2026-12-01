@@ -22,6 +22,15 @@ export function careApp(pool, site, dist) {
     if (req.headers['x-mano-care'] !== '1' || (req.method !== 'GET' && (req.headers.origin !== site.origin || !req.is('application/json')))) return res.sendStatus(403);
     next();
   });
+  // Report only a boolean; validate the database actually used by this HTTP service.
+  app.get('/api/care/ready', async (_req,res) => {
+    try {
+      const {databaseTls}=await verifyDatabase(pool);
+      res.json({ready:true,contract:'mano-care-v1',databaseTls});
+    } catch {
+      res.status(503).json({ready:false});
+    }
+  });
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {

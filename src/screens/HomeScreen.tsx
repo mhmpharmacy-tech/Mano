@@ -1,23 +1,39 @@
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
-  ArrowLeft, Baby, Calculator, ChevronDown, Moon, Search, Stethoscope, Sun,
+  ArrowLeft, Calculator, ChevronDown, ChevronLeft, Moon, Search, ShieldAlert, Sparkles, Stethoscope, Sun,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { initialAgeMonthsFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
 import { getTreatmentSlotCounts } from '../domain/treatmentPlan.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
+import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
 import { FEATURE_ICONS } from '../components/featureIcons.ts';
+import { getFeatureTheme } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 
-const DAILY_FEATURE_IDS: readonly FeatureId[] = ['growth', 'vaccines', 'treatment-plan', 'syrup-scanner'];
-const VISIBLE_FEATURE_IDS = new Set<FeatureId>(['symptoms', 'fever-dose', 'my-child', ...DAILY_FEATURE_IDS]);
+// 9 Practical Care Tools forming a crisp 3x3 grid on desktop and vertical list on mobile
+const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
+  'symptoms',
+  'fever-dose',
+  'syrup-scanner',
+  'treatment-plan',
+  'vaccines',
+  'growth',
+  'medicines',
+  'faq',
+  'supplements-hygiene',
+];
+
+const VISIBLE_FEATURE_IDS = new Set<FeatureId>(['my-child', ...PRACTICAL_TOOL_IDS]);
 const GUIDE_GROUPS = FEATURE_GROUPS.map((group) => ({
   ...group,
   featureIds: group.featureIds.filter((id) => !VISIBLE_FEATURE_IDS.has(id)),
 })).filter((group) => group.featureIds.length > 0);
+
+const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements' && p.photoPath);
 
 export const HomeScreen: React.FC = () => {
   const {
@@ -33,167 +49,340 @@ export const HomeScreen: React.FC = () => {
   const renderFeature = (id: FeatureId) => {
     const feature = FEATURES[id];
     const Icon = FEATURE_ICONS[feature.iconKey];
+    const family = getFeatureTheme(id);
     return (
       <button
         key={id}
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className="group flex min-h-[92px] items-start gap-3 rounded-2xl border border-[#DCE7E1] bg-white p-3.5 text-right transition-colors hover:border-[#105B48] hover:bg-[#F5F9F6] dark:border-[#23344D] dark:bg-[#111C2E] dark:hover:border-[#00D7C7] dark:hover:bg-[#16243B]"
+        className={`group flex min-h-[88px] items-center gap-3 rounded-[18px] border border-[#E5E0D5] bg-white p-3.5 text-right shadow-[0_3px_14px_rgba(18,43,42,0.035)] transition-all dark:border-[#264148] dark:bg-[#122226] ${family.cardHoverClass}`}
       >
-        <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
-        <span className="min-w-0">
-          <span className="block text-sm font-bold leading-6 text-[#122823] dark:text-[#EDF4F7]">{feature.labelFa}</span>
-          <span className="mt-1 block text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">{feature.descriptionFa}</span>
+        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] transition-colors ${family.iconTileClass}`}>
+          <Icon aria-hidden="true" className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="font-display-fa block text-sm font-bold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
+          <span className="mt-0.5 block line-clamp-2 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{feature.descriptionFa}</span>
         </span>
       </button>
     );
   };
 
   return (
-    <div className="space-y-5" data-testid="home-screen">
-      <section aria-labelledby="home-heading" className="space-y-4 rounded-3xl border border-[#DCE7E1] bg-white p-4 sm:p-6 dark:border-[#23344D] dark:bg-[#111C2E]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#546963] dark:text-[#9EB3C4]">راهنمای آموزشی مانو</span>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              data-testid="home-search-btn"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-xs font-bold text-[#122823] hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
-            >
-              <Search aria-hidden="true" className="h-4 w-4 text-[#105B48] dark:text-[#00D7C7]" />
-              <span>جست‌وجو</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              data-testid="home-theme-toggle-btn"
-              aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-xs font-bold text-[#122823] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
-            >
-              {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[#F0B85C]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[#105B48]" />}
-              <span>{theme === 'dark' ? 'روشن' : 'تیره'}</span>
-            </button>
+    <div className="space-y-6" data-testid="home-screen">
+      {/* BESPOKE ILLUSTRATED DEEP-GRADIENT HERO BANNER (Mobile & Desktop 1:1 Parity with Android) */}
+      <section
+        aria-labelledby="home-heading"
+        data-testid="home-hero-banner"
+        className="mano-hero-surface relative overflow-hidden rounded-[26px] border border-[#1F4A68]/40 p-5 text-white shadow-[0_14px_36px_rgba(12,61,66,0.22)] sm:p-7 dark:border-[#265553]/70 dark:shadow-[0_16px_42px_rgba(0,0,0,0.45)]"
+      >
+        {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
+        <img
+          src="/assets/images/img_mano_hero_banner.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity"
+        />
+
+        {/* Deep Atmospheric Gradient Scrim & Warm Apricot + Cyan Sanctuary Glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0C3D42]/92 via-[#135D5B]/82 to-[#1F4A68]/86 dark:from-[#082529]/95 dark:via-[#0E3B3E]/88 dark:to-[#15324A]/90"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#4CC9B8]/25 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#F2A679]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
+          {/* Right Column (RTL Start): Eyebrow, Readex Pro Headline, High-Contrast CTAs, Frosted Child Strip */}
+          <div className="space-y-4 md:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/14 px-3 py-1 text-[11px] font-bold text-[#E0F4F2] backdrop-blur-md">
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#F2A679]" />
+                <span>دستیار مراقبت هوشمند و شواهد‌محور کودک</span>
+              </span>
+
+              {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/15 p-1.5 shadow-lg backdrop-blur-md md:hidden">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl bg-[#4CC9B8]/25 blur-md" />
+                <img
+                  src="/assets/images/img_mano_hero_clean.png"
+                  alt="دستیار سلامت کودک مانو کید"
+                  className="relative z-10 h-11 w-11 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.28)]"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <h1
+                id="home-heading"
+                className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
+              >
+                مراقبت دقیق و آرام کودک در خانه، بر پایه شواهد بالینی
+              </h1>
+              <p className="max-w-xl text-xs leading-6 text-[#E0F4F2]/92 sm:text-sm sm:leading-7">
+                بررسی ساختاریافته علائم هشدار، محاسبه‌گر ایمن دوز تب‌بر و پیگیری ۲۴ ساعته داروهای کودک؛ همراه خانواده در کنار پزشک و داروساز.
+              </p>
+            </div>
+
+            {/* Primary White Pill + Secondary Frosted Glass CTA */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => navigate(FEATURES.symptoms.route)}
+                data-testid="home-cta-symptoms"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] bg-white px-5 py-3 text-sm font-extrabold text-[#0F5C58] shadow-[0_8px_20px_rgba(8,37,41,0.22)] transition-all hover:bg-[#F1F7F5]"
+              >
+                <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <span>بررسی علائم کودک</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate(FEATURES['fever-dose'].route)}
+                data-testid="home-cta-fever-dose"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] border border-white/35 bg-white/14 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/22"
+              >
+                <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <span>محاسبه دوز تب‌بر</span>
+              </button>
+            </div>
+
+            {/* Frosted Glass Active Child Profile Strip + Subtle Desktop Utilities */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => navigate(FEATURES['my-child'].route)}
+                data-testid="home-child-profile-btn"
+                className="flex min-h-[60px] w-full items-center gap-3 rounded-[16px] border border-white/25 bg-white/14 px-3.5 py-2.5 text-right text-white backdrop-blur-md transition-colors hover:bg-white/22 md:w-auto md:min-w-[290px]"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/95 p-1 shadow-sm">
+                  <img
+                    src="/assets/images/img_mano_hero_clean.png"
+                    alt=""
+                    className="h-8 w-8 object-contain"
+                    referrerPolicy="no-referrer"
+                  />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-xs font-extrabold text-white">
+                    {profileHasDetails ? `پرونده فعال کودک — ${childProfile.aliasFa}` : 'پرونده فعال کودک — ثبت مشخصات'}
+                  </span>
+                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#E0F4F2]">
+                    {ageLabel}{childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}
+                  </span>
+                </span>
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#E0F4F2]" />
+              </button>
+
+              <div className="hidden items-center gap-2 lg:flex">
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  data-testid="home-search-btn"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-white/25 bg-white/12 px-3 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22"
+                >
+                  <Search aria-hidden="true" className="h-4 w-4 text-[#66DFD1]" />
+                  <span>جست‌وجو</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  data-testid="home-theme-toggle-btn"
+                  aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-white/25 bg-white/12 px-3 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22"
+                >
+                  {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[#F0C674]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[#E0F4F2]" />}
+                  <span>{theme === 'dark' ? 'روشن' : 'تیره'}</span>
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-          <div className="min-w-0 flex-1 basis-48 space-y-2">
-            <h1 id="home-heading" className="text-balance text-xl font-extrabold leading-8 text-[#122823] sm:text-3xl sm:leading-10 dark:text-[#EDF4F7]">
-              برای مراقبت امروز، از کجا شروع کنیم؟
-            </h1>
-            <p className="text-sm leading-6 text-[#546963] dark:text-[#9EB3C4]">راهنما را بخوانید و ثبت‌های روزانه را در همین دستگاه مرور کنید.</p>
+
+          {/* Left Column (Desktop md+): Radiant Floating MANO Mascot over Atmospheric Halo */}
+          <div className="relative hidden items-center justify-center md:col-span-5 md:flex">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-[#4CC9B8]/38 via-[#F2A679]/22 to-transparent blur-2xl"
+            />
+            <div className="relative z-10 flex h-60 w-60 items-center justify-center rounded-[32px] border border-white/25 bg-white/10 p-5 shadow-[0_20px_48px_rgba(8,37,41,0.34)] backdrop-blur-md lg:h-64 lg:w-64">
+              <img
+                src="/assets/images/img_mano_hero_clean.png"
+                alt="دستیار دیجیتال سلامت کودک مانو کید"
+                className="h-full w-full object-contain drop-shadow-[0_18px_30px_rgba(8,37,41,0.38)]"
+                referrerPolicy="no-referrer"
+              />
+            </div>
           </div>
-          <img
-            src="/assets/images/img_mano_hero_clean.png"
-            alt=""
-            className="h-20 w-20 shrink-0 rounded-2xl bg-[#E9F5EB]/70 object-contain p-1 sm:h-28 sm:w-28 dark:bg-[#16243B]"
-            referrerPolicy="no-referrer"
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => navigate(FEATURES.symptoms.route)}
-            data-testid="home-cta-symptoms"
-            className="flex min-h-[56px] items-center gap-3 rounded-2xl bg-[#105B48] px-4 py-3 text-right text-sm font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
-          >
-            <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
-            <span className="flex-1">{FEATURES.symptoms.labelFa}</span>
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate(FEATURES['fever-dose'].route)}
-            data-testid="home-cta-fever-dose"
-            className="flex min-h-[56px] items-center gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F5F9F6] px-4 py-3 text-right text-sm font-bold text-[#122823] hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
-          >
-            <Calculator aria-hidden="true" className="h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
-            <span className="flex-1">{FEATURES['fever-dose'].labelFa}</span>
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </button>
         </div>
       </section>
 
-      <button
-        type="button"
-        onClick={() => navigate(FEATURES['my-child'].route)}
-        data-testid="home-child-profile-btn"
-        className="flex min-h-[76px] w-full flex-wrap items-center gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F2F6F1] px-4 py-3 text-right hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B]"
-      >
-        <Baby aria-hidden="true" className="h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
-        <span className="min-w-0 flex-1 basis-36 space-y-1">
-          <span className="block break-words text-sm font-bold">{profileHasDetails ? childProfile.aliasFa : 'پرونده آموزشی کودک'}</span>
-          <span data-testid="home-child-age" className="block text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">
-            {ageLabel}{childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}
-          </span>
-        </span>
-        <span className="shrink-0 text-xs font-bold text-[#105B48] dark:text-[#00D7C7]">{profileHasDetails ? 'ویرایش' : 'ثبت مشخصات'}</span>
-        <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
-      </button>
-
       {privateCareEnabled && (
-        <button type="button" onClick={() => navigate({ name: 'care-cards' })}
-          className="block min-h-[44px] text-sm font-bold text-[#105B48] underline dark:text-[#00D7C7]">
-          ادامهٔ مراقبت داروخانه
+        <button
+          type="button"
+          onClick={() => navigate({ name: 'care-cards' })}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] border border-[#EAD19E] bg-[#FBF1DC] px-4 text-xs font-bold text-[#74450A] hover:border-[#945B10] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]"
+        >
+          <span>ادامهٔ مراقبت داروخانه (کارت مراقبت)</span>
+          <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
         </button>
       )}
 
-      <section aria-labelledby="home-daily-tools-heading" className="space-y-3">
-        <h2 id="home-daily-tools-heading" className="text-base font-extrabold">ابزارهای روزانه</h2>
-        <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 lg:grid-cols-4">{DAILY_FEATURE_IDS.map(renderFeature)}</div>
-      </section>
-
-      <section aria-labelledby="home-records-heading" className="space-y-3 rounded-3xl border border-[#DCE7E1] bg-white p-4 sm:p-5 dark:border-[#23344D] dark:bg-[#111C2E]">
-        <h2 id="home-records-heading" className="text-base font-extrabold">ثبت‌های امروز</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1 rounded-2xl bg-[#FAF7F0] p-3 dark:bg-[#16243B]">
-            <h3 className="text-sm font-bold">{FEATURES['treatment-plan'].labelFa}</h3>
-            <p className="text-xs leading-6 text-[#546963] dark:text-[#9EB3C4]">
-              {slotCounts.totalDailySlots > 0
-                ? `${toPersianDigits(slotCounts.completedTodaySlots)} از ${toPersianDigits(slotCounts.totalDailySlots)} نوبت امروز ثبت شده`
-                : 'هنوز برنامه‌ای ثبت نشده است.'}
-            </p>
+      {/* MAIN WORKSPACE: 8-col Curated 6-Family Tools Grid + 4-col Live 24h Fever & Dose Timeline Card */}
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <section aria-labelledby="home-daily-tools-heading" className="space-y-3 lg:col-span-8">
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="home-daily-tools-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              ابزارهای کاربردی مراقبت امروز
+            </h2>
+            <span className="rounded-full border border-[#BCE2DC] bg-[#E1F3F0] px-2.5 py-0.5 text-xs font-bold text-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]">
+              {toPersianDigits(PRACTICAL_TOOL_IDS.length)} ابزار کلیدی
+            </span>
           </div>
-          <div className="space-y-1 rounded-2xl bg-[#FAF7F0] p-3 dark:bg-[#16243B]">
-            <h3 className="text-sm font-bold">{FEATURES.vaccines.labelFa}</h3>
-            <p data-testid="home-vaccine-next-summary" className="text-xs leading-6 text-[#546963] dark:text-[#9EB3C4]">
-              {vaccineBirthDateEpochMs === null
-                ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
-                : vaccineSummary.nextUpcoming
-                  ? `موعد بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
-                  : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
-            </p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PRACTICAL_TOOL_IDS.map(renderFeature)}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <FeverDoseTimelineCard compact />
-
-      <section aria-labelledby="home-guides-heading" className="space-y-3">
-        <div>
-          <h2 id="home-guides-heading" className="text-base font-extrabold">راهنماهای بیشتر</h2>
-          <p className="mt-1 text-xs leading-6 text-[#546963] dark:text-[#9EB3C4]">برای دیدن ابزارهای هر بخش، عنوان آن را باز کنید.</p>
+        <div className="lg:col-span-4">
+          <FeverDoseTimelineCard compact />
         </div>
-        {GUIDE_GROUPS.map((group) => (
-          <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group rounded-2xl border border-[#DCE7E1] bg-white dark:border-[#23344D] dark:bg-[#111C2E]">
-            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm font-bold marker:content-none [&::-webkit-details-marker]:hidden">
-              <span>{group.titleFa}</span>
-              <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[#546963] transition-transform group-open:rotate-180 dark:text-[#9EB3C4]" />
-            </summary>
-            <div className="grid gap-2 px-3 pb-3 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
-          </details>
-        ))}
-        <button
-          type="button"
-          onClick={() => setComfortSheetOpen(true)}
-          data-testid="home-fever-comfort-btn"
-          className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-2xl border border-[#DCE7E1] bg-[#F5F9F6] px-4 py-3 text-right text-sm font-bold text-[#105B48] hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#00D7C7]"
+      </div>
+
+      {/* BOTTOM SUMMARY ROW: Safety Monitoring Summary + Supplements Highlights */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <section
+          aria-labelledby="home-records-heading"
+          className="space-y-3.5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] lg:col-span-5 dark:border-[#264148] dark:bg-[#122226]"
         >
-          <span>مراقبت غیردارویی تب</span>
-          <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-        </button>
-      </section>
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              خلاصه پایش ایمنی
+            </h2>
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#F2C9BE] bg-[#FCECE7] px-2.5 py-1 text-[11px] font-bold text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
+              <ShieldAlert aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>مرزهای اورژانسی</span>
+            </span>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="space-y-1 rounded-[14px] border border-[#E5E0D5]/90 bg-[#FBF9F4] p-3.5 dark:border-[#264148] dark:bg-[#192F34]">
+              <h3 className="text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{FEATURES['treatment-plan'].labelFa}</h3>
+              <p className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
+                {slotCounts.totalDailySlots > 0
+                  ? `${toPersianDigits(slotCounts.completedTodaySlots)} از ${toPersianDigits(slotCounts.totalDailySlots)} نوبت امروز ثبت شده`
+                  : 'هنوز برنامه دارویی برای امروز ثبت نشده است.'}
+              </p>
+            </div>
+            <div className="space-y-1 rounded-[14px] border border-[#E5E0D5]/90 bg-[#FBF9F4] p-3.5 dark:border-[#264148] dark:bg-[#192F34]">
+              <h3 className="text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{FEATURES.vaccines.labelFa}</h3>
+              <p data-testid="home-vaccine-next-summary" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
+                {vaccineBirthDateEpochMs === null
+                  ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
+                  : vaccineSummary.nextUpcoming
+                    ? `موعد بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
+                    : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
+              </p>
+            </div>
+          </div>
+
+          <p className="rounded-[14px] border border-[#F2C9BE] bg-[#FCECE7]/85 px-3.5 py-2.5 text-xs leading-6 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E]/90 dark:text-[#FCECE7]">
+            در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا علائم شدید (تنگی نفس، بی‌حالی، تشنج)، فوراً به اورژانس مراجعه کنید.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setComfortSheetOpen(true)}
+            data-testid="home-fever-comfort-btn"
+            className="flex min-h-[46px] w-full items-center justify-between gap-3 rounded-[14px] border border-[#BCE2DC] bg-[#F1F7F5] px-4 py-2.5 text-right text-xs font-bold text-[#0F5C58] transition-colors hover:border-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]"
+          >
+            <span>راهنمای مراقبت غیردارویی تب در خانه</span>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </button>
+        </section>
+
+        <section
+          aria-labelledby="home-supplements-heading"
+          data-testid="home-supplements-card"
+          className="space-y-3.5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] lg:col-span-7 dark:border-[#264148] dark:bg-[#122226]"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[#EAD19E] bg-[#FBF1DC] text-[#945B10] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">
+                <Sparkles aria-hidden="true" className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 id="home-supplements-heading" className="font-display-fa text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+                  مکمل‌های پرمصرف و بهداشت کودک
+                </h2>
+                <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+                  زمان و نحوه مصرف قطره و شربت‌های رایج (پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین)
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'supplements-hygiene' })}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#EAD19E] bg-[#FBF1DC] px-3.5 text-xs font-bold text-[#74450A] transition-colors hover:bg-[#F6E6C6] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]"
+            >
+              <span>اطلاعات بیشتر</span>
+              <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {SUPPLEMENT_HIGHLIGHTS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate({ name: 'supplements-hygiene' })}
+                className="flex items-center gap-3 rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] p-2.5 text-right transition-colors hover:border-[#945B10] hover:bg-[#FBF1DC]/60 dark:border-[#264148] dark:bg-[#192F34]/80 dark:hover:border-[#F0C674]"
+              >
+                {item.photoPath ? (
+                  <img
+                    src={item.photoPath}
+                    alt={item.titleFa}
+                    className="h-12 w-12 shrink-0 rounded-[10px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                  />
+                ) : null}
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{item.categoryTagFa}</div>
+                  <div className="mt-0.5 truncate text-[11px] text-[#476260] dark:text-[#A4BEB9]">{item.ageHintFa}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* Expandable Secondary Guides */}
+      {GUIDE_GROUPS.length > 0 ? (
+        <section aria-labelledby="home-guides-heading" className="space-y-3">
+          <div>
+            <h2 id="home-guides-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">راهنماهای تکمیلی</h2>
+            <p className="mt-0.5 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">سایر بخش‌های آموزشی، تغذیه، پوست و تجهیزات خانگی کودک</p>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {GUIDE_GROUPS.map((group) => (
+              <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group rounded-[18px] border border-[#E5E0D5] bg-white dark:border-[#264148] dark:bg-[#122226]">
+                <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-3 rounded-[18px] px-4 py-3 text-sm font-bold text-[#122B2A] marker:content-none [&::-webkit-details-marker]:hidden dark:text-[#F6F4EE]">
+                  <span>{group.titleFa}</span>
+                  <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] transition-transform group-open:rotate-180 dark:text-[#A4BEB9]" />
+                </summary>
+                <div className="grid gap-2 px-3 pb-3">{group.featureIds.map(renderFeature)}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <NonDrugFeverCareSheet open={comfortSheetOpen} onClose={() => setComfortSheetOpen(false)} />
     </div>
   );

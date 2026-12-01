@@ -43,21 +43,40 @@ class ManoDesignTokenParityTest {
 
   @Test
   fun identityPaletteHexesMatchApprovedSpecification() {
-    assertEquals("#F8F7F2", ManoIdentityPalette.Background.toHexUpper())
+    assertEquals("#FBF9F4", ManoIdentityPalette.Background.toHexUpper())
     assertEquals("#FFFFFF", ManoIdentityPalette.Surface.toHexUpper())
-    assertEquals("#DCE8DF", ManoIdentityPalette.SoftSage.toHexUpper())
-    assertEquals("#426B59", ManoIdentityPalette.PrimaryMedicalGreen.toHexUpper())
-    assertEquals("#243D35", ManoIdentityPalette.DeepForestText.toHexUpper())
-    assertEquals("#52675D", ManoIdentityPalette.SecondaryText.toHexUpper())
-    assertEquals("#E9E5F2", ManoIdentityPalette.SoftLavender.toHexUpper())
-    assertEquals("#DCEFF0", ManoIdentityPalette.IntelligentCyan.toHexUpper())
+    assertEquals("#E1F3F0", ManoIdentityPalette.SoftSage.toHexUpper())
+    assertEquals("#0F5C58", ManoIdentityPalette.PrimaryMedicalGreen.toHexUpper())
+    assertEquals("#122B2A", ManoIdentityPalette.DeepForestText.toHexUpper())
+    assertEquals("#476260", ManoIdentityPalette.SecondaryText.toHexUpper())
+    assertEquals("#EFEBF8", ManoIdentityPalette.SoftLavender.toHexUpper())
+    assertEquals("#E1F1F7", ManoIdentityPalette.IntelligentCyan.toHexUpper())
+    assertEquals("#FBF1DC", ManoIdentityPalette.PreviewBannerSurface.toHexUpper())
+    assertEquals("#EAD19E", ManoIdentityPalette.PreviewBannerBorder.toHexUpper())
+    assertEquals("#6B410B", ManoIdentityPalette.PreviewBannerInk.toHexUpper())
 
-    assertEquals("#287451", ManoIdentityPalette.Success.toHexUpper())
-    assertEquals("#A36B19", ManoIdentityPalette.Caution.toHexUpper())
-    assertEquals("#8A530B", ManoIdentityPalette.CautionInk.toHexUpper())
-    assertEquals("#B93838", ManoIdentityPalette.Danger.toHexUpper())
-    assertEquals("#356B96", ManoIdentityPalette.Info.toHexUpper())
-    assertEquals("#2A587D", ManoIdentityPalette.InfoInk.toHexUpper())
+    // Hero Atmospheric Deep Gradient Tokens
+    assertEquals("#0C3D42", ManoIdentityPalette.HeroDeepStart.toHexUpper())
+    assertEquals("#135D5B", ManoIdentityPalette.HeroDeepMid.toHexUpper())
+    assertEquals("#1F4A68", ManoIdentityPalette.HeroDeepEnd.toHexUpper())
+    assertEquals("#4CC9B8", ManoIdentityPalette.HeroLuminousGlow.toHexUpper())
+    assertEquals("#F2A679", ManoIdentityPalette.HeroWarmHalo.toHexUpper())
+
+    // 6 Curated Harmonic Clinical & Icon Families
+    assertEquals("#266B45", ManoIdentityPalette.Success.toHexUpper())
+    assertEquals("#945B10", ManoIdentityPalette.Caution.toHexUpper())
+    assertEquals("#74450A", ManoIdentityPalette.CautionInk.toHexUpper())
+    assertEquals("#B84231", ManoIdentityPalette.Danger.toHexUpper())
+    assertEquals("#165E7D", ManoIdentityPalette.Info.toHexUpper())
+    assertEquals("#124C66", ManoIdentityPalette.InfoInk.toHexUpper())
+    assertEquals("#5B458B", ManoIdentityPalette.PlumCare.toHexUpper())
+    assertEquals("#483572", ManoIdentityPalette.PlumInk.toHexUpper())
+
+    // Synchronized Midnight Lagoon Dark Mode
+    assertEquals("#0B1618", ManoIdentityPalette.DarkBackground.toHexUpper())
+    assertEquals("#122226", ManoIdentityPalette.DarkSurface.toHexUpper())
+    assertEquals("#66DFD1", ManoIdentityPalette.DarkPrimary.toHexUpper())
+    assertEquals("#F6F4EE", ManoIdentityPalette.DarkTextPrimary.toHexUpper())
   }
 
   @Test
@@ -68,6 +87,7 @@ class ManoDesignTokenParityTest {
       "SecondaryText on WarmIvory" to (ManoIdentityPalette.SecondaryText to ManoIdentityPalette.WarmIvory),
       "SecondaryText on PureWhite" to (ManoIdentityPalette.SecondaryText to ManoIdentityPalette.PureWhite),
       "PureWhite on PrimaryMedicalGreen" to (ManoIdentityPalette.PureWhite to ManoIdentityPalette.PrimaryMedicalGreen),
+      "PreviewBannerInk on PreviewBannerSurface" to (ManoIdentityPalette.PreviewBannerInk to ManoIdentityPalette.PreviewBannerSurface),
       "Danger on DangerSurface" to (ManoIdentityPalette.Danger to ManoIdentityPalette.DangerSurface),
       "CautionInk on CautionSurface" to (ManoIdentityPalette.CautionInk to ManoIdentityPalette.CautionSurface),
       "InfoInk on InfoSurface" to (ManoIdentityPalette.InfoInk to ManoIdentityPalette.InfoSurface),
@@ -75,6 +95,10 @@ class ManoDesignTokenParityTest {
       "Success on PureWhite" to (ManoIdentityPalette.Success to ManoIdentityPalette.PureWhite),
       "Success on SuccessSurface" to (ManoIdentityPalette.Success to ManoIdentityPalette.SuccessSurface),
       "PlumInk on SoftLavender" to (ManoIdentityPalette.PlumInk to ManoIdentityPalette.SoftLavender),
+      "HeroOnSurface on HeroDeepStart" to (ManoIdentityPalette.HeroOnSurface to ManoIdentityPalette.HeroDeepStart),
+      "HeroOnSurface on HeroDeepMid" to (ManoIdentityPalette.HeroOnSurface to ManoIdentityPalette.HeroDeepMid),
+      "DarkTextPrimary on DarkBackground" to (ManoIdentityPalette.DarkTextPrimary to ManoIdentityPalette.DarkBackground),
+      "DarkPrimary on DarkBackground" to (ManoIdentityPalette.DarkPrimary to ManoIdentityPalette.DarkBackground),
     )
 
     pairs.forEach { (label, pair) ->
@@ -91,23 +115,32 @@ class ManoDesignTokenParityTest {
     val css = cssFile.readText()
 
     val requiredMappings = listOf(
-      "--mano-bg: #F8F7F2",
+      "--mano-bg: #FBF9F4",
       "--mano-surface: #FFFFFF",
-      "--mano-soft-sage: #DCE8DF",
-      "--mano-primary: #426B59",
-      "--mano-ink: #243D35",
-      "--mano-muted: #52675D",
-      "--mano-soft-lavender: #E9E5F2",
-      "--mano-intelligent-cyan: #DCEFF0",
-      "--mano-success: #287451",
-      "--mano-caution: #A36B19",
-      "--mano-caution-ink: #8A530B",
-      "--mano-danger: #B93838",
-      "--mano-info: #356B96",
-      "--mano-info-ink: #2A587D",
+      "--mano-soft-sage: #E1F3F0",
+      "--mano-primary: #0F5C58",
+      "--mano-ink: #122B2A",
+      "--mano-muted: #476260",
+      "--mano-soft-lavender: #EFEBF8",
+      "--mano-intelligent-cyan: #E1F1F7",
+      "--mano-banner-bg: #FBF1DC",
+      "--mano-banner-border: #EAD19E",
+      "--mano-banner-ink: #6B410B",
+      "--mano-hero-start: #0C3D42",
+      "--mano-hero-mid: #135D5B",
+      "--mano-hero-end: #1F4A68",
+      "--mano-success: #266B45",
+      "--mano-caution: #945B10",
+      "--mano-caution-ink: #74450A",
+      "--mano-danger: #B84231",
+      "--mano-info: #165E7D",
+      "--mano-info-ink: #124C66",
+      "--mano-plum: #5B458B",
       "--mano-touch-min: 48px",
       "--mano-radius-card: 18px",
       "--mano-radius-control: 14px",
+      "font-family: \"Readex Pro\"",
+      "url(\"/fonts/readex_pro.ttf\")",
       "font-family: \"Vazirmatn\"",
       "url(\"/fonts/vazirmatn.ttf\")",
       "@media (prefers-reduced-motion: reduce)",
@@ -117,6 +150,60 @@ class ManoDesignTokenParityTest {
     }
     assertFalse("Public CSS must not depend on external Google Fonts CDN", css.contains("fonts.googleapis.com"))
     assertFalse("Public CSS must not depend on gstatic CDN", css.contains("fonts.gstatic.com"))
+
+    val indexCss = File(root, "src/index.css").readText()
+    listOf(
+      "--mano-bg: #FBF9F4",
+      "--mano-surface: #FFFFFF",
+      "--mano-primary: #0F5C58",
+      "--mano-ink: #122B2A",
+      "--mano-muted: #476260",
+      "--mano-bg: #0B1618",
+      "--mano-primary: #66DFD1",
+      "\"Readex Pro\"",
+      "\"Vazirmatn\"",
+    ).forEach { expected ->
+      assertTrue("src/index.css missing unified token: $expected", indexCss.contains(expected))
+    }
+
+    val appCss = File(root, "src/app.css").readText()
+    listOf("--cream: #FBF9F4", "--teal: #0F5C58", "--ink: #122B2A", "--teal: #66DFD1").forEach { expected ->
+      assertTrue("src/app.css missing unified token: $expected", appCss.contains(expected))
+    }
+
+    // Verify local Readex Pro font and bespoke hero illustration exist on both Android & Web
+    val webFont = File(root, "public/fonts/readex_pro.ttf")
+    val androidFont = File(root, "app/src/main/res/font/readex_pro.ttf")
+    assertTrue("Missing web Readex Pro font: ${webFont.path}", webFont.exists() && webFont.length() > 0L)
+    assertTrue("Missing Android Readex Pro font: ${androidFont.path}", androidFont.exists() && androidFont.length() > 0L)
+
+    val webHero = File(root, "public/assets/images/img_mano_hero_banner.jpg")
+    val androidHero = File(root, "app/src/main/res/drawable/img_mano_hero_banner.jpg")
+    assertTrue("Missing web hero banner image: ${webHero.path}", webHero.exists() && webHero.length() > 0L)
+    assertTrue("Missing Android hero banner drawable: ${androidHero.path}", androidHero.exists() && androidHero.length() > 0L)
+
+    listOf(
+      "img_supp_vit_d3.jpg",
+      "img_supp_iron.jpg",
+      "img_supp_zinc_multi.jpg",
+      "img_supp_probiotic.jpg",
+      "img_supp_omega3.jpg",
+      "img_hyg_diaper_cream.jpg",
+      "img_hyg_bath_shampoo.jpg",
+      "img_hyg_oral_teeth.jpg",
+      "img_hyg_nose_eye_ear.jpg",
+      "img_hyg_hands_bottles.jpg",
+      "img_prod_iron_liposomal.jpg",
+      "img_prod_iron_syrup.jpg",
+      "img_prod_multi_syrup.jpg",
+      "img_prod_probiotic_drop.jpg",
+      "img_prod_probiotic_sachet.jpg",
+    ).forEach { fileName ->
+      val webImg = File(root, "public/assets/images/$fileName")
+      val androidImg = File(root, "app/src/main/res/drawable/$fileName")
+      assertTrue("Missing web product photo: ${webImg.path}", webImg.exists() && webImg.length() > 0L)
+      assertTrue("Missing Android product photo: ${androidImg.path}", androidImg.exists() && androidImg.length() > 0L)
+    }
   }
 
   @Test

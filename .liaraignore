@@ -1,0 +1,52 @@
+# MANO Kid — Liara Upload Filter
+# Excludes heavy Android/Gradle/APK/keystore/test files from Liara uploads while
+# keeping the Web app, Pharmacist Portal, AI Gateway, and independent-backend intact.
+
+# Android & Gradle workspace (not needed on Liara Node.js runtime)
+app/
+gradle/
+.gradle/
+.kotlin/
+build/
+.build-outputs/
+android-integration-test/
+build.gradle.kts
+settings.gradle.kts
+gradle.properties
+local.properties
+*.apk
+*.aab
+*.iml
+*.keystore
+*.keystore.base64
+debug.keystore
+debug.keystore.base64
+
+# Firebase Cloud Functions & local emulator/test artifacts
+functions/
+firestore.test.js
+firebase.web.generated.json
+
+# Local environment secrets & IDE/AI Studio artifacts
+.env
+.env.*
+!.env.example
+.git/
+.github/
+.idea/
+.aistudio/
+.DS_Store
+
+# Build outputs & dependencies (rebuilt cleanly inside Liara)
+node_modules/
+independent-backend/node_modules/
+dist/
+web-artifacts/
+
+# Non-runtime documentation, previews & test suites
+docs/
+tests/
+preview/
+*-debug.log
+DEPLOYMENT_CPANEL_AND_KEYS.md
+AI_STUDIO_PULL.md

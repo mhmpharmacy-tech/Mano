@@ -14,13 +14,22 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 /**
- * MANO Kid Typography System (Type.kt)
+ * MANO Kid Dual-Font Typography System (Type.kt)
  *
- * Implements bundled static Vazirmatn font weights across all Material 3 Typography
- * slots with explicit RTL paragraph handling, non-clipped Persian diacritics line-height
- * behavior, restrained clinical heading weights, and LTR preservation for English drug
- * names, medical abbreviations, and units.
+ * - Display & Headings: Bundled local Readex Pro (modern geometric Persian display voice).
+ * - Body, Clinical Prose & Forms: Bundled local Vazirmatn (ultra-legible clinical body text).
+ * - Explicit RTL paragraph handling, LineHeightStyle.Trim.None to prevent Persian diacritic
+ *   clipping, tabular numerals ("tnum") for dosages/timelines, and LTR preservation for Latin
+ *   generic drug monographs and concentration units.
  */
+val ReadexProFontFamily: FontFamily = FontFamily(
+  Font(R.font.readex_pro, FontWeight.Normal),
+  Font(R.font.readex_pro, FontWeight.Medium),
+  Font(R.font.readex_pro, FontWeight.SemiBold),
+  Font(R.font.readex_pro, FontWeight.Bold),
+  Font(R.font.readex_pro, FontWeight.ExtraBold),
+)
+
 val VazirmatnFontFamily: FontFamily = FontFamily(
   Font(R.font.vazirmatn, FontWeight.Normal),
   Font(R.font.vazirmatn_medium, FontWeight.Medium),
@@ -30,15 +39,37 @@ val VazirmatnFontFamily: FontFamily = FontFamily(
 )
 
 val VazirmatnClinicalFontFamily: FontFamily = VazirmatnFontFamily
-val IbmPlexArabicFamily: FontFamily = VazirmatnFontFamily
-val DisplayLalezarFamily: FontFamily = VazirmatnFontFamily
+val IbmPlexArabicFamily: FontFamily = FontFamily(
+  Font(R.font.ibm_plex_sans_arabic, FontWeight.Normal),
+  Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
+  Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+  Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
+)
+val DisplayLalezarFamily: FontFamily = ReadexProFontFamily
 
 private val PersianLineHeightStyle = LineHeightStyle(
   alignment = LineHeightStyle.Alignment.Center,
   trim = LineHeightStyle.Trim.None,
 )
 
-private fun persianStyle(
+private fun displayHeadingStyle(
+  weight: FontWeight,
+  size: TextUnit,
+  lineHeight: TextUnit,
+  fontFeatureSettings: String? = null,
+): TextStyle =
+  TextStyle(
+    fontFamily = ReadexProFontFamily,
+    fontWeight = weight,
+    fontSize = size,
+    lineHeight = lineHeight,
+    letterSpacing = 0.sp,
+    textDirection = TextDirection.Rtl,
+    lineHeightStyle = PersianLineHeightStyle,
+    fontFeatureSettings = fontFeatureSettings,
+  )
+
+private fun persianBodyStyle(
   weight: FontWeight,
   size: TextUnit,
   lineHeight: TextUnit,
@@ -57,42 +88,42 @@ private fun persianStyle(
 
 object VazirmatnClinicalStyles {
   object Headings {
-    val displayHero = persianStyle(FontWeight.Bold, 28.sp, 40.sp)
-    val displayPage = persianStyle(FontWeight.Bold, 25.sp, 36.sp)
-    val h1 = persianStyle(FontWeight.Bold, 23.sp, 33.sp)
-    val h2 = persianStyle(FontWeight.SemiBold, 21.sp, 31.sp)
-    val h3 = persianStyle(FontWeight.SemiBold, 19.sp, 28.sp)
-    val h4 = persianStyle(FontWeight.SemiBold, 18.sp, 26.sp)
-    val topBarTitle = persianStyle(FontWeight.SemiBold, 17.5.sp, 25.sp)
-    val cardTitle = persianStyle(FontWeight.SemiBold, 16.sp, 24.sp)
-    val compactTitle = persianStyle(FontWeight.Medium, 14.5.sp, 22.sp)
-    val sectionTitle = persianStyle(FontWeight.SemiBold, 18.sp, 26.sp)
-    val alertTitle = persianStyle(FontWeight.SemiBold, 16.sp, 24.sp)
+    val displayHero = displayHeadingStyle(FontWeight.Bold, 28.sp, 42.sp)
+    val displayPage = displayHeadingStyle(FontWeight.Bold, 24.sp, 36.sp)
+    val h1 = displayHeadingStyle(FontWeight.Bold, 22.sp, 34.sp)
+    val h2 = displayHeadingStyle(FontWeight.SemiBold, 20.sp, 31.sp)
+    val h3 = displayHeadingStyle(FontWeight.SemiBold, 18.5.sp, 28.sp)
+    val h4 = displayHeadingStyle(FontWeight.SemiBold, 17.5.sp, 26.sp)
+    val topBarTitle = displayHeadingStyle(FontWeight.Bold, 18.sp, 25.sp)
+    val cardTitle = displayHeadingStyle(FontWeight.SemiBold, 15.5.sp, 24.sp)
+    val compactTitle = displayHeadingStyle(FontWeight.Medium, 14.5.sp, 22.sp)
+    val sectionTitle = displayHeadingStyle(FontWeight.Bold, 17.5.sp, 26.sp)
+    val alertTitle = displayHeadingStyle(FontWeight.SemiBold, 16.sp, 24.sp)
   }
 
   object Body {
-    val readingLarge = persianStyle(FontWeight.Normal, 16.sp, 28.sp)
-    val readingPrimary = persianStyle(FontWeight.Normal, 15.sp, 26.sp)
-    val readingStandard = persianStyle(FontWeight.Normal, 14.sp, 24.sp)
-    val supporting = persianStyle(FontWeight.Normal, 13.sp, 22.sp)
+    val readingLarge = persianBodyStyle(FontWeight.Normal, 16.sp, 28.sp)
+    val readingPrimary = persianBodyStyle(FontWeight.Normal, 15.sp, 26.sp)
+    val readingStandard = persianBodyStyle(FontWeight.Normal, 14.sp, 24.sp)
+    val supporting = persianBodyStyle(FontWeight.Normal, 13.sp, 22.sp)
   }
 
   object Captions {
-    val overlineKicker = persianStyle(FontWeight.SemiBold, 12.sp, 19.sp)
-    val captionPrimary = persianStyle(FontWeight.Normal, 12.5.sp, 21.5.sp)
-    val captionMedium = persianStyle(FontWeight.Medium, 12.5.sp, 19.sp)
-    val captionMicro = persianStyle(FontWeight.Medium, 12.sp, 20.sp)
-    val navMicro = persianStyle(FontWeight.Medium, 12.sp, 17.sp)
+    val overlineKicker = persianBodyStyle(FontWeight.SemiBold, 12.sp, 19.sp)
+    val captionPrimary = persianBodyStyle(FontWeight.Normal, 12.5.sp, 21.5.sp)
+    val captionMedium = persianBodyStyle(FontWeight.Medium, 12.5.sp, 19.sp)
+    val captionMicro = persianBodyStyle(FontWeight.Medium, 12.sp, 20.sp)
+    val navMicro = persianBodyStyle(FontWeight.Medium, 11.5.sp, 17.sp)
   }
 
   object Controls {
-    val buttonPrimary = persianStyle(FontWeight.SemiBold, 14.sp, 20.sp)
-    val chipLabel = persianStyle(FontWeight.Medium, 12.5.sp, 18.sp)
+    val buttonPrimary = persianBodyStyle(FontWeight.SemiBold, 14.sp, 20.sp)
+    val chipLabel = persianBodyStyle(FontWeight.Medium, 12.5.sp, 18.sp)
   }
 
   object ClinicalMetrics {
-    val dosageHero = persianStyle(FontWeight.Bold, 26.sp, 32.sp, fontFeatureSettings = "tnum")
-    val metricMedium = persianStyle(FontWeight.SemiBold, 18.sp, 24.sp, fontFeatureSettings = "tnum")
+    val dosageHero = displayHeadingStyle(FontWeight.Bold, 26.sp, 34.sp, fontFeatureSettings = "tnum")
+    val metricMedium = displayHeadingStyle(FontWeight.SemiBold, 18.sp, 24.sp, fontFeatureSettings = "tnum")
     val latinMonograph = TextStyle(
       fontFamily = VazirmatnFontFamily,
       fontWeight = FontWeight.Medium,

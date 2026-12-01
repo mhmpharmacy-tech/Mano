@@ -10,17 +10,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -31,8 +33,9 @@ import com.example.R
 import com.example.ui.theme.ManoTheme
 
 /**
- * Shared native CARE page introduction across clinical screens.
- * Uses the canonical white-and-cyan MANO orbital character in a framed medallion.
+ * Shared editorial page introduction across all clinical screens.
+ * Applies a subtle category-tinted atmospheric wash, vertical accent hairline, Readex Pro
+ * heading hierarchy, and framed MANO mascot / icon medallion in both Light and Dark modes.
  */
 @Composable
 fun ManoCarePageIntro(
@@ -45,61 +48,86 @@ fun ManoCarePageIntro(
 ) {
   val colors = ManoTheme.colors
   val dark = colors.isDark
-  val surface = if (dark) colors.card else colors.elevated
-  val ink = colors.ink
-  val muted = colors.muted
-  val border = if (dark) colors.border else colors.sage.border
-  val rimColor = colors.cyan.accent
+  val cardShape = ManoTheme.shapes.featuredCard
+  val borderColor = accent.copy(alpha = if (dark) 0.36f else 0.24f)
+
   Surface(
-    color = surface,
-    shape = ManoTheme.shapes.card,
-    border = BorderStroke(1.dp, border),
+    color = colors.card,
+    shape = cardShape,
+    border = BorderStroke(1.dp, borderColor),
     shadowElevation = 2.dp,
     modifier = modifier.fillMaxWidth(),
   ) {
-    Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(12.dp),
+    Box(
+      modifier =
+        Modifier
+          .fillMaxWidth()
+          .background(
+            Brush.horizontalGradient(
+              colors = listOf(
+                accent.copy(alpha = if (dark) 0.16f else 0.10f),
+                colors.card,
+              )
+            )
+          ),
     ) {
-      Column(
-        modifier = Modifier.weight(1f),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
       ) {
-        Text(
-          titleFa,
-          style = ManoTheme.typeScale.sectionHeader,
-          fontWeight = FontWeight.Bold,
-          color = ink,
-        )
-        Text(
-          descriptionFa,
-          style = ManoTheme.typeScale.cardSubtitle,
-          color = muted,
-        )
-      }
-      if (withMascot) {
         Box(
           modifier =
             Modifier
-              .size(68.dp)
-              .clip(RoundedCornerShape(18.dp))
-              .background(if (dark) colors.elevated else colors.card)
-              .border(1.3.dp, rimColor.copy(alpha = if (dark) 0.55f else 0.35f), RoundedCornerShape(18.dp)),
+              .width(4.dp)
+              .height(44.dp)
+              .clip(RoundedCornerShape(50))
+              .background(accent),
+        )
+        Column(
+          modifier = Modifier.weight(1f),
+          verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-          Image(
-            painter = painterResource(R.drawable.img_mano_orbit_hero),
-            contentDescription = "مانو، شخصیت اصلی برنامه",
-            modifier = Modifier.fillMaxSize().padding(4.dp),
-            contentScale = ContentScale.Fit,
+          Text(
+            titleFa,
+            style = ManoTheme.typeScale.sectionHeader,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink,
+          )
+          Text(
+            descriptionFa,
+            style = ManoTheme.typeScale.cardSubtitle,
+            color = colors.muted,
           )
         }
-      } else {
-        Box(
-          modifier = Modifier.size(46.dp).background(accent.copy(alpha = if (dark) 0.24f else 0.14f), RoundedCornerShape(14.dp)),
-          contentAlignment = Alignment.Center,
-        ) {
-          Icon(icon, contentDescription = null, tint = if (dark) colors.cyan.accent else accent, modifier = Modifier.size(24.dp))
+        if (withMascot) {
+          Box(
+            modifier =
+              Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(if (dark) colors.elevated else accent.copy(alpha = 0.08f))
+                .border(1.2.dp, accent.copy(alpha = if (dark) 0.45f else 0.28f), RoundedCornerShape(18.dp)),
+          ) {
+            Image(
+              painter = painterResource(R.drawable.img_mano_orbit_hero),
+              contentDescription = "مانو، شخصیت اصلی برنامه",
+              modifier = Modifier.fillMaxSize().padding(4.dp),
+              contentScale = ContentScale.Fit,
+            )
+          }
+        } else {
+          Box(
+            modifier =
+              Modifier
+                .size(48.dp)
+                .clip(RoundedCornerShape(15.dp))
+                .background(accent.copy(alpha = if (dark) 0.22f else 0.12f))
+                .border(1.dp, accent.copy(alpha = if (dark) 0.40f else 0.24f), RoundedCornerShape(15.dp)),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(24.dp))
+          }
         }
       }
     }

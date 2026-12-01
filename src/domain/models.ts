@@ -41,6 +41,7 @@ export interface SymptomFlow {
   shortDescFa: string;
   iconKey: string;
   heroImageKey: string;
+  guideImageCaptionFa?: string;
   asksTemperature?: boolean;
   redFlags: RedFlagItem[];
   educationalStepsFa: string[];
@@ -78,6 +79,7 @@ export interface MedicationMonograph {
   nameFa: string;
   genericNameEn: string;
   categoryFa: string;
+  photoPath?: string;
   shortSummaryFa: string;
   aliasesSearchTermsFa: string[];
   storageAndShelfLifeFa: string;
@@ -148,6 +150,15 @@ export interface SupplementOrHygieneGuide {
   ageGroupFa: string;
   ageFilters: ('0_6m' | '6_24m' | '2_6y')[];
   accentRole: 'gold' | 'coral' | 'teal' | 'sky' | 'plum' | 'sage';
+  photoPath?: string;
+  indicationTitleFa?: string;
+  indicationFa?: string;
+  recommendedDosageFa?: string;
+  maxDoseTitleFa?: string;
+  maxDoseFa?: string;
+  commonInteractionsTitleFa?: string;
+  commonInteractionsFa?: string;
+  shortHighlightFa?: string;
   summaryFa: string;
   howToUseTitleFa: string;
   howToUseFa: string[];

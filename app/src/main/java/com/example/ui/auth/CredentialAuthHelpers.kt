@@ -56,11 +56,13 @@ import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 
 private const val TAG = "ManoAuth"
 
@@ -191,9 +193,11 @@ fun CloudSyncAuthCard(
           onClick = {
             isBusy = true
             scope.launch {
-              runCatching {
-                Firebase.auth.signOut()
-                CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+              withContext(NonCancellable) {
+                runCatching {
+                  Firebase.auth.signOut()
+                  CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+                }
               }
               isBusy = false
               onSignedOut()

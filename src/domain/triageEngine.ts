@@ -180,8 +180,14 @@ export function evaluateTriage({
     (temperatureCelsius ?? 0) >= 39.0;
 
   const prolongedNasal = flow.id === 'runny_nose' && (durationHours ?? 0) >= 240;
+  const prolongedAbdominalPain = flow.id === 'abdominal_pain' && (durationHours ?? 0) >= 24;
   const youngInfant =
-    effectiveAgeBand === 'NEWBORN' && (flow.id === 'eye' || flow.id === 'wet_cough' || flow.id === 'runny_nose');
+    effectiveAgeBand === 'NEWBORN' &&
+    (flow.id === 'eye' ||
+      flow.id === 'wet_cough' ||
+      flow.id === 'runny_nose' ||
+      flow.id === 'abdominal_pain' ||
+      flow.id === 'skin_rash');
   const infantEar = flow.id === 'ear' && (effectiveAgeBand === 'NEWBORN' || effectiveAgeBand === 'INFANT_3_12M');
   const persistentEar = flow.id === 'ear' && (durationHours ?? 0) >= 72;
   const earWarning = flow.id === 'ear' && checkedReviewFlags.length > 0;
@@ -189,8 +195,17 @@ export function evaluateTriage({
     youngInfant ||
     infantEar ||
     earWarning ||
+    prolongedAbdominalPain ||
     checkedReviewFlags.some((f) =>
-      ['poor_feeding', 'blood_in_sputum', 'eye_contact', 'nasal_foreign_body'].includes(f.id),
+      [
+        'poor_feeding',
+        'blood_in_sputum',
+        'eye_contact',
+        'nasal_foreign_body',
+        'abd_urinary_or_24h',
+        'rash_infected_cellulitis',
+        'rash_eye_mouth',
+      ].includes(f.id),
     );
 
   if (
@@ -198,6 +213,7 @@ export function evaluateTriage({
     persistentEar ||
     youngInfant ||
     prolongedNasal ||
+    prolongedAbdominalPain ||
     checkedReviewFlags.length > 0 ||
     prolongedFever ||
     prolongedCough ||
@@ -211,6 +227,7 @@ export function evaluateTriage({
     if (persistentEar) reasonParts.push('ماندگاری مشکل گوش برای سه روز یا بیشتر');
     if (youngInfant) reasonParts.push('سن کمتر از سه ماه');
     if (prolongedNasal) reasonParts.push('ادامهٔ آبریزش برای ده روز یا بیشتر');
+    if (prolongedAbdominalPain) reasonParts.push('تداوم دل‌درد کودک برای ۲۴ ساعت یا بیشتر');
     if (prolongedFever) reasonParts.push('تداوم تب بیش از ۷۲ ساعت');
     if (prolongedCough) reasonParts.push('تداوم سرفه بیش از ۲ هفته');
     if (youngInfantHighTemp) {

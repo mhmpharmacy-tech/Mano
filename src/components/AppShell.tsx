@@ -1,18 +1,22 @@
 import React, { useState } from 'react';
 import {
   Calculator,
+  ExternalLink,
   Home,
   LayoutGrid,
   Moon,
   Scale,
   Search,
+  ShieldCheck,
   Stethoscope,
   Sun,
+  User,
   X,
 } from 'lucide-react';
 import { useMano, type AppRoute } from '../state/ManoStore.tsx';
 import { FEATURES, FEATURE_GROUPS } from '../navigation/featureCatalog.ts';
 import { FEATURE_ICONS } from './featureIcons.ts';
+import { getFeatureTheme, HARMONIC_FAMILIES } from './featureTheme.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { GlobalSearchModal } from './GlobalSearchModal.tsx';
 import { HighFeverUrgentAlertDialog } from './HighFeverUrgentAlertDialog.tsx';
@@ -24,6 +28,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     persistenceIssue, onboardingSeen, activeHighFeverAlert,
   } = useMano();
   const [hubOpen, setHubOpen] = useState(false);
+  const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
 
   // Native focus scrolling can leave controls behind sticky/fixed chrome,
@@ -50,8 +55,6 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       const bottom = Math.min(window.innerHeight, navTop) - 7;
       if (bottom <= top || !rect.height) return;
 
-      // For an exceptionally tall control, expose its start instead of
-      // oscillating between two edges that cannot both fit on screen.
       let delta = 0;
       if (rect.height > bottom - top || rect.top < top) delta = rect.top - top;
       else if (rect.bottom > bottom) delta = rect.bottom - bottom;
@@ -60,7 +63,6 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     const scheduleReveal = () => {
       cancelAnimationFrame(frame);
       revealFocusedControl();
-      // Some engines perform their native focus scroll after focusin.
       frame = requestAnimationFrame(revealFocusedControl);
     };
     const onTabUp = (event: KeyboardEvent) => {
@@ -78,14 +80,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isNavActive = (name: AppRoute['name']) => route.name === name;
 
   const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 text-sm font-semibold transition-colors underline-offset-8 ${
+    `whitespace-nowrap shrink-0 rounded-[12px] px-3.5 py-2 text-sm font-semibold transition-all ${
       active
-        ? 'text-[#105B48] underline decoration-2 dark:text-[#00D7C7]'
-        : 'text-[#546963] hover:text-[#122823] hover:underline dark:text-[#9EB3C4] dark:hover:text-[#EDF4F7]'
+        ? 'border border-[#BCE2DC] bg-[#E1F3F0] text-[#0F5C58] shadow-xs dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]'
+        : 'border border-transparent text-[#476260] hover:bg-[#F1F7F5] hover:text-[#122B2A] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]/80 dark:hover:text-[#F6F4EE]'
     }`;
 
   return (
-    <div className="min-h-screen bg-[#FFFBF6] text-[#122823] dark:bg-[#0B1220] dark:text-[#EDF4F7]">
+    <div className="min-h-screen bg-transparent text-[#122B2A] dark:text-[#F6F4EE]">
       <a
         href="#mano-main-content"
         data-testid="skip-to-main-link"
@@ -93,24 +95,33 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           event.preventDefault();
           document.getElementById('mano-main-content')?.focus();
         }}
-        className="sr-only right-4 top-3 z-[60] rounded-xl bg-[#105B48] text-sm font-bold text-white focus:not-sr-only focus:fixed focus:px-4 focus:py-3 dark:bg-[#00D7C7] dark:text-[#0B1220]"
+        className="sr-only right-4 top-3 z-[60] rounded-[14px] bg-[#0F5C58] text-sm font-bold text-white focus:not-sr-only focus:fixed focus:px-4 focus:py-3 dark:bg-[#66DFD1] dark:text-[#0B1618]"
       >
         رفتن به محتوای اصلی
       </a>
-      {/* Strict 3-Zone Top Header Bar */}
-      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[#DCE7E1] bg-[#FFFBF6]/92 backdrop-blur-md dark:border-[#23344D] dark:bg-[#0B1220]/92">
-        <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          {/* Zone 1: Single-line Brand Title */}
+
+      {/* Editorial Top Header Bar */}
+      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[#E5E0D5] bg-[#FBF9F4]/95 backdrop-blur-md dark:border-[#264148] dark:bg-[#0B1618]/95">
+        <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+          {/* Brand Lockup: Framed MANO Mascot + Readex Pro Wordmark */}
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="font-display-fa whitespace-nowrap shrink-0 text-xl tracking-tight text-[#105B48] dark:text-[#00D7C7]"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-[14px] py-1 text-[#0F5C58] dark:text-[#66DFD1]"
           >
-            مانو کید
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] border border-[#BCE2DC] bg-[#E1F3F0] p-1 shadow-xs dark:border-[#265553] dark:bg-[#143232]">
+              <img
+                src="/assets/images/img_mano_hero_clean.png"
+                alt=""
+                className="h-8 w-8 shrink-0 object-contain"
+                referrerPolicy="no-referrer"
+              />
+            </span>
+            <span className="font-display-fa text-xl font-bold tracking-tight text-[#0F5C58] dark:text-[#F6F4EE]">مانو کید</span>
           </button>
 
-          {/* Zone 2: 5 concise single-line text nav links (Desktop) */}
-          <nav aria-label="ناوبری اصلی" className="hidden flex-wrap items-center justify-center gap-x-4 gap-y-2 md:flex">
+          {/* Desktop Quick Nav Links */}
+          <nav aria-label="ناوبری اصلی" className="hidden items-center justify-center gap-1 lg:flex">
             <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
               خانه
             </button>
@@ -128,8 +139,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </button>
           </nav>
 
-          {/* Zone 3: Single Primary Action */}
-          <div className="shrink-0">
+          {/* End Actions: Solid Emerald-Teal "ابزارها و پرونده" Pill + Iris-Tinted Profile Button */}
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setHubOpen(true)}
@@ -137,24 +148,57 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
             >
               <LayoutGrid className="h-4 w-4" />
               <span>ابزارها و پرونده</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'my-child' })}
+              data-testid="header-profile-btn"
+              aria-label="پرونده کودک"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-[#D5CBEA] bg-[#EFEBF8] text-[#5B458B] transition-colors hover:bg-[#E4DCF4] sm:inline-flex dark:border-[#4B3F6E] dark:bg-[#27213B] dark:text-[#C4B3F0]"
+            >
+              <User className="h-5 w-5" />
             </button>
           </div>
         </div>
       </header>
 
-      <div className="border-b border-[#DCE7E1] bg-[#FDF4E4] px-4 py-2 text-center text-[11px] leading-5 text-[#122823] dark:border-[#23344D] dark:bg-[#312617] dark:text-[#EDF4F7]" role="note">
-        <p>پیش‌نمایش آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود.</p>
-        <details className="mx-auto max-w-3xl">
-          <summary className="cursor-pointer font-semibold underline underline-offset-4">درباره این پیش‌نمایش</summary>
-          <p className="pt-1">اطلاعات نمونه در مرورگر همین دستگاه ذخیره می‌شود. پاسخ هوش مصنوعی و تحلیل آنلاین تصویر فعال نیستند؛ ابزارهای محلی قابل مرورند.</p>
-        </details>
-      </div>
+      {/* Dismissible Warm Honey-Amber Educational Preview Banner */}
+      {!previewNoticeDismissed ? (
+        <div
+          data-testid="preview-notice-banner"
+          className="border-b border-[#EAD19E] bg-[#FBF1DC] px-4 py-2 text-[#6B410B] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]"
+          role="note"
+        >
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+            <div className="flex-1 text-center text-xs font-medium leading-5">
+              <span>پیش‌نمایش داخلی و آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود. </span>
+              <details className="inline-block">
+                <summary className="cursor-pointer font-bold underline underline-offset-4">درباره این پیش‌نمایش</summary>
+                <p className="mx-auto max-w-2xl pt-1 text-[11px] leading-5 opacity-90">
+                  اطلاعات نمونه در مرورگر همین دستگاه ذخیره می‌شود. این ابزار آموزشی جایگزین معاینه پزشک یا اورژانس نیست.
+                </p>
+              </details>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPreviewNoticeDismissed(true)}
+              data-testid="dismiss-preview-banner-btn"
+              aria-label="بستن پیام آموزشی"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#6B410B] transition-colors hover:bg-[#EAD19E]/60 dark:text-[#F8E3B8] dark:hover:bg-[#5C4624]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {persistenceIssue ? (
-        <div role="alert" className="border-b border-[#E7B5BC] bg-[#FDF0F1] px-4 py-3 text-center text-xs leading-6 text-[#B32334]">
+        <div role="alert" className="border-b border-[#F2C9BE] bg-[#FCECE7] px-4 py-3 text-center text-xs leading-6 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
           {persistenceIssue}
         </div>
       ) : null}
@@ -162,31 +206,31 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Main Content Container */}
       <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-24 pt-5 outline-none sm:px-6 md:pb-12">{children}</main>
 
-      {/* Mobile Bottom Tab Bar (5 tabs, compact 56px height) */}
+      {/* Mobile Bottom Tab Bar — 5 Curated Tabs with Harmonic Active Pills */}
       <nav
         ref={mobileNavRef}
         aria-label="ناوبری موبایل"
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#DCE7E1] bg-[#FFFFFF]/95 backdrop-blur-md dark:border-[#23344D] dark:bg-[#111C2E]/95 md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[20px] border-t border-[#E5E0D5] bg-[#FFFFFF]/96 px-1.5 shadow-[0_-4px_20px_rgba(18,43,42,0.06)] backdrop-blur-md dark:border-[#264148] dark:bg-[#122226]/96 dark:shadow-[0_-4px_20px_rgba(0,0,0,0.38)] md:hidden"
       >
-        <div className="grid h-14 grid-cols-5">
+        <div className="grid h-16 grid-cols-5 gap-1 py-1.5">
           {[
-            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), Icon: Home },
-            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), Icon: Stethoscope },
-            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), Icon: Calculator },
-            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), Icon: Scale },
+            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), Icon: Home, family: HARMONIC_FAMILIES.emerald },
+            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), Icon: Stethoscope, family: HARMONIC_FAMILIES.coral },
+            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), Icon: Calculator, family: HARMONIC_FAMILIES.emerald },
+            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), Icon: Scale, family: HARMONIC_FAMILIES.olive },
           ].map((tab) => (
             <button
               key={tab.label}
               type="button"
               onClick={() => navigate(tab.route)}
               aria-current={tab.active ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-[10px] font-bold transition-colors ${
                 tab.active
-                  ? 'text-[#105B48] dark:text-[#00D7C7]'
-                  : 'text-[#546963] dark:text-[#9EB3C4]'
+                  ? tab.family.activeTabClass
+                  : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
               }`}
             >
-              <tab.Icon className="h-5 w-5" />
+              <tab.Icon className="h-[19px] w-[19px]" />
               <span>{tab.label}</span>
             </button>
           ))}
@@ -196,15 +240,19 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             aria-haspopup="dialog"
             aria-expanded={Boolean(hubVisible)}
             aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-            className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-[#546963] dark:text-[#9EB3C4]"
+            className={`flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-[10px] font-bold transition-colors ${
+              hubVisible
+                ? HARMONIC_FAMILIES.iris.activeTabClass
+                : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
+            }`}
           >
-            <LayoutGrid className="h-5 w-5" />
+            <LayoutGrid className="h-[19px] w-[19px]" />
             <span>همه</span>
           </button>
         </div>
       </nav>
 
-      {/* Slide-Over Hub Drawer */}
+      {/* Slide-Over Hub Drawer with Curated 6-Family Harmonic Icon Tiles */}
       {hubVisible ? (
         <AccessibleDialog
           id="mano-tools-dialog"
@@ -212,27 +260,27 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           describedBy="mano-tools-description"
           onClose={() => setHubOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[#0B1220]/70 backdrop-blur-sm"
-          panelClassName="flex h-full w-full max-w-md flex-col border-r border-[#DCE7E1] bg-[#FFFFFF] outline-none dark:border-[#23344D] dark:bg-[#111C2E]"
+          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[#0B1618]/72 backdrop-blur-sm"
+          panelClassName="flex h-full w-full max-w-md flex-col border-r border-[#E5E0D5] bg-[#FFFFFF] outline-none dark:border-[#264148] dark:bg-[#122226]"
         >
-            <div className="flex items-center justify-between border-b border-[#DCE7E1] px-5 py-4 dark:border-[#23344D]">
+            <div className="flex items-center justify-between border-b border-[#E5E0D5] px-5 py-4 dark:border-[#264148]">
               <div>
-                <h2 className="text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+                <h2 className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                   ابزارها و پرونده
                 </h2>
-                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
+                <p id="mano-tools-description" className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">ابزارهای آموزشی و ثبت‌های همین دستگاه</p>
               </div>
               <button
                 type="button"
                 onClick={() => setHubOpen(false)}
                 aria-label="بستن منو"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#546963] hover:bg-[#F5F9F6] dark:hover:bg-[#16243B]"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[14px] text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex items-center gap-2 border-b border-[#DCE7E1] px-5 py-3 dark:border-[#23344D]">
+            <div className="flex items-center gap-2 border-b border-[#E5E0D5] px-5 py-3 dark:border-[#264148]">
               <button
                 type="button"
                 onClick={() => {
@@ -240,9 +288,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   setSearchOpen(true);
                 }}
                 data-testid="drawer-search-btn"
-                className="flex min-h-[44px] flex-1 items-center gap-2 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-xs font-bold text-[#122823] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
+                className="flex min-h-[48px] flex-1 items-center gap-2 rounded-[14px] border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE] dark:hover:border-[#66DFD1]"
               >
-                <Search className="h-4 w-4 text-[#105B48] dark:text-[#00D7C7]" />
+                <Search className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
                 <span>جست‌وجوی مطالب</span>
               </button>
 
@@ -251,9 +299,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 onClick={toggleTheme}
                 data-testid="theme-toggle-btn"
                 aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3.5 text-xs font-bold text-[#122823] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
+                className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[14px] border border-[#E5E0D5] bg-[#F1F7F5] px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE] dark:hover:border-[#66DFD1]"
               >
-                {theme === 'dark' ? <Sun className="h-4 w-4 text-[#F0B85C]" /> : <Moon className="h-4 w-4 text-[#105B48]" />}
+                {theme === 'dark' ? <Sun className="h-4 w-4 text-[#F0C674]" /> : <Moon className="h-4 w-4 text-[#0F5C58]" />}
                 <span>{theme === 'dark' ? 'حالت روشن' : 'حالت تیره'}</span>
               </button>
             </div>
@@ -261,11 +309,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
               {FEATURE_GROUPS.map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>
-                  <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[#546963] dark:text-[#9EB3C4]">{group.titleFa}</h3>
+                  <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[#476260] dark:text-[#A4BEB9]">{group.titleFa}</h3>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {group.featureIds.map((id) => {
                     const dest = FEATURES[id];
                     const Icon = FEATURE_ICONS[dest.iconKey];
+                    const family = getFeatureTheme(id);
                     return (
                   <button
                     key={id}
@@ -276,12 +325,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                       setHubOpen(false);
                       navigate(dest.route);
                     }}
-                    className="flex items-start gap-2.5 rounded-2xl border border-[#DCE7E1] bg-[#FAF7F0]/40 p-3 text-right hover:border-[#105B48] hover:bg-[#E9F5EB]/50 dark:border-[#23344D] dark:bg-[#16243B]/60 dark:hover:border-[#00D7C7]"
+                    className={`group flex items-start gap-2.5 rounded-[18px] border border-[#E5E0D5] bg-[#FBF9F4]/85 p-3 text-right transition-colors dark:border-[#264148] dark:bg-[#192F34]/65 ${family.cardHoverClass}`}
                   >
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#105B48] dark:text-[#00D7C7]" />
+                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] transition-colors ${family.iconTileClass}`}>
+                      <Icon className="h-4 w-4" />
+                    </span>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">{dest.labelFa}</div>
-                      <div className="mt-0.5 text-[11px] leading-5 text-[#546963] dark:text-[#9EB3C4]">{dest.descriptionFa}</div>
+                      <div className="text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">{dest.labelFa}</div>
+                      <div className="mt-0.5 text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">{dest.descriptionFa}</div>
                     </div>
                   </button>
                     );
@@ -289,6 +340,32 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   </div>
                 </section>
               ))}
+
+              <section aria-labelledby="mano-pharmacist-portal-heading" className="border-t border-[#E5E0D5] pt-4 dark:border-[#264148]">
+                <h3 id="mano-pharmacist-portal-heading" className="mb-2 text-xs font-bold text-[#5B458B] dark:text-[#C4B3F0]">
+                  ورود جداگانه کادر داروخانه
+                </h3>
+                <a
+                  href="/pharmacist/"
+                  data-testid="open-pharmacist-portal-link"
+                  className="flex items-center justify-between gap-3 rounded-[18px] border border-[#D5CBEA] bg-[#EFEBF8]/80 p-3.5 text-right transition-colors hover:border-[#5B458B] dark:border-[#4B3F6E] dark:bg-[#27213B]/75 dark:hover:border-[#C4B3F0]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#5B458B] text-white dark:bg-[#C4B3F0] dark:text-[#1D1631]">
+                      <ShieldCheck className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <div className="text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                        پرتال اختصاصی داروسازان
+                      </div>
+                      <div className="mt-0.5 text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                        میز مجزا با احراز هویت سرور و چک‌لیست ایمنی داروساز
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-[#5B458B] dark:text-[#C4B3F0]" />
+                </a>
+              </section>
             </div>
         </AccessibleDialog>
       ) : null}
@@ -307,10 +384,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             key={t.id}
             className={`pointer-events-auto max-w-md rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-lg ${
               t.tone === 'danger'
-                ? 'border-[#E7B5BC] bg-[#FDF0F1] text-[#B32334] dark:border-[#6A2C3B] dark:bg-[#2F161E] dark:text-[#FF8594]'
+                ? 'border-[#F2C9BE] bg-[#FCECE7] text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]'
                 : t.tone === 'success'
-                  ? 'border-[#B6DFC1] bg-[#EBF7EE] text-[#105B48] dark:border-[#21594B] dark:bg-[#102B25] dark:text-[#35E0C9]'
-                  : 'border-[#DCE7E1] bg-white text-[#122823] dark:border-[#23344D] dark:bg-[#111C2E] dark:text-[#EDF4F7]'
+                  ? 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]'
+                  : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
             }`}
           >
             {t.text}
