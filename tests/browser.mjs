@@ -653,6 +653,17 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     const rect = await control.boundingBox();
     if (rect) assert.ok(rect.x >= 0 && rect.x + rect.width <= 361, "Header controls must not clip at 200% text size");
   }
+  // At 200% root text size, every expanded task must fit the unobscured
+  // viewport. Keep its entire title and description, including safety caveats.
+  const availableTaskHeight = await page.evaluate(() =>
+    document.querySelector('nav[aria-label="ناوبری موبایل"]').getBoundingClientRect().top -
+    document.querySelector('header').getBoundingClientRect().height - 14);
+  for (const task of await page.locator('[data-testid^="home-tool-"]').all()) {
+    if (!(await task.isVisible())) continue;
+    const bounds = await task.boundingBox();
+    assert.ok(bounds && bounds.height <= availableTaskHeight,
+      `Enlarged task must fit the unobscured viewport: ${await task.getAttribute("data-testid")} (${bounds?.height}px / ${availableTaskHeight}px)`);
+  }
   await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); });
   await page.keyboard.press("Control+Home");
   const assertVisibleKeyboardFocus = async (key, stops) => {
