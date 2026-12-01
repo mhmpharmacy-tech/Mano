@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -51,15 +52,43 @@ internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Mod
   }
 }
 
-/** Layered supplement artwork. Keep its silhouette fill identical to the web renderer. */
+
+internal data class SupplementArtworkLayer(val path: Path, val colors: List<Color>)
+internal data class SupplementArtwork(val viewBox: Float, val layers: List<SupplementArtworkLayer>)
+
 @Composable
-internal fun ManoSupplementCategoryGlyph(spec: CatalogIconSpec, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
+internal fun rememberManoSupplementGlyphs(): Map<String, SupplementArtwork> {
+  val context = LocalContext.current
+  return remember(context) {
+    runCatching {
+      val root = context.assets.open("supplement-glyphs.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      require(root.getInt("schemaVersion") == 2)
+      val viewBox = root.getDouble("viewBox").toFloat()
+      require(viewBox == 48f)
+      val icons = root.getJSONObject("icons")
+      icons.keys().asSequence().associateWith { key ->
+        val layers = icons.getJSONArray(key)
+        SupplementArtwork(viewBox, (0 until layers.length()).map { i ->
+          val layer = layers.getJSONObject(i)
+          val colors = layer.getJSONArray("colors")
+          require(colors.length() == 2)
+          SupplementArtworkLayer(
+            PathParser().parsePathString(layer.getString("d")).toPath(),
+            (0..1).map { j -> Color(android.graphics.Color.parseColor(colors.getString(j))) },
+          )
+        })
+      }
+    }.getOrDefault(emptyMap())
+  }
+}
+
+/** Shared filled vector artwork with matching light direction in both platforms. */
+@Composable
+internal fun ManoSupplementCategoryGlyph(spec: SupplementArtwork, modifier: Modifier = Modifier) {
   Canvas(modifier = modifier) {
     scale(scaleX = size.width / spec.viewBox, scaleY = size.height / spec.viewBox, pivot = Offset.Zero) {
-      spec.paths.firstOrNull()?.let { drawPath(it, tint.copy(alpha = 0.14f)) }
-      spec.paths.getOrNull(1)?.let { drawPath(it, tint.copy(alpha = 0.27f)) }
-      (spec.paths.take(1) + spec.paths.drop(2)).forEach { path ->
-        drawPath(path, tint, style = Stroke(width = spec.strokeWidth * 0.77f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+      spec.layers.forEach { layer ->
+        drawPath(layer.path, Brush.linearGradient(layer.colors, start = Offset(6f, 2f), end = Offset(40f, 44f)))
       }
     }
   }

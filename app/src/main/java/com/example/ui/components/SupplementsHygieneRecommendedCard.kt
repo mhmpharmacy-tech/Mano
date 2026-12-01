@@ -918,11 +918,10 @@ fun SupplementsHygieneRecommendedCard(
                   Surface(
                     color = accent.copy(alpha = 0.10f),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, accent.copy(alpha = 0.22f)),
-                    modifier = Modifier.size(46.dp).testTag("recommended_product_glyph_${product.id}"),
+                    modifier = Modifier.size(48.dp).testTag("recommended_product_glyph_${product.id}"),
                   ) {
                     Box(contentAlignment = Alignment.Center) {
-                      ManoSupplementCategoryGlyph(supplementGlyph, Modifier.size(32.dp), tint = accent)
+                      ManoSupplementCategoryGlyph(supplementGlyph, Modifier.size(43.dp))
                     }
                   }
                 } else if (product.photoResId != null) {

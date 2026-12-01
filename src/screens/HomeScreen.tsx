@@ -380,8 +380,8 @@ export const HomeScreen: React.FC = () => {
               >
                 <ManoSupplementGlyph productId={item.id} />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{item.categoryTagFa}</div>
-                  <div className="mt-0.5 truncate text-[11px] text-[#476260] dark:text-[#A4BEB9]">{item.ageHintFa}</div>
+                  <div className="break-words text-xs font-extrabold leading-[1.45] text-[#122B2A] dark:text-[#F6F4EE]">{item.categoryTagFa}</div>
+                  <div className="mt-0.5 break-words text-[11px] leading-[1.5] text-[#476260] dark:text-[#A4BEB9]">{item.ageHintFa}</div>
                 </div>
               </button>
             ))}

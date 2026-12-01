@@ -11,9 +11,6 @@ import org.json.JSONObject
 internal fun rememberManoFeatureGlyphs(): Map<String, CatalogIconSpec> = rememberManoGlyphAsset("feature-glyphs.json")
 
 @Composable
-internal fun rememberManoSupplementGlyphs(): Map<String, CatalogIconSpec> = rememberManoGlyphAsset("supplement-glyphs.json")
-
-@Composable
 private fun rememberManoGlyphAsset(assetName: String): Map<String, CatalogIconSpec> {
   val context = LocalContext.current
   return remember(context, assetName) {
