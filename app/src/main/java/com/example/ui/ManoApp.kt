@@ -1270,12 +1270,6 @@ fun ManoApp(
                       }
                     }
                   val railAccent = MaterialTheme.colorScheme.primary
-                  val railProgress by
-                    animateFloatAsState(
-                      targetValue = if (selected) 1f else 0f,
-                      animationSpec = spring(),
-                      label = "railProgress_${tab.tag}",
-                    )
                   NavigationRailItem(
                     selected = selected,
                     onClick = {
@@ -2590,12 +2584,6 @@ private fun ManoFloatingBottomNavBar(
             TopicAccentRole.PLUM -> colors.lavender.border
             else -> colors.sage.border
           }
-        val selectionProgress by
-          animateFloatAsState(
-            targetValue = if (selected) 1f else 0f,
-            animationSpec = spring(),
-            label = "navTabProgress_${tab.tag}",
-          )
         val iconScale by
           animateFloatAsState(
             targetValue = if (selected) 1.06f else 1.0f,
