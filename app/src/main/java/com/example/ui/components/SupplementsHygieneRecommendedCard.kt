@@ -917,7 +917,7 @@ fun SupplementsHygieneRecommendedCard(
                   val accent = product.accentRole.resolveAccentColor()
                   Surface(
                     color = accent.copy(alpha = 0.10f),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(50),
                     modifier = Modifier.size(48.dp).testTag("recommended_product_glyph_${product.id}"),
                   ) {
                     Box(contentAlignment = Alignment.Center) {

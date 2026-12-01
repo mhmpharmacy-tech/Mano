@@ -20,7 +20,6 @@ import {
 import type { SupplementOrHygieneGuide } from '../domain/models.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
-import { ManoSupplementGlyph } from '../components/ManoSupplementGlyph.tsx';
 import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygieneRecommendedCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
@@ -43,7 +42,6 @@ import {
 } from '../domain/supplementAgeContext.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
-const GUIDE_ARTWORK: Record<string, string> = { supp_vit_ad_d3: 'rec_vit_d3', supp_iron: 'rec_iron_drops', supp_zinc_multi: 'rec_zinc_multi', supp_probiotic: 'rec_probiotic', supp_omega3: 'rec_omega3' };
 
 export const SupplementsHygieneScreen: React.FC<{
   initialTab?: 'supplements' | 'hygiene';
@@ -285,9 +283,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   aria-haspopup="dialog"
                   className="group flex min-w-0 items-start justify-between gap-2.5 rounded-[18px] border-b border-[#E5E0D5]/80 px-2 py-4 text-right transition-colors hover:bg-[#E1F3F0]/50 dark:border-[#264148] dark:hover:bg-[#192F34]"
                 >
-                  {GUIDE_ARTWORK[guide.id] ? (
-                    <ManoSupplementGlyph productId={GUIDE_ARTWORK[guide.id]} />
-                  ) : guide.photoPath ? (
+                  {guide.photoPath ? (
                     <img
                       src={guide.photoPath}
                       alt={guide.titleFa}

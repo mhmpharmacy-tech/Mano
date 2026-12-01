@@ -84,7 +84,9 @@ test('home and supplement lists use open flow sections and preserve emergency an
   assert.match(home, /mano-flow-band/);
   assert.match(home, /open-offline-emergency-btn/);
   assert.match(home, /mano-orbit-transparent\.png/);
-  assert.match(guides, /GUIDE_ARTWORK\[guide.id\]/);
+  assert.match(guides, /src=\{guide\.photoPath\}/);
+  assert.doesNotMatch(guides, /GUIDE_ARTWORK/);
+  assert.match(home, /ManoSupplementGlyph productId=\{item.id\}/);
   assert.match(guides, /selectedGuide\.photoPath/);
   assert.match(guides, /mano-flow-section/);
 });
