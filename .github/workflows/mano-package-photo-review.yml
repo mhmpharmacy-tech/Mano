@@ -98,11 +98,16 @@ jobs:
           import os,json,hashlib,zipfile
           from pathlib import Path
           records=json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]
+          glyph_file=Path("src/data/feature-glyphs/feature-glyphs.json")
+          glyph_bytes=glyph_file.read_bytes()
+          glyph_spec=json.loads(glyph_bytes)
+          assert len(glyph_spec["icons"])==18
           with zipfile.ZipFile(os.environ["APK"]) as z:
+              assert z.read("assets/feature-glyphs.json")==glyph_bytes, "Android navigation glyphs must match the web source exactly"
               for r in records:
                   data=z.read("assets/candidate-photos/"+r["category"]+"/"+r["id"]+".webp")
                   assert hashlib.sha256(data).hexdigest()==r["sha256"]
           assert len(records)==97
-          print("Android review APK contains the same 97 candidate images by checksum.")
+          print("Android review APK contains the exact shared web/Android glyph JSON and all 97 candidate images.")
           PY
       # Intentionally no upload of binaries or photos, no repository writes, no deployment.
