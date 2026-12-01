@@ -112,7 +112,7 @@ export const HomeScreen: React.FC = () => {
               <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#D2E7E3] bg-[#E8F5F4] p-1.5 shadow-sm dark:border-white/30 dark:bg-white/15 backdrop-blur-md md:hidden">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl bg-[#4CC9B8]/25 blur-md" />
                 <img
-                  src="/assets/images/img_mano_hero_clean.png"
+                  src="/assets/images/img_mano_orbit_hero.png"
                   alt="دستیار سلامت کودک مانو کید"
                   className="relative z-10 h-11 w-11 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.28)]"
                   referrerPolicy="no-referrer"
@@ -165,7 +165,7 @@ export const HomeScreen: React.FC = () => {
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/95 p-1 shadow-sm">
                   <img
-                    src="/assets/images/img_mano_hero_clean.png"
+                    src="/assets/images/img_mano_orbit_hero.png"
                     alt=""
                     className="h-8 w-8 object-contain"
                     referrerPolicy="no-referrer"
@@ -214,9 +214,9 @@ export const HomeScreen: React.FC = () => {
             />
             <div className="relative z-10 flex h-60 w-60 items-center justify-center rounded-[32px] p-3 dark:border dark:border-white/25 dark:bg-white/10 dark:p-5 dark:shadow-[0_20px_48px_rgba(8,37,41,0.34)] dark:backdrop-blur-md lg:h-64 lg:w-64">
               <img
-                src="/assets/images/img_mano_hero_clean.png"
+                src="/assets/images/img_mano_orbit_hero.png"
                 alt="دستیار دیجیتال سلامت کودک مانو کید"
-                className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(8,37,41,0.18)] dark:drop-shadow-[0_18px_30px_rgba(8,37,41,0.38)]"
+                className="h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal drop-shadow-[0_10px_18px_rgba(8,37,41,0.18)] dark:drop-shadow-[0_18px_30px_rgba(8,37,41,0.38)]"
                 referrerPolicy="no-referrer"
               />
             </div>

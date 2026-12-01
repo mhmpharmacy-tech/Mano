@@ -136,7 +136,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           >
             <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[13px] border border-[#BCE2DC] bg-[#E1F3F0] p-1 shadow-xs dark:border-[#265553] dark:bg-[#143232]">
               <img
-                src="/assets/images/img_mano_hero_clean.png"
+                src="/assets/images/img_mano_orbit_hero.png"
                 alt=""
                 className="h-[32px] w-[32px] shrink-0 object-contain"
                 referrerPolicy="no-referrer"
