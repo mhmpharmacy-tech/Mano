@@ -188,7 +188,7 @@ export function CatalogIntakeReview() {
               <span>نامنطبق: {toPersianDigits(mismatchCount)}</span>
               <span>نیازمند بررسی: {toPersianDigits(needsReviewCount)}</span>
             </div>
-            <p className="text-[11px] leading-5 text-[#74450A] dark:text-[#F0C674]">تطبیق ظاهری به‌تنهایی تأیید اصالت، IRC/IRC، ترکیب، غلظت یا مجوز انتشار محسوب نمی‌شود.</p>
+            <p className="text-[11px] leading-5 text-[#74450A] dark:text-[#F0C674]">تطبیق ظاهری به‌تنهایی تأیید اصالت، IRC/TTAC، ترکیب، غلظت یا مجوز انتشار محسوب نمی‌شود.</p>
           </section>
         )}
         <div className="space-y-2" role="group" aria-label="دسته‌بندی محصولات کودک">
