@@ -35,11 +35,23 @@ jobs:
           run-id: 46708294472
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/batch3
+      - uses: actions/download-artifact@v4
+        with:
+          name: five-replacement-photo-candidates
+          run-id: 46713689675
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch4
+      - uses: actions/download-artifact@v4
+        with:
+          name: two-bebelac-photo-candidates
+          run-id: 46714374849
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch5
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1
-      - run: python scripts/photo-review/stage-candidate-packshots.py "$RUNNER_TEMP/batch1" "$RUNNER_TEMP/batch2" "$RUNNER_TEMP/batch3"
+      - run: python scripts/photo-review/stage-candidate-packshots.py "$RUNNER_TEMP/batch1" "$RUNNER_TEMP/batch2" "$RUNNER_TEMP/batch3" "$RUNNER_TEMP/batch4" "$RUNNER_TEMP/batch5"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -50,15 +62,15 @@ jobs:
         env:
           VITE_MANO_CATALOG_REVIEW: 'true'
         run: npm run build
-      - name: Check exact 92 candidate image bytes included in the web build
+      - name: Check exact 97 candidate image bytes included in the web build
         run: |
           python - <<'PY'
           import hashlib,json
           from pathlib import Path
           expected={r["sha256"] for r in json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]}
           hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist").rglob("*.webp")}
-          assert len(expected)==92 and expected <= hashes
-          print("Web review build contains all 92 candidate images by checksum.")
+          assert len(expected)==97 and expected <= hashes
+          print("Web review build contains all 97 candidate images by checksum.")
           PY
       - uses: actions/setup-java@v4
         with:
@@ -86,7 +98,7 @@ jobs:
               for r in records:
                   data=z.read("assets/candidate-photos/"+r["category"]+"/"+r["id"]+".webp")
                   assert hashlib.sha256(data).hexdigest()==r["sha256"]
-          assert len(records)==92
-          print("Android review APK contains the same 92 candidate images by checksum.")
+          assert len(records)==97
+          print("Android review APK contains the same 97 candidate images by checksum.")
           PY
       # Intentionally no upload of binaries or photos, no repository writes, no deployment.

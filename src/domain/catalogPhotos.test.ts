@@ -53,12 +53,11 @@ test('visual candidate assets stay separate from approved photos and match catal
   const ids = new Set<string>(catalog.categories.flatMap((c:{id:string; products:{id:string}[]})=>c.products.map(p=>c.id+'/'+p.id)));
   const approvedIds = new Set<string>(approved.approved.map((e:{category:string; id:string})=>e.category+'/'+e.id));
   const hashes = new Set<string>(approved.approved.map((e:{sha256:string})=>e.sha256));
-  const withheld = new Set(['biomil-soy','guigoz-1','nan-optipro-1','bebelac-1','bebelac-comfort']);
   const paths = new Set<string>();
   for (const entry of registry.candidates) {
     assert.deepEqual(Object.keys(entry).sort(), ['category','id','sha256']);
     const key = entry.category+'/'+entry.id;
-    assert.ok(ids.has(key) && !approvedIds.has(key) && !withheld.has(entry.id));
+    assert.ok(ids.has(key) && !approvedIds.has(key));
     assert.match(entry.sha256,/^[a-f0-9]{64}$/);
     assert.ok(!hashes.has(entry.sha256) && !paths.has(key+'.webp'));
     hashes.add(entry.sha256); paths.add(key+'.webp');

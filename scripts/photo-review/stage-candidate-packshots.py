@@ -1,4 +1,4 @@
-"""Stage the 92 visually screened package photos in a disposable review workspace.
+"""Stage the 97 visually screened and corrected package photos in a disposable review workspace.
 All inputs are artifacts of the three fixed download runs, not network URLs.
 Never promote candidates to approved photos. No deployment or git push.
 """
@@ -10,11 +10,11 @@ root=Path(__file__).resolve().parents[2]
 dest=root/"src/data/catalog-review"
 catalog=json.loads((dest/"pediatric-products.json").read_text())
 expected={(c["id"],p["id"]) for c in catalog["categories"] for p in c["products"]}
-withheld={"biomil-soy","guigoz-1","nan-optipro-1","bebelac-1","bebelac-comfort"}
-assert len(expected)==97
+replaced={"biomil-soy","guigoz-1","nan-optipro-1","bebelac-1","bebelac-comfort"}
+assert len(expected)==97 and len(sys.argv)==6
 assert json.loads((dest/"photo-approvals.json").read_text())["approved"]==[]
 assert not (dest/"candidate-photos").exists()
-staged=[]; seen=set(); inputkeys=set(); hashes=set()
+staged=[]; seen=set(); originalkeys=set(); replacementkeys=set(); hashes=set()
 Image.MAX_IMAGE_PIXELS=16000000
 for idx,path in enumerate(sys.argv[1:]):
     folder=Path(path)
@@ -22,9 +22,15 @@ for idx,path in enumerate(sys.argv[1:]):
     for r in rows:
         if r["status"]!="downloaded_candidate": continue
         key=r["category"],r["id"]
-        assert key in expected and key not in inputkeys
-        inputkeys.add(key)
-        if key[1] in withheld: continue
+        assert key in expected
+        if idx<3:
+            assert key not in originalkeys
+            originalkeys.add(key)
+            if key[1] in replaced: continue
+        else:
+            assert key[1] in replaced and key not in replacementkeys
+            replacementkeys.add(key)
+        assert key not in seen
         f=folder.joinpath(*key).with_suffix(".jpg") if idx==0 else (folder/"candidates").joinpath(*key).with_suffix(".webp")
         data=f.read_bytes()
         assert hashlib.sha256(data).hexdigest()==r["sha256" if idx==0 else "normalizedSha256"]
@@ -44,7 +50,8 @@ for idx,path in enumerate(sys.argv[1:]):
         hashes.add(sha)
         f=(dest/"candidate-photos").joinpath(*key).with_suffix(".webp");f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(data)
         seen.add(key);staged.append(dict(category=key[0],id=key[1],sha256=sha))
-assert len(sys.argv)==4 and inputkeys==expected
-assert len(staged)==92 and seen=={k for k in expected if k[1] not in withheld}
+assert originalkeys==expected
+assert replacementkeys=={k for k in expected if k[1] in replaced}
+assert len(staged)==97 and seen==expected
 (dest/"photo-candidates.json").write_text(json.dumps(dict(schemaVersion=1,status="visual_review_only",candidates=sorted(staged,key=lambda e:(e["category"],e["id"]))),indent=2)+"\n")
-print("Staged exactly 92 screened candidates; 5 withheld, 0 approved.")
+print("Staged exactly 97 visual candidates; all five mismatches replaced; 0 approved.")
