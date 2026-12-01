@@ -1,14 +1,10 @@
 import React, { useState } from 'react';
 import {
-  Calculator,
   ExternalLink,
-  Home,
   LayoutGrid,
   Moon,
-  Scale,
   Search,
   ShieldCheck,
-  Stethoscope,
   Sun,
   User,
   X,
@@ -255,10 +251,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       >
         <div className="grid h-16 grid-cols-5 gap-1 py-1.5">
           {[
-            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), Icon: Home, family: HARMONIC_FAMILIES.emerald },
-            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), Icon: Stethoscope, family: HARMONIC_FAMILIES.coral },
-            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), Icon: Calculator, family: HARMONIC_FAMILIES.emerald },
-            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), Icon: Scale, family: HARMONIC_FAMILIES.olive },
+            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
+            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
+            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), iconKey: 'Calculator' as const, family: HARMONIC_FAMILIES.emerald },
+            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), iconKey: 'Scale' as const, family: HARMONIC_FAMILIES.olive },
           ].map((tab) => (
             <button
               key={tab.label}
@@ -271,7 +267,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
               }`}
             >
-              <tab.Icon aria-hidden="true" strokeWidth={1.75} className="h-[22px] w-[22px]" />
+              <ManoFeatureGlyph iconKey={tab.iconKey} className="h-[22px] w-[22px]" />
               <span>{tab.label}</span>
             </button>
           ))}
@@ -287,7 +283,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
             }`}
           >
-            <LayoutGrid className="h-[19px] w-[19px]" />
+            <ManoFeatureGlyph iconKey="GridView" className="h-[19px] w-[19px]" />
             <span>همه</span>
           </button>
         </div>

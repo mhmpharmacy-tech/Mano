@@ -5,7 +5,8 @@ export type FeatureGroupId = 'care' | 'tracking' | 'learn' | 'profile';
 export type FeatureIconKey =
   | 'Stethoscope' | 'Calculator' | 'ScanLine' | 'Scale' | 'Syringe'
   | 'ClipboardList' | 'HelpCircle' | 'Pill' | 'Utensils'
-  | 'Baby' | 'Thermometer' | 'BookOpen' | 'NotebookPen' | 'FileText' | 'Droplets' | 'Shield';
+  | 'Baby' | 'Thermometer' | 'BookOpen' | 'NotebookPen' | 'FileText' | 'Droplets' | 'Shield'
+  | 'Home' | 'GridView';
 
 export interface FeatureDefinition<Id extends FeatureId = FeatureId> {
   labelFa: string;
