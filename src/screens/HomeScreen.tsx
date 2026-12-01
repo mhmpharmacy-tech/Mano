@@ -105,7 +105,7 @@ export const HomeScreen: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D2E7E3] bg-white/70 px-3 py-1 text-[11px] font-bold text-[#0F5C58] dark:border-white/25 dark:bg-white/14 dark:text-[#E0F4F2] backdrop-blur-md">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#317F79] dark:text-[#F2A679]" />
-                <span>دستیار مراقبت هوشمند و شواهد‌محور کودک</span>
+                <span>ابزارهای آموزشی و ثبت مراقبت کودک</span>
               </span>
 
               {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
@@ -125,10 +125,10 @@ export const HomeScreen: React.FC = () => {
                 id="home-heading"
                 className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-[#122B2A] dark:text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
               >
-                مراقبت دقیق و آرام کودک در خانه، بر پایه شواهد بالینی
+                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم
               </h1>
               <p className="max-w-xl text-xs leading-6 text-[#476260] dark:text-[#E0F4F2]/92 sm:text-sm sm:leading-7">
-                بررسی ساختاریافته علائم هشدار، محاسبه‌گر ایمن دوز تب‌بر و پیگیری ۲۴ ساعته داروهای کودک؛ همراه خانواده در کنار پزشک و داروساز.
+                مرور آموزشی علائم هشدار، نمایش حجم داروی مایع بر پایه اطلاعات واردشده و مرور ثبت‌های مصرف؛ در کنار پزشک و داروساز.
               </p>
             </div>
 
@@ -151,7 +151,7 @@ export const HomeScreen: React.FC = () => {
                 className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[#82B6AF] bg-white/50 px-5 py-3 text-sm font-bold text-[#0F5C58] backdrop-blur-md transition-all hover:bg-white dark:border-white/35 dark:bg-white/14 dark:text-white dark:hover:bg-white/22"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
-                <span>محاسبه دوز تب‌بر</span>
+                <span>نمایش حجم تب‌بر</span>
               </button>
             </div>
 

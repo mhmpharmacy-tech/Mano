@@ -579,13 +579,13 @@ private fun BespokeIllustratedHeroBanner(
           ) {
             HeroKickerBadge()
             Text(
-              text = "مراقبت دقیق و آرام کودک در خانه، بر پایه شواهد بالینی",
+              text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم",
               style = MaterialTheme.typography.displayMedium,
               fontWeight = FontWeight.Bold,
               color = colors.heroOnDark,
             )
             Text(
-              text = "مرور آموزشی علائم، محاسبه حجم دارو با اطلاعات واردشده و مرور ثبت‌های مصرف کودک.",
+              text = "مرور آموزشی علائم، نمایش حجم دارو بر پایه اطلاعات واردشده و مرور ثبت‌های مصرف کودک.",
               style = MaterialTheme.typography.bodyMedium,
               color = colors.heroOnDarkMuted,
             )
@@ -662,7 +662,7 @@ private fun BespokeIllustratedHeroBanner(
             ) {
               HeroKickerBadge()
               Text(
-                text = "مراقبت دقیق و آرام کودک در خانه، بر پایه شواهد بالینی",
+                text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.heroOnDark,
@@ -817,7 +817,7 @@ private fun HeroSecondaryGlassButton(
     )
     Spacer(Modifier.width(8.dp))
     Text(
-      text = "محاسبه دوز تب‌بر",
+      text = "نمایش حجم تب‌بر",
       style = MaterialTheme.typography.titleSmall,
       fontWeight = FontWeight.Bold,
     )

@@ -34,3 +34,13 @@ test('shared feature and navigation glyphs cover every destination consistently'
   }
   assert.match(web, /ManoFeatureGlyph iconKey=\{tab.iconKey\}/);
 });
+
+test('home copy reflects current educational functionality without unsupported clinical claims', () => {
+  const web = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  const android = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
+  for (const source of [web, android]) {
+    assert.match(source, /مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم/);
+    assert.match(source, /نمایش حجم تب‌بر/);
+    assert.doesNotMatch(source, /محاسبه‌گر ایمن دوز تب‌بر|بر پایه شواهد بالینی|شواهد‌محور کودک/);
+  }
+});
