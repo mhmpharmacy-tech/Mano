@@ -215,7 +215,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 <span className={`font-bold tabular-nums ${st.severity === 'danger' ? 'text-[#B84231] dark:text-[#F49586]' : countClass}`}>
                   {toPersianDigits(st.dosesLast24h)} از {toPersianDigits(st.maxDoses24h)} نوبت (۲۴س)
                 </span>
-                <span className="truncate text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
+                <span className="min-w-0 break-words text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
               </div>
 
               {st.nextSafeDoseTimeLabelFa ? (

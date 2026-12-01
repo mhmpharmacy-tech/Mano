@@ -81,7 +81,7 @@ export const SkinScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="skin-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#F2C9BE]/80 bg-gradient-to-l from-[#FCECE7] via-[#FBF9F4] to-white p-4 shadow-xs dark:border-[#6B3934]/80 dark:from-[#3A201E]/70 dark:via-[#122226] dark:to-[#122226]">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#FCECE7] via-transparent to-transparent p-4 dark:from-[#3A201E]/70 dark:via-transparent dark:to-transparent">
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-[#FCECE7] px-2.5 py-0.5 text-[11px] font-bold text-[#8E2B1E] dark:bg-[#3A201E] dark:text-[#F49586]">
             راهنمای تصویری پوست کودک

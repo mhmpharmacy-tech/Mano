@@ -66,7 +66,7 @@ export const HomeScreen: React.FC = () => {
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className={`group grid min-h-[72px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-[8px] rounded-[18px] px-[8px] py-[10px] text-right transition-colors hover:bg-[#E1F3F0]/60 dark:hover:bg-[#192F34] focus-visible:ring-2 focus-visible:ring-[#0F5C58]`}
+        className={`group grid min-h-[62px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-[8px] rounded-[16px] px-[8px] py-[7px] text-right transition-colors hover:bg-[#E1F3F0]/60 dark:hover:bg-[#192F34] focus-visible:ring-2 focus-visible:ring-[#0F5C58]`}
       >
         <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
           <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[22px] w-[22px]" />
@@ -81,12 +81,12 @@ export const HomeScreen: React.FC = () => {
   };
 
   return (
-    <div className="mano-flow-page space-y-7 sm:space-y-9" data-testid="home-screen">
+    <div className="mano-flow-page space-y-5 sm:space-y-8" data-testid="home-screen">
       {/* BESPOKE ILLUSTRATED DEEP-GRADIENT HERO BANNER (Mobile & Desktop 1:1 Parity with Android) */}
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-clip rounded-[28px_28px_56px_28px] bg-gradient-to-br from-[#0C3D42] via-[#135D5B] to-[#1F4A68] px-4 pb-6 pt-5 text-white shadow-[0_16px_38px_rgba(12,61,66,0.18)] dark:border-[#265553]/70 dark:from-[#082529] dark:via-[#0E3B3E] dark:to-[#15324A] sm:rounded-[34px_34px_72px_34px] sm:px-8 sm:py-8"
+        className="relative isolate overflow-clip rounded-[28px_28px_56px_28px] bg-gradient-to-br from-[#0C3D42] via-[#135D5B] to-[#1F4A68] px-4 pb-4 pt-4 text-white shadow-[0_10px_28px_rgba(12,61,66,0.13)] dark:border-[#265553]/70 dark:from-[#082529] dark:via-[#0E3B3E] dark:to-[#15324A] sm:rounded-[34px_34px_72px_34px] sm:px-8 sm:py-8"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
@@ -108,15 +108,26 @@ export const HomeScreen: React.FC = () => {
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
           {/* Right Column (RTL Start): Eyebrow, Readex Pro Headline, High-Contrast CTAs, Frosted Child Strip */}
-          <div className="space-y-4 md:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D2E7E3] bg-white/70 px-3 py-1 text-[11px] font-bold text-[#0F5C58] dark:border-white/25 dark:bg-white/14 dark:text-[#E0F4F2] backdrop-blur-md">
+          <div className="space-y-3 md:col-span-7 md:space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#D2E7E3] bg-white/70 px-3 py-1 text-[11px] font-bold text-[#0F5C58] dark:border-white/25 dark:bg-white/14 dark:text-[#E0F4F2] backdrop-blur-md">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#317F79] dark:text-[#F2A679]" />
                 <span>ابزارهای آموزشی و ثبت مراقبت کودک</span>
               </span>
 
+
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex min-w-0 items-center gap-[10px]">
+              <h1
+                id="home-heading"
+                className="font-display-fa min-w-0 flex-1 text-balance text-xl font-bold leading-[1.45] text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
+              >
+                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم
+              </h1>
               {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
-              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full p-1.5 md:hidden">
+              <div className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full p-1.5 md:hidden">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[#4CC9B8]/35 blur-xl" />
                 <img
                   src="/assets/images/mano-orbit-transparent.png"
@@ -125,15 +136,7 @@ export const HomeScreen: React.FC = () => {
                   referrerPolicy="no-referrer"
                 />
               </div>
-            </div>
-
-            <div className="space-y-2">
-              <h1
-                id="home-heading"
-                className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
-              >
-                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم
-              </h1>
+              </div>
               <p className="max-w-xl text-xs leading-6 text-[#E0F4F2] sm:text-sm sm:leading-7">
                 مرور آموزشی علائم هشدار، نمایش حجم داروی مایع بر پایه اطلاعات واردشده و مرور ثبت‌های مصرف؛ در کنار پزشک و داروساز.
               </p>
@@ -163,12 +166,12 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             {/* Frosted Glass Active Child Profile Strip + Subtle Desktop Utilities */}
-            <div className="flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-3.5">
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-2.5">
               <button
                 type="button"
                 onClick={() => navigate(FEATURES['my-child'].route)}
                 data-testid="home-child-profile-btn"
-                className="flex min-h-[60px] w-full items-center gap-3 rounded-[20px] border border-white/25 bg-white/14 px-3.5 py-2.5 text-right text-white backdrop-blur-md transition-colors hover:bg-white/22 md:w-auto md:min-w-[290px]"
+                className="flex min-h-[52px] w-full items-center gap-3 rounded-[18px] bg-white/10 px-2.5 py-1.5 text-right text-white backdrop-blur-md transition-colors hover:bg-white/22 md:w-auto md:min-w-[290px]"
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-1">
                   <img
@@ -256,7 +259,7 @@ export const HomeScreen: React.FC = () => {
               {toPersianDigits(PRACTICAL_TOOL_IDS.length)} ابزار کلیدی
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
             {PRACTICAL_TOOL_IDS.map(renderFeature)}
           </div>
         </section>
@@ -345,7 +348,7 @@ export const HomeScreen: React.FC = () => {
                 <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />
               </span>
               <div>
-                <h2 id="home-supplements-heading" className="font-display-fa text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+                <h2 id="home-supplements-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                   مکمل‌های پرمصرف و بهداشت کودک
                 </h2>
                 <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
@@ -376,13 +379,14 @@ export const HomeScreen: React.FC = () => {
                     initialGuideId: SUPPLEMENT_HIGHLIGHT_GUIDE_IDS[item.id],
                   })
                 }
-                className="flex min-h-[60px] min-w-0 items-center gap-3 rounded-[18px] border-b border-[#E5E0D5]/70 px-2 py-2.5 text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]"
+                className="flex min-h-[60px] min-w-0 items-center gap-3 border-b border-[#E5E0D5]/70 px-2 py-2 text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]"
               >
                 <ManoSupplementGlyph productId={item.id} />
                 <div className="min-w-0 flex-1">
                   <div className="break-words text-xs font-extrabold leading-[1.45] text-[#122B2A] dark:text-[#F6F4EE]">{item.categoryTagFa}</div>
                   <div className="mt-0.5 break-words text-[11px] leading-[1.5] text-[#476260] dark:text-[#A4BEB9]">{item.ageHintFa}</div>
                 </div>
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] dark:text-[#A4BEB9]" />
               </button>
             ))}
           </div>

@@ -28,7 +28,7 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <div className="space-y-6" data-testid="medicine-detail-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCE2DC]/75 bg-gradient-to-l from-[#E1F3F0]/80 via-white to-white p-4 dark:border-[#264148] dark:from-[#192F34]/80 dark:via-[#122226] dark:to-[#122226]">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#E1F3F0]/80 via-transparent to-transparent p-4 dark:from-[#192F34]/80 dark:via-transparent dark:to-transparent">
         <div>
           <div className="text-xs font-semibold text-[#0F5C58] dark:text-[#66DFD1]">
             {med.categoryFa} · {med.genericNameEn}

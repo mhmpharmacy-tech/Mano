@@ -90,3 +90,18 @@ test('home and supplement lists use open flow sections and preserve emergency an
   assert.match(guides, /selectedGuide\.photoPath/);
   assert.match(guides, /mano-flow-section/);
 });
+
+test('editorial finish preserves original brand assets and clinical actions', () => {
+  const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.match(home, /min-h-\[62px\]/);
+  assert.match(home, /home-cta-symptoms/);
+  assert.match(home, /home-cta-fever-dose/);
+  assert.match(home, /home-child-profile-btn/);
+  assert.match(home, /open-offline-emergency-btn/);
+  assert.equal((home.match(/mano-orbit-transparent\.png/g) || []).length, 3);
+  assert.match(css, /\.mano-compact-summary/);
+  for (const name of ['MyChildScreen','GrowthScreen','MedicineDetailScreen','AskPharmacistScreen','CareCardsScreen','SkinScreen','FaqScreen','DevicesScreen']) {
+    assert.match(readFileSync(new URL('../screens/' + name + '.tsx', import.meta.url), 'utf8'), /mano-page-intro/);
+  }
+});

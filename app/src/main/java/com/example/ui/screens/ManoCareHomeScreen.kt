@@ -283,7 +283,7 @@ fun ManoCareHomeScreen(
         horizontal = if (isExpanded) 24.dp else 16.dp,
         vertical = 14.dp,
       ),
-      verticalArrangement = Arrangement.spacedBy(16.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       // 1. Bespoke Illustrated Deep-Gradient Hero Banner (Mobile + Expanded Desktop/Tablet)
@@ -696,8 +696,8 @@ private fun BespokeIllustratedHeroBanner(
       } else {
         // Mobile Hero Banner: High-impact illustrated header row with MANO mascot + stacked CTAs + glass profile bar
         Column(
-          modifier = Modifier.fillMaxWidth().padding(18.dp),
-          verticalArrangement = Arrangement.spacedBy(12.dp),
+          modifier = Modifier.fillMaxWidth().padding(16.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
           Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1037,7 +1037,7 @@ private fun PracticalCareToolCard(
     modifier = modifier.minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 13.dp),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {

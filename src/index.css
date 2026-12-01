@@ -305,8 +305,16 @@
 }
 /* The underlying packaging pixels are never recolored or masked. */
 .mano-flow-page { isolation: isolate; }
-.mano-flow-section { border-block-start: 1px solid var(--stroke); }
-.mano-flow-band { border-radius: 32px 32px 56px 32px; background: linear-gradient(145deg, color-mix(in srgb,var(--sage) 36%,transparent), transparent 68%); }
+.mano-flow-section { border-block-start: 1px solid var(--mano-border); }
+.mano-flow-band { border-radius: 32px 32px 56px 32px; background: linear-gradient(145deg, color-mix(in srgb,var(--mano-soft-sage) 36%,transparent), transparent 68%); }
 .mano-flow-band > .mano-flow-section { border-block-start: 0; }
-@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--stroke); } }
+@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--mano-border); } }
 @media (prefers-reduced-motion: reduce) { .mano-flow-page * { scroll-behavior: auto; } }
+
+/* Editorial finishing: retain the clinical grouping; remove only decorative nested boxes. */
+.mano-compact-summary > .grid > div { background: transparent; border: 0; border-block-end: 1px solid var(--mano-border); border-radius: 0; }
+.mano-compact-summary > .grid > div:last-child { border-block-end: 0; }
+.mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 1px solid var(--mano-border); }
+@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 0; border-inline-start: 1px solid var(--mano-border); } }
+.mano-page-intro { border: 0; border-radius: 22px 22px 44px 22px; box-shadow: none; }
+@media print { .mano-page-intro { background: transparent !important; } }

@@ -89,7 +89,7 @@ const LegacyMyChildScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="my-child-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C4B3F0]/65 bg-gradient-to-l from-[#EFEBF8]/80 via-white to-white p-4 dark:border-[#4B3F6E] dark:from-[#27213B]/70 dark:via-[#122226] dark:to-[#122226]">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#EFEBF8]/80 via-transparent to-transparent p-4 dark:from-[#27213B]/70 dark:via-transparent dark:to-transparent">
         <div>
           <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
             پرونده سلامت کودک و آرشیو ذخیره‌شده

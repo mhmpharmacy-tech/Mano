@@ -15,7 +15,7 @@ export const DevicesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="devices-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCDCE9]/80 bg-gradient-to-l from-[#E1F1F7] via-[#FBF9F4] to-white p-4 shadow-xs dark:border-[#28536B]/80 dark:from-[#142E3D]/70 dark:via-[#122226] dark:to-[#122226]">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#E1F1F7] via-transparent to-transparent p-4 dark:from-[#142E3D]/70 dark:via-transparent dark:to-transparent">
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-[#E1F1F7] px-2.5 py-0.5 text-[11px] font-bold text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
             آزمایشگاه تجهیزات خانگی
