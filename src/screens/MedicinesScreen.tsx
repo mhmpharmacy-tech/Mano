@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, ArrowLeftRight, CheckSquare, ChevronLeft, Pill, Search, ShieldCheck } from 'lucide-react';
+import { ArrowLeftRight, CheckSquare, ChevronLeft, Pill, Search, ShieldCheck } from 'lucide-react';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
 import { evaluateMedicationOverlap } from '../domain/medicationOverlapEngine.ts';
 import {
@@ -10,6 +10,8 @@ import {
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
+import { PediatricSuspensionReferenceCard } from '../components/PediatricSuspensionReferenceCard.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
 export const MedicinesScreen: React.FC = () => {
   const { checkedMedSafetyIds, toggleMedSafetyItem, navigate } = useMano();
@@ -39,24 +41,13 @@ export const MedicinesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="medicines-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCE2DC]/75 bg-gradient-to-l from-[#E1F3F0]/80 via-white to-white p-4 dark:border-[#264148] dark:from-[#192F34]/80 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            دارونامه اطفال، بررسی تداخل و چک‌لیست ایمنی
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            ۱۰ راهنمای تخصصی داروی کودک همراه با بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        accentTone="emerald"
+        eyebrowFa="MANO Safety · دارونامه و سوسپانسیون‌ها"
+        titleFa="دارونامه اطفال، سوسپانسیون‌ها، بررسی تداخل و چک‌لیست ایمنی"
+        descriptionFa="۱۰ راهنمای تخصصی داروی کودک همراه با مرجع سوسپانسیون‌های رایج، بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Pairwise Overlap Checker */}
       <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
@@ -161,6 +152,9 @@ export const MedicinesScreen: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Pediatric Suspensions & Post-Reconstitution Shelf-Life Reference */}
+      <PediatricSuspensionReferenceCard />
 
       {/* 8-Step Medication Safety Checklist */}
       <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">

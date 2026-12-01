@@ -391,14 +391,58 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").performScrollTo().performClick()
     composeTestRule.waitForIdle()
 
-    // Brand comparator is displayed and can switch categories & brands
+    // Brand comparator is displayed and shows pure elemental per-mL comparison + switches categories & brands
     composeTestRule.onNodeWithTag("supplements_hygiene_list")
       .performScrollToNode(hasTestTag("iranian_brand_comparator_card"))
     composeTestRule.onNodeWithTag("iranian_brand_comparator_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("compare_ingredients_table").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_cat_cmp_iron").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("compare_left_var_iron_sideral").performClick()
+    composeTestRule.onNodeWithTag("compare_right_var_iron_ferrofort").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("compare_elemental_per_ml_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_concentration_mismatch_banner").performScrollTo().assertIsDisplayed()
     composeTestRule.onNodeWithTag("compare_cat_cmp_probiotic").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("compare_left_var_prob_pedilact").assertIsDisplayed()
     composeTestRule.onNodeWithTag("compare_right_var_prob_prokid_drop").assertIsDisplayed()
+  }
+
+  @Test
+  fun supplementsHygieneScreen_connectsChildProfileAgeAndFlagsFeroglobinUnder12m() {
+    val infant8m = com.example.domain.model.ChildProfileDemo(
+      aliasFa = "نیلا",
+      birthDateOrAgeFa = "۸ ماه",
+      ageBand = com.example.domain.model.AgeBand.INFANT_3_12M,
+      weightKgText = "۸.۵",
+      weightDateFa = "امروز",
+      allergiesFa = "ندارد",
+      currentMedsFa = "ندارد",
+      consentGranted = true,
+      ageMonthsExact = 8,
+    )
+
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        SupplementsHygieneScreen(
+          onNavigateAskPharmacist = {},
+          onNavigateSkinCare = {},
+          onNavigateNutrition = {},
+          childProfile = infant8m,
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag("supplements_child_age_banner").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("supplements_match_child_age_btn").performClick()
+    composeTestRule.waitForIdle()
+    // Omega-3 (2-6y) is filtered out for 8m infant while Iron (6-24m) stays visible
+    composeTestRule.onNodeWithTag("guide_card_supp_omega3").assertDoesNotExist()
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("guide_card_supp_iron"))
+    composeTestRule.onNodeWithTag("guide_card_supp_iron").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("variant_age_badge_var_iron_feroglobin").performScrollTo().assertIsDisplayed()
   }
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Loader2, ShieldAlert, Utensils, XCircle } from 'lucide-react';
+import { Loader2, ShieldAlert, Utensils, XCircle } from 'lucide-react';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { buildChildContextSummaryFa } from '../domain/promptBuilders.ts';
@@ -13,6 +13,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
 const NO_ALLERGY_TOKENS = new Set([
   '',
@@ -124,24 +125,13 @@ export const NutritionAdvisorScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="nutrition-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C4E0C7]/75 bg-gradient-to-l from-[#E7F3E8]/80 via-white to-white p-4 dark:border-[#2B5C41] dark:from-[#173224]/70 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            راهنمای آموزشی تغذیه بومی کودک
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            ساده‌سازی نمونه‌های آموزشی تغذیه ۶ ماه به بالا با قفل‌های ایمنی قطعی سن، آلرژی و پیشگیری از خفگی (تجویز بالینی نیست)
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        accentTone="olive"
+        eyebrowFa="تغذیه ایمن و متناسب با سن"
+        titleFa="راهنمای آموزشی تغذیه بومی کودک"
+        descriptionFa="ساده‌سازی نمونه‌های آموزشی تغذیه ۶ ماه به بالا با قفل‌های ایمنی قطعی سن، آلرژی و پیشگیری از خفگی (تجویز بالینی نیست)"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       <form
         onSubmit={handleGenerate}

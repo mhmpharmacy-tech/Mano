@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  AlertOctagon,
   Calculator,
   ExternalLink,
   Home,
@@ -21,6 +22,7 @@ import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { GlobalSearchModal } from './GlobalSearchModal.tsx';
 import { HighFeverUrgentAlertDialog } from './HighFeverUrgentAlertDialog.tsx';
 import { ManoOnboardingOverlay } from './ManoOnboardingOverlay.tsx';
+import { OfflineEmergencyModal } from './OfflineEmergencyModal.tsx';
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
@@ -28,6 +30,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     persistenceIssue, onboardingSeen, activeHighFeverAlert,
   } = useMano();
   const [hubOpen, setHubOpen] = useState(false);
+  const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
 
@@ -348,6 +351,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </div>
 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setHubOpen(false);
+                  setEmergencyOpen(true);
+                }}
+                data-testid="drawer-emergency-btn"
+                className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-[16px] bg-[#B84231] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#9E3526]"
+              >
+                <span className="flex items-center gap-2">
+                  <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span>راهنمای فوری بحران آفلاین و تماس ۱۱۵</span>
+                </span>
+              </button>
+
               {FEATURE_GROUPS.map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>
                   <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[#476260] dark:text-[#A4BEB9]">{group.titleFa}</h3>
@@ -415,6 +433,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <ManoOnboardingOverlay />
       <GlobalSearchModal />
       <HighFeverUrgentAlertDialog />
+      <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
 
       <div
         aria-live="polite"

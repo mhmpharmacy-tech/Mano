@@ -1555,6 +1555,8 @@ fun ManoApp(
                   },
                   onNavigateSkinCare = { navController.navigate(SkinRoute) { launchSingleTop = true } },
                   onNavigateNutrition = { navController.navigate(NutritionRoute) { launchSingleTop = true } },
+                  childProfile = effectiveChildProfile,
+                  childBirthDateEpochMs = resolvedChildBirthDateEpochMs,
                 )
               }
 

@@ -13,14 +13,20 @@ import {
   type IranianPharmacyProductVariant,
 } from '../data/iranianPediatricCatalog.ts';
 
+import {
+  evaluateVariantAgeSuitability,
+} from '../domain/supplementAgeContext.ts';
+
 interface IranianProductVariantsSectionProps {
   catalog: IranianGuideProductCatalog;
   onCompareVariant?: (variant: IranianPharmacyProductVariant) => void;
+  childAgeMonths?: number | null;
 }
 
 export const IranianProductVariantsSection: React.FC<IranianProductVariantsSectionProps> = ({
   catalog,
   onCompareVariant,
+  childAgeMonths = null,
 }) => {
   if (!catalog.variants.length) return null;
 
@@ -61,6 +67,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
             const canCompare =
               onCompareVariant != null &&
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
+            const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
 
             return (
               <article
@@ -79,18 +86,43 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       {variant.nameFa}
                     </h5>
                     <div className="text-[11px] font-medium text-[#476260] dark:text-[#A4BEB9]">
-                      {variant.brandMakerFa}
+                      {variant.brandMakerFa} · <span className="font-bold text-[#0F5C58] dark:text-[#66DFD1]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      <span className="rounded-lg bg-[#E1F3F0] px-2 py-0.5 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-                        {variant.dosageFormFa}
-                      </span>
-                      <span className="rounded-lg bg-[#F1F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#476260] dark:bg-[#1A2F34] dark:text-[#A4BEB9]">
-                        {variant.ageRangeFa}
-                      </span>
-                    </div>
+                    {(variant.elementalPerMlFa || variant.openedShelfLifeFa) ? (
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {variant.elementalPerMlFa ? (
+                          <span className="rounded-lg bg-[#E1F1F7] px-2 py-0.5 text-[11px] font-extrabold text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
+                            مؤثره در واحد پایه: {variant.elementalPerMlFa}
+                          </span>
+                        ) : null}
+                        {variant.openedShelfLifeFa ? (
+                          <span
+                            data-testid={`variant-shelf-life-${variant.id}`}
+                            className="rounded-lg border border-[#EAD19E]/80 bg-[#FBF1DC] px-2 py-0.5 text-[11px] font-bold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]"
+                          >
+                            {variant.openedShelfLifeFa}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
+
+                {ageSuitability ? (
+                  <div
+                    data-testid={`variant-age-badge-${variant.id}`}
+                    className={`flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-[11px] font-bold ${
+                      ageSuitability.status === 'avoid_under_12m'
+                        ? 'border-[#F2C9BE] bg-[#FCECE7] text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]'
+                        : ageSuitability.status === 'caution'
+                          ? 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]'
+                          : 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]'
+                    }`}
+                  >
+                    <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+                    <span>{ageSuitability.badgeFa}</span>
+                  </div>
+                ) : null}
 
                 {/* Safety & Feature Badges */}
                 {variant.highlightsFa.length > 0 ? (
@@ -98,7 +130,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     {variant.highlightsFa.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="rounded-lg border border-[#C4E0C7] bg-[#E7F3E8] px-2 py-0.5 text-[11px] font-bold text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]"
+                        className="rounded-lg bg-[#F1F7F5] px-2 py-0.5 text-[11px] font-semibold text-[#266B45] dark:bg-[#173224]/75 dark:text-[#7ED4A3]"
                       >
                         {tag}
                       </span>
@@ -110,9 +142,9 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                 {variant.ingredients.length > 0 ? (
                   <div
                     data-testid={`variant-ingredients-table-${variant.id}`}
-                    className="overflow-hidden rounded-[12px] border border-[#C4E0C7]/90 bg-[#FBF9F4] dark:border-[#264148] dark:bg-[#0F1D21]"
+                    className="overflow-hidden rounded-[12px] border border-[#E5E0D5] bg-[#FBF9F4] dark:border-[#264148] dark:bg-[#0F1D21]"
                   >
-                    <div className="flex items-center gap-1.5 border-b border-[#E5E0D5] bg-[#E1F3F0]/80 px-3 py-2 text-[11px] font-extrabold text-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                    <div className="flex items-center gap-1.5 border-b border-[#E5E0D5] bg-[#F1F7F5] px-3 py-2 text-[11px] font-extrabold text-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#66DFD1]">
                       <FlaskConical className="h-3.5 w-3.5 shrink-0" />
                       <span>جدول ترکیبات ({variant.servingUnitFa})</span>
                     </div>

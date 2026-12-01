@@ -132,12 +132,23 @@ internal fun filterIntakeProducts(
   }
 }
 
+internal fun formulaSubFilterFromAgeMonths(ageMonths: Int?): IntakeFormulaSubFilter? =
+  when {
+    ageMonths == null || ageMonths < 0 -> null
+    ageMonths < 6 -> IntakeFormulaSubFilter.STAGE_1_0_6M
+    ageMonths < 12 -> IntakeFormulaSubFilter.STAGE_2_6_12M
+    else -> IntakeFormulaSubFilter.STAGE_3_12M_PLUS
+  }
+
 private fun intakeDigits(value: Int): String =
   value.toString().map { if (it in '0'..'9') ('۰'.code + it.digitToInt()).toChar() else it }.joinToString("")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CatalogIntakeReviewCard() {
+fun CatalogIntakeReviewCard(
+  childAgeMonths: Int? = null,
+  childAliasFa: String? = null,
+) {
   if (!BuildConfig.CARE_REVIEW_BUILD) return
   val context = LocalContext.current
   val categories = remember(context) {
@@ -151,6 +162,7 @@ fun CatalogIntakeReviewCard() {
   var query by rememberSaveable { mutableStateOf("") }
   val activeFormulaFilter =
     IntakeFormulaSubFilter.entries.firstOrNull { it.id == formulaFilterId } ?: IntakeFormulaSubFilter.ALL
+  val recommendedFormulaFilter = formulaSubFilterFromAgeMonths(childAgeMonths)
 
   Surface(
     color = manoCardSurface(), shape = RoundedCornerShape(20.dp),
@@ -202,6 +214,25 @@ fun CatalogIntakeReviewCard() {
               fontWeight = FontWeight.Bold,
               color = MaterialTheme.colorScheme.primary,
             )
+            if (recommendedFormulaFilter != null) {
+              val displayChild = childAliasFa?.takeIf { it.isNotBlank() } ?: "کودک"
+              FilterChip(
+                selected = appliedFilter == recommendedFormulaFilter,
+                onClick = {
+                  formulaFilterId =
+                    if (appliedFilter == recommendedFormulaFilter) IntakeFormulaSubFilter.ALL.id
+                    else recommendedFormulaFilter.id
+                },
+                label = {
+                  Text(
+                    "متناسب با سن $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)})",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                  )
+                },
+                modifier = Modifier.testTag("intake_formula_match_child_btn"),
+              )
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
               IntakeFormulaSubFilter.entries.forEach { subFilter ->
                 val count =

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight,
   Bell,
   CheckCircle2,
   ClipboardCopy,
@@ -21,6 +20,7 @@ import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { TreatmentPlanEditorModal } from '../components/TreatmentPlanEditorSheets.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
 export const TreatmentPlanScreen: React.FC = () => {
   const {
@@ -53,55 +53,46 @@ export const TreatmentPlanScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="treatment-plan-screen">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C4B3F0]/65 bg-gradient-to-l from-[#EFEBF8]/80 via-white to-white p-4 dark:border-[#4B3F6E] dark:from-[#27213B]/70 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            یادداشت دارویی و ثبت نوبت‌های امروز
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            ثبت نوبت‌های دارویی امروز برای پیشگیری از فراموشی یا دوباره‌کاری بین والدین
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setEditingItem(null);
-              setEditorOpen(true);
-            }}
-            data-testid="treatment-add-med-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F5C58] px-3.5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
-          >
-            <Plus className="h-4 w-4" />
-            <span>افزودن دارو</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-          >
-            <ClipboardCopy className="h-4 w-4" />
-            <span>کپی برنامه</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-          >
-            <Printer className="h-4 w-4" />
-            <span>چاپ</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'home' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-          >
-            <ArrowRight className="h-4 w-4" />
-            <span>خانه</span>
-          </button>
-        </div>
-      </div>
+      <ManoPageHeader
+        accentTone="lavender"
+        eyebrowFa="یادآور و هماهنگی بین والدین"
+        titleFa="یادداشت دارویی و ثبت نوبت‌های امروز"
+        descriptionFa="ثبت نوبت‌های دارویی امروز برای پیشگیری از فراموشی یا دوباره‌کاری بین والدین"
+        onBackHome={() => navigate({ name: 'home' })}
+        className="no-print"
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setEditingItem(null);
+                setEditorOpen(true);
+              }}
+              data-testid="treatment-add-med-btn"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[#0F5C58] px-3.5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+            >
+              <Plus className="h-4 w-4" />
+              <span>افزودن دارو</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+            >
+              <ClipboardCopy className="h-4 w-4" />
+              <span>کپی برنامه</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+            >
+              <Printer className="h-4 w-4" />
+              <span>چاپ</span>
+            </button>
+          </>
+        }
+      />
 
       {legacyRows.length > 0 ? (
         <aside data-testid="treatment-legacy-notice" className="rounded-2xl border border-[#EAD19E] bg-[#FBF1DC] p-4 text-xs leading-6 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">

@@ -100,12 +100,14 @@ import com.example.ui.components.EmptyState
 import com.example.ui.components.FeverDoseTimelineCard
 import com.example.ui.components.InteractiveOralSyringeLabCard
 import com.example.ui.components.LtrText
+import com.example.ui.components.PharmacyClinicSummaryCard
 import com.example.ui.components.ManoFramedIllustration
 import com.example.ui.components.MedicationChecklistActionsCard
 import com.example.ui.components.MedicationChecklistCategoryHeader
 import com.example.ui.components.MedicationChecklistHeaderCard
 import com.example.ui.components.MedicationChecklistStepCard
 import com.example.ui.components.MedicineCard
+import com.example.ui.components.PediatricSuspensionReferenceCard
 import com.example.ui.components.PharmacistCtaCard
 import com.example.ui.components.ScientificHealthProductComparisonSection
 import com.example.ui.components.SectionCard
@@ -237,6 +239,7 @@ fun MedicinesScreen(
   var dosageFormInput by remember { mutableStateOf("شربت خوراکی با سرنگ مدرج mL") }
   var volumeMlInput by remember { mutableStateOf("") }
   var timeLabelInput by remember { mutableStateOf("امروز") }
+  var selectedDoseCaregiver by remember { mutableStateOf("مادر") }
   var logNoteInput by remember { mutableStateOf("") }
   var logFormError by remember { mutableStateOf<String?>(null) }
 
@@ -464,6 +467,10 @@ fun MedicinesScreen(
               MedicineCard(medication = med, onOpen = { onOpenMedication(med.slug) })
             }
           }
+
+          item(key = "pediatric_suspension_reference") {
+            PediatricSuspensionReferenceCard()
+          }
         }
 
         MedicinesSubTab.SYRINGE_DOSE_LAB -> {
@@ -615,6 +622,14 @@ fun MedicinesScreen(
           }
 
           item {
+            PharmacyClinicSummaryCard(
+              childProfile = childProfile,
+              timelineSnapshot = timelineSnapshot,
+              childBirthDateEpochMs = childBirthDateEpochMs,
+            )
+          }
+
+          item {
             val selectedMed = catalog.firstOrNull { it.slug == selectedLogMedSlug } ?: catalog.firstOrNull()
             SectionCard(modifier = Modifier.testTag("dose_log_form_card")) {
               Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -669,13 +684,48 @@ fun MedicinesScreen(
                 )
               }
 
+              Text("ثبت‌کننده / مراقب (برای پیشگیری از دوز تکراری):", style = MaterialTheme.typography.labelLarge)
+              FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("مادر", "پدر", "همراه").forEach { role ->
+                  FilterChip(
+                    selected = selectedDoseCaregiver == role,
+                    onClick = { selectedDoseCaregiver = role },
+                    label = { Text(role) },
+                    colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
+                    modifier = Modifier.testTag("dose_caregiver_chip_$role"),
+                  )
+                }
+              }
+
               OutlinedTextField(
                 value = logNoteInput,
                 onValueChange = { logNoteInput = it },
-                label = { Text("توضیح کوتاه یا نام والد (مثلاً با هماهنگی مادر)") },
+                label = { Text("توضیح کوتاه (مثلاً پس از غذا با سرنگ مدرج)") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("dose_log_note_input"),
               )
+
+              val formCooldownWarning =
+                remember(timelineSnapshot, selectedLogMedSlug) {
+                  val statuses = FeverDoseTimelineEngine.evaluateCooldownStatuses(timelineSnapshot)
+                  val slugNorm = selectedLogMedSlug.lowercase()
+                  when {
+                    slugNorm.contains("acetaminophen") || slugNorm.contains("cough-cold") ->
+                      statuses.firstOrNull { it.medicationKey == "acetaminophen" }?.duplicateCaregiverWarningFa
+                    slugNorm.contains("ibuprofen") ->
+                      statuses.firstOrNull { it.medicationKey == "ibuprofen" }?.duplicateCaregiverWarningFa
+                    else -> null
+                  }
+                }
+              if (formCooldownWarning != null) {
+                SeverityAlert(
+                  severity = AlertSeverity.DANGER,
+                  title = "هشدار فاصله زمانی دارو",
+                  body = formCooldownWarning,
+                  showCautionMascot = false,
+                  modifier = Modifier.testTag("dose_form_cooldown_warning_banner"),
+                )
+              }
 
               if (logFormError != null) {
                 Text(logFormError!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -737,13 +787,17 @@ fun MedicinesScreen(
                   } else {
                     val medName = selectedMed?.nameFa ?: "داروی ثبت‌شده"
                     val timeNow = FeverDoseTimelineEngine.formatHourMinute(System.currentTimeMillis())
+                    val cleanNote = logNoteInput.trim()
+                    val mergedNote =
+                      if (cleanNote.isEmpty()) "مراقب: $selectedDoseCaregiver"
+                      else "مراقب: $selectedDoseCaregiver • $cleanNote"
                     onAddDoseLog(
                       selectedLogMedSlug,
                       medName,
                       dosageFormInput.trim().ifEmpty { "داروی خوراکی" },
                       vol,
                       if (timeLabelInput.trim() == "امروز" || timeLabelInput.isBlank()) timeNow else timeLabelInput.trim(),
-                      logNoteInput.trim(),
+                      mergedNote,
                     ) {
                       volumeMlInput = ""
                       logNoteInput = ""
@@ -801,6 +855,14 @@ fun MedicinesScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                       )
+                      val caregiverLine = log.caregiverFa.trim().takeIf { it.isNotEmpty() }
+                      if (caregiverLine != null) {
+                        Text(
+                          "ثبت‌کننده: $caregiverLine",
+                          style = MaterialTheme.typography.labelSmall,
+                          color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                      }
                       if (log.noteFa.isNotBlank()) {
                         Text(log.noteFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                       }

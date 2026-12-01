@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import com.example.ui.components.ManoCircularProgressSize
@@ -94,6 +95,7 @@ import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoSemanticAccent
 import com.example.ui.theme.manoTintedSurface
 import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.OfflineEmergencyDialog
 import com.example.ui.viewmodel.SafetyChecklistUiState
 import com.example.ui.viewmodel.SymptomWizardState
 
@@ -142,6 +144,7 @@ fun SymptomNavigatorScreen(
     }
   var showCompanions by rememberSaveable { mutableStateOf(false) }
   var selectedCompanionSymptoms by rememberSaveable { mutableStateOf(emptyList<String>()) }
+  var showEmergencyDialog by rememberSaveable { mutableStateOf(false) }
 
   androidx.compose.runtime.LaunchedEffect(wizard, selectedCompanionSymptoms) {
     onResetChecklist()
@@ -166,6 +169,27 @@ fun SymptomNavigatorScreen(
             accent = DangerCrimson,
             modifier = Modifier.testTag("care_symptom_intro"),
           )
+        }
+        item {
+          OutlinedButton(
+            onClick = { showEmergencyDialog = true },
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, DangerCrimson.copy(alpha = 0.55f)),
+            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("symptom_emergency_guide_btn"),
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.WarningAmber,
+              contentDescription = null,
+              tint = DangerCrimson,
+              modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+              text = "راهنمای فوری بحران آفلاین و ۱۱۵ (تشنج، خفگی، تنگی نفس)",
+              color = DangerCrimson,
+              fontWeight = FontWeight.Bold,
+            )
+          }
         }
         item {
           Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -540,6 +564,15 @@ fun SymptomNavigatorScreen(
           }
         }
       }
+    }
+
+    if (showEmergencyDialog) {
+      OfflineEmergencyDialog(
+        childProfile = null,
+        childBirthDateEpochMs = null,
+        timelineSnapshot = timelineSnapshot,
+        onDismiss = { showEmergencyDialog = false },
+      )
     }
   }
 }

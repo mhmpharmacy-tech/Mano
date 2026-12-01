@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { buildTimelineSnapshot } from './feverDoseTimelineEngine.ts';
+import { buildPharmacyClinicSummary } from './pharmacyClinicSummary.ts';
+
+test('computes earliest next safe dose time and warns caregivers on short overlap', () => {
+  const now = new Date(2026, 10, 27, 14, 0, 0).getTime();
+  const acetOneHourAgo = now - 60 * 60_000;
+  const ibuThreeHoursAgo = now - 3 * 60 * 60_000;
+  const ibuSevenHoursAgo = now - 7 * 60 * 60_000;
+
+  const snapshotActive = buildTimelineSnapshot(
+    [],
+    [
+      {
+        id: 'd_acet_1',
+        medicationSlug: 'acetaminophen',
+        medicationNameFa: 'استامینوفن کودکان',
+        dosageFormFa: 'شربت ۱۲۰mg/5mL',
+        volumeMlText: '۵ mL',
+        timestampMs: acetOneHourAgo,
+        givenAtLabelFa: '13:00',
+        caregiverFa: 'مادر',
+        noteFa: '',
+      },
+      {
+        id: 'd_ibu_old',
+        medicationSlug: 'ibuprofen',
+        medicationNameFa: 'ایبوپروفن کودکان',
+        dosageFormFa: 'سوسپانسیون ۱۰۰mg/5mL',
+        volumeMlText: '۴ mL',
+        timestampMs: ibuSevenHoursAgo,
+        givenAtLabelFa: '07:00',
+        caregiverFa: 'مادر',
+        noteFa: '',
+      },
+      {
+        id: 'd_ibu_overlap',
+        medicationSlug: 'ibuprofen',
+        medicationNameFa: 'ایبوپروفن کودکان',
+        dosageFormFa: 'سوسپانسیون ۱۰۰mg/5mL',
+        volumeMlText: '۴ mL',
+        timestampMs: ibuThreeHoursAgo,
+        givenAtLabelFa: '11:00',
+        caregiverFa: 'پدر',
+        noteFa: '',
+      },
+    ],
+    now,
+  );
+
+  assert.equal(snapshotActive.acetaminophenStatus.minutesRemainingSafeInterval, 180);
+  assert.equal(snapshotActive.acetaminophenStatus.nextSafeDoseTimeLabelFa, '17:00');
+  assert.equal(snapshotActive.acetaminophenStatus.lastCaregiverFa, 'مادر');
+  assert.ok(snapshotActive.acetaminophenStatus.duplicateCaregiverWarningFa?.includes('مادر'));
+  assert.ok(snapshotActive.acetaminophenStatus.duplicateCaregiverWarningFa?.includes('17:00'));
+
+  assert.equal(snapshotActive.ibuprofenStatus.minutesRemainingSafeInterval, 180);
+  assert.equal(snapshotActive.ibuprofenStatus.nextSafeDoseTimeLabelFa, '17:00');
+  assert.ok(snapshotActive.ibuprofenStatus.duplicateCaregiverWarningFa?.includes('کمتر از 6 ساعت'));
+});
+
+test('builds deterministic pharmacy & clinic handoff summary without inventing missing fields', () => {
+  const emptySnapshot = buildTimelineSnapshot([], [], Date.now());
+  const emptySummary = buildPharmacyClinicSummary({
+    childProfile: null,
+    timelineSnapshot: emptySnapshot,
+  });
+  assert.equal(emptySummary.childAliasFa, 'ثبت‌نشده');
+  assert.equal(emptySummary.ageLabelFa, 'ثبت‌نشده');
+  assert.equal(emptySummary.weightLabelFa, 'ثبت‌نشده');
+  assert.equal(emptySummary.redFlagNoticeFa, null);
+  assert.ok(emptySummary.plainTextFa.includes('موردی در ۲۴ ساعت اخیر ثبت نشده'));
+
+  const now = new Date(2026, 10, 27, 14, 0, 0).getTime();
+  const richSnapshot = buildTimelineSnapshot(
+    [
+      {
+        id: 't_nb',
+        tempCelsius: 38.2,
+        timestampMs: now - 20 * 60_000,
+        timeLabelFa: '13:40',
+        siteFa: 'زیربغلی',
+        caregiverFa: 'مادر',
+        noteFa: '',
+      },
+    ],
+    [
+      {
+        id: 'd_1',
+        medicationSlug: 'acetaminophen',
+        medicationNameFa: 'قطره استامینوفن',
+        dosageFormFa: '۱۰۰mg/mL',
+        volumeMlText: '۰٫۵ mL',
+        timestampMs: now - 45 * 60_000,
+        givenAtLabelFa: '13:15',
+        caregiverFa: 'مادر',
+        noteFa: '',
+      },
+    ],
+    now,
+  );
+  const fullSummary = buildPharmacyClinicSummary({
+    childProfile: {
+      id: 'c_nb',
+      aliasFa: 'آرتین',
+      ageBand: 'NEWBORN',
+      ageMonthsExact: 2,
+      birthDateOrAgeFa: '۲ ماه',
+      weightKgText: '4.8',
+      allergiesFa: 'حساسیت به پنی‌سیلین',
+      currentMedsFa: 'قطره A+D',
+      updatedAtLabelFa: 'امروز',
+    },
+    timelineSnapshot: richSnapshot,
+  });
+
+  assert.equal(fullSummary.childAliasFa, 'آرتین');
+  assert.ok(fullSummary.weightLabelFa.includes('۴.۸') || fullSummary.weightLabelFa.includes('۴٫۸') || fullSummary.weightLabelFa.includes('4.8'));
+  assert.ok(fullSummary.redFlagNoticeFa?.includes('زیر ۳ ماه'));
+  assert.ok(fullSummary.plainTextFa.includes('حساسیت به پنی‌سیلین'));
+  assert.ok(fullSummary.plainTextFa.includes('زودترین نوبت مجاز بعدی'));
+});

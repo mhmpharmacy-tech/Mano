@@ -7,18 +7,29 @@ import {
   type FormulaSubFilter,
   type IntakeProduct,
 } from '../domain/catalogIntakeReview.ts';
+import {
+  formulaSubFilterFromAgeMonths,
+  formatChildAgeLabelFa,
+} from '../domain/supplementAgeContext.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 
 type Category = { id: string; titleFa: string; products: IntakeProduct[] };
 const catalog = JSON.parse(raw) as { schemaVersion: number; status: string; categories: Category[] };
 
-export function CatalogIntakeReview() {
+export function CatalogIntakeReview({
+  childAgeMonths = null,
+  childAliasFa = '',
+}: {
+  childAgeMonths?: number | null;
+  childAliasFa?: string;
+} = {}) {
   const [categoryId, setCategoryId] = useState(catalog.categories[0].id);
   const [query, setQuery] = useState('');
   const [formulaFilter, setFormulaFilter] = useState<FormulaSubFilter>('ALL');
   const category = catalog.categories.find((c) => c.id === categoryId) ?? catalog.categories[0];
   const isFormulaCategory = category.id === 'infant_formula';
   const activeFormulaFilter: FormulaSubFilter = isFormulaCategory ? formulaFilter : 'ALL';
+  const recommendedFormulaFilter = formulaSubFilterFromAgeMonths(childAgeMonths);
   const items = filterIntakeProducts(category.products, query, activeFormulaFilter);
   const totalProducts = catalog.categories.reduce((acc, c) => acc + c.products.length, 0);
 
@@ -64,9 +75,25 @@ export function CatalogIntakeReview() {
 
         {isFormulaCategory ? (
           <div className="space-y-2" role="group" aria-label="تفکیک شیرخشک بر اساس سن و کاربرد بالینی">
-            <h3 className="font-display-fa text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
-              تفکیک سنی و کاربرد بالینی شیرخشک (جهت بازبینی)
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display-fa text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+                تفکیک سنی و کاربرد بالینی شیرخشک (جهت بازبینی)
+              </h3>
+              {recommendedFormulaFilter ? (
+                <button
+                  type="button"
+                  data-testid="intake-formula-match-child-btn"
+                  onClick={() => setFormulaFilter(activeFormulaFilter === recommendedFormulaFilter ? 'ALL' : recommendedFormulaFilter)}
+                  className={`min-h-[36px] rounded-full border px-3 py-1 text-[11px] font-extrabold transition-colors ${
+                    activeFormulaFilter === recommendedFormulaFilter
+                      ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
+                      : 'border-[#0F5C58]/40 bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1]/40 dark:bg-[#192F34] dark:text-[#66DFD1]'
+                  }`}
+                >
+                  متناسب با سن {childAliasFa || 'کودک'} ({formatChildAgeLabelFa(childAgeMonths)})
+                </button>
+              ) : null}
+            </div>
             <div className="flex flex-wrap gap-2">
               {FORMULA_SUB_FILTERS.map((opt) => {
                 const count =

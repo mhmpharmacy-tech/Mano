@@ -323,6 +323,12 @@ fun FeverDoseTimelineCard(
 
   val dangerAccent = manoSemanticAccent(CoralCare, DarkCoral)
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
+  val skyAccent = manoSemanticAccent(SkyCare, DarkSky)
+  val emeraldAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
+  val cooldownStatuses = remember(snapshot) { FeverDoseTimelineEngine.evaluateCooldownStatuses(snapshot) }
+  val activeDuplicateWarnings = remember(cooldownStatuses) {
+    cooldownStatuses.mapNotNull { it.duplicateCaregiverWarningFa }
+  }
 
   SectionCard(modifier = modifier.testTag("fever_dose_timeline_card")) {
     Row(
@@ -341,6 +347,75 @@ fun FeverDoseTimelineCard(
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
+    }
+
+    Column(
+      modifier = Modifier.fillMaxWidth().testTag("fever_next_dose_cooldown_card"),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      cooldownStatuses.forEach { st ->
+        val isCoolingDown = st.minutesRemaining > 0 || st.dosesLast24h >= st.maxDoses24h
+        val cardAccent = if (isCoolingDown) dangerAccent else if (st.medicationKey == "acetaminophen") tealAccent else skyAccent
+        Surface(
+          color = manoCardSurface(),
+          shape = RoundedCornerShape(12.dp),
+          border = BorderStroke(1.dp, if (isCoolingDown) dangerAccent.copy(alpha = 0.5f) else manoBorderColor()),
+          modifier = Modifier.fillMaxWidth().testTag("next_safe_dose_${st.medicationKey}"),
+        ) {
+          Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Text(
+                text = st.medFamilyLabelFa,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = cardAccent,
+              )
+              Text(
+                text = "${PersianNormalizer.toPersianDigits(st.dosesLast24h.toString())} از ${PersianNormalizer.toPersianDigits(st.maxDoses24h.toString())} نوبت (۲۴س)",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+            Text(
+              text = st.statusMessageFa,
+              style = MaterialTheme.typography.bodySmall,
+              color = if (isCoolingDown) dangerAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (st.nextSafeDoseTimeLabelFa != null) {
+              Text(
+                text = "زودترین نوبت مجاز بعدی: ساعت ${st.nextSafeDoseTimeLabelFa}",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = dangerAccent,
+              )
+            } else if (st.dosesLast24h > 0 && st.dosesLast24h < st.maxDoses24h) {
+              Text(
+                text = "فاصله ایمن ${PersianNormalizer.toPersianDigits(st.minIntervalHours.toString())} ساعته کامل شده — مجاز در صورت نیاز",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = emeraldAccent,
+              )
+            }
+          }
+        }
+      }
+    }
+
+    if (activeDuplicateWarnings.isNotEmpty()) {
+      SeverityAlert(
+        severity = AlertSeverity.DANGER,
+        title = "محافظت دوز تکراری بین مراقبان",
+        body = activeDuplicateWarnings.joinToString("\n"),
+        showCautionMascot = false,
+        modifier = Modifier.testTag("duplicate_caregiver_guard_banner"),
+      )
     }
 
     if (snapshot.hasFeverAlert) {
