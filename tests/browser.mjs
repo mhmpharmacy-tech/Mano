@@ -193,7 +193,10 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await productTrigger.click();
   const product = page.locator("#mano-supplement-product-dialog");
   await product.waitFor();
-  assert.equal(await product.locator("h4").evaluate(element => element === document.activeElement), true);
+  const productTitle = product.locator("#mano-supplement-product-title");
+  assert.equal(await productTitle.count(), 1, "The dialog must have exactly one primary title");
+  assert.equal(await productTitle.textContent().then(text => text.trim()), await product.getAttribute("aria-label"), "The focused title must identify the selected product");
+  assert.equal(await productTitle.evaluate(element => element === document.activeElement), true, "Opening product details must focus its primary title, not a nested catalog heading");
   await assertShortScreenModal(page, product, { requireScroll: false });
   await page.screenshot({ path: "web-artifacts/supplement-product-dialog-short.png" });
   await page.keyboard.press("Escape");
@@ -653,18 +656,33 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     const rect = await control.boundingBox();
     if (rect) assert.ok(rect.x >= 0 && rect.x + rect.width <= 361, "Header controls must not clip at 200% text size");
   }
+  // At 200% root text size, every expanded task must fit the unobscured
+  // viewport. Keep its entire title and description, including safety caveats.
+  const availableTaskHeight = await page.evaluate(() =>
+    document.querySelector('nav[aria-label="ناوبری موبایل"]').getBoundingClientRect().top -
+    document.querySelector('header').getBoundingClientRect().height - 14);
+  for (const task of await page.locator('[data-testid^="home-tool-"]').all()) {
+    if (!(await task.isVisible())) continue;
+    const bounds = await task.boundingBox();
+    assert.ok(bounds && bounds.height <= availableTaskHeight,
+      `Enlarged task must fit the unobscured viewport: ${await task.getAttribute("data-testid")} (${bounds?.height}px / ${availableTaskHeight}px)`);
+  }
   await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); });
   await page.keyboard.press("Control+Home");
-  for (let stop = 0; stop < 14; stop++) {
-    await page.keyboard.press("Tab");
-    const focused = await page.evaluate(() => {
-      const element = document.activeElement;
-      const rect = element.getBoundingClientRect();
-      const nav = document.querySelector('nav[aria-label="ناوبری موبایل"]');
-      return { inMain: Boolean(element.closest('main')), top: rect.top, bottom: rect.bottom, headerBottom: document.querySelector('header').getBoundingClientRect().bottom, navTop: nav.getBoundingClientRect().top };
-    });
-    if (focused.inMain) assert.ok(focused.top >= focused.headerBottom - 1 && focused.bottom <= focused.navTop + 1, "Keyboard focus must remain visible between the sticky header and fixed bottom navigation");
-  }
+  const assertVisibleKeyboardFocus = async (key, stops) => {
+    for (let stop = 0; stop < stops; stop++) {
+      await page.keyboard.press(key);
+      const focused = await page.evaluate(() => {
+        const element = document.activeElement;
+        const rect = element.getBoundingClientRect();
+        const nav = document.querySelector('nav[aria-label="ناوبری موبایل"]');
+        return { inMain: Boolean(element.closest('main')), tag: element.tagName, testId: element.getAttribute('data-testid'), top: rect.top, bottom: rect.bottom, headerBottom: document.querySelector('header').getBoundingClientRect().bottom, navTop: nav.getBoundingClientRect().top, scrollY: window.scrollY };
+      });
+      if (focused.inMain) assert.ok(focused.top >= focused.headerBottom - 1 && focused.bottom <= focused.navTop + 1, `Keyboard focus must remain visible between the sticky header and fixed bottom navigation (${key} stop ${stop}): ${JSON.stringify(focused)}`);
+    }
+  };
+  await assertVisibleKeyboardFocus("Tab", 14);
+  await assertVisibleKeyboardFocus("Shift+Tab", 10);
   await page.screenshot({ path: "web-artifacts/react-home-font-200.png", fullPage: true });
   await context.close();
 

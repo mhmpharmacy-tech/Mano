@@ -372,4 +372,61 @@ describe('FeverDoseTimelineEngine high-fever alerts', () => {
     assert.ok(alert !== null);
     assert.ok(alert.titleFa.includes('زیر ۳ ماه'));
   });
+
+  it('computes earliest next safe dose time and warns caregivers on short overlap', () => {
+    const now = new Date(2026, 10, 27, 14, 0, 0).getTime();
+    const acetOneHourAgo = now - 60 * 60_000;
+    const ibuThreeHoursAgo = now - 3 * 60 * 60_000;
+    const ibuSevenHoursAgo = now - 7 * 60 * 60_000;
+
+    const snapshotActive = buildTimelineSnapshot(
+      [],
+      [
+        {
+          id: 'd_acet_1',
+          medicationSlug: 'acetaminophen',
+          medicationNameFa: 'استامینوفن کودکان',
+          dosageFormFa: 'شربت ۱۲۰mg/5mL',
+          volumeMlText: '۵ mL',
+          timestampMs: acetOneHourAgo,
+          givenAtLabelFa: '13:00',
+          caregiverFa: 'مادر',
+          noteFa: '',
+        },
+        {
+          id: 'd_ibu_old',
+          medicationSlug: 'ibuprofen',
+          medicationNameFa: 'ایبوپروفن کودکان',
+          dosageFormFa: 'سوسپانسیون ۱۰۰mg/5mL',
+          volumeMlText: '۴ mL',
+          timestampMs: ibuSevenHoursAgo,
+          givenAtLabelFa: '07:00',
+          caregiverFa: 'مادر',
+          noteFa: '',
+        },
+        {
+          id: 'd_ibu_overlap',
+          medicationSlug: 'ibuprofen',
+          medicationNameFa: 'ایبوپروفن کودکان',
+          dosageFormFa: 'سوسپانسیون ۱۰۰mg/5mL',
+          volumeMlText: '۴ mL',
+          timestampMs: ibuThreeHoursAgo,
+          givenAtLabelFa: '11:00',
+          caregiverFa: 'پدر',
+          noteFa: '',
+        },
+      ],
+      now,
+    );
+
+    assert.equal(snapshotActive.acetaminophenStatus.minutesRemainingSafeInterval, 180);
+    assert.equal(snapshotActive.acetaminophenStatus.nextSafeDoseTimeLabelFa, '17:00');
+    assert.equal(snapshotActive.acetaminophenStatus.lastCaregiverFa, 'مادر');
+    assert.ok(snapshotActive.acetaminophenStatus.duplicateCaregiverWarningFa?.includes('مادر'));
+    assert.ok(snapshotActive.acetaminophenStatus.duplicateCaregiverWarningFa?.includes('17:00'));
+
+    assert.equal(snapshotActive.ibuprofenStatus.minutesRemainingSafeInterval, 180);
+    assert.equal(snapshotActive.ibuprofenStatus.nextSafeDoseTimeLabelFa, '17:00');
+    assert.ok(snapshotActive.ibuprofenStatus.duplicateCaregiverWarningFa?.includes('کمتر از 6 ساعت'));
+  });
 });

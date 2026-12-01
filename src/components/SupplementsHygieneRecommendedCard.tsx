@@ -178,7 +178,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 <div className="text-xs font-semibold text-[#0F5C58] dark:text-[#66DFD1]">
                   {selectedProduct.categoryTagFa} · {selectedProduct.ageHintFa}
                 </div>
-                <h4 ref={productTitleRef} tabIndex={-1} className="mt-1 text-base font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
+                <h4 id="mano-supplement-product-title" ref={productTitleRef} tabIndex={-1} className="mt-1 text-base font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
                   {selectedProduct.titleFa}
                 </h4>
               </div>

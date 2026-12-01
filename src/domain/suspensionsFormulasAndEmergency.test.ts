@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  FORMULA_UNIVERSAL_SAFETY_RULES_FA,
+  PEDIATRIC_SUSPENSION_GUIDES,
+  VERIFIED_INFANT_FORMULA_MATRIX,
+  recommendFormulaGroupByAgeMonths,
+} from '../data/pediatricSuspensionsAndFormulas.ts';
+import {
+  OFFLINE_EMERGENCY_PROTOCOLS,
+  buildEmergencyChildSummaryTextFa,
+} from '../data/offlineEmergencyGuide.ts';
+import { buildTimelineSnapshot } from '../domain/feverDoseTimelineEngine.ts';
+
+test('PEDIATRIC_SUSPENSION_GUIDES covers core Iranian pediatric suspensions and fridge shelf-life rules', () => {
+  assert.equal(PEDIATRIC_SUSPENSION_GUIDES.length, 6);
+
+  const ids = new Set(PEDIATRIC_SUSPENSION_GUIDES.map((g) => g.id));
+  for (const expected of [
+    'susp_amoxicillin',
+    'susp_co_amoxiclav',
+    'susp_azithromycin',
+    'susp_cefixime',
+    'susp_antipyretics',
+    'susp_cetirizine_ketotifen',
+  ]) {
+    assert.ok(ids.has(expected), `Missing suspension guide: ${expected}`);
+  }
+
+  const coAmox = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_co_amoxiclav');
+  assert.ok(coAmox);
+  assert.ok(coAmox.concentrationsFa.length >= 4, 'Co-Amoxiclav must list 156/228/312/457 strengths');
+  assert.ok(coAmox.shelfLifeBadgeFa.includes('۷ روز') || coAmox.reconstitutionAndStorageFa.includes('یخچال'));
+
+  const azithro = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_azithromycin');
+  assert.ok(azithro);
+  assert.ok(azithro.reconstitutionAndStorageFa.includes('دمای اتاق'));
+
+  const cetirizine = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_cetirizine_ketotifen');
+  assert.ok(cetirizine);
+  assert.ok(cetirizine.safetyAlertFa.includes('۱۰'));
+});
+
+test('VERIFIED_INFANT_FORMULA_MATRIX distinguishes 0-6m, 6-12m, 12m+, AR/Comfort and HA/LF/Soy', () => {
+  assert.equal(VERIFIED_INFANT_FORMULA_MATRIX.length, 5);
+  assert.equal(FORMULA_UNIVERSAL_SAFETY_RULES_FA.length >= 4, true);
+
+  assert.equal(recommendFormulaGroupByAgeMonths(2), 'stage_1_0_6m');
+  assert.equal(recommendFormulaGroupByAgeMonths(8), 'stage_2_6_12m');
+  assert.equal(recommendFormulaGroupByAgeMonths(15), 'stage_3_12m_plus');
+  assert.equal(recommendFormulaGroupByAgeMonths(null), null);
+
+  const specialtyAllergy = VERIFIED_INFANT_FORMULA_MATRIX.find((f) => f.id === 'specialty_allergy_lf_soy');
+  assert.ok(specialtyAllergy?.requiresDoctorReview);
+});
+
+test('OFFLINE_EMERGENCY_PROTOCOLS provides 4 deterministic offline protocols and child emergency summary', () => {
+  assert.equal(OFFLINE_EMERGENCY_PROTOCOLS.length, 4);
+
+  const choking = OFFLINE_EMERGENCY_PROTOCOLS.find((p) => p.id === 'emg_choking_age_split');
+  assert.ok(choking);
+  assert.ok(choking.immediateDoFa.some((line) => line.includes('زیر ۱ سال')));
+  assert.ok(choking.immediateDoFa.some((line) => line.includes('بالای ۱ سال') && line.includes('هایملیخ')));
+  assert.ok(choking.neverDoFa.some((line) => line.includes('کور')));
+
+  const snapshot = buildTimelineSnapshot([], [], Date.now());
+  const text = buildEmergencyChildSummaryTextFa({
+    childProfile: {
+      id: 'demo_child',
+      aliasFa: 'آراد',
+      ageBand: 'TODDLER',
+      ageMonthsExact: 18,
+      birthDateOrAgeFa: '۱۸ ماه',
+      weightKgText: '9.5',
+      allergiesFa: 'ندارد',
+      currentMedsFa: 'قطره ویتامین D',
+      updatedAtLabelFa: 'امروز',
+    },
+    birthDateEpochMs: null,
+    timelineSnapshot: snapshot,
+  });
+
+  assert.ok(text.includes('۱۱۵'));
+  assert.ok(text.includes('آراد'));
+  assert.ok(text.includes('۹٫۵') || text.includes('۹.۵') || text.includes('9.5'));
+});

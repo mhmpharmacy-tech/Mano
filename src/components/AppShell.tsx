@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  AlertOctagon,
   Calculator,
   ExternalLink,
   Home,
@@ -21,6 +22,7 @@ import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { GlobalSearchModal } from './GlobalSearchModal.tsx';
 import { HighFeverUrgentAlertDialog } from './HighFeverUrgentAlertDialog.tsx';
 import { ManoOnboardingOverlay } from './ManoOnboardingOverlay.tsx';
+import { OfflineEmergencyModal } from './OfflineEmergencyModal.tsx';
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
@@ -28,6 +30,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     persistenceIssue, onboardingSeen, activeHighFeverAlert,
   } = useMano();
   const [hubOpen, setHubOpen] = useState(false);
+  const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
   const hubVisible = hubOpen && onboardingSeen && !searchOpen && !activeHighFeverAlert;
 
@@ -40,6 +43,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   React.useEffect(() => {
     let frame = 0;
+    let remainingChecks = 0;
     const root = document.documentElement;
     const previousTop = root.style.scrollPaddingTop;
     const previousBottom = root.style.scrollPaddingBottom;
@@ -66,6 +70,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           !main.contains(focused)) return;
       updateChromeInsets();
 
+      // Native scrolling and sticky layout may settle on different frames.
+      // Read the actual rectangles after updating the scroll insets.
       const rect = focused.getBoundingClientRect();
       const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
       const nav = mobileNavRef.current;
@@ -78,18 +84,31 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       let delta = 0;
       if (rect.height > bottom - top || rect.top < top) delta = rect.top - top;
       else if (rect.bottom > bottom) delta = rect.bottom - bottom;
-      if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+      if (Math.abs(delta) >= 1) {
+        const scrollingElement = document.scrollingElement;
+        if (scrollingElement) {
+          scrollingElement.scrollTo({ top: scrollingElement.scrollTop + delta, behavior: 'instant' });
+        }
+      }
+    };
+    // Correct immediately (including on keyup, after native Tab scrolling),
+    // then check a bounded number of frames for delayed layout/font changes.
+    // Do not install a scroll listener that would fight a user's manual scroll.
+    const settleFocus = () => {
+      revealFocusedControl();
+      if (--remainingChecks > 0) frame = requestAnimationFrame(settleFocus);
     };
     const scheduleReveal = () => {
       cancelAnimationFrame(frame);
       revealFocusedControl();
-      frame = requestAnimationFrame(revealFocusedControl);
+      remainingChecks = 3;
+      frame = requestAnimationFrame(settleFocus);
     };
     const onTabUp = (event: KeyboardEvent) => {
       if (event.key === 'Tab') scheduleReveal();
     };
-    document.addEventListener('focusin', scheduleReveal);
-    document.addEventListener('keyup', onTabUp);
+    document.addEventListener('focusin', scheduleReveal, true);
+    document.addEventListener('keyup', onTabUp, true);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -97,8 +116,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       root.style.scrollPaddingTop = previousTop;
       root.style.scrollPaddingBottom = previousBottom;
       if (observedMain) observedMain.style.paddingBottom = previousMainPadding;
-      document.removeEventListener('focusin', scheduleReveal);
-      document.removeEventListener('keyup', onTabUp);
+      document.removeEventListener('focusin', scheduleReveal, true);
+      document.removeEventListener('keyup', onTabUp, true);
     };
   }, []);
 
@@ -332,6 +351,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </div>
 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setHubOpen(false);
+                  setEmergencyOpen(true);
+                }}
+                data-testid="drawer-emergency-btn"
+                className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-[16px] bg-[#B84231] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#9E3526]"
+              >
+                <span className="flex items-center gap-2">
+                  <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span>راهنمای فوری بحران آفلاین و تماس ۱۱۵</span>
+                </span>
+              </button>
+
               {FEATURE_GROUPS.map((group) => (
                 <section key={group.id} aria-labelledby={`mano-tools-group-${group.id}`}>
                   <h3 id={`mano-tools-group-${group.id}`} className="mb-2 text-xs font-bold text-[#476260] dark:text-[#A4BEB9]">{group.titleFa}</h3>
@@ -399,6 +433,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <ManoOnboardingOverlay />
       <GlobalSearchModal />
       <HighFeverUrgentAlertDialog />
+      <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
 
       <div
         aria-live="polite"

@@ -80,14 +80,15 @@ export function runHostPreflight(options = {}) {
   const clinicalEnabled = (env.MANO_CLINICAL_SERVICE_ENABLED ?? '').trim().toLowerCase() === 'true';
   const gatewayToken = (env.MANO_GATEWAY_ACCESS_TOKEN ?? '').trim();
   const geminiKey = (env.GEMINI_API_KEY ?? '').trim();
-  const allowedModels = (env.GEMINI_ALLOWED_MODELS ?? 'gemini-2.5-flash,gemini-2.5-flash-lite')
+  const supportedCatalog = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-argon'];
+  const allowedModels = (env.GEMINI_ALLOWED_MODELS ?? supportedCatalog.join(','))
     .split(',')
     .map((m) => m.trim())
     .filter(Boolean);
-  const selectedModel = (env.GEMINI_MODEL ?? 'gemini-2.5-flash').trim();
+  const selectedModel = (env.GEMINI_MODEL ?? 'gemini-3.8-flash').trim();
 
-  if (!allowedModels.includes(selectedModel)) {
-    errors.push(`GEMINI_MODEL ("${selectedModel}") is not inside GEMINI_ALLOWED_MODELS.`);
+  if (!allowedModels.includes(selectedModel) || !supportedCatalog.includes(selectedModel)) {
+    errors.push(`GEMINI_MODEL ("${selectedModel}") must be inside GEMINI_ALLOWED_MODELS and the supported Gemini catalog (${supportedCatalog.join(', ')}).`);
   } else {
     checks.push(`GEMINI_MODEL allowlisted (${selectedModel})`);
   }

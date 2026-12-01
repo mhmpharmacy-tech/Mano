@@ -19,6 +19,10 @@ export interface AntipyreticIntervalStatus {
   dosesLast24h: number;
   minutesSinceLastDose: number | null;
   minutesRemainingSafeInterval: number;
+  nextSafeDoseTimeMs: number | null;
+  nextSafeDoseTimeLabelFa: string | null;
+  lastCaregiverFa: string | null;
+  duplicateCaregiverWarningFa: string | null;
   lastDoseSummaryFa: string | null;
   severity: AlertSeverity;
   statusMessageFa: string;
@@ -117,10 +121,8 @@ function evaluateAntipyreticInterval(
   nowMs: number,
 ): AntipyreticIntervalStatus {
   const count = matchingDoses.length;
-  const latest =
-    matchingDoses.length > 0
-      ? matchingDoses.reduce((acc, cur) => (cur.timestampMs > acc.timestampMs ? cur : acc))
-      : null;
+  const sortedDesc = [...matchingDoses].sort((a, b) => b.timestampMs - a.timestampMs);
+  const latest = sortedDesc[0] ?? null;
 
   if (!latest) {
     return {
@@ -131,6 +133,10 @@ function evaluateAntipyreticInterval(
       dosesLast24h: 0,
       minutesSinceLastDose: null,
       minutesRemainingSafeInterval: 0,
+      nextSafeDoseTimeMs: null,
+      nextSafeDoseTimeLabelFa: null,
+      lastCaregiverFa: null,
+      duplicateCaregiverWarningFa: null,
       lastDoseSummaryFa: null,
       severity: 'info',
       statusMessageFa: `در ۲۴ ساعت گذشته نوبتی ثبت نشده است (حداقل فاصله ایمن معمول: هر ${minIntervalHours} ساعت).`,
@@ -140,7 +146,22 @@ function evaluateAntipyreticInterval(
   const elapsedMin = Math.max(0, Math.floor((nowMs - latest.timestampMs) / 60_000));
   const minReqMin = minIntervalHours * 60;
   const remainingMin = Math.max(0, minReqMin - elapsedMin);
+  const nextSafeDoseTimeMs = latest.timestampMs + minReqMin * 60_000;
+  const nextSafeDoseTimeLabelFa = remainingMin > 0 ? formatHourMinute(nextSafeDoseTimeMs) : null;
+  const lastCaregiverFa = latest.caregiverFa?.trim() || null;
   const summary = `${latest.volumeMlText} در ساعت ${latest.givenAtLabelFa} (${formatDurationFa(elapsedMin)} پیش)`;
+
+  const prev = sortedDesc[1] ?? null;
+  const hasShortOverlap = prev !== null && latest.timestampMs - prev.timestampMs < minReqMin * 60_000;
+
+  let duplicateCaregiverWarningFa: string | null = null;
+  if (hasShortOverlap) {
+    const gapMin = Math.max(0, Math.round((latest.timestampMs - prev.timestampMs) / 60_000));
+    duplicateCaregiverWarningFa = `هشدار دوز تکراری بین مراقبان: دو نوبت ${medFamilyLabelFa} با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${minIntervalHours} ساعت) ثبت شده است؛ پیش از نوبت بعدی با پزشک یا داروساز هماهنگ کنید.`;
+  } else if (remainingMin > 0) {
+    const whoPart = lastCaregiverFa ? ` توسط «${lastCaregiverFa}»` : '';
+    duplicateCaregiverWarningFa = `محافظت دوز تکراری بین مراقبان: آخرین نوبت ${medFamilyLabelFa} در ساعت ${latest.givenAtLabelFa}${whoPart} داده شده است؛ زودترین نوبت مجاز بعدی ساعت ${nextSafeDoseTimeLabelFa} است.`;
+  }
 
   let severity: AlertSeverity = 'success';
   let msg = `حداقل فاصله ${minIntervalHours} ساعته سپری شده (${count} از ${maxDoses24h} نوبت در ۲۴ ساعت اخیر).`;
@@ -150,7 +171,7 @@ function evaluateAntipyreticInterval(
     msg = `هشدار سقف ۲۴ ساعته: ${count} نوبت در ۲۴ ساعت اخیر ثبت شده (سقف رایج ${maxDoses24h} نوبت). پیش از هر دوز جدید با پزشک یا داروساز مشورت کنید.`;
   } else if (remainingMin > 0) {
     severity = 'danger';
-    msg = `حداقل فاصله ${minIntervalHours} ساعته هنوز کامل نشده! ${formatDurationFa(remainingMin)} تا زمان ایمن بعدی باقی مانده تا از دوز تکراری جلوگیری شود.`;
+    msg = `حداقل فاصله ${minIntervalHours} ساعته هنوز کامل نشده! ${formatDurationFa(remainingMin)} تا ساعت ${nextSafeDoseTimeLabelFa} باقی مانده است.`;
   }
 
   return {
@@ -161,6 +182,10 @@ function evaluateAntipyreticInterval(
     dosesLast24h: count,
     minutesSinceLastDose: elapsedMin,
     minutesRemainingSafeInterval: remainingMin,
+    nextSafeDoseTimeMs,
+    nextSafeDoseTimeLabelFa,
+    lastCaregiverFa,
+    duplicateCaregiverWarningFa,
     lastDoseSummaryFa: summary,
     severity,
     statusMessageFa: msg,

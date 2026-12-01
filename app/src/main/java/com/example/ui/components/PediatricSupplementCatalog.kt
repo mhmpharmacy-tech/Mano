@@ -73,6 +73,8 @@ data class PediatricPharmacyProductVariant(
   val ageRangeFa: String,
   @DrawableRes val photoResId: Int = R.drawable.img_supp_vit_d3,
   val servingUnitFa: String = "در هر دوز استاندارد برچسب",
+  val elementalPerMlFa: String? = null,
+  val openedShelfLifeFa: String? = null,
   val ingredients: List<PediatricIngredientRow> = emptyList(),
   val highlightsFa: List<String> = emptyList(),
   val howToUseFa: String,
@@ -121,6 +123,93 @@ data class IranianCompareCategory(
   val variants: List<PediatricPharmacyProductVariant>,
 )
 
+enum class SupplementVariantAgeStatus {
+  SUITABLE,
+  CAUTION,
+  AVOID_UNDER_12M,
+}
+
+data class SupplementVariantAgeSuitability(
+  val status: SupplementVariantAgeStatus,
+  val badgeFa: String,
+)
+
+object SupplementAgeContext {
+  fun careBracketIdForMonths(ageMonths: Int?): String? =
+    when {
+      ageMonths == null || ageMonths < 0 -> null
+      ageMonths < 6 -> "0_6m"
+      ageMonths < 24 -> "6_24m"
+      else -> "2_6y"
+    }
+
+  fun careBracketLabelFa(bracketId: String): String =
+    when (bracketId) {
+      "0_6m" -> "۰ تا ۶ ماه"
+      "6_24m" -> "۶ تا ۲۴ ماه"
+      "2_6y" -> "۲ تا ۶ سال"
+      else -> "همه"
+    }
+
+  fun formatAgeLabelFa(ageMonths: Int?): String {
+    if (ageMonths == null || ageMonths < 0) return "نامشخص"
+    if (ageMonths < 12) return "${com.example.domain.util.PersianNormalizer.toPersianDigits(ageMonths.toString())} ماهگی"
+    val years = ageMonths / 12
+    val rem = ageMonths % 12
+    return if (rem == 0) {
+      "${com.example.domain.util.PersianNormalizer.toPersianDigits(years.toString())} سالگی"
+    } else {
+      "${com.example.domain.util.PersianNormalizer.toPersianDigits(years.toString())} سال و ${com.example.domain.util.PersianNormalizer.toPersianDigits(rem.toString())} ماه"
+    }
+  }
+
+  fun evaluateVariantSuitability(
+    variantId: String,
+    ageMonths: Int?,
+  ): SupplementVariantAgeSuitability? {
+    if (ageMonths == null || ageMonths < 0) return null
+    if ((variantId == "var_iron_feroglobin" || variantId == "var_zinc_sanostol") && ageMonths < 12) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.AVOID_UNDER_12M,
+        badgeFa =
+          if (variantId == "var_iron_feroglobin") {
+            "هشدار زیر ۱ سال: حاوی عسل — برای کودک زیر ۱۲ ماه مجاز نیست"
+          } else {
+            "هشدار سنی: ویژه بالای ۱ سال — برای زیر ۱۲ ماه مناسب نیست"
+          },
+      )
+    }
+    if (variantId.startsWith("var_iron_") && ageMonths < 6) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.CAUTION,
+        badgeFa = "زیر ۶ ماه: شروع آهن تنها با نظر پزشک (به‌ویژه نوزاد نارس)",
+      )
+    }
+    if (variantId == "var_omega3_syrup" && ageMonths < 24) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.CAUTION,
+        badgeFa = "زیر ۲ سال: مصرف شربت امگا-۳ تنها با نظر پزشک کودک",
+      )
+    }
+    if (variantId == "var_prob_kidilact_sachet" && ageMonths < 12) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.CAUTION,
+        badgeFa = "شیرخوار زیر ۱ سال: قطره پدی‌لاکت یا پروکید معمولاً ساده‌تر از ساشه است",
+      )
+    }
+    if (variantId == "var_zinc_syrup" && ageMonths < 6) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.CAUTION,
+        badgeFa = "زیر ۶ ماه: مصرف شربت زینک تنها با تجویز پزشک",
+      )
+    }
+    return SupplementVariantAgeSuitability(
+      status = SupplementVariantAgeStatus.SUITABLE,
+      badgeFa = "متناسب با محدوده سنی پرونده کودک (برچسب را چک کنید)",
+    )
+  }
+}
+
 object PediatricSupplementCatalog {
 
   val VITAMIN_AD_D3 =
@@ -139,6 +228,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۱۵ روزگی تا ۲ سال",
             photoResId = R.drawable.img_supp_vit_d3,
             servingUnitFa = "در هر ۱ میلی‌لیتر (حدود ۲۵ قطره استاندارد)",
+            elementalPerMlFa = "۴۰۰ IU D3 + ۱۵۰۰ IU A در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("ویتامین A (رتینیل پالمیتات)", "۱۵۰۰ واحد (IU)", "حمایت از بینایی، مخاط و ایمنی"),
@@ -161,6 +251,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۱۵ روزگی تا ۶ سال",
             photoResId = R.drawable.img_supp_vit_d3,
             servingUnitFa = "در هر دوز مرجع روی برچسب (۱ میلی‌لیتر یا ۱ قطره)",
+            elementalPerMlFa = "۴۰۰ IU D3 در ۱ mL یا ۱ قطره (برچسب چک شود)",
             ingredients =
               listOf(
                 PediatricIngredientRow("ویتامین D3 خالص (Cholecalciferol)", "۴۰۰ واحد (IU)", "بدون ویتامین A؛ مناسب شیرخشک غنی‌شده"),
@@ -194,6 +285,8 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۶ تا ۲۴ ماه (و زیر ۳ سال)",
             photoResId = R.drawable.img_prod_iron_liposomal,
             servingUnitFa = "در هر ۱ میلی‌لیتر (۱۰ قطره)",
+            elementalPerMlFa = "۷ mg آهن خالص در ۱ mL",
+            openedShelfLifeFa = "پس از ترکیب: تا ۳۰ روز در یخچال",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال سوکروزومیال (Sucrosomial Iron)", "۷ میلی‌گرم", "پوشش محافظ؛ جذب بالا بدون تماس مستقیم با دندان"),
@@ -216,6 +309,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۶ تا ۲۴ ماه (شربت: ۱ سال+)",
             photoResId = R.drawable.img_prod_iron_liposomal,
             servingUnitFa = "در هر ۱ میلی‌لیتر",
+            elementalPerMlFa = "۷ mg آهن خالص در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال لیپوزومال (فریک پیروفسفات)", "۷ میلی‌گرم", "جذب ملایم با حداقل تغییر رنگ دندان"),
@@ -237,6 +331,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۶ تا ۲۴ ماه",
             photoResId = R.drawable.img_prod_iron_liposomal,
             servingUnitFa = "در هر ۱ میلی‌لیتر",
+            elementalPerMlFa = "۱۵ mg آهن خالص در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال لیپوزومال", "۱۵ میلی‌گرم", "غلظت بالاتر نسبت به سیدرال/لیپوزوفر (۱۵ در برابر ۷ mg)"),
@@ -259,6 +354,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۶ تا ۲۴ ماه",
             photoResId = R.drawable.img_supp_iron,
             servingUnitFa = "در هر ۱ میلی‌لیتر",
+            elementalPerMlFa = "۷ mg آهن خالص در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال لیپوزومال", "۷ میلی‌گرم", "جذب ملایم بدون سیاهی دندان"),
@@ -279,6 +375,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۱ تا ۱۲ سال",
             photoResId = R.drawable.img_prod_iron_syrup,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
+            elementalPerMlFa = "۱٫۴ mg آهن + ۱ mg زینک در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال (سولفات/کمپلکس ملایم)", "۷ میلی‌گرم", "کمک به خون‌سازی و رفع خستگی"),
@@ -314,6 +411,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۱۵ روزگی تا ۲ سال",
             photoResId = R.drawable.img_supp_zinc_multi,
             servingUnitFa = "در هر ۱ میلی‌لیتر",
+            elementalPerMlFa = "۴۰۰ IU D3 + ۱۵۰۰ IU A در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("ویتامین A و ویتامین D3", "۱۵۰۰ IU A + ۴۰۰ IU D3", "تأمین کامل نیاز پایه روزانه نوزاد"),
@@ -336,6 +434,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۶ تا ۲۴ ماه",
             photoResId = R.drawable.img_supp_zinc_multi,
             servingUnitFa = "در هر ۱ میلی‌لیتر",
+            elementalPerMlFa = "۱۵ mg آهن + ۵ mg زینک + ۴۰۰ IU D3 در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال (فریک آمونیوم سیترات)", "۱۵ میلی‌گرم", "تأمین کامل آهن روزانه ۶ تا ۲۴ ماه"),
@@ -358,6 +457,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۱ تا ۶ سال به بالا",
             photoResId = R.drawable.img_prod_multi_syrup,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
+            elementalPerMlFa = "۲۰ IU D3 + ۲۴۰ IU A در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("ویتامین A و ویتامین D3", "۱۲۰۰ IU A + ۱۰۰ IU D3", "نسخه پایه؛ میزان D3 کمتر از ۴۰۰ IU است"),
@@ -380,6 +480,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۱ تا ۱۲ سال",
             photoResId = R.drawable.img_prod_multi_syrup,
             servingUnitFa = "در هر ۵ میلی‌لیتر (نصف پیمانه ۱۰ میلی‌لیتری برچسب)",
+            elementalPerMlFa = "۱٫۸ mg آهن + ۰٫۷۵ mg زینک در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("آهن المنتال", "۹ میلی‌گرم", "معادل ۱۸ mg در ۱۰ mL؛ توجه به واحد پیمانه!"),
@@ -403,6 +504,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۶ ماه تا ۱۲ سال",
             photoResId = R.drawable.img_prod_multi_syrup,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
+            elementalPerMlFa = "۱ mg زینک خالص در ۱ mL",
             ingredients =
               listOf(
                 PediatricIngredientRow("زینک المنتال (سولفات یا گلوکونات روی)", "۵ میلی‌گرم", "دوز استاندارد کودکان؛ پروتکل WHO اسهال حاد فقط با نظر پزشک"),
@@ -435,6 +537,8 @@ object PediatricSupplementCatalog {
             ageRangeFa = "نوزادی تا ۲ سال",
             photoResId = R.drawable.img_prod_probiotic_drop,
             servingUnitFa = "در هر ۱ میلی‌لیتر (و دوز روزانه ۵ تا ۱۵ قطره)",
+            elementalPerMlFa = "۱۰⁹ CFU در ۱ mL (۳ سویه + FOS)",
+            openedShelfLifeFa = "پس از باز شدن: تا ۲ ماه در یخچال",
             ingredients =
               listOf(
                 PediatricIngredientRow("سویه‌های زنده (L. reuteri + L. rhamnosus + B. infantis)", "حداقل ۱۰⁹ CFU در ۱ mL", "۳ سویه اختصاصی گوارش و کولیک شیرخوار"),
@@ -457,6 +561,8 @@ object PediatricSupplementCatalog {
             ageRangeFa = "از بدو تولد تا ۲ سال",
             photoResId = R.drawable.img_prod_probiotic_drop,
             servingUnitFa = "در هر دوز روزانه (۵ تا ۱۰ قطره)",
+            elementalPerMlFa = "۱۰⁹ CFU در دوز ۵ قطره",
+            openedShelfLifeFa = "پس از باز شدن: ۱ تا ۲ ماه زیر ۲۵°C (برچسب چک شود)",
             ingredients =
               listOf(
                 PediatricIngredientRow("لاکتوباسیلوس روتری (Lactobacillus reuteri)", "حداقل ۱۰⁹ CFU", "سویه شناخته‌شده برای آرامش کولیک و گوارش نوزاد"),
@@ -478,6 +584,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "کودکان ۲ سال+ (یا طبق نظر پزشک)",
             photoResId = R.drawable.img_prod_probiotic_sachet,
             servingUnitFa = "در هر ۱ ساشه (۱ گرم پودر)",
+            elementalPerMlFa = "۱۰⁹ CFU در ۱ ساشه تک‌دوز",
             ingredients =
               listOf(
                 PediatricIngredientRow("بیفیدوباکتریوم لاکتیس (Bifidobacterium lactis)", "حداقل ۱۰⁹ CFU", "حمایت از فلور روده در اسهال، نفخ و دوره آنتی‌بیوتیک"),
@@ -498,6 +605,7 @@ object PediatricSupplementCatalog {
             ageRangeFa = "کودکان ۲ تا ۱۰ سال",
             photoResId = R.drawable.img_prod_probiotic_sachet,
             servingUnitFa = "در هر ۱ ساشه (۱ گرم پودر)",
+            elementalPerMlFa = "۱۰⁹ CFU (۱۰ سویه + FOS) در ۱ ساشه",
             ingredients =
               listOf(
                 PediatricIngredientRow("۱۰ سویه پروبیوتیک (لاکتوباسیلوس، بیفیدوباکتریوم و استرپتوکوکوس)", "حداقل ۱۰⁹ CFU", "پوشش گسترده اسهال حاد، یبوست و تقویت ایمنی گوارشی"),
@@ -530,6 +638,8 @@ object PediatricSupplementCatalog {
             ageRangeFa = "۲ تا ۶ سال به بالا",
             photoResId = R.drawable.img_supp_omega3,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه مرجع)",
+            elementalPerMlFa = "۲۰–۳۰ mg DHA در ۱ mL",
+            openedShelfLifeFa = "پس از باز شدن: نگهداری در یخچال تا حدود ۴۵–۶۰ روز",
             ingredients =
               listOf(
                 PediatricIngredientRow("DHA (دوکوزاهگزانوئیک اسید)", "حدود ۱۰۰ تا ۱۵۰ میلی‌گرم", "اسید چرب کلیدی رشد مغز و شبکیه چشم"),
@@ -578,6 +688,24 @@ object PediatricSupplementCatalog {
 
   fun findCompareCategoryForVariant(variantId: String): IranianCompareCategory? =
     allCompareCategories().firstOrNull { cat -> cat.variants.any { it.id == variantId } }
+
+  fun detectConcentrationMismatchFa(
+    left: PediatricPharmacyProductVariant,
+    right: PediatricPharmacyProductVariant,
+  ): String? {
+    if (left.id == right.id) return null
+    val leftUnit = left.servingUnitFa.trim()
+    val rightUnit = right.servingUnitFa.trim()
+    val leftStrength = left.elementalPerMlFa?.trim()
+    val rightStrength = right.elementalPerMlFa?.trim()
+    if (!leftStrength.isNullOrBlank() && !rightStrength.isNullOrBlank() && leftStrength != rightStrength) {
+      return "تفاوت غلظت مؤثر: ${left.nameFa.substringBefore(" (")} ($leftStrength) در برابر ${right.nameFa.substringBefore(" (")} ($rightStrength) — حجم میلی‌لیتر یا تعداد قطره را یکسان نگیرید."
+    }
+    if (leftUnit != rightUnit) {
+      return "تفاوت واحد پیمانه: «$leftUnit» در برابر «$rightUnit» — هنگام جابه‌جایی برند، معیار پیمانه را با برچسب تطبیق دهید."
+    }
+    return null
+  }
 }
 
 /**
@@ -645,6 +773,7 @@ fun PediatricPharmacyProductVariantsCard(
   accentColor: Color,
   testTagValue: String,
   onCompareVariant: ((PediatricPharmacyProductVariant) -> Unit)? = null,
+  childAgeMonths: Int? = null,
   modifier: Modifier = Modifier,
 ) {
   if (usageGuide.variants.isEmpty()) return
@@ -729,38 +858,96 @@ fun PediatricPharmacyProductVariantsCard(
                   color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
-                  text = variant.brandMakerFa,
+                  text = "${variant.brandMakerFa} • ${variant.dosageFormFa} • ${variant.ageRangeFa}",
                   style = MaterialTheme.typography.labelSmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                FlowRow(
-                  horizontalArrangement = Arrangement.spacedBy(5.dp),
-                  verticalArrangement = Arrangement.spacedBy(4.dp),
+                if (!variant.elementalPerMlFa.isNullOrBlank() || !variant.openedShelfLifeFa.isNullOrBlank()) {
+                  FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                  ) {
+                    if (!variant.elementalPerMlFa.isNullOrBlank()) {
+                      Surface(
+                        color = ManoTheme.colors.cyan.container,
+                        shape = RoundedCornerShape(8.dp),
+                      ) {
+                        Text(
+                          text = "مؤثره در واحد پایه: ${variant.elementalPerMlFa}",
+                          style = MaterialTheme.typography.labelSmall,
+                          fontWeight = FontWeight.ExtraBold,
+                          color = ManoTheme.colors.cyan.accentInk,
+                          modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                        )
+                      }
+                    }
+                    if (!variant.openedShelfLifeFa.isNullOrBlank()) {
+                      Surface(
+                        color = ManoTheme.colors.gold.container,
+                        shape = RoundedCornerShape(8.dp),
+                        border = BorderStroke(0.8.dp, ManoTheme.colors.gold.border),
+                        modifier = Modifier.testTag("variant_shelf_life_${variant.id}"),
+                      ) {
+                        Text(
+                          text = variant.openedShelfLifeFa,
+                          style = MaterialTheme.typography.labelSmall,
+                          fontWeight = FontWeight.Bold,
+                          color = ManoTheme.colors.gold.accentInk,
+                          modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                        )
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            val ageSuitability = SupplementAgeContext.evaluateVariantSuitability(variant.id, childAgeMonths)
+            if (ageSuitability != null) {
+              val (bgColor, borderColor, textColor) =
+                when (ageSuitability.status) {
+                  SupplementVariantAgeStatus.AVOID_UNDER_12M ->
+                    Triple(
+                      ManoTheme.colors.coral.container,
+                      ManoTheme.colors.coral.border,
+                      ManoTheme.colors.coral.accentInk,
+                    )
+                  SupplementVariantAgeStatus.CAUTION ->
+                    Triple(
+                      ManoTheme.colors.gold.container,
+                      ManoTheme.colors.gold.border,
+                      ManoTheme.colors.gold.accentInk,
+                    )
+                  SupplementVariantAgeStatus.SUITABLE ->
+                    Triple(
+                      ManoTheme.colors.sage.container,
+                      ManoTheme.colors.sage.border,
+                      ManoTheme.colors.sage.accentInk,
+                    )
+                }
+              Surface(
+                color = bgColor,
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, borderColor),
+                modifier = Modifier.fillMaxWidth().testTag("variant_age_badge_${variant.id}"),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                  horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  verticalAlignment = Alignment.CenterVertically,
                 ) {
-                  Surface(
-                    color = accentColor.copy(alpha = 0.14f),
-                    shape = RoundedCornerShape(8.dp),
-                  ) {
-                    Text(
-                      text = variant.dosageFormFa,
-                      style = MaterialTheme.typography.labelSmall,
-                      fontWeight = FontWeight.Bold,
-                      color = accentColor,
-                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                    )
-                  }
-                  Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(8.dp),
-                  ) {
-                    Text(
-                      text = variant.ageRangeFa,
-                      style = MaterialTheme.typography.labelSmall,
-                      fontWeight = FontWeight.Medium,
-                      color = MaterialTheme.colorScheme.onSecondaryContainer,
-                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                    )
-                  }
+                  Icon(
+                    imageVector = Icons.Rounded.WarningAmber,
+                    contentDescription = null,
+                    tint = textColor,
+                    modifier = Modifier.size(14.dp),
+                  )
+                  Text(
+                    text = ageSuitability.badgeFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = textColor,
+                  )
                 }
               }
             }
@@ -773,9 +960,8 @@ fun PediatricPharmacyProductVariantsCard(
               ) {
                 variant.highlightsFa.forEach { badge ->
                   Surface(
-                    color = ManoTheme.colors.sage.container,
+                    color = ManoTheme.colors.sage.container.copy(alpha = 0.72f),
                     shape = RoundedCornerShape(8.dp),
-                    border = BorderStroke(0.8.dp, ManoTheme.colors.sage.border),
                   ) {
                     Text(
                       text = badge,
@@ -794,7 +980,7 @@ fun PediatricPharmacyProductVariantsCard(
               Surface(
                 color = manoCardSurface(),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, accentColor.copy(alpha = 0.25f)),
+                border = BorderStroke(1.dp, manoBorderColor()),
                 modifier = Modifier.fillMaxWidth().testTag("variant_ingredients_${variant.id}"),
               ) {
                 Column(modifier = Modifier.fillMaxWidth()) {

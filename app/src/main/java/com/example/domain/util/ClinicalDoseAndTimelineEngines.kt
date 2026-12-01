@@ -359,8 +359,22 @@ data class TimelineDosePoint(
   val volumeMlText: String,
   val timestampMs: Long = System.currentTimeMillis(),
   val givenAtLabelFa: String = "",
+  val caregiverFa: String = "",
   val noteFa: String = "",
   val isSyncedCloud: Boolean = false,
+)
+
+data class AntipyreticCooldownStatus(
+  val medFamilyLabelFa: String,
+  val medicationKey: String,
+  val minIntervalHours: Int,
+  val maxDoses24h: Int,
+  val dosesLast24h: Int,
+  val minutesRemaining: Int,
+  val nextSafeDoseTimeLabelFa: String?,
+  val lastCaregiverFa: String?,
+  val duplicateCaregiverWarningFa: String?,
+  val statusMessageFa: String,
 )
 
 data class FeverDoseTimelineSnapshot(
@@ -502,5 +516,116 @@ object FeverDoseTimelineEngine {
       )
       else -> null
     }
+  }
+
+  private fun formatDurationFa(totalMinutes: Int): String {
+    val clean = totalMinutes.coerceAtLeast(0)
+    val h = clean / 60
+    val m = clean % 60
+    return when {
+      h == 0 -> "${PersianNormalizer.toPersianDigits(m.toString())} دقیقه"
+      m == 0 -> "${PersianNormalizer.toPersianDigits(h.toString())} ساعت"
+      else -> "${PersianNormalizer.toPersianDigits(h.toString())} ساعت و ${PersianNormalizer.toPersianDigits(m.toString())} دقیقه"
+    }
+  }
+
+  private fun extractCaregiver(dose: TimelineDosePoint): String? {
+    val direct = dose.caregiverFa.trim()
+    if (direct.isNotEmpty()) return direct
+    val note = dose.noteFa.trim()
+    if (note.startsWith("مراقب:")) {
+      return note.removePrefix("مراقب:").substringBefore("•").trim().ifEmpty { null }
+    }
+    return note.takeIf { it == "مادر" || it == "پدر" || it == "همراه" || it == "پرستار" }
+  }
+
+  private fun evaluateFamilyCooldown(
+    medFamilyLabelFa: String,
+    medicationKey: String,
+    doses24h: List<TimelineDosePoint>,
+    minIntervalHours: Int,
+    maxDoses24h: Int,
+    nowMs: Long,
+  ): AntipyreticCooldownStatus {
+    val sortedDesc = doses24h.sortedByDescending { it.timestampMs }
+    val latest = sortedDesc.firstOrNull()
+      ?: return AntipyreticCooldownStatus(
+        medFamilyLabelFa = medFamilyLabelFa,
+        medicationKey = medicationKey,
+        minIntervalHours = minIntervalHours,
+        maxDoses24h = maxDoses24h,
+        dosesLast24h = 0,
+        minutesRemaining = 0,
+        nextSafeDoseTimeLabelFa = null,
+        lastCaregiverFa = null,
+        duplicateCaregiverWarningFa = null,
+        statusMessageFa = "در ۲۴ ساعت اخیر نوبتی ثبت نشده (حداقل فاصله ایمن: هر ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت).",
+      )
+
+    val elapsedMin = ((nowMs - latest.timestampMs) / 60_000L).toInt().coerceAtLeast(0)
+    val minReqMin = minIntervalHours * 60
+    val remainingMin = (minReqMin - elapsedMin).coerceAtLeast(0)
+    val nextSafeDoseTimeMs = latest.timestampMs + minReqMin * 60_000L
+    val nextSafeLabelFa = if (remainingMin > 0) formatHourMinute(nextSafeDoseTimeMs) else null
+    val lastCaregiver = extractCaregiver(latest)
+
+    val prev = sortedDesc.getOrNull(1)
+    val hasShortOverlap = prev != null && (latest.timestampMs - prev.timestampMs) < minReqMin * 60_000L
+    val duplicateWarning =
+      when {
+        hasShortOverlap -> {
+          val gapMin = (((latest.timestampMs - prev!!.timestampMs) / 60_000L).toInt()).coerceAtLeast(0)
+          "هشدار دوز تکراری بین مراقبان: دو نوبت $medFamilyLabelFa با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت) ثبت شده است."
+        }
+        remainingMin > 0 -> {
+          val whoPart = if (lastCaregiver != null) " توسط «$lastCaregiver»" else ""
+          val shownTime = latest.givenAtLabelFa.ifBlank { formatHourMinute(latest.timestampMs) }
+          "محافظت دوز تکراری بین مراقبان: آخرین نوبت $medFamilyLabelFa در ساعت $shownTime$whoPart ثبت شده؛ زودترین نوبت مجاز بعدی ساعت $nextSafeLabelFa است."
+        }
+        else -> null
+      }
+
+    val statusMsg =
+      when {
+        doses24h.size >= maxDoses24h ->
+          "سقف ۲۴ ساعته (${PersianNormalizer.toPersianDigits(doses24h.size.toString())} از ${PersianNormalizer.toPersianDigits(maxDoses24h.toString())}) پر شده است؛ پیش از دوز جدید با پزشک مشورت کنید."
+        remainingMin > 0 ->
+          "${formatDurationFa(remainingMin)} تا ساعت $nextSafeLabelFa باقی مانده است."
+        else ->
+          "فاصله ایمن ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعته کامل شده (${PersianNormalizer.toPersianDigits(doses24h.size.toString())} از ${PersianNormalizer.toPersianDigits(maxDoses24h.toString())} نوبت)."
+      }
+
+    return AntipyreticCooldownStatus(
+      medFamilyLabelFa = medFamilyLabelFa,
+      medicationKey = medicationKey,
+      minIntervalHours = minIntervalHours,
+      maxDoses24h = maxDoses24h,
+      dosesLast24h = doses24h.size,
+      minutesRemaining = remainingMin,
+      nextSafeDoseTimeLabelFa = nextSafeLabelFa,
+      lastCaregiverFa = lastCaregiver,
+      duplicateCaregiverWarningFa = duplicateWarning,
+      statusMessageFa = statusMsg,
+    )
+  }
+
+  fun evaluateCooldownStatuses(
+    snapshot: FeverDoseTimelineSnapshot,
+    nowMs: Long = System.currentTimeMillis(),
+  ): List<AntipyreticCooldownStatus> {
+    val cutoff24h = nowMs - 24L * 3600L * 1000L
+    val doses24 = snapshot.dosePoints.filter { it.timestampMs in cutoff24h..(nowMs + 60_000L) }
+    val acetDoses = doses24.filter {
+      val n = PersianNormalizer.normalize("${it.medicationSlug} ${it.medicationNameFa} ${it.dosageFormFa}")
+      n.contains("acetaminophen") || n.contains("paracetamol") || n.contains("استامینوفن") || n.contains("otc-cough-cold")
+    }
+    val ibuDoses = doses24.filter {
+      val n = PersianNormalizer.normalize("${it.medicationSlug} ${it.medicationNameFa} ${it.dosageFormFa}")
+      n.contains("ibuprofen") || n.contains("ایبوپروفن") || n.contains("بروفن")
+    }
+    return listOf(
+      evaluateFamilyCooldown("خانواده استامینوفن", "acetaminophen", acetDoses, 4, 5, nowMs),
+      evaluateFamilyCooldown("خانواده ایبوپروفن", "ibuprofen", ibuDoses, 6, 4, nowMs),
+    )
   }
 }

@@ -7,6 +7,7 @@ import {
   Verified,
 } from 'lucide-react';
 import {
+  detectConcentrationMismatchFa,
   IRANIAN_COMPARE_CATEGORIES,
   type IranianPharmacyProductVariant,
 } from '../data/iranianPediatricCatalog.ts';
@@ -59,6 +60,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
     activeCategory.variants.find((v) => v.id === rightId && v.id !== leftVariant.id) ??
     activeCategory.variants.find((v) => v.id !== leftVariant.id) ??
     leftVariant;
+  const concentrationMismatchFa = detectConcentrationMismatchFa(leftVariant, rightVariant);
 
   const handleCategoryChange = (catId: string) => {
     setActiveCategoryId(catId);
@@ -73,7 +75,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
     <section
       id="mano-iranian-brand-comparator"
       data-testid="iranian-brand-comparator"
-      className="space-y-4 rounded-[20px] border border-[#0F5C58]/25 bg-white p-5 shadow-xs dark:border-[#66DFD1]/25 dark:bg-[#122226]"
+      className="space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">

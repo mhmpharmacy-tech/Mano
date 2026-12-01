@@ -25,9 +25,9 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
 
-export const FaqScreen: React.FC = () => {
+export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = '' }) => {
   const { childProfile, navigate } = useMano();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>('همه');
   const [selectedAgeBand, setSelectedAgeBand] = useState<AgeBandId | 'ALL'>('ALL');
   const [expandedId, setExpandedId] = useState<string | null>(ALL_FAQS[0]?.id ?? null);
@@ -273,7 +273,7 @@ export const FaqScreen: React.FC = () => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="جست‌وجو در ۳۴ پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل..."
+              placeholder={`جست‌وجو در ${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل...`}
               className="min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] pr-9 pl-3 text-sm text-[#122B2A] focus:border-[#0F5C58] focus:outline-none dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
             />
           </div>

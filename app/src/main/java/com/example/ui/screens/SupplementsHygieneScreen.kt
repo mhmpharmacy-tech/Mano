@@ -70,6 +70,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.domain.model.ChildProfileDemo
+import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ClinicalBulletList
@@ -77,12 +79,16 @@ import com.example.ui.components.FlowchartDownConnector
 import com.example.ui.components.ManoCompactScreenHeader
 import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
+import com.example.BuildConfig
+import com.example.ui.components.CatalogIntakeReviewCard
 import com.example.ui.components.IranianBrandComparatorCard
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
 import com.example.ui.components.PediatricSupplementTimingCard
+import com.example.ui.components.VerifiedInfantFormulaGuideCard
 import com.example.ui.components.SeverityAlert
+import com.example.ui.components.SupplementAgeContext
 import com.example.ui.components.TopicAccentRole
 import com.example.ui.components.resolveAccentColor
 import com.example.ui.theme.ManoTheme
@@ -472,6 +478,8 @@ fun SupplementsHygieneScreen(
   onNavigateAskPharmacist: (categoryId: String) -> Unit,
   onNavigateSkinCare: () -> Unit,
   onNavigateNutrition: () -> Unit,
+  childProfile: ChildProfileDemo? = null,
+  childBirthDateEpochMs: Long? = null,
 ) {
   val spacing = ManoTheme.spacing
   var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -484,6 +492,14 @@ fun SupplementsHygieneScreen(
   var compareLeftVariantId by rememberSaveable { mutableStateOf<String?>(null) }
   val listState = rememberLazyListState()
   val coroutineScope = rememberCoroutineScope()
+
+  val effectiveChildAgeMonths = remember(childProfile, childBirthDateEpochMs) {
+    LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, childBirthDateEpochMs)
+  }
+  val recommendedChildBracketId = remember(effectiveChildAgeMonths) {
+    SupplementAgeContext.careBracketIdForMonths(effectiveChildAgeMonths)
+  }
+  val childDisplayName = childProfile?.aliasFa?.takeIf { it.isNotBlank() } ?: "کودک"
 
   val activeTab = CareGuideTab.entries[selectedTabIndex.coerceIn(0, CareGuideTab.entries.lastIndex)]
   val activeAgeFilter = CareAgeFilter.entries.firstOrNull { it.id == selectedAgeFilterId } ?: CareAgeFilter.ALL
@@ -645,7 +661,7 @@ fun SupplementsHygieneScreen(
                 border = BorderStroke(1.dp, if (selected) MaterialTheme.colorScheme.primary else manoBorderColor()),
                 modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("age_filter_${age.id}"),
               ) {
-                Box(
+                  Box(
                   contentAlignment = Alignment.Center,
                   modifier = Modifier.padding(horizontal = 4.dp, vertical = 7.dp),
                 ) {
@@ -661,13 +677,65 @@ fun SupplementsHygieneScreen(
               }
             }
           }
+
+          if (recommendedChildBracketId != null) {
+            val isChildMatched = selectedAgeFilterId == recommendedChildBracketId
+            Surface(
+              color = ManoTheme.colors.cyan.container,
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(1.dp, ManoTheme.colors.cyan.border),
+              modifier = Modifier.fillMaxWidth().testTag("supplements_child_age_banner"),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                  Text(
+                    text = "پرونده فعال: $childDisplayName · ${SupplementAgeContext.formatAgeLabelFa(effectiveChildAgeMonths)}",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = ManoTheme.colors.cyan.accentInk,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                  val wt = childProfile?.weightKgText?.takeIf { it.isNotBlank() }
+                  if (wt != null) {
+                    Text(
+                      text = "وزن ثبت‌شده: ${PersianNormalizer.toPersianDigits(wt)} کیلوگرم",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                  }
+                }
+                Spacer(Modifier.width(8.dp))
+                FilterChip(
+                  selected = isChildMatched,
+                  onClick = {
+                    selectedAgeFilterId = if (isChildMatched) CareAgeFilter.ALL.id else recommendedChildBracketId
+                  },
+                  label = {
+                    Text(
+                      text =
+                        if (isChildMatched) "نمایش همه سنین"
+                        else "متناسب با سن (${SupplementAgeContext.careBracketLabelFa(recommendedChildBracketId)})",
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.Bold,
+                    )
+                  },
+                  modifier = Modifier.minimumInteractiveComponentSize().testTag("supplements_match_child_age_btn"),
+                )
+              }
+            }
+          }
         }
       }
 
-      // 4. Visual Flowchart Connector
+      // 4. Visual Flowchart Connector (Step 2 of 3)
       item {
         FlowchartDownConnector(
-          labelFa = "یک آیکون را برای راهنمای مرحله‌به‌مرحله لمس کنید",
+          labelFa = "گام ۲ از ۳: یک آیکون را برای راهنمای ۴بخشی و فرم‌های ایرانی لمس کنید",
           accentColor = MaterialTheme.colorScheme.primary,
         )
       }
@@ -752,13 +820,37 @@ fun SupplementsHygieneScreen(
         )
       }
 
-      // 5C. Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
+      // 5C. Step 3: Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
       item(key = "iranian_brand_comparator") {
-        IranianBrandComparatorCard(
-          preferredCategoryId = compareCategoryId,
-          preferredLeftVariantId = compareLeftVariantId,
-          showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = "گام ۳ از ۳ · مقایسه کنارهم برندهای ایرانی",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+          )
+          IranianBrandComparatorCard(
+            preferredCategoryId = compareCategoryId,
+            preferredLeftVariantId = compareLeftVariantId,
+            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+          )
+        }
+      }
+
+      item(key = "verified_formula_guide") {
+        VerifiedInfantFormulaGuideCard(
+          childAgeMonths = effectiveChildAgeMonths,
+          childAliasFa = childDisplayName,
         )
+      }
+
+      if (BuildConfig.CARE_REVIEW_BUILD) {
+        item(key = "catalog_intake_review") {
+          CatalogIntakeReviewCard(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+          )
+        }
       }
 
       // 6. Compact Bottom 2-Button Quick Strip (Skin & Nutrition)
@@ -850,14 +942,20 @@ fun SupplementsHygieneScreen(
           usageGuide = usageGuide,
           accentColor = accent,
           testTagValue = "supplement_guide_sheet_variants_card",
+          childAgeMonths = effectiveChildAgeMonths,
           onCompareVariant = { variant ->
             val cmpCat = PediatricSupplementCatalog.findCompareCategoryForVariant(variant.id)
             if (cmpCat != null) {
               compareCategoryId = cmpCat.id
               compareLeftVariantId = variant.id
               selectedGuide = null
+              val targetIndex =
+                listState.layoutInfo.visibleItemsInfo
+                  .firstOrNull { it.key == "iranian_brand_comparator" }
+                  ?.index
+                  ?: 6
               coroutineScope.launch {
-                listState.animateScrollToItem(index = 6)
+                listState.animateScrollToItem(index = targetIndex)
               }
             }
           },

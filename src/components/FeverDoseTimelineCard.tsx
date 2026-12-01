@@ -15,6 +15,7 @@ import {
 } from '../domain/timelineEntryInput.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
+import { PharmacyClinicSummaryCard } from './PharmacyClinicSummaryCard.tsx';
 
 interface FeverDoseTimelineCardProps {
   compact?: boolean;
@@ -49,6 +50,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const [doseMl, setDoseMl] = useState('');
   const [doseUnit, setDoseUnit] = useState('');
   const [doseTime, setDoseTime] = useState('');
+  const [doseCaregiver, setDoseCaregiver] = useState('');
   const [doseNote, setDoseNote] = useState('');
   const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
 
@@ -65,7 +67,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   };
   const openDoseForm = () => {
     setEntryNowMs(Date.now());
-    setDoseMedSlug(''); setDoseForm(''); setDoseMl(''); setDoseUnit(''); setDoseTime(''); setDoseNote('');
+    setDoseMedSlug(''); setDoseForm(''); setDoseMl(''); setDoseUnit(''); setDoseTime(''); setDoseCaregiver(''); setDoseNote('');
     setDoseError(null);
     setDoseModalOpen(true);
   };
@@ -103,9 +105,11 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       medicationNameFa: doseMedSlug === 'acetaminophen' ? 'استامینوفن کودکان' : 'ایبوپروفن کودکان',
       dosageFormFa: doseForm.trim(),
       volumeMlText: validated.amountText,
+      caregiverFa: doseCaregiver.trim(),
       noteFa: doseNote,
     });
     setDoseModalOpen(false);
+    setDoseCaregiver('');
     setDoseNote('');
   };
 
@@ -133,7 +137,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className={compact ? "min-w-0 px-2 py-4 sm:px-5" : "rounded-[20px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] dark:border-[#264148] dark:bg-[#122226]"}
+      className="min-w-0 rounded-[22px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"
     >
       <div className="space-y-3">
         <div>
@@ -213,10 +217,39 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 </span>
                 <span className="truncate text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
               </div>
+
+              {st.nextSafeDoseTimeLabelFa ? (
+                <div
+                  data-testid={`next-safe-dose-${st.medicationKey}`}
+                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[#F2C9BE] bg-white/85 px-2.5 py-1.5 text-[11px] font-extrabold text-[#B84231] dark:border-[#6B3934] dark:bg-[#122226] dark:text-[#F49586]"
+                >
+                  <span>زودترین نوبت مجاز بعدی:</span>
+                  <span className="tabular-nums">ساعت {toPersianDigits(st.nextSafeDoseTimeLabelFa)}</span>
+                </div>
+              ) : st.dosesLast24h > 0 ? (
+                <div
+                  data-testid={`next-safe-dose-${st.medicationKey}`}
+                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[#C4E0C7] bg-white/75 px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:border-[#2B5C41] dark:bg-[#122226] dark:text-[#7ED4A3]"
+                >
+                  <span>فاصله ایمن {toPersianDigits(st.minIntervalHours)} ساعته کامل شده</span>
+                  <span>مجاز در صورت نیاز</span>
+                </div>
+              ) : null}
             </div>
           );
         })}
       </div>
+
+      {(acetStatus.duplicateCaregiverWarningFa || ibuStatus.duplicateCaregiverWarningFa) ? (
+        <div
+          data-testid="duplicate-caregiver-guard"
+          role="status"
+          className="mt-3 space-y-1 rounded-[14px] border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs font-bold leading-5 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]"
+        >
+          {acetStatus.duplicateCaregiverWarningFa ? <p>{acetStatus.duplicateCaregiverWarningFa}</p> : null}
+          {ibuStatus.duplicateCaregiverWarningFa ? <p>{ibuStatus.duplicateCaregiverWarningFa}</p> : null}
+        </div>
+      ) : null}
 
       {/* Chronological Event Feed */}
       <div className="mt-4">
@@ -269,6 +302,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                           <span className="tabular-nums">{ev.dose.givenAtLabelFa}</span>
                           <span>·</span>
                           <span>{ev.dose.dosageFormFa}</span>
+                          {ev.dose.caregiverFa ? <span>· توسط {ev.dose.caregiverFa}</span> : null}
                           {ev.dose.noteFa ? <span>· {ev.dose.noteFa}</span> : null}
                         </div>
                       </>
@@ -291,6 +325,12 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           </ul>
         )}
       </div>
+
+      {!compact ? (
+        <div className="mt-4">
+          <PharmacyClinicSummaryCard />
+        </div>
+      ) : null}
 
       {/* Add Temp Modal */}
       {tempModalOpen ? (
@@ -520,6 +560,18 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
+              <label htmlFor="timeline-dose-caregiver-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">ثبت‌کننده / مراقب (برای جلوگیری از دوز تکراری)</label>
+              <input
+                id="timeline-dose-caregiver-input"
+                type="text"
+                value={doseCaregiver}
+                onChange={(e) => setDoseCaregiver(e.target.value)}
+                placeholder="مثلاً مادر، پدر یا پرستار"
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
               <label htmlFor="timeline-dose-note-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">یادداشت (اختیاری)</label>
               <input
                 id="timeline-dose-note-input"
@@ -530,6 +582,15 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 className={fieldClass}
               />
             </div>
+
+            {((doseMedSlug === 'acetaminophen' && acetStatus.duplicateCaregiverWarningFa) ||
+              (doseMedSlug === 'ibuprofen' && ibuStatus.duplicateCaregiverWarningFa)) ? (
+              <div className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs font-bold leading-5 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
+                {doseMedSlug === 'acetaminophen'
+                  ? acetStatus.duplicateCaregiverWarningFa
+                  : ibuStatus.duplicateCaregiverWarningFa}
+              </div>
+            ) : null}
 
             <button
               type="submit"

@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
-  ArrowRight,
   Calculator,
   Loader2,
   PhoneCall,
@@ -27,6 +26,8 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { VisitDraftStudioPanel } from '../components/VisitDraftStudioPanel.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 
 export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ initialFlowId }) => {
   const { childProfile, vaccineBirthDateEpochMs, navigate } = useMano();
@@ -44,6 +45,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
   const [policyError, setPolicyError] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [emergencyOpen, setEmergencyOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -169,24 +171,26 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
 
   return (
     <div className="space-y-6" data-testid="symptom-navigator-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#F2C9BE]/70 bg-gradient-to-l from-[#FCECE7]/75 via-white to-white p-4 dark:border-[#6B3934] dark:from-[#3A201E]/60 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            راهنمای بررسی علائم و نشانه‌های خطر کودک
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            غربالگری علائم فوری پیش از هر توصیه مراقبت خانگی · ابزار تشخیصی نیست
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>بازگشت به خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        accentTone="coral"
+        eyebrowFa="غربالگری و هشدارهای خطر"
+        titleFa="راهنمای بررسی علائم و نشانه‌های خطر کودک"
+        descriptionFa="غربالگری علائم فوری پیش از هر توصیه مراقبت خانگی · ابزار تشخیصی نیست"
+        onBackHome={() => navigate({ name: 'home' })}
+        backLabelFa="بازگشت به خانه"
+        actions={
+          <button
+            type="button"
+            onClick={() => setEmergencyOpen(true)}
+            data-testid="symptom-emergency-guide-btn"
+            aria-haspopup="dialog"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[#B84231] px-3.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#9E3526]"
+          >
+            <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>راهنمای فوری بحران و ۱۱۵</span>
+          </button>
+        }
+      />
 
       {/* Step 1: Choose Symptom Flow */}
       {profileAgeBlocked ? (
@@ -569,6 +573,8 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           <SourceBadge sourceIds={flow.sourceIds} reviewStatus={flow.reviewStatus} />
         </div>
       </section>
+
+      <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
     </div>
   );
 };

@@ -233,7 +233,8 @@ class ManoRestrictedAiGateway(
   ): AiGatewayResponse<SyrupLabelAiJson> {
     val modelId = request.modelId.trim()
     if (request.jpegBytes == null || request.jpegBytes.isEmpty()) {
-      val fallback = AiOfflineFallbacks.syrupOcrFallback("تصویر برچسب ارسال نشد؛ مقادیر را به‌صورت دستی ثبت و بررسی کنید.")
+      val missingNotice = "تصویر برچسب ارسال نشد؛ مقادیر را به‌صورت دستی ثبت و بررسی کنید."
+      val fallback = AiOfflineFallbacks.syrupOcrFallback(missingNotice)
       recordAudit(
         responsibility = AiResponsibility.EXTRACT_MEDICATION_LABEL,
         modelId = modelId,
@@ -250,6 +251,7 @@ class ManoRestrictedAiGateway(
         usedFallback = true,
         modelId = modelId,
         rejectionReasonCode = "MISSING_IMAGE_BYTES",
+        userNoticeFa = missingNotice,
       )
     }
 
