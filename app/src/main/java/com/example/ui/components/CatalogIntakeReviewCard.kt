@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -34,6 +36,66 @@ import org.json.JSONObject
 
 internal data class IntakeProduct(val id: String, val nameFa: String)
 internal data class IntakeCategory(val id: String, val titleFa: String, val products: List<IntakeProduct>)
+
+internal enum class IntakeFormulaSubFilter(val id: String, val labelFa: String) {
+  ALL("all", "همه شیرخشک‌ها"),
+  STAGE_1_0_6M("stage_1", "پایه ۱ (۰ تا ۶ ماه)"),
+  STAGE_2_6_12M("stage_2", "پایه ۲ (۶ تا ۱۲ ماه)"),
+  STAGE_3_12M_PLUS("stage_3", "پایه ۳ (بالای ۱ سال)"),
+  SPECIALTY_REFLUX_COMFORT("reflux_comfort", "ضدرییفلاکس و کامفورت"),
+  SPECIALTY_ALLERGY_LF_SOY("allergy_lf_soy", "کم‌آلرژی، بدون لاکتوز و سویا"),
+}
+
+internal data class IntakeFormulaClassification(
+  val tags: Set<IntakeFormulaSubFilter>,
+  val badgeFa: String,
+)
+
+internal fun classifyIntakeFormula(product: IntakeProduct): IntakeFormulaClassification {
+  val id = product.id.lowercase()
+  val tags = mutableSetOf<IntakeFormulaSubFilter>()
+  val badges = mutableListOf<String>()
+
+  when {
+    id.endsWith("-1") -> {
+      tags += IntakeFormulaSubFilter.STAGE_1_0_6M
+      badges += "۰ تا ۶ ماه"
+    }
+    id.endsWith("-2") -> {
+      tags += IntakeFormulaSubFilter.STAGE_2_6_12M
+      badges += "۶ تا ۱۲ ماه"
+    }
+    id.endsWith("-3") -> {
+      tags += IntakeFormulaSubFilter.STAGE_3_12M_PLUS
+      badges += "بالای ۱ سال"
+    }
+  }
+
+  if (id.contains("-ar") || id.contains("comfort")) {
+    tags += IntakeFormulaSubFilter.SPECIALTY_REFLUX_COMFORT
+    badges += if (id.contains("-ar")) "آنتی‌رفلاکس (تخصصی)" else "کولیک و هضم ملایم"
+  }
+
+  if (
+    id.contains("pepti") ||
+    id.contains("-ha-") ||
+    id.contains("al110") ||
+    id.contains("-lf") ||
+    id.contains("soy")
+  ) {
+    tags += IntakeFormulaSubFilter.SPECIALTY_ALLERGY_LF_SOY
+    badges += when {
+      id.contains("pepti") || id.contains("-ha-") -> "پروتئین هیدرولیزشده / حساسیت"
+      id.contains("al110") || id.contains("-lf") -> "بدون لاکتوز (تخصصی)"
+      else -> "پایه سویا (تخصصی)"
+    }
+  }
+
+  return IntakeFormulaClassification(
+    tags = tags,
+    badgeFa = badges.joinToString(" · ").ifBlank { "نیازمند بررسی تخصصی" },
+  )
+}
 
 internal fun parseIntakeCatalog(source: String): List<IntakeCategory> {
   val root = JSONObject(source)
@@ -56,9 +118,18 @@ internal fun parseIntakeCatalog(source: String): List<IntakeCategory> {
   }
 }
 
-internal fun filterIntakeProducts(products: List<IntakeProduct>, query: String): List<IntakeProduct> {
+internal fun filterIntakeProducts(
+  products: List<IntakeProduct>,
+  query: String,
+  formulaFilter: IntakeFormulaSubFilter = IntakeFormulaSubFilter.ALL,
+): List<IntakeProduct> {
   val normalized = PersianNormalizer.normalize(query)
-  return products.filter { PersianNormalizer.normalize(it.nameFa + " " + it.id).contains(normalized) }
+  return products.filter { p ->
+    val queryOk = PersianNormalizer.normalize(p.nameFa + " " + p.id).contains(normalized)
+    if (!queryOk) return@filter false
+    if (formulaFilter == IntakeFormulaSubFilter.ALL) return@filter true
+    formulaFilter in classifyIntakeFormula(p).tags
+  }
 }
 
 private fun intakeDigits(value: Int): String =
@@ -76,7 +147,11 @@ fun CatalogIntakeReviewCard() {
   }
   var opened by rememberSaveable { mutableStateOf(false) }
   var categoryId by rememberSaveable { mutableStateOf("multivitamin") }
+  var formulaFilterId by rememberSaveable { mutableStateOf(IntakeFormulaSubFilter.ALL.id) }
   var query by rememberSaveable { mutableStateOf("") }
+  val activeFormulaFilter =
+    IntakeFormulaSubFilter.entries.firstOrNull { it.id == formulaFilterId } ?: IntakeFormulaSubFilter.ALL
+
   Surface(
     color = manoCardSurface(), shape = RoundedCornerShape(20.dp),
     border = BorderStroke(1.dp, manoBorderColor()),
@@ -87,23 +162,58 @@ fun CatalogIntakeReviewCard() {
         Text("کاتالوگ محصولات کودک — بازبینی", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
       }
       if (opened) {
-        Text("۹۷ محصول در ۱۰ دسته مستقل", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        val totalProducts = categories?.sumOf { it.products.size } ?: 97
+        val totalCategories = categories?.size ?: 10
+        Text(
+          "${intakeDigits(totalProducts)} محصول در ${intakeDigits(totalCategories)} دسته مستقل",
+          style = MaterialTheme.typography.labelLarge,
+          fontWeight = FontWeight.Bold,
+        )
         Text("فقط برای بازبینی؛ نام و هویت فرآورده، دوز، تصویر و ادعاها هنوز تأیید نشده‌اند. برای انتخاب یا تجویز استفاده نشود.",
           style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (categories == null) {
           Text("کاتالوگ بازبینی در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
         } else {
           val category = categories.firstOrNull { it.id == categoryId } ?: categories.first()
-          val items = remember(category, query) { filterIntakeProducts(category.products, query) }
+          val isFormulaCategory = category.id == "infant_formula"
+          val appliedFilter = if (isFormulaCategory) activeFormulaFilter else IntakeFormulaSubFilter.ALL
+          val items = remember(category, query, appliedFilter) {
+            filterIntakeProducts(category.products, query, appliedFilter)
+          }
           Text("دسته‌بندی محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
           FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             categories.forEach { cat ->
               FilterChip(
                 selected = category.id == cat.id,
-                onClick = { categoryId = cat.id; query = "" },
+                onClick = {
+                  categoryId = cat.id
+                  query = ""
+                  formulaFilterId = IntakeFormulaSubFilter.ALL.id
+                },
                 label = { Text(cat.titleFa + " (" + intakeDigits(cat.products.size) + ")", style = MaterialTheme.typography.labelMedium) },
                 modifier = Modifier.testTag("intake_category_" + cat.id),
               )
+            }
+          }
+          if (isFormulaCategory) {
+            Text(
+              "تفکیک سنی و کاربرد بالینی شیرخشک (جهت بازبینی)",
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.Bold,
+              color = MaterialTheme.colorScheme.primary,
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+              IntakeFormulaSubFilter.entries.forEach { subFilter ->
+                val count =
+                  if (subFilter == IntakeFormulaSubFilter.ALL) category.products.size
+                  else filterIntakeProducts(category.products, "", subFilter).size
+                FilterChip(
+                  selected = appliedFilter == subFilter,
+                  onClick = { formulaFilterId = subFilter.id },
+                  label = { Text("${subFilter.labelFa} (${intakeDigits(count)})", style = MaterialTheme.typography.labelSmall) },
+                  modifier = Modifier.testTag("intake_formula_filter_${subFilter.id}"),
+                )
+              }
             }
           }
           OutlinedTextField(
@@ -118,8 +228,32 @@ fun CatalogIntakeReviewCard() {
           } else {
             items.forEachIndexed { index, product ->
               if (index > 0) HorizontalDivider(color = manoBorderColor())
-              Text(product.nameFa, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).testTag("intake_product_" + product.id))
+              val badge = if (isFormulaCategory) classifyIntakeFormula(product).badgeFa else null
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).testTag("intake_product_" + product.id),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+              ) {
+                Text(
+                  product.nameFa,
+                  style = MaterialTheme.typography.bodySmall,
+                  fontWeight = FontWeight.SemiBold,
+                  modifier = Modifier.weight(1f),
+                )
+                if (badge != null) {
+                  Surface(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(999.dp),
+                  ) {
+                    Text(
+                      text = badge,
+                      style = MaterialTheme.typography.labelSmall,
+                      color = MaterialTheme.colorScheme.onSecondaryContainer,
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                  }
+                }
+              }
             }
           }
         }

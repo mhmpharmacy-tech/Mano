@@ -1,10 +1,38 @@
 import React from 'react';
-import { ArrowRight, Bookmark, BookmarkCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, BookOpen } from 'lucide-react';
 import { getArticleBySlug } from '../data/contentRepository.ts';
+import type { Article } from '../domain/models.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
+import type { AppRoute } from '../navigation/routes.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+
+function resolveNextStepRoute(routeKey?: string): AppRoute | null {
+  if (!routeKey) return null;
+  if (routeKey.startsWith('symptoms:')) {
+    return { name: 'symptoms', initialFlowId: routeKey.slice('symptoms:'.length) };
+  }
+  if (routeKey.startsWith('faq:')) {
+    return { name: 'faq', initialQuery: routeKey.slice('faq:'.length) };
+  }
+  switch (routeKey) {
+    case 'skin':
+      return { name: 'skin' };
+    case 'medicines':
+      return { name: 'medicines' };
+    case 'growth':
+      return { name: 'growth' };
+    case 'faq':
+      return { name: 'faq' };
+    case 'supplements-hygiene':
+      return { name: 'supplements-hygiene' };
+    case 'nutrition':
+      return { name: 'nutrition' };
+    default:
+      return null;
+  }
+}
 
 export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
   const { navigate, bookmarkedSlugs, toggleBookmark } = useMano();
@@ -26,6 +54,10 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
   }
 
   const bookmarked = bookmarkedSlugs.includes(article.slug);
+  const nextStepRoute = resolveNextStepRoute(article.nextStepRouteKey);
+  const relatedArticles = article.relatedSlugs
+    .map((relSlug) => getArticleBySlug(relSlug))
+    .filter((rel): rel is Article => Boolean(rel));
 
   return (
     <article className="space-y-6" data-testid="topic-detail-screen">
@@ -107,6 +139,52 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
       />
 
       <SourceBadge sourceIds={article.sourceIds} reviewStatus={article.reviewStatus} />
+
+      {nextStepRoute && article.nextStepCtaLabelFa ? (
+        <button
+          type="button"
+          onClick={() => navigate(nextStepRoute)}
+          data-testid="topic-detail-next-cta"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#0F5C58] px-5 text-sm font-extrabold text-white shadow-xs transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+        >
+          <span>{article.nextStepCtaLabelFa}</span>
+          <ArrowLeft className="h-4 w-4 shrink-0" />
+        </button>
+      ) : null}
+
+      {relatedArticles.length > 0 ? (
+        <section
+          aria-labelledby="topic-related-heading"
+          data-testid="topic-detail-related"
+          className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+        >
+          <h2 id="topic-related-heading" className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            مطالب مرتبط
+          </h2>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {relatedArticles.map((rel) => (
+              <button
+                key={rel.slug}
+                type="button"
+                onClick={() => navigate({ name: 'topic-detail', slug: rel.slug })}
+                data-testid={`topic-related-${rel.slug}`}
+                className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[#E5E0D5] bg-[#FBF9F4] p-4 text-right transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:hover:border-[#66DFD1]"
+              >
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                  <span>{rel.categoryFa}</span>
+                </div>
+                <div className="font-display-fa text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                  {rel.titleFa}
+                </div>
+                <p className="line-clamp-2 text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                  {rel.subtitleFa}
+                </p>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </article>
   );
 };

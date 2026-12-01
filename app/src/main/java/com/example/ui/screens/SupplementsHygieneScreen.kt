@@ -666,10 +666,10 @@ fun SupplementsHygieneScreen(
         }
       }
 
-      // 4. Visual Flowchart Connector
+      // 4. Visual Flowchart Connector (Step 2 of 3)
       item {
         FlowchartDownConnector(
-          labelFa = "یک آیکون را برای راهنمای مرحله‌به‌مرحله لمس کنید",
+          labelFa = "گام ۲ از ۳: یک آیکون را برای راهنمای ۴بخشی و فرم‌های ایرانی لمس کنید",
           accentColor = MaterialTheme.colorScheme.primary,
         )
       }
@@ -754,13 +754,21 @@ fun SupplementsHygieneScreen(
         )
       }
 
-      // 5C. Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
+      // 5C. Step 3: Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
       item(key = "iranian_brand_comparator") {
-        IranianBrandComparatorCard(
-          preferredCategoryId = compareCategoryId,
-          preferredLeftVariantId = compareLeftVariantId,
-          showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = "گام ۳ از ۳ · مقایسه کنارهم برندهای ایرانی",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+          )
+          IranianBrandComparatorCard(
+            preferredCategoryId = compareCategoryId,
+            preferredLeftVariantId = compareLeftVariantId,
+            showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+          )
+        }
       }
 
       if (BuildConfig.CARE_REVIEW_BUILD) {
@@ -862,8 +870,13 @@ fun SupplementsHygieneScreen(
               compareCategoryId = cmpCat.id
               compareLeftVariantId = variant.id
               selectedGuide = null
+              val targetIndex =
+                listState.layoutInfo.visibleItemsInfo
+                  .firstOrNull { it.key == "iranian_brand_comparator" }
+                  ?.index
+                  ?: 6
               coroutineScope.launch {
-                listState.animateScrollToItem(index = 6)
+                listState.animateScrollToItem(index = targetIndex)
               }
             }
           },

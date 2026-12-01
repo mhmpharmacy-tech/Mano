@@ -145,7 +145,7 @@ test('cPanel/DirectAdmin startup files, .env.example keys, and preflight securit
       GEMINI_API_KEY: fakeSecret,
       MANO_GATEWAY_ACCESS_TOKEN: 'too-short',
       GEMINI_MODEL: 'unapproved-model-999',
-      GEMINI_ALLOWED_MODELS: 'gemini-2.5-flash,gemini-2.5-flash-lite',
+      GEMINI_ALLOWED_MODELS: 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-4-argon',
     },
   });
   assert.equal(badReport.ok, false);
@@ -160,8 +160,8 @@ test('cPanel/DirectAdmin startup files, .env.example keys, and preflight securit
     env: {
       MANO_TRUST_PROXY: '1',
       MANO_CLINICAL_SERVICE_ENABLED: 'false',
-      GEMINI_MODEL: 'gemini-2.5-flash',
-      GEMINI_ALLOWED_MODELS: 'gemini-2.5-flash,gemini-2.5-flash-lite',
+      GEMINI_MODEL: 'gemini-3.8-flash',
+      GEMINI_ALLOWED_MODELS: 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-4-argon',
     },
   });
   assert.equal(goodReport.ok, true);

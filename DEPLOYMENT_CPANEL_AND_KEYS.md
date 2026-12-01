@@ -42,8 +42,8 @@
 | `MANO_CLINICAL_SERVICE_ENABLED` | **الزامی** | `false` (برای فعال‌سازی: `true`) | کلید اصلی فعال/غیرفعال‌سازی سرویس AI |
 | `GEMINI_API_KEY` | **الزامی (محرمانه)** | کلید Google AI Studio | فقط در سمت سرور خوانده می‌شود؛ هرگز در `/api/health` یا لاگ چاپ نمی‌شود |
 | `MANO_GATEWAY_ACCESS_TOKEN` | **الزامی (محرمانه)** | رشته تصادفی حداقل ۳۲ کاراکتر | توکن احراز تماس‌گیرنده مجاز به `/api/gemini/*` و `/api/ai-gateway/audit` |
-| `GEMINI_MODEL` | اختیاری | `gemini-2.5-flash` | مدل انتخابی (باید عضو لیست مجاز زیر باشد) |
-| `GEMINI_ALLOWED_MODELS` | اختیاری | `gemini-2.5-flash,gemini-2.5-flash-lite` | فهرست سفید مدل‌های مجاز |
+| `GEMINI_MODEL` | اختیاری | `gemini-3.8-flash` | مدل انتخابی (باید عضو لیست مجاز زیر باشد) |
+| `GEMINI_ALLOWED_MODELS` | اختیاری | `gemini-3.8-flash,gemini-3.5-flash-lite,gemini-4-argon` | فهرست سفید مدل‌های مجاز |
 | `GEMINI_TIMEOUT_MS` | اختیاری | `15000` | حداکثر زمان انتظار پاسخ مدل (میلی‌ثانیه) |
 | `GEMINI_MAX_RETRIES` | اختیاری | `2` | سقف تلاش مجدد محدود |
 | `GEMINI_RETRY_BASE_MS` | اختیاری | `400` | فاصله پایه backoff تلاش مجدد |

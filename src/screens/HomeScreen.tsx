@@ -34,6 +34,13 @@ const GUIDE_GROUPS = FEATURE_GROUPS.map((group) => ({
 })).filter((group) => group.featureIds.length > 0);
 
 const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements' && p.photoPath);
+const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
+  rec_vit_d3: 'supp_vit_ad_d3',
+  rec_iron_drops: 'supp_iron',
+  rec_zinc_multi: 'supp_zinc_multi',
+  rec_probiotic: 'supp_probiotic',
+  rec_omega3: 'supp_omega3',
+};
 
 export const HomeScreen: React.FC = () => {
   const {
@@ -343,7 +350,14 @@ export const HomeScreen: React.FC = () => {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => navigate({ name: 'supplements-hygiene' })}
+                data-testid={`home-supplement-${item.id}`}
+                onClick={() =>
+                  navigate({
+                    name: 'supplements-hygiene',
+                    initialTab: 'supplements',
+                    initialGuideId: SUPPLEMENT_HIGHLIGHT_GUIDE_IDS[item.id],
+                  })
+                }
                 className="flex min-w-0 items-center gap-3 border-b border-[#D2E7E3] py-3 text-right transition-colors hover:bg-[#FBF1DC]/60 dark:border-[#264148] dark:hover:bg-[#192F34]"
               >
                 {item.photoPath ? (

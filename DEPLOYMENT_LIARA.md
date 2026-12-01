@@ -58,8 +58,8 @@ liara deploy --app manokid-web
 | `MANO_CLINICAL_SERVICE_ENABLED` | `true` | کلید اصلی روشن‌سازی درگاه |
 | `GEMINI_API_KEY` | کلید سرور Google AI | **فقط سمت سرور** — هرگز با پیشوند `VITE_` تعریف نشود |
 | `MANO_GATEWAY_ACCESS_TOKEN` | رشته تصادفی حداقل ۳۲ کاراکتر | تولید با `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | باید عضو فهرست مجاز باشد |
-| `GEMINI_ALLOWED_MODELS` | `gemini-2.5-flash,gemini-2.5-flash-lite` | قفل مدل‌های پشتیبانی‌شده |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | باید عضو فهرست مجاز باشد |
+| `GEMINI_ALLOWED_MODELS` | `gemini-3.8-flash,gemini-3.5-flash-lite,gemini-4-argon` | قفل مدل‌های پشتیبانی‌شده |
 | `GEMINI_TIMEOUT_MS` | `15000` | مهلت پاسخ (میلی‌ثانیه) |
 | `GEMINI_RATE_LIMIT_MAX` | `12` | سقف درخواست در هر پنجره زمانی برای هر IP |
 
