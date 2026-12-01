@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.PrivateCareReviewScreen
+import com.example.BuildConfig
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -45,6 +49,7 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -141,6 +146,10 @@ fun CareCardsScreen(
   onAskPharmacist: () -> Unit = {},
   onShowFeedback: (String) -> Unit = {},
 ) {
+  if (BuildConfig.CARE_REVIEW_BUILD) {
+    PrivateCareReviewScreen(PrivateCareDestination.CARDS)
+    return
+  }
   key(uid) {
     CareCardsContent(
       uid = uid,
@@ -257,7 +266,7 @@ private fun CareCardsContent(
               Text(
                 text = "کارت مراقبت مانو",
                 style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold,
+                fontWeight = FontWeight.SemiBold,
                 color = colors.ink,
               )
               Text(

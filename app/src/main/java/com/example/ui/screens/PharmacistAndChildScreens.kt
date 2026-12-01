@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PrivateCareDestination
+import com.example.ui.components.PrivateCareReviewScreen
+import com.example.BuildConfig
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -167,7 +171,12 @@ fun AskPharmacistScreen(
   isSyncingOfflineQueue: Boolean = false,
   onRetryOfflineSync: () -> Unit = {},
   onOpenCareCards: () -> Unit = {},
+  onOpenPharmacistPortal: () -> Unit = {},
 ) {
+  if (BuildConfig.CARE_REVIEW_BUILD) {
+    PrivateCareReviewScreen(PrivateCareDestination.DESK)
+    return
+  }
   val normalizedInitial =
     remember(initialMode) {
       when (initialMode.lowercase()) {
@@ -639,12 +648,6 @@ fun AskPharmacistScreen(
               onClick = { activeViewMode = "followup" },
               modifier = Modifier.testTag("ask_mode_followup"),
             )
-            SymptomChip(
-              label = "پنل اختصاصی داروخانه (MANO Pharmacy)",
-              selected = activeViewMode == "staff",
-              onClick = { activeViewMode = "staff" },
-              modifier = Modifier.testTag("ask_mode_staff"),
-            )
           }
         }
       }
@@ -688,6 +691,32 @@ fun AskPharmacistScreen(
         renderIntakeSection()
         renderFollowUpSection()
       }
+
+      if (!isStaffMode) {
+        item(key = "separate_pharmacist_portal_card") {
+          SectionCard(modifier = Modifier.testTag("separate_pharmacist_portal_card")) {
+            Text(
+              text = "داروساز یا مسئول فنی داروخانه هستید؟",
+              style = MaterialTheme.typography.titleSmall,
+              fontWeight = FontWeight.Bold,
+              color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+              text = "محیط کار داروخانه، احراز هویت سروری داروسازان و کیت معرفی داروخانه در بخش مجزای پرتال داروساز قرار دارد.",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(
+              onClick = onOpenPharmacistPortal,
+              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("open_pharmacist_portal_btn"),
+            ) {
+              Icon(Icons.Rounded.VerifiedUser, contentDescription = null, modifier = Modifier.size(18.dp))
+              Spacer(Modifier.width(8.dp))
+              Text("ورود به پرتال اختصاصی داروسازان")
+            }
+          }
+        }
+      }
     }
   }
 }
@@ -714,6 +743,10 @@ fun MyChildScreen(
   onRetryCloudSync: () -> Unit = {},
   profileSyncDiagnostic: ProfileSyncDiagnostic = ProfileSyncDiagnostic(),
 ) {
+  if (BuildConfig.CARE_REVIEW_BUILD) {
+    PrivateCareReviewScreen(PrivateCareDestination.PROFILE)
+    return
+  }
   var alias by remember(profile) { mutableStateOf(profile?.aliasFa ?: "") }
   var birthOrAge by remember(profile) { mutableStateOf(profile?.birthDateOrAgeFa ?: "") }
   var ageBand by remember(profile) { mutableStateOf(profile?.ageBand ?: AgeBand.TODDLER_1_3Y) }

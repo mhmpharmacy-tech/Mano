@@ -1,4 +1,8 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { loadPersistedState, type PersistedState, type HomeViewStyle } from './persistedState.ts';
+import { createEncryptedLocalBackup, prepareLocalBackupForRestore, type LocalBackupSnapshot } from '../domain/localBackup.ts';
+import { checkedChecklistItemsToday, toggleChecklistItemToday } from '../domain/dailyChecklist.ts';
+import { parseHashToRoute, routeToHash, type AppRoute } from '../navigation/routes.ts';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CareCardEntry,
   ChildProfile,
@@ -14,13 +18,11 @@ import type {
   VaccineReminderSettings,
 } from '../domain/models.ts';
 import {
-  HIGH_FEVER_ALERT_THRESHOLD_C,
   buildTimelineSnapshot,
   formatTempC,
   type FeverDoseTimelineSnapshot,
 } from '../domain/feverDoseTimelineEngine.ts';
 import {
-  createDefaultTreatmentPlan,
   currentDayKey,
   currentTimeFa,
   normalizePlanForToday,
@@ -28,30 +30,15 @@ import {
   type TreatmentMedicationItem,
 } from '../domain/treatmentPlan.ts';
 import { resolveVaccineSchedule } from '../domain/vaccinationScheduleEngine.ts';
-import { toPersianDigits } from '../domain/persianNormalizer.ts';
+import { ageBandFromMonths, resolveClinicalAge, shouldShowFeverAlert } from '../domain/clinicalAge.ts';
+import {
+  clearLocalSnapshot, currentStorageEpoch, persistLocalSnapshot, replaceLocalSnapshot,
+  STORAGE_EPOCH_KEY, STORAGE_KEY, STORAGE_RESTORE_KEY, STORAGE_LOCK_NAME, type StorageLock,
+} from './localPersistence.ts';
 
-export type AppRoute =
-  | { name: 'home' }
-  | { name: 'symptoms'; initialFlowId?: string }
-  | { name: 'fever-dose'; prefillFormulationId?: string }
-  | { name: 'syrup-scanner' }
-  | { name: 'vaccines' }
-  | { name: 'growth'; initialTab?: 'chart' | 'milestones' }
-  | { name: 'nutrition' }
-  | { name: 'treatment-plan' }
-  | { name: 'medicines' }
-  | { name: 'medicine-detail'; slug: string }
-  | { name: 'topics' }
-  | { name: 'topic-detail'; slug: string }
-  | { name: 'faq' }
-  | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene' }
-  | { name: 'skin' }
-  | { name: 'devices' }
-  | { name: 'ask-pharmacist'; initialTopic?: string }
-  | { name: 'care-cards' }
-  | { name: 'my-child' };
+export type { AppRoute } from '../navigation/routes.ts';
 
-export type HomeViewStyle = 'calm' | 'orbital';
+export type { HomeViewStyle } from './persistedState.ts';
 
 export interface ToastMessage {
   id: string;
@@ -59,186 +46,9 @@ export interface ToastMessage {
   tone: 'info' | 'success' | 'danger';
 }
 
-const STORAGE_KEY = 'mano_kid_v2_store';
-
-interface PersistedState {
-  theme: 'light' | 'dark';
-  homeViewStyle: HomeViewStyle;
-  onboardingSeen: boolean;
-  childProfile: ChildProfile;
-  feverLogs: TimelineTempPoint[];
-  doseLogs: TimelineDosePoint[];
-  growthMeasurements: GrowthMeasurementEntry[];
-  checkedMilestones: string[];
-  vaccineBirthDateEpochMs: number | null;
-  vaccineRecords: Record<string, VaccineRecord>;
-  vaccineReminders: VaccineReminderSettings;
-  checkedMedSafetyIds: string[];
-  checkedHygieneIds: string[];
-  bookmarkedSlugs: string[];
-  treatmentPlan: PediatricTreatmentPlan;
-  savedVisitDrafts: SavedVisitDraft[];
-  nutritionPlans: NutritionPlan[];
-  savedSyrupScans: SavedSyrupScan[];
-  pharmacistConsultations: PharmacistConsultation[];
-  careCards: CareCardEntry[];
-}
-
-function defaultChildProfile(): ChildProfile {
-  return {
-    id: 'child_primary',
-    aliasFa: 'کودک من',
-    ageBand: 'TODDLER_1_3Y',
-    ageMonthsExact: null,
-    sex: null, // Never fabricate initial biological sex
-    birthDateOrAgeFa: '',
-    birthDateEpochMs: null,
-    weightKgText: '',
-    allergiesFa: '',
-    updatedAtLabelFa: 'پروفایل آماده ثبت',
-  };
-}
-
-function createInitialPersistedState(): PersistedState {
-  const autostart =
-    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('autostart') === '1';
-
-  return {
-    theme: 'light',
-    homeViewStyle: 'calm',
-    onboardingSeen: autostart,
-    childProfile: defaultChildProfile(),
-    feverLogs: [],
-    doseLogs: [],
-    growthMeasurements: [], // Initially empty — zero fabricated percentiles
-    checkedMilestones: [],
-    vaccineBirthDateEpochMs: null,
-    vaccineRecords: {},
-    vaccineReminders: { enabled: false, leadDaysBefore: 3 },
-    checkedMedSafetyIds: [],
-    checkedHygieneIds: [],
-    bookmarkedSlugs: [],
-    treatmentPlan: createDefaultTreatmentPlan(),
-    savedVisitDrafts: [],
-    nutritionPlans: [],
-    savedSyrupScans: [],
-    pharmacistConsultations: [],
-    careCards: [],
-  };
-}
-
-function loadPersistedState(): PersistedState {
-  const fallback = createInitialPersistedState();
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as Partial<PersistedState>;
-    const autostart = new URLSearchParams(window.location.search).get('autostart') === '1';
-    const merged: PersistedState = {
-      ...fallback,
-      ...parsed,
-      childProfile: {
-        ...fallback.childProfile,
-        ...(parsed.childProfile || {}),
-      },
-      treatmentPlan: normalizePlanForToday(parsed.treatmentPlan || fallback.treatmentPlan),
-      onboardingSeen: autostart ? true : Boolean(parsed.onboardingSeen),
-    };
-    return merged;
-  } catch {
-    return fallback;
-  }
-}
-
-export function routeToHash(route: AppRoute): string {
-  switch (route.name) {
-    case 'home':
-      return '#/home';
-    case 'symptoms':
-      return route.initialFlowId ? `#/symptoms/${encodeURIComponent(route.initialFlowId)}` : '#/symptoms';
-    case 'fever-dose':
-      return route.prefillFormulationId
-        ? `#/fever-dose?formulation=${encodeURIComponent(route.prefillFormulationId)}`
-        : '#/fever-dose';
-    case 'medicine-detail':
-      return `#/medicines/${encodeURIComponent(route.slug)}`;
-    case 'topic-detail':
-      return `#/topics/${encodeURIComponent(route.slug)}`;
-    case 'growth':
-      return route.initialTab === 'milestones' ? '#/growth?tab=milestones' : '#/growth';
-    case 'supplements-hygiene':
-      return route.initialTab === 'hygiene'
-        ? '#/supplements-hygiene?tab=hygiene'
-        : '#/supplements-hygiene';
-    case 'ask-pharmacist':
-      return route.initialTopic
-        ? `#/ask-pharmacist?topic=${encodeURIComponent(route.initialTopic)}`
-        : '#/ask-pharmacist';
-    default:
-      return `#/${route.name}`;
-  }
-}
-
-export function parseHashToRoute(hash: string): AppRoute {
-  const clean = hash.replace(/^#\/?/, '');
-  if (!clean || clean === 'home') return { name: 'home' };
-  const [pathPart, queryPart] = clean.split('?');
-  const segs = pathPart.split('/').filter(Boolean);
-  const query = new URLSearchParams(queryPart || '');
-  const head = segs[0];
-  switch (head) {
-    case 'symptoms':
-      return { name: 'symptoms', initialFlowId: segs[1] ? decodeURIComponent(segs[1]) : undefined };
-    case 'fever-dose':
-      return {
-        name: 'fever-dose',
-        prefillFormulationId: query.get('formulation') || undefined,
-      };
-    case 'syrup-scanner':
-      return { name: 'syrup-scanner' };
-    case 'vaccines':
-      return { name: 'vaccines' };
-    case 'growth':
-      return {
-        name: 'growth',
-        initialTab: query.get('tab') === 'milestones' ? 'milestones' : 'chart',
-      };
-    case 'nutrition':
-      return { name: 'nutrition' };
-    case 'treatment-plan':
-      return { name: 'treatment-plan' };
-    case 'medicines':
-      return segs[1]
-        ? { name: 'medicine-detail', slug: decodeURIComponent(segs[1]) }
-        : { name: 'medicines' };
-    case 'topics':
-      return segs[1]
-        ? { name: 'topic-detail', slug: decodeURIComponent(segs[1]) }
-        : { name: 'topics' };
-    case 'faq':
-      return { name: 'faq' };
-    case 'supplements-hygiene':
-      return {
-        name: 'supplements-hygiene',
-        initialTab: query.get('tab') === 'hygiene' ? 'hygiene' : 'supplements',
-      };
-    case 'skin':
-      return { name: 'skin' };
-    case 'devices':
-      return { name: 'devices' };
-    case 'ask-pharmacist':
-      return { name: 'ask-pharmacist', initialTopic: query.get('topic') || undefined };
-    case 'care-cards':
-      return { name: 'care-cards' };
-    case 'my-child':
-      return { name: 'my-child' };
-    default:
-      return { name: 'home' };
-  }
-}
-
 interface ManoContextValue {
+  dataGeneration: string;
+  persistenceIssue: string | null;
   route: AppRoute;
   navigate: (next: AppRoute) => void;
   theme: 'light' | 'dark';
@@ -254,7 +64,7 @@ interface ManoContextValue {
   timelineSnapshot: FeverDoseTimelineSnapshot;
   activeHighFeverAlert: TimelineTempPoint | null;
   dismissHighFeverAlert: () => void;
-  addTempLog: (input: { tempCelsius: number; siteFa: string; caregiverFa: string; noteFa: string }) => void;
+  addTempLog: (input: { tempCelsius: number; siteFa: string; caregiverFa: string; noteFa: string; measuredAtMs?: number }) => void;
   deleteTempLog: (id: string) => void;
   addDoseLog: (input: {
     medicationSlug: string;
@@ -262,6 +72,7 @@ interface ManoContextValue {
     dosageFormFa: string;
     volumeMlText: string;
     noteFa: string;
+    administeredAtMs?: number;
   }) => void;
   deleteDoseLog: (id: string) => void;
   growthMeasurements: GrowthMeasurementEntry[];
@@ -307,19 +118,55 @@ interface ManoContextValue {
   setSearchOpen: (open: boolean) => void;
   toasts: ToastMessage[];
   notify: (text: string, tone?: ToastMessage['tone']) => void;
-  clearAllSavedLocalData: () => void;
+  clearAllSavedLocalData: () => Promise<void>;
+  createLocalBackup: (passphrase: string) => Promise<string>;
+  restoreLocalBackup: (snapshot: LocalBackupSnapshot, expectedEpoch: string) => Promise<void>;
 }
 
 const ManoContext = createContext<ManoContextValue | null>(null);
 
+const browserStorageLock: StorageLock = (operation) => {
+  if (!window.navigator.locks) return Promise.reject(new Error('Storage locking is unavailable'));
+  return window.navigator.locks.request(STORAGE_LOCK_NAME, operation);
+};
+
 export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, setState] = useState<PersistedState>(() => loadPersistedState());
+  const [loaded, setLoaded] = useState(() => loadPersistedState());
+  const state = loaded.state;
+  const recoveryIssue = loaded.issue;
+  const recoveryIssueRef = useRef(recoveryIssue);
+  // Recovery fallback is a read-only view, never a replacement for unreadable
+  // records. Keep this guard stable so all existing mutation callbacks share it.
+  const setState: React.Dispatch<React.SetStateAction<PersistedState>> = useCallback((action) => {
+    if (recoveryIssueRef.current) return;
+    setLoaded((previous) => {
+      if (recoveryIssueRef.current) return previous;
+      const next = typeof action === 'function' ? action(previous.state) : action;
+      return { state: next, issue: previous.issue };
+    });
+  }, []);
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? parseHashToRoute(window.location.hash) : { name: 'home' },
   );
   const [activeHighFeverAlert, setActiveHighFeverAlert] = useState<TimelineTempPoint | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [persistenceIssue, setPersistenceIssue] = useState<string | null>(null);
+  const [timelineNowMs, setTimelineNowMs] = useState(() => Date.now());
+  const currentEpochRef = useRef(state.storageEpoch);
+
+  const resetToEpoch = useCallback((epoch: string) => {
+    if (currentEpochRef.current === epoch) return;
+    const next = loadPersistedState({ fallbackEpoch: epoch });
+    currentEpochRef.current = next.state.storageEpoch;
+    recoveryIssueRef.current = next.issue;
+    next.state.onboardingSeen = true;
+    setLoaded(next);
+    setPersistenceIssue(null);
+    setActiveHighFeverAlert(null);
+    setSearchOpen(false);
+    setToasts([]);
+  }, []);
 
   // Sync dark class on <html>
   useEffect(() => {
@@ -331,14 +178,56 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [state.theme]);
 
-  // Persist to localStorage
+  // A cross-tab lock and deletion generation prevent stale snapshots from
+  // restoring deleted clinical data. Never persist without the lock.
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore storage quota issues
-    }
-  }, [state]);
+    if (recoveryIssueRef.current) return;
+    let active = true;
+    void (async () => {
+      try {
+        const result = await persistLocalSnapshot(window.localStorage, browserStorageLock, state);
+        if (!active) return;
+        if (!result.saved) resetToEpoch(result.epoch);
+        setPersistenceIssue(null);
+      } catch {
+        if (active) setPersistenceIssue('ذخیرهٔ تغییرات در این مرورگر انجام نشد. پیش از بستن صفحه از اطلاعات موردنیاز نسخه بردارید.');
+      }
+    })();
+    return () => { active = false; };
+  }, [state, recoveryIssue, resetToEpoch]);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      try {
+        if (event.storageArea !== window.localStorage ||
+            (event.key !== STORAGE_EPOCH_KEY && event.key !== STORAGE_KEY && event.key !== STORAGE_RESTORE_KEY && event.key !== null)) return;
+        if (event.key === null) {
+          // A browser-wide clear also needs a tombstone for surviving tabs.
+          void clearLocalSnapshot(window.localStorage, browserStorageLock, crypto.randomUUID())
+            .then(resetToEpoch)
+            .catch(() => setPersistenceIssue('پاک‌سازی اطلاعات در تب‌های باز تأیید نشد؛ تب‌های دیگر را ببندید و دوباره تلاش کنید.'));
+          return;
+        }
+        resetToEpoch(currentStorageEpoch(window.localStorage));
+      } catch {
+        setPersistenceIssue('همگام‌سازی حذف اطلاعات در مرورگر انجام نشد. صفحه را دوباره باز کنید.');
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [resetToEpoch]);
+
+  useEffect(() => {
+    const refresh = () => setTimelineNowMs(Date.now());
+    const interval = window.setInterval(refresh, 30_000);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   // Listen to browser hash navigation
   useEffect(() => {
@@ -350,6 +239,8 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const notify = useCallback((text: string, tone: ToastMessage['tone'] = 'info') => {
+    // A blocked save must never be followed by an apparent success toast.
+    if (recoveryIssueRef.current && tone !== 'danger') return;
     const id = `t_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev.slice(-2), { id, text, tone }]);
     setTimeout(() => {
@@ -368,15 +259,15 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const toggleTheme = useCallback(() => {
     setState((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }));
-  }, []);
+  }, [setState]);
 
   const setHomeViewStyle = useCallback((homeViewStyle: HomeViewStyle) => {
     setState((prev) => ({ ...prev, homeViewStyle }));
-  }, []);
+  }, [setState]);
 
   const completeOnboarding = useCallback(() => {
     setState((prev) => ({ ...prev, onboardingSeen: true }));
-  }, []);
+  }, [setState]);
 
   const updateChildProfile = useCallback(
     (patch: Partial<ChildProfile>) => {
@@ -392,38 +283,42 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }));
       notify('مشخصات کودک در حافظه همین دستگاه ذخیره شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const addTempLog = useCallback(
-    (input: { tempCelsius: number; siteFa: string; caregiverFa: string; noteFa: string }) => {
+    (input: { tempCelsius: number; siteFa: string; caregiverFa: string; noteFa: string; measuredAtMs?: number }) => {
       const now = Date.now();
+      const measuredAtMs = input.measuredAtMs ?? now;
+      if (!Number.isFinite(input.tempCelsius) || input.tempCelsius < 34 || input.tempCelsius > 43 ||
+          !input.siteFa.trim() || !Number.isFinite(measuredAtMs) || measuredAtMs <= 0 || measuredAtMs > now) {
+        notify('دمای واقعی، روش اندازه‌گیری و زمان معتبر ثبت شود.', 'danger');
+        return;
+      }
       const entry: TimelineTempPoint = {
-        id: `temp_${now}`,
+        id: `temp_${crypto.randomUUID()}`,
         tempCelsius: input.tempCelsius,
-        timestampMs: now,
-        timeLabelFa: currentTimeFa(now),
+        timestampMs: measuredAtMs,
+        recordedAtMs: now,
+        timeLabelFa: currentTimeFa(measuredAtMs),
         siteFa: input.siteFa,
-        caregiverFa: input.caregiverFa || 'والد',
+        caregiverFa: input.caregiverFa.trim() || 'ثبت‌کننده مشخص نشده',
         noteFa: input.noteFa.trim(),
       };
+      setTimelineNowMs(now);
       setState((prev) => ({ ...prev, feverLogs: [...prev.feverLogs, entry] }));
-      const isYoungInfant = state.childProfile.ageBand === 'NEWBORN';
-      if (
-        input.tempCelsius > HIGH_FEVER_ALERT_THRESHOLD_C ||
-        (isYoungInfant && input.tempCelsius >= 38.0)
-      ) {
+      if (shouldShowFeverAlert(input.tempCelsius, resolveClinicalAge(state.childProfile, state.vaccineBirthDateEpochMs))) {
         setActiveHighFeverAlert(entry);
       } else {
         notify(`دمای ${formatTempC(input.tempCelsius)} ثبت شد.`, 'success');
       }
     },
-    [notify, state.childProfile.ageBand],
+    [notify, state.childProfile, state.vaccineBirthDateEpochMs, setState],
   );
 
   const deleteTempLog = useCallback((id: string) => {
     setState((prev) => ({ ...prev, feverLogs: prev.feverLogs.filter((t) => t.id !== id) }));
-  }, []);
+  }, [setState]);
 
   const addDoseLog = useCallback(
     (input: {
@@ -432,31 +327,40 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       dosageFormFa: string;
       volumeMlText: string;
       noteFa: string;
+      administeredAtMs?: number;
     }) => {
       const now = Date.now();
+      const administeredAtMs = input.administeredAtMs ?? now;
+      if (!input.medicationSlug.trim() || !input.medicationNameFa.trim() || !input.dosageFormFa.trim() ||
+          !input.volumeMlText.trim() || !Number.isFinite(administeredAtMs) || administeredAtMs <= 0 || administeredAtMs > now) {
+        notify('دارو، غلظت، مقدار واقعاً مصرف‌شده و زمان معتبر ثبت شود.', 'danger');
+        return;
+      }
       const entry: TimelineDosePoint = {
-        id: `dose_${now}`,
+        id: `dose_${crypto.randomUUID()}`,
         medicationSlug: input.medicationSlug,
         medicationNameFa: input.medicationNameFa,
         dosageFormFa: input.dosageFormFa,
         volumeMlText: input.volumeMlText,
-        timestampMs: now,
-        givenAtLabelFa: currentTimeFa(now),
+        timestampMs: administeredAtMs,
+        recordedAtMs: now,
+        givenAtLabelFa: currentTimeFa(administeredAtMs),
         noteFa: input.noteFa.trim(),
       };
+      setTimelineNowMs(now);
       setState((prev) => ({ ...prev, doseLogs: [...prev.doseLogs, entry] }));
       notify(`مصرف ${input.medicationNameFa} در جدول ۲۴ ساعته ثبت شد.`, 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const deleteDoseLog = useCallback((id: string) => {
     setState((prev) => ({ ...prev, doseLogs: prev.doseLogs.filter((d) => d.id !== id) }));
-  }, []);
+  }, [setState]);
 
   const timelineSnapshot = useMemo(
-    () => buildTimelineSnapshot(state.feverLogs, state.doseLogs),
-    [state.feverLogs, state.doseLogs],
+    () => buildTimelineSnapshot(state.feverLogs, state.doseLogs, timelineNowMs),
+    [state.feverLogs, state.doseLogs, timelineNowMs],
   );
 
   const addGrowthMeasurement = useCallback(
@@ -467,7 +371,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }));
       notify('اندازه‌گیری جدید روی نمودار رشد WHO ثبت شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const deleteGrowthMeasurement = useCallback((id: string) => {
@@ -475,7 +379,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...prev,
       growthMeasurements: prev.growthMeasurements.filter((g) => g.id !== id),
     }));
-  }, []);
+  }, [setState]);
 
   const toggleMilestone = useCallback((id: string) => {
     setState((prev) => {
@@ -487,23 +391,33 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
           : [...prev.checkedMilestones, id],
       };
     });
-  }, []);
+  }, [setState]);
 
   const setVaccineBirthDateEpochMs = useCallback(
     (epochMs: number | null) => {
+      const age = resolveClinicalAge({ ageMonthsExact: null, birthDateEpochMs: epochMs, birthDateOrAgeFa: '' });
+      if (epochMs !== null && age.status !== 'known') {
+        notify(age.messageFa || 'تاریخ تولد معتبر کودک را ثبت کنید.', 'danger');
+        return;
+      }
       setState((prev) => ({
         ...prev,
         vaccineBirthDateEpochMs: epochMs,
         childProfile: {
           ...prev.childProfile,
           birthDateEpochMs: epochMs,
+          ...(epochMs !== null ? {
+            ageMonthsExact: null,
+            birthDateOrAgeFa: '',
+            ageBand: ageBandFromMonths(age.ageMonths) ?? prev.childProfile.ageBand,
+          } : {}),
         },
       }));
       if (epochMs) {
         notify('تاریخ تولد و زمان‌بندی واکسیناسیون به‌روزرسانی شد.', 'success');
       }
     },
-    [notify],
+    [notify, setState],
   );
 
   const markVaccineAdministered = useCallback(
@@ -524,7 +438,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }));
       notify('تزریق واکسن ثبت شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const clearVaccineRecord = useCallback((vaccineId: string) => {
@@ -533,7 +447,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       delete next[vaccineId];
       return { ...prev, vaccineRecords: next };
     });
-  }, []);
+  }, [setState]);
 
   const toggleVaccineDeferred = useCallback((vaccineId: string) => {
     setState((prev) => {
@@ -551,11 +465,11 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
       };
     });
-  }, []);
+  }, [setState]);
 
   const setVaccineReminders = useCallback((vaccineReminders: VaccineReminderSettings) => {
     setState((prev) => ({ ...prev, vaccineReminders }));
-  }, []);
+  }, [setState]);
 
   const vaccineSummary = useMemo(
     () =>
@@ -574,16 +488,19 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ? prev.checkedMedSafetyIds.filter((x) => x !== id)
         : [...prev.checkedMedSafetyIds, id],
     }));
-  }, []);
+  }, [setState]);
 
   const toggleHygieneItem = useCallback((id: string) => {
     setState((prev) => ({
       ...prev,
-      checkedHygieneIds: prev.checkedHygieneIds.includes(id)
-        ? prev.checkedHygieneIds.filter((x) => x !== id)
-        : [...prev.checkedHygieneIds, id],
+      checkedHygieneIds: toggleChecklistItemToday(prev.checkedHygieneIds, id),
     }));
-  }, []);
+  }, [setState]);
+
+  const checkedHygieneIds = useMemo(
+    () => checkedChecklistItemsToday(state.checkedHygieneIds, timelineNowMs),
+    [state.checkedHygieneIds, timelineNowMs],
+  );
 
   const toggleBookmark = useCallback(
     (slug: string) => {
@@ -598,7 +515,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         };
       });
     },
-    [notify],
+    [notify, setState],
   );
 
   const toggleTreatmentSlot = useCallback((medId: string, slotIndex: number) => {
@@ -623,7 +540,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
       };
     });
-  }, []);
+  }, [setState]);
 
   const upsertTreatmentMedication = useCallback(
     (med: TreatmentMedicationItem) => {
@@ -637,7 +554,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
       notify('فهرست دارویی برنامه درمانی به‌روزرسانی شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const deleteTreatmentMedication = useCallback(
@@ -651,7 +568,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }));
       notify('دارو از برنامه درمانی حذف شد.', 'info');
     },
-    [notify],
+    [notify, setState],
   );
 
   const toggleTreatmentReminders = useCallback(() => {
@@ -662,7 +579,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         smartRemindersEnabled: !prev.treatmentPlan.smartRemindersEnabled,
       },
     }));
-  }, []);
+  }, [setState]);
 
   const resetTreatmentToday = useCallback(() => {
     setState((prev) => ({
@@ -677,7 +594,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       },
     }));
     notify('تیک نوبت‌های امروز بازنشانی شد.', 'info');
-  }, [notify]);
+  }, [notify, setState]);
 
   const saveVisitDraft = useCallback(
     (titleFa: string, draftTextFa: string) => {
@@ -690,7 +607,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setState((prev) => ({ ...prev, savedVisitDrafts: [entry, ...prev.savedVisitDrafts] }));
       notify('خلاصه ویزیت پزشک ذخیره شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const deleteVisitDraft = useCallback((id: string) => {
@@ -698,14 +615,14 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...prev,
       savedVisitDrafts: prev.savedVisitDrafts.filter((d) => d.id !== id),
     }));
-  }, []);
+  }, [setState]);
 
   const saveNutritionPlan = useCallback(
     (plan: NutritionPlan) => {
       setState((prev) => ({ ...prev, nutritionPlans: [plan, ...prev.nutritionPlans.slice(0, 9)] }));
       notify('برنامه غذایی در تاریخچه ذخیره شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const saveSyrupScan = useCallback(
@@ -713,7 +630,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setState((prev) => ({ ...prev, savedSyrupScans: [scan, ...prev.savedSyrupScans.slice(0, 14)] }));
       notify('ثبت شربت اسکن‌شده ذخیره شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const addPharmacistConsultation = useCallback(
@@ -724,7 +641,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }));
       notify('پرسش شما در حافظه همین دستگاه ثبت شد (ارسال ابری فعال نیست).', 'info');
     },
-    [notify],
+    [notify, setState],
   );
 
   const replyPharmacistConsultation = useCallback(
@@ -744,7 +661,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }));
       notify('یادداشت پاسخ در میز داروساز ذخیره شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const addCareCard = useCallback(
@@ -752,21 +669,53 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setState((prev) => ({ ...prev, careCards: [card, ...prev.careCards] }));
       notify('کارت مراقبت جدید ساخته شد.', 'success');
     },
-    [notify],
+    [notify, setState],
   );
 
   const deleteCareCard = useCallback((id: string) => {
     setState((prev) => ({ ...prev, careCards: prev.careCards.filter((c) => c.id !== id) }));
-  }, []);
+  }, [setState]);
 
-  const clearAllSavedLocalData = useCallback(() => {
-    const fresh = createInitialPersistedState();
-    fresh.onboardingSeen = true;
-    setState(fresh);
-    notify(`همه ${toPersianDigits(0)} مورد محلی پاک‌سازی و بازنشانی شد.`, 'info');
-  }, [notify]);
+  const clearAllSavedLocalData = useCallback(async () => {
+    try {
+      const epoch = await clearLocalSnapshot(window.localStorage, browserStorageLock, crypto.randomUUID());
+      resetToEpoch(epoch);
+      setPersistenceIssue(null);
+      notify('اطلاعات محلی حذف شد؛ فرم‌ها و تب‌های باز نیز بازنشانی شدند.', 'info');
+    } catch {
+      setPersistenceIssue('حذف اطلاعات انجام نشد. دسترسی مرورگر به فضای ذخیره‌سازی را بررسی و دوباره تلاش کنید.');
+      notify('حذف اطلاعات تأیید نشد.', 'danger');
+    }
+  }, [notify, resetToEpoch]);
+
+  const createLocalBackup = useCallback(async (passphrase: string) => {
+    if (recoveryIssueRef.current) throw new Error('LOCAL_DATA_RECOVERY_REQUIRED');
+    const { storageEpoch, ...snapshot } = state;
+    if (currentStorageEpoch(window.localStorage) !== storageEpoch) throw new Error('LOCAL_DATA_CHANGED');
+    const encrypted = await createEncryptedLocalBackup(snapshot, passphrase);
+    if (currentEpochRef.current !== storageEpoch || currentStorageEpoch(window.localStorage) !== storageEpoch) {
+      throw new Error('LOCAL_DATA_CHANGED');
+    }
+    return encrypted;
+  }, [state]);
+
+  const restoreLocalBackup = useCallback(async (snapshot: LocalBackupSnapshot, expectedEpoch: string) => {
+    const reviewed = prepareLocalBackupForRestore(snapshot);
+    const replacement: PersistedState = {
+      ...reviewed,
+      storageEpoch: crypto.randomUUID(),
+      onboardingSeen: true,
+      treatmentPlan: normalizePlanForToday(reviewed.treatmentPlan),
+    };
+    const epoch = await replaceLocalSnapshot(window.localStorage, browserStorageLock, expectedEpoch, replacement);
+    resetToEpoch(epoch);
+    setPersistenceIssue(null);
+    notify('فایل پشتیبان جایگزین اطلاعات محلی شد. سن، وزن و برچسب داروها را دوباره بررسی کنید.', 'info');
+  }, [notify, resetToEpoch]);
 
   const value: ManoContextValue = {
+    dataGeneration: state.storageEpoch,
+    persistenceIssue: recoveryIssue ?? persistenceIssue,
     route,
     navigate,
     theme: state.theme,
@@ -802,7 +751,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     vaccineSummary,
     checkedMedSafetyIds: state.checkedMedSafetyIds,
     toggleMedSafetyItem,
-    checkedHygieneIds: state.checkedHygieneIds,
+    checkedHygieneIds,
     toggleHygieneItem,
     bookmarkedSlugs: state.bookmarkedSlugs,
     toggleBookmark,
@@ -830,6 +779,8 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     toasts,
     notify,
     clearAllSavedLocalData,
+    createLocalBackup,
+    restoreLocalBackup,
   };
 
   return <ManoContext.Provider value={value}>{children}</ManoContext.Provider>;

@@ -32,10 +32,14 @@ enum class DuoProductArt {
   TAB_HYGIENE,
   VITAMIN_D,
   IRON_DROPS,
+  ZINC_MULTI,
   PROBIOTIC,
+  OMEGA3,
   ZINC_CREAM,
   GENTLE_WASH,
   ORAL_CARE,
+  NOSE_EYE_EAR,
+  HANDS_BOTTLES,
 }
 
 private typealias DuoIconPalette = ManoDuoPalette
@@ -49,10 +53,14 @@ private fun duoPalette(art: DuoProductArt): DuoIconPalette {
     DuoProductArt.TAB_HYGIENE -> ill.duoTabHygiene
     DuoProductArt.VITAMIN_D -> ill.duoVitaminD
     DuoProductArt.IRON_DROPS -> ill.duoIronDrops
+    DuoProductArt.ZINC_MULTI -> ill.duoHeaderCare
     DuoProductArt.PROBIOTIC -> ill.duoProbiotic
+    DuoProductArt.OMEGA3 -> ill.duoOralCare
     DuoProductArt.ZINC_CREAM -> ill.duoZincCream
     DuoProductArt.GENTLE_WASH -> ill.duoGentleWash
     DuoProductArt.ORAL_CARE -> ill.duoOralCare
+    DuoProductArt.NOSE_EYE_EAR -> ill.duoIronDrops
+    DuoProductArt.HANDS_BOTTLES -> ill.duoVitaminD
   }
 }
 
@@ -101,10 +109,14 @@ fun SupplementsHygieneDuoIcon(
         DuoProductArt.TAB_HYGIENE -> drawGentleBubblesShieldArt(w, h, palette)
         DuoProductArt.VITAMIN_D -> drawVitaminSunDropArt(w, h, palette)
         DuoProductArt.IRON_DROPS -> drawIronDropperArt(w, h, palette)
+        DuoProductArt.ZINC_MULTI -> drawZincMultiArt(w, h, palette)
         DuoProductArt.PROBIOTIC -> drawProbioticBalanceArt(w, h, palette)
+        DuoProductArt.OMEGA3 -> drawOmegaDhaArt(w, h, palette)
         DuoProductArt.ZINC_CREAM -> drawZincShieldTubeArt(w, h, palette)
         DuoProductArt.GENTLE_WASH -> drawGentleWashBottleArt(w, h, palette)
         DuoProductArt.ORAL_CARE -> drawOralCareSparkleArt(w, h, palette)
+        DuoProductArt.NOSE_EYE_EAR -> drawSalineDropArt(w, h, palette)
+        DuoProductArt.HANDS_BOTTLES -> drawHandsBottleSparkleArt(w, h, palette)
       }
     }
   }
@@ -383,3 +395,102 @@ private fun DrawScope.drawOralCareSparkleArt(w: Float, h: Float, p: DuoIconPalet
   // Mint sparkle dot
   drawCircle(color = p.highlight, radius = w * 0.065f, center = Offset(w * 0.72f, h * 0.26f))
 }
+
+private fun DrawScope.drawZincMultiArt(w: Float, h: Float, p: DuoIconPalette) {
+  // Measuring cup & shield leaf
+  drawRoundRect(
+    color = p.surfaceFill,
+    topLeft = Offset(w * 0.26f, h * 0.34f),
+    size = Size(w * 0.42f, h * 0.42f),
+    cornerRadius = CornerRadius(w * 0.11f, w * 0.11f),
+  )
+  drawRoundRect(
+    color = p.secondary,
+    topLeft = Offset(w * 0.30f, h * 0.50f),
+    size = Size(w * 0.34f, h * 0.22f),
+    cornerRadius = CornerRadius(w * 0.07f, w * 0.07f),
+  )
+  drawRoundRect(
+    color = p.primary,
+    topLeft = Offset(w * 0.26f, h * 0.34f),
+    size = Size(w * 0.42f, h * 0.42f),
+    cornerRadius = CornerRadius(w * 0.11f, w * 0.11f),
+    style = Stroke(width = w * 0.042f),
+  )
+  drawRoundRect(
+    color = p.primary,
+    topLeft = Offset(w * 0.33f, h * 0.23f),
+    size = Size(w * 0.28f, h * 0.12f),
+    cornerRadius = CornerRadius(w * 0.04f, w * 0.04f),
+  )
+  drawCircle(color = p.highlight, radius = w * 0.07f, center = Offset(w * 0.73f, h * 0.34f))
+}
+
+private fun DrawScope.drawOmegaDhaArt(w: Float, h: Float, p: DuoIconPalette) {
+  // Golden softgel droplet + neural wave
+  drawRoundRect(
+    color = p.surfaceFill,
+    topLeft = Offset(w * 0.22f, h * 0.36f),
+    size = Size(w * 0.56f, h * 0.30f),
+    cornerRadius = CornerRadius(w * 0.15f, w * 0.15f),
+  )
+  drawRoundRect(
+    color = p.secondary,
+    topLeft = Offset(w * 0.26f, h * 0.40f),
+    size = Size(w * 0.48f, h * 0.22f),
+    cornerRadius = CornerRadius(w * 0.11f, w * 0.11f),
+  )
+  drawRoundRect(
+    color = p.primary,
+    topLeft = Offset(w * 0.22f, h * 0.36f),
+    size = Size(w * 0.56f, h * 0.30f),
+    cornerRadius = CornerRadius(w * 0.15f, w * 0.15f),
+    style = Stroke(width = w * 0.042f),
+  )
+  drawCircle(color = p.highlight, radius = w * 0.06f, center = Offset(w * 0.68f, h * 0.26f))
+}
+
+private fun DrawScope.drawSalineDropArt(w: Float, h: Float, p: DuoIconPalette) {
+  val drop =
+    Path().apply {
+      moveTo(w * 0.50f, h * 0.20f)
+      cubicTo(w * 0.70f, h * 0.44f, w * 0.70f, h * 0.78f, w * 0.50f, h * 0.78f)
+      cubicTo(w * 0.30f, h * 0.78f, w * 0.30f, h * 0.44f, w * 0.50f, h * 0.20f)
+      close()
+    }
+  drawPath(drop, color = p.surfaceFill)
+  drawPath(drop, color = p.primary, style = Stroke(width = w * 0.044f, join = StrokeJoin.Round))
+  drawCircle(color = p.secondary, radius = w * 0.10f, center = Offset(w * 0.50f, h * 0.58f))
+  drawCircle(color = p.highlight, radius = w * 0.04f, center = Offset(w * 0.44f, h * 0.51f))
+}
+
+private fun DrawScope.drawHandsBottleSparkleArt(w: Float, h: Float, p: DuoIconPalette) {
+  // Feeding bottle silhouette + hygiene bubble
+  drawRoundRect(
+    color = p.surfaceFill,
+    topLeft = Offset(w * 0.31f, h * 0.38f),
+    size = Size(w * 0.32f, h * 0.40f),
+    cornerRadius = CornerRadius(w * 0.10f, w * 0.10f),
+  )
+  drawRoundRect(
+    color = p.secondary,
+    topLeft = Offset(w * 0.34f, h * 0.52f),
+    size = Size(w * 0.26f, h * 0.22f),
+    cornerRadius = CornerRadius(w * 0.06f, w * 0.06f),
+  )
+  drawRoundRect(
+    color = p.primary,
+    topLeft = Offset(w * 0.31f, h * 0.38f),
+    size = Size(w * 0.32f, h * 0.40f),
+    cornerRadius = CornerRadius(w * 0.10f, w * 0.10f),
+    style = Stroke(width = w * 0.042f),
+  )
+  drawRoundRect(
+    color = p.primary,
+    topLeft = Offset(w * 0.37f, h * 0.27f),
+    size = Size(w * 0.20f, h * 0.11f),
+    cornerRadius = CornerRadius(w * 0.04f, w * 0.04f),
+  )
+  drawCircle(color = p.highlight, radius = w * 0.065f, center = Offset(w * 0.72f, h * 0.34f))
+}
+

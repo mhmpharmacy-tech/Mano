@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,26 +13,37 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.CleanHands
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalPharmacy
+import androidx.compose.material.icons.rounded.MedicalInformation
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Spa
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,8 +61,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,9 +77,12 @@ import com.example.ui.components.FlowchartDownConnector
 import com.example.ui.components.ManoCompactScreenHeader
 import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
+import com.example.ui.components.IranianBrandComparatorCard
 import com.example.ui.components.PediatricIconKind
+import com.example.ui.components.PediatricPharmacyProductVariantsCard
+import com.example.ui.components.PediatricSupplementCatalog
+import com.example.ui.components.PediatricSupplementTimingCard
 import com.example.ui.components.SeverityAlert
-import com.example.ui.components.SupplementsHygieneRecommendedCard
 import com.example.ui.components.TopicAccentRole
 import com.example.ui.components.resolveAccentColor
 import com.example.ui.theme.ManoTheme
@@ -93,6 +112,15 @@ private data class SupplementOrHygieneGuide(
   val icon: ImageVector,
   val iconKind: PediatricIconKind,
   val accentRole: TopicAccentRole,
+  @DrawableRes val photoResId: Int? = null,
+  val indicationTitleFa: String,
+  val indicationFa: String,
+  val recommendedDosageFa: String,
+  val maxDoseTitleFa: String,
+  val maxDoseFa: String,
+  val commonInteractionsTitleFa: String,
+  val commonInteractionsFa: String,
+  val shortHighlightFa: String,
   val howToUseTitleFa: String,
   val howToUsePointsFa: List<String>,
   val cautionPointsFa: List<String>,
@@ -113,6 +141,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.WbSunny,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.GOLD,
+      photoResId = R.drawable.img_supp_vit_d3,
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "پیشگیری از راشیتیسم، کمک به جذب کلسیم، رشد استخوان و دندان و تقویت ایمنی شیرخوار و کودک.",
+      recommendedDosageFa = "دوز معمول روزانه از ۱۵ روزگی تا ۲ سالگی: ۴۰۰ واحد بین‌المللی (IU) ویتامین D در روز.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "ویتامین D: ۰–۶ ماه حداکثر ۱۰۰۰ IU، ۷–۱۲ ماه ۱۵۰۰ IU، ۱–۳ سال ۲۵۰۰ IU و ۴–۸ سال ۳۰۰۰ IU/روز. سقف ویتامین A زیر ۳ سال حدود ۲۰۰۰ IU/روز است.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "هم‌زمانی با شیرخشک غنی‌شده یا مولتی‌ویتامین باعث تجمع بیش از حد ویتامین A و D می‌شود؛ داروهای ضدتشنج (فنوباربیتال، فنی‌توئین) و کورتون‌ها متابولیسم ویتامین D را تغییر می‌دهند.",
+      shortHighlightFa = "زمان مصرف: صبح/ظهر همراه شیر یا غذا • سقف: ۱۰۰۰–۳۰۰۰ IU",
       howToUseTitleFa = "اصول مصرف ایمن و روزانه",
       howToUsePointsFa = listOf(
         "طبق برنامه کشوری مراقبت کودک، معمولاً از ۱۵ روزگی شروع می‌شود (نیاز روزانه رایج نوزادان ۴۰۰ واحد ویتامین D).",
@@ -128,14 +165,23 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
     SupplementOrHygieneGuide(
       id = "supp_iron",
       tab = CareGuideTab.SUPPLEMENTS,
-      shortTitleFa = "قطره آهن کودک",
-      titleFa = "قطره آهن کودک (پیشگیری از کم‌خونی)",
-      subtitleFa = "روش صحیح مصرف و جلوگیری از تغییر رنگ دندان‌ها",
-      ageLabelFa = "۶ تا ۲۴ ماه",
+      shortTitleFa = "آهن (قطره و شربت)",
+      titleFa = "قطره و شربت آهن کودک (سیدرال، لیپوزوفر، فروفورت، فروگلوبین)",
+      subtitleFa = "نحوه و زمان مصرف قطره و شربت آهن و پیشگیری از سیاهی دندان",
+      ageLabelFa = "۶ تا ۲۴ ماه+",
       ageFilters = setOf(CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
       icon = Icons.Rounded.WaterDrop,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.CORAL,
+      photoResId = R.drawable.img_supp_iron,
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "پیشگیری و کمک به درمان کم‌خونی فقر آهن، حمایت از خون‌سازی، اکسیژن‌رسانی و تکامل شناختی کودک.",
+      recommendedDosageFa = "دوز رایج پیشگیری ۶ تا ۲۴ ماه: حدود ۱ میلی‌گرم/کیلوگرم آهن المنتال در روز (حداکثر حدود ۱۵ میلی‌گرم/روز برای پیشگیری).",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "سقف ایمنی قابل تحمل (UL) کودکان ۱ ماه تا ۱۳ سال: حداکثر ۴۰ میلی‌گرم آهن المنتال در روز از تمام منابع. مقادیر بالاتر خطر مسمومیت حاد دارد.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "شیر، ماست، کلسیم و چای جذب را کاهش می‌دهند (۱–۲ ساعت فاصله)؛ زینک بالا با جذب آهن رقابت می‌کند؛ با لووتیروکسین، آنتی‌اسیدها و کینولون/تتراسایکلین تداخل دارد (حداقل ۲ ساعت فاصله). ویتامین C جذب را افزایش می‌دهد.",
+      shortHighlightFa = "زمان مصرف: قطره بین وعده‌ها (۱–۲ ساعت از شیر) • شربت پس از غذا • سیدرال، لیپوزوفر، فروگلوبین",
       howToUseTitleFa = "نحوه دادن قطره آهن بدون سیاه شدن دندان",
       howToUsePointsFa = listOf(
         "معمولاً هم‌زمان با شروع غذای کمکی (پایان ۶ ماهگی) آغاز می‌شود؛ در نوزادان نارس زمان شروع ممکن است زودتر و با نظر پزشک باشد.",
@@ -151,14 +197,23 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
     SupplementOrHygieneGuide(
       id = "supp_zinc_multi",
       tab = CareGuideTab.SUPPLEMENTS,
-      shortTitleFa = "زینک و مولتی‌ویتامین",
-      titleFa = "مکمل زینک (روی) و مولتی‌ویتامین کودکان",
-      subtitleFa = "چه زمانی لازم است و چگونه از تداخل مکمل‌ها جلوگیری کنیم؟",
+      shortTitleFa = "مولتی‌ویتامین و زینک",
+      titleFa = "قطره و شربت مولتی‌ویتامین و زینک (پدیابست، آدزیر، سانستول، میم)",
+      subtitleFa = "نحوه و زمان مصرف قطره و شربت‌های مولتی‌ویتامین و روی کودک",
       ageLabelFa = "۶ ماه تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
       icon = Icons.Rounded.HealthAndSafety,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.TEAL,
+      photoResId = R.drawable.img_supp_zinc_multi,
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "کاهش طول و شدت اسهال حاد کودک (WHO)، جبران کمبود روی، کمک به ترمیم مخاط و حمایت از رشد و ایمنی.",
+      recommendedDosageFa = "در دوره اسهال حاد زیر نظر پزشک یا داروساز: زیر ۶ ماه ۱۰ mg و ۶ ماه تا ۵ سال ۲۰ mg زینک المنتال به مدت ۱۰–۱۴ روز.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "سقف ایمنی مصرف مزمن زینک (IOM): ۰–۶ ماه ۴ mg، ۷–۱۲ ماه ۵ mg، ۱–۳ سال ۷ mg و ۴–۸ سال ۱۲ mg/روز (در اسهال حاد کوتاه‌مدت زیر نظر پزشک تا ۲۰ mg/روز).",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "هم‌زمانی با قطره آهن یا کلسیم جذب هر دو را کم می‌کند (۱–۲ ساعت فاصله)؛ مصرف طولانی دوز بالای زینک باعث کمبود مس می‌شود؛ با کینولون‌ها و تتراسایکلین تداخل جذب دارد (۲–۴ ساعت فاصله).",
+      shortHighlightFa = "زمان مصرف: صبح/ظهر همراه غذا (نه شب) • پدیابست، آدزیر، سانستول، میم",
       howToUseTitleFa = "راهنمای انتخاب آگاهانه",
       howToUsePointsFa = listOf(
         "برای کودکان با رشد طبیعی و تغذیه متنوع، مصرف خودسرانه شربت‌های مولتی‌ویتامین یا اشتهاآور ضروری نیست.",
@@ -174,14 +229,23 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
     SupplementOrHygieneGuide(
       id = "supp_probiotic",
       tab = CareGuideTab.SUPPLEMENTS,
-      shortTitleFa = "قطره پروبیوتیک",
-      titleFa = "قطره پروبیوتیک و مراقبت گوارش شیرخوار",
-      subtitleFa = "کمک به تعادل فلور روده و نکات نگهداری حساس به دما",
+      shortTitleFa = "پروبیوتیک کودک",
+      titleFa = "پروبیوتیک کودک (پدی‌لاکت، بایوکید، پروکید، کیدی‌لاکت)",
+      subtitleFa = "نحوه و زمان مصرف قطره و ساشه پروبیوتیک و نکات نگهداری",
       ageLabelFa = "نوزادی تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
       icon = Icons.Rounded.ChildCare,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.SKY,
+      photoResId = R.drawable.img_supp_probiotic,
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "کمک به تعادل میکروبیوم روده، کاهش اسهال ویروسی یا اسهال ناشی از آنتی‌بیوتیک و کمک به آرامش گوارش شیرخوار.",
+      recommendedDosageFa = "وابسته به سویه و برند روی بروشور: در بسیاری از قطره‌های شیرخواران ۵ قطره (۱۰⁸ تا ۱۰⁹ CFU) یک‌بار در روز.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "سقف واحد جهانی (UL) تعریف نشده است؛ حداکثر مجاز، رعایت دقیق دوز روی برچسب همان سویه (معمولاً ۱۰⁸ تا ۱۰¹⁰ CFU/روز) و پرهیز از ترکیب چند برند هم‌زمان.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "آنتی‌بیوتیک‌های خوراکی باکتری‌های پروبیوتیک را غیرفعال می‌کنند (حداقل ۲ ساعت فاصله)؛ شیر یا غذای داغ پروبیوتیک را از بین می‌برد؛ سویه‌های مخمری با داروهای ضدقارچ تداخل دارند.",
+      shortHighlightFa = "زمان مصرف: همراه شیر/غذای ولرم • ۲ ساعت از آنتی‌بیوتیک • پدی‌لاکت، بایوکید، پروکید",
       howToUseTitleFa = "نکات کلیدی مصرف و نگهداری",
       howToUsePointsFa = listOf(
         "پروبیوتیک‌ها باکتری‌های مفید زنده هستند؛ پیش از دادن، شیشه قطره را به‌آرامی تکان دهید تا سوسپانسیون یکنواخت شود.",
@@ -205,6 +269,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.Spa,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.PLUM,
+      photoResId = R.drawable.img_supp_omega3,
+      indicationTitleFa = "کاربرد مکمل",
+      indicationFa = "تأمین DHA و EPA برای حمایت از رشد مغز، تمرکز و تکامل بینایی در کودکانی که مصرف ماهی پایینی دارند.",
+      recommendedDosageFa = "مقدار معمول تغذیه‌ای در کودکان ۲ تا ۶ سال: حدود ۱۰۰ تا ۲۵۰ میلی‌گرم ترکیبی EPA+DHA در روز همراه وعده غذایی.",
+      maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
+      maxDoseFa = "در کودکان بدون تجویز تخصصی، مجموع EPA+DHA نباید از حدود ۵۰۰ تا ۱۰۰۰ میلی‌گرم در روز فراتر رود؛ از دادن دوز بزرگسالان به کودک خودداری شود.",
+      commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
+      commonInteractionsFa = "مصرف هم‌زمان با داروهای ضدانعقاد، ضدپلاکت (مثل آسپرین) و مصرف طولانی NSAIDها (ایبوپروفن) می‌تواند احتمال کبودی یا خونریزی را افزایش دهد؛ در آلرژی به ماهی منع مصرف دارد.",
+      shortHighlightFa = "زمان مصرف: همراه ناهار یا شام • شربت امگا-۳ کودکان • سقف: ۵۰۰–۱۰۰۰ mg",
       howToUseTitleFa = "اصول انتخاب و مصرف ایمن",
       howToUsePointsFa = listOf(
         "بهترین منبع امگا-۳، مصرف هفتگی ماهی‌های کم‌جیوه در برنامه غذایی است؛ مکمل امگا-۳ برای کودکانی مطرح می‌شود که ماهی نمی‌خورند.",
@@ -229,6 +302,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.CleanHands,
       iconKind = PediatricIconKind.FAMILY,
       accentRole = TopicAccentRole.TEAL,
+      photoResId = R.drawable.img_hyg_oral_teeth,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "پیشگیری از پوسیدگی زودرس دندان‌های شیری و حفظ سلامت لثه از بدو تولد تا ۶ سالگی.",
+      recommendedDosageFa = "تا ۳ سالگی به اندازه «یک دانه برنج» و ۳ تا ۶ سالگی «یک نخود کوچک» خمیردندان فلورایددار، روزی ۲ بار.",
+      maxDoseTitleFa = "سقف ایمن مصرف فلوراید",
+      maxDoseFa = "تجاوز نکردن از اندازه «دانه برنج» زیر ۳ سال و «یک نخود» در ۳ تا ۶ سالگی برای جلوگیری از بلع اضافی فلوراید.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "هماهنگی با دندانپزشک در صورت مصرف قطره فلوراید؛ پرهیز از خواباندن کودک با شیشه‌شیر یا آبمیوه.",
+      shortHighlightFa = "کاربرد: پیشگیری از پوسیدگی • سقف: دانه برنج تا نخود",
       howToUseTitleFa = "مراقبت سنی مرحله‌به‌مرحله",
       howToUsePointsFa = listOf(
         "پیش از رویش دندان: روزی یک‌بار لثه نوزاد را با گاز استریل مرطوب و تمیز به‌آرامی پاک کنید.",
@@ -251,6 +333,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.WaterDrop,
       iconKind = PediatricIconKind.DIAPER,
       accentRole = TopicAccentRole.SKY,
+      photoResId = R.drawable.img_hyg_bath_shampoo,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "شست‌وشوی ملایم پوست حساس کودک بدون آسیب به سد دفاعی پوست و مراقبت خشک از بند ناف.",
+      recommendedDosageFa = "مقدار کم شوینده سندت بدون عطر در حمام ۵ تا ۱۰ دقیقه‌ای با آب ولرم حدود ۳۷ درجه (۲ تا ۳ بار در هفته).",
+      maxDoseTitleFa = "سقف و تکرار ایمن",
+      maxDoseFa = "۲ تا ۳ نوبت حمام در هفته برای نوزاد کافی است؛ آب داغ و شست‌وشوی زیاد خشکی پوست را بیشتر می‌کند.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "روی بند ناف الکل، بتادین یا پودر نزنید و هم‌زمان از شوینده عطردار یا صابون قلیایی استفاده نکنید.",
+      shortHighlightFa = "کاربرد: شست‌وشوی ملایم • سقف: ۲–۳ بار در هفته",
       howToUseTitleFa = "راهنمای حمام ایمن در خانه",
       howToUsePointsFa = listOf(
         "تا پیش از افتادن کامل بند ناف، نوزاد را به‌صورت اسفنجی (Sponge Bath) تمیز کنید و بند ناف را خشک و باز نگه دارید.",
@@ -273,6 +364,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.Spa,
       iconKind = PediatricIconKind.DIAPER,
       accentRole = TopicAccentRole.SAGE,
+      photoResId = R.drawable.img_hyg_diaper_cream,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "ایجاد سد فیزیکی محافظ در برابر رطوبت و پیشگیری از التهاب و سوختگی ناحیه پوشک.",
+      recommendedDosageFa = "لایه نازک کرم زینک اکساید ساده روی پوست کاملاً خشک در هر تعویض پوشک.",
+      maxDoseTitleFa = "سقف مصرف ایمن",
+      maxDoseFa = "لایه نازک در هر تعویض؛ از زدن پمادهای کورتونی بدون نسخه در ناحیه پوشک پرهیز شود.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "از پودر تالک، دستمال‌های الکلی/عطردار و ترکیب خودسرانه پمادهای کورتونی قوی پرهیز کنید.",
+      shortHighlightFa = "کاربرد: محافظت پوست پوشک • پرهیز از کورتون و تالک",
       howToUseTitleFa = "گام‌های طلایی تعویض پوشک",
       howToUsePointsFa = listOf(
         "شست‌وشو را همیشه از جلو به عقب با آب ولرم انجام دهید و با حوله نخی نرم (به‌صورت ضربه‌ای، نه کشیدنی) خشک کنید.",
@@ -295,6 +395,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.ChildCare,
       iconKind = PediatricIconKind.DEVICE,
       accentRole = TopicAccentRole.CORAL,
+      photoResId = R.drawable.img_hyg_nose_eye_ear,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "باز کردن ملایم راه بینی پیش از شیر خوردن و پاکسازی ایمن چشم و لاله گوش.",
+      recommendedDosageFa = "۱ تا ۲ قطره سرم نرمال سالین ۰.۹٪ در هر سوراخ بینی پیش از شیر خوردن یا خواب.",
+      maxDoseTitleFa = "سقف ایمن مصرف",
+      maxDoseFa = "سرم سالین ۰.۹٪ فاقد دارو است؛ اسپری‌های ضداحتقان دارویی در خردسالان بدون تجویز ممنوع هستند.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "از قطره‌های ضداحتقان بزرگسالان یا گوش‌پاک‌کن داخل مجرای گوش استفاده نکنید.",
+      shortHighlightFa = "کاربرد: تنفس راحت‌تر • پرهیز از گوش‌پاک‌کن",
       howToUseTitleFa = "روش بی‌خطر پاکسازی",
       howToUsePointsFa = listOf(
         "گرفتگی بینی شیرخوار: چند قطره سرم کلرید سدیم ۰.۹٪ (نرمال سالین) پیش از شیر خوردن یا خواب و در صورت نیاز مکش بسیار ملایم با پوآر تمیز.",
@@ -317,6 +426,15 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.CleanHands,
       iconKind = PediatricIconKind.FAMILY,
       accentRole = TopicAccentRole.GOLD,
+      photoResId = R.drawable.img_hyg_hands_bottles,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "قطع زنجیره انتقال عفونت‌های گوارشی و تنفسی و پیشگیری از خراشیدگی پوست نوزاد.",
+      recommendedDosageFa = "شستن دست‌ها دست‌کم ۲۰ ثانیه با آب و صابون ملایم پیش از غذا و پس از بازی.",
+      maxDoseTitleFa = "حد ایمن ضدعفونی‌کننده‌ها",
+      maxDoseFa = "آب و صابون در اولویت است؛ ژل‌های الکلی فقط با نظارت کامل بزرگسال و دور از دسترس کودک نگهداری شوند.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "استفاده از شوینده قوی بدون آبکشی کامل ظروف شیرخوار یا ژل الکلی پیش از مکیدن انگشت خطرناک است.",
+      shortHighlightFa = "کاربرد: پیشگیری از عفونت • اولویت آب و صابون",
       howToUseTitleFa = "عادت‌های ایمن و ساده روزمره",
       howToUsePointsFa = listOf(
         "ناخن‌های نوزاد را هنگام خواب و با ناخن‌گیر یا سوهان نرم مخصوص کودک به شکل صاف و بدون لبه‌های تیز کوتاه کنید.",
@@ -362,6 +480,10 @@ fun SupplementsHygieneScreen(
   var checkedRoutineIds by remember { mutableStateOf(emptySet<String>()) }
   var selectedGuide by remember { mutableStateOf<SupplementOrHygieneGuide?>(null) }
   var showChecklistSheet by remember { mutableStateOf(false) }
+  var compareCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
+  var compareLeftVariantId by rememberSaveable { mutableStateOf<String?>(null) }
+  val listState = rememberLazyListState()
+  val coroutineScope = rememberCoroutineScope()
 
   val activeTab = CareGuideTab.entries[selectedTabIndex.coerceIn(0, CareGuideTab.entries.lastIndex)]
   val activeAgeFilter = CareAgeFilter.entries.firstOrNull { it.id == selectedAgeFilterId } ?: CareAgeFilter.ALL
@@ -376,9 +498,12 @@ fun SupplementsHygieneScreen(
           if (normQuery.isBlank()) {
             true
           } else {
+            val catalogText = PediatricSupplementCatalog.forGuideId(guide.id)?.buildSearchableText().orEmpty()
             val haystack =
               PersianNormalizer.normalize(
-                "${guide.titleFa} ${guide.shortTitleFa} ${guide.subtitleFa} ${guide.ageLabelFa} ${guide.howToUsePointsFa.joinToString(" ")} ${guide.cautionPointsFa.joinToString(" ")}"
+                "${guide.titleFa} ${guide.shortTitleFa} ${guide.subtitleFa} ${guide.ageLabelFa} " +
+                  "${guide.indicationFa} ${guide.maxDoseFa} ${guide.commonInteractionsFa} " +
+                  "${guide.howToUsePointsFa.joinToString(" ")} ${guide.cautionPointsFa.joinToString(" ")} $catalogText"
               )
             haystack.contains(normQuery)
           }
@@ -391,6 +516,7 @@ fun SupplementsHygieneScreen(
     contentAlignment = Alignment.TopCenter,
   ) {
     LazyColumn(
+      state = listState,
       modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).testTag("supplements_hygiene_list"),
       contentPadding =
         PaddingValues(
@@ -489,7 +615,7 @@ fun SupplementsHygieneScreen(
           OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("جست‌وجو: آهن، ویتامین D، مسواک، پوشک...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text("جست‌وجو: پدی‌لاکت، سیدرال، فیروز، ایروکس، هیدرودرم...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
             trailingIcon = {
               if (searchQuery.isNotEmpty()) {
@@ -547,12 +673,32 @@ fun SupplementsHygieneScreen(
       }
 
       // 5. Compact 2-Column Icon Flowchart Grid (All 5 guides + Daily Checklist fit above the fold!)
-      item {
-        val gridEntries: List<Pair<SupplementOrHygieneGuide?, Boolean>> =
-          visibleGuides.map { it to false } + (null to true)
-        val rows = gridEntries.chunked(2)
+      if (visibleGuides.isEmpty()) {
+        item {
+          com.example.ui.components.ManoSectionEmptyStateCard(
+            domain = com.example.ui.components.ManoEmptyStateDomain.SUPPLEMENTS,
+            titleFa = "راهنمای مکمل یا بهداشتی با این فیلتر پیدا نشد",
+            subtitleFa = "عبارت جست‌وجو را پاک کنید یا برای انتخاب مکمل و محصول مناسب کودک از داروساز راهنمایی بگیرید.",
+            nextStepsFa = listOf(
+              "فیلتر سنی و جست‌وجو را بازنشانی کنید تا همه راهنماها برگردند.",
+              "در صورت تردید درباره قطره آهن یا ویتامین D با داروساز مشورت کنید.",
+            ),
+            primaryActionLabelFa = "نمایش همه راهنماها",
+            onPrimaryAction = {
+              searchQuery = ""
+              selectedAgeFilterId = CareAgeFilter.ALL.id
+            },
+            secondaryActionLabelFa = "پرسش از داروساز",
+            onSecondaryAction = { onNavigateAskPharmacist("supplement") },
+          )
+        }
+      } else {
+        item {
+          val gridEntries: List<Pair<SupplementOrHygieneGuide?, Boolean>> =
+            visibleGuides.map { it to false } + (null to true)
+          val rows = gridEntries.chunked(2)
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           rows.forEachIndexed { rowIdx, pair ->
             Row(
               modifier = Modifier.fillMaxWidth(),
@@ -577,6 +723,8 @@ fun SupplementsHygieneScreen(
                     subtitleFa = guide.ageLabelFa,
                     icon = guide.icon,
                     accentColor = guide.accentRole.resolveAccentColor(),
+                    photoResId = guide.photoResId,
+                    photoTestTag = guide.photoResId?.let { "guide_card_photo_${guide.id}" },
                     stepNumberFa = stepNum,
                     onClick = { selectedGuide = guide },
                     modifier = Modifier.weight(1f).testTag("guide_card_${guide.id}"),
@@ -588,13 +736,28 @@ fun SupplementsHygieneScreen(
               }
             }
           }
+          }
         }
       }
 
-      // 5B. Icon-driven Recommended Products Card + Dedicated Ask Pharmacist CTA
+      // 5B. Internal Commonly Used Child Supplements Section with "اطلاعات بیشتر" Buttons
       item {
-        SupplementsHygieneRecommendedCard(
-          onAskPharmacist = onNavigateAskPharmacist,
+        val popularSupplements =
+          remember {
+            CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES.filter { it.tab == CareGuideTab.SUPPLEMENTS }
+          }
+        CommonlyUsedSupplementsSection(
+          supplements = popularSupplements,
+          onMoreInfoClick = { guide -> selectedGuide = guide },
+        )
+      }
+
+      // 5C. Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
+      item(key = "iranian_brand_comparator") {
+        IranianBrandComparatorCard(
+          preferredCategoryId = compareCategoryId,
+          preferredLeftVariantId = compareLeftVariantId,
+          showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
         )
       }
 
@@ -627,7 +790,7 @@ fun SupplementsHygieneScreen(
     }
   }
 
-  // Detail Flowchart Bottom Sheet for any tapped guide icon
+  // Detail Flowchart Bottom Sheet for any tapped guide icon or "اطلاعات بیشتر" button
   selectedGuide?.let { guide ->
     val accent = guide.accentRole.resolveAccentColor()
     ManoFlowDetailBottomSheet(
@@ -637,6 +800,143 @@ fun SupplementsHygieneScreen(
       accentColor = accent,
       onDismiss = { selectedGuide = null },
     ) {
+      if (guide.photoResId != null) {
+        Surface(
+          shape = RoundedCornerShape(16.dp),
+          border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .height(156.dp)
+              .testTag("supplement_guide_sheet_photo_${guide.id}"),
+        ) {
+          Image(
+            painter = painterResource(id = guide.photoResId),
+            contentDescription = guide.titleFa,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+          )
+        }
+      }
+      Surface(
+        color = manoCardSurface(),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
+        modifier = Modifier.fillMaxWidth().testTag("supplement_guide_detail_sheet"),
+      ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(
+            text = "۱. ${guide.indicationTitleFa}",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = accent,
+          )
+          Text(
+            text = guide.indicationFa,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+        }
+      }
+      val usageGuide = remember(guide.id) { PediatricSupplementCatalog.forGuideId(guide.id) }
+      if (usageGuide != null) {
+        PediatricSupplementTimingCard(
+          timingHeadlineFa = usageGuide.timingHeadlineFa,
+          timingDetailsFa = usageGuide.timingDetailsFa,
+          accentColor = accent,
+          testTagValue = "supplement_guide_sheet_timing_card",
+        )
+        PediatricPharmacyProductVariantsCard(
+          usageGuide = usageGuide,
+          accentColor = accent,
+          testTagValue = "supplement_guide_sheet_variants_card",
+          onCompareVariant = { variant ->
+            val cmpCat = PediatricSupplementCatalog.findCompareCategoryForVariant(variant.id)
+            if (cmpCat != null) {
+              compareCategoryId = cmpCat.id
+              compareLeftVariantId = variant.id
+              selectedGuide = null
+              coroutineScope.launch {
+                listState.animateScrollToItem(index = 6)
+              }
+            }
+          },
+        )
+      }
+
+      Surface(
+        color = accent.copy(alpha = 0.08f),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.34f)),
+        modifier = Modifier.fillMaxWidth().testTag("supplement_guide_sheet_max_dose_card"),
+      ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Rounded.MedicalInformation, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+            Text(
+              text = "۲. دوز مرجع و ${guide.maxDoseTitleFa}",
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.Bold,
+              color = accent,
+            )
+          }
+          Text(
+            text = guide.recommendedDosageFa,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+          Surface(
+            color = manoCardSurface(),
+            shape = RoundedCornerShape(12.dp),
+            border = BorderStroke(1.dp, ManoTheme.colors.coral.border),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Row(
+              modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalAlignment = Alignment.Top,
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.WarningAmber,
+                contentDescription = null,
+                tint = ManoTheme.colors.coral.accent,
+                modifier = Modifier.size(16.dp),
+              )
+              Text(
+                text = guide.maxDoseFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+            }
+          }
+        }
+      }
+
+      Surface(
+        color = ManoTheme.colors.gold.container,
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, ManoTheme.colors.gold.border),
+        modifier = Modifier.fillMaxWidth().testTag("supplement_guide_sheet_interactions_card"),
+      ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Icons.Rounded.SwapHoriz, contentDescription = null, tint = ManoTheme.colors.gold.accent, modifier = Modifier.size(18.dp))
+            Text(
+              text = "۳. ${guide.commonInteractionsTitleFa}",
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.Bold,
+              color = ManoTheme.colors.gold.accentInk,
+            )
+          }
+          Text(
+            text = guide.commonInteractionsFa,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+        }
+      }
+
       Surface(
         color = manoCardSurface(),
         shape = RoundedCornerShape(16.dp),
@@ -645,7 +945,7 @@ fun SupplementsHygieneScreen(
       ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-            text = "۱. ${guide.howToUseTitleFa}",
+            text = "۴. ${guide.howToUseTitleFa}",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = accent,
@@ -724,6 +1024,189 @@ fun SupplementsHygieneScreen(
         modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
       ) {
         Text("پرسش از داروساز درباره برنامه روزانه مکمل")
+      }
+    }
+  }
+}
+
+@Composable
+private fun CommonlyUsedSupplementsSection(
+  supplements: List<SupplementOrHygieneGuide>,
+  onMoreInfoClick: (SupplementOrHygieneGuide) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  if (supplements.isEmpty()) return
+  val primaryAccent = MaterialTheme.colorScheme.primary
+
+  Surface(
+    color = manoCardSurface(),
+    shape = RoundedCornerShape(20.dp),
+    border = BorderStroke(1.dp, manoBorderColor()),
+    shadowElevation = 1.dp,
+    modifier = modifier.fillMaxWidth().testTag("popular_supplements_section"),
+  ) {
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(14.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        Surface(
+          color = primaryAccent.copy(alpha = 0.12f),
+          shape = RoundedCornerShape(12.dp),
+          modifier = Modifier.size(38.dp),
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = Icons.Rounded.HealthAndSafety,
+              contentDescription = null,
+              tint = primaryAccent,
+              modifier = Modifier.size(20.dp),
+            )
+          }
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(
+            text = "مکمل‌های پرمصرف کودک",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+          )
+          Text(
+            text = "قطره، شربت و ساشه مکمل‌های کودک با نحوه مصرف و زمان مصرف",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
+      }
+
+      HorizontalDivider(color = manoBorderColor())
+
+      supplements.forEachIndexed { index, supplement ->
+        val accent = supplement.accentRole.resolveAccentColor()
+        Row(
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .padding(vertical = 4.dp)
+              .testTag("popular_supplement_item_${supplement.id}"),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          if (supplement.photoResId != null) {
+            Surface(
+              shape = RoundedCornerShape(13.dp),
+              border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
+              modifier = Modifier.size(48.dp).testTag("popular_supplement_photo_${supplement.id}"),
+            ) {
+              Image(
+                painter = painterResource(id = supplement.photoResId),
+                contentDescription = supplement.titleFa,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(13.dp)),
+              )
+            }
+          } else {
+            Surface(
+              color = accent.copy(alpha = 0.14f),
+              shape = RoundedCornerShape(12.dp),
+              border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
+              modifier = Modifier.size(48.dp),
+            ) {
+              Box(contentAlignment = Alignment.Center) {
+                Icon(
+                  imageVector = supplement.icon,
+                  contentDescription = null,
+                  tint = accent,
+                  modifier = Modifier.size(22.dp),
+                )
+              }
+            }
+          }
+
+          Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+          ) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              Text(
+                text = supplement.shortTitleFa,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+              )
+              Surface(
+                color = accent.copy(alpha = 0.12f),
+                shape = RoundedCornerShape(8.dp),
+              ) {
+                Text(
+                  text = supplement.ageLabelFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.SemiBold,
+                  color = accent,
+                  modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                  maxLines = 1,
+                )
+              }
+            }
+            Text(
+              text = supplement.subtitleFa,
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+              text = supplement.shortHighlightFa,
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.Medium,
+              color = accent,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+
+          FilledTonalButton(
+            onClick = { onMoreInfoClick(supplement) },
+            shape = RoundedCornerShape(12.dp),
+            colors =
+              ButtonDefaults.filledTonalButtonColors(
+                containerColor = accent.copy(alpha = 0.14f),
+                contentColor = accent,
+              ),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+            modifier =
+              Modifier
+                .minimumInteractiveComponentSize()
+                .testTag("popular_supplement_more_btn_${supplement.id}"),
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.Info,
+              contentDescription = null,
+              modifier = Modifier.size(15.dp),
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+              text = "اطلاعات بیشتر",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.Bold,
+              maxLines = 1,
+            )
+          }
+        }
+
+        if (index < supplements.lastIndex) {
+          HorizontalDivider(color = manoBorderColor().copy(alpha = 0.7f))
+        }
       }
     }
   }

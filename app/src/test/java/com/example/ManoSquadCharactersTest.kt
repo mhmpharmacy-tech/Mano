@@ -291,7 +291,25 @@ class ManoSquadCharactersTest {
 
   @Test
   fun typographyAndColorContrast_meetScientificReadingHierarchyAndWcagStandards() {
-    val typo = com.example.ui.theme.ManoTypography
+    val typo = com.example.ui.theme.MaterialTypography
+    val headingSlots = listOf(
+      typo.displayLarge, typo.displayMedium, typo.displaySmall,
+      typo.headlineLarge, typo.headlineMedium, typo.headlineSmall,
+      typo.titleLarge, typo.titleMedium, typo.titleSmall,
+    )
+    val bodyAndLabelSlots = listOf(
+      typo.bodyLarge, typo.bodyMedium, typo.bodySmall,
+      typo.labelLarge, typo.labelMedium, typo.labelSmall,
+    )
+    headingSlots.forEach { style ->
+      assertEquals(com.example.ui.theme.ReadexProFontFamily, style.fontFamily)
+      assertEquals(androidx.compose.ui.text.style.TextDirection.Rtl, style.textDirection)
+    }
+    bodyAndLabelSlots.forEach { style ->
+      assertEquals(com.example.ui.theme.VazirmatnFontFamily, style.fontFamily)
+      assertEquals(androidx.compose.ui.text.style.TextDirection.Rtl, style.textDirection)
+    }
+
     // Assert clear descending typographic hierarchy
     assertTrue(typo.displayLarge.fontSize > typo.headlineLarge.fontSize)
     assertTrue(typo.headlineLarge.fontSize > typo.headlineMedium.fontSize)

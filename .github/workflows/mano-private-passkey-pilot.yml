@@ -1,0 +1,82 @@
+name: MANO private passkey pilot (disposable)
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'server/**'
+      - 'independent-backend/**'
+      - 'package*.json'
+      - '.github/workflows/mano-private-passkey-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  private-passkey-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-admin-synthetic-only
+          POSTGRES_DB: mano_stage
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: independent-backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix .. --ignore-scripts --no-audit --no-fund
+      - run: npx --prefix .. playwright install --with-deps chromium
+      - name: Enable authenticated TLS on disposable CI PostgreSQL only
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/mano-ci-tls"
+          mkdir -p "$d"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=MANO-CI-CA -keyout "$d/ca.key" -out "$d/ca.crt"
+          openssl req -newkey rsa:2048 -nodes -subj /CN=localhost -keyout "$d/server.key" -out "$d/server.csr"
+          printf 'subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n' > "$d/server.ext"
+          openssl x509 -req -in "$d/server.csr" -CA "$d/ca.crt" -CAkey "$d/ca.key" -CAcreateserial -days 1 -extfile "$d/server.ext" -out "$d/server.crt"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=Untrusted-CI -keyout "$d/wrong.key" -out "$d/wrong.crt"
+          docker cp "$d/server.key" "$PG_CONTAINER:/tmp/mano-server.key"
+          docker cp "$d/server.crt" "$PG_CONTAINER:/tmp/mano-server.crt"
+          docker exec -u root "$PG_CONTAINER" chown postgres:postgres /tmp/mano-server.key /tmp/mano-server.crt
+          docker exec -u root "$PG_CONTAINER" chmod 600 /tmp/mano-server.key
+          docker exec -u postgres "$PG_CONTAINER" psql -d mano_stage -c "ALTER SYSTEM SET ssl_cert_file='/tmp/mano-server.crt'"
+          docker exec -u postgres "$PG_CONTAINER" psql -d mano_stage -c "ALTER SYSTEM SET ssl_key_file='/tmp/mano-server.key'"
+          docker exec -u postgres "$PG_CONTAINER" psql -d mano_stage -c "ALTER SYSTEM SET ssl=on"
+          docker exec -u postgres "$PG_CONTAINER" psql -d mano_stage -c "SELECT pg_reload_conf()"
+          for i in $(seq 1 15); do
+            if [ "$(docker exec -u postgres "$PG_CONTAINER" psql -d mano_stage -Atc 'SHOW ssl')" = "on" ]; then break; fi
+            sleep 1
+          done
+          test "$(docker exec -u postgres "$PG_CONTAINER" psql -d mano_stage -Atc 'SHOW ssl')" = "on"
+      - name: Verify two independent passkey accounts in the product
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+          MANO_CARE_TEST_DISPOSABLE: 'true'
+          MANO_CARE_DATABASE_URL: postgresql://mano_care_app:ci-care-only@localhost:5432/mano_care
+          MANO_CARE_OPERATOR_URL: postgresql://postgres:ci-admin-synthetic-only@localhost:5432/mano_care
+          MANO_CARE_DB_CA_FILE: ${{ runner.temp }}/mano-ci-tls/ca.crt
+          MANO_CARE_TLS_CERT_FILE: ${{ runner.temp }}/mano-ci-tls/server.crt
+          MANO_CARE_TLS_KEY_FILE: ${{ runner.temp }}/mano-ci-tls/server.key
+        run: |
+          docker exec -u postgres "$PG_CONTAINER" createdb mano_care
+          docker exec -u postgres "$PG_CONTAINER" psql -d mano_care -v ON_ERROR_STOP=1 -c "CREATE ROLE mano_care_app LOGIN PASSWORD 'ci-care-only'"
+          MANO_CARE_LIARA_REVIEW=true VITE_MANO_PRIVATE_CARE=true VITE_MANO_ONLINE_ENABLED=false npm run build --prefix ..
+          node care/pilot.test.mjs

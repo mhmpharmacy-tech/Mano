@@ -299,6 +299,8 @@ fun ManoAlgorithmicNavIcon(
     when (tabTag) {
       "nav_home" -> drawHomeSanctuaryGlyph(w, h, strokeW, t, tint, accentColor)
       "nav_symptoms" -> drawSymptomPulseGlyph(w, h, strokeW, t, tint, accentColor)
+      "nav_fever" -> drawFeverCalculatorGlyph(w, h, strokeW, t, tint, accentColor)
+      "nav_all" -> drawAllToolsGridGlyph(w, h, strokeW, t, tint, accentColor)
       "nav_supplements_hygiene" -> drawSupplementsHygieneGlyph(w, h, strokeW, t, tint, accentColor)
       "nav_pharmacist" -> drawPharmacistCareGlyph(w, h, strokeW, t, tint, accentColor)
       "nav_medicines" -> drawMedicineSyringeGlyph(w, h, strokeW, t, tint, accentColor)
@@ -669,5 +671,84 @@ private fun DrawScope.drawPharmacistCareGlyph(
   val arm = w * (0.14f + 0.02f * t)
   drawLine(tint, Offset(cx, cy - arm), Offset(cx, cy + arm), strokeW * 1.05f, StrokeCap.Round)
   drawLine(tint, Offset(cx - arm, cy), Offset(cx + arm, cy), strokeW * 1.05f, StrokeCap.Round)
+}
+
+private fun DrawScope.drawFeverCalculatorGlyph(
+  w: Float,
+  h: Float,
+  strokeW: Float,
+  t: Float,
+  tint: Color,
+  accentColor: Color,
+) {
+  // Crisp clinical dose calculator & thermometer glyph matching mockup's "تب‌بر" tab
+  val cardTopLeft = Offset(w * 0.21f, h * 0.14f)
+  val cardSize = Size(w * 0.58f, h * 0.72f)
+  val corner = CornerRadius(w * 0.12f, w * 0.12f)
+  if (t > 0.04f) {
+    drawRoundRect(
+      color = accentColor.copy(alpha = 0.18f * t),
+      topLeft = cardTopLeft,
+      size = cardSize,
+      cornerRadius = corner,
+    )
+  }
+  drawRoundRect(
+    color = tint,
+    topLeft = cardTopLeft,
+    size = cardSize,
+    cornerRadius = corner,
+    style = Stroke(width = strokeW),
+  )
+  // Top dose readout display bar
+  drawRoundRect(
+    color = tint.copy(alpha = 0.32f + 0.45f * t),
+    topLeft = Offset(w * 0.31f, h * 0.25f),
+    size = Size(w * 0.38f, h * 0.14f),
+    cornerRadius = CornerRadius(w * 0.04f, w * 0.04f),
+  )
+  // 2x2 keypad dots representing weight/dose entry
+  val dotR = w * (0.048f + 0.008f * t)
+  listOf(0.37f, 0.63f).forEach { rx ->
+    listOf(0.55f, 0.71f).forEach { ry ->
+      drawCircle(color = tint, radius = dotR, center = Offset(w * rx, h * ry))
+    }
+  }
+}
+
+private fun DrawScope.drawAllToolsGridGlyph(
+  w: Float,
+  h: Float,
+  strokeW: Float,
+  t: Float,
+  tint: Color,
+  accentColor: Color,
+) {
+  // Four clean rounded squares matching mockup's "همه" tab
+  val boxSize = Size(w * 0.27f, h * 0.27f)
+  val corner = CornerRadius(w * 0.07f, w * 0.07f)
+  val coords = listOf(
+    Offset(w * 0.18f, h * 0.18f),
+    Offset(w * 0.55f, h * 0.18f),
+    Offset(w * 0.18f, h * 0.55f),
+    Offset(w * 0.55f, h * 0.55f),
+  )
+  coords.forEach { topLeft ->
+    if (t > 0.04f) {
+      drawRoundRect(
+        color = accentColor.copy(alpha = 0.22f * t),
+        topLeft = topLeft,
+        size = boxSize,
+        cornerRadius = corner,
+      )
+    }
+    drawRoundRect(
+      color = tint,
+      topLeft = topLeft,
+      size = boxSize,
+      cornerRadius = corner,
+      style = Stroke(width = strokeW * 0.96f),
+    )
+  }
 }
 

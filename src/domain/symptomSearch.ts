@@ -41,7 +41,14 @@ export function searchKnowledgeBase(
     medications: rank(catalog.medications, (m) => [m.nameFa, m.genericNameEn, m.categoryFa, m.shortSummaryFa]),
     articles: rank(catalog.articles, (a) => [a.titleFa, a.subtitleFa, a.categoryFa, ...a.keyTakeawaysFa]),
     faqs: rank(catalog.faqs, (q) => [q.questionFa, q.shortAnswerFa, ...q.keywords]),
-    supplements: rank(catalog.supplements, (s) => [s.titleFa, s.categoryFa, s.summaryFa]),
+    supplements: rank(catalog.supplements, (s) => [
+      s.titleFa,
+      s.categoryFa,
+      s.summaryFa,
+      s.indicationFa ?? '',
+      s.maxDoseFa ?? '',
+      s.commonInteractionsFa ?? '',
+    ]),
   };
 }
 

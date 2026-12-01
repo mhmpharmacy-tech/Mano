@@ -2,6 +2,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
+  font-family: "Readex Pro";
+  src: url("/fonts/readex_pro.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn.ttf") format("truetype");
   font-weight: 400;
@@ -66,33 +74,99 @@
 }
 
 :root {
-  --mano-bg: #fffbf6;
-  --mano-surface: #ffffff;
-  --mano-surface-soft: #f5f9f6;
-  --mano-ink: #122823;
-  --mano-muted: #546963;
-  --mano-border: #dce7e1;
-  --mano-primary: #105b48;
-  --mano-primary-soft: #e9f5eb;
-  --mano-gold: #c6862e;
-  --mano-gold-soft: #fdf4e4;
-  --mano-danger: #c42b3c;
-  --mano-danger-soft: #fdf0f1;
+  color-scheme: light;
+  --mano-bg: #FBF9F4;
+  --mano-surface: #FFFFFF;
+  --mano-surface-soft: #F1F7F5;
+  --mano-soft-sage: #E1F3F0;
+  --mano-intelligent-cyan: #E1F1F7;
+  --mano-soft-lavender: #EFEBF8;
+  --mano-sky-surface: #E1F1F7;
+  --mano-ink: #122B2A;
+  --mano-muted: #476260;
+  --mano-border: #E5E0D5;
+  --mano-primary: #0F5C58;
+  --mano-primary-hover: #0B4643;
+  --mano-on-primary: #FFFFFF;
+  --mano-primary-soft: #E1F3F0;
+  --mano-primary-border: #BCE2DC;
+  --mano-banner-bg: #FBF1DC;
+  --mano-banner-border: #EAD19E;
+  --mano-banner-ink: #6B410B;
+  --mano-hero-start: #0C3D42;
+  --mano-hero-mid: #135D5B;
+  --mano-hero-end: #1F4A68;
+  --mano-hero-glow: #4CC9B8;
+  --mano-hero-halo: #F2A679;
+  --mano-gold: #945B10;
+  --mano-gold-ink: #74450A;
+  --mano-gold-soft: #FBF1DC;
+  --mano-gold-border: #EAD19E;
+  --mano-danger: #B84231;
+  --mano-danger-hover: #993527;
+  --mano-danger-soft: #FCECE7;
+  --mano-danger-border: #F2C9BE;
+  --mano-success: #266B45;
+  --mano-success-soft: #E7F3E8;
+  --mano-success-border: #C4E0C7;
+  --mano-info: #165E7D;
+  --mano-info-ink: #124C66;
+  --mano-info-soft: #E1F1F7;
+  --mano-info-border: #BCDCE9;
+  --mano-plum: #5B458B;
+  --mano-plum-ink: #483572;
+  --mano-plum-border: #D5CBEA;
+  --mano-radius-badge: 10px;
+  --mano-radius-control: 14px;
+  --mano-radius-card: 18px;
+  --mano-radius-hero: 24px;
+  --mano-radius-dock: 22px;
+  --mano-touch-min: 48px;
 }
 
 .dark {
-  --mano-bg: #0b1220;
-  --mano-surface: #111c2e;
-  --mano-surface-soft: #16243b;
-  --mano-ink: #edf4f7;
-  --mano-muted: #9eb3c4;
-  --mano-border: #23344d;
-  --mano-primary: #00d7c7;
-  --mano-primary-soft: #0f333a;
-  --mano-gold: #f0b85c;
-  --mano-gold-soft: #312617;
-  --mano-danger: #ff6b7d;
-  --mano-danger-soft: #3a1a23;
+  color-scheme: dark;
+  --mano-bg: #0B1618;
+  --mano-surface: #122226;
+  --mano-surface-soft: #192F34;
+  --mano-soft-sage: #143232;
+  --mano-intelligent-cyan: #142E3D;
+  --mano-soft-lavender: #27213B;
+  --mano-sky-surface: #142E3D;
+  --mano-ink: #F6F4EE;
+  --mano-muted: #A4BEB9;
+  --mano-border: #264148;
+  --mano-primary: #66DFD1;
+  --mano-primary-hover: #4CC9B8;
+  --mano-on-primary: #0B1618;
+  --mano-primary-soft: #143232;
+  --mano-primary-border: #265553;
+  --mano-banner-bg: #332714;
+  --mano-banner-border: #5C4624;
+  --mano-banner-ink: #F8E3B8;
+  --mano-hero-start: #082529;
+  --mano-hero-mid: #0E3B3E;
+  --mano-hero-end: #15324A;
+  --mano-hero-glow: #4CC9B8;
+  --mano-hero-halo: #F2A679;
+  --mano-gold: #F0C674;
+  --mano-gold-ink: #F8E3B8;
+  --mano-gold-soft: #332714;
+  --mano-gold-border: #5C4624;
+  --mano-danger: #F49586;
+  --mano-danger-hover: #E87F6E;
+  --mano-danger-soft: #3A201E;
+  --mano-danger-border: #6B3934;
+  --mano-success: #7ED4A3;
+  --mano-success-soft: #173224;
+  --mano-success-border: #2B5C41;
+  --mano-info: #75C9EE;
+  --mano-info-ink: #D8F1FC;
+  --mano-info-soft: #142E3D;
+  --mano-info-border: #28536B;
+  --mano-plum: #C4B3F0;
+  --mano-plum-ink: #ECE6FA;
+  --mano-plum-border: #4B3F6E;
 }
 
 @layer base {
@@ -109,8 +183,43 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--mano-bg);
+    background-image:
+      radial-gradient(ellipse 72% 44% at 14% 6%, rgba(225, 243, 240, 0.78) 0%, transparent 66%),
+      radial-gradient(ellipse 58% 36% at 88% 4%, rgba(251, 241, 220, 0.42) 0%, transparent 62%),
+      radial-gradient(ellipse 46% 28% at 52% 100%, rgba(239, 235, 248, 0.34) 0%, transparent 68%);
     color: var(--mano-ink);
     overflow-x: hidden;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 76% 42% at 14% 8%, rgba(76, 201, 184, 0.09) 0%, transparent 66%),
+      radial-gradient(ellipse 62% 36% at 88% 6%, rgba(20, 50, 50, 0.54) 0%, transparent 64%),
+      radial-gradient(ellipse 48% 30% at 50% 100%, rgba(39, 33, 59, 0.36) 0%, transparent 68%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Readex Pro", "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mano-primary);
+    outline-offset: 3px;
+  }
+
+  :is(button, a, input, select, textarea, summary, [tabindex]) {
+    scroll-margin-block: 0;
+  }
+
+  html {
+    scroll-padding-block: 6rem;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   button,
@@ -124,28 +233,35 @@
 }
 
 .font-display-fa {
-  font-family: "Lalezar", "Vazirmatn", sans-serif;
+  font-family: "Readex Pro", "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Official Pediatric Treatment Plan Paper Theme */
+/* Editorial Pediatric Sanctuary Hero Surface */
+.mano-hero-surface {
+  background: linear-gradient(125deg, var(--mano-hero-start) 0%, var(--mano-hero-mid) 54%, var(--mano-hero-end) 100%);
+}
+
+/* Official Pediatric Treatment Plan Paper Theme (Aligned with RxIvoryPaper / RxDarkSurface) */
 .rx-paper {
-  background-color: #faf7f0;
-  color: #133b2e;
-  border-color: #d6c9a5;
+  background-color: #FBF9F4;
+  color: #122B2A;
+  border-color: #E5E0D5;
 }
 
 .dark .rx-paper {
-  background-color: #12202b;
-  color: #edf4f7;
-  border-color: #2f4b56;
+  background-color: #122226;
+  color: #F6F4EE;
+  border-color: #264148;
 }
 
 .rx-gold-rule {
-  background: linear-gradient(90deg, transparent, #b99137, transparent);
+  background: linear-gradient(90deg, transparent, var(--mano-primary), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

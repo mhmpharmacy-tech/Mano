@@ -110,18 +110,18 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
   };
 
   return (
-    <section className="rounded-3xl border border-[#DCE7E1] bg-white p-5 dark:border-[#23344D] dark:bg-[#111C2E]">
-      <div className="flex items-center gap-2 text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">
-        <FileText className="h-5 w-5 text-[#105B48] dark:text-[#00D7C7]" />
+    <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+      <div className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+        <FileText className="h-5 w-5 text-[#0F5C58] dark:text-[#66DFD1]" />
         <span>استودیو ساخت پیش‌نویس ویزیت پزشک یا داروساز</span>
       </div>
-      <p className="mt-1 text-xs leading-5 text-[#546963] dark:text-[#9EB3C4]">
+      <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
         Gemini صرفاً دستیار تنظیم ساختاریافته اطلاعات ثبت‌شده شما برای مرور پزشک/داروساز است؛ تشخیص یا دوز دارو صادر نمی‌کند.
       </p>
 
       <div className="mt-4 space-y-3">
         <div>
-          <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+          <label className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
             علت اصلی مراجعه یا دغدغه فعلی
           </label>
           <input
@@ -129,12 +129,12 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
             value={complaint}
             onChange={(e) => setComplaint(e.target.value)}
             placeholder="مثلاً تب از دیروز و بی‌اشتهایی..."
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+          <label className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
             پرسش‌ها یا یادداشت اضافی برای پزشک یا داروساز
           </label>
           <textarea
@@ -142,7 +142,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
             value={parentNotes}
             onChange={(e) => setParentNotes(e.target.value)}
             placeholder="مثلاً زمان شروع علائم، میزان ادرار یا سوال درباره تغییر شربت..."
-            className="mt-1.5 w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] p-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+            className="mt-1.5 w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
           />
         </div>
 
@@ -152,7 +152,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
             disabled={loading}
             onClick={handleGenerate}
             data-testid="visit-draft-generate-btn"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#105B48] px-5 text-sm font-bold text-white hover:bg-[#0C493A] disabled:opacity-60 dark:bg-[#00D7C7] dark:text-[#0B1220]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0F5C58] px-5 text-sm font-bold text-white hover:bg-[#0B4643] disabled:opacity-60 dark:bg-[#66DFD1] dark:text-[#0B1618]"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
             <span>{loading ? 'در حال تنظیم پیش‌نویس ویزیت...' : 'آماده‌سازی پیش‌نویس برای پزشک'}</span>
@@ -163,7 +163,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
               type="button"
               onClick={handleCancel}
               data-testid="visit-draft-cancel-btn"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E7B5BC] bg-[#FDF0F1] px-4 text-xs font-bold text-[#B32334] dark:border-[#6A2C3B] dark:bg-[#2F161E] dark:text-[#FF8594]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#F2C9BE] bg-[#FCECE7] px-4 text-xs font-bold text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]"
             >
               <XCircle className="h-4 w-4" />
               <span>لغو درخواست</span>
@@ -176,15 +176,15 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
         {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
 
         {draftText ? (
-          <div className="space-y-3 rounded-2xl border border-[#DCE7E1] bg-[#FAF7F0] p-4 dark:border-[#23344D] dark:bg-[#16243B]">
-            <div className="whitespace-pre-line text-sm leading-7 text-[#122823] dark:text-[#EDF4F7]">
+          <div className="space-y-3 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-4 dark:border-[#264148] dark:bg-[#192F34]">
+            <div className="whitespace-pre-line text-sm leading-7 text-[#122B2A] dark:text-[#F6F4EE]">
               {draftText}
             </div>
-            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#DCE7E1] dark:border-[#23344D]">
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-[#E5E0D5] dark:border-[#264148]">
               <button
                 type="button"
                 onClick={() => saveVisitDraft(complaint || 'پیش‌نویس ویزیت پزشک', draftText)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#105B48] px-3.5 text-xs font-bold text-white dark:bg-[#00D7C7] dark:text-[#0B1220]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F5C58] px-3.5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
               >
                 <Save className="h-4 w-4" />
                 <span>ذخیره در پرونده</span>
@@ -195,7 +195,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
                   await navigator.clipboard.writeText(draftText);
                   notify('متن پیش‌نویس ویزیت کپی شد.', 'success');
                 }}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3.5 text-xs font-bold text-[#122823] dark:border-[#23344D] dark:text-[#EDF4F7]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] px-3.5 text-xs font-bold text-[#122B2A] hover:bg-[#F1F7F5] dark:border-[#264148] dark:text-[#F6F4EE] dark:hover:bg-[#122226]"
               >
                 <Copy className="h-4 w-4" />
                 <span>کپی متن</span>

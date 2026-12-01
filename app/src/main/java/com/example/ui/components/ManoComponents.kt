@@ -101,7 +101,6 @@ import com.example.domain.model.MedicationMonograph
 import com.example.domain.model.MedicationSafetyCategory
 import com.example.domain.model.ReviewStatus
 import com.example.domain.model.SourceReference
-import com.example.ui.theme.AccentGold
 import com.example.ui.theme.AquaCare
 import com.example.ui.theme.AquaSurface
 import com.example.ui.theme.CautionAmber
@@ -207,18 +206,19 @@ fun ManoAtmosphericBackdrop(
   content: @Composable BoxScope.() -> Unit,
 ) {
   val isDark = LocalManoDarkTheme.current
+  val semanticColors = ManoTheme.colors
   Box(
     modifier =
       modifier
         .fillMaxSize()
         .drawWithCache {
-          val baseColor = if (isDark) DarkBackground else SoftMintCard
+          val baseColor = semanticColors.background
           val topSkyHalo =
-            if (isDark) TealGlow.copy(alpha = 0.10f) else SoftMintHalo.copy(alpha = 0.72f)
+            if (isDark) TealGlow.copy(alpha = 0.10f) else semanticColors.elevated.copy(alpha = 0.85f)
           val topMintHalo =
-            if (isDark) DarkSurfaceHigh.copy(alpha = 0.45f) else SoftSkyHalo.copy(alpha = 0.55f)
+            if (isDark) DarkSurfaceHigh.copy(alpha = 0.45f) else SoftMintHalo.copy(alpha = 0.35f)
           val midSkyAccentHalo =
-            if (isDark) TealGlow.copy(alpha = 0.06f) else SoftMintHalo.copy(alpha = 0.38f)
+            if (isDark) TealGlow.copy(alpha = 0.06f) else SoftSkyHalo.copy(alpha = 0.36f)
 
           val w = size.width.coerceAtLeast(1f)
           val h = size.height.coerceAtLeast(1f)
@@ -391,49 +391,13 @@ fun ManoBannerFrame(
   val isDark = LocalManoDarkTheme.current
   val shape = RoundedCornerShape(cornerRadius)
   val borderColor = manoBorderColor()
-  val tiltState = LocalManoDeviceTilt.current
-  var scrollNormalized by remember { mutableFloatStateOf(0f) }
-  val smoothInnerScroll by
-    animateFloatAsState(
-      targetValue = scrollNormalized,
-      animationSpec = spring(dampingRatio = 0.82f, stiffness = 130f),
-      label = "bannerInnerScrollParallax",
-    )
-  val glassRimBrush =
-    Brush.linearGradient(
-      colors =
-        if (isDark) {
-          listOf(
-            MinimalTealDark.copy(alpha = 0.30f),
-            PureWhite.copy(alpha = 0.16f),
-            borderColor.copy(alpha = 0.72f),
-          )
-        } else {
-          listOf(
-            PureWhite.copy(alpha = 0.94f),
-            MinimalTeal.copy(alpha = 0.22f),
-            borderColor.copy(alpha = 0.72f),
-          )
-        }
-    )
-
-  val floatingModifier =
-    if (floatingEnabled) {
-      Modifier.manoFloatingGlass(
-        intensity = 1f,
-        enableSheen = true,
-        onScrollNormalized = { norm -> scrollNormalized = norm },
-      )
-    } else {
-      Modifier
-    }
 
   Surface(
     color = MaterialTheme.colorScheme.surfaceVariant,
     shape = shape,
-    border = BorderStroke(0.95.dp, glassRimBrush),
-    shadowElevation = if (isDark) 3.dp else 2.dp,
-    modifier = modifier.fillMaxWidth().aspectRatio(aspectRatio).then(floatingModifier),
+    border = BorderStroke(1.dp, if (isDark) borderColor else borderColor.copy(alpha = 0.85f)),
+    shadowElevation = 0.dp,
+    modifier = modifier.fillMaxWidth().aspectRatio(aspectRatio),
   ) {
     Box(modifier = Modifier.fillMaxSize().clip(shape)) {
       Image(
@@ -441,23 +405,7 @@ fun ManoBannerFrame(
         contentDescription = contentDescription,
         contentScale = contentScale,
         alignment = Alignment.Center,
-        modifier =
-          Modifier
-            .fillMaxSize()
-            .then(
-              if (floatingEnabled) {
-                Modifier.graphicsLayer {
-                  // Subtle multi-plane inner artwork parallax inside the overscanned frosted-glass window
-                  val tilt = tiltState.value
-                  scaleX = 1.05f
-                  scaleY = 1.05f
-                  translationX = (-tilt.tiltX * 5.2f).dp.toPx()
-                  translationY = ((-tilt.tiltY * 4.2f) + (smoothInnerScroll * 5.5f)).dp.toPx()
-                }
-              } else {
-                Modifier
-              }
-            ),
+        modifier = Modifier.fillMaxSize(),
       )
       // Gentle pastel frosted-glass top mist veil for calm low-contrast depth
       Box(
@@ -533,17 +481,18 @@ fun SourceBadge(
   isDemo: Boolean = false,
   modifier: Modifier = Modifier,
 ) {
+  val colors = ManoTheme.colors
   val bg =
     when {
-      isDemo -> manoTintedSurface(PaleWarmSand, DarkGold)
-      reviewStatus == ReviewStatus.APPROVED -> manoTintedSurface(SuccessSurface, DarkSage)
-      else -> manoTintedSurface(CautionSurface, DarkGold)
+      isDemo -> colors.gold.container
+      reviewStatus == ReviewStatus.APPROVED -> colors.sage.container
+      else -> colors.gold.container
     }
   val fg =
     when {
-      isDemo -> manoSemanticAccent(CautionAmber, DarkGold)
-      reviewStatus == ReviewStatus.APPROVED -> manoSemanticAccent(SuccessEmerald, DarkSage)
-      else -> manoSemanticAccent(CautionAmber, DarkGold)
+      isDemo -> colors.gold.accent
+      reviewStatus == ReviewStatus.APPROVED -> colors.sage.accent
+      else -> colors.gold.accent
     }
   val label = if (isDemo) "نیازمند بررسی" else reviewStatus.labelFa
 
@@ -725,9 +674,9 @@ fun TopicCard(
   testTag: String = "topic_card",
 ) {
   val isDark = LocalManoDarkTheme.current
-  val shape = RoundedCornerShape(22.dp)
-  val borderColor = if (isDark) accentColor.copy(alpha = 0.28f) else HairlineBorder
-  val cardBg = if (isDark) DarkSurface else SoftMintCard
+  val shape = ManoTheme.shapes.card
+  val borderColor = if (isDark) accentColor.copy(alpha = 0.28f) else manoBorderColor()
+  val cardBg = manoCardSurface()
   Card(
     onClick = onClick,
     shape = shape,
@@ -736,12 +685,6 @@ fun TopicCard(
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = if (isDark) accentColor.copy(alpha = 0.22f) else ShadowSlate.copy(alpha = 0.13f),
-          spotColor = if (isDark) accentColor.copy(alpha = 0.20f) else ShadowSlate.copy(alpha = 0.11f),
-        )
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -797,7 +740,7 @@ fun SymptomChip(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val selectedBg = manoTintedSurface(LightMint, MaterialTheme.colorScheme.primary, lightAlpha = 1f, darkAlpha = 0.20f)
+  val selectedBg = manoTintedSurface(ManoTheme.colors.elevated, MaterialTheme.colorScheme.primary, lightAlpha = 1f, darkAlpha = 0.20f)
   val bg by animateColorAsState(if (selected) selectedBg else manoCardSurface(), label = "chipBg")
   val border by animateColorAsState(
     if (selected) MaterialTheme.colorScheme.primary else manoBorderColor(),
@@ -805,9 +748,9 @@ fun SymptomChip(
   )
   Surface(
     color = bg,
-    shape = RoundedCornerShape(14.dp),
+    shape = ManoTheme.shapes.chip,
     border = BorderStroke(if (selected) 1.5.dp else 1.dp, border),
-    modifier = modifier.clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick).minimumInteractiveComponentSize(),
+    modifier = modifier.clip(ManoTheme.shapes.chip).clickable(onClick = onClick).minimumInteractiveComponentSize(),
   ) {
     val spacing = ManoTheme.spacing
     Text(
@@ -827,25 +770,19 @@ fun ArticleCard(
   onOpen: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val shape = RoundedCornerShape(22.dp)
+  val shape = ManoTheme.shapes.card
   val isDark = LocalManoDarkTheme.current
   val glowTint = MaterialTheme.colorScheme.primary
-  val cardBg = if (isDark) DarkSurface else SoftMintCard
+  val cardBg = manoCardSurface()
   Card(
     onClick = onOpen,
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
-    border = BorderStroke(1.dp, if (isDark) glowTint.copy(alpha = 0.24f) else HairlineBorder),
+    border = BorderStroke(1.dp, if (isDark) glowTint.copy(alpha = 0.24f) else manoBorderColor()),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = if (isDark) glowTint.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-          spotColor = if (isDark) glowTint.copy(alpha = 0.16f) else ShadowSlate.copy(alpha = 0.10f),
-        )
         .testTag("article_card_${article.slug}"),
   ) {
     val spacing = ManoTheme.spacing
@@ -857,13 +794,13 @@ fun ArticleCard(
       ) {
         Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs), verticalAlignment = Alignment.CenterVertically) {
           Surface(
-            color = manoTintedSurface(AquaSurface, MaterialTheme.colorScheme.primary, darkAlpha = 0.16f),
+            color = ManoTheme.colors.sage.container,
             shape = RoundedCornerShape(8.dp),
           ) {
             Text(
               text = article.category.labelFa,
               style = MaterialTheme.typography.labelSmall,
-              color = MaterialTheme.colorScheme.primary,
+              color = ManoTheme.colors.sage.accent,
               modifier = Modifier.padding(horizontal = spacing.xs, vertical = spacing.xxs),
             )
           }
@@ -876,7 +813,7 @@ fun ArticleCard(
           Icon(
             imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
             contentDescription = if (isBookmarked) "حذف نشان مقاله" else "نشان‌گذاری مقاله",
-            tint = if (isBookmarked) AccentGold else MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
       }
@@ -919,7 +856,7 @@ fun MedicineCard(
   onOpen: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val shape = RoundedCornerShape(22.dp)
+  val shape = ManoTheme.shapes.card
   val isDark = LocalManoDarkTheme.current
   val categoryColor =
     when (medication.category) {
@@ -931,7 +868,7 @@ fun MedicineCard(
       MedicationSafetyCategory.TOPICAL_SKIN -> manoSemanticAccent(SageCare, DarkSage)
     }
   val accentTint = if (medication.isHighRiskWarning) manoSemanticAccent(DangerCrimson, DarkCoral) else categoryColor
-  val cardBg = if (isDark) DarkSurface else SoftMintCard
+  val cardBg = manoCardSurface()
   val warningBg =
     if (medication.isHighRiskWarning) manoTintedSurface(DangerSurface, DarkCoral)
     else manoTintedSurface(CautionSurface, DarkGold)
@@ -950,18 +887,12 @@ fun MedicineCard(
         color =
           if (medication.isHighRiskWarning) DangerCrimson.copy(alpha = 0.25f)
           else if (isDark) accentTint.copy(alpha = 0.24f)
-          else HairlineBorder,
+          else manoBorderColor(),
       ),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 8.dp,
-          shape = shape,
-          ambientColor = if (isDark) accentTint.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-          spotColor = if (isDark) accentTint.copy(alpha = 0.16f) else ShadowSlate.copy(alpha = 0.10f),
-        )
         .testTag("medicine_card_${medication.slug}"),
   ) {
     val spacing = ManoTheme.spacing
@@ -984,16 +915,30 @@ fun MedicineCard(
                 .clip(RoundedCornerShape(50))
                 .background(accentTint)
           )
-          ManoIconMedallion(
-            icon = Icons.Rounded.MedicalServices,
-            accentColor = accentTint,
-            iconKind =
-              if (medication.isHighRiskWarning) PediatricIconKind.URGENT
-              else PediatricIconKind.MEDICINE,
-            containerSize = 44.dp,
-            iconSize = 26.dp,
-            cornerRadius = 14.dp,
-          )
+          if (medication.photoResId != null) {
+            Image(
+              painter = painterResource(id = medication.photoResId),
+              contentDescription = "تصویر نمونه داروی ${medication.nameFa}",
+              contentScale = ContentScale.Crop,
+              modifier =
+                Modifier
+                  .size(width = 76.dp, height = 60.dp)
+                  .clip(RoundedCornerShape(14.dp))
+                  .border(1.dp, manoBorderColor(), RoundedCornerShape(14.dp))
+                  .testTag("medicine_card_photo_${medication.slug}"),
+            )
+          } else {
+            ManoIconMedallion(
+              icon = Icons.Rounded.MedicalServices,
+              accentColor = accentTint,
+              iconKind =
+                if (medication.isHighRiskWarning) PediatricIconKind.URGENT
+                else PediatricIconKind.MEDICINE,
+              containerSize = 44.dp,
+              iconSize = 26.dp,
+              cornerRadius = 14.dp,
+            )
+          }
           Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.textPairGap)) {
             Text(
               text = medication.nameFa,
@@ -1116,8 +1061,8 @@ fun ClinicalNote(
 ) {
   val spacing = ManoTheme.spacing
   Card(
-    shape = RoundedCornerShape(20.dp),
-    colors = CardDefaults.cardColors(containerColor = manoTintedSurface(AquaSurface, MaterialTheme.colorScheme.primary, lightAlpha = 0.6f, darkAlpha = 0.14f)),
+    shape = ManoTheme.shapes.compactCard,
+    colors = CardDefaults.cardColors(containerColor = manoTintedSurface(ManoTheme.colors.elevated, MaterialTheme.colorScheme.primary, lightAlpha = 0.72f, darkAlpha = 0.14f)),
     border = BorderStroke(1.dp, manoBorderColor()),
     modifier = modifier.fillMaxWidth(),
   ) {
@@ -1157,7 +1102,7 @@ fun PharmacistCtaCard(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val shape = RoundedCornerShape(24.dp)
+  val shape = ManoTheme.shapes.card
   val isDark = LocalManoDarkTheme.current
   val connectAccent = if (isDark) DarkPlum else PlumCare
   val connectTextAccent = if (isDark) DarkPlum else PlumCareInk
@@ -1165,29 +1110,14 @@ fun PharmacistCtaCard(
   Card(
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
-    border = BorderStroke(1.2.dp, connectAccent.copy(alpha = if (isDark) 0.36f else 0.24f)),
+    border = BorderStroke(1.dp, connectAccent.copy(alpha = if (isDark) 0.34f else 0.22f)),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    modifier =
-      modifier
-        .fillMaxWidth()
-        .shadow(
-          elevation = 9.dp,
-          shape = shape,
-          ambientColor = connectAccent.copy(alpha = if (isDark) 0.28f else 0.14f),
-          spotColor = connectAccent.copy(alpha = if (isDark) 0.24f else 0.12f),
-        ),
+    modifier = modifier.fillMaxWidth(),
   ) {
     Column(
       modifier =
         Modifier
           .fillMaxWidth()
-          .drawBehind {
-            drawCircle(
-              brush = Brush.radialGradient(listOf(connectAccent.copy(alpha = if (isDark) 0.16f else 0.10f), Color.Transparent)),
-              center = Offset(size.width * 0.16f, size.height * 0.18f),
-              radius = size.width * 0.45f,
-            )
-          }
           .padding(ManoTheme.spacing.cardPadding),
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.cardItemGap),
     ) {
@@ -1196,13 +1126,7 @@ fun PharmacistCtaCard(
           contentAlignment = Alignment.Center,
           modifier =
             Modifier
-              .size(64.dp)
-              .shadow(
-                elevation = 8.dp,
-                shape = CircleShape,
-                ambientColor = connectAccent.copy(alpha = if (isDark) 0.40f else 0.22f),
-                spotColor = connectAccent.copy(alpha = if (isDark) 0.36f else 0.20f),
-              )
+              .size(60.dp)
               .clip(CircleShape)
               .background(
                 Brush.radialGradient(
@@ -1275,10 +1199,11 @@ fun ConsentBox(
   description: String,
   modifier: Modifier = Modifier,
 ) {
+  val colors = ManoTheme.colors
   Surface(
-    color = manoTintedSurface(PaleWarmSand, DarkGold, lightAlpha = 0.6f, darkAlpha = 0.14f),
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, manoSemanticAccent(AccentGold, DarkGold).copy(alpha = 0.5f)),
+    color = colors.gold.container,
+    shape = ManoTheme.shapes.chip,
+    border = BorderStroke(1.dp, colors.gold.accent.copy(alpha = 0.45f)),
     modifier = modifier.fillMaxWidth(),
   ) {
     val spacing = ManoTheme.spacing
@@ -1519,7 +1444,7 @@ fun CoreNavigationCard(
   iconKind: PediatricIconKind? = null,
 ) {
   val isDark = LocalManoDarkTheme.current
-  val shape = RoundedCornerShape(24.dp)
+  val shape = ManoTheme.shapes.card
   val borderColor = if (isDark) accentColor.copy(alpha = 0.30f) else HairlineBorder
   Card(
     onClick = onClick,
@@ -1530,12 +1455,6 @@ fun CoreNavigationCard(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 9.dp,
-          shape = shape,
-          ambientColor = if (isDark) accentColor.copy(alpha = 0.24f) else ShadowSlate.copy(alpha = 0.13f),
-          spotColor = if (isDark) accentColor.copy(alpha = 0.20f) else ShadowSlate.copy(alpha = 0.11f),
-        )
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -1543,13 +1462,6 @@ fun CoreNavigationCard(
       modifier =
         Modifier
           .fillMaxWidth()
-          .drawBehind {
-            drawCircle(
-              brush = Brush.radialGradient(listOf(accentColor.copy(alpha = if (isDark) 0.15f else 0.08f), Color.Transparent)),
-              center = Offset(size.width * 0.90f, size.height * 0.50f),
-              radius = size.height * 1.15f,
-            )
-          }
           .padding(ManoTheme.spacing.cardPadding),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(ManoTheme.spacing.inlineGap),
@@ -1619,7 +1531,6 @@ fun CoreNavigationCard(
         modifier =
           Modifier
             .size(38.dp)
-            .shadow(4.dp, CircleShape, ambientColor = accentColor.copy(alpha = 0.2f), spotColor = accentColor.copy(alpha = 0.2f))
             .testTag("${testTag}_arrow"),
       ) {
         Box(contentAlignment = Alignment.Center) {
@@ -1641,41 +1552,20 @@ fun SectionCard(
   content: @Composable ColumnScope.() -> Unit,
 ) {
   val isDark = LocalManoDarkTheme.current
-  val shape = RoundedCornerShape(24.dp)
+  val shape = ManoTheme.shapes.featuredCard
   val glowTint = MaterialTheme.colorScheme.primary
-  val cardBg = if (isDark) DarkSurface else SoftMintCard
+  val cardBg = manoCardSurface()
   Card(
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
-    border = BorderStroke(1.1.dp, if (isDark) glowTint.copy(alpha = 0.28f) else HairlineBorder),
+    border = BorderStroke(1.dp, if (isDark) glowTint.copy(alpha = 0.28f) else manoBorderColor()),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    modifier =
-      modifier
-        .fillMaxWidth()
-        .shadow(
-          elevation = 9.dp,
-          shape = shape,
-          ambientColor = if (isDark) glowTint.copy(alpha = 0.20f) else ShadowSlate.copy(alpha = 0.11f),
-          spotColor = if (isDark) glowTint.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.09f),
-        ),
+    modifier = modifier.fillMaxWidth(),
   ) {
     Column(
       modifier =
         Modifier
           .fillMaxWidth()
-          .drawBehind {
-            drawCircle(
-              brush =
-                Brush.radialGradient(
-                  listOf(
-                    if (isDark) glowTint.copy(alpha = 0.11f) else SoftSkyHalo.copy(alpha = 0.48f),
-                    Color.Transparent,
-                  )
-                ),
-              center = Offset(size.width * 0.85f, size.height * 0.12f),
-              radius = size.width * 0.58f,
-            )
-          }
           .padding(ManoTheme.spacing.cardPadding),
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.cardItemGap),
       content = content,

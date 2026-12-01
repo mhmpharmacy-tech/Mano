@@ -1,0 +1,10 @@
+# Independent Backend — Liara Upload Filter
+node_modules/
+.env
+.env.*
+!.env.example
+.git/
+*.test.mjs
+browser-http-ci.mjs
+browser-bridge.mjs
+*-debug.log

@@ -108,6 +108,8 @@ data class SymptomFlow(
   val escalationCriteriaFa: List<String>,
   val review: ClinicalReviewMeta,
   val sources: List<SourceReference>,
+  @param:DrawableRes val guideImageResId: Int? = null,
+  val guideImageCaptionFa: String? = null,
 )
 
 data class TriageRule(
@@ -168,6 +170,7 @@ data class MedicationMonograph(
   val keySafetySummaryFa: String = "",
   val storageAndShelfLifeFa: String = "",
   val isHighRiskWarning: Boolean = false,
+  @param:DrawableRes val photoResId: Int? = null,
 )
 
 data class MilestoneItem(

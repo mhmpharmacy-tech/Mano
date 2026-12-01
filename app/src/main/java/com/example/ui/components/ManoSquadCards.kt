@@ -310,12 +310,6 @@ fun ManoSquadCharacterCard(
     modifier =
       modifier
         .scale(pressScale)
-        .shadow(
-          elevation = if (isDark) 10.dp else 9.dp,
-          shape = cardShape,
-          ambientColor = accent.copy(alpha = if (isDark) 0.30f else 0.18f),
-          spotColor = if (isDark) accent.copy(alpha = 0.26f) else ShadowSlate.copy(alpha = 0.14f),
-        )
         .minimumInteractiveComponentSize()
         .semantics {
           role = Role.Button
@@ -328,21 +322,6 @@ fun ManoSquadCharacterCard(
         Modifier
           .fillMaxWidth()
           .fillMaxHeight()
-          .drawBehind {
-            // Soft radial ambient glow behind character showcase
-            drawCircle(
-              brush =
-                Brush.radialGradient(
-                  colors =
-                    listOf(
-                      accent.copy(alpha = if (isDark) 0.20f else 0.12f),
-                      Color.Transparent,
-                    )
-                ),
-              center = Offset(size.width * 0.5f, size.height * 0.27f),
-              radius = size.width * 0.56f,
-            )
-          }
     ) {
       Column(
         modifier = Modifier.fillMaxWidth().fillMaxHeight().padding(13.dp),
@@ -399,12 +378,6 @@ fun ManoSquadCharacterCard(
           modifier =
             Modifier
               .size(88.dp)
-              .shadow(
-                elevation = if (isDark) 10.dp else 8.dp,
-                shape = CircleShape,
-                ambientColor = accent.copy(alpha = if (isDark) 0.42f else 0.24f),
-                spotColor = accent.copy(alpha = if (isDark) 0.40f else 0.22f),
-              )
               .clip(CircleShape)
               .background(
                 Brush.radialGradient(

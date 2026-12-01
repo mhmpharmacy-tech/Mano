@@ -17,7 +17,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         <button
           type="button"
           onClick={() => navigate({ name: 'topics' })}
-          className="min-h-[44px] rounded-xl bg-[#105B48] px-4 text-xs font-bold text-white"
+          className="min-h-[44px] rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white dark:bg-[#4CC9B8] dark:text-[#0B1618]"
         >
           بازگشت به کتابخانه
         </button>
@@ -29,26 +29,32 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <article className="space-y-6" data-testid="topic-detail-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#EAD19E]/80 bg-gradient-to-l from-[#FBF1DC] via-[#FBF9F4] to-white p-4 shadow-xs dark:border-[#5C4624]/80 dark:from-[#332714]/70 dark:via-[#122226] dark:to-[#122226]">
         <div>
-          <div className="text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <div className="text-xs font-semibold text-[#74450A] dark:text-[#F0C674]">
             {article.categoryFa} · {article.ageRelevanceFa} · {toPersianDigits(article.readingTimeMin)} دقیقه
           </div>
-          <h1 className="mt-1 text-xl font-extrabold text-[#122823] dark:text-[#EDF4F7]">{article.titleFa}</h1>
+          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            {article.titleFa}
+          </h1>
         </div>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => toggleBookmark(article.slug)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition-colors ${
+              bookmarked
+                ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
+                : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]'
+            }`}
           >
-            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[#105B48]" /> : <Bookmark className="h-4 w-4" />}
+            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" /> : <Bookmark className="h-4 w-4" />}
             <span>{bookmarked ? 'نشان‌شده' : 'ذخیره'}</span>
           </button>
           <button
             type="button"
             onClick={() => navigate({ name: 'topics' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>مقالات</span>
@@ -66,12 +72,14 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         {article.sections.map((sec, idx) => (
           <section
             key={idx}
-            className="rounded-3xl border border-[#DCE7E1] bg-white p-5 space-y-2.5 dark:border-[#23344D] dark:bg-[#111C2E]"
+            className="space-y-2.5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
           >
-            <h2 className="text-base font-extrabold text-[#105B48] dark:text-[#00D7C7]">{sec.headingFa}</h2>
-            <p className="text-sm leading-7 text-[#122823] dark:text-[#EDF4F7]">{sec.bodyFa}</p>
+            <h2 className="font-display-fa text-base font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+              {sec.headingFa}
+            </h2>
+            <p className="text-sm leading-7 text-[#122B2A] dark:text-[#F6F4EE]">{sec.bodyFa}</p>
             {sec.bulletsFa && sec.bulletsFa.length > 0 ? (
-              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#122823] dark:text-[#EDF4F7]">
+              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
                 {sec.bulletsFa.map((b, bIdx) => (
                   <li key={bIdx}>{b}</li>
                 ))}

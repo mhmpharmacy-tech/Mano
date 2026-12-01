@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -221,6 +223,26 @@ fun SymptomNavigatorScreen(
                 if (searching) return@Column
                 SourceBadge(reviewStatus = currentFlow.review.status)
                 Text(currentFlow.subtitleFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (currentFlow.guideImageResId != null) {
+                  SectionCard(modifier = Modifier.testTag("symptom_guide_card_${currentFlow.id}")) {
+                    Image(
+                      painter = androidx.compose.ui.res.painterResource(id = currentFlow.guideImageResId),
+                      contentDescription = "راهنمای تصویری ${currentFlow.titleFa}",
+                      contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                      modifier =
+                        Modifier
+                          .fillMaxWidth()
+                          .aspectRatio(4f / 3f)
+                          .clip(RoundedCornerShape(14.dp))
+                          .testTag("symptom_guide_image_${currentFlow.id}"),
+                    )
+                    Text(
+                      text = currentFlow.guideImageCaptionFa ?: currentFlow.subtitleFa,
+                      style = MaterialTheme.typography.bodySmall,
+                      color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                  }
+                }
 
                 TextButton(onClick = { showCompanions = !showCompanions },
                   modifier = Modifier.testTag("symptom_toggle_companions")) {

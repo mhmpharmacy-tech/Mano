@@ -85,38 +85,39 @@ fun ManoSectionEmptyStateCard(
 ) {
   val isDark = LocalManoDarkTheme.current
   val spacing = ManoTheme.spacing
+  val colors = ManoTheme.colors
   val (accent, softBg, haloColor) =
     when (domain) {
       ManoEmptyStateDomain.MEDICINES ->
         Triple(
-          if (isDark) OrbitCyan else DeepForest,
-          if (isDark) DarkSurface else PureWhite,
-          if (isDark) DarkSurfaceHigh else AquaSurface,
+          colors.sage.accent,
+          colors.card,
+          if (isDark) DarkSurfaceHigh else colors.elevated,
         )
       ManoEmptyStateDomain.VACCINES ->
         Triple(
-          manoSemanticAccent(SkyCare, DarkAqua),
-          if (isDark) DarkSurface else PureWhite,
-          if (isDark) DarkSurfaceHigh else SkySurface,
+          colors.sky.accent,
+          colors.card,
+          if (isDark) DarkSurfaceHigh else colors.sky.container,
         )
       ManoEmptyStateDomain.SUPPLEMENTS ->
         Triple(
-          manoSemanticAccent(MangoCare, DarkGold),
-          if (isDark) DarkSurface else PureWhite,
-          if (isDark) DarkSurfaceHigh else GoldSurface,
+          colors.gold.accent,
+          colors.card,
+          if (isDark) DarkSurfaceHigh else colors.gold.container,
         )
     }
 
   val stepSurfaceColor =
     when (domain) {
-      ManoEmptyStateDomain.MEDICINES -> if (isDark) DarkSurfaceHigh else SoftSage.copy(alpha = 0.58f)
+      ManoEmptyStateDomain.MEDICINES -> if (isDark) DarkSurfaceHigh else colors.elevated
       ManoEmptyStateDomain.VACCINES -> if (isDark) DarkSurfaceHigh else SoftLavender.copy(alpha = 0.52f)
-      ManoEmptyStateDomain.SUPPLEMENTS -> if (isDark) DarkSurfaceHigh else WarmIvory
+      ManoEmptyStateDomain.SUPPLEMENTS -> if (isDark) DarkSurfaceHigh else colors.background
     }
 
   Surface(
     color = softBg,
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoTheme.shapes.card,
     border = BorderStroke(1.2.dp, accent.copy(alpha = if (isDark) 0.34f else 0.26f)),
     modifier = modifier.fillMaxWidth().testTag("empty_state_${domain.tagKey}"),
   ) {

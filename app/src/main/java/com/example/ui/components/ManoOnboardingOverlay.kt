@@ -88,8 +88,6 @@ import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
 import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.VaccinationScheduleEngine
-import com.example.ui.theme.CalmAquaSurface
-import com.example.ui.theme.CleanWhite
 import com.example.ui.theme.DarkAqua
 import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.DarkOnPrimary
@@ -99,6 +97,7 @@ import com.example.ui.theme.DarkSurfaceHigh
 import com.example.ui.theme.DeepScreen
 import com.example.ui.theme.DeepTeal
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SageCare
 import com.example.ui.theme.SeaGreen
@@ -212,7 +211,7 @@ fun ManoOnboardingOverlay(
                 if (isDark) {
                   listOf(DarkBackground, DarkSurface, DarkBackground)
                 } else {
-                  listOf(WarmIvory, CleanWhite, SkySurface.copy(alpha = 0.45f))
+                  listOf(ManoTheme.colors.background, ManoTheme.colors.card, ManoTheme.colors.elevated)
                 },
             ),
           )
@@ -316,7 +315,7 @@ fun ManoOnboardingOverlay(
                       .background(
                         Brush.radialGradient(
                           listOf(
-                            if (isDark) DarkSurfaceHigh else CleanWhite,
+                            if (isDark) DarkSurfaceHigh else PureWhite,
                             if (isDark) DarkSurface else WarmIvory,
                           ),
                         ),

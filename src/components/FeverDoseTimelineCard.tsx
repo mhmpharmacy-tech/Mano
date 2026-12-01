@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Clock, Copy, Pill, Plus, Thermometer, Trash2, X } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import {
@@ -6,8 +6,15 @@ import {
   formatTempC,
   mergedChronologicalEvents,
 } from '../domain/feverDoseTimelineEngine.ts';
-import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
+import {
+  TIMELINE_DOSE_UNITS,
+  TIMELINE_TEMPERATURE_SITES,
+  formatTimelineDateTimeInput,
+  validateTimelineDose,
+  validateTimelineTemperature,
+} from '../domain/timelineEntryInput.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
+import { AccessibleDialog } from './AccessibleDialog.tsx';
 
 interface FeverDoseTimelineCardProps {
   compact?: boolean;
@@ -26,31 +33,56 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
   const [tempModalOpen, setTempModalOpen] = useState(false);
   const [doseModalOpen, setDoseModalOpen] = useState(false);
+  const tempTitleRef = useRef<HTMLHeadingElement>(null);
+  const doseTitleRef = useRef<HTMLHeadingElement>(null);
+  const [tempError, setTempError] = useState<string | null>(null);
+  const [doseError, setDoseError] = useState<string | null>(null);
 
-  const [tempInput, setTempInput] = useState('38.2');
-  const [tempSite, setTempSite] = useState('زیر بغل (دیجیتال)');
-  const [tempCaregiver, setTempCaregiver] = useState('مادر / پدر');
+  const [tempInput, setTempInput] = useState('');
+  const [tempSite, setTempSite] = useState('');
+  const [tempTime, setTempTime] = useState('');
+  const [tempCaregiver, setTempCaregiver] = useState('');
   const [tempNote, setTempNote] = useState('');
 
-  const [doseMedSlug, setDoseMedSlug] = useState<'acetaminophen' | 'ibuprofen'>('acetaminophen');
-  const [doseForm, setDoseForm] = useState('شربت ۱۲۰mg/5mL');
-  const [doseMl, setDoseMl] = useState('5.0 mL');
+  const [doseMedSlug, setDoseMedSlug] = useState<'' | 'acetaminophen' | 'ibuprofen'>('');
+  const [doseForm, setDoseForm] = useState('');
+  const [doseMl, setDoseMl] = useState('');
+  const [doseUnit, setDoseUnit] = useState('');
+  const [doseTime, setDoseTime] = useState('');
   const [doseNote, setDoseNote] = useState('');
+  const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
 
   const events = mergedChronologicalEvents(timelineSnapshot);
   const displayEvents = compact ? events.slice(0, 4) : events;
+  const validTemperature = validateTimelineTemperature(tempInput, tempSite, tempTime, entryNowMs);
+  const validDose = validateTimelineDose({ medication: doseMedSlug, formulation: doseForm, amount: doseMl, unit: doseUnit, dateTime: doseTime }, entryNowMs);
+
+  const openTemperatureForm = () => {
+    setEntryNowMs(Date.now());
+    setTempInput(''); setTempSite(''); setTempTime(''); setTempCaregiver(''); setTempNote('');
+    setTempError(null);
+    setTempModalOpen(true);
+  };
+  const openDoseForm = () => {
+    setEntryNowMs(Date.now());
+    setDoseMedSlug(''); setDoseForm(''); setDoseMl(''); setDoseUnit(''); setDoseTime(''); setDoseNote('');
+    setDoseError(null);
+    setDoseModalOpen(true);
+  };
 
   const handleSaveTemp = (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = parseClinicalDecimal(tempInput);
-    if (parsed === null || parsed < 34 || parsed > 43) {
-      notify('لطفاً عدد دمای معتبر بین ۳۴ تا ۴۳ درجه سانتی‌گراد وارد کنید.', 'danger');
+    const validated = validateTimelineTemperature(tempInput, tempSite, tempTime);
+    if (!validated) {
+      setTempError('دمای اندازه‌گیری‌شده، روش اندازه‌گیری و زمان واقعی معتبر و غیرآینده را وارد کنید.');
+      tempTitleRef.current?.focus();
       return;
     }
     addTempLog({
-      tempCelsius: parsed,
+      tempCelsius: validated.temperatureCelsius,
+      measuredAtMs: validated.measuredAtMs,
       siteFa: tempSite,
-      caregiverFa: tempCaregiver,
+      caregiverFa: tempCaregiver.trim() || 'ثبت‌کننده مشخص نشده',
       noteFa: tempNote,
     });
     setTempModalOpen(false);
@@ -59,15 +91,18 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
   const handleSaveDose = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!doseMl.trim()) {
-      notify('مقدار مصرف‌شده (مثلاً ۵ mL) را وارد کنید.', 'danger');
+    const validated = validateTimelineDose({ medication: doseMedSlug, formulation: doseForm, amount: doseMl, unit: doseUnit, dateTime: doseTime });
+    if (!validated) {
+      setDoseError('داروی مصرف‌شده، شکل و غلظت، مقدار مثبت با واحد و زمان واقعی غیرآینده را کامل کنید.');
+      doseTitleRef.current?.focus();
       return;
     }
     addDoseLog({
       medicationSlug: doseMedSlug,
+      administeredAtMs: validated.administeredAtMs,
       medicationNameFa: doseMedSlug === 'acetaminophen' ? 'استامینوفن کودکان' : 'ایبوپروفن کودکان',
-      dosageFormFa: doseForm,
-      volumeMlText: doseMl.trim(),
+      dosageFormFa: doseForm.trim(),
+      volumeMlText: validated.amountText,
       noteFa: doseNote,
     });
     setDoseModalOpen(false);
@@ -87,17 +122,25 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const acetStatus = timelineSnapshot.acetaminophenStatus;
   const ibuStatus = timelineSnapshot.ibuprofenStatus;
 
+  const trackMeta = [
+    { status: acetStatus, latinName: 'Acetaminophen', barClass: 'bg-[#0F5C58] dark:bg-[#66DFD1]', countClass: 'text-[#0F5C58] dark:text-[#66DFD1]' },
+    { status: ibuStatus, latinName: 'Ibuprofen', barClass: 'bg-[#165E7D] dark:bg-[#75C9EE]', countClass: 'text-[#165E7D] dark:text-[#75C9EE]' },
+  ];
+
+  const fieldClass =
+    'mt-1.5 min-h-[46px] w-full rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-3.5 text-sm text-[#122B2A] transition-colors focus:border-[#0F5C58] focus:bg-white dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE] dark:focus:border-[#66DFD1]';
+
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className="rounded-3xl border border-[#DCE7E1] bg-[#FFFFFF] p-5 dark:border-[#23344D] dark:bg-[#111C2E]"
+      className="rounded-[20px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] dark:border-[#264148] dark:bg-[#122226]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="space-y-3">
         <div>
-          <h2 className="text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">
+          <h2 className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
             خط زمانی ۲۴ ساعته تب و داروها
           </h2>
-          <p className="mt-0.5 text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <p className="mt-0.5 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
             ثبت ساعت دقیق دما و نوبت تب‌بر برای پیشگیری از تداخل و تکرار زودتر از موعد
           </p>
         </div>
@@ -105,9 +148,9 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setTempModalOpen(true)}
+            onClick={openTemperatureForm}
             data-testid="timeline-add-temp-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#105B48] px-3.5 text-xs font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-[#0F5C58] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
           >
             <Plus className="h-4 w-4" />
             <span>ثبت دما</span>
@@ -115,11 +158,11 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
           <button
             type="button"
-            onClick={() => setDoseModalOpen(true)}
+            onClick={openDoseForm}
             data-testid="timeline-add-dose-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3.5 text-xs font-bold text-[#122823] hover:border-[#105B48] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#EDF4F7]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[#BCDCE9] bg-[#E1F1F7] px-3.5 text-xs font-bold text-[#124C66] transition-colors hover:border-[#165E7D] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]"
           >
-            <Pill className="h-4 w-4 text-[#105B48] dark:text-[#00D7C7]" />
+            <Pill className="h-4 w-4 text-[#165E7D] dark:text-[#75C9EE]" />
             <span>ثبت نوبت دارو</span>
           </button>
 
@@ -127,7 +170,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-semibold text-[#546963] hover:text-[#105B48] dark:border-[#23344D] dark:text-[#9EB3C4]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border border-[#E5E0D5] px-3 text-xs font-semibold text-[#476260] hover:border-[#0F5C58] hover:text-[#0F5C58] dark:border-[#264148] dark:text-[#A4BEB9]"
             >
               <Copy className="h-4 w-4" />
               <span>کپی گزارش پزشک</span>
@@ -136,46 +179,61 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
         </div>
       </div>
 
-      {/* Interval Safety Status Row */}
-      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-        {[acetStatus, ibuStatus].map((st) => (
-          <div
-            key={st.medicationKey}
-            className={`rounded-2xl border p-3 text-xs leading-5 ${
-              st.severity === 'danger'
-                ? 'border-[#E7B5BC] bg-[#FDF0F1] text-[#4C1119] dark:border-[#6A2C3B] dark:bg-[#2F161E] dark:text-[#FFDDE2]'
-                : st.severity === 'success'
-                  ? 'border-[#B6DFC1] bg-[#EBF7EE] text-[#113C27] dark:border-[#21594B] dark:bg-[#102B25] dark:text-[#CBEFD9]'
-                  : 'border-[#DCE7E1] bg-[#F5F9F6] text-[#546963] dark:border-[#23344D] dark:bg-[#16243B] dark:text-[#9EB3C4]'
-            }`}
-          >
-            <div className="flex items-center justify-between font-bold">
-              <span>{st.medFamilyLabelFa}</span>
-              <span className="tabular-nums">
-                {toPersianDigits(st.dosesLast24h)} از {toPersianDigits(st.maxDoses24h)} نوبت (۲۴س)
-              </span>
+      {/* Dual Visual Safety-Interval Tracks (Emerald Acetaminophen & Lagoon Ibuprofen) */}
+      <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? '' : 'md:grid-cols-2'}`}>
+        {trackMeta.map(({ status: st, latinName, barClass, countClass }) => {
+          const pct = st.maxDoses24h > 0 ? Math.min(100, Math.round((st.dosesLast24h / st.maxDoses24h) * 100)) : 0;
+          const activeBarClass = st.severity === 'danger' ? 'bg-[#B84231] dark:bg-[#F49586]' : barClass;
+          return (
+            <div
+              key={st.medicationKey}
+              className={`rounded-[16px] border p-3 text-xs leading-5 ${
+                st.severity === 'danger'
+                  ? 'border-[#F2C9BE] bg-[#FCECE7] text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#FCECE7]'
+                  : st.severity === 'success'
+                    ? 'border-[#C4E0C7] bg-[#E7F3E8] text-[#122B2A] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#E7F3E8]'
+                    : 'border-[#E5E0D5] bg-[#FBF9F4] text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-extrabold">{st.medFamilyLabelFa}</span>
+                <span className="text-[11px] font-semibold text-[#476260] dark:text-[#A4BEB9]">{latinName}</span>
+              </div>
+
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E1F3F0] dark:bg-[#122226]">
+                <div
+                  className={`h-full rounded-full transition-all ${activeBarClass}`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+
+              <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                <span className={`font-bold tabular-nums ${st.severity === 'danger' ? 'text-[#B84231] dark:text-[#F49586]' : countClass}`}>
+                  {toPersianDigits(st.dosesLast24h)} از {toPersianDigits(st.maxDoses24h)} نوبت (۲۴س)
+                </span>
+                <span className="truncate text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
+              </div>
             </div>
-            <p className="mt-1">{st.statusMessageFa}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Chronological Event Feed */}
       <div className="mt-4">
         {displayEvents.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#DCE7E1] p-5 text-center text-xs text-[#546963] dark:border-[#23344D] dark:text-[#9EB3C4]">
+          <div className="rounded-[14px] border border-dashed border-[#E5E0D5] bg-[#FBF9F4]/80 p-4 text-center text-xs leading-5 text-[#476260] dark:border-[#264148] dark:bg-[#192F34]/50 dark:text-[#A4BEB9]">
             هنوز دما یا دارویی در ۲۴ ساعت گذشته ثبت نشده است. با دکمه‌های بالا اولین نوبت را ثبت کنید.
           </div>
         ) : (
-          <ul className="divide-y divide-[#DCE7E1] dark:divide-[#23344D]">
+          <ul className="divide-y divide-[#E5E0D5] dark:divide-[#264148]">
             {displayEvents.map((ev) => (
               <li key={ev.key} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="flex items-center gap-3">
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                       ev.kind === 'temp'
-                        ? 'bg-[#FDF4E4] text-[#9F5F0D] dark:bg-[#312617] dark:text-[#F0B85C]'
-                        : 'bg-[#E9F5EB] text-[#105B48] dark:bg-[#0F333A] dark:text-[#00D7C7]'
+                        ? 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]'
+                        : 'border-[#BCE2DC] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]'
                     }`}
                   >
                     {ev.kind === 'temp' ? (
@@ -187,10 +245,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   <div>
                     {ev.kind === 'temp' ? (
                       <>
-                        <div className="font-bold tabular-nums text-[#122823] dark:text-[#EDF4F7]">
+                        <div className="font-bold tabular-nums text-[#122B2A] dark:text-[#F6F4EE]">
                           {formatTempC(ev.temp.tempCelsius)} · {ev.temp.siteFa}
                         </div>
-                        <div className="text-xs text-[#546963] dark:text-[#9EB3C4] flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
                           <Clock className="h-3 w-3" />
                           <span className="tabular-nums">{ev.temp.timeLabelFa}</span>
                           <span>·</span>
@@ -200,13 +258,13 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                       </>
                     ) : (
                       <>
-                        <div className="font-bold text-[#122823] dark:text-[#EDF4F7]">
+                        <div className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                           {ev.dose.medicationNameFa} ·{' '}
-                          <span className="tabular-nums text-[#105B48] dark:text-[#00D7C7]">
+                          <span className="tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">
                             {ev.dose.volumeMlText}
                           </span>
                         </div>
-                        <div className="text-xs text-[#546963] dark:text-[#9EB3C4] flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
                           <Clock className="h-3 w-3" />
                           <span className="tabular-nums">{ev.dose.givenAtLabelFa}</span>
                           <span>·</span>
@@ -224,7 +282,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                     ev.kind === 'temp' ? deleteTempLog(ev.temp.id) : deleteDoseLog(ev.dose.id)
                   }
                   aria-label="حذف ثبت"
-                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#546963] hover:bg-[#FDF0F1] hover:text-[#B32334] dark:text-[#9EB3C4]"
+                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#476260] hover:bg-[#FCECE7] hover:text-[#B84231] dark:text-[#A4BEB9] dark:hover:bg-[#3A201E] dark:hover:text-[#F49586]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -236,143 +294,169 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
       {/* Add Temp Modal */}
       {tempModalOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="ثبت دمای جدید کودک"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/70 p-4 backdrop-blur-sm"
-          onClick={() => setTempModalOpen(false)}
+        <AccessibleDialog
+          id="mano-temperature-entry-dialog"
+          label="ثبت دمای جدید کودک"
+          initialFocusRef={tempTitleRef}
+          fallbackFocusId="mano-main-content"
+          onClose={() => setTempModalOpen(false)}
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/72 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[20px] border border-[#E5E0D5] bg-white p-5 outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
         >
-          <form
-            onSubmit={handleSaveTemp}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md space-y-4 rounded-3xl border border-[#DCE7E1] bg-white p-6 shadow-2xl dark:border-[#23344D] dark:bg-[#111C2E]"
-          >
+          <form onSubmit={handleSaveTemp} className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">ثبت دمای جدید</h3>
+              <h3 ref={tempTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-bold text-[#122B2A] outline-none dark:text-[#F6F4EE]">ثبت دمای جدید</h3>
               <button
                 type="button"
                 onClick={() => setTempModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#546963]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
+            {tempError ? <p role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs leading-6 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">{tempError}</p> : null}
 
             <div>
-              <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <label htmlFor="timeline-temp-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                 عدد دماسنج (°C)
               </label>
               <input
+                id="timeline-temp-input"
+                data-testid="timeline-temp-input"
                 type="text"
                 inputMode="decimal"
                 value={tempInput}
                 onChange={(e) => setTempInput(e.target.value)}
                 placeholder="مثلاً 38.4"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm tabular-nums dark:border-[#23344D] dark:bg-[#16243B]"
+                className={`${fieldClass} tabular-nums`}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <label htmlFor="timeline-temp-site-select" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                 روش و محل اندازه‌گیری
               </label>
               <select
+                id="timeline-temp-site-select"
+                data-testid="timeline-temp-site-select"
                 value={tempSite}
                 onChange={(e) => setTempSite(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className={fieldClass}
               >
-                <option value="زیر بغل (دیجیتال)">زیر بغل (دیجیتال)</option>
-                <option value="پیشانی (غیرتماسی)">پیشانی (غیرتماسی)</option>
-                <option value="گوشی (تیمپانیک)">گوشی (تیمپانیک)</option>
-                <option value="مقعدی (نوزاد)">مقعدی (نوزاد)</option>
+                <option value="" disabled>روش واقعی اندازه‌گیری را انتخاب کنید</option>
+                {TIMELINE_TEMPERATURE_SITES.map((site) => <option key={site} value={site}>{site}</option>)}
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
+              <label htmlFor="timeline-temp-time-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">زمان واقعی اندازه‌گیری</label>
+              <input
+                id="timeline-temp-time-input"
+                data-testid="timeline-temp-time-input"
+                type="datetime-local"
+                value={tempTime}
+                max={formatTimelineDateTimeInput(entryNowMs)}
+                onChange={(e) => { setEntryNowMs(Date.now()); setTempTime(e.target.value); }}
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <p className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                 ثبت‌کننده و یادداشت (اختیاری)
-              </label>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
+              </p>
+              <div className="mt-1.5 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
                 <input
                   type="text"
+                  aria-label="ثبت‌کننده دما (اختیاری)"
                   value={tempCaregiver}
                   onChange={(e) => setTempCaregiver(e.target.value)}
                   placeholder="مادر / پدر"
-                  className="min-h-[44px] rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                  className="min-h-[46px] rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-3.5 text-sm text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
                 />
                 <input
                   type="text"
+                  aria-label="یادداشت دما (اختیاری)"
                   value={tempNote}
                   onChange={(e) => setTempNote(e.target.value)}
                   placeholder="حال عمومی..."
-                  className="min-h-[44px] rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                  className="min-h-[46px] rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-3.5 text-sm text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="min-h-[44px] w-full rounded-xl bg-[#105B48] px-4 text-sm font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              data-testid="timeline-temp-save-btn"
+              disabled={!validTemperature}
+              className="min-h-[48px] w-full rounded-[14px] bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] disabled:opacity-50 dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
             >
               ذخیره دما در جدول ۲۴ ساعته
             </button>
           </form>
-        </div>
+        </AccessibleDialog>
       ) : null}
 
       {/* Add Dose Modal */}
       {doseModalOpen ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="ثبت نوبت داروی تب‌بر"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1220]/70 p-4 backdrop-blur-sm"
-          onClick={() => setDoseModalOpen(false)}
+        <AccessibleDialog
+          id="mano-dose-entry-dialog"
+          label="ثبت نوبت داروی تب‌بر"
+          describedBy="mano-dose-entry-description"
+          initialFocusRef={doseTitleRef}
+          fallbackFocusId="mano-main-content"
+          onClose={() => setDoseModalOpen(false)}
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/72 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[20px] border border-[#E5E0D5] bg-white p-5 outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
         >
-          <form
-            onSubmit={handleSaveDose}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md space-y-4 rounded-3xl border border-[#DCE7E1] bg-white p-6 shadow-2xl dark:border-[#23344D] dark:bg-[#111C2E]"
-          >
+          <form onSubmit={handleSaveDose} className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-extrabold text-[#122823] dark:text-[#EDF4F7]">ثبت نوبت دارو</h3>
+              <h3 ref={doseTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-bold text-[#122B2A] outline-none dark:text-[#F6F4EE]">ثبت مصرف واقعی دارو</h3>
               <button
                 type="button"
                 onClick={() => setDoseModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#546963]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
+            <p id="mano-dose-entry-description" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
+              فقط مقداری را ثبت کنید که واقعاً مصرف شده است. این فرم پیشنهاد یا تأیید دوز نیست؛ مقدار، غلظت و زمان را از مصرف واقعی ثبت کنید.
+            </p>
+            {doseError ? <p role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs leading-6 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">{doseError}</p> : null}
+
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
+                data-testid="timeline-dose-acetaminophen-btn"
+                aria-pressed={doseMedSlug === 'acetaminophen'}
                 onClick={() => {
                   setDoseMedSlug('acetaminophen');
-                  setDoseForm('شربت ۱۲۰mg/5mL');
+                  setDoseForm('');
                 }}
-                className={`min-h-[44px] rounded-xl border text-xs font-bold ${
+                className={`min-h-[46px] rounded-[14px] border text-xs font-bold transition-colors ${
                   doseMedSlug === 'acetaminophen'
-                    ? 'border-[#105B48] bg-[#E9F5EB] text-[#105B48] dark:border-[#00D7C7] dark:bg-[#0F333A] dark:text-[#00D7C7]'
-                    : 'border-[#DCE7E1] text-[#546963] dark:border-[#23344D]'
+                    ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#143232] dark:text-[#66DFD1]'
+                    : 'border-[#E5E0D5] text-[#476260] dark:border-[#264148] dark:text-[#A4BEB9]'
                 }`}
               >
                 خانواده استامینوفن
               </button>
               <button
                 type="button"
+                data-testid="timeline-dose-ibuprofen-btn"
+                aria-pressed={doseMedSlug === 'ibuprofen'}
                 onClick={() => {
                   setDoseMedSlug('ibuprofen');
-                  setDoseForm('سوسپانسیون ۱۰۰mg/5mL');
+                  setDoseForm('');
                 }}
-                className={`min-h-[44px] rounded-xl border text-xs font-bold ${
+                className={`min-h-[46px] rounded-[14px] border text-xs font-bold transition-colors ${
                   doseMedSlug === 'ibuprofen'
-                    ? 'border-[#105B48] bg-[#E9F5EB] text-[#105B48] dark:border-[#00D7C7] dark:bg-[#0F333A] dark:text-[#00D7C7]'
-                    : 'border-[#DCE7E1] text-[#546963] dark:border-[#23344D]'
+                    ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+                    : 'border-[#E5E0D5] text-[#476260] dark:border-[#264148] dark:text-[#A4BEB9]'
                 }`}
               >
                 خانواده ایبوپروفن
@@ -380,37 +464,83 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">
-                حجم یا مقدار مصرف‌شده
-              </label>
+              <label htmlFor="timeline-dose-form-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">شکل و غلظت واقعی روی برچسب دارو</label>
               <input
+                id="timeline-dose-form-input"
+                data-testid="timeline-dose-form-input"
                 type="text"
-                value={doseMl}
-                onChange={(e) => setDoseMl(e.target.value)}
-                placeholder="مثلاً 5.0 mL یا ۱۶ قطره"
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                value={doseForm}
+                onChange={(e) => setDoseForm(e.target.value)}
+                placeholder="عیناً مطابق برچسب داروی مصرف‌شده"
+                className={fieldClass}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#122823] dark:text-[#EDF4F7]">یادداشت (اختیاری)</label>
+              <label htmlFor="timeline-dose-amount-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+                حجم یا مقدار مصرف‌شده
+              </label>
               <input
+                id="timeline-dose-amount-input"
+                data-testid="timeline-dose-amount-input"
+                type="text"
+                inputMode="decimal"
+                value={doseMl}
+                onChange={(e) => setDoseMl(e.target.value)}
+                placeholder="عدد مقدار واقعاً مصرف‌شده"
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="timeline-dose-unit-select" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">واحد مقدار مصرف‌شده</label>
+              <select
+                id="timeline-dose-unit-select"
+                data-testid="timeline-dose-unit-select"
+                value={doseUnit}
+                onChange={(e) => setDoseUnit(e.target.value)}
+                className={fieldClass}
+              >
+                <option value="" disabled>واحد واقعی را انتخاب کنید</option>
+                {TIMELINE_DOSE_UNITS.map((unit) => <option key={unit} value={unit}>{unit}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="timeline-dose-time-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">زمان واقعی مصرف دارو</label>
+              <input
+                id="timeline-dose-time-input"
+                data-testid="timeline-dose-time-input"
+                type="datetime-local"
+                value={doseTime}
+                max={formatTimelineDateTimeInput(entryNowMs)}
+                onChange={(e) => { setEntryNowMs(Date.now()); setDoseTime(e.target.value); }}
+                className={fieldClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="timeline-dose-note-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">یادداشت (اختیاری)</label>
+              <input
+                id="timeline-dose-note-input"
                 type="text"
                 value={doseNote}
                 onChange={(e) => setDoseNote(e.target.value)}
                 placeholder="پس از غذا / سرنگ مدرج..."
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DCE7E1] bg-[#F5F9F6] px-3 text-sm dark:border-[#23344D] dark:bg-[#16243B]"
+                className={fieldClass}
               />
             </div>
 
             <button
               type="submit"
-              className="min-h-[44px] w-full rounded-xl bg-[#105B48] px-4 text-sm font-bold text-white hover:bg-[#0C493A] dark:bg-[#00D7C7] dark:text-[#0B1220]"
+              data-testid="timeline-dose-save-btn"
+              disabled={!validDose}
+              className="min-h-[48px] w-full rounded-[14px] bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] disabled:opacity-50 dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
             >
               ثبت نوبت در جدول ایمنی
             </button>
           </form>
-        </div>
+        </AccessibleDialog>
       ) : null}
     </section>
   );

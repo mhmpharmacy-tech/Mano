@@ -6,15 +6,23 @@
   "description": "MANO Kid premium RTL Care Home for Google AI Studio Build",
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "tsx server.ts",
+    "start": "node scripts/start-web.mjs",
+    "start:cpanel": "node app.cjs",
+    "preflight:host": "node scripts/preflight-host.mjs",
+    "preflight:liara": "node scripts/preflight-host.mjs --target=liara",
+    "verify:liara": "node scripts/liara-verify.mjs",
+    "prebuild": "node scripts/prepare-care-build.mjs prepare",
     "build": "vite build",
+    "postbuild": "node scripts/prepare-care-build.mjs finish",
     "lint": "eslint .",
     "test": "tsx --test src/domain/clinicalEngines.test.ts server/aiGateway/gatewayService.test.ts",
     "check": "npm test && npm run lint"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
+    "@simplewebauthn/browser": "14.0.0",
     "express": "^5.3.0",
+    "firebase": "13.4.0",
     "lucide-react": "^1.80.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -29,6 +37,7 @@
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "playwright": "1.56.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",

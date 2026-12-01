@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -441,15 +442,21 @@ fun MedicinesScreen(
 
           if (medications.isEmpty()) {
             item {
-              EmptyState(
-                title = "دارویی با این عبارت پیدا نشد",
-                subtitle = "عبارت جست‌وجو یا فیلتر دسته‌بندی را پاک کنید یا سوال دارویی خود را برای داروساز بفرستید.",
-                pose = MascotPose.WAIT,
-                actionLabel = "نمایش همه داروها",
-                onAction = {
+              com.example.ui.components.ManoSectionEmptyStateCard(
+                domain = com.example.ui.components.ManoEmptyStateDomain.MEDICINES,
+                titleFa = "دارویی با این عبارت پیدا نشد",
+                subtitleFa = "عبارت جست‌وجو یا فیلتر دسته‌بندی را پاک کنید یا سوال دارویی خود را برای داروساز بفرستید.",
+                nextStepsFa = listOf(
+                  "فیلتر جست‌وجو را پاک کنید تا همه راهنماهای دارویی نمایش داده شوند.",
+                  "نام ماده مؤثر (مثل استامینوفن یا ایبوپروفن) را امتحان کنید یا از داروساز بپرسید.",
+                ),
+                primaryActionLabelFa = "نمایش همه داروها",
+                onPrimaryAction = {
                   onQueryChange("")
                   onCategorySelect(null)
                 },
+                secondaryActionLabelFa = "پرسش از داروساز",
+                onSecondaryAction = onNavigateAskPharmacist,
               )
             }
           } else {
@@ -974,6 +981,29 @@ fun MedicineDetailScreen(
               }
               Icon(Icons.Rounded.ContentCopy, contentDescription = "کپی لینک دارو", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
             }
+          }
+        }
+      }
+
+      if (medication.photoResId != null) {
+        item {
+          SectionCard(modifier = Modifier.testTag("medicine_detail_photo_card_${medication.slug}")) {
+            Image(
+              painter = androidx.compose.ui.res.painterResource(id = medication.photoResId),
+              contentDescription = "تصویر داروی ${medication.nameFa} در داروخانه‌های ایران",
+              contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .aspectRatio(4f / 3f)
+                  .clip(RoundedCornerShape(16.dp))
+                  .testTag("medicine_detail_photo_${medication.slug}"),
+            )
+            Text(
+              text = "نمونه بسته‌بندی رایج در داروخانه‌های ایران — پیش از مصرف همیشه نام ژنریک انگلیسی و غلظت (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
           }
         }
       }

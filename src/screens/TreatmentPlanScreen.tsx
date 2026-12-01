@@ -29,7 +29,6 @@ export const TreatmentPlanScreen: React.FC = () => {
     toggleTreatmentSlot,
     upsertTreatmentMedication,
     deleteTreatmentMedication,
-    toggleTreatmentReminders,
     resetTreatmentToday,
     navigate,
     notify,
@@ -40,6 +39,7 @@ export const TreatmentPlanScreen: React.FC = () => {
 
   const counts = getTreatmentSlotCounts(treatmentPlan);
   const childSummary = resolvePlanChildSummary(treatmentPlan, childProfile);
+  const legacyRows = treatmentPlan.legacyUnreviewedMedications ?? [];
 
   const handleCopy = async () => {
     const text = buildTreatmentCaregiverShareText(treatmentPlan, childProfile);
@@ -53,12 +53,12 @@ export const TreatmentPlanScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="treatment-plan-screen">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3">
+      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C4B3F0]/65 bg-gradient-to-l from-[#EFEBF8]/80 via-white to-white p-4 dark:border-[#4B3F6E] dark:from-[#27213B]/70 dark:via-[#122226] dark:to-[#122226]">
         <div>
-          <h1 className="text-xl font-extrabold text-[#122823] dark:text-[#EDF4F7]">
-            کارت برنامه درمانی روزانه و پیگیری نسخه
+          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            یادداشت دارویی و ثبت نوبت‌های امروز
           </h1>
-          <p className="mt-1 text-xs text-[#546963] dark:text-[#9EB3C4]">
+          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
             ثبت نوبت‌های دارویی امروز برای پیشگیری از فراموشی یا دوباره‌کاری بین والدین
           </p>
         </div>
@@ -71,7 +71,7 @@ export const TreatmentPlanScreen: React.FC = () => {
               setEditorOpen(true);
             }}
             data-testid="treatment-add-med-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#105B48] px-3.5 text-xs font-bold text-white dark:bg-[#00D7C7] dark:text-[#0B1220]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F5C58] px-3.5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
           >
             <Plus className="h-4 w-4" />
             <span>افزودن دارو</span>
@@ -79,7 +79,7 @@ export const TreatmentPlanScreen: React.FC = () => {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
           >
             <ClipboardCopy className="h-4 w-4" />
             <span>کپی برنامه</span>
@@ -87,7 +87,7 @@ export const TreatmentPlanScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
           >
             <Printer className="h-4 w-4" />
             <span>چاپ</span>
@@ -95,7 +95,7 @@ export const TreatmentPlanScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#DCE7E1] px-3 text-xs font-bold dark:border-[#23344D]"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>خانه</span>
@@ -103,20 +103,40 @@ export const TreatmentPlanScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* Ivory/Emerald/Gold Official Rx Paper Card */}
-      <section className="rx-paper rounded-3xl border p-6 shadow-sm space-y-5">
+      {legacyRows.length > 0 ? (
+        <aside data-testid="treatment-legacy-notice" className="rounded-2xl border border-[#EAD19E] bg-[#FBF1DC] p-4 text-xs leading-6 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
+          <p className="font-bold">نمونه‌های دارویی قدیمی از برنامه فعال کنار گذاشته شدند.</p>
+          <p>این موارد دستور مصرف شما یا نسخه تأییدشده نیستند. اطلاعات قبلی برای بازبینی نگهداری شده و در نوبت‌های امروز محاسبه نمی‌شود.</p>
+          <details className="mt-2">
+            <summary className="cursor-pointer font-bold">مشاهده اطلاعات قدیمی ({toPersianDigits(legacyRows.length)} مورد)</summary>
+            <ul className="mt-2 space-y-2">
+              {legacyRows.map((med, index) => (
+                <li key={`${med.id}-${index}`} className="rounded-xl border border-current/20 p-3">
+                  <p className="font-bold">{med.nameWithStrengthFa}</p>
+                  <p>متن قبلی مقدار: {med.doseAmountFa}</p>
+                  <p>متن قبلی زمان‌بندی: {med.scheduleLabelFa}</p>
+                  {med.foodRelationFa ? <p>متن قبلی درباره غذا: {med.foodRelationFa}</p> : null}
+                  {med.counselingNoteFa ? <p>یادداشت قبلی: {med.counselingNoteFa}</p> : null}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </aside>
+      ) : null}
+
+      <section className="rx-paper rounded-[20px] border p-6 shadow-xs space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="text-xs font-bold opacity-80">
-              {treatmentPlan.pharmacyNameFa} · {treatmentPlan.pharmacistBadgeFa}
+              ثبت شخصی مراقب · بدون تأیید پزشک یا داروساز
             </div>
-            <h2 className="mt-1 text-lg font-extrabold">{childSummary}</h2>
+            <h2 className="font-display-fa mt-1 text-lg font-extrabold">{childSummary}</h2>
             <p className="text-xs opacity-80">{treatmentPlan.prescriptionDateFa}</p>
           </div>
 
           <div className="text-left">
             <div className="text-xs font-semibold opacity-80">پیشرفت نوبت‌های امروز</div>
-            <div data-testid="treatment-progress-counter" className="tabular-nums text-2xl font-extrabold">
+            <div data-testid="treatment-progress-counter" className="font-display-fa tabular-nums text-2xl font-extrabold">
               {toPersianDigits(counts.completedTodaySlots)} / {toPersianDigits(counts.totalDailySlots)}
             </div>
           </div>
@@ -129,12 +149,12 @@ export const TreatmentPlanScreen: React.FC = () => {
           <label className="flex items-center gap-2 font-bold">
             <input
               type="checkbox"
-              checked={treatmentPlan.smartRemindersEnabled}
-              onChange={toggleTreatmentReminders}
-              className="h-4 w-4 accent-[#105B48]"
+              checked={false}
+              disabled
+              className="h-4 w-4 accent-[#0F5C58]"
             />
             <Bell className="h-4 w-4" />
-            <span>اعلان یادآور زمان‌بندی در مرورگر فعال باشد</span>
+            <span>یادآور خودکار در دسترس نیست؛ ثبت نوبت‌ها دستی است.</span>
           </label>
           <button
             type="button"
@@ -148,6 +168,13 @@ export const TreatmentPlanScreen: React.FC = () => {
 
         {/* Medications List */}
         <div className="space-y-4">
+          {treatmentPlan.medications.length === 0 ? (
+            <div data-testid="treatment-empty-state" className="rounded-2xl border border-dashed border-[#E5E0D5] bg-white/75 p-6 text-center dark:border-[#264148] dark:bg-[#192F34]">
+              <h3 className="font-display-fa text-base font-extrabold">هنوز دارویی ثبت نکرده‌اید</h3>
+              <p className="mt-2 text-sm leading-7 opacity-80">پس از دریافت دستور مکتوب پزشک یا برچسب داروخانه، اطلاعات دارو را خودتان وارد کنید.</p>
+              <p className="mt-1 text-xs leading-6 opacity-80">این یادداشت محلی، نسخه یا پیشنهاد درمان نیست.</p>
+            </div>
+          ) : null}
           {treatmentPlan.medications.map((med) => {
             const formLabel = TREATMENT_DOSAGE_FORMS.find((f) => f.id === med.form)?.labelFa ?? med.form;
             const slots = Array.from({ length: Math.min(6, Math.max(1, med.dailyDoseSlots)) }, (_, i) => i + 1);
@@ -156,16 +183,16 @@ export const TreatmentPlanScreen: React.FC = () => {
               <article
                 key={med.id}
                 data-testid={`treatment-med-${med.id}`}
-                className="rounded-2xl border border-[#D6C9A5] bg-white/85 p-4 space-y-3 dark:border-[#2F4B56] dark:bg-[#16243B]"
+                className="rounded-2xl border border-[#E5E0D5] bg-white/90 p-4 space-y-3 dark:border-[#264148] dark:bg-[#192F34]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <span className="text-xs font-bold opacity-75">{formLabel} · {med.scheduleLabelFa}</span>
-                    <h3 className="text-base font-extrabold">{med.nameWithStrengthFa}</h3>
-                    <div className="mt-1 text-sm font-bold text-[#105B48] dark:text-[#00D7C7]">
+                    <h3 className="font-display-fa text-base font-extrabold">{med.nameWithStrengthFa}</h3>
+                    <div className="mt-1 text-sm font-bold text-[#0F5C58] dark:text-[#66DFD1]">
                       مقدار مصرف: {med.doseAmountFa}
                     </div>
-                    <div className="text-xs opacity-80">نحوه مصرف با غذا: {med.foodRelationFa}</div>
+                    {med.foodRelationFa ? <div className="text-xs opacity-80">دستور ثبت‌شده درباره غذا: {med.foodRelationFa}</div> : null}
                   </div>
 
                   <div className="no-print flex items-center gap-1.5">
@@ -176,7 +203,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                         setEditorOpen(true);
                       }}
                       aria-label={`ویرایش ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#DCE7E1] dark:border-[#23344D]"
+                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#E5E0D5] dark:border-[#264148]"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -184,7 +211,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                       type="button"
                       onClick={() => deleteTreatmentMedication(med.id)}
                       aria-label={`حذف ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#DCE7E1] text-[#B32334] dark:border-[#23344D]"
+                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#E5E0D5] text-[#B84231] dark:border-[#264148] dark:text-[#F49586]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -192,7 +219,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                 </div>
 
                 {med.counselingNoteFa ? (
-                  <p className="rounded-xl bg-[#FDF9F1] p-3 text-xs leading-5 text-[#4B3410] dark:bg-[#2B2112] dark:text-[#FCE7C0]">
+                  <p className="rounded-xl border border-[#EAD19E]/60 bg-[#FBF1DC] p-3 text-xs leading-5 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
                     {med.counselingNoteFa}
                   </p>
                 ) : null}
@@ -210,8 +237,8 @@ export const TreatmentPlanScreen: React.FC = () => {
                         onClick={() => toggleTreatmentSlot(med.id, slotNum)}
                         className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold tabular-nums transition-colors ${
                           doneTime
-                            ? 'border-[#105B48] bg-[#105B48] text-white dark:border-[#00D7C7] dark:bg-[#00D7C7] dark:text-[#0B1220]'
-                            : 'border-[#D6C9A5] bg-white text-[#133B2E] hover:border-[#105B48] dark:border-[#365363] dark:bg-[#111C2E] dark:text-[#EDF4F7]'
+                            ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
+                            : 'border-[#E5E0D5] bg-white text-[#122B2A] hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
                         }`}
                       >
                         <CheckCircle2 className="h-4 w-4" />
@@ -228,10 +255,12 @@ export const TreatmentPlanScreen: React.FC = () => {
           })}
         </div>
 
-        <div className="rounded-2xl border border-[#D6C9A5]/70 bg-white/60 p-4 text-xs leading-6 dark:border-[#2F4B56] dark:bg-[#111C2E]/70">
-          <span className="font-bold">شرایط نگهداری نسخه: </span>
-          {treatmentPlan.storageInstructionFa}
-        </div>
+        {treatmentPlan.storageInstructionFa ? (
+          <div className="rounded-2xl border border-[#E5E0D5]/70 bg-white/70 p-4 text-xs leading-6 dark:border-[#264148] dark:bg-[#122226]/70">
+            <span className="font-bold">شرایط نگهداری ثبت‌شده: </span>
+            {treatmentPlan.storageInstructionFa}
+          </div>
+        ) : null}
       </section>
 
       <SeverityAlert

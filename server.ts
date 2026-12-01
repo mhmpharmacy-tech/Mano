@@ -1,10 +1,45 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { AiGatewayService, type GatewayHttpResult } from './server/aiGateway/gatewayService.ts';
+import {
+  isGatewayAccessConfigured,
+  requireGatewayAccess,
+  resolveGatewayAccessPolicy,
+  type GatewayAccessPolicy,
+} from './server/accessPolicy.ts';
+import {
+  closeHttpServer, installWebRuntime, serveProductionWeb, unknownApiRoute, type WebRuntimeState,
+} from './server/webRuntime.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+/**
+ * Lightweight zero-dependency .env loader for cPanel / DirectAdmin Node.js Selector.
+ * Never overwrites variables already provided by the hosting panel or shell environment.
+ */
+export function loadEnvFileIfPresent(envFilePath = path.resolve(__dirname, '.env')): void {
+  if (!fs.existsSync(envFilePath)) return;
+  const content = fs.readFileSync(envFilePath, 'utf8');
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eqIndex = line.indexOf('=');
+    if (eqIndex <= 0) continue;
+    const key = line.slice(0, eqIndex).trim();
+    if (!/^[A-Z0-9_]+$/.test(key) || process.env[key] !== undefined) continue;
+    let value = line.slice(eqIndex + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    process.env[key] = value;
+  }
+}
 
 function resolveClientKey(req: Request): string {
   const ip = typeof req.ip === 'string' && req.ip.trim() ? req.ip.trim() : '';
@@ -46,13 +81,27 @@ function sendGatewayResult<T>(res: Response, result: GatewayHttpResult<T>) {
 export interface CreateAppOptions {
   gateway?: AiGatewayService;
   serveStatic?: boolean;
+  accessPolicy?: GatewayAccessPolicy;
+  runtimeState?: WebRuntimeState;
+  env?: Record<string, string | undefined>;
 }
 
 export async function createApp(options?: CreateAppOptions) {
+  const activeEnv = options?.env ?? process.env;
   const gateway = options?.gateway ?? new AiGatewayService();
   const serveStatic = options?.serveStatic ?? true;
+  const accessPolicy = options?.accessPolicy ?? resolveGatewayAccessPolicy(activeEnv);
 
   const app = express();
+  const runtimeState = options?.runtimeState ?? { shuttingDown: false };
+  installWebRuntime(app, runtimeState, {
+    production: (activeEnv.NODE_ENV ?? process.env.NODE_ENV) === 'production',
+    env: activeEnv,
+  });
+  // Guard the route families before parsing bodies, including future AI routes.
+  // The deployment token must only be held by trusted server callers.
+  app.use('/api/gemini', requireGatewayAccess(accessPolicy, { requireClinicalRelease: true }));
+  app.use('/api/ai-gateway/audit', requireGatewayAccess(accessPolicy, { requireClinicalRelease: false }));
   app.use(express.json({ limit: '10mb' }));
 
   app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
@@ -77,7 +126,18 @@ export async function createApp(options?: CreateAppOptions) {
   });
 
   app.get('/api/health', (_req: Request, res: Response) => {
-    res.json(gateway.getHealthStatus());
+    res.setHeader('Cache-Control', 'no-store');
+    const aiServiceAvailable =
+      accessPolicy.clinicalServiceEnabled &&
+      isGatewayAccessConfigured(accessPolicy) &&
+      gateway.getHealthStatus().hasGeminiKey;
+    res.json({
+      ok: true,
+      clinicalServiceEnabled: accessPolicy.clinicalServiceEnabled,
+      aiServiceAvailable,
+      gatewayConfigured: aiServiceAvailable,
+      offlineEnginesIndependent: true,
+    });
   });
 
   app.get('/api/ai-gateway/audit', (req: Request, res: Response) => {
@@ -104,7 +164,7 @@ export async function createApp(options?: CreateAppOptions) {
 
       if (wantsStream && result.httpStatus === 200) {
         res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-        res.setHeader('Cache-Control', 'no-cache, no-transform');
+        res.setHeader('Cache-Control', 'no-store, no-transform');
         res.setHeader('Connection', 'keep-alive');
 
         const formattedText = result.body.data.formattedDraftFa;
@@ -174,13 +234,12 @@ export async function createApp(options?: CreateAppOptions) {
     }
   });
 
+  app.use('/api', unknownApiRoute);
+
   if (serveStatic) {
     if (process.env.NODE_ENV === 'production') {
       const distDir = path.resolve(__dirname, 'dist');
-      app.use(express.static(distDir));
-      app.get('/{*splat}', (_req: Request, res: Response) => {
-        res.sendFile(path.join(distDir, 'index.html'));
-      });
+      serveProductionWeb(app, distDir);
     } else {
       const { createServer: createViteServer } = await import('vite');
       const vite = await createViteServer({
@@ -197,19 +256,32 @@ export async function createApp(options?: CreateAppOptions) {
   return app;
 }
 
+export async function startServer() {
+  loadEnvFileIfPresent();
+  const port = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
+  const host = (process.env.HOST || '0.0.0.0').trim() || '0.0.0.0';
+  const runtimeState: WebRuntimeState = { shuttingDown: false };
+  const app = await createApp({ runtimeState, env: process.env });
+  const server = app.listen(port, host, () => {
+    console.log(`MANO Kid server running on http://${host}:${port} (env=${process.env.NODE_ENV || 'development'})`);
+  });
+  const shutdown = async () => {
+    if (runtimeState.shuttingDown) return;
+    runtimeState.shuttingDown = true;
+    const { forced } = await closeHttpServer(server);
+    process.exit(forced ? 1 : 0);
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
+  return server;
+}
+
 const isMainModule =
   Boolean(process.argv[1]) && path.resolve(process.argv[1]) === __filename;
 
 if (isMainModule && process.env.MANO_NO_LISTEN !== '1') {
-  const port = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
-  createApp()
-    .then((app) => {
-      app.listen(port, '0.0.0.0', () => {
-        console.log(`MANO Kid AI Gateway server running on http://0.0.0.0:${port}`);
-      });
-    })
-    .catch((err) => {
-      console.error('Failed to start MANO Kid server:', err);
-      process.exit(1);
-    });
+  startServer().catch((err) => {
+    console.error('Failed to start MANO Kid server:', err);
+    process.exit(1);
+  });
 }
