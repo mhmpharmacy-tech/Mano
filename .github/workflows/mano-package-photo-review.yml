@@ -1,8 +1,8 @@
 name: MANO package photo review integration (disposable)
 on:
   pull_request:
-    types: [synchronize]
-    branches: [main]
+    types: [opened, synchronize, reopened]
+    branches: [main, fix/release-build-recovery-20261202]
     paths:
       - 'scripts/photo-review/stage-candidate-packshots.py'
       - '.github/workflows/mano-package-photo-review.yml'
@@ -30,7 +30,7 @@ permissions:
   actions: read
 jobs:
   review:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'review/catalog-package-photos-20261201'
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'review/catalog-package-photos-20261201' || github.head_ref == 'review/catalog-release-integration-20261202')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

@@ -106,7 +106,8 @@ export function CatalogIntakeReview() {
   const [decisions, setDecisions] = useState<PhotoReviewDraft>(readReviewDraft);
   const category = catalog.categories.find(c => c.id === categoryId);
   const items = searchIntakeCatalog(catalog.categories, categoryId, query);
-  const total = category ? category.products.length : 97;
+  const totalProducts = catalog.categories.reduce((count, item) => count + item.products.length, 0);
+  const total = category ? category.products.length : totalProducts;
   const selectCategory = (id: string) => { setCategoryId(id); setVisibleCount(20); };
   const candidates = candidateRegistry.schemaVersion === 1 && candidateRegistry.status === 'visual_review_only' ? candidateRegistry.candidates : [];
   const candidateByKey = new Map(candidates.map(candidate => [candidate.category + '/' + candidate.id, candidate]));
