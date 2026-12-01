@@ -18,7 +18,7 @@ type PhotoReviewDecision = {
   reviewedAt: string | null;
 };
 type PhotoReviewDraft = Record<string, PhotoReviewDecision>;
-const REVIEW_STORAGE_KEY = 'mano.catalog.photo-review.v1';
+const REVIEW_STORAGE_KEY = 'mano.catalog.photo-review.v2';
 const emptyDecision: PhotoReviewDecision = {
   status: 'unreviewed', nameConfirmed: false, detailConfirmed: false, note: '', reviewedAt: null,
 };
@@ -110,11 +110,12 @@ export function CatalogIntakeReview() {
   const selectCategory = (id: string) => { setCategoryId(id); setVisibleCount(20); };
   const candidates = candidateRegistry.schemaVersion === 1 && candidateRegistry.status === 'visual_review_only' ? candidateRegistry.candidates : [];
   const candidateByKey = new Map(candidates.map(candidate => [candidate.category + '/' + candidate.id, candidate]));
-  const reviewedCount = Object.values(decisions).filter(decision => decision.status !== 'unreviewed').length;
-  const matchedCount = Object.values(decisions).filter(decision => decision.status === 'matched').length;
-  const mismatchCount = Object.values(decisions).filter(decision => decision.status === 'mismatch').length;
-  const needsReviewCount = Object.values(decisions).filter(decision => decision.status === 'needs_review').length;
-  const hasDraft = Object.values(decisions).some(decision => decision.status !== 'unreviewed' || decision.nameConfirmed || decision.detailConfirmed || decision.note.trim().length > 0);
+  const currentDecisions = candidates.map(candidate => decisions[candidate.category + '/' + candidate.id + '/' + candidate.sha256] ?? emptyDecision);
+  const reviewedCount = currentDecisions.filter(decision => decision.status !== 'unreviewed').length;
+  const matchedCount = currentDecisions.filter(decision => decision.status === 'matched').length;
+  const mismatchCount = currentDecisions.filter(decision => decision.status === 'mismatch').length;
+  const needsReviewCount = currentDecisions.filter(decision => decision.status === 'needs_review').length;
+  const hasDraft = currentDecisions.some(decision => decision.status !== 'unreviewed' || decision.nameConfirmed || decision.detailConfirmed || decision.note.trim().length > 0);
 
   useEffect(() => {
     try {
@@ -139,7 +140,7 @@ export function CatalogIntakeReview() {
       mismatchCount,
       needsReviewCount,
       decisions: candidates.map(candidate => {
-        const key = candidate.category + '/' + candidate.id;
+        const key = candidate.category + '/' + candidate.id + '/' + candidate.sha256;
         const product = catalog.categories.find(item => item.id === candidate.category)?.products.find(item => item.id === candidate.id);
         const decision = decisions[key] ?? emptyDecision;
         return {
@@ -221,8 +222,9 @@ export function CatalogIntakeReview() {
         {items.length === 0 ? <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">محصولی با این جستجو یافت نشد.</p> : (
           <><ul className="divide-y divide-[#E5E0D5] rounded-[14px] border border-[#E5E0D5] dark:divide-[#264148] dark:border-[#264148]">
             {items.slice(0, visibleCount).map(p => {
-              const key = p.categoryId + '/' + p.id;
-              const candidate = candidateByKey.get(key);
+              const candidateLookupKey = p.categoryId + '/' + p.id;
+              const candidate = candidateByKey.get(candidateLookupKey);
+              const key = candidate ? candidateLookupKey + '/' + candidate.sha256 : candidateLookupKey;
               const decision = decisions[key] ?? emptyDecision;
               return (
                 <li key={p.id} className="space-y-3 px-3 py-3 text-xs font-semibold leading-6" data-testid={'intake-product-' + p.id}>
