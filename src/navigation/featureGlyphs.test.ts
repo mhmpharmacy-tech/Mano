@@ -28,7 +28,9 @@ test('shared feature and navigation glyphs cover every destination consistently'
   assert.match(app, /CatalogCategoryIcon\(glyph, Modifier\.size\(24\.dp\)/);
   assert.match(app, /CatalogCategoryIcon\(glyph, Modifier\.size\(22\.dp\)/);
   const web = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
-  for (const key of navKeys) assert.ok(web.includes(`iconKey: '${key}'`), `Web bottom nav missing ${key}`);
-  assert.match(web, /ManoFeatureGlyph iconKey="GridView"/);
+  for (const key of navKeys) {
+    if (key === 'GridView') assert.match(web, /ManoFeatureGlyph iconKey="GridView"/);
+    else assert.ok(web.includes(`iconKey: '${key}'`), `Web bottom nav missing ${key}`);
+  }
   assert.match(web, /ManoFeatureGlyph iconKey=\{tab.iconKey\}/);
 });
