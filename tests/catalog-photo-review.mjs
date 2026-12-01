@@ -76,7 +76,16 @@ try {
       await matchButton.click();
       assert.match(await catalog.getByTestId('photo-review-status-' + id).textContent(), /تطبیق ظاهری ثبت شده/);
       assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۱ از ۹۷|1 از 97/);
-      await page.waitForFunction(() => localStorage.getItem('mano.catalog.photo-review.v2')?.includes('matched') === true);
+      const registry = JSON.parse(await readFile('src/data/catalog-review/photo-candidates.json', 'utf8'));
+      const currentCandidate = registry.candidates.find(item => item.id === id);
+      assert.ok(currentCandidate, 'The searched product must have a staged image candidate');
+      const currentDecisionKey = currentCandidate.category + '/' + id + '/' + currentCandidate.sha256;
+      await page.waitForFunction(key => {
+        try {
+          const stored = JSON.parse(localStorage.getItem('mano.catalog.photo-review.v2') || '{}');
+          return stored.decisions?.[key]?.status === 'matched';
+        } catch { return false; }
+      }, currentDecisionKey);
       await page.reload({ waitUntil: 'networkidle' });
       const reloadedCatalog = page.getByTestId('catalog-intake-review');
       await reloadedCatalog.locator('summary').click();
@@ -98,6 +107,7 @@ try {
       assert.equal(exported.status, 'matched');
       assert.equal(exported.productNameFa, 'ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)');
       assert.match(exported.imageSha256, /^[a-f0-9]{64}$/);
+      assert.equal(exported.imageSha256, currentCandidate.sha256, 'Export must identify the exact reviewed image bytes');
       assert.equal(exported.checks.nameAndBrand, true);
       assert.equal(exported.checks.formOrStrength, true);
       await reloadedCatalog.getByTestId('intake-reset').click();
