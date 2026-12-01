@@ -261,6 +261,12 @@ val DarkGold = ManoIdentityPalette.DarkGold
 val HeroDarkMid = ManoIdentityPalette.HeroDarkDeepMid
 val HeroLightMid = ManoIdentityPalette.HeroDeepMid
 val ParticleTealTint = ManoIdentityPalette.HeroLuminousGlow
+// Light artwork surfaces shared by the mascot frame; keep colors in the theme.
+val MascotOrbLightMid = Color(0xFFF0F8F6)
+val MascotOrbLightEdge = Color(0xFFDDEFF1)
+val MascotOrbLightRim = Color(0xFFD2E7E3)
+val MascotOrbLightAqua = Color(0xFFA7DEDC)
+val MascotOrbLightLavender = Color(0xFFDCDFF0)
 val MascotOrbDarkMid = ManoIdentityPalette.DarkSurfaceHigh
 val MascotOrbDarkEdge = ManoIdentityPalette.DarkBackground
 val OrbLabelDarkScrim = ManoIdentityPalette.DarkBackground
