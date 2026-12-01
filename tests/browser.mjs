@@ -193,7 +193,10 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await productTrigger.click();
   const product = page.locator("#mano-supplement-product-dialog");
   await product.waitFor();
-  assert.equal(await product.locator("h4").evaluate(element => element === document.activeElement), true);
+  const productTitle = product.locator("#mano-supplement-product-title");
+  assert.equal(await productTitle.count(), 1, "The dialog must have exactly one primary title");
+  assert.equal(await productTitle.textContent().then(text => text.trim()), await product.getAttribute("aria-label"), "The focused title must identify the selected product");
+  assert.equal(await productTitle.evaluate(element => element === document.activeElement), true, "Opening product details must focus its primary title, not a nested catalog heading");
   await assertShortScreenModal(page, product, { requireScroll: false });
   await page.screenshot({ path: "web-artifacts/supplement-product-dialog-short.png" });
   await page.keyboard.press("Escape");
