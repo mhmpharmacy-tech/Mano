@@ -148,6 +148,11 @@ import com.example.ui.theme.HeroDarkMid
 import com.example.ui.theme.HeroWarmCream
 import com.example.ui.theme.MascotOrbDarkEdge
 import com.example.ui.theme.MascotOrbDarkMid
+import com.example.ui.theme.MascotOrbLightMid
+import com.example.ui.theme.MascotOrbLightEdge
+import com.example.ui.theme.MascotOrbLightRim
+import com.example.ui.theme.MascotOrbLightAqua
+import com.example.ui.theme.MascotOrbLightLavender
 import com.example.ui.theme.MutedSlate
 import com.example.ui.theme.ParticleTealTint
 import com.example.ui.theme.WarmIvory
@@ -1072,8 +1077,8 @@ fun OrbitalMenu(
                 Brush.radialGradient(
                   listOf(
                     PureWhite,
-                    if (isDark) MascotOrbDarkMid else Color(0xFFF0F8F6),
-                    if (isDark) MascotOrbDarkEdge else Color(0xFFDDEFF1),
+                    if (isDark) MascotOrbDarkMid else MascotOrbLightMid,
+                    if (isDark) MascotOrbDarkEdge else MascotOrbLightEdge,
                   )
                 )
               )
@@ -1082,9 +1087,9 @@ fun OrbitalMenu(
                 brush = Brush.linearGradient(
                   listOf(
                     PureWhite.copy(alpha = if (isDark) 0.55f else 0.92f),
-                    if (isDark) SeaGreen.copy(alpha = 0.84f) else Color(0xFFD2E7E3),
-                    if (isDark) TealGlow.copy(alpha = 0.88f) else Color(0xFFA7DEDC),
-                    if (isDark) SkyCare.copy(alpha = 0.78f) else Color(0xFFDCDFF0),
+                    if (isDark) SeaGreen.copy(alpha = 0.84f) else MascotOrbLightRim,
+                    if (isDark) TealGlow.copy(alpha = 0.88f) else MascotOrbLightAqua,
+                    if (isDark) SkyCare.copy(alpha = 0.78f) else MascotOrbLightLavender,
                   )
                 ),
                 shape = CircleShape,
