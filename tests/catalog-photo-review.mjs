@@ -18,6 +18,16 @@ try {
     const browser = await engine.launch({ headless: true });
     try {
       const page = await browser.newPage({ viewport: { width: 375, height: 812 }, locale: 'fa-IR', reducedMotion: 'reduce' });
+      await page.addInitScript(() => {
+        if (!sessionStorage.getItem('__mano_photo_review_seeded')) {
+          const staleKey = 'probiotics/zisttakhmir-kidilact-zinc/' + '0'.repeat(64);
+          localStorage.setItem('mano.catalog.photo-review.v2', JSON.stringify({
+            schemaVersion: 1, status: 'draft_only',
+            decisions: { [staleKey]: { status: 'matched', nameConfirmed: true, detailConfirmed: true, note: 'stale image checksum', reviewedAt: new Date().toISOString() } },
+          }));
+          sessionStorage.setItem('__mano_photo_review_seeded', '1');
+        }
+      });
       await page.goto(origin + '/?autostart=1#/supplements-hygiene');
       const catalog = page.getByTestId('catalog-intake-review');
       await catalog.locator('summary').click();
@@ -32,6 +42,8 @@ try {
       const row = catalog.getByTestId('intake-product-' + id);
       await row.waitFor();
       assert.equal(await items.count(), 1);
+      assert.match(await catalog.getByTestId('photo-review-status-' + id).textContent(), /هنوز بررسی نشده/, 'A decision for a different image checksum must not carry over');
+      assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۰ از ۹۷|0 از 97/);
       await catalog.getByTestId('intake-category-iron').click();
       assert.equal(await search.inputValue(), id, 'Changing categories preserves query');
       assert.equal(await items.count(), 0);
