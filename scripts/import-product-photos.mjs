@@ -21,6 +21,7 @@ for (const record of review.records.filter(r => expected.has(r.id))) {
   const bytes=await readFile(from);
   if (bytes.subarray(0,4).toString()!=='RIFF'||bytes.subarray(8,12).toString()!=='WEBP'||bytes.readUInt32LE(4)+8!==bytes.length) throw Error('Invalid WebP container '+record.id);
   const sha256=createHash('sha256').update(bytes).digest('hex');
+  if (record.expectedImportSha256 !== sha256) throw Error('Image differs from prepared original-package import '+record.id);
   if (record.status==='approved' && record.approvedSha256!==sha256) throw Error('Approved image changed; revoke approval and review before replacing '+record.id);
   staged.push({id:record.id,relative,bytes,sha256});
 }
