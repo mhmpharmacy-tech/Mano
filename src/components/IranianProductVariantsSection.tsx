@@ -1,3 +1,4 @@
+import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import {
   ArrowLeftRight,
@@ -69,11 +70,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                 className="space-y-3 rounded-[14px] border border-[#E5E0D5] bg-white p-3.5 dark:border-[#264148] dark:bg-[#122226]"
               >
                 <div className="flex items-start gap-3">
-                  <img
-                    src={variant.photoPath}
-                    alt={variant.nameFa}
-                    className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
-                  />
+                  <VerifiedProductPhoto variant={variant} />
                   <div className="min-w-0 flex-1 space-y-1">
                     <h5 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
                       {variant.nameFa}

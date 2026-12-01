@@ -1,0 +1,238 @@
+{
+  "reviewDate": "2026-12-01",
+  "policy": "Actual packaging only; no generated medical labels, no third-party hotlinks. Candidate pages are not verified photos or permission grants.",
+  "records": [
+    {
+      "id": "var_vit_ad_drops",
+      "name": "قطره ویتامین A+D نوزادان (الحاوی / داروپخش / شهاب)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_vit_d3_drops",
+      "name": "قطره ویتامین D3 خالص کودک (پدیابست / ویتان / دانا)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_iron_sideral",
+      "name": "قطره آهن سیدرال گوچه (SiderAL Gocce)",
+      "status": "awaiting-local-import",
+      "localPath": "/assets/images/products/sideral-gocce.webp",
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_iron_liposofer",
+      "name": "قطره آهن لیپوزوفر (Liposofer)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_iron_ferrofort",
+      "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
+      "status": "awaiting-local-import",
+      "localPath": "/assets/images/products/ferro-fort-children.webp",
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_iron_pediabest",
+      "name": "قطره آهن پدیابست (PediaBest Iron)",
+      "status": "awaiting-local-import",
+      "localPath": "/assets/images/products/pediabest-iron.webp",
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_iron_feroglobin",
+      "name": "شربت آهن فروگلوبین (Feroglobin — ویتابیوتیکس)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_multi_pediabest_drops",
+      "name": "قطره مولتی‌ویتامین پدیابست (PediaBest Multivitamin)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://sabads.com/product/pedia-best-multivitamin-drops/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_multi_adzir",
+      "name": "قطره آدزیر (Adzir — ویتان)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_multi_sanostol",
+      "name": "شربت مولتی‌ویتامین سانستول (Sanostol)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C%E2%80%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_multi_mim_zinc",
+      "name": "شربت میم اورنج (Mim Orange — ویتابیوتیکس)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_zinc_sulfate_syrup",
+      "name": "شربت زینک سولفات / زینک پلاس کودک (الحاوی / ایران‌دارو / دانا)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_prob_pedilact",
+      "name": "قطره پروبیوتیک پدی‌لاکت (PediLact — زیست‌تخمیر)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_prob_prokid_drop",
+      "name": "قطره پروبیوتیک پروکید (ProKid Drop)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_prob_biokid",
+      "name": "ساشه پروبیوتیک بایوکید (BioKid — تک‌ژن زیست)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_prob_prokid_kidilact_sachet",
+      "name": "ساشه سین‌بیوتیک کیدی‌لاکت (KidiLact — زیست‌تخمیر)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "var_omega3_syrup",
+      "name": "شربت امگا-۳ و DHA کودک (پدیابست / یوروویتال / ول‌کید)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_irox_diaper",
+      "name": "کرم محافظ پای کودک ایروکس (Irox Diaper Cream)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://iroxcare.com/shop/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_ardene_diaper",
+      "name": "کرم محافظ پای کودک آردن بیبی (Ardene Baby)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_hydroderm_diaper",
+      "name": "کرم سوختگی پای هیدرودرم بیبی (Hydroderm Baby)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_firooz_shampoo",
+      "name": "شامپو بچه فیروز (Firooz Baby Shampoo)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_hydroderm_wash",
+      "name": "شامپو سر و بدن هیدرودرم بیبی (Hydroderm Baby 2-in-1)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_babyfirst_wash",
+      "name": "شامپو سر و بدن ملایم بیبی فرست (Baby First — سی‌گل)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://mer30daru.com/product/86668/seagull-new-born-foam-shampoo/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_firooz_toothpaste",
+      "name": "خمیردندان ژله‌ای کودک فیروز (Firooz Kids Toothpaste)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_seagull_toothpaste",
+      "name": "ژل دندان نوزاد و خمیردندان بیبی فرست / سی‌گل (Baby First)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_saline_drops",
+      "name": "قطره بینی کلرید سدیم ۰٫۹٪ استریل (داروپخش / سینادارو)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_saline_spray",
+      "name": "اسپری بینی ایزوتونیک کودک (رینوسالتین / نوزالین / سپتومار)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_firooz_bottle_wash",
+      "name": "مایع شست‌وشوی شیشه‌شیر و پستانک فیروز (Firooz Bottle Wash)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    },
+    {
+      "id": "hyg_babyfirst_bottle_wash",
+      "name": "مایع شیشه‌شوی و شوینده دست ملایم بیبی فرست (Baby First)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+    }
+  ]
+}

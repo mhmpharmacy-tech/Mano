@@ -1,3 +1,4 @@
+import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React, { useState } from 'react';
 import {
   ArrowLeftRight,
@@ -198,11 +199,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
             className={`space-y-3 rounded-[16px] border ${accentBorder} bg-[#FBF9F4] p-4 dark:bg-[#0F1D21]`}
           >
             <div className="flex items-start gap-3">
-              <img
-                src={variant.photoPath}
-                alt={variant.nameFa}
-                className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
-              />
+              <VerifiedProductPhoto variant={variant} />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="text-[11px] font-bold text-[#0F5C58] dark:text-[#66DFD1]">{variant.brandMakerFa}</div>
                 <h3 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
