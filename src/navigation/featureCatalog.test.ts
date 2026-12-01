@@ -69,9 +69,9 @@ it('uses the exact Android orbital mascot on web home and header', () => {
   const webAsset = new URL('../../public/assets/images/img_mano_orbit_hero.png', import.meta.url);
   const androidAsset = new URL('../../app/src/main/res/drawable/img_mano_orbit_hero.png', import.meta.url);
   assert.deepEqual(readFileSync(webAsset), readFileSync(androidAsset));
-  for (const path of ['../screens/HomeScreen.tsx', '../components/AppShell.tsx']) {
+  for (const path of ['../screens/HomeScreen.tsx', '../components/AppShell.tsx', '../components/ManoOnboardingOverlay.tsx']) {
     const source = readFileSync(new URL(path, import.meta.url), 'utf8');
-    assert.match(source, /\/assets\/images\/img_mano_orbit_hero\.png/);
-    assert.doesNotMatch(source, /img_mano_hero_clean\.png/);
+    assert.match(source, /\/assets\/images\/mano-orbit-transparent\.png/);
+    assert.doesNotMatch(source, /img_mano_hero_clean\.png|mano_pose_(welcome|explain|caution)\.png/);
   }
 });

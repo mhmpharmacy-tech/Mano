@@ -133,7 +133,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className="rounded-[20px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] dark:border-[#264148] dark:bg-[#122226]"
+      className={compact ? "min-w-0 px-2 py-4 sm:px-5" : "rounded-[20px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] dark:border-[#264148] dark:bg-[#122226]"}
     >
       <div className="space-y-3">
         <div>

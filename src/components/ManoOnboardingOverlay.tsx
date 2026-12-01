@@ -7,7 +7,7 @@ const SLIDES = [
   {
     titleFa: 'آشنایی با مانو کید',
     subtitleFa: 'پیش‌نمایشی آموزشی برای مرور موضوعات مراقبت کودک و آشنایی با ابزارها.',
-    image: '/assets/images/mano_pose_welcome.png',
+    image: '/assets/images/mano-orbit-transparent.png',
     bulletsFa: [
       'این نسخه برای تصمیم درمانی یا ثبت اطلاعات واقعی بیمار نیست.',
       'می‌توانید این آشنایی را رد کنید و مستقیم به بخش‌ها بروید.',
@@ -16,7 +16,7 @@ const SLIDES = [
   {
     titleFa: 'ابزارها را با اطلاعات نمونه بشناسید',
     subtitleFa: 'راهنماهای علائم، ثبت‌های روزانه، رشد، واکسن و برچسب دارو را مرور کنید.',
-    image: '/assets/images/mano_pose_explain.png',
+    image: '/assets/images/mano-orbit-transparent.png',
     bulletsFa: [
       'محدودیت‌های ابزارها و هشدارهای ورودی را هنگام مرور در نظر بگیرید.',
       'تحلیل آنلاین تصویر و پاسخ هوش مصنوعی در این پیش‌نمایش در دسترس نیست.',
@@ -25,7 +25,7 @@ const SLIDES = [
   {
     titleFa: 'اطلاعات نمونه در همین مرورگر می‌ماند',
     subtitleFa: 'مانو کید جایگزین معاینه حضوری پزشک یا تماس با اورژانس ۱۱۵ نیست.',
-    image: '/assets/images/mano_pose_caution.png',
+    image: '/assets/images/mano-orbit-transparent.png',
     bulletsFa: [
       'ذخیره‌سازی این نسخه در مرورگر دستگاه است؛ حساب کاربری یا پروندهٔ درمانی نیست.',
       'در دستگاه مشترک، اطلاعات واقعی بیمار ثبت نکنید.',
@@ -73,7 +73,7 @@ export const ManoOnboardingOverlay: React.FC = () => {
         </div>
 
         <div className="mt-3 flex flex-col items-center text-center">
-          <div className="flex h-36 w-36 items-center justify-center rounded-[22px] border border-[#BCE2DC] bg-gradient-to-br from-[#0C3D42] via-[#135D5B] to-[#1F4A68] p-3 shadow-md dark:border-[#265553]">
+          <div className="flex h-36 w-36 items-center justify-center">
             <img
               src={slide.image}
               alt=""
