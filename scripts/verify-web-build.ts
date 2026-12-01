@@ -20,6 +20,9 @@ for (const entry of entries) {
   }
 }
 
+const mascot = await readFile(path.join(dist, 'assets/images/mano-orbit-transparent.png'));
+if (mascot.length < 32 || mascot[25] !== 6) throw new Error('Mascot must be a true RGBA PNG');
+
 const secretValues = ['GEMINI_API_KEY', 'MANO_GATEWAY_ACCESS_TOKEN']
   .map((name) => process.env[name]).filter((value): value is string => Boolean(value && value.length >= 16));
 async function checkDirectory(directory: string): Promise<void> {

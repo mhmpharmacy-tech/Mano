@@ -134,11 +134,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             onClick={() => navigate({ name: 'home' })}
             className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-[14px] py-1 text-[#0F5C58] dark:text-[#66DFD1]"
           >
-            <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[13px] border border-[#BCE2DC] bg-[#E1F3F0] p-1 shadow-xs dark:border-[#265553] dark:bg-[#143232]">
+            <span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center">
               <img
-                src="/assets/images/img_mano_hero_clean.png"
+                src="/assets/images/mano-orbit-transparent.png"
                 alt=""
-                className="h-[32px] w-[32px] shrink-0 object-contain"
+                className="h-full w-full shrink-0 object-contain"
                 referrerPolicy="no-referrer"
               />
             </span>

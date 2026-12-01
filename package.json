@@ -11,7 +11,7 @@
     "preflight:host": "node scripts/preflight-host.mjs",
     "preflight:liara": "node scripts/preflight-host.mjs --target=liara",
     "verify:liara": "node scripts/liara-verify.mjs",
-    "prebuild": "node scripts/prepare-care-build.mjs prepare",
+    "prebuild": "node scripts/prepare-mascot.mjs && node scripts/prepare-care-build.mjs prepare",
     "build": "vite build",
     "postbuild": "node scripts/prepare-care-build.mjs finish",
     "lint": "eslint .",
@@ -21,7 +21,8 @@
     "test:browser": "node tests/browser.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run test:web",
     "hosting:web:config": "tsx scripts/generate-web-hosting-config.ts",
-    "verify:web-build": "tsx scripts/verify-web-build.ts"
+    "verify:web-build": "tsx scripts/verify-web-build.ts",
+    "predev": "node scripts/prepare-mascot.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -47,6 +48,7 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "pngjs": "7.0.0"
   }
 }
