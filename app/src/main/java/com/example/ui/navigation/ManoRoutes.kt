@@ -85,6 +85,9 @@ data class AskPharmacistRoute(
 )
 
 @Serializable
+data object PharmacistPortalRoute
+
+@Serializable
 data class InfoRoute(
   val initialSection: String = "about",
 )

@@ -19,7 +19,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChildCare
@@ -74,6 +77,7 @@ import com.example.ui.components.FlowchartDownConnector
 import com.example.ui.components.ManoCompactScreenHeader
 import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
+import com.example.ui.components.IranianBrandComparatorCard
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
@@ -298,6 +302,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.CleanHands,
       iconKind = PediatricIconKind.FAMILY,
       accentRole = TopicAccentRole.TEAL,
+      photoResId = R.drawable.img_hyg_oral_teeth,
       indicationTitleFa = "کاربرد مراقبتی",
       indicationFa = "پیشگیری از پوسیدگی زودرس دندان‌های شیری و حفظ سلامت لثه از بدو تولد تا ۶ سالگی.",
       recommendedDosageFa = "تا ۳ سالگی به اندازه «یک دانه برنج» و ۳ تا ۶ سالگی «یک نخود کوچک» خمیردندان فلورایددار، روزی ۲ بار.",
@@ -328,6 +333,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.WaterDrop,
       iconKind = PediatricIconKind.DIAPER,
       accentRole = TopicAccentRole.SKY,
+      photoResId = R.drawable.img_hyg_bath_shampoo,
       indicationTitleFa = "کاربرد مراقبتی",
       indicationFa = "شست‌وشوی ملایم پوست حساس کودک بدون آسیب به سد دفاعی پوست و مراقبت خشک از بند ناف.",
       recommendedDosageFa = "مقدار کم شوینده سندت بدون عطر در حمام ۵ تا ۱۰ دقیقه‌ای با آب ولرم حدود ۳۷ درجه (۲ تا ۳ بار در هفته).",
@@ -358,6 +364,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.Spa,
       iconKind = PediatricIconKind.DIAPER,
       accentRole = TopicAccentRole.SAGE,
+      photoResId = R.drawable.img_hyg_diaper_cream,
       indicationTitleFa = "کاربرد مراقبتی",
       indicationFa = "ایجاد سد فیزیکی محافظ در برابر رطوبت و پیشگیری از التهاب و سوختگی ناحیه پوشک.",
       recommendedDosageFa = "لایه نازک کرم زینک اکساید ساده روی پوست کاملاً خشک در هر تعویض پوشک.",
@@ -388,6 +395,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.ChildCare,
       iconKind = PediatricIconKind.DEVICE,
       accentRole = TopicAccentRole.CORAL,
+      photoResId = R.drawable.img_hyg_nose_eye_ear,
       indicationTitleFa = "کاربرد مراقبتی",
       indicationFa = "باز کردن ملایم راه بینی پیش از شیر خوردن و پاکسازی ایمن چشم و لاله گوش.",
       recommendedDosageFa = "۱ تا ۲ قطره سرم نرمال سالین ۰.۹٪ در هر سوراخ بینی پیش از شیر خوردن یا خواب.",
@@ -418,6 +426,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.CleanHands,
       iconKind = PediatricIconKind.FAMILY,
       accentRole = TopicAccentRole.GOLD,
+      photoResId = R.drawable.img_hyg_hands_bottles,
       indicationTitleFa = "کاربرد مراقبتی",
       indicationFa = "قطع زنجیره انتقال عفونت‌های گوارشی و تنفسی و پیشگیری از خراشیدگی پوست نوزاد.",
       recommendedDosageFa = "شستن دست‌ها دست‌کم ۲۰ ثانیه با آب و صابون ملایم پیش از غذا و پس از بازی.",
@@ -471,6 +480,10 @@ fun SupplementsHygieneScreen(
   var checkedRoutineIds by remember { mutableStateOf(emptySet<String>()) }
   var selectedGuide by remember { mutableStateOf<SupplementOrHygieneGuide?>(null) }
   var showChecklistSheet by remember { mutableStateOf(false) }
+  var compareCategoryId by rememberSaveable { mutableStateOf<String?>(null) }
+  var compareLeftVariantId by rememberSaveable { mutableStateOf<String?>(null) }
+  val listState = rememberLazyListState()
+  val coroutineScope = rememberCoroutineScope()
 
   val activeTab = CareGuideTab.entries[selectedTabIndex.coerceIn(0, CareGuideTab.entries.lastIndex)]
   val activeAgeFilter = CareAgeFilter.entries.firstOrNull { it.id == selectedAgeFilterId } ?: CareAgeFilter.ALL
@@ -503,6 +516,7 @@ fun SupplementsHygieneScreen(
     contentAlignment = Alignment.TopCenter,
   ) {
     LazyColumn(
+      state = listState,
       modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).testTag("supplements_hygiene_list"),
       contentPadding =
         PaddingValues(
@@ -601,7 +615,7 @@ fun SupplementsHygieneScreen(
           OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("جست‌وجو: پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text("جست‌وجو: پدی‌لاکت، سیدرال، فیروز، ایروکس، هیدرودرم...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
             trailingIcon = {
               if (searchQuery.isNotEmpty()) {
@@ -738,6 +752,15 @@ fun SupplementsHygieneScreen(
         )
       }
 
+      // 5C. Interactive Iranian Brand Comparator (Supplements & Hygiene Per-Dose Comparison)
+      item(key = "iranian_brand_comparator") {
+        IranianBrandComparatorCard(
+          preferredCategoryId = compareCategoryId,
+          preferredLeftVariantId = compareLeftVariantId,
+          showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
+        )
+      }
+
       // 6. Compact Bottom 2-Button Quick Strip (Skin & Nutrition)
       item {
         Row(
@@ -827,6 +850,17 @@ fun SupplementsHygieneScreen(
           usageGuide = usageGuide,
           accentColor = accent,
           testTagValue = "supplement_guide_sheet_variants_card",
+          onCompareVariant = { variant ->
+            val cmpCat = PediatricSupplementCatalog.findCompareCategoryForVariant(variant.id)
+            if (cmpCat != null) {
+              compareCategoryId = cmpCat.id
+              compareLeftVariantId = variant.id
+              selectedGuide = null
+              coroutineScope.launch {
+                listState.animateScrollToItem(index = 6)
+              }
+            }
+          },
         )
       }
 

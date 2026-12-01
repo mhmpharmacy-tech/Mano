@@ -41,6 +41,7 @@ export interface SymptomFlow {
   shortDescFa: string;
   iconKey: string;
   heroImageKey: string;
+  guideImageCaptionFa?: string;
   asksTemperature?: boolean;
   redFlags: RedFlagItem[];
   educationalStepsFa: string[];
@@ -78,6 +79,7 @@ export interface MedicationMonograph {
   nameFa: string;
   genericNameEn: string;
   categoryFa: string;
+  photoPath?: string;
   shortSummaryFa: string;
   aliasesSearchTermsFa: string[];
   storageAndShelfLifeFa: string;

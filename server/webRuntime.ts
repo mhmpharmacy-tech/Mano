@@ -46,11 +46,21 @@ export function resolveFirebaseWebCspOrigins(
   };
 }
 
+export function resolveTrustProxySetting(
+  env: Record<string, string | undefined> = process.env,
+): number | string | false {
+  const raw = (env.MANO_TRUST_PROXY ?? '').trim().toLowerCase();
+  if (!raw || raw === 'false' || raw === '0' || raw === 'off') return false;
+  if (raw === 'loopback') return 'loopback';
+  if (/^[1-3]$/.test(raw)) return Number.parseInt(raw, 10);
+  throw new Error('Invalid MANO_TRUST_PROXY value. Use "false", "loopback", or an integer hop count between 1 and 3.');
+}
+
 export function productionContentSecurityPolicy(
   requestPath: string,
   online?: FirebaseWebCspOrigins,
 ): string {
-  const legacyInline = /^\/(?:preview|pharmacist)(?:\/|$)/.test(requestPath);
+  const legacyInline = /^\/preview(?:\/|$)/.test(requestPath);
   const care = /^\/care(?:\/|$)/.test(requestPath);
   const scripts = ["'self'", ...(legacyInline ? ["'unsafe-inline'"] : [])];
   if (care) scripts.push('https://www.gstatic.com/firebasejs/');
@@ -84,7 +94,10 @@ export function installWebRuntime(
   state: WebRuntimeState,
   options: { production?: boolean; env?: Record<string, string | undefined>; logFailure?: (entry: WebRuntimeFailure) => void } = {},
 ): void {
-  const online = options.production ? resolveFirebaseWebCspOrigins(options.env) : undefined;
+  const activeEnv = options.env ?? process.env;
+  const online = options.production ? resolveFirebaseWebCspOrigins(activeEnv) : undefined;
+  const trustProxy = resolveTrustProxySetting(activeEnv);
+  app.set('trust proxy', trustProxy);
   app.disable('x-powered-by');
   app.use((req, res, next) => {
     const requestId = randomUUID();

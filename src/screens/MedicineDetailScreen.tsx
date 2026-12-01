@@ -55,6 +55,28 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         </div>
       </div>
 
+      {med.photoPath ? (
+        <section className="grid grid-cols-1 items-center gap-4 rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs sm:grid-cols-12 dark:border-[#264148] dark:bg-[#122226]">
+          <div className="overflow-hidden rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] sm:col-span-5 dark:border-[#264148] dark:bg-[#192F34]">
+            <img
+              src={med.photoPath}
+              alt={`تصویر داروی ${med.nameFa} در داروخانه‌های ایران`}
+              data-testid={`med-detail-photo-${med.slug}`}
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div className="space-y-2 sm:col-span-7">
+            <span className="inline-flex items-center rounded-full bg-[#E1F3F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0F5C58] dark:bg-[#143232] dark:text-[#66DFD1]">
+              نمونه بسته‌بندی رایج در داروخانه‌های ایران
+            </span>
+            <p className="text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{med.shortSummaryFa}</p>
+            <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+              ظاهر جعبه میان برندهای ایرانی ممکن است متفاوت باشد؛ همیشه پیش از مصرف، نام ژنریک انگلیسی و غلظت میلی‌گرم بر میلی‌لیتر (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.
+            </p>
+          </div>
+        </section>
+      ) : null}
+
       <SeverityAlert severity="danger" title="هشدار حیاتی شکل دارویی و غلظت" body={med.dosageFormAlertFa} />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

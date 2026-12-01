@@ -17,6 +17,8 @@ import {
   RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS,
   type RecommendedChildCareProduct,
 } from '../data/supplementsHygiene.ts';
+import { getIranianCatalogForGuideId } from '../data/iranianPediatricCatalog.ts';
+import { IranianProductVariantsSection } from './IranianProductVariantsSection.tsx';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 
 interface SupplementsHygieneRecommendedCardProps {
@@ -45,8 +47,11 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
   onAskPharmacist,
   onOpenAllGuides,
 }) => {
+  const [activeGroup, setActiveGroup] = useState<'supplements' | 'hygiene'>('supplements');
   const [selectedProduct, setSelectedProduct] = useState<RecommendedChildCareProduct | null>(null);
   const productTitleRef = useRef<HTMLHeadingElement>(null);
+
+  const visibleProducts = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === activeGroup);
 
   return (
     <section
@@ -61,11 +66,11 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
           <div>
             <div className="flex items-center gap-1.5">
               <h3 className="text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-                آشنایی با دسته‌های مکمل و بهداشت کودک
+                مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران
               </h3>
             </div>
             <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
-              راهنمای آموزشی بدون معرفی برند تجاری؛ کاربرد، دوز مرجع، سقف ایمنی و تداخل‌ها
+              تصویر محصول، جدول ترکیبات هر دوز، سقف ایمنی و تداخل‌های مهم (آموزشی و غیرتجاری)
             </p>
           </div>
         </div>
@@ -76,13 +81,38 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
             onClick={onOpenAllGuides}
             className="min-h-[44px] rounded-[14px] px-3 text-xs font-bold text-[#0F5C58] hover:underline dark:text-[#66DFD1]"
           >
-            همه راهنماها
+            مقایسه و همه راهنماها
           </button>
         ) : null}
       </div>
 
-      <div className="divide-y divide-[#E5E0D5]/70 px-4 dark:divide-[#264148]/70">
-        {RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.map((product) => (
+      <div className="grid grid-cols-2 gap-2 px-4 pt-3">
+        <button
+          type="button"
+          onClick={() => setActiveGroup('supplements')}
+          className={`min-h-[42px] rounded-[12px] border text-xs font-extrabold transition-colors ${
+            activeGroup === 'supplements'
+              ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
+              : 'border-[#E5E0D5] bg-[#FBF9F4] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+          }`}
+        >
+          مکمل‌های کودک (۵ دسته)
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveGroup('hygiene')}
+          className={`min-h-[42px] rounded-[12px] border text-xs font-extrabold transition-colors ${
+            activeGroup === 'hygiene'
+              ? 'border-[#266B45] bg-[#266B45] text-white dark:border-[#7ED4A3] dark:bg-[#7ED4A3] dark:text-[#0B1618]'
+              : 'border-[#E5E0D5] bg-[#FBF9F4] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+          }`}
+        >
+          بهداشت کودک (۵ دسته)
+        </button>
+      </div>
+
+      <div className="divide-y divide-[#E5E0D5]/70 px-4 pt-2 dark:divide-[#264148]/70">
+        {visibleProducts.map((product) => (
           <button
             key={product.id}
             type="button"
@@ -96,7 +126,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 <img
                   src={product.photoPath}
                   alt={product.titleFa}
-                  className="h-12 w-12 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                  className="aspect-[4/3] w-16 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
                 />
               ) : (
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#F1F7F5] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
@@ -113,7 +143,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               </div>
             </div>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E1F3F0]/80 px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-              <span>اطلاعات بیشتر</span>
+              <span>جدول ترکیبات</span>
               <ChevronLeft className="h-3.5 w-3.5" />
             </span>
           </button>
@@ -184,6 +214,12 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 {selectedProduct.indicationFa}
               </p>
             </div>
+
+            {getIranianCatalogForGuideId(selectedProduct.id) ? (
+              <IranianProductVariantsSection
+                catalog={getIranianCatalogForGuideId(selectedProduct.id)!}
+              />
+            ) : null}
 
             {/* دوز پیشنهادی */}
             <div className="rounded-[14px] border border-[#BCDCE9] bg-[#E1F1F7]/65 p-3.5 dark:border-[#264148] dark:bg-[#142E3D]">

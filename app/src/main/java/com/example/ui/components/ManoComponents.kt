@@ -915,16 +915,30 @@ fun MedicineCard(
                 .clip(RoundedCornerShape(50))
                 .background(accentTint)
           )
-          ManoIconMedallion(
-            icon = Icons.Rounded.MedicalServices,
-            accentColor = accentTint,
-            iconKind =
-              if (medication.isHighRiskWarning) PediatricIconKind.URGENT
-              else PediatricIconKind.MEDICINE,
-            containerSize = 44.dp,
-            iconSize = 26.dp,
-            cornerRadius = 14.dp,
-          )
+          if (medication.photoResId != null) {
+            Image(
+              painter = painterResource(id = medication.photoResId),
+              contentDescription = "تصویر نمونه داروی ${medication.nameFa}",
+              contentScale = ContentScale.Crop,
+              modifier =
+                Modifier
+                  .size(width = 76.dp, height = 60.dp)
+                  .clip(RoundedCornerShape(14.dp))
+                  .border(1.dp, manoBorderColor(), RoundedCornerShape(14.dp))
+                  .testTag("medicine_card_photo_${medication.slug}"),
+            )
+          } else {
+            ManoIconMedallion(
+              icon = Icons.Rounded.MedicalServices,
+              accentColor = accentTint,
+              iconKind =
+                if (medication.isHighRiskWarning) PediatricIconKind.URGENT
+                else PediatricIconKind.MEDICINE,
+              containerSize = 44.dp,
+              iconSize = 26.dp,
+              cornerRadius = 14.dp,
+            )
+          }
           Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.textPairGap)) {
             Text(
               text = medication.nameFa,

@@ -359,4 +359,46 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("recommended_product_rec_iron_drops").assertIsDisplayed()
     composeTestRule.onNodeWithTag("recommended_product_rec_probiotic").assertDoesNotExist()
   }
+
+  @Test
+  fun supplementsHygieneScreen_rendersHygienePhotosIngredientTablesAndBrandComparator() {
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        SupplementsHygieneScreen(
+          onNavigateAskPharmacist = {},
+          onNavigateSkinCare = {},
+          onNavigateNutrition = {},
+        )
+      }
+    }
+
+    // Switch to Hygiene tab and verify studio photos for hygiene guides
+    composeTestRule.onNodeWithTag("tab_hygiene").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("guide_card_hyg_diaper"))
+    composeTestRule.onNodeWithTag("guide_card_photo_hyg_oral_teeth", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_hyg_bath_skin", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_hyg_diaper", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_hyg_nose_eye_ear", useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag("guide_card_photo_hyg_hands_nails_bottles", useUnmergedTree = true).assertIsDisplayed()
+
+    // Open Diaper Hygiene sheet -> Iranian brands (Irox, Ardene, Hydroderm) with studio photo & ingredients table
+    composeTestRule.onNodeWithTag("guide_card_hyg_diaper").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("variant_card_hyg_irox_diaper").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("variant_ingredients_hyg_irox_diaper").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("variant_compare_btn_hyg_irox_diaper").performScrollTo().performClick()
+    composeTestRule.waitForIdle()
+
+    // Brand comparator is displayed and can switch categories & brands
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("iranian_brand_comparator_card"))
+    composeTestRule.onNodeWithTag("iranian_brand_comparator_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_ingredients_table").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_cat_cmp_probiotic").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("compare_left_var_prob_pedilact").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("compare_right_var_prob_prokid_drop").assertIsDisplayed()
+  }
 }

@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type NextFunction, type Request, type Response } from 'express';
@@ -14,6 +15,31 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+/**
+ * Lightweight zero-dependency .env loader for cPanel / DirectAdmin Node.js Selector.
+ * Never overwrites variables already provided by the hosting panel or shell environment.
+ */
+export function loadEnvFileIfPresent(envFilePath = path.resolve(__dirname, '.env')): void {
+  if (!fs.existsSync(envFilePath)) return;
+  const content = fs.readFileSync(envFilePath, 'utf8');
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eqIndex = line.indexOf('=');
+    if (eqIndex <= 0) continue;
+    const key = line.slice(0, eqIndex).trim();
+    if (!/^[A-Z0-9_]+$/.test(key) || process.env[key] !== undefined) continue;
+    let value = line.slice(eqIndex + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    process.env[key] = value;
+  }
+}
 
 function resolveClientKey(req: Request): string {
   const ip = typeof req.ip === 'string' && req.ip.trim() ? req.ip.trim() : '';
@@ -57,16 +83,21 @@ export interface CreateAppOptions {
   serveStatic?: boolean;
   accessPolicy?: GatewayAccessPolicy;
   runtimeState?: WebRuntimeState;
+  env?: Record<string, string | undefined>;
 }
 
 export async function createApp(options?: CreateAppOptions) {
+  const activeEnv = options?.env ?? process.env;
   const gateway = options?.gateway ?? new AiGatewayService();
   const serveStatic = options?.serveStatic ?? true;
-  const accessPolicy = options?.accessPolicy ?? resolveGatewayAccessPolicy();
+  const accessPolicy = options?.accessPolicy ?? resolveGatewayAccessPolicy(activeEnv);
 
   const app = express();
   const runtimeState = options?.runtimeState ?? { shuttingDown: false };
-  installWebRuntime(app, runtimeState, { production: process.env.NODE_ENV === 'production' });
+  installWebRuntime(app, runtimeState, {
+    production: (activeEnv.NODE_ENV ?? process.env.NODE_ENV) === 'production',
+    env: activeEnv,
+  });
   // Guard the route families before parsing bodies, including future AI routes.
   // The deployment token must only be held by trusted server callers.
   app.use('/api/gemini', requireGatewayAccess(accessPolicy, { requireClinicalRelease: true }));
@@ -96,13 +127,15 @@ export async function createApp(options?: CreateAppOptions) {
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.setHeader('Cache-Control', 'no-store');
+    const aiServiceAvailable =
+      accessPolicy.clinicalServiceEnabled &&
+      isGatewayAccessConfigured(accessPolicy) &&
+      gateway.getHealthStatus().hasGeminiKey;
     res.json({
       ok: true,
       clinicalServiceEnabled: accessPolicy.clinicalServiceEnabled,
-      aiServiceAvailable:
-        accessPolicy.clinicalServiceEnabled &&
-        isGatewayAccessConfigured(accessPolicy) &&
-        gateway.getHealthStatus().hasGeminiKey,
+      aiServiceAvailable,
+      gatewayConfigured: aiServiceAvailable,
       offlineEnginesIndependent: true,
     });
   });
@@ -223,28 +256,32 @@ export async function createApp(options?: CreateAppOptions) {
   return app;
 }
 
+export async function startServer() {
+  loadEnvFileIfPresent();
+  const port = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
+  const host = (process.env.HOST || '0.0.0.0').trim() || '0.0.0.0';
+  const runtimeState: WebRuntimeState = { shuttingDown: false };
+  const app = await createApp({ runtimeState, env: process.env });
+  const server = app.listen(port, host, () => {
+    console.log(`MANO Kid server running on http://${host}:${port} (env=${process.env.NODE_ENV || 'development'})`);
+  });
+  const shutdown = async () => {
+    if (runtimeState.shuttingDown) return;
+    runtimeState.shuttingDown = true;
+    const { forced } = await closeHttpServer(server);
+    process.exit(forced ? 1 : 0);
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
+  return server;
+}
+
 const isMainModule =
   Boolean(process.argv[1]) && path.resolve(process.argv[1]) === __filename;
 
 if (isMainModule && process.env.MANO_NO_LISTEN !== '1') {
-  const port = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
-  const runtimeState: WebRuntimeState = { shuttingDown: false };
-  createApp({ runtimeState })
-    .then((app) => {
-      const server = app.listen(port, '0.0.0.0', () => {
-        console.log(`MANO Kid preview server running on http://0.0.0.0:${port}`);
-      });
-      const shutdown = async () => {
-        if (runtimeState.shuttingDown) return;
-        runtimeState.shuttingDown = true;
-        const { forced } = await closeHttpServer(server);
-        process.exit(forced ? 1 : 0);
-      };
-      process.once('SIGTERM', shutdown);
-      process.once('SIGINT', shutdown);
-    })
-    .catch((err) => {
-      console.error('Failed to start MANO Kid server:', err);
-      process.exit(1);
-    });
+  startServer().catch((err) => {
+    console.error('Failed to start MANO Kid server:', err);
+    process.exit(1);
+  });
 }

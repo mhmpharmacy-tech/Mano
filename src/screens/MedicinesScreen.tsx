@@ -127,21 +127,31 @@ export const MedicinesScreen: React.FC = () => {
             <button
               key={med.slug}
               type="button"
+              data-testid={`med-card-${med.slug}`}
               onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-              className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 text-right shadow-xs transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
+              className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-                  <Pill className="h-5 w-5" />
-                </span>
-                <div>
+                {med.photoPath ? (
+                  <img
+                    src={med.photoPath}
+                    alt={`تصویر نمونه داروی ${med.nameFa}`}
+                    loading="lazy"
+                    className="h-20 w-24 shrink-0 rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] object-cover dark:border-[#264148] dark:bg-[#192F34]"
+                  />
+                ) : (
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                    <Pill className="h-5 w-5" />
+                  </span>
+                )}
+                <div className="min-w-0">
                   <div className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
                     {med.categoryFa} · {med.genericNameEn}
                   </div>
                   <h3 className="font-display-fa mt-1 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
                     {med.nameFa}
                   </h3>
-                  <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
                     {med.shortSummaryFa}
                   </p>
                 </div>

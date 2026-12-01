@@ -5,11 +5,12 @@ import {
   Calculator,
   Loader2,
   PhoneCall,
+  Pill,
   Sparkles,
   Stethoscope,
   XCircle,
 } from 'lucide-react';
-import { SYMPTOM_FLOWS } from '../data/contentRepository.ts';
+import { SYMPTOM_FLOWS, getMedicationBySlug } from '../data/contentRepository.ts';
 import { AGE_BANDS, type AgeBandId, type SafetyChecklistReport } from '../domain/models.ts';
 import type { GatewayResponseMeta } from '../domain/aiGatewayContracts.ts';
 import { ageBandFromMonths, evaluateTriage } from '../domain/triageEngine.ts';
@@ -227,6 +228,41 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
             );
           })}
         </div>
+
+        {flow.heroImageKey ? (
+          <div
+            data-testid={`symptom-visual-guide-${flow.id}`}
+            className="mt-4 grid grid-cols-1 items-center gap-4 rounded-2xl border border-[#BCE2DC]/80 bg-[#F1F7F5]/75 p-4 sm:grid-cols-12 dark:border-[#264148] dark:bg-[#192F34]/80"
+          >
+            <div className="overflow-hidden rounded-2xl border border-[#E5E0D5] bg-white sm:col-span-5 dark:border-[#264148] dark:bg-[#122226]">
+              <img
+                src={flow.heroImageKey}
+                alt={`راهنمای تصویری ${flow.titleFa}`}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div className="space-y-2 sm:col-span-7">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E1F3F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0F5C58] dark:bg-[#143232] dark:text-[#66DFD1]">
+                راهنمای تصویری کمکی والدین
+              </span>
+              <h3 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                {flow.titleFa} — نکات دیداری بررسی اولیه
+              </h3>
+              <p className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
+                {flow.guideImageCaptionFa ?? flow.shortDescFa}
+              </p>
+              {flow.id === 'skin_rash' ? (
+                <button
+                  type="button"
+                  onClick={() => navigate({ name: 'skin' })}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#0F5C58]/30 bg-white px-3 text-xs font-bold text-[#0F5C58] hover:bg-[#E1F3F0] dark:border-[#66DFD1]/30 dark:bg-[#122226] dark:text-[#66DFD1]"
+                >
+                  <span>مشاهده اطلس تصویری ۵ مشکل پوستی رایج</span>
+                </button>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {/* Step 2: Child Age Band, Temperature & Red Flags */}
@@ -424,6 +460,31 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     </button>
                   ) : null}
                 </div>
+
+                {flow.relatedMedicationSlugs.length > 0 ? (
+                  <div className="border-t border-[#E5E0D5] pt-3 dark:border-[#264148]">
+                    <div className="mb-2 text-xs font-bold text-[#476260] dark:text-[#A4BEB9]">
+                      داروها و راهنماهای دارویی مرتبط (با عکس نمونه‌های ایران):
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {flow.relatedMedicationSlugs.map((slug) => {
+                        const med = getMedicationBySlug(slug);
+                        if (!med) return null;
+                        return (
+                          <button
+                            key={slug}
+                            type="button"
+                            onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#BCE2DC] bg-[#F1F7F5] px-3 text-xs font-bold text-[#0F5C58] hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#66DFD1]"
+                          >
+                            <Pill className="h-3.5 w-3.5" />
+                            <span>{med.nameFa}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
               </section>
             ) : null}
 

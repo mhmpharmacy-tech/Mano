@@ -2,13 +2,10 @@ import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCare
 import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
+  ExternalLink,
   Info,
   Send,
-  ShieldAlert,
-  Stethoscope,
-  UserCheck,
+  ShieldCheck,
 } from 'lucide-react';
 import { DEMO_PHARMACIST_CASES } from '../data/contentRepository.ts';
 import { AGE_BANDS, type ConsultationUrgencyLevel } from '../domain/models.ts';
@@ -21,10 +18,10 @@ import { OnlineConsultationPanel } from '../components/OnlineConsultationPanel.t
 const TOPIC_OPTIONS: { id: string; labelFa: string }[] = [
   { id: 'fever', labelFa: 'تب و انتخاب/تنظیم تب‌بر' },
   { id: 'syrup', labelFa: 'اسکن شربت و تطبیق غلظت mL' },
+  { id: 'abdominal_pain', labelFa: 'دل‌درد و علائم گوارشی کودک' },
+  { id: 'skin_rash', labelFa: 'مشکلات پوستی، اگزما، کهیر و پوشک' },
   { id: 'supplement', labelFa: 'مکمل‌های کودک (ویتامین D، آهن، پروبیوتیک)' },
-  { id: 'skin', labelFa: 'پوست و سوختگی ناحیه پوشک' },
-  { id: 'scalp_hair', labelFa: 'شست‌وشوی سر و مراقبت پوستی' },
-  { id: 'digestive', labelFa: 'گوارش، یبوست و محلول ORS' },
+  { id: 'digestive', labelFa: 'یبوست، اسهال و محلول ORS' },
   { id: 'other', labelFa: 'سایر پرسش‌های دارویی' },
 ];
 
@@ -44,19 +41,17 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
     childProfile,
     pharmacistConsultations,
     addPharmacistConsultation,
-    replyPharmacistConsultation,
     navigate,
   } = useMano();
 
   const initialLabel =
-    TOPIC_OPTIONS.find((t) => t.id === initialTopic)?.labelFa ?? TOPIC_OPTIONS[0].labelFa;
+    TOPIC_OPTIONS.find((t) => t.id === initialTopic || t.labelFa === initialTopic)?.labelFa ?? TOPIC_OPTIONS[0].labelFa;
 
-  const [tab, setTab] = useState<'form' | 'history' | 'desk'>('form');
+  const [tab, setTab] = useState<'form' | 'history'>('form');
   const [topicFa, setTopicFa] = useState(initialLabel);
   const [weightKgText, setWeightKgText] = useState(childProfile.weightKgText);
   const [questionTextFa, setQuestionTextFa] = useState('');
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
-  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
 
   const urgencyLevel: ConsultationUrgencyLevel = useMemo(() => {
     const hasUrgentChip = selectedSymptoms.some(
@@ -125,12 +120,11 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         body="پرسش‌ها و یادداشت‌های بخش محلیِ پایین فقط در همین مرورگر می‌مانند و برای داروساز ارسال نمی‌شوند. این یادداشت‌ها مستقل از حساب و سوابق آنلاین‌اند. در شرایط فوری یا برای نسخه، به داروخانه یا پزشک مراجعه کنید."
       />
 
-      {/* 3-Tab Bar */}
-      <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="تب‌های پرسش از داروساز">
+      {/* Clean 2-Tab Family Bar */}
+      <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="تب‌های پرسش والدین">
         {[
-          { id: 'form', label: 'ثبت پرسش جدید' },
+          { id: 'form', label: 'ثبت پرسش جدید والدین' },
           { id: 'history', label: `سابقه و نمونه‌ها (${toPersianDigits(pharmacistConsultations.length)})` },
-          { id: 'desk', label: 'میز تمرینی داروساز' },
         ].map((t) => (
           <button
             key={t.id}
@@ -138,7 +132,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id as typeof tab)}
-            className={`min-h-[44px] rounded-2xl border px-2 text-xs font-extrabold transition-colors ${
+            className={`min-h-[44px] rounded-2xl border px-3 text-xs font-extrabold transition-colors ${
               tab === t.id
                 ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
                 : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]'
@@ -336,79 +330,33 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         </div>
       ) : null}
 
-      {tab === 'desk' ? (
-        <section className="space-y-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-          <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#5B458B] dark:text-[#C4B3F0]">
-            <UserCheck className="h-5 w-5" />
-            <span>میز راهنمای تمرینی (ثبت یادداشت پاسخ محلی روی پرونده‌های همین دستگاه)</span>
+      {/* Distinct Entry for Verified Pharmacists — Strictly Separated from Family UI */}
+      <section
+        data-testid="open-pharmacist-portal-banner"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#D5CBEA] bg-[#EFEBF8]/75 p-5 shadow-xs dark:border-[#4B3F6E] dark:bg-[#27213B]/65"
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#5B458B] text-white dark:bg-[#C4B3F0] dark:text-[#1D1631]">
+            <ShieldCheck className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              داروساز یا مسئول فنی داروخانه هستید؟
+            </h2>
+            <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+              محیط پاسخ‌گویی، چک‌لیست ایمنی داروسازان و ابزار داروخانه از بخش خانواده‌ها جدا شده و در پرتال اختصاصی داروسازان قرار دارد.
+            </p>
           </div>
-          {pharmacistConsultations.length === 0 ? (
-            <div className="rounded-2xl bg-[#F1F7F5] p-5 text-center text-xs text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]">
-              ابتدا از تب «ثبت پرسش جدید» یک مورد آزمایشی ثبت کنید تا بتوانید پاسخ یا یادداشت داروساز را تمرین و ذخیره کنید.
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {pharmacistConsultations.map((c) => (
-                <div
-                  key={c.id}
-                  className="space-y-3 rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-4 dark:border-[#264148] dark:bg-[#192F34]"
-                >
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span>{c.topicFa}</span>
-                    <span className="text-[#476260] dark:text-[#A4BEB9]">{c.createdAtLabelFa}</span>
-                  </div>
-                  <p className="text-xs leading-6">{c.questionTextFa}</p>
-                  {c.urgencyLevel === 'EMERGENCY_BYPASS' ? (
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#B84231] dark:text-[#F49586]">
-                      <ShieldAlert className="h-4 w-4" />
-                      <span>پرچم قرمز اورژانسی علامت‌گذاری شده است</span>
-                    </div>
-                  ) : null}
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <input
-                      type="text"
-                      value={replyDrafts[c.id] ?? c.pharmacistReplyFa ?? ''}
-                      onChange={(e) => setReplyDrafts((prev) => ({ ...prev, [c.id]: e.target.value }))}
-                      placeholder="ثبت یادداشت راهنمایی یا توصیه داروساز..."
-                      className="min-h-[42px] flex-1 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs dark:border-[#264148] dark:bg-[#122226]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const text = (replyDrafts[c.id] ?? c.pharmacistReplyFa ?? '').trim();
-                        if (text) replyPharmacistConsultation(c.id, text);
-                      }}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
-                    >
-                      <ClipboardCheck className="h-4 w-4" />
-                      <span>ثبت یادداشت پاسخ</span>
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="flex flex-wrap gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'care-cards' })}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
-            >
-              <CheckCircle2 className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
-              <span>ساخت کارت خلاصه مراجعه به داروخانه</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'symptoms' })}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
-            >
-              <Stethoscope className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
-              <span>بررسی علائم بالینی</span>
-            </button>
-          </div>
-        </section>
-      ) : null}
+        </div>
+        <a
+          href="/pharmacist/"
+          data-testid="open-pharmacist-portal-cta"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5B458B] px-4 text-xs font-bold text-white transition-colors hover:bg-[#493673] dark:bg-[#C4B3F0] dark:text-[#1D1631]"
+        >
+          <span>ورود به پرتال اختصاصی داروسازان</span>
+          <ExternalLink className="h-4 w-4" />
+        </a>
+      </section>
     </div>
   );
 };

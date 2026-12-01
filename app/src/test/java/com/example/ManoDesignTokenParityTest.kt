@@ -182,11 +182,27 @@ class ManoDesignTokenParityTest {
     assertTrue("Missing web hero banner image: ${webHero.path}", webHero.exists() && webHero.length() > 0L)
     assertTrue("Missing Android hero banner drawable: ${androidHero.path}", androidHero.exists() && androidHero.length() > 0L)
 
-    listOf("vit_d3", "iron", "zinc_multi", "probiotic", "omega3").forEach { key ->
-      val webImg = File(root, "public/assets/images/img_supp_$key.jpg")
-      val androidImg = File(root, "app/src/main/res/drawable/img_supp_$key.jpg")
-      assertTrue("Missing web supplement image: ${webImg.path}", webImg.exists() && webImg.length() > 0L)
-      assertTrue("Missing Android supplement drawable: ${androidImg.path}", androidImg.exists() && androidImg.length() > 0L)
+    listOf(
+      "img_supp_vit_d3.jpg",
+      "img_supp_iron.jpg",
+      "img_supp_zinc_multi.jpg",
+      "img_supp_probiotic.jpg",
+      "img_supp_omega3.jpg",
+      "img_hyg_diaper_cream.jpg",
+      "img_hyg_bath_shampoo.jpg",
+      "img_hyg_oral_teeth.jpg",
+      "img_hyg_nose_eye_ear.jpg",
+      "img_hyg_hands_bottles.jpg",
+      "img_prod_iron_liposomal.jpg",
+      "img_prod_iron_syrup.jpg",
+      "img_prod_multi_syrup.jpg",
+      "img_prod_probiotic_drop.jpg",
+      "img_prod_probiotic_sachet.jpg",
+    ).forEach { fileName ->
+      val webImg = File(root, "public/assets/images/$fileName")
+      val androidImg = File(root, "app/src/main/res/drawable/$fileName")
+      assertTrue("Missing web product photo: ${webImg.path}", webImg.exists() && webImg.length() > 0L)
+      assertTrue("Missing Android product photo: ${androidImg.path}", androidImg.exists() && androidImg.length() > 0L)
     }
   }
 

@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,6 +50,7 @@ import com.example.domain.util.ClinicalNumberInput
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -299,15 +303,82 @@ fun GrowthScreen(
   }
 }
 
+private data class PediatricSkinVisualGuide(
+  val id: String,
+  val titleFa: String,
+  val badgeFa: String,
+  @param:DrawableRes val imageResId: Int,
+  val imageDescFa: String,
+  val bulletsFa: List<String>,
+  val redFlagNoteFa: String,
+  val isDiaperFlow: Boolean = false,
+)
+
 @Composable
 fun SkinScreen(
   onNavigateSymptomDiaper: () -> Unit,
   onOpenDiaperArticle: () -> Unit,
   onNavigateAskPharmacist: () -> Unit,
+  onNavigateSymptomSkinRash: () -> Unit = onNavigateSymptomDiaper,
 ) {
+  val skinGuides =
+    remember {
+      listOf(
+        PediatricSkinVisualGuide(
+          id = "glass_test",
+          titleFa = "آزمون لیوان شیشه‌ای و بثورات همراه تب",
+          badgeFa = "غربالگری فوری",
+          imageResId = R.drawable.img_guide_skin_glass_test,
+          imageDescFa = "راهنمای تصویری آزمون لیوان شیشه‌ای روی پوست کودک",
+          bulletsFa = listOf(
+            "لیوان شیشه‌ای شفاف را به آرامی روی لکه پوستی فشار دهید.",
+            "لکه‌های بنفش یا قرمز تیره که با فشار لیوان محو نمی‌شوند نشانه اورژانسی‌اند.",
+          ),
+          redFlagNoteFa = "در صورت محو نشدن لکه یا همراهی با تب بالا و بی‌حالی فوراً با ۱۱۵ تماس بگیرید.",
+        ),
+        PediatricSkinVisualGuide(
+          id = "eczema",
+          titleFa = "اگزما (درماتیت آتوپیک) و خشکی پوست",
+          badgeFa = "مراقبت سد پوستی",
+          imageResId = R.drawable.img_guide_skin_eczema,
+          imageDescFa = "تصویر آموزشی نواحی شایع اگزمای کودک و مرطوب‌سازی پس از حمام",
+          bulletsFa = listOf(
+            "شایع روی گونه‌ها، چین آرنج، پشت زانو و مچ با خشکی و خارش.",
+            "حمام کوتاه ولرم ۵ تا ۱۰ دقیقه‌ای و زدن کرم امولینت بدون عطر ظرف ۳ دقیقه.",
+          ),
+          redFlagNoteFa = "پوسته زرد عسلی، ترشح چرکی یا خارش شدید مانع خواب نیازمند ویزیت پزشک است.",
+        ),
+        PediatricSkinVisualGuide(
+          id = "hives_heat",
+          titleFa = "کهیر آلرژیک و عرق‌سوز (میلیاریا)",
+          badgeFa = "تفکیک خارش و گرما",
+          imageResId = R.drawable.img_guide_skin_hives_heat,
+          imageDescFa = "تصویر آموزشی تفاوت برجستگی‌های کهیر و دانه‌های ریز عرق‌سوز کودک",
+          bulletsFa = listOf(
+            "عرق‌سوز: دانه‌های ریز صورتی در چین گردن و کمر در هوای گرم ← خنک کردن و لباس نخی.",
+            "کهیر: برجستگی‌های صورتی خارش‌دار متحرک ← پرهیز از خاراندن و مشورت با پزشک/داروساز.",
+          ),
+          redFlagNoteFa = "کهیر همراه تورم لب/پلک، خس‌خس یا تنگی نفس اورژانس فوری (آنافیلاکسی) است.",
+        ),
+        PediatricSkinVisualGuide(
+          id = "diaper_candida",
+          titleFa = "سوختگی پوشک و عفونت قارچی (کاندیدا)",
+          badgeFa = "ناحیه پوشک",
+          imageResId = R.drawable.img_hyg_diaper_cream,
+          imageDescFa = "کرم محافظ زینک اکساید بدون عطر برای سوختگی پوشک نوزاد",
+          bulletsFa = listOf(
+            "شست‌وشو با آب ولرم، هواخوری کوتاه و لایه ضخیم زینک اکساید بدون اسانس.",
+            "قرمزی براق داخل چین کشاله ران با نقاط قرمز اقماری نیازمند بررسی قارچ توسط پزشک است.",
+          ),
+          redFlagNoteFa = "هرگز پماد کورتونی قوی یا ترکیبی (مثل بتامتازون/کلوبتازول) زیر پوشک نزنید.",
+          isDiaperFlow = true,
+        ),
+      )
+    }
+
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
-      modifier = Modifier.fillMaxSize().widthIn(max = 840.dp),
+      modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).testTag("skin_screen_list"),
       contentPadding = ManoTheme.spacing.screenContentPadding,
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap),
     ) {
@@ -317,7 +388,7 @@ fun SkinScreen(
             ManoFramedIllustration(
               resId = R.drawable.mano_orbit_attentive,
               contentDescription = "ربات مهربان مانو کید همراه مراقبت پوست کودک",
-              width = 96.dp,
+              width = 88.dp,
               aspectRatio = 1.0f,
               accentColor = MaterialTheme.colorScheme.primary,
             )
@@ -327,74 +398,101 @@ fun SkinScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                Text("پوست کودک و مراقبت پوشک", style = MaterialTheme.typography.headlineSmall)
+                Text("مشکلات پوستی و مراقبت پوشک", style = MaterialTheme.typography.headlineSmall)
                 SourceBadge(reviewStatus = ReviewStatus.APPROVED)
               }
               Text(
-                text = "آموزش مراقبت پوست خشک، حساس و سوختگی پوشک با تفکیک کامل از تبلیغات فروشگاهی.",
+                text = "راهنمای تصویری آزمون لیوان، اگزما، کهیر، عرق‌سوز و سوختگی پوشک (آموزشی و غیرتشخیصی).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
           }
-        }
-      }
-
-      item {
-        SectionCard {
-          Text("اصول مراقبت از سوختگی پای نوزاد", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-          ClinicalBulletList(
-            items = listOf(
-              "تعویض سریع پوشک خیس یا کثیف و دادن زمان کوتاه هواخوری روزانه.",
-              "شست‌وشو با آب ولرم و خشک کردن ملایم بدون کشیدن حوله یا دستمال مرطوب عطردار.",
-              "لایه محافظ زینک اکساید ساده بدون عطر؛ پرهیز از کرم‌های کورتونی قوی بدون تجویز پزشک.",
-            ),
-            bulletColor = MaterialTheme.colorScheme.primary,
-          )
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
-              onClick = onOpenDiaperArticle,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("skin_diaper_article_btn"),
+            Button(
+              onClick = onNavigateSymptomSkinRash,
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("skin_triage_rash_btn"),
             ) {
-              Text("مقاله سوختگی پوشک")
+              Text("ارزیابی بثورات پوستی")
             }
             OutlinedButton(
               onClick = onNavigateSymptomDiaper,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("skin_triage_diaper_btn"),
             ) {
-              Text("بررسی علائم پوشک")
+              Text("بررسی پوشک")
             }
           }
         }
       }
 
-      item {
-        SectionCard {
-          Text("انتخاب محصولات بهداشتی پوست حساس کودک", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+      items(skinGuides, key = { it.id }) { guide ->
+        SectionCard(modifier = Modifier.testTag("skin_visual_guide_${guide.id}")) {
+          Image(
+            painter = androidx.compose.ui.res.painterResource(id = guide.imageResId),
+            contentDescription = guide.imageDescFa,
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .aspectRatio(4f / 3f)
+                .clip(RoundedCornerShape(16.dp)),
+          )
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = guide.titleFa,
+              style = MaterialTheme.typography.titleMedium,
+              color = MaterialTheme.colorScheme.primary,
+              modifier = Modifier.weight(1f),
+            )
+            Surface(
+              color = MaterialTheme.colorScheme.primaryContainer,
+              shape = RoundedCornerShape(50),
+            ) {
+              Text(
+                text = guide.badgeFa,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+              )
+            }
+          }
           ClinicalBulletList(
-            items = listOf(
-              "ترجیح شوینده‌های ملایم بدون اسانس (Fragrance-free) و فاقد الکل.",
-              "حمام کوتاه ۵ تا ۱۰ دقیقه‌ای با آب ولرم و مرطوب‌سازی بلافاصله پس از حمام.",
-            ),
+            items = guide.bulletsFa,
             bulletColor = MaterialTheme.colorScheme.primary,
           )
+          Text(
+            text = "زمان مراجعه پزشکی: ${guide.redFlagNoteFa}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+          )
+          OutlinedButton(
+            onClick = if (guide.isDiaperFlow) onNavigateSymptomDiaper else onNavigateSymptomSkinRash,
+            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
+          ) {
+            Text(if (guide.isDiaperFlow) "بررسی نشانه‌های خطر پوشک" else "بررسی نشانه‌های خطر پوستی")
+          }
+        }
+      }
+
+      item {
+        OutlinedButton(
+          onClick = onOpenDiaperArticle,
+          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("skin_diaper_article_btn"),
+        ) {
+          Text("مطالعه مقاله کامل مراقبت پوشک")
         }
       }
 
       item {
         SeverityAlert(
           severity = AlertSeverity.DANGER,
-          title = "چه زمانی ضایعه پوستی نیازمند معاینه فوری است؟",
-          body = "وجود تب همراه بثورات پوستی، تاول یا ترشح چرکی، قرمزی نقطه‌ای در چین‌ها یا دانه‌های بنفش/قرمزی که با فشار محو نمی‌شوند.",
+          title = "هشدار حیاتی: ممنوعیت مصرف خودسرانه کورتون‌های قوی زیر پوشک و روی صورت",
+          body = "پوست مرطوب زیر پوشک جذب کورتون موضعی (مانند بتامتازون یا کلوبتازول) را چند برابر می‌کند و می‌تواند به نازک شدن پوست و تشدید عفونت قارچی منجر شود. پودر تالک نیز به دلیل خطر استنشاق ریوی در نوزادان ممنوع است.",
           showCautionMascot = true,
-        )
-      }
-
-      item {
-        SeverityAlert(
-          severity = AlertSeverity.INFO,
-          title = "مرز شفاف آموزش و فروشگاه",
-          body = "محتوای آموزشی و هشدارهای پوست در مانو کاملاً مستقل از فروشگاه آینده است و مشاهده هیچ راهنمایی منوط به خرید محصول نیست.",
         )
       }
 

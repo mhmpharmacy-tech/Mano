@@ -1,5 +1,6 @@
 package com.example.data
 
+import com.example.R
 import com.example.domain.model.AgeBand
 import com.example.domain.model.Article
 import com.example.domain.model.ClinicalReviewMeta
@@ -274,6 +275,7 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "مراقب تفاوت غلظت قطره (۱۰۰mg/mL) و شربت (۱۲۰ یا ۱۶۰mg/5mL) و تداخل با شربت‌های سرماخوردگی باشید.",
         storageAndShelfLifeFa = "در دمای اتاق زیر ۲۵ درجه، دور از نور و دسترس کودکان نگهداری شود؛ تاریخ انقضا پس از باز شدن را روی بطری بنویسید.",
         isHighRiskWarning = true,
+        photoResId = R.drawable.img_med_acetaminophen_ir,
       ),
       MedicationMonograph(
         slug = "ibuprofen-pediatric",
@@ -312,6 +314,7 @@ object ManoSourcesAndClinicalSeed {
         aliasesSearchTermsFa = listOf("بروفن", "ایبوپروفن", "شربت تب بر"),
         keySafetySummaryFa = "در زیر ۶ ماه و در کودک کم‌آب مصرف نشود؛ فاصله مصرف ۶ تا ۸ ساعت است.",
         storageAndShelfLifeFa = "در دمای اتاق و دور از یخ‌زدگی نگهداری شود.",
+        photoResId = R.drawable.img_med_ibuprofen_ir,
       ),
       MedicationMonograph(
         slug = "ors-pediatric",
@@ -344,6 +347,7 @@ object ManoSourcesAndClinicalSeed {
         aliasesSearchTermsFa = listOf("اسهال", "کم آبی", "پودر او آر اس"),
         keySafetySummaryFa = "با حجم آب دقیق روی بسته حل شود و با قاشق/سرنگ به تدریج خورانده شود.",
         storageAndShelfLifeFa = "پودر در جای خشک؛ محلول آماده تا ۲۴ ساعت در یخچال.",
+        photoResId = R.drawable.img_med_ors_sachet_ir,
       ),
       MedicationMonograph(
         slug = "cetirizine-pediatric",
@@ -373,6 +377,7 @@ object ManoSourcesAndClinicalSeed {
         aliasesSearchTermsFa = listOf("حساسیت", "آنتی هیستامین", "کهیر", "ستیریزین"),
         keySafetySummaryFa = "در زیر ۲ سال بدون تجویز پزشک استفاده نشود و با شربت سرماخوردگی هم‌زمان ندهید.",
         storageAndShelfLifeFa = "دمای اتاق دور از نور مستقیم.",
+        photoResId = R.drawable.img_med_cetirizine_ir,
       ),
       MedicationMonograph(
         slug = "amoxicillin-suspension",
@@ -406,6 +411,7 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "آنتی‌بیوتیک نسخه‌ای است؛ سوسپانسیون آماده‌شده معمولاً بین ۷ تا ۱۴ روز در یخچال پایدار می‌ماند.",
         storageAndShelfLifeFa = "پس از رقیق‌سازی با آب، مطابق برچسب کارخانه در یخچال نگه دارید و باقی‌مانده پس از ۱۰ تا ۱۴ روز را دور بریزید.",
         isHighRiskWarning = true,
+        photoResId = R.drawable.img_med_antibiotic_susp_ir,
       ),
       MedicationMonograph(
         slug = "iron-vitamin-d-drops",
@@ -438,6 +444,145 @@ object ManoSourcesAndClinicalSeed {
         aliasesSearchTermsFa = listOf("قطره آهن", "ویتامین دی", "مولتی ویتامین", "مکمل"),
         keySafetySummaryFa = "مکمل‌های آهن در صورت بلع بیش‌ازحد سمی‌اند؛ با فاصله از لبنیات داده شوند و دندان‌ها پس از مصرف تمیز شوند.",
         storageAndShelfLifeFa = "در جای خشک و خنک با درپوش ایمن کودک.",
+        photoResId = R.drawable.img_prod_iron_liposomal,
+      ),
+      MedicationMonograph(
+        slug = "saline-nasal-drops-spray",
+        nameFa = "قطره و اسپری بینی سدیم کلراید ۰٫۹٪ (سرم شست‌وشو)",
+        genericNameEn = "Isotonic Sodium Chloride 0.9% Nasal Drops/Spray",
+        treatsFa = "مرطوب‌سازی مجرای بینی و کمک به باز شدن گرفتگی بینی در سرماخوردگی شیرخواران و کودکان",
+        labeledMinimumAgeFa = "قابل استفاده از بدو تولد (ایزوتونیک ۰٫۹٪ بدون داروی ضداحتقان)",
+        dosageFormAlertFa =
+          "مطمئن شوید محصول صرفاً سدیم کلراید ۰٫۹٪ ساده است و حاوی ضداحتقان‌های بینی مانند فنیل‌افرین یا اکسی‌متازولین نیست.",
+        timingAndPrecautionsFa = listOf(
+          "۱ تا ۲ قطره در هر سوراخ بینی ۱۰ تا ۱۵ دقیقه پیش از شیردهی یا خواب کودک.",
+          "پس از چند ثانیه می‌توان ترشحات شل‌شده را به آرامی با پوآر یا آسپیراتور تمیز خارج کرد.",
+        ),
+        commonSideEffectsFa = listOf("عطسه خفیف گذرا که به خروج ترشحات کمک می‌کند."),
+        interactionCautionsFa = listOf("از اسپری‌های ضداحتقان بزرگسالان مطلقاً برای کودک استفاده نشود."),
+        whatNotToGiveFa = listOf("قطره چشمی یا محلول غیرایزوتونیک به جای سرم بینی استاندارد استفاده نشود."),
+        refusalTipsFa = listOf("سر کودک را کمی به پهلو متمایل کرده و نوک قطره را تمیز نگه دارید."),
+        whenToSeekAdviceFa = listOf("تنفس سریع، فرورفتگی قفسه سینه، کبودی لب‌ها یا ناتوانی در شیر خوردن."),
+        lockedDoseRule =
+          DoseRule(
+            id = "dose_saline_nasal",
+            medicationSlug = "saline-nasal-drops-spray",
+            isEnabled = false,
+            requiredInputsFa = listOf("تأیید ایزوتونیک ۰٫۹٪ ساده بدون داروی ضداحتقان"),
+            blockingReasonsFa = listOf("فرآورده حمایتی بدون نیاز به محاسبه وزنی است."),
+            reviewStatus = ReviewStatus.APPROVED,
+          ),
+        sources = listOf(srcAapMedication),
+        review = approvedReviewMeta,
+        category = MedicationSafetyCategory.RESPIRATORY_ALLERGY,
+        aliasesSearchTermsFa = listOf("قطره بینی", "سرم شستشو", "گرفتگی بینی", "کلرید سدیم"),
+        keySafetySummaryFa = "گزینه اول و ایمن برای گرفتگی بینی نوزاد؛ از اسپری ضداحتقان بزرگسالان پرهیز شود.",
+        storageAndShelfLifeFa = "در دمای اتاق؛ نوک قطره/اسپری پس از هر بار مصرف با دستمال تمیز پاک شود.",
+        photoResId = R.drawable.img_med_saline_nasal_ir,
+      ),
+      MedicationMonograph(
+        slug = "simethicone-dimethicone-drops",
+        nameFa = "قطره سایمتیکون / دایمتیکون (کولیک و نفخ)",
+        genericNameEn = "Simethicone / Dimethicone Pediatric Drops",
+        treatsFa = "کمک به تجمع حباب‌های گاز در نفخ خفیف و کولیک شیرخواران (اثر در کولیک محدود و حمایتی است)",
+        labeledMinimumAgeFa = "قابل استفاده در شیرخواران طبق دستور پزشک یا داروساز",
+        dosageFormAlertFa =
+          "قبل از مصرف شیشه را به خوبی تکان دهید و از قطره‌چکان اختصاصی داخل جعبه استفاده کنید؛ در دل‌درد شدید یا استفراغ صفراوی کاربردی ندارد.",
+        timingAndPrecautionsFa = listOf(
+          "پیش از تکیه بر قطره، آروغ‌گیری منظم، وضعیت صحیح شیردهی و ماساژ ملایم شکم را انجام دهید.",
+          "غلظت ۴۰ میلی‌گرم در هر میلی‌لیتر را روی بطری چک کنید.",
+        ),
+        commonSideEffectsFa = listOf("جذب گوارشی ندارد و معمولاً عارضه سیستمیک ایجاد نمی‌کند."),
+        interactionCautionsFa = listOf("از گریپ‌میکسچرهای گیاهی نامعتبر، الکل‌دار یا حاوی جوش‌شیرین پرهیز شود."),
+        whatNotToGiveFa = listOf("در درد شکمی شدید، مدفوع خونی، استفراغ سبز/صفراوی یا تب بالا نباید به جای ویزیت استفاده شود."),
+        refusalTipsFa = listOf("می‌توان قطره را به آرامی کنار گونه شیرخوار چکاند."),
+        whenToSeekAdviceFa = listOf("گریه ناگهانی و شدید همراه جمع‌کردن پاها، استفراغ مکرر، تب یا خون در مدفوع."),
+        lockedDoseRule =
+          DoseRule(
+            id = "dose_simethicone",
+            medicationSlug = "simethicone-dimethicone-drops",
+            isEnabled = false,
+            requiredInputsFa = listOf("سن شیرخوار و رد علائم هشدار شکمی"),
+            blockingReasonsFa = listOf("تایید علت بی‌قراری شیرخوار نیازمند بررسی پزشک است."),
+            reviewStatus = ReviewStatus.APPROVED,
+          ),
+        sources = listOf(srcAapMedication),
+        review = approvedReviewMeta,
+        category = MedicationSafetyCategory.HYDRATION_GI,
+        aliasesSearchTermsFa = listOf("سایمتیکون", "دایمتیکون", "قطره نفخ", "کولیک", "دل درد نوزاد"),
+        keySafetySummaryFa = "کمکی برای نفخ خفیف؛ جایگزین بررسی علائم هشدار دل‌درد و انواژیناسیون نیست.",
+        storageAndShelfLifeFa = "در دمای اتاق زیر ۲۵ درجه و دور از یخ‌زدگی نگهداری شود.",
+        photoResId = R.drawable.img_med_simethicone_ir,
+      ),
+      MedicationMonograph(
+        slug = "topical-zinc-vs-steroid-cream",
+        nameFa = "کرم محافظ زینک اکساید در برابر پمادهای کورتونی",
+        genericNameEn = "Zinc Oxide Barrier Cream (vs Topical Corticosteroids)",
+        treatsFa = "ایجاد سد فیزیکی محافظت‌کننده از پوست در سوختگی پوشک و التهاب تماسی خفیف",
+        labeledMinimumAgeFa = "کرم زینک اکساید بدون عطر از بدو تولد ایمن است؛ کورتون موضعی فقط با تجویز پزشک",
+        dosageFormAlertFa =
+          "پوست مرطوب زیر پوشک جذب کورتون موضعی (مثل بتامتازون، کلوبتازول یا تریامسینولون N.N) را چند برابر می‌کند؛ هرگز خودسرانه مصرف نشود.",
+        timingAndPrecautionsFa = listOf(
+          "لایه نسبتاً ضخیم زینک اکساید بدون اسانس روی پوست تمیز و خشک‌شده در هر تعویض پوشک.",
+          "در صورت عدم بهبود طی ۷۲ ساعت یا قرمزی داخل چین‌ها (احتمال کاندیدا) پزشک باید معاینه کند.",
+        ),
+        commonSideEffectsFa = listOf("در زینک اکساید ساده معمولاً عارضه‌ای وجود ندارد."),
+        interactionCautionsFa = listOf("همزمان با پودر تالک (خطر استنشاق ریوی در نوزاد) استفاده نشود."),
+        whatNotToGiveFa = listOf("پمادهای کورتونی قوی یا ترکیبی بدون نسخه در ناحیه پوشک و صورت کودک."),
+        refusalTipsFa = listOf("با تماس ملایم انگشت روی پوست خشک پخش شود و از مالش خشن پرهیز گردد."),
+        whenToSeekAdviceFa = listOf("تاول، ترشح چرکی، پوسته زرد عسلی، تب هم‌زمان یا گسترش ضایعه."),
+        lockedDoseRule =
+          DoseRule(
+            id = "dose_zinc_barrier",
+            medicationSlug = "topical-zinc-vs-steroid-cream",
+            isEnabled = false,
+            requiredInputsFa = listOf("تایید نبود عفونت قارچی یا باکتریایی پوست"),
+            blockingReasonsFa = listOf("فرآورده موضعی است و دوز وزنی ندارد."),
+            reviewStatus = ReviewStatus.APPROVED,
+          ),
+        sources = listOf(srcAapMedication),
+        review = approvedReviewMeta,
+        category = MedicationSafetyCategory.TOPICAL_SKIN,
+        aliasesSearchTermsFa = listOf("زینک اکساید", "پماد سوختگی", "کورتون", "پوشک", "اگزما"),
+        keySafetySummaryFa = "زینک اکساید ساده خط اول ایمن سوختگی پوشک است؛ از کورتون خودسرانه زیر پوشک پرهیز کنید.",
+        storageAndShelfLifeFa = "در جای خنک با درپوش بسته نگهداری شود.",
+        isHighRiskWarning = true,
+        photoResId = R.drawable.img_hyg_diaper_cream,
+      ),
+      MedicationMonograph(
+        slug = "otc-cough-cold-caution",
+        nameFa = "شربت‌های ترکیبی سرماخوردگی و سرفه (هشدار ایمنی)",
+        genericNameEn = "OTC Multi-Symptom Cough & Cold Syrups (Pediatric Caution)",
+        treatsFa = "راهنمای پیشگیری از خطای دارویی و مسمومیت با شربت‌های ترکیبی سرفه و سرماخوردگی کودکان",
+        labeledMinimumAgeFa = "در کودکان زیر ۴ تا ۶ سال مصرف خودسرانه شربت‌های ترکیبی سرماخوردگی/ضدسرفه توصیه نمی‌شود",
+        dosageFormAlertFa =
+          "بسیاری از شربت‌های سرماخوردگی کودک ترکیبی از استامینوفن + آنتی‌هیستامین + ضداحتقان هستند؛ مصرف هم‌زمان با استامینوفن جداگانه خطر سمیت کبدی دارد!",
+        timingAndPrecautionsFa = listOf(
+          "پیش از دادن هر شربت سرماخوردگی، لیست کامل مواد مؤثره روی جعبه را با داروساز بررسی کنید.",
+          "برای سرماخوردگی ساده، سرم نمکی بینی، مایعات کافی و هوای مرطوب ایمن‌ترین خط اول هستند.",
+        ),
+        commonSideEffectsFa = listOf("خواب‌آلودگی شدید، بی‌قراری، تپش قلب یا در مصرف تکراری سمیت دارویی."),
+        interactionCautionsFa = listOf("تداخل و هم‌پوشانی خطرناک با استامینوفن، ستیریزین و سایر آنتی‌هیستامین‌ها."),
+        whatNotToGiveFa = listOf("هرگز به کودک زیر ۲ تا ۶ سال شربت ضدسرفه یا سرماخوردگی ترکیبی بدون دستور پزشک ندهید."),
+        refusalTipsFa = listOf("در کودک بالای ۱ سال می‌توان از عسل طبیعی (ممنوع زیر ۱ سال!) و مایعات ولرم استفاده کرد."),
+        whenToSeekAdviceFa = listOf("خواب‌آلودگی غیرعادی، تنفس تند، تپش قلب یا مصرف تصادفی دوز مضاعف."),
+        lockedDoseRule =
+          DoseRule(
+            id = "dose_cough_caution",
+            medicationSlug = "otc-cough-cold-caution",
+            isEnabled = false,
+            requiredInputsFa = listOf("بررسی تک‌تک مواد مؤثره توسط پزشک یا داروساز"),
+            blockingReasonsFa = listOf("مصرف خودسرانه در کودکان خردسال ممنوع است و دوزبندی خودکار ندارد."),
+            reviewStatus = ReviewStatus.APPROVED,
+          ),
+        sources = listOf(srcAapMedication),
+        review = approvedReviewMeta,
+        category = MedicationSafetyCategory.RESPIRATORY_ALLERGY,
+        aliasesSearchTermsFa = listOf("شربت سرماخوردگی", "ضدسرفه", "کلداستاپ", "سرفه", "اکسپکتورانت"),
+        keySafetySummaryFa = "در زیر ۶ سال خودسرانه ندهید؛ مراقب وجود استامینوفن و آنتی‌هیستامین پنهان در شربت‌های ترکیبی باشید.",
+        storageAndShelfLifeFa = "دور از دسترس کودکان نگهداری شود.",
+        isHighRiskWarning = true,
+        photoResId = R.drawable.img_med_cough_caution_ir,
       ),
     )
 
@@ -559,6 +704,61 @@ object ManoSourcesAndClinicalSeed {
         ),
         review = approvedReviewMeta,
         sources = listOf(srcAapMedication, srcNiceFever),
+      ),
+      SymptomFlow(
+        id = "abdominal_pain",
+        titleFa = "دل‌درد کودکان",
+        subtitleFa = "غربالگری نشانه‌های جراحی و اورژانسی شکم پیش از هر مراقبت خانگی",
+        relatedArticleSlug = "when-to-see-doctor",
+        asksTemperature = true,
+        redFlags = listOf(
+          RedFlagOption("abd_rlq_severe", "درد شدید و مداوم به‌ویژه در سمت راست پایین شکم یا بدترشدن با حرکت و پریدن", true),
+          RedFlagOption("abd_bilious_blood", "استفراغ سبز یا زرد پررنگ (صفراوی) یا وجود خون در مدفوع/استفراغ", true),
+          RedFlagOption("abd_rigid_swollen", "شکم سفت و تخته‌ای، بسیار متورم یا لمس بسیار دردناک", true),
+          RedFlagOption("abd_intussusception", "حملات ناگهانی گریه شدید همراه جمع‌کردن پاها به شکم و بی‌حالی بین حملات", true),
+          RedFlagOption("abd_groin_scrotum", "تورم یا درد ناحیه کشاله ران یا کیسه بیضه", true),
+          RedFlagOption("abd_urinary_or_24h", "سوزش ادرار، تب هم‌زمان یا تداوم دل‌درد بیش از ۲۴ ساعت", false),
+        ),
+        educationalStepsFa = listOf(
+          "تا پیش از رد علائم هشدار توسط پزشک، هیچ مسکن قوی یا داروی ضداسپاسم خودسرانه ندهید تا علائم بالینی پنهان نشود.",
+          "کودک را به استراحت آرام تشویق کنید و جرعه‌های کوچک آب ولرم یا ORS (در صورت تهوع) پیشنهاد دهید.",
+          "از غذای چرب، ادویه‌دار و نوشیدنی گازدار پرهیز کرده و آخرین زمان اجابت مزاج و ادرار کودک را یادداشت کنید.",
+        ),
+        escalationCriteriaFa = listOf(
+          "تداوم دل‌درد بیش از ۲۴ ساعت یا بیدار شدن کودک از خواب به علت درد شکم",
+          "بروز تب، استفراغ مکرر، کاهش ادرار یا تغییر محل درد به سمت راست پایین شکم",
+        ),
+        review = approvedReviewMeta,
+        sources = listOf(srcAapMedication, srcNiceFever),
+        guideImageResId = R.drawable.img_guide_abdominal_pain,
+        guideImageCaptionFa = "تصویر راهنمای نواحی شکم کودک: درد مداوم سمت راست پایین شکم، شکم سفت و متورم یا استفراغ سبز نیازمند ارزیابی فوری اورژانس است.",
+      ),
+      SymptomFlow(
+        id = "skin_rash",
+        titleFa = "مشکلات و بثورات پوستی رایج",
+        subtitleFa = "آزمون لیوان شیشه‌ای، تفکیک کهیر و اگزما و شناسایی علائم فوری پوستی",
+        relatedArticleSlug = "diaper-rash-care",
+        asksTemperature = true,
+        redFlags = listOf(
+          RedFlagOption("rash_glass_nonblanch", "لکه‌های بنفش یا قرمز تیره که با فشار لیوان شیشه‌ای شفاف محو نمی‌شوند", true),
+          RedFlagOption("rash_anaphylaxis", "کهیر همراه تورم لب، پلک یا زبان، خس‌خس سینه، تنگی نفس یا استفراغ", true),
+          RedFlagOption("rash_toxic_fever", "بثورات همراه تب بالا، بی‌حالی شدید، سفتی گردن یا درد شدید پوست", true),
+          RedFlagOption("rash_eye_mouth", "تاول‌های گسترده، درگیری داخل دهان یا اطراف چشم و پلک", false),
+          RedFlagOption("rash_infected_cellulitis", "پوسته زرد عسلی، ترشح چرکی یا قرمزی گرم و پیشرونده پوست", false),
+        ),
+        educationalStepsFa = listOf(
+          "در بثورات همراه تب، آزمون لیوان شیشه‌ای را انجام دهید: اگر لکه‌ها زیر فشار لیوان شفاف محو نشدند فوراً به اورژانس بروید.",
+          "در خشکی یا اگزمای خفیف، حمام کوتاه ولرم (۵ تا ۱۰ دقیقه) و مرطوب‌سازی با کرم ساده بدون عطر ظرف ۳ دقیقه پس از حمام انجام شود.",
+          "در عرق‌سوز، لباس نخی سبک بپوشانید و محیط را خنک نگه دارید؛ از پماد کورتونی خودسرانه روی صورت یا زیر پوشک پرهیز کنید.",
+        ),
+        escalationCriteriaFa = listOf(
+          "پوسته زرد عسلی، تاول، ترشح چرکی یا گسترش سریع قرمزی در ۲۴ ساعت",
+          "بثورات در نوزاد زیر ۳ ماه یا عدم بهبود پس از ۳ روز مراقبت ملایم",
+        ),
+        review = approvedReviewMeta,
+        sources = listOf(srcAapMedication, srcNiceFever),
+        guideImageResId = R.drawable.img_guide_skin_glass_test,
+        guideImageCaptionFa = "راهنمای آزمون لیوان شیشه‌ای: لیوان شفاف را به آرامی روی لکه فشار دهید؛ لکه‌ای که کم‌رنگ نشود نشانه خطر فوری است.",
       ),
     )
 

@@ -210,6 +210,7 @@ import com.example.ui.navigation.MedicinesRoute
 import com.example.ui.navigation.MyChildRoute
 import com.example.ui.navigation.NutritionRoute
 import com.example.ui.navigation.Pediatric3DStudioRoute
+import com.example.ui.navigation.PharmacistPortalRoute
 import com.example.ui.navigation.SkinRoute
 import com.example.ui.navigation.SupplementsHygieneRoute
 import com.example.ui.navigation.SymptomsRoute
@@ -231,6 +232,7 @@ import com.example.ui.screens.MedicinesScreen
 import com.example.ui.screens.MyChildScreen
 import com.example.ui.screens.NutritionAdvisorScreen
 import com.example.ui.screens.Pediatric3DStudioScreen
+import com.example.ui.screens.PharmacistPortalScreen
 import com.example.ui.screens.SkinScreen
 import com.example.ui.screens.SupplementsHygieneScreen
 import com.example.ui.screens.SymptomNavigatorScreen
@@ -852,6 +854,7 @@ fun ManoApp(
               DrawerNavItem("منابع علمی و حریم خصوصی", Icons.Rounded.HealthAndSafety, InfoRoute("sources"), TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB),
               DrawerNavItem("اتصال دامنه (manokid.ir)", Icons.Rounded.Language, InfoRoute("domain"), TopicAccentRole.SKY, PediatricIconKind.FOLLOW_UP),
               DrawerNavItem("تنظیمات دستگاه و انتشار", Icons.Rounded.Tune, InfoRoute("release"), TopicAccentRole.TEAL, PediatricIconKind.REMINDERS),
+              DrawerNavItem("پرتال اختصاصی داروسازان (ورود داروخانه)", Icons.Rounded.LocalPharmacy, PharmacistPortalRoute, TopicAccentRole.PLUM, PediatricIconKind.SAFETY_SHIELD, testTag = "drawer_pharmacist_portal"),
             )
 
           drawerLinks.forEach { item ->
@@ -869,6 +872,7 @@ fun ManoApp(
                 is NutritionRoute -> currentDest?.hasRoute<NutritionRoute>() == true
                 is FaqRoute -> currentDest?.hasRoute<FaqRoute>() == true
                 is AskPharmacistRoute -> currentDest?.hasRoute<AskPharmacistRoute>() == true
+                is PharmacistPortalRoute -> currentDest?.hasRoute<PharmacistPortalRoute>() == true
                 is MyChildRoute -> currentDest?.hasRoute<MyChildRoute>() == true
                 is InfoRoute -> currentDest?.hasRoute<InfoRoute>() == true
                 else -> false
@@ -1429,7 +1433,7 @@ fun ManoApp(
                         navController.navigate(CareCardsRoute) { launchSingleTop = true }
                       }
                       com.example.ui.components.ManoEcosystemPillar.MANO_PHARMACY -> {
-                        navController.navigate(AskPharmacistRoute(initialMode = "staff")) { launchSingleTop = true }
+                        navController.navigate(PharmacistPortalRoute) { launchSingleTop = true }
                       }
                     }
                   },
@@ -1758,6 +1762,10 @@ fun ManoApp(
                     viewModel.startSymptomFlow("diaper_rash")
                     navController.navigate(SymptomsRoute("diaper_rash"))
                   },
+                  onNavigateSymptomSkinRash = {
+                    viewModel.startSymptomFlow("skin_rash")
+                    navController.navigate(SymptomsRoute("skin_rash"))
+                  },
                   onOpenDiaperArticle = { navController.navigate(TopicDetailRoute("diaper-rash-care")) },
                   onNavigateAskPharmacist = { navController.navigate(AskPharmacistRoute("skin")) },
                 )
@@ -2030,6 +2038,38 @@ fun ManoApp(
                   pendingOfflineConsultationsCount = scopedPendingConsultations.size,
                   isSyncingOfflineQueue = isSyncingOfflineQueue,
                   onRetryOfflineSync = { cloudVm?.syncPendingOfflineQueue(silent = false) },
+                  onShowFeedback = viewModel::showToast,
+                  onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
+                  onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
+                )
+              }
+
+              composable<PharmacistPortalRoute> {
+                PharmacistPortalScreen(
+                  currentUser = currentUser,
+                  acceptingPharmacies = acceptingPharmacies,
+                  staffAccess = staffAccessStatus,
+                  staffInboxCases = staffInboxCases,
+                  isLoadingStaffInbox = isLoadingStaffInbox,
+                  staffActionInFlightCaseId = staffActionInFlightCaseId,
+                  staffErrorFa = staffErrorFa,
+                  onBackToFamily = {
+                    if (!navController.popBackStack()) {
+                      navController.navigate(HomeRoute) { launchSingleTop = true }
+                    }
+                  },
+                  onCloudAuthSuccess = { viewModel.showToast("اتصال به حساب گوگل داروساز انجام شد.") },
+                  onCloudAuthError = { msg -> viewModel.showToast(msg) },
+                  onSignedOut = { viewModel.showToast("از حساب گوگل خارج شدید.") },
+                  onRefreshStaffInbox = { forceRefresh, statusFilter ->
+                    cloudVm?.refreshStaffStatusAndInbox(forceTokenRefresh = forceRefresh, statusFilter = statusFilter)
+                  },
+                  onAcknowledgeStaffCaseReceived = { pharmacyId, caseId, note ->
+                    cloudVm?.acknowledgeStaffCaseReceived(pharmacyId, caseId, note)
+                  },
+                  onSubmitStaffCaseReview = { pharmacyId, caseId, note, reply, attestation ->
+                    cloudVm?.submitStaffCaseReview(pharmacyId, caseId, note, reply, attestation)
+                  },
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
                 )

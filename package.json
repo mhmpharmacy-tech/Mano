@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node scripts/start-web.mjs",
+    "start:cpanel": "node app.cjs",
+    "preflight:host": "node scripts/preflight-host.mjs",
     "prebuild": "node scripts/prepare-care-build.mjs prepare",
     "build": "vite build",
     "postbuild": "node scripts/prepare-care-build.mjs finish",

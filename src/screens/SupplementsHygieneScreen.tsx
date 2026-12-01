@@ -24,6 +24,14 @@ import { SourceBadge } from '../components/SourceBadge.tsx';
 import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygieneRecommendedCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
+import { IranianProductVariantsSection } from '../components/IranianProductVariantsSection.tsx';
+import { IranianBrandComparator } from '../components/IranianBrandComparator.tsx';
+import {
+  buildIranianCatalogSearchText,
+  findCompareCategoryByVariantId,
+  getIranianCatalogForGuideId,
+  type IranianPharmacyProductVariant,
+} from '../data/iranianPediatricCatalog.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 
@@ -36,8 +44,21 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
   const [query, setQuery] = useState('');
   const [selectedGuide, setSelectedGuide] = useState<SupplementOrHygieneGuide | null>(null);
   const [checklistModalOpen, setChecklistModalOpen] = useState(false);
+  const [compareCategoryId, setCompareCategoryId] = useState<string | null>(null);
+  const [compareLeftVariantId, setCompareLeftVariantId] = useState<string | null>(null);
   const guideTitleRef = useRef<HTMLHeadingElement>(null);
   const checklistTitleRef = useRef<HTMLHeadingElement>(null);
+
+  const handleCompareVariant = (variant: IranianPharmacyProductVariant) => {
+    const cmpCat = findCompareCategoryByVariantId(variant.id);
+    if (!cmpCat) return;
+    setCompareCategoryId(cmpCat.id);
+    setCompareLeftVariantId(variant.id);
+    setSelectedGuide(null);
+    window.setTimeout(() => {
+      document.getElementById('mano-iranian-brand-comparator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
 
   const filteredGuides = useMemo(() => {
     return SUPPLEMENTS_AND_HYGIENE_GUIDES.filter((g) => {
@@ -52,6 +73,7 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
         g.indicationFa ?? '',
         g.maxDoseFa ?? '',
         g.commonInteractionsFa ?? '',
+        buildIranianCatalogSearchText(g.id),
       ]) > 0;
     });
   }, [activeTab, ageFilter, query]);
@@ -168,7 +190,7 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="جست‌وجو: آهن، ویتامین، مسواک..."
+              placeholder="جست‌وجو: سیدرال، پدی‌لاکت، فیروز، ایروکس، هیدرودرم..."
               className="min-h-[44px] w-full rounded-[14px] border border-[#E5E0D5] bg-[#F1F7F5] pr-9 pl-3 text-xs dark:border-[#264148] dark:bg-[#192F34]"
             />
           </div>
@@ -177,41 +199,58 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
 
       {/* Guides Grid */}
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {filteredGuides.map((guide) => (
-          <button
-            key={guide.id}
-            type="button"
-            onClick={() => setSelectedGuide(guide)}
-            data-testid={`supplement-guide-${guide.id}`}
-            aria-haspopup="dialog"
-            className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-colors hover:border-[#266B45] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#7ED4A3]"
-          >
-            {guide.photoPath ? (
-              <img
-                src={guide.photoPath}
-                alt={guide.titleFa}
-                className="h-16 w-16 shrink-0 rounded-[14px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
-              />
-            ) : null}
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="text-xs font-semibold text-[#266B45] dark:text-[#7ED4A3]">
-                {guide.ageGroupFa} · {guide.sourceLabelFa}
-              </div>
-              <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{guide.titleFa}</h3>
-              <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{guide.summaryFa}</p>
-              {guide.shortHighlightFa ? (
-                <div className="inline-block rounded-[10px] bg-[#E7F3E8] px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
-                  {guide.shortHighlightFa}
-                </div>
+        {filteredGuides.map((guide) => {
+          const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
+          return (
+            <button
+              key={guide.id}
+              type="button"
+              onClick={() => setSelectedGuide(guide)}
+              data-testid={`supplement-guide-${guide.id}`}
+              aria-haspopup="dialog"
+              className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-colors hover:border-[#266B45] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#7ED4A3]"
+            >
+              {guide.photoPath ? (
+                <img
+                  src={guide.photoPath}
+                  alt={guide.titleFa}
+                  className="aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                />
               ) : null}
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-              <span>اطلاعات بیشتر</span>
-              <ChevronLeft className="h-3.5 w-3.5" />
-            </span>
-          </button>
-        ))}
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="text-xs font-semibold text-[#266B45] dark:text-[#7ED4A3]">
+                  {guide.ageGroupFa} · {guide.sourceLabelFa}
+                </div>
+                <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{guide.titleFa}</h3>
+                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{guide.summaryFa}</p>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {catalogCount > 0 ? (
+                    <span className="inline-block rounded-[10px] bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                      {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
+                    </span>
+                  ) : null}
+                  {guide.shortHighlightFa ? (
+                    <span className="inline-block rounded-[10px] bg-[#E7F3E8] px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+                      {guide.shortHighlightFa}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                <span>جدول ترکیبات</span>
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </span>
+            </button>
+          );
+        })}
       </section>
+
+      {/* Interactive Iranian Brand Side-by-Side Comparator */}
+      <IranianBrandComparator
+        preferredCategoryId={compareCategoryId}
+        preferredLeftVariantId={compareLeftVariantId}
+        defaultHygiene={activeTab === 'hygiene'}
+      />
 
       {/* Non-commercial Recommended Categories */}
       <SupplementsHygieneRecommendedCard
@@ -267,6 +306,13 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
                   {selectedGuide.indicationFa}
                 </p>
               </div>
+            ) : null}
+
+            {getIranianCatalogForGuideId(selectedGuide.id) ? (
+              <IranianProductVariantsSection
+                catalog={getIranianCatalogForGuideId(selectedGuide.id)!}
+                onCompareVariant={handleCompareVariant}
+              />
             ) : null}
 
             {selectedGuide.recommendedDosageFa ? (

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import {
   Calculator,
+  ExternalLink,
   Home,
   LayoutGrid,
   Moon,
   Scale,
   Search,
+  ShieldCheck,
   Stethoscope,
   Sun,
   User,
@@ -338,6 +340,32 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   </div>
                 </section>
               ))}
+
+              <section aria-labelledby="mano-pharmacist-portal-heading" className="border-t border-[#E5E0D5] pt-4 dark:border-[#264148]">
+                <h3 id="mano-pharmacist-portal-heading" className="mb-2 text-xs font-bold text-[#5B458B] dark:text-[#C4B3F0]">
+                  ورود جداگانه کادر داروخانه
+                </h3>
+                <a
+                  href="/pharmacist/"
+                  data-testid="open-pharmacist-portal-link"
+                  className="flex items-center justify-between gap-3 rounded-[18px] border border-[#D5CBEA] bg-[#EFEBF8]/80 p-3.5 text-right transition-colors hover:border-[#5B458B] dark:border-[#4B3F6E] dark:bg-[#27213B]/75 dark:hover:border-[#C4B3F0]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#5B458B] text-white dark:bg-[#C4B3F0] dark:text-[#1D1631]">
+                      <ShieldCheck className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <div className="text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                        پرتال اختصاصی داروسازان
+                      </div>
+                      <div className="mt-0.5 text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                        میز مجزا با احراز هویت سرور و چک‌لیست ایمنی داروساز
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-[#5B458B] dark:text-[#C4B3F0]" />
+                </a>
+              </section>
             </div>
         </AccessibleDialog>
       ) : null}

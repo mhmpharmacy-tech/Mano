@@ -6,6 +6,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'استامینوفن خوراکی کودکان (قطره / شربت)',
     genericNameEn: 'Acetaminophen (Paracetamol) Oral',
     categoryFa: 'تب و درد',
+    photoPath: '/assets/images/img_med_acetaminophen_ir.jpg',
     aliasesSearchTermsFa: [
       'پاراستامول',
       'تایلنول',
@@ -57,6 +58,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'ایبوپروفن خوراکی کودکان (سوسپانسیون)',
     genericNameEn: 'Ibuprofen Oral Suspension',
     categoryFa: 'تب و درد',
+    photoPath: '/assets/images/img_med_ibuprofen_ir.jpg',
     aliasesSearchTermsFa: ['بروفن', 'پروفن', 'ادویل', 'سوسپانسیون پروفن', 'Brufen', 'NSAID'],
     shortSummaryFa:
       'هشدار مهم: در کودک زیر ۶ ماه، کودک دچار کم‌آبی/استفراغ یا بیماری کلیوی بدون دستور پزشک مصرف نشود.',
@@ -92,6 +94,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'محلول خوراکی جبران کم‌آبی (ORS)',
     genericNameEn: 'Oral Rehydration Salts (ORS)',
     categoryFa: 'گوارش و کم‌آبی',
+    photoPath: '/assets/images/img_med_ors_sachet_ir.jpg',
     aliasesSearchTermsFa: ['او آر اس', 'پودر اسهال', 'سرم خوراکی', 'کم آبی', 'اسهال', 'استفراغ'],
     shortSummaryFa:
       'نکته حیاتی: ساشه ORS را فقط در حجم دقیق آب جوشیده سردشده درج‌شده روی بسته حل کنید و جرعه‌جرعه بدهید.',
@@ -125,6 +128,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'هشدار درباره شربت‌های ترکیبی سرفه و سرماخوردگی (OTC)',
     genericNameEn: 'Pediatric OTC Cough & Cold Combinations',
     categoryFa: 'تنفس و آلرژی',
+    photoPath: '/assets/images/img_med_cough_caution_ir.jpg',
     aliasesSearchTermsFa: [
       'شربت سرفه',
       'سرماخوردگی',
@@ -162,6 +166,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'سوسپانسیون‌های آنتی‌بیوتیک کودک (آموکسی‌سیلین، سفیکسیم، آزیترومایسین)',
     genericNameEn: 'Pediatric Oral Antibiotic Suspensions',
     categoryFa: 'آنتی‌بیوتیک‌ها (نسخه‌ای)',
+    photoPath: '/assets/images/img_med_antibiotic_susp_ir.jpg',
     aliasesSearchTermsFa: [
       'آنتی بیوتیک',
       'آنتی‌بیوتیک',
@@ -209,6 +214,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'سیتیریزین و آنتی‌هیستامین‌های خوراکی کودکان',
     genericNameEn: 'Cetirizine / Pediatric Antihistamines',
     categoryFa: 'تنفس و آلرژی',
+    photoPath: '/assets/images/img_med_cetirizine_ir.jpg',
     aliasesSearchTermsFa: [
       'ستریزین',
       'سیتیریزین',
@@ -247,6 +253,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'قطره و اسپری بینی کلرور سدیم (نرمال سالین)',
     genericNameEn: 'Sodium Chloride 0.65% / 0.9% Nasal Drops',
     categoryFa: 'تنفس و آلرژی',
+    photoPath: '/assets/images/img_med_saline_nasal_ir.jpg',
     aliasesSearchTermsFa: [
       'نرمال سالین',
       'کلرور سدیم',
@@ -286,6 +293,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'قطره ضدنفخ نوزاد (دایمتیکون / سایمتیکون)',
     genericNameEn: 'Simethicone / Dimethicone Oral Drops',
     categoryFa: 'گوارش و کم‌آبی',
+    photoPath: '/assets/images/img_med_simethicone_ir.jpg',
     aliasesSearchTermsFa: ['دایمتیکون', 'سایمتیکون', 'ضد نفخ', 'کولیک', 'دل درد', 'گاز معده'],
     shortSummaryFa:
       'هشدار مهم: پیش از بسنده کردن به قطره ضدنفخ، علائم هشدار مانند تب، استفراغ سبز، تورم سفت شکم یا خون در مدفوع را بررسی کنید.',
@@ -321,6 +329,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'قطره ویتامین D3، مولتی‌ویتامین A+D و قطره آهن نوزاد',
     genericNameEn: 'Pediatric Vitamin D3, A+D & Iron Drops',
     categoryFa: 'مکمل و ویتامین',
+    photoPath: '/assets/images/img_prod_iron_liposomal.jpg',
     aliasesSearchTermsFa: ['ویتامین دی', 'ویتامین D3', 'آ د', 'قطره آهن', 'آهن', 'فروس سولفات', 'سیدرال'],
     shortSummaryFa:
       'هشدار ایمنی بسیار مهم: قطره آهن در دوز تصادفی زیاد برای کودک کشنده است؛ بطری را دور از دسترس کودک نگه دارید و هم‌زمانی با شیرخشک غنی‌شده را با پزشک چک کنید.',
@@ -357,6 +366,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     nameFa: 'پماد زینک اکساید و هشدار پمادهای کورتون‌دار در ناحیه پوشک',
     genericNameEn: 'Zinc Oxide Barrier vs. Topical Steroids Caution',
     categoryFa: 'پوست و موضعی',
+    photoPath: '/assets/images/img_hyg_diaper_cream.jpg',
     aliasesSearchTermsFa: [
       'زینک اکساید',
       'پماد سوختگی',

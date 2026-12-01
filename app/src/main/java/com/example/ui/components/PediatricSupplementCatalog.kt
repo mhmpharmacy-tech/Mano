@@ -1,49 +1,84 @@
 package com.example.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
 
 /**
- * Educational reference for common pediatric pharmacy supplement products (drops, syrups, sachets)
- * with clear administration ("نحوه مصرف"), optimal timing ("زمان مصرف"), and storage/safety tips.
- * Never prescribes an individual dose; parents are reminded to verify exact product concentration
- * and child-specific dosing with a pharmacist or pediatrician.
+ * Single row in a per-dose Supplement Facts or Hygiene Active Ingredients (INCI) table.
+ */
+data class PediatricIngredientRow(
+  val nameFa: String,
+  val amountPerDoseFa: String,
+  val roleOrNoteFa: String,
+)
+
+/**
+ * Educational reference for common Iranian pediatric pharmacy supplement & hygiene products
+ * with offline studio photography, exact per-dose ingredient tables, administration ("نحوه مصرف"),
+ * optimal timing ("زمان مصرف"), storage, and overlap/safety cautions.
+ * Never prescribes an individual dose; parents verify batch label and child dosing with a clinician.
  */
 data class PediatricPharmacyProductVariant(
   val id: String,
   val nameFa: String,
+  val brandMakerFa: String = "فرآورده داروخانه‌ای ایران",
   val dosageFormFa: String,
   val ageRangeFa: String,
+  @DrawableRes val photoResId: Int = R.drawable.img_supp_vit_d3,
+  val servingUnitFa: String = "در هر دوز استاندارد برچسب",
+  val ingredients: List<PediatricIngredientRow> = emptyList(),
+  val highlightsFa: List<String> = emptyList(),
   val howToUseFa: String,
   val timingFa: String,
   val storageOrSafetyNoteFa: String,
+  val overlapWarningFa: String? = null,
   val searchAliases: String = "",
 )
 
@@ -60,21 +95,37 @@ data class PediatricSupplementUsageGuide(
       append(timingDetailsFa).append(' ')
       variants.forEach { v ->
         append(v.nameFa).append(' ')
+        append(v.brandMakerFa).append(' ')
         append(v.dosageFormFa).append(' ')
         append(v.ageRangeFa).append(' ')
+        append(v.servingUnitFa).append(' ')
+        v.ingredients.forEach { ing ->
+          append(ing.nameFa).append(' ')
+          append(ing.amountPerDoseFa).append(' ')
+          append(ing.roleOrNoteFa).append(' ')
+        }
+        v.highlightsFa.forEach { append(it).append(' ') }
         append(v.howToUseFa).append(' ')
         append(v.timingFa).append(' ')
         append(v.storageOrSafetyNoteFa).append(' ')
+        if (v.overlapWarningFa != null) append(v.overlapWarningFa).append(' ')
         append(v.searchAliases).append(' ')
       }
     }
 }
 
+data class IranianCompareCategory(
+  val id: String,
+  val labelFa: String,
+  val isHygiene: Boolean,
+  val variants: List<PediatricPharmacyProductVariant>,
+)
+
 object PediatricSupplementCatalog {
 
   val VITAMIN_AD_D3 =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "قطره A+D و D3",
+      formsBadgeFa = "قطره A+D و D3 (الحاوی، پدیابست، دانا)",
       timingHeadlineFa = "صبح یا ظهر، همراه وعده شیر یا غذا",
       timingDetailsFa =
         "ویتامین‌های A و D محلول در چربی هستند؛ مصرف روزانه در یک ساعت ثابت (ترجیحاً صبح یا ظهر) همراه یا بلافاصله پس از وعده شیر یا غذای کودک جذب بهتری دارد و احتمال فراموشی را کم می‌کند.",
@@ -82,97 +133,174 @@ object PediatricSupplementCatalog {
         listOf(
           PediatricPharmacyProductVariant(
             id = "var_vit_ad_drops",
-            nameFa = "قطره ویتامین A+D نوزادان (استاندارد داروخانه‌ای)",
-            dosageFormFa = "قطره",
+            nameFa = "قطره ویتامین A+D نوزادان (الحاوی / داروپخش / شهاب)",
+            brandMakerFa = "تولید استاندارد داروخانه‌ای ایران",
+            dosageFormFa = "قطره خوراکی",
             ageRangeFa = "۱۵ روزگی تا ۲ سال",
+            photoResId = R.drawable.img_supp_vit_d3,
+            servingUnitFa = "در هر ۱ میلی‌لیتر (حدود ۲۵ قطره استاندارد)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("ویتامین A (رتینیل پالمیتات)", "۱۵۰۰ واحد (IU)", "حمایت از بینایی، مخاط و ایمنی"),
+                PediatricIngredientRow("ویتامین D3 (کوله‌کلسیفرول)", "۴۰۰ واحد (IU)", "جذب کلسیم و پیشگیری از راشیتیسم"),
+              ),
+            highlightsFa = listOf("مطابق برنامه کشوری نوزادان", "قطره‌چکان مدرج", "دور از نور نگهداری شود"),
             howToUseFa =
               "مقدار مرجع رایج کشوری معمولاً ۱ میلی‌لیتر (حدود ۲۵ قطره معادل ۴۰۰ واحد D3) با قطره‌چکان مدرج خود محصول؛ غلظت درج‌شده روی جعبه را پیش از شروع با داروساز تطبیق دهید.",
             timingFa = "یک‌بار در روز، صبح یا ظهر همراه یا بلافاصله پس از شیر یا غذا.",
             storageOrSafetyNoteFa =
-              "در جای خشک و خنک و دور از نور نگهداری شود؛ هم‌زمان با قطره مولتی‌ویتامین حاوی A+D مصرف نشود.",
-            searchAliases = "قطره آ د اد A+D نوزاد",
+              "در جای خشک و خنک (زیر ۲۵ درجه) و دور از نور مستقیم نگهداری شود.",
+            overlapWarningFa = "هشدار هم‌پوشانی: هم‌زمان با قطره مولتی‌ویتامین یا قطره آدزیر حاوی A+D مصرف نشود.",
+            searchAliases = "قطره آ د اد A+D الحاوی داروپخش شهاب نوزاد",
           ),
           PediatricPharmacyProductVariant(
             id = "var_vit_d3_drops",
-            nameFa = "قطره ویتامین D3 خالص کودک",
-            dosageFormFa = "قطره",
+            nameFa = "قطره ویتامین D3 خالص کودک (پدیابست / ویتان / دانا)",
+            brandMakerFa = "برندهای رایج داروخانه‌ای ایران",
+            dosageFormFa = "قطره خوراکی",
             ageRangeFa = "۱۵ روزگی تا ۶ سال",
+            photoResId = R.drawable.img_supp_vit_d3,
+            servingUnitFa = "در هر دوز مرجع روی برچسب (۱ میلی‌لیتر یا ۱ قطره)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("ویتامین D3 خالص (Cholecalciferol)", "۴۰۰ واحد (IU)", "بدون ویتامین A؛ مناسب شیرخشک غنی‌شده"),
+                PediatricIngredientRow("پایه روغنی MCT / خوراکی", "کمک به جذب محلول در چربی", "فاقد قند و رنگ مصنوعی"),
+              ),
+            highlightsFa = listOf("فاقد ویتامین A اضافی", "مناسب شیرخشک غنی‌شده", "بررسی غلظت روی جعبه ضروری"),
             howToUseFa =
-              "برخی برندها ۴۰۰ واحد را در ۱ قطره و برخی در ۱ میلی‌لیتر دارند؛ تنها با قطره‌چکان اختصاصی همان بطری اندازه‌گیری شود و برای کودکانی که شیرخشک غنی‌شده می‌خورند با پزشک یا داروساز هماهنگ شود.",
+              "برخی برندها ۴۰۰ واحد را در ۱ قطره و برخی در ۱ میلی‌لیتر دارند؛ تنها با قطره‌چکان اختصاصی همان بطری اندازه‌گیری شود و با پزشک یا داروساز هماهنگ شود.",
             timingFa = "یک‌بار در روز در ساعت ثابت، بلافاصله پس از شیر یا وعده اصلی غذا.",
             storageOrSafetyNoteFa =
               "از نگهداری در محیط گرم یا نور مستقیم خودداری کنید تا پایداری ویتامین D حفظ شود.",
-            searchAliases = "ویتامین دی۳ D3 قطره دی",
+            overlapWarningFa = "دقت حیاتی: پیش از چکاندن، برچسب «۴۰۰ IU در ۱ قطره» یا «۴۰۰ IU در ۱ میلی‌لیتر» را حتماً چک کنید.",
+            searchAliases = "ویتامین دی۳ D3 پدیابست ویتان دانا قطره دی",
           ),
         ),
     )
 
   val IRON_DROPS_AND_SYRUPS =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "قطره و شربت آهن",
+      formsBadgeFa = "قطره و شربت آهن (سیدرال، لیپوزوفر، فروفورت، پدیابست، فروگلوبین)",
       timingHeadlineFa = "قطره معمولی: بین وعده‌ها با ۱–۲ ساعت فاصله از شیر • شربت: پس از ناهار یا شام",
       timingDetailsFa =
-        "قطره‌های آهن معمولی بین دو وعده غذایی (۱ ساعت قبل یا ۲ ساعت بعد از شیر، ماست و چای) بیشترین جذب را دارند. فرم‌های لیپوزومال (مانند سیدرال و لیپوزوفر) تداخل کمتری با غذا دارند و شربت‌های ترکیبی آهن (مانند فروگلوبین) پس از وعده اصلی معده را کمتر تحریک می‌کنند.",
+        "قطره‌های آهن معمولی بین دو وعده غذایی (۱ ساعت قبل یا ۲ ساعت بعد از شیر، ماست و چای) بیشترین جذب را دارند. فرم‌های لیپوزومال/سوکروزومیال (سیدرال، لیپوزوفر، فروفورت) تداخل کمتری با غذا دارند و شربت‌های ترکیبی (فروگلوبین) پس از وعده اصلی معده را کمتر تحریک می‌کنند.",
       variants =
         listOf(
           PediatricPharmacyProductVariant(
             id = "var_iron_sideral",
-            nameFa = "قطره آهن سیدرال گوچه (SiderAL Gocce) — لیپوزومال",
-            dosageFormFa = "قطره",
-            ageRangeFa = "۶ تا ۲۴ ماه",
+            nameFa = "قطره آهن سیدرال گوچه (SiderAL Gocce)",
+            brandMakerFa = "فارمانوترا • عرضه داروخانه‌ای ایران",
+            dosageFormFa = "قطره سوکروزومیال",
+            ageRangeFa = "۶ تا ۲۴ ماه (و زیر ۳ سال)",
+            photoResId = R.drawable.img_prod_iron_liposomal,
+            servingUnitFa = "در هر ۱ میلی‌لیتر (۱۰ قطره)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال سوکروزومیال (Sucrosomial Iron)", "۷ میلی‌گرم", "پوشش محافظ؛ جذب بالا بدون تماس مستقیم با دندان"),
+                PediatricIngredientRow("ماده کمکی محافظ گوارش", "فاقد گلوتن", "حداقل دل‌درد، یبوست و طعم فلزی"),
+              ),
+            highlightsFa = listOf("بدون سیاهی دندان", "تحمل گوارشی بسیار بالا", "۷ mg آهن در ۱ mL"),
             howToUseFa =
-              "بطری را پیش از هر مصرف خوب تکان دهید؛ مقدار تجویزشده توسط پزشک را با قطره‌چکان مدرج مستقیم در دهان کودک یا با کمی آب بدهید. پوشش لیپوزومی باعث حداقل سیاهی دندان و عارضه گوارشی می‌شود.",
-            timingFa =
-              "در یک ساعت ثابت از روز (ترجیحاً بین دو وعده شیردهی)؛ تداخل بسیار کمتری با شیر و غذا دارد.",
+              "پس از ترکیب ساشه پودر در بطری حلال طبق بروشور، پیش از هر مصرف خوب تکان دهید؛ مقدار تجویزشده توسط پزشک را با قطره‌چکان مدرج مستقیم یا با کمی آب بدهید.",
+            timingFa = "در یک ساعت ثابت از روز؛ تداخل بسیار کمتری با شیر و غذا دارد.",
             storageOrSafetyNoteFa =
-              "پس از آماده‌سازی طبق بروشور، معمولاً در یخچال نگهداری و در مهلت درج‌شده مصرف می‌شود.",
+              "پس از آماده‌سازی در یخچال (۴ تا ۸ درجه) نگهداری و معمولاً ظرف ۳۰ روز مصرف شود.",
+            overlapWarningFa = "توجه به غلظت: هر ۱ میلی‌لیتر ۷ میلی‌گرم آهن دارد (کمتر از فروفورت ۱۵ میلی‌گرمی)؛ تعداد قطره را خودسرانه برابر نگیرید.",
             searchAliases = "سیدرال Sideral Gocce آهن لیپوزومال سوکروزومیال بدون سیاهی دندان",
           ),
           PediatricPharmacyProductVariant(
             id = "var_iron_liposofer",
-            nameFa = "قطره و شربت آهن لیپوزوفر (Liposofer)",
-            dosageFormFa = "قطره و شربت",
-            ageRangeFa = "قطره: ۶–۲۴ ماه • شربت: ۱ سال+",
+            nameFa = "قطره آهن لیپوزوفر (Liposofer)",
+            brandMakerFa = "تحت لیسانس • عرضه داروخانه‌ای ایران",
+            dosageFormFa = "قطره لیپوزومال",
+            ageRangeFa = "۶ تا ۲۴ ماه (شربت: ۱ سال+)",
+            photoResId = R.drawable.img_prod_iron_liposomal,
+            servingUnitFa = "در هر ۱ میلی‌لیتر",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال لیپوزومال (فریک پیروفسفات)", "۷ میلی‌گرم", "جذب ملایم با حداقل تغییر رنگ دندان"),
+                PediatricIngredientRow("طعم‌دهنده ملایم تافی", "فاقد الکل و گلوتن", "پذیرش آسان‌تر در شیرخواران بدغذا"),
+              ),
+            highlightsFa = listOf("طعم تافی کودک‌پسند", "حداقل لک دندانی", "۷ mg آهن در ۱ mL"),
             howToUseFa =
-              "شیشه را پیش از مصرف کامل تکان دهید و فقط با قطره‌چکان یا پیمانه مدرج داخل جعبه اندازه بگیرید. طعم ملایم‌تر و احتمال بسیار کمتری برای تغییر رنگ دندان دارد.",
-            timingFa =
-              "با معده خالی یا پر قابل مصرف است؛ برای جذب ایده‌آل‌تر با فاصله از لبنیات یا همراه کمی آب‌میوه طبیعی حاوی ویتامین C داده شود.",
+              "شیشه را پیش از مصرف کامل تکان دهید و فقط با قطره‌چکان مدرج داخل جعبه اندازه بگیرید. طعم ملایم‌تر و احتمال بسیار کمتری برای تغییر رنگ دندان دارد.",
+            timingFa = "با معده خالی یا پر قابل مصرف است؛ برای جذب ایده‌آل‌تر با فاصله از لبنیات یا همراه کمی ویتامین C داده شود.",
             storageOrSafetyNoteFa =
-              "درب ایمن را محکم ببندید و کاملاً دور از دسترس کودک نگهداری کنید.",
-            searchAliases = "لیپوزوفر Liposofer قطره آهن شربت آهن لیپوزومال",
+              "در دمای اتاق زیر ۲۵ درجه و کاملاً دور از دسترس کودک نگهداری شود.",
+            searchAliases = "لیپوزوفر Liposofer قطره آهن شربت آهن لیپوزومال تافی",
           ),
           PediatricPharmacyProductVariant(
             id = "var_iron_ferrofort",
-            nameFa = "قطره آهن فروفورت (Ferrofort) و قطره‌های استاندارد آهن",
-            dosageFormFa = "قطره",
+            nameFa = "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
+            brandMakerFa = "داروسازی دکتر عبیدی • ایران",
+            dosageFormFa = "قطره لیپوزومال + ویتامین C",
             ageRangeFa = "۶ تا ۲۴ ماه",
+            photoResId = R.drawable.img_prod_iron_liposomal,
+            servingUnitFa = "در هر ۱ میلی‌لیتر",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال لیپوزومال", "۱۵ میلی‌گرم", "غلظت بالاتر نسبت به سیدرال/لیپوزوفر (۱۵ در برابر ۷ mg)"),
+                PediatricIngredientRow("ویتامین C (آسکوربیک اسید)", "۲۵ میلی‌گرم", "افزایش جذب روده‌ای آهن"),
+              ),
+            highlightsFa = listOf("۱۵ mg آهن در ۱ mL", "حاوی ویتامین C", "طعم توت‌فرنگی"),
             howToUseFa =
-              "با قطره‌چکان در بخش عقب زبان بچکانید و بلافاصله چند قاشق آب یا کمی پوره میوه حاوی ویتامین C بدهید؛ سپس دندان‌های شیری را با گاز مرطوب یا مسواک نرم پاک کنید.",
-            timingFa =
-              "بین دو وعده غذایی با ۱ تا ۲ ساعت فاصله از شیر، ماست و چای؛ در صورت دل‌درد، کمی پس از غذا داده شود.",
+              "بطری را خوب تکان دهید و با قطره‌چکان مدرج در بخش عقب زبان بچکانید؛ بلافاصله کمی آب بدهید و دندان‌های شیری را با گاز مرطوب یا مسواک نرم پاک کنید.",
+            timingFa = "بین دو وعده غذایی با ۱ تا ۲ ساعت فاصله از شیر، ماست و چای؛ در صورت دل‌درد، کمی پس از غذا.",
             storageOrSafetyNoteFa =
-              "تیره شدن رنگ مدفوع طبیعی است؛ دوز دقیق را فقط بر اساس وزن و نظر پزشک یا داروساز تنظیم کنید.",
-            searchAliases = "فروفورت Ferrofort آیرون کید فروکیدز قطره آهن",
+              "در دمای زیر ۲۵ درجه و دور از دسترس کودک؛ تیره شدن رنگ مدفوع طبیعی است.",
+            overlapWarningFa = "هشدار غلظت: هر ۱ mL فروفورت ۱۵ mg آهن دارد (بیش از دو برابر سیدرال و لیپوزوفر)؛ حجم دوز را حتماً با پزشک یا داروساز تطبیق دهید.",
+            searchAliases = "فروفورت Ferrofort عبیدی قطره آهن لیپوزومال ۱۵ میلی گرم",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_iron_pediabest",
+            nameFa = "قطره آهن پدیابست (PediaBest Iron)",
+            brandMakerFa = "پدیابست • داروخانه‌ای ایران",
+            dosageFormFa = "قطره لیپوزومال",
+            ageRangeFa = "۶ تا ۲۴ ماه",
+            photoResId = R.drawable.img_supp_iron,
+            servingUnitFa = "در هر ۱ میلی‌لیتر",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال لیپوزومال", "۷ میلی‌گرم", "جذب ملایم بدون سیاهی دندان"),
+                PediatricIngredientRow("ویتامین E", "۳ میلی‌گرم", "پایداری فرمولاسیون و آنتی‌اکسیدان"),
+              ),
+            highlightsFa = listOf("فاقد گلوتن و الکل", "۷ mg آهن در ۱ mL", "عوارض گوارشی کم"),
+            howToUseFa =
+              "پیش از مصرف تکان دهید و تنها با قطره‌چکان مدرج جعبه اندازه بگیرید؛ پس از مصرف چند قاشق آب به کودک بدهید.",
+            timingFa = "روزانه در ساعت ثابت، ترجیحاً با فاصله ۱ ساعته از شیر و ماست.",
+            storageOrSafetyNoteFa = "در جای خشک و خنک (زیر ۲۵ درجه) نگهداری شود.",
+            searchAliases = "پدیابست آهن PediaBest Iron قطره لیپوزومال",
           ),
           PediatricPharmacyProductVariant(
             id = "var_iron_feroglobin",
-            nameFa = "شربت آهن فروگلوبین (Feroglobin) و شربت‌های آهن کودک",
-            dosageFormFa = "شربت",
+            nameFa = "شربت آهن فروگلوبین (Feroglobin — ویتابیوتیکس)",
+            brandMakerFa = "ویتابیوتیکس • داروخانه‌ای ایران",
+            dosageFormFa = "شربت خوراکی (با عسل و مالت)",
             ageRangeFa = "۱ تا ۱۲ سال",
+            photoResId = R.drawable.img_prod_iron_syrup,
+            servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال (سولفات/کمپلکس ملایم)", "۷ میلی‌گرم", "کمک به خون‌سازی و رفع خستگی"),
+                PediatricIngredientRow("زینک (روی)", "۵ میلی‌گرم", "حمایت از رشد و سیستم ایمنی"),
+                PediatricIngredientRow("اسید فولیک و ویتامین B12", "۱۵۰ mcg فولیک + ۵ mcg B12", "ضروری برای ساخت گلبول قرمز"),
+                PediatricIngredientRow("ویتامین‌های B1، B2، B6 و مس", "B-Complex + 0.2 mg مس", "تکمیل متابولیسم انرژی و جذب آهن"),
+              ),
+            highlightsFa = listOf("مناسب ۱ سال به بالا", "حاوی زینک و B-Complex", "حاوی عسل (منع زیر ۱ سال)"),
             howToUseFa =
               "بطری را پیش از مصرف خوب تکان دهید و مقدار تجویزی را تنها با سرنگ خوراکی یا پیمانه مدرج (نه قاشق خانگی) بدهید؛ پس از مصرف کمی آب بنوشد.",
-            timingFa =
-              "بلافاصله پس از وعده اصلی غذا (ناهار یا شام) برای کاهش تهوع و دل‌درد؛ ۱ تا ۲ ساعت فاصله از لبنیات، چای و مکمل کلسیم یا زینک.",
+            timingFa = "بلافاصله پس از وعده اصلی غذا (ناهار یا شام) برای کاهش تهوع؛ ۱ تا ۲ ساعت فاصله از لبنیات و چای.",
             storageOrSafetyNoteFa =
-              "چون حاوی ویتامین‌های B و زینک نیز هست، از مصرف هم‌زمان با مولتی‌ویتامین حاوی آهن بدون مشورت داروساز پرهیز شود.",
-            searchAliases = "فروگلوبین Feroglobin شربت آهن کودکان آیرون پلاس سندروس",
+              "در دمای زیر ۲۵ درجه و دور از دسترس کودک نگهداری شود.",
+            overlapWarningFa = "هشدار سنی و هم‌پوشانی: به دلیل وجود عسل برای زیر ۱ سال ممنوع است و با مولتی‌ویتامین آهن‌دار/زینک جداگانه هم‌زمان نشود.",
+            searchAliases = "فروگلوبین Feroglobin شربت آهن کودکان ویتابیوتیکس عسل",
           ),
         ),
     )
 
   val MULTIVITAMIN_AND_ZINC =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "قطره و شربت مولتی‌ویتامین + زینک",
+      formsBadgeFa = "مولتی‌ویتامین و زینک (پدیابست، آدزیر، سانستول، میم، زینک سولفات)",
       timingHeadlineFa = "صبح پس از صبحانه یا ظهر همراه ناهار (پرهیز از مصرف شبانه)",
       timingDetailsFa =
         "قطره و شربت‌های مولتی‌ویتامین به دلیل وجود ویتامین‌های محلول در چربی (A، D، E) همراه غذا بهتر جذب می‌شوند و به علت ویتامین‌های گروه B بهتر است صبح یا ظهر داده شوند تا خواب شب کودک سبک نشود. مکمل زینک با آهن و کلسیم ۱ تا ۲ ساعت فاصله داشته باشد.",
@@ -180,59 +308,120 @@ object PediatricSupplementCatalog {
         listOf(
           PediatricPharmacyProductVariant(
             id = "var_multi_pediabest_drops",
-            nameFa = "قطره مولتی‌ویتامین پدیابست (Pediabest) و قطره‌های نوزادی",
-            dosageFormFa = "قطره",
+            nameFa = "قطره مولتی‌ویتامین پدیابست (PediaBest Multivitamin)",
+            brandMakerFa = "پدیابست • داروخانه‌ای ایران",
+            dosageFormFa = "قطره خوراکی",
             ageRangeFa = "۱۵ روزگی تا ۲ سال",
+            photoResId = R.drawable.img_supp_zinc_multi,
+            servingUnitFa = "در هر ۱ میلی‌لیتر",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("ویتامین A و ویتامین D3", "۱۵۰۰ IU A + ۴۰۰ IU D3", "تأمین کامل نیاز پایه روزانه نوزاد"),
+                PediatricIngredientRow("ویتامین C", "۳۵ میلی‌گرم", "حمایت از ایمنی و کمک به جذب آهن"),
+                PediatricIngredientRow("ویتامین E و گروه B (B1, B2, B3, B6)", "مقادیر استاندارد شیرخوار", "کمک به رشد و متابولیسم انرژی"),
+              ),
+            highlightsFa = listOf("جایگزین کامل قطره A+D", "فاقد الکل و پارابن", "مصرف صبح یا ظهر"),
             howToUseFa =
-              "پیش از مصرف بطری را به‌آرامی تکان دهید؛ دوز مرجع رایج بروشور معمولاً ۱ میلی‌لیتر در روز با سرنگ یا قطره‌چکان مدرج خود جعبه (در صورت مصرف، قطره A+D جداگانه تکرار نشود).",
+              "پیش از مصرف بطری را به‌آرامی تکان دهید؛ دوز مرجع رایج بروشور معمولاً ۱ میلی‌لیتر در روز با قطره‌چکان مدرج خود جعبه.",
             timingFa = "صبح یا ظهر همراه یا بلافاصله پس از شیر یا غذا؛ از مصرف در عصر و شب پرهیز شود.",
-            storageOrSafetyNoteFa =
-              "در جای خشک و خنک نگهداری شود؛ پیش از شروع هم‌زمان با شیرخشک غنی‌شده با داروساز مشورت کنید.",
-            searchAliases = "پدیابست Pediabest قطره مولتی ویتامین بیبی جوس نوزاد",
+            storageOrSafetyNoteFa = "در جای خشک و خنک و دور از نور نگهداری شود.",
+            overlapWarningFa = "هشدار هم‌پوشانی: دارای ۱۵۰۰ IU ویتامین A و ۴۰۰ IU ویتامین D3 است؛ هم‌زمان با قطره A+D داده نشود.",
+            searchAliases = "پدیابست Pediabest قطره مولتی ویتامین نوزاد",
           ),
           PediatricPharmacyProductVariant(
             id = "var_multi_adzir",
-            nameFa = "قطره آدزیر (Adzir — ویتامین A+D همراه آهن و زینک)",
-            dosageFormFa = "قطره",
+            nameFa = "قطره آدزیر (Adzir — ویتان)",
+            brandMakerFa = "ویتان • داروخانه‌ای ایران",
+            dosageFormFa = "قطره ترکیبی A+D + آهن + زینک",
             ageRangeFa = "۶ تا ۲۴ ماه",
+            photoResId = R.drawable.img_supp_zinc_multi,
+            servingUnitFa = "در هر ۱ میلی‌لیتر",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال (فریک آمونیوم سیترات)", "۱۵ میلی‌گرم", "تأمین کامل آهن روزانه ۶ تا ۲۴ ماه"),
+                PediatricIngredientRow("ویتامین A و ویتامین D3", "۱۵۰۰ IU A + ۴۰۰ IU D3", "تأمین کامل نیاز پایه A+D"),
+                PediatricIngredientRow("زینک المنتال (روی)", "۵ میلی‌گرم", "حمایت از ایمنی و رشد جسمی"),
+              ),
+            highlightsFa = listOf("۴ مکمل در ۱ قطره", "۱۵ mg آهن + ۵ mg زینک", "صرفه‌جویی در تعداد قطره"),
             howToUseFa =
-              "مقدار تعیین‌شده (معمولاً ۱ میلی‌لیتر روزانه طبق بروشور و تأیید پزشک) را با قطره‌چکان مدرج بدهید؛ چون حاوی آهن است پس از مصرف کمی آب بدهید و دندان‌ها را پاک کنید.",
-            timingFa = "صبح یا ظهر بلافاصله پس از وعده غذایی (معده پر) برای پیشگیری از ناراحتی معده.",
-            storageOrSafetyNoteFa =
-              "هشدار تداخل: به دلیل داشتن آهن و ویتامین A+D، هم‌زمان با قطره آهن یا A+D جداگانه بدون نظر پزشک داده نشود.",
-            searchAliases = "آدزیر Adzir ویتان قطره مولتی ویتامین آهن دار",
+              "مقدار تعیین‌شده (معمولاً ۱ میلی‌لیتر روزانه طبق بروشور و تأیید پزشک) را با قطره‌چکان مدرج در عقب زبان بدهید؛ پس از مصرف کمی آب بدهید و دندان‌ها را پاک کنید.",
+            timingFa = "صبح یا ظهر بلافاصله پس از وعده غذایی (معده پر) برای کاهش ناراحتی معده.",
+            storageOrSafetyNoteFa = "در جای خشک و خنک (زیر ۲۵ درجه) و کاملاً دور از دسترس کودک نگهداری شود.",
+            overlapWarningFa = "هشدار حیاتی: آدزیر هم A+D و هم ۱۵ mg آهن دارد؛ هم‌زمان با قطره A+D یا قطره آهن جداگانه بدون دستور پزشک ممنوع است.",
+            searchAliases = "آدزیر Adzir ویتان قطره مولتی ویتامین آهن دار زینک",
           ),
           PediatricPharmacyProductVariant(
             id = "var_multi_sanostol",
-            nameFa = "شربت مولتی‌ویتامین سانستول (Sanostol) و شربت پدیابست",
-            dosageFormFa = "شربت",
+            nameFa = "شربت مولتی‌ویتامین سانستول (Sanostol)",
+            brandMakerFa = "عرضه استاندارد داروخانه‌ای ایران",
+            dosageFormFa = "شربت خوراکی (ساده یا آهن‌دار)",
             ageRangeFa = "۱ تا ۶ سال به بالا",
+            photoResId = R.drawable.img_prod_multi_syrup,
+            servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("ویتامین A و ویتامین D3", "۱۲۰۰ IU A + ۱۰۰ IU D3", "نسخه پایه؛ میزان D3 کمتر از ۴۰۰ IU است"),
+                PediatricIngredientRow("ویتامین C و ویتامین E", "۵۰ mg C + ۲٫۵ mg E", "آنتی‌اکسیدان و تقویت ایمنی"),
+                PediatricIngredientRow("گروه B و دکسپانتنول", "B1/B2 ۱ mg + B6 ۰٫۵ mg + نیاسین ۵ mg", "حمایت از انرژی و اشتها در دوران رشد"),
+              ),
+            highlightsFa = listOf("طعم پرتقالی ملایم", "پیمانه مدرج استاندارد", "نسخه بدون قند هم موجود است"),
             howToUseFa =
               "بطری را پیش از هر نوبت تکان دهید و دقیقاً با پیمانه یا سرنگ مدرج (معمولاً ۵ میلی‌لیتر طبق سن و برچسب محصول، زیر نظر پزشک یا داروساز) اندازه بگیرید.",
-            timingFa = "صبح بعد از صبحانه (و در صورت دو نوبت روزانه، ظهر همراه ناهار)؛ عصر و شب توصیه نمی‌شود.",
-            storageOrSafetyNoteFa =
-              "پس از باز شدن در جای خنک یا یخچال طبق دستور روی جعبه نگهداری شود.",
-            searchAliases = "سانستول Sanostol مولتی سانستول شربت مولتی ویتامین پدیابست کیندر کیدزپلاس",
+            timingFa = "صبح بعد از صبحانه (و در صورت دو نوبت روزانه، ظهر همراه ناهار)؛ شب توصیه نمی‌شود.",
+            storageOrSafetyNoteFa = "پس از باز شدن در جای خنک یا یخچال طبق دستور روی جعبه نگهداری شود.",
+            overlapWarningFa = "نسخه «سانستول پلاس آهن» حاوی آهن نیز هست؛ قبل از مصرف هم‌زمان با شربت آهن برچسب را چک کنید.",
+            searchAliases = "سانستول Sanostol مولتی سانستول شربت مولتی ویتامین",
           ),
           PediatricPharmacyProductVariant(
             id = "var_multi_mim_zinc",
-            nameFa = "شربت میم اورنج (Mim Orange) و شربت زینک سولفات/پلاس",
-            dosageFormFa = "شربت",
+            nameFa = "شربت میم اورنج (Mim Orange — ویتابیوتیکس)",
+            brandMakerFa = "ویتابیوتیکس • داروخانه‌ای ایران",
+            dosageFormFa = "شربت مولتی‌ویتامین + آهن و زینک",
             ageRangeFa = "۱ تا ۱۲ سال",
+            photoResId = R.drawable.img_prod_multi_syrup,
+            servingUnitFa = "در هر ۵ میلی‌لیتر (نصف پیمانه ۱۰ میلی‌لیتری برچسب)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال", "۹ میلی‌گرم", "معادل ۱۸ mg در ۱۰ mL؛ توجه به واحد پیمانه!"),
+                PediatricIngredientRow("زینک (روی)", "۳٫۷۵ میلی‌گرم", "معادل ۷٫۵ mg در ۱۰ mL"),
+                PediatricIngredientRow("ویتامین‌های B1, B2, B6, B12", "B1 ۰٫۷۵ mg + B6 ۰٫۷۵ mg + B12 ۱٫۲۵ mcg", "حمایت از رشد و متابولیسم"),
+                PediatricIngredientRow("ید، مس و سلنیوم", "ید ۴۵ mcg + مس ۰٫۲۵ mg", "ریزمغذی‌های تکاملی"),
+              ),
+            highlightsFa = listOf("طعم پرتقال طبیعی", "حاوی آهن + زینک + ید", "دقت به پیمانه ۵ در برابر ۱۰ mL"),
             howToUseFa =
-              "بطری را خوب تکان دهید و با پیمانه استاندارد بدهید. شربت میم حاوی مولتی‌ویتامین، آهن و زینک است؛ شربت زینک ساده در اسهال حاد کودک (پروتکل WHO) با دوز سنی و نظر داروساز یا پزشک مصرف می‌شود.",
-            timingFa =
-              "شربت میم همراه یا بلافاصله پس از غذا (دور از چای و لبنیات زیاد)؛ شربت زینک با ۱ تا ۲ ساعت فاصله از قطره آهن و کلسیم.",
-            storageOrSafetyNoteFa =
-              "از ترکیب چند شربت تقویتی و قطره به‌صورت هم‌زمان پرهیز کنید تا دریافت بیش از حد ریزمغذی رخ ندهد.",
-            searchAliases = "میم Mim Orange زینک پلاس زینک سولفات شربت روی اشتهاآور مولتی ویتامین",
+              "بطری را خوب تکان دهید و دقیقاً طبق سن کودک با پیمانه مدرج بدهید (توجه: جدول روی جعبه اغلب بر مبنای ۱۰ میلی‌لیتر نوشته شده است).",
+            timingFa = "همراه یا بلافاصله پس از ناهار (با فاصله از چای و لبنیات زیاد).",
+            storageOrSafetyNoteFa = "در جای خشک و خنک (زیر ۲۵ درجه) نگهداری شود.",
+            overlapWarningFa = "هشدار هم‌پوشانی: میم اورنج هم آهن و هم زینک دارد؛ هم‌زمان با فروگلوبین یا شربت زینک مصرف نشود.",
+            searchAliases = "میم اورنج Mim Orange شربت ویتابیوتیکس آهن زینک",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_zinc_sulfate_syrup",
+            nameFa = "شربت زینک سولفات / زینک پلاس کودک (الحاوی / ایران‌دارو / دانا)",
+            brandMakerFa = "شرکت‌های دارویی ایران",
+            dosageFormFa = "شربت روی (زینک)",
+            ageRangeFa = "۶ ماه تا ۱۲ سال",
+            photoResId = R.drawable.img_prod_multi_syrup,
+            servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("زینک المنتال (سولفات یا گلوکونات روی)", "۵ میلی‌گرم", "دوز استاندارد کودکان؛ پروتکل WHO اسهال حاد فقط با نظر پزشک"),
+                PediatricIngredientRow("ویتامین‌های گروه B (در نسخه زینک پلاس)", "B-Complex + ویتامین C", "در نسخه ساده فقط زینک وجود دارد"),
+              ),
+            highlightsFa = listOf("۵ mg روی در ۵ mL", "کاربرد در اسهال حاد WHO", "فاصله از آهن و کلسیم"),
+            howToUseFa =
+              "تنها با سرنگ خوراکی یا پیمانه مدرج اندازه‌گیری شود. در اسهال حاد کودک (پروتکل WHO: ۱۰ تا ۲۰ mg/روز به مدت ۱۰–۱۴ روز) تنها طبق دستور پزشک یا داروساز مصرف شود.",
+            timingFa = "بعد از غذا برای کاهش تهوع؛ با ۱ تا ۲ ساعت فاصله از قطره/شربت آهن و لبنیات.",
+            storageOrSafetyNoteFa = "مصرف مزمن بیش از سقف سنی (۴ تا ۱۲ mg/روز) می‌تواند جذب مس را مختل کند.",
+            overlapWarningFa = "در مصرف هم‌زمان با آهن جذب هر دو کاهش می‌یابد؛ حداقل ۱ تا ۲ ساعت فاصله بگذارید.",
+            searchAliases = "زینک سولفات زینک پلاس شربت روی الحاوی ایران دارو دانا اسهال",
           ),
         ),
     )
 
   val PROBIOTICS_DROPS_AND_SACHETS =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "قطره و ساشه پروبیوتیک (پدی‌لاکت، بایوکید، پروکید)",
+      formsBadgeFa = "پروبیوتیک کودک (پدی‌لاکت، پروکید، بایوکید، کیدی‌لاکت)",
       timingHeadlineFa = "همراه یا پس از شیر/غذا در دمای ولرم یا خنک • ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک",
       timingDetailsFa =
         "پروبیوتیک‌ها باکتری‌های زنده مفید هستند؛ گرمای بالای ۳۷ تا ۴۰ درجه آن‌ها را غیرفعال می‌کند. بهترین زمان، همراه یا بلافاصله پس از شیر یا غذا در ساعت ثابت روز است و هنگام مصرف آنتی‌بیوتیک باید دست‌کم ۲ تا ۳ ساعت فاصله رعایت شود.",
@@ -240,62 +429,94 @@ object PediatricSupplementCatalog {
         listOf(
           PediatricPharmacyProductVariant(
             id = "var_prob_pedilact",
-            nameFa = "قطره پدی‌لاکت (PediLact) — زیست‌تخمیر",
-            dosageFormFa = "قطره",
+            nameFa = "قطره پروبیوتیک پدی‌لاکت (PediLact — زیست‌تخمیر)",
+            brandMakerFa = "زیست‌تخمیر • ایران",
+            dosageFormFa = "قطره سین‌بیوتیک یخچالی",
             ageRangeFa = "نوزادی تا ۲ سال",
+            photoResId = R.drawable.img_prod_probiotic_drop,
+            servingUnitFa = "در هر ۱ میلی‌لیتر (و دوز روزانه ۵ تا ۱۵ قطره)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("سویه‌های زنده (L. reuteri + L. rhamnosus + B. infantis)", "حداقل ۱۰⁹ CFU در ۱ mL", "۳ سویه اختصاصی گوارش و کولیک شیرخوار"),
+                PediatricIngredientRow("پری‌بیوتیک FOS (فروکتوالیگوساکارید)", "تغذیه باکتری‌های مفید", "تبدیل فرمول به سین‌بیوتیک با ماندگاری بالاتر"),
+              ),
+            highlightsFa = listOf("نگهداری در یخچال ۲–۸°C", "۳ سویه + پری‌بیوتیک FOS", "طعم ملایم پرتقال"),
             howToUseFa =
               "پیش از هر بار مصرف بطری را خوب تکان دهید تا سویه‌ها یکنواخت شوند. مقدار مرجع رایج بروشور ۵ تا ۱۵ قطره در روز (یا طبق تجویز پزشک) مستقیم در دهان یا در قاشق شیر/آب ولرم (هرگز داغ نباشد).",
-            timingFa =
-              "در ساعت ثابت روز (همراه یا بعد از شیردهی؛ در دوزهای بالاتر قابل تقسیم در روز)؛ حداقل ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک.",
+            timingFa = "در ساعت ثابت روز همراه یا بعد از شیردهی؛ حداقل ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک.",
             storageOrSafetyNoteFa =
               "نگهداری اصلی در یخچال (۲ تا ۸ درجه سانتی‌گراد)؛ ۱۰ دقیقه پیش از دادن از یخچال بیرون بگذارید؛ پس از باز شدن تا ۲ ماه قابل مصرف است.",
-            searchAliases = "پدی لاکت پدی‌لاکت پد لاکت پدلاکت PediLact زیست تخمیر کولیک نوزاد",
-          ),
-          PediatricPharmacyProductVariant(
-            id = "var_prob_biokid",
-            nameFa = "ساشه پروبیوتیک بایوکید (BioKid)",
-            dosageFormFa = "ساشه (پودر)",
-            ageRangeFa = "کودکان ۲ سال+ (یا طبق نظر پزشک)",
-            howToUseFa =
-              "بایوکید مکمل پروبیوتیک حاوی بیفیدوباکتریوم لاکتیس است (مولتی‌ویتامین نیست). محتوای ۱ ساشه (یا ۱ تا ۲ ساشه طبق بروشور و نظر پزشک) را در آب، شیر یا آبمیوه خنک یا ولرم حل کرده و بلافاصله به کودک بدهید.",
-            timingFa =
-              "حین یا بلافاصله پس از وعده غذایی برای حفاظت بهتر از باکتری‌ها در برابر اسید معده؛ حداقل ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک.",
-            storageOrSafetyNoteFa =
-              "هرگز در مایع یا غذای داغ حل نکنید؛ در جای خشک و خنک (زیر ۲۵ درجه) و دور از رطوبت نگهداری شود.",
-            searchAliases = "بایوکید بایو کید BioKid بیوکید ساشه پروبیوتیک اسهال نفخ",
+            overlapWarningFa = "گرمای شیر داغ و هم‌زمانی با آنتی‌بیوتیک خوراکی باکتری‌های زنده را غیرفعال می‌کند.",
+            searchAliases = "پدی لاکت پدی‌لاکت پد لاکت PediLact زیست تخمیر کولیک نوزاد",
           ),
           PediatricPharmacyProductVariant(
             id = "var_prob_prokid_drop",
-            nameFa = "قطره پروکید (ProKid Drop)",
-            dosageFormFa = "قطره",
+            nameFa = "قطره پروبیوتیک پروکید (ProKid Drop)",
+            brandMakerFa = "گسترش میلاد فارمد • ایران",
+            dosageFormFa = "قطره روغنی بدون نیاز به یخچال",
             ageRangeFa = "از بدو تولد تا ۲ سال",
+            photoResId = R.drawable.img_prod_probiotic_drop,
+            servingUnitFa = "در هر دوز روزانه (۵ تا ۱۰ قطره)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("لاکتوباسیلوس روتری (Lactobacillus reuteri)", "حداقل ۱۰⁹ CFU", "سویه شناخته‌شده برای آرامش کولیک و گوارش نوزاد"),
+                PediatricIngredientRow("پایه روغن آفتابگردان / MCT", "پایدار در دمای اتاق", "حفاظت از باکتری زنده بدون نیاز به یخچال"),
+              ),
+            highlightsFa = listOf("بدون نیاز به یخچال (<25°C)", "مناسب سفر و حمل", "پایه روغنی تک‌سویه"),
             howToUseFa =
-              "شیشه قطره را پیش از مصرف کامل تکان دهید؛ مقدار مرجع رایج معمولاً ۵ قطره در روز (یا طبق دستور پزشک) مستقیم در دهان یا مخلوط در کمی شیر یا آب ولرم.",
-            timingFa =
-              "یک‌بار در روز در ساعت ثابت، همراه یا بلافاصله پس از شیر؛ حداقل ۲ ساعت فاصله از آنتی‌بیوتیک.",
+              "شیشه قطره را پیش از مصرف ۱۰ ثانیه کامل تکان دهید؛ مقدار مرجع رایج معمولاً ۵ قطره در روز (یا طبق دستور پزشک) مستقیم در دهان یا مخلوط در کمی شیر ولرم.",
+            timingFa = "یک‌بار در روز در ساعت ثابت، همراه یا بلافاصله پس از شیر؛ حداقل ۲ ساعت فاصله از آنتی‌بیوتیک.",
             storageOrSafetyNoteFa =
-              "دمای نگهداری روی جعبه همان سری ساخت (یخچالی یا زیر ۲۵ درجه) و مهلت پس از باز شدن را بررسی کنید.",
-            searchAliases = "پروکید پرو کید ProKid قطره پروکید کولیک دل پیچه نوزاد",
+              "در دمای اتاق زیر ۲۵ درجه و دور از نور مستقیم نگهداری شود؛ مهلت مصرف پس از باز شدن روی جعبه بررسی شود.",
+            searchAliases = "پروکید پرو کید ProKid گسترش میلاد فارمد قطره کولیک نوزاد",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_prob_biokid",
+            nameFa = "ساشه پروبیوتیک بایوکید (BioKid — تک‌ژن زیست)",
+            brandMakerFa = "تک‌ژن زیست • ایران",
+            dosageFormFa = "ساشه پودر خوراکی",
+            ageRangeFa = "کودکان ۲ سال+ (یا طبق نظر پزشک)",
+            photoResId = R.drawable.img_prod_probiotic_sachet,
+            servingUnitFa = "در هر ۱ ساشه (۱ گرم پودر)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("بیفیدوباکتریوم لاکتیس (Bifidobacterium lactis)", "حداقل ۱۰⁹ CFU", "حمایت از فلور روده در اسهال، نفخ و دوره آنتی‌بیوتیک"),
+                PediatricIngredientRow("فرمول فاقد گلوتن و لبنیات", "مناسب سلیاک و عدم تحمل لاکتوز", "پروبیوتیک خالص (مولتی‌ویتامین نیست)"),
+              ),
+            highlightsFa = listOf("فاقد گلوتن و لاکتوز", "دمای اتاق زیر ۲۵°C", "ساشه تک‌دوز بهداشتی"),
+            howToUseFa =
+              "بایوکید مکمل پروبیوتیک است (مولتی‌ویتامین نیست). محتوای ۱ ساشه (یا ۱ تا ۲ ساشه طبق بروشور و نظر پزشک) را در آب، شیر یا ماست خنک/ولرم حل کرده و بلافاصله به کودک بدهید.",
+            timingFa = "حین یا بلافاصله پس از وعده غذایی برای حفاظت در برابر اسید معده؛ ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک.",
+            storageOrSafetyNoteFa = "هرگز در مایع یا غذای داغ حل نکنید؛ در جای خشک و زیر ۲۵ درجه نگهداری شود.",
+            searchAliases = "بایوکید بایو کید BioKid تک ژن زیست ساشه پروبیوتیک اسهال نفخ",
           ),
           PediatricPharmacyProductVariant(
             id = "var_prob_prokid_kidilact_sachet",
-            nameFa = "ساشه پروکید (ProKid) و ساشه کیدی‌لاکت (KidiLact)",
-            dosageFormFa = "ساشه (پودر)",
-            ageRangeFa = "کودکان ۱ تا ۲ سال به بالا",
+            nameFa = "ساشه سین‌بیوتیک کیدی‌لاکت (KidiLact — زیست‌تخمیر)",
+            brandMakerFa = "زیست‌تخمیر • ایران",
+            dosageFormFa = "ساشه پودر چندسویه (سین‌بیوتیک)",
+            ageRangeFa = "کودکان ۲ تا ۱۰ سال",
+            photoResId = R.drawable.img_prod_probiotic_sachet,
+            servingUnitFa = "در هر ۱ ساشه (۱ گرم پودر)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("۱۰ سویه پروبیوتیک (لاکتوباسیلوس، بیفیدوباکتریوم و استرپتوکوکوس)", "حداقل ۱۰⁹ CFU", "پوشش گسترده اسهال حاد، یبوست و تقویت ایمنی گوارشی"),
+                PediatricIngredientRow("پری‌بیوتیک FOS (فروکتوالیگوساکارید)", "تأمین غذای باکتری‌های مفید", "افزایش کلونیزاسیون مفید در روده کودک"),
+              ),
+            highlightsFa = listOf("۱۰ سویه زنده + FOS", "فاقد گلوتن", "مناسب دوره پس از آنتی‌بیوتیک"),
             howToUseFa =
               "محتویات ۱ ساشه (یا ۱ تا ۲ ساشه طبق نظر پزشک) را در کمی آب، ماست، شیر یا غذای خنک/ولرم (زیر ۳۷ درجه) مخلوط کرده و فوراً میل شود.",
-            timingFa =
-              "همراه یا بلافاصله پس از وعده غذایی؛ در دوره آنتی‌بیوتیک حداقل ۲ ساعت فاصله زمانی رعایت شود.",
+            timingFa = "همراه یا بلافاصله پس از وعده غذایی؛ حداقل ۲ ساعت فاصله از آنتی‌بیوتیک.",
             storageOrSafetyNoteFa =
-              "در نوزادان نارس یا کودکان با نقص ایمنی، مصرف هرگونه پروبیوتیک تنها با تأیید مستقیم پزشک مجاز است.",
-            searchAliases = "کیدی لاکت کیدی‌لاکت KidiLact ساشه پروکید ProKid Sachet سین بیوتیک",
+              "در جای خشک و خنک (ترجیحاً در یخچال برای ماندگاری بیشتر)؛ در نوزادان نارس یا نقص ایمنی فقط با تأیید مستقیم پزشک.",
+            searchAliases = "کیدی لاکت کیدی‌لاکت KidiLact ساشه پروکید زیست تخمیر سین بیوتیک",
           ),
         ),
     )
 
   val OMEGA3_SYRUP =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "شربت امگا-۳ (DHA)",
+      formsBadgeFa = "شربت امگا-۳ / DHA کودک (پدیابست، ول‌کید، یوروویتال)",
       timingHeadlineFa = "همراه یا بلافاصله پس از وعده اصلی غذا (ناهار یا شام)",
       timingDetailsFa =
         "اسیدهای چرب امگا-۳ (EPA و DHA) در حضور چربی وعده اصلی غذا بهتر جذب می‌شوند و مصرف پس از ناهار یا شام از برگشت طعم ماهی جلوگیری می‌کند.",
@@ -303,15 +524,26 @@ object PediatricSupplementCatalog {
         listOf(
           PediatricPharmacyProductVariant(
             id = "var_omega3_syrup",
-            nameFa = "شربت امگا-۳ و DHA مخصوص کودکان",
-            dosageFormFa = "شربت",
+            nameFa = "شربت امگا-۳ و DHA کودک (پدیابست / یوروویتال / ول‌کید)",
+            brandMakerFa = "عرضه استاندارد داروخانه‌ای ایران",
+            dosageFormFa = "شربت خوراکی تصفیه‌شده",
             ageRangeFa = "۲ تا ۶ سال به بالا",
+            photoResId = R.drawable.img_supp_omega3,
+            servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه مرجع)",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("DHA (دوکوزاهگزانوئیک اسید)", "حدود ۱۰۰ تا ۱۵۰ میلی‌گرم", "اسید چرب کلیدی رشد مغز و شبکیه چشم"),
+                PediatricIngredientRow("EPA (ایکوزاپنتانوئیک اسید)", "حدود ۶۰ تا ۱۰۰ میلی‌گرم", "تعدیل التهاب و حمایت عروقی"),
+                PediatricIngredientRow("ویتامین E طبیعی (آنتی‌اکسیدان)", "۳ تا ۵ میلی‌گرم", "جلوگیری از اکسید شدن روغن ماهی"),
+              ),
+            highlightsFa = listOf("تصفیه‌شده (کم‌جیوه)", "طعم لیمو/پرتقال", "پس از باز شدن در یخچال"),
             howToUseFa =
               "پیش از مصرف بطری را به‌آرامی تکان دهید و مقدار درج‌شده روی برچسب متناسب با سن کودک را با سرنگ خوراکی یا پیمانه مدرج بدهید؛ هرگز کپسول بزرگسالان را به کودک ندهید.",
             timingFa = "یک‌بار در روز همراه یا بلافاصله پس از وعده اصلی غذا (ناهار یا شام).",
             storageOrSafetyNoteFa =
-              "پس از باز شدن در بطری، اغلب شربت‌های امگا-۳ برای حفظ تازگی و جلوگیری از اکسید شدن باید در یخچال نگهداری شوند.",
-            searchAliases = "امگا ۳ امگا۳ شربت امگا Omega3 DHA EPA روغن ماهی کودکان",
+              "پس از باز شدن در بطری، در یخچال نگهداری شود تا اکسید نشود و طعم ماهی نگیرد.",
+            overlapWarningFa = "در آلرژی به ماهی منع مصرف دارد؛ در صورت وجود ویتامین A+D در برخی برندها با مولتی‌ویتامین تداخل بررسی شود.",
+            searchAliases = "امگا ۳ امگا۳ شربت امگا Omega3 DHA EPA پدیابست یوروویتال ول کید روغن ماهی",
           ),
         ),
     )
@@ -323,12 +555,33 @@ object PediatricSupplementCatalog {
       "supp_zinc_multi", "rec_zinc_multi" -> MULTIVITAMIN_AND_ZINC
       "supp_probiotic", "rec_probiotic" -> PROBIOTICS_DROPS_AND_SACHETS
       "supp_omega3", "rec_omega3" -> OMEGA3_SYRUP
+      "hyg_diaper", "rec_zinc_cream" -> PediatricHygieneCatalogData.HYGIENE_DIAPER_BARRIER
+      "hyg_bath_skin", "rec_gentle_wash" -> PediatricHygieneCatalogData.HYGIENE_BATH_SHAMPOO
+      "hyg_oral_teeth", "rec_oral_care" -> PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH
+      "hyg_nose_eye_ear", "rec_nose_eye_ear" -> PediatricHygieneCatalogData.HYGIENE_NOSE_EYE_EAR
+      "hyg_hands_nails_bottles", "rec_hands_nails_bottles" -> PediatricHygieneCatalogData.HYGIENE_HANDS_BOTTLES
       else -> null
     }
+
+  fun allCompareCategories(): List<IranianCompareCategory> =
+    listOf(
+      IranianCompareCategory("cmp_iron", "قطره و شربت آهن", false, IRON_DROPS_AND_SYRUPS.variants),
+      IranianCompareCategory("cmp_multi", "مولتی‌ویتامین و زینک", false, MULTIVITAMIN_AND_ZINC.variants),
+      IranianCompareCategory("cmp_probiotic", "پروبیوتیک کودک", false, PROBIOTICS_DROPS_AND_SACHETS.variants),
+      IranianCompareCategory("cmp_vit_ad", "ویتامین A+D و D3", false, VITAMIN_AD_D3.variants),
+      IranianCompareCategory("cmp_diaper", "کرم سوختگی پا", true, PediatricHygieneCatalogData.HYGIENE_DIAPER_BARRIER.variants),
+      IranianCompareCategory("cmp_bath", "شامپو و شوینده کودک", true, PediatricHygieneCatalogData.HYGIENE_BATH_SHAMPOO.variants),
+      IranianCompareCategory("cmp_oral", "خمیردندان کودک", true, PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH.variants),
+      IranianCompareCategory("cmp_saline", "بینی و سالین ۰٫۹٪", true, PediatricHygieneCatalogData.HYGIENE_NOSE_EYE_EAR.variants),
+      IranianCompareCategory("cmp_bottle", "شیشه‌شوی و دست", true, PediatricHygieneCatalogData.HYGIENE_HANDS_BOTTLES.variants),
+    )
+
+  fun findCompareCategoryForVariant(variantId: String): IranianCompareCategory? =
+    allCompareCategories().firstOrNull { cat -> cat.variants.any { it.id == variantId } }
 }
 
 /**
- * Prominent dedicated card highlighting optimal timing ("زمان مصرف") inside supplement detail sheets.
+ * Prominent dedicated card highlighting optimal timing ("زمان مصرف") inside supplement/hygiene detail sheets.
  */
 @Composable
 fun PediatricSupplementTimingCard(
@@ -359,7 +612,7 @@ fun PediatricSupplementTimingCard(
           modifier = Modifier.size(18.dp),
         )
         Text(
-          text = "زمان مصرف بهینه",
+          text = "زمان و روتین بهینه مصرف",
           style = MaterialTheme.typography.labelLarge,
           fontWeight = FontWeight.ExtraBold,
           color = ManoTheme.colors.cyan.accentInk,
@@ -381,9 +634,9 @@ fun PediatricSupplementTimingCard(
 }
 
 /**
- * Structured pharmacy reference cards listing common pediatric drops, syrups, and sachets
- * (e.g., PediLact, BioKid, ProKid, SiderAL, Liposofer, Feroglobin, Pediabest, Sanostol, Mim)
- * with explicit "نحوه مصرف" and "زمان مصرف" blocks.
+ * Structured pharmacy reference cards listing common Iranian pediatric supplements & hygiene products
+ * with offline studio 4:3 photography, per-dose Ingredient / Supplement Facts tables, safety badges,
+ * overlap warnings, and optional jump-to-comparator trigger.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -391,6 +644,7 @@ fun PediatricPharmacyProductVariantsCard(
   usageGuide: PediatricSupplementUsageGuide,
   accentColor: Color,
   testTagValue: String,
+  onCompareVariant: ((PediatricPharmacyProductVariant) -> Unit)? = null,
   modifier: Modifier = Modifier,
 ) {
   if (usageGuide.variants.isEmpty()) return
@@ -403,7 +657,7 @@ fun PediatricPharmacyProductVariantsCard(
   ) {
     Column(
       modifier = Modifier.padding(14.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -417,65 +671,200 @@ fun PediatricPharmacyProductVariantsCard(
         )
         Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
           Text(
-            text = "محصولات رایج داروخانه‌ای (${usageGuide.formsBadgeFa})",
+            text = "محصولات داروخانه‌ای ایران (${usageGuide.formsBadgeFa})",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.ExtraBold,
             color = accentColor,
           )
           Text(
-            text = "راهنمای آموزشی نحوه مصرف و زمان مصرف هر شکل دارویی",
+            text = "تصویر محصول، جدول میزان ترکیبات هر دوز، نحوه مصرف و نکات ایمنی",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
       }
 
-      usageGuide.variants.forEachIndexed { idx, variant ->
+      usageGuide.variants.forEach { variant ->
         Surface(
           color = MaterialTheme.colorScheme.surfaceContainerLow,
-          shape = RoundedCornerShape(13.dp),
+          shape = RoundedCornerShape(14.dp),
           border = BorderStroke(1.dp, manoBorderColor()),
           modifier = Modifier.fillMaxWidth().testTag("variant_card_${variant.id}"),
         ) {
           Column(
-            modifier = Modifier.padding(11.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
           ) {
-            Text(
-              text = variant.nameFa,
-              style = MaterialTheme.typography.titleSmall,
-              fontWeight = FontWeight.Bold,
-              color = MaterialTheme.colorScheme.onSurface,
-            )
-            FlowRow(
-              horizontalArrangement = Arrangement.spacedBy(6.dp),
-              verticalArrangement = Arrangement.spacedBy(4.dp),
+            // Product Header with 4:3 Studio Photo + Name & Maker
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+              verticalAlignment = Alignment.CenterVertically,
             ) {
               Surface(
-                color = accentColor.copy(alpha = 0.14f),
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, manoBorderColor()),
+                modifier =
+                  Modifier
+                    .width(84.dp)
+                    .aspectRatio(4f / 3f)
+                    .testTag("variant_photo_${variant.id}"),
               ) {
-                Text(
-                  text = variant.dosageFormFa,
-                  style = MaterialTheme.typography.labelSmall,
-                  fontWeight = FontWeight.Bold,
-                  color = accentColor,
-                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                Image(
+                  painter = painterResource(id = variant.photoResId),
+                  contentDescription = variant.nameFa,
+                  contentScale = ContentScale.Crop,
+                  modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
                 )
               }
-              Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                shape = RoundedCornerShape(8.dp),
+
+              Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
               ) {
                 Text(
-                  text = variant.ageRangeFa,
-                  style = MaterialTheme.typography.labelSmall,
-                  fontWeight = FontWeight.Medium,
-                  color = MaterialTheme.colorScheme.onSecondaryContainer,
-                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                  text = variant.nameFa,
+                  style = MaterialTheme.typography.titleSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.onSurface,
                 )
+                Text(
+                  text = variant.brandMakerFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FlowRow(
+                  horizontalArrangement = Arrangement.spacedBy(5.dp),
+                  verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  Surface(
+                    color = accentColor.copy(alpha = 0.14f),
+                    shape = RoundedCornerShape(8.dp),
+                  ) {
+                    Text(
+                      text = variant.dosageFormFa,
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.Bold,
+                      color = accentColor,
+                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                    )
+                  }
+                  Surface(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(8.dp),
+                  ) {
+                    Text(
+                      text = variant.ageRangeFa,
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.Medium,
+                      color = MaterialTheme.colorScheme.onSecondaryContainer,
+                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                    )
+                  }
+                }
               }
             }
+
+            // Key Safety / Feature Chips
+            if (variant.highlightsFa.isNotEmpty()) {
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+              ) {
+                variant.highlightsFa.forEach { badge ->
+                  Surface(
+                    color = ManoTheme.colors.sage.container,
+                    shape = RoundedCornerShape(8.dp),
+                    border = BorderStroke(0.8.dp, ManoTheme.colors.sage.border),
+                  ) {
+                    Text(
+                      text = badge,
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.SemiBold,
+                      color = ManoTheme.colors.sage.accentInk,
+                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                    )
+                  }
+                }
+              }
+            }
+
+            // Per-Dose Ingredients / Supplement Facts Table
+            if (variant.ingredients.isNotEmpty()) {
+              Surface(
+                color = manoCardSurface(),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, accentColor.copy(alpha = 0.25f)),
+                modifier = Modifier.fillMaxWidth().testTag("variant_ingredients_${variant.id}"),
+              ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                  Row(
+                    modifier =
+                      Modifier
+                        .fillMaxWidth()
+                        .background(accentColor.copy(alpha = 0.10f))
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  ) {
+                    Icon(
+                      imageVector = Icons.Rounded.Science,
+                      contentDescription = null,
+                      tint = accentColor,
+                      modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                      text = "جدول ترکیبات (${variant.servingUnitFa})",
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = accentColor,
+                    )
+                  }
+                  variant.ingredients.forEachIndexed { ingIdx, ing ->
+                    Column(
+                      modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
+                      verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                      Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                      ) {
+                        Text(
+                          text = ing.nameFa,
+                          style = MaterialTheme.typography.labelMedium,
+                          fontWeight = FontWeight.Bold,
+                          color = MaterialTheme.colorScheme.onSurface,
+                          modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Surface(
+                          color = ManoTheme.colors.cyan.container,
+                          shape = RoundedCornerShape(7.dp),
+                        ) {
+                          Text(
+                            text = ing.amountPerDoseFa,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = ManoTheme.colors.cyan.accentInk,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                          )
+                        }
+                      }
+                      Text(
+                        text = ing.roleOrNoteFa,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                      )
+                    }
+                    if (ingIdx < variant.ingredients.lastIndex) {
+                      HorizontalDivider(color = manoBorderColor().copy(alpha = 0.6f))
+                    }
+                  }
+                }
+              }
+            }
+
             HorizontalDivider(color = manoBorderColor().copy(alpha = 0.7f))
             Text(
               text = "نحوه مصرف: ${variant.howToUseFa}",
@@ -493,10 +882,59 @@ fun PediatricPharmacyProductVariantsCard(
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+
+            if (!variant.overlapWarningFa.isNullOrBlank()) {
+              Surface(
+                color = ManoTheme.colors.coral.container,
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, ManoTheme.colors.coral.border),
+                modifier = Modifier.fillMaxWidth(),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 9.dp, vertical = 7.dp),
+                  horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  verticalAlignment = Alignment.Top,
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.WarningAmber,
+                    contentDescription = null,
+                    tint = ManoTheme.colors.coral.accent,
+                    modifier = Modifier.size(15.dp),
+                  )
+                  Text(
+                    text = variant.overlapWarningFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = ManoTheme.colors.coral.accentInk,
+                  )
+                }
+              }
+            }
+
+            if (onCompareVariant != null && (PediatricSupplementCatalog.findCompareCategoryForVariant(variant.id)?.variants?.size ?: 0) >= 2) {
+              FilledTonalButton(
+                onClick = { onCompareVariant(variant) },
+                shape = RoundedCornerShape(12.dp),
+                colors =
+                  ButtonDefaults.filledTonalButtonColors(
+                    containerColor = accentColor.copy(alpha = 0.14f),
+                    contentColor = accentColor,
+                  ),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("variant_compare_btn_${variant.id}"),
+              ) {
+                Icon(Icons.Rounded.CompareArrows, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                  text = "مقایسه با سایر برندهای ایرانی این دسته",
+                  style = MaterialTheme.typography.labelMedium,
+                  fontWeight = FontWeight.Bold,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis,
+                )
+              }
+            }
           }
-        }
-        if (idx < usageGuide.variants.lastIndex) {
-          // Spacing handled by Column Arrangement.spacedBy(10.dp)
         }
       }
 
@@ -511,7 +949,7 @@ fun PediatricPharmacyProductVariantsCard(
           modifier = Modifier.size(15.dp),
         )
         Text(
-          text = "نام محصولات صرفاً جهت آموزش نحوه و زمان مصرف است؛ دوز دقیق هر کودک باید با بروشور محصول و نظر پزشک یا داروساز تطبیق داده شود.",
+          text = "نام و جدول ترکیبات صرفاً جهت آموزش و مقایسه علمی است؛ برچسب سری ساخت روی جعبه و نظر پزشک یا داروساز ملاک نهایی مصرف است.",
           style = MaterialTheme.typography.labelSmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
