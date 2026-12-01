@@ -15,7 +15,7 @@ test('category icon system has one distinct shared glyph for each catalog catego
   assert.equal(new Set(paths.map(p => p.join('|'))).size, ids.length);
   for (const glyph of paths) {
     assert.ok(glyph.length >= 1 && glyph.length <= 4);
-    for (const path of glyph) assert.match(path, /^M[0-9A-Za-z. ,\-]+$/);
+    for (const path of glyph) assert.match(path, /^M[0-9A-Za-z. ,-]+$/);
   }
   assert.match(readFileSync(new URL('../components/CatalogCategoryIcon.tsx', import.meta.url), 'utf8'), /category-icons\.json\?raw/);
   assert.match(readFileSync(new URL('../../app/src/main/java/com/example/ui/components/CatalogCategoryIcon.kt', import.meta.url), 'utf8'), /assets\.open\("category-icons\.json"\)/);
