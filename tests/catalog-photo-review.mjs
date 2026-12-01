@@ -87,6 +87,10 @@ try {
       const download = await downloadPromise;
       assert.equal(download.suggestedFilename(), 'mano-package-photo-review-draft.json');
       const report = JSON.parse(await readFile(await download.path(), 'utf8'));
+      const candidateRegistry = JSON.parse(await readFile('src/data/catalog-review/photo-candidates.json', 'utf8'));
+      const approvalManifest = JSON.parse(await readFile('src/data/catalog-review/photo-approvals.json', 'utf8'));
+      assert.equal(candidateRegistry.candidates.length, 97);
+      assert.deepEqual(approvalManifest.approved, [], 'A visual-review draft must not alter production photo approvals');
       assert.equal(report.status, 'visual_review_draft_only');
       assert.equal(report.approvedForProduction, false);
       assert.equal(report.reviewedCount, 1);
