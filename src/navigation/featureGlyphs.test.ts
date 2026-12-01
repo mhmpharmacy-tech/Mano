@@ -54,6 +54,8 @@ test('five supplement category glyphs share one production asset without replaci
   assert.deepEqual(Object.keys(spec.icons).sort(), ids.sort());
   assert.equal(new Set(Object.values(spec.icons).map(p => JSON.stringify(p))).size, 5);
   for (const paths of Object.values(spec.icons) as string[][]) {
+    assert.ok(paths.length >= 4 && paths.length <= 5);
+    assert.ok(paths[0].endsWith("Z") && paths[1].endsWith("Z"), "Both tonal fill layers must be closed silhouettes");
     for (const path of paths) assert.match(path, /^M[0-9A-Za-z. ,-]+$/);
   }
   const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');

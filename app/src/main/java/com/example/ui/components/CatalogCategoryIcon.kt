@@ -56,9 +56,10 @@ internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Mod
 internal fun ManoSupplementCategoryGlyph(spec: CatalogIconSpec, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
   Canvas(modifier = modifier) {
     scale(scaleX = size.width / spec.viewBox, scaleY = size.height / spec.viewBox, pivot = Offset.Zero) {
-      spec.paths.firstOrNull()?.let { drawPath(it, tint.copy(alpha = 0.17f)) }
-      spec.paths.forEach { path ->
-        drawPath(path, tint, style = Stroke(width = spec.strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
+      spec.paths.firstOrNull()?.let { drawPath(it, tint.copy(alpha = 0.14f)) }
+      spec.paths.getOrNull(1)?.let { drawPath(it, tint.copy(alpha = 0.27f)) }
+      (spec.paths.take(1) + spec.paths.drop(2)).forEach { path ->
+        drawPath(path, tint, style = Stroke(width = spec.strokeWidth * 0.77f, cap = StrokeCap.Round, join = StrokeJoin.Round))
       }
     }
   }
