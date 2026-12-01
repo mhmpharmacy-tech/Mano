@@ -176,10 +176,10 @@
     {
       "id": "hyg_hydroderm_diaper",
       "name": "کرم سوختگی پای هیدرودرم بیبی (Hydroderm Baby)",
-      "status": "source-required",
+      "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "candidateSource": "https://mer30daru.com/product/12807/hydroderm-baby-diaper-rash-cream/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. Candidate 75 mL listing; conflicting zinc oxide percentages require primary label review.",
       "approvedSha256": null
     },
     {
@@ -215,7 +215,7 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. Exact Firooz gel toothpaste SKU and fluoride strength not established; similar names from other brands are not substitutes.",
       "approvedSha256": null
     },
     {
@@ -251,7 +251,7 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. Search returned Firooz disinfectant, not the specified plant-based bottle detergent. Do not assign disinfectant packaging or instructions to this record.",
       "approvedSha256": null
     },
     {

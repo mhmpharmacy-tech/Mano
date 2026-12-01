@@ -93,3 +93,12 @@ test('product photo review covers each catalog variant and approved images match
     assert.doesNotMatch(source,/<img\s+src=\{variant.photoPath\}/);
   }
 });
+
+
+test('seven proposed product additions remain separate from clinical catalog until reviewed', async () => {
+  const pending=JSON.parse(await readFile(new URL('../docs/product-candidates.json',import.meta.url),'utf8'));
+  assert.equal(pending.length,7);
+  assert.equal(pending.find(r=>r.id==='candidate_folimax').category,'folic-acid');
+  assert.equal(pending.find(r=>r.id==='candidate_multi_avifer').category,'multivitamin-iron-zinc');
+  assert.ok(pending.every(r=>r.publicCatalogEnabled===false && r.status==='clinical-review-required'));
+});
