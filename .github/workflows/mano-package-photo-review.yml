@@ -5,6 +5,26 @@ on:
     branches: [main]
     paths:
       - 'scripts/photo-review/stage-candidate-packshots.py'
+      - '.github/workflows/mano-package-photo-review.yml'
+      - 'src/components/CatalogIntakeReview.tsx'
+      - 'src/components/ApprovedPackagePhoto.tsx'
+      - 'src/components/CatalogCategoryIcon.tsx'
+      - 'src/domain/catalogIntakeReview.ts'
+      - 'src/data/catalog-review/**'
+      - 'tests/catalog-photo-review.mjs'
+      - 'src/data/feature-glyphs/**'
+      - 'src/navigation/featureCatalog.ts'
+      - 'src/navigation/featureGlyphs.test.ts'
+      - 'src/components/ManoFeatureGlyph.tsx'
+      - 'src/components/featureIcons.ts'
+      - 'src/components/AppShell.tsx'
+      - 'src/screens/HomeScreen.tsx'
+      - 'app/build.gradle.kts'
+      - 'app/src/main/java/com/example/ui/ManoApp.kt'
+      - 'app/src/main/java/com/example/ui/components/ManoFeatureGlyph.kt'
+      - 'app/src/main/java/com/example/ui/components/CatalogCategoryIcon.kt'
+      - 'app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt'
+      - 'app/src/test/java/com/example/ManoFoundationComponentsTest.kt'
 permissions:
   contents: read
   actions: read
