@@ -15,9 +15,9 @@ type Row = {
 };
 type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
-const button = 'min-h-11 rounded-xl border border-current px-3 text-sm font-bold';
-const section = 'space-y-3 rounded-2xl border border-[#E3DFD3] bg-white p-4 dark:border-[#2A4244] dark:bg-[#172728]';
-const inputStyle = 'block w-full rounded-lg border bg-transparent p-2';
+const button = 'min-h-11 rounded-xl border border-[#0F5C58] bg-[#E1F3F0] px-3.5 text-sm font-bold text-[#0F5C58] transition-colors hover:bg-[#BCE2DC]/60 dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]';
+const section = 'space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]';
+const inputStyle = 'mt-1 block w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-2.5 text-sm text-[#122B2A] focus:border-[#0F5C58] focus:outline-none dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]';
 const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
 const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' });
@@ -203,9 +203,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
 
   const family = user?.role === 'family';
   return <section className={'no-print ' + section} aria-label={titles[surface]} data-testid={'private-care-' + surface}>
-    <h2 className="font-bold">{titles[surface]}</h2>
-    <p className="text-sm" role="note">پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</p>
-    {notice && <p role="status">{notice}</p>}
+    <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{titles[surface]}</h2>
+    <p className="rounded-xl border border-[#EAD19E] bg-[#FBF1DC] px-3 py-2 text-xs font-semibold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]" role="note">پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</p>
+    {notice && <p role="status" className="rounded-xl border border-[#BCDCE9] bg-[#E1F1F7] px-3 py-2 text-xs font-bold text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
         <button type="button" className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
@@ -247,7 +247,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           {data.cases.map(c => <article className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
-            {c.recall ? <div role="alert" className="rounded-xl border border-red-600 p-3">
+            {c.recall ? <div role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
               <p>{c.recall.reason}</p>
               <time dateTime={c.recall.recalledAt}>{dateFormat.format(new Date(c.recall.recalledAt))}</time>

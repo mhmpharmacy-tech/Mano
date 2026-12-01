@@ -325,6 +325,7 @@ fun HomeScreen(
   onContinueCare: (PreviousCare) -> Unit = {},
   onNavigateTreatmentPlan: () -> Unit = {},
   treatmentPlanMedCount: Int = 0,
+  onNavigateFaq: () -> Unit = { onNavigateEcosystemPillar(ManoEcosystemPillar.DOCUMENTED_QA) },
   scrollToTopTrigger: Int = 0,
   hapticIntensity: ManoHapticIntensity = ManoHapticIntensity.MEDIUM,
   // Opt-in from ManoApp; legacy home remains available for regression tests.
@@ -336,6 +337,8 @@ fun HomeScreen(
       childProfile = childProfile,
       vaccineBadgeLabelFa = vaccineBadgeLabelFa,
       previousCare = previousCare,
+      timelineSnapshot = timelineSnapshot,
+      treatmentPlanMedCount = treatmentPlanMedCount,
       onContinueCare = onContinueCare,
       onOpenCareCards = onCareCards,
       onOpenChild = onNavigateMyChild,
@@ -350,6 +353,9 @@ fun HomeScreen(
       onSkin = onNavigateSkin,
       onNutrition = onNavigateNutrition,
       onFeverCalculator = onNavigateFeverCalculator,
+      onOpenFeverTimeline = onOpenFeverTimeline,
+      onTreatmentPlan = onNavigateTreatmentPlan,
+      onFaq = onNavigateFaq,
       onOpenGlobalSearch = onOpenGlobalSearch,
       scrollToTopTrigger = scrollToTopTrigger,
     )

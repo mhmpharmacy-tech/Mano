@@ -72,15 +72,15 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   return (
     <div
       data-testid="who-growth-chart-card"
-      className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728]"
+      className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)] dark:border-[#264148] dark:bg-[#122226]"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+          <h3 className="font-display-fa text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
             منحنی استاندارد سازمان جهانی بهداشت (WHO) — {metricId === 'weight_for_age' ? 'وزن برای سن' : 'قد برای سن'} (
             {sex === 'boy' ? 'پسر' : 'دختر'})
           </h3>
-          <p className="text-xs text-[#52675D] dark:text-[#B2C2BC]">
+          <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
             خطوط P3 تا P97 · ناحیه سبز: محدوده میانی P15–P85 · قضاوت رشد بر پایه روند چندنوبته است
           </p>
         </div>
@@ -103,14 +103,14 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
                   y1={y}
                   x2={width - padRight}
                   y2={y}
-                  className="stroke-[#E3DFD3] dark:stroke-[#2A4244]"
+                  className="stroke-[#E5E0D5] dark:stroke-[#264148]"
                   strokeDasharray="3 3"
                 />
                 <text
                   x={padLeft - 6}
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-[#52675D] text-[10px] tabular-nums dark:fill-[#B2C2BC]"
+                  className="fill-[#476260] text-[10px] tabular-nums dark:fill-[#A4BEB9]"
                 >
                   {val.toFixed(0)}
                 </text>
@@ -126,7 +126,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
                 y1={padTop}
                 x2={xForMonth(24)}
                 y2={height - padBottom}
-                className="stroke-[#A36B19]/70"
+                className="stroke-[#945B10]/70 dark:stroke-[#F0C674]/70"
                 strokeDasharray="4 4"
                 strokeWidth="1.5"
               />
@@ -134,7 +134,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
                 x={xForMonth(24)}
                 y={padTop + 12}
                 textAnchor="middle"
-                className="fill-[#8A530B] text-[9px] font-bold dark:fill-[#E0C997]"
+                className="fill-[#74450A] text-[9px] font-bold dark:fill-[#F0C674]"
               >
                 ۲۴ ماه (ایستاده)
               </text>
@@ -142,26 +142,26 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
           ) : null}
 
           {/* P15-P85 Shaded Band */}
-          <path d={areaP15P85} className="fill-[#426B59]/12 dark:fill-[#A7E1DF]/12" />
+          <path d={areaP15P85} className="fill-[#266B45]/14 dark:fill-[#7ED4A3]/14" />
 
           {/* Curves P3, P50, P97 */}
           <path
             d={buildPath(curves.p3)}
             fill="none"
-            className="stroke-[#B93838]/65 dark:stroke-[#F28B95]/70"
+            className="stroke-[#B84231]/65 dark:stroke-[#F49586]/70"
             strokeWidth="1.5"
             strokeDasharray="4 3"
           />
           <path
             d={buildPath(curves.p50)}
             fill="none"
-            className="stroke-[#426B59] dark:stroke-[#A7E1DF]"
+            className="stroke-[#266B45] dark:stroke-[#7ED4A3]"
             strokeWidth="2.2"
           />
           <path
             d={buildPath(curves.p97)}
             fill="none"
-            className="stroke-[#A36B19]/75 dark:stroke-[#E0C997]/80"
+            className="stroke-[#945B10]/75 dark:stroke-[#F0C674]/80"
             strokeWidth="1.5"
             strokeDasharray="4 3"
           />
@@ -173,7 +173,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
               x={xForMonth(m)}
               y={height - 10}
               textAnchor="middle"
-              className="fill-[#52675D] text-[10px] tabular-nums dark:fill-[#B2C2BC]"
+              className="fill-[#476260] text-[10px] tabular-nums dark:fill-[#A4BEB9]"
             >
               {m}m
             </text>
@@ -186,7 +186,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
               cx={xForMonth(pt.ageMonths)}
               cy={yForVal(pt.measuredValue)}
               r="4.5"
-              className="fill-[#52675D] stroke-white dark:fill-[#B2C2BC] dark:stroke-[#0F1B1C]"
+              className="fill-[#165E7D] stroke-white dark:fill-[#75C9EE] dark:stroke-[#0B1618]"
               strokeWidth="1.5"
             />
           ))}
@@ -197,14 +197,14 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
               <circle
                 cx={xForMonth(assessment.ageMonths)}
                 cy={yForVal(assessment.measuredValue)}
-                r="7"
-                className="fill-[#426B59]/25 dark:fill-[#A7E1DF]/25"
+                r="7.5"
+                className="fill-[#0F5C58]/25 dark:fill-[#66DFD1]/25"
               />
               <circle
                 cx={xForMonth(assessment.ageMonths)}
                 cy={yForVal(assessment.measuredValue)}
                 r="4.5"
-                className="fill-[#426B59] stroke-white dark:fill-[#A7E1DF] dark:stroke-[#0F1B1C]"
+                className="fill-[#0F5C58] stroke-white dark:fill-[#66DFD1] dark:stroke-[#0B1618]"
                 strokeWidth="2"
               />
             </g>
@@ -214,23 +214,23 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
 
       {assessment ? (
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl bg-[#EDF4EF] p-3 dark:bg-[#1F3436]">
-            <div className="text-xs text-[#52675D] dark:text-[#B2C2BC]">محدوده روی نمودار WHO</div>
-            <div className="mt-1 text-sm font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+          <div className="rounded-2xl border border-[#C4E0C7] bg-[#E7F3E8] p-3 dark:border-[#2B5C41] dark:bg-[#173224]">
+            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">محدوده روی نمودار WHO</div>
+            <div className="mt-1 text-sm font-extrabold text-[#266B45] dark:text-[#7ED4A3]">
               {assessment.bandLabelFa}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#EDF4EF] p-3 dark:bg-[#1F3436]">
-            <div className="text-xs text-[#52675D] dark:text-[#B2C2BC]">صدک تقریبی</div>
-            <div className="mt-1 tabular-nums text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+          <div className="rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 dark:border-[#264148] dark:bg-[#192F34]">
+            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">صدک تقریبی</div>
+            <div className="mt-1 tabular-nums text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
               {Math.abs(assessment.zScore) >= 3
                 ? 'خارج از محدوده میانی (|Z| ≥ ۳ — نیازمند بررسی پزشک)'
                 : `حدود صدک ${toPersianDigits(assessment.percentile.toFixed(0))}`}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#EDF4EF] p-3 dark:bg-[#1F3436]">
-            <div className="text-xs text-[#52675D] dark:text-[#B2C2BC]">میانه سن (P50)</div>
-            <div className="mt-1 tabular-nums text-sm font-bold text-[#243D35] dark:text-[#F8F7F2]">
+          <div className="rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 dark:border-[#264148] dark:bg-[#192F34]">
+            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">میانه سن (P50)</div>
+            <div className="mt-1 tabular-nums text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
               {toPersianDigits(assessment.p50.toFixed(1))} {assessment.metric.unitFa}
             </div>
           </div>

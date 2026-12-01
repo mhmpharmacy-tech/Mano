@@ -2,6 +2,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
+  font-family: "Readex Pro";
+  src: url("/fonts/readex_pro.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn.ttf") format("truetype");
   font-weight: 400;
@@ -67,76 +75,98 @@
 
 :root {
   color-scheme: light;
-  --mano-bg: #F8F7F2;
+  --mano-bg: #FBF9F4;
   --mano-surface: #FFFFFF;
-  --mano-surface-soft: #EDF4EF;
-  --mano-soft-sage: #DCE8DF;
-  --mano-intelligent-cyan: #DCEFF0;
-  --mano-soft-lavender: #E9E5F2;
-  --mano-sky-surface: #DCEAF4;
-  --mano-ink: #243D35;
-  --mano-muted: #52675D;
-  --mano-border: #E3DFD3;
-  --mano-primary: #426B59;
-  --mano-primary-hover: #335547;
+  --mano-surface-soft: #F1F7F5;
+  --mano-soft-sage: #E1F3F0;
+  --mano-intelligent-cyan: #E1F1F7;
+  --mano-soft-lavender: #EFEBF8;
+  --mano-sky-surface: #E1F1F7;
+  --mano-ink: #122B2A;
+  --mano-muted: #476260;
+  --mano-border: #E5E0D5;
+  --mano-primary: #0F5C58;
+  --mano-primary-hover: #0B4643;
   --mano-on-primary: #FFFFFF;
-  --mano-primary-soft: #DCE8DF;
-  --mano-gold: #A36B19;
-  --mano-gold-ink: #8A530B;
-  --mano-gold-soft: #FDF5E6;
-  --mano-gold-border: #EEDBBE;
-  --mano-danger: #B93838;
-  --mano-danger-hover: #9A2B2B;
-  --mano-danger-soft: #FDECEE;
-  --mano-danger-border: #EABAC0;
-  --mano-success: #287451;
-  --mano-success-soft: #EDF4EF;
-  --mano-success-border: #BEDAC9;
-  --mano-info: #356B96;
-  --mano-info-ink: #2A587D;
-  --mano-info-soft: #DCEAF4;
-  --mano-plum: #5E4E86;
-  --mano-plum-ink: #473A68;
+  --mano-primary-soft: #E1F3F0;
+  --mano-primary-border: #BCE2DC;
+  --mano-banner-bg: #FBF1DC;
+  --mano-banner-border: #EAD19E;
+  --mano-banner-ink: #6B410B;
+  --mano-hero-start: #0C3D42;
+  --mano-hero-mid: #135D5B;
+  --mano-hero-end: #1F4A68;
+  --mano-hero-glow: #4CC9B8;
+  --mano-hero-halo: #F2A679;
+  --mano-gold: #945B10;
+  --mano-gold-ink: #74450A;
+  --mano-gold-soft: #FBF1DC;
+  --mano-gold-border: #EAD19E;
+  --mano-danger: #B84231;
+  --mano-danger-hover: #993527;
+  --mano-danger-soft: #FCECE7;
+  --mano-danger-border: #F2C9BE;
+  --mano-success: #266B45;
+  --mano-success-soft: #E7F3E8;
+  --mano-success-border: #C4E0C7;
+  --mano-info: #165E7D;
+  --mano-info-ink: #124C66;
+  --mano-info-soft: #E1F1F7;
+  --mano-info-border: #BCDCE9;
+  --mano-plum: #5B458B;
+  --mano-plum-ink: #483572;
+  --mano-plum-border: #D5CBEA;
   --mano-radius-badge: 10px;
   --mano-radius-control: 14px;
   --mano-radius-card: 18px;
-  --mano-radius-hero: 20px;
+  --mano-radius-hero: 24px;
   --mano-radius-dock: 22px;
   --mano-touch-min: 48px;
 }
 
 .dark {
   color-scheme: dark;
-  --mano-bg: #0F1B1C;
-  --mano-surface: #172728;
-  --mano-surface-soft: #1F3436;
-  --mano-soft-sage: #1F3436;
-  --mano-intelligent-cyan: #1F3436;
-  --mano-soft-lavender: #2B2742;
-  --mano-sky-surface: #1A3142;
-  --mano-ink: #F8F7F2;
-  --mano-muted: #B2C2BC;
-  --mano-border: #2A4244;
-  --mano-primary: #A7E1DF;
-  --mano-primary-hover: #8FD5D3;
-  --mano-on-primary: #0F1B1C;
-  --mano-primary-soft: #1F3436;
-  --mano-gold: #E0C997;
-  --mano-gold-ink: #F4DFB8;
-  --mano-gold-soft: #332917;
-  --mano-gold-border: #5A4929;
-  --mano-danger: #F28B95;
-  --mano-danger-hover: #E27984;
-  --mano-danger-soft: #4A1D22;
-  --mano-danger-border: #72443B;
-  --mano-success: #84C4A8;
-  --mano-success-soft: #1C382B;
-  --mano-success-border: #366852;
-  --mano-info: #7CC6EE;
-  --mano-info-ink: #D8EEFA;
-  --mano-info-soft: #1A3142;
-  --mano-plum: #C9BEDE;
-  --mano-plum-ink: #ECE7F8;
+  --mano-bg: #0B1618;
+  --mano-surface: #122226;
+  --mano-surface-soft: #192F34;
+  --mano-soft-sage: #143232;
+  --mano-intelligent-cyan: #142E3D;
+  --mano-soft-lavender: #27213B;
+  --mano-sky-surface: #142E3D;
+  --mano-ink: #F6F4EE;
+  --mano-muted: #A4BEB9;
+  --mano-border: #264148;
+  --mano-primary: #66DFD1;
+  --mano-primary-hover: #4CC9B8;
+  --mano-on-primary: #0B1618;
+  --mano-primary-soft: #143232;
+  --mano-primary-border: #265553;
+  --mano-banner-bg: #332714;
+  --mano-banner-border: #5C4624;
+  --mano-banner-ink: #F8E3B8;
+  --mano-hero-start: #082529;
+  --mano-hero-mid: #0E3B3E;
+  --mano-hero-end: #15324A;
+  --mano-hero-glow: #4CC9B8;
+  --mano-hero-halo: #F2A679;
+  --mano-gold: #F0C674;
+  --mano-gold-ink: #F8E3B8;
+  --mano-gold-soft: #332714;
+  --mano-gold-border: #5C4624;
+  --mano-danger: #F49586;
+  --mano-danger-hover: #E87F6E;
+  --mano-danger-soft: #3A201E;
+  --mano-danger-border: #6B3934;
+  --mano-success: #7ED4A3;
+  --mano-success-soft: #173224;
+  --mano-success-border: #2B5C41;
+  --mano-info: #75C9EE;
+  --mano-info-ink: #D8F1FC;
+  --mano-info-soft: #142E3D;
+  --mano-info-border: #28536B;
+  --mano-plum: #C4B3F0;
+  --mano-plum-ink: #ECE6FA;
+  --mano-plum-border: #4B3F6E;
 }
 
 @layer base {
@@ -154,16 +184,25 @@
     min-height: 100vh;
     background-color: var(--mano-bg);
     background-image:
-      radial-gradient(ellipse 92% 42% at 52% 0%, rgba(220, 232, 223, 0.55) 0%, transparent 68%),
-      radial-gradient(ellipse 64% 36% at 12% 10%, rgba(220, 239, 240, 0.45) 0%, transparent 65%);
+      radial-gradient(ellipse 72% 44% at 14% 6%, rgba(225, 243, 240, 0.78) 0%, transparent 66%),
+      radial-gradient(ellipse 58% 36% at 88% 4%, rgba(251, 241, 220, 0.42) 0%, transparent 62%),
+      radial-gradient(ellipse 46% 28% at 52% 100%, rgba(239, 235, 248, 0.34) 0%, transparent 68%);
     color: var(--mano-ink);
     overflow-x: hidden;
   }
 
   .dark body {
     background-image:
-      radial-gradient(ellipse 90% 42% at 52% 0%, rgba(167, 225, 223, 0.08) 0%, transparent 68%),
-      radial-gradient(ellipse 62% 36% at 14% 12%, rgba(31, 52, 54, 0.45) 0%, transparent 65%);
+      radial-gradient(ellipse 76% 42% at 14% 8%, rgba(76, 201, 184, 0.09) 0%, transparent 66%),
+      radial-gradient(ellipse 62% 36% at 88% 6%, rgba(20, 50, 50, 0.54) 0%, transparent 64%),
+      radial-gradient(ellipse 48% 30% at 50% 100%, rgba(39, 33, 59, 0.36) 0%, transparent 68%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Readex Pro", "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
   }
 
   :focus-visible {
@@ -194,25 +233,31 @@
 }
 
 .font-display-fa {
-  font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  font-weight: 800;
+  font-family: "Readex Pro", "Vazirmatn", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
+/* Editorial Pediatric Sanctuary Hero Surface */
+.mano-hero-surface {
+  background: linear-gradient(125deg, var(--mano-hero-start) 0%, var(--mano-hero-mid) 54%, var(--mano-hero-end) 100%);
+}
+
 /* Official Pediatric Treatment Plan Paper Theme (Aligned with RxIvoryPaper / RxDarkSurface) */
 .rx-paper {
-  background-color: #F8F7F2;
-  color: #243D35;
-  border-color: #E3DFD3;
+  background-color: #FBF9F4;
+  color: #122B2A;
+  border-color: #E5E0D5;
 }
 
 .dark .rx-paper {
-  background-color: #172728;
-  color: #F8F7F2;
-  border-color: #2A4244;
+  background-color: #122226;
+  color: #F6F4EE;
+  border-color: #264148;
 }
 
 .rx-gold-rule {

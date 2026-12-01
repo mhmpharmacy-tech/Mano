@@ -51,20 +51,20 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
   return (
     <section
       data-testid="supplements-hygiene-recommended-card"
-      className="overflow-hidden rounded-[18px] border border-[#E3DFD3] bg-white dark:border-[#2A4244] dark:bg-[#172728]"
+      className="overflow-hidden rounded-[18px] border border-[#E5E0D5] bg-white dark:border-[#264148] dark:bg-[#122226]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E3DFD3] bg-[#DCE8DF]/70 px-5 py-4 dark:border-[#2A4244] dark:bg-[#1F3436]/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D5] bg-[#E1F3F0]/70 px-5 py-4 dark:border-[#264148] dark:bg-[#192F34]/80">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#426B59]/15 text-[#426B59] dark:bg-[#A7E1DF]/15 dark:text-[#A7E1DF]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#0F5C58]/15 text-[#0F5C58] dark:bg-[#66DFD1]/15 dark:text-[#66DFD1]">
             <Sparkles className="h-5 w-5" />
           </span>
           <div>
             <div className="flex items-center gap-1.5">
-              <h3 className="text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+              <h3 className="text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
                 آشنایی با دسته‌های مکمل و بهداشت کودک
               </h3>
             </div>
-            <p className="text-xs text-[#52675D] dark:text-[#B2C2BC]">
+            <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
               راهنمای آموزشی بدون معرفی برند تجاری؛ کاربرد، دوز مرجع، سقف ایمنی و تداخل‌ها
             </p>
           </div>
@@ -74,14 +74,14 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
           <button
             type="button"
             onClick={onOpenAllGuides}
-            className="min-h-[44px] rounded-[14px] px-3 text-xs font-bold text-[#426B59] hover:underline dark:text-[#A7E1DF]"
+            className="min-h-[44px] rounded-[14px] px-3 text-xs font-bold text-[#0F5C58] hover:underline dark:text-[#66DFD1]"
           >
             همه راهنماها
           </button>
         ) : null}
       </div>
 
-      <div className="divide-y divide-[#E3DFD3]/70 px-4 dark:divide-[#2A4244]/70">
+      <div className="divide-y divide-[#E5E0D5]/70 px-4 dark:divide-[#264148]/70">
         {RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.map((product) => (
           <button
             key={product.id}
@@ -89,30 +89,30 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
             onClick={() => setSelectedProduct(product)}
             data-testid={`supplement-product-${product.id}`}
             aria-haspopup="dialog"
-            className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[14px] px-2 py-3 text-right transition-colors hover:bg-[#EDF4EF] dark:hover:bg-[#1F3436]"
+            className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[14px] px-2 py-3 text-right transition-colors hover:bg-[#F1F7F5] dark:hover:bg-[#192F34]"
           >
             <div className="flex min-w-0 items-center gap-3">
               {product.photoPath ? (
                 <img
                   src={product.photoPath}
                   alt={product.titleFa}
-                  className="h-12 w-12 shrink-0 rounded-[12px] border border-[#E3DFD3] object-cover dark:border-[#2A4244]"
+                  className="h-12 w-12 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
                 />
               ) : (
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#EDF4EF] text-[#426B59] dark:bg-[#1F3436] dark:text-[#A7E1DF]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#F1F7F5] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
                   <ProductIcon kind={product.iconKind} />
                 </span>
               )}
               <div className="min-w-0">
-                <div className="break-words text-sm font-bold text-[#243D35] dark:text-[#F8F7F2]">
+                <div className="break-words text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                   {product.titleFa}
                 </div>
-                <div className="break-words text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">
+                <div className="break-words text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
                   {product.subtitleFa} · {product.ageHintFa}
                 </div>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#DCE8DF]/80 px-2.5 py-1 text-[11px] font-bold text-[#426B59] dark:bg-[#1F3436] dark:text-[#A7E1DF]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E1F3F0]/80 px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
               <span>اطلاعات بیشتر</span>
               <ChevronLeft className="h-3.5 w-3.5" />
             </span>
@@ -124,7 +124,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
         <button
           type="button"
           onClick={() => onAskPharmacist('supplement')}
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#426B59] px-4 text-sm font-bold text-white hover:bg-[#335547] dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
         >
           <Stethoscope className="h-4 w-4" />
           <span>نوشتن پرسش درباره مکمل و بهداشت</span>
@@ -140,15 +140,15 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
           fallbackFocusId="mano-main-content"
           onClose={() => setSelectedProduct(null)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1B1C]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-3.5 overflow-y-auto overscroll-contain rounded-[18px] border border-[#E3DFD3] bg-white p-5 outline-none dark:border-[#2A4244] dark:bg-[#172728] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/70 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-3.5 overflow-y-auto overscroll-contain rounded-[18px] border border-[#E5E0D5] bg-white p-5 outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
         >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1 break-words">
-                <div className="text-xs font-semibold text-[#426B59] dark:text-[#A7E1DF]">
+                <div className="text-xs font-semibold text-[#0F5C58] dark:text-[#66DFD1]">
                   {selectedProduct.categoryTagFa} · {selectedProduct.ageHintFa}
                 </div>
-                <h4 ref={productTitleRef} tabIndex={-1} className="mt-1 text-base font-extrabold text-[#243D35] outline-none dark:text-[#F8F7F2]">
+                <h4 ref={productTitleRef} tabIndex={-1} className="mt-1 text-base font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
                   {selectedProduct.titleFa}
                 </h4>
               </div>
@@ -156,7 +156,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 type="button"
                 onClick={() => setSelectedProduct(null)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[#52675D] hover:bg-[#EDF4EF] dark:hover:bg-[#1F3436]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[#476260] hover:bg-[#F1F7F5] dark:hover:bg-[#192F34]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -166,68 +166,68 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               <img
                 src={selectedProduct.photoPath}
                 alt={selectedProduct.titleFa}
-                className="h-32 w-full rounded-[16px] border border-[#E3DFD3] object-cover dark:border-[#2A4244]"
+                className="h-32 w-full rounded-[16px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
               />
             ) : null}
 
-            <p id="mano-supplement-product-description" className="text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">
+            <p id="mano-supplement-product-description" className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
               {selectedProduct.subtitleFa}
             </p>
 
             {/* کاربرد مکمل / مراقبتی */}
-            <div className="rounded-[14px] border border-[#E3DFD3] bg-[#EDF4EF] p-3.5 dark:border-[#2A4244] dark:bg-[#1F3436]">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+            <div className="rounded-[14px] border border-[#E5E0D5] bg-[#F1F7F5] p-3.5 dark:border-[#264148] dark:bg-[#192F34]">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
                 <Info className="h-4 w-4 shrink-0" />
                 <span>{selectedProduct.indicationTitleFa}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-6 text-[#243D35] dark:text-[#F8F7F2]">
+              <p className="mt-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
                 {selectedProduct.indicationFa}
               </p>
             </div>
 
             {/* دوز پیشنهادی */}
-            <div className="rounded-[14px] border border-[#B8D2E3] bg-[#DCEFF0]/65 p-3.5 dark:border-[#2A4244] dark:bg-[#1A3142]">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#2A587D] dark:text-[#7CC6EE]">
+            <div className="rounded-[14px] border border-[#BCDCE9] bg-[#E1F1F7]/65 p-3.5 dark:border-[#264148] dark:bg-[#142E3D]">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#124C66] dark:text-[#75C9EE]">
                 <Clock className="h-4 w-4 shrink-0" />
                 <span>{selectedProduct.recommendedDosageTitleFa}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-6 text-[#243D35] dark:text-[#D8EEFA]">
+              <p className="mt-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#D8F1FC]">
                 {selectedProduct.recommendedDosageFa}
               </p>
-              <p className="mt-1 text-[11px] font-semibold text-[#52675D] dark:text-[#B2C2BC]">
+              <p className="mt-1 text-[11px] font-semibold text-[#476260] dark:text-[#A4BEB9]">
                 زمان‌بندی: {selectedProduct.dosageTimingFa}
               </p>
             </div>
 
             {/* دوز ماکسیمم مجاز روزانه */}
-            <div className="rounded-[14px] border border-[#EEDBBE] bg-[#FDF5E6] p-3.5 dark:border-[#5A4929] dark:bg-[#332917]">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#8A530B] dark:text-[#E0C997]">
+            <div className="rounded-[14px] border border-[#EAD19E] bg-[#FBF1DC] p-3.5 dark:border-[#5C4624] dark:bg-[#332714]">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#74450A] dark:text-[#F0C674]">
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>{selectedProduct.maxDoseTitleFa}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-6 text-[#6A4008] dark:text-[#F4DFB8]">
+              <p className="mt-1.5 text-xs leading-6 text-[#6B410B] dark:text-[#F8E3B8]">
                 {selectedProduct.maxDoseFa}
               </p>
             </div>
 
             {/* تداخل رایج دارویی و غذایی */}
-            <div className="rounded-[14px] border border-[#EABAC0] bg-[#FDECEE] p-3.5 dark:border-[#72443B] dark:bg-[#4A1D22]">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#B93838] dark:text-[#F28B95]">
+            <div className="rounded-[14px] border border-[#F2C9BE] bg-[#FCECE7] p-3.5 dark:border-[#6B3934] dark:bg-[#3A201E]">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#B84231] dark:text-[#F49586]">
                 <ShieldAlert className="h-4 w-4 shrink-0" />
                 <span>{selectedProduct.commonInteractionsTitleFa}</span>
               </div>
-              <p className="mt-1.5 text-xs leading-6 text-[#6B1D1D] dark:text-[#FDECEE]">
+              <p className="mt-1.5 text-xs leading-6 text-[#8E2B1E] dark:text-[#FCECE7]">
                 {selectedProduct.commonInteractionsFa}
               </p>
             </div>
 
-            <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[#243D35] dark:text-[#F8F7F2]">
+            <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
               {selectedProduct.selectionTipsFa.map((tip, idx) => (
                 <li key={idx}>{tip}</li>
               ))}
             </ul>
 
-            <p className="text-[11px] text-[#52675D] dark:text-[#B2C2BC]">
+            <p className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">
               منبع علمی: {selectedProduct.sourceLabelFa}
             </p>
 
@@ -238,7 +238,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 setSelectedProduct(null);
                 onAskPharmacist(cat);
               }}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#426B59] px-4 text-sm font-bold text-white hover:bg-[#335547] dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
             >
               <span>پرسش درباره این محصول</span>
             </button>

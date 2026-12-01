@@ -76,34 +76,34 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
       initialFocusRef={titleRef}
       fallbackFocusId="mano-main-content"
       onClose={onClose}
-      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1B1C]/70 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[#E3DFD3] bg-white p-5 outline-none dark:border-[#2A4244] dark:bg-[#172728] sm:p-6"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/70 p-4 backdrop-blur-sm"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-xl outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
     >
       <form
         ref={formRef}
         onSubmit={handleSubmit}
         className="space-y-4"
       >
-        <div className="flex items-center justify-between gap-2 border-b border-[#E3DFD3] pb-3 dark:border-[#2A4244]">
-          <h3 ref={titleRef} tabIndex={-1} className="min-w-0 break-words text-base font-extrabold text-[#243D35] outline-none dark:text-[#F8F7F2]">
+        <div className="flex items-center justify-between gap-2 border-b border-[#E5E0D5] pb-3 dark:border-[#264148]">
+          <h3 ref={titleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
             {initialItem ? 'ویرایش داروی نسخه' : 'افزودن داروی جدید به برنامه درمانی'}
           </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="بستن"
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#52675D]"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <p id="mano-treatment-editor-description" className="text-xs leading-6 text-[#52675D] dark:text-[#B2C2BC]">
+        <p id="mano-treatment-editor-description" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
           فقط دستور مکتوب پزشک یا برچسب داروخانه را ثبت کنید. این فرم مقدار یا فاصله مصرف پیشنهاد نمی‌دهد و تأیید درمان نیست.
         </p>
 
         {errorFa ? (
-          <div role="alert" className="rounded-xl bg-[#FDECEE] p-3 text-xs font-bold text-[#B93838]">
+          <div role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs font-bold text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
             {errorFa}
           </div>
         ) : null}
@@ -117,7 +117,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
             value={nameWithStrengthFa}
             onChange={(e) => setNameWithStrengthFa(e.target.value)}
             placeholder="از روی برچسب دارو وارد کنید"
-            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
           />
         </div>
 
@@ -128,7 +128,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
               id="treatment-med-form"
               value={form}
               onChange={(e) => setForm(e.target.value as TreatmentDosageFormId)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
             >
               {TREATMENT_DOSAGE_FORMS.map((f) => (
                 <option key={f.id} value={f.id}>
@@ -149,9 +149,9 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
               value={dailyDoseSlots}
               onChange={(e) => setDailyDoseSlots(e.target.value)}
               aria-describedby="treatment-med-slots-help"
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm tabular-nums dark:border-[#2A4244] dark:bg-[#1F3436]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
             />
-            <p id="treatment-med-slots-help" className="mt-1 text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">
+            <p id="treatment-med-slots-help" className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
               فقط برای ثبت دستی؛ از این تعداد، فاصله زمانی مصرف محاسبه نمی‌شود.
             </p>
           </div>
@@ -166,7 +166,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
             value={doseAmountFa}
             onChange={(e) => setDoseAmountFa(e.target.value)}
             placeholder="مقدار و واحد را عیناً از دستور وارد کنید"
-            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+            className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
           />
         </div>
 
@@ -179,7 +179,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
               required
               value={scheduleLabelFa}
               onChange={(e) => setScheduleLabelFa(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
             />
           </div>
           <div>
@@ -189,7 +189,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
               type="text"
               value={foodRelationFa}
               onChange={(e) => setFoodRelationFa(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
             />
           </div>
         </div>
@@ -202,7 +202,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
             value={counselingNoteFa}
             onChange={(e) => setCounselingNoteFa(e.target.value)}
             placeholder="فقط نکته درج‌شده در نسخه یا برچسب دارو"
-            className="mt-1 w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] p-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+            className="mt-1 w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
           />
         </div>
 
@@ -211,7 +211,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
             type="checkbox"
             checked={isWarningHighlight}
             onChange={(e) => setIsWarningHighlight(e.target.checked)}
-            className="h-5 w-5 accent-[#A36B19]"
+            className="h-5 w-5 accent-[#945B10]"
           />
           <span>برجسته‌سازی با کادر هشدار ایمنی دارویی</span>
         </label>
@@ -219,14 +219,14 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
         <div className="flex gap-2 pt-2">
           <button
             type="submit"
-            className="flex-1 min-h-[44px] rounded-xl bg-[#426B59] text-sm font-bold text-white dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
+            className="flex-1 min-h-[44px] rounded-xl bg-[#0F5C58] text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
           >
             ذخیره در برنامه درمانی
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-xl border border-[#E3DFD3] px-4 text-sm font-semibold dark:border-[#2A4244]"
+            className="min-h-[44px] rounded-xl border border-[#E5E0D5] px-4 text-sm font-semibold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
           >
             انصراف
           </button>

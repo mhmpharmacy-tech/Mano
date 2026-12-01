@@ -184,7 +184,7 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       accentRole = TopicAccentRole.GOLD,
       recommendedDosageTitleFa = "دوز مرجع پیشنهادی (کشوری / AAP)",
       recommendedDosageFa = "نیاز روزانه رایج از ۱۵ روزگی تا ۲ سالگی: ۴۰۰ واحد بین‌المللی (IU) ویتامین D در روز (معمولاً ۲۵ قطره یا ۱ میلی‌لیتر بسته به غلظت روی بطری).",
-      dosageTimingFa = "یک‌بار در روز، در ساعت ثابت همراه وعده شیر یا غذا",
+      dosageTimingFa = "یک‌بار در روز، صبح یا ظهر همراه یا بلافاصله پس از وعده شیر یا غذا",
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "پیشگیری از راشیتیسم (نرمی استخوان)، کمک به جذب کلسیم، رشد استخوان و دندان و تقویت ایمنی شیرخوار و کودک.",
       maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
@@ -206,10 +206,10 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
     RecommendedChildCareProduct(
       id = "rec_iron_drops",
       group = ChildCareProductGroup.SUPPLEMENTS,
-      titleFa = "قطره آهن ملایم (پیشگیری از کم‌خونی)",
-      subtitleFa = "فرم‌های لیپوزومال/سوکروزومیال با کمترین لک دندانی و جذب بهتر",
-      categoryTagFa = "مکمل آهن",
-      ageHintFa = "۶ تا ۲۴ ماه",
+      titleFa = "قطره و شربت آهن کودک (سیدرال، لیپوزوفر، فروگلوبین)",
+      subtitleFa = "قطره و شربت • ۱–۲ ساعت فاصله از شیر، شربت پس از غذا",
+      categoryTagFa = "قطره و شربت آهن",
+      ageHintFa = "۶ ماه تا ۱۲ سال",
       ageFilters = setOf(ChildCareAgeFilter.MONTHS_6_24, ChildCareAgeFilter.YEARS_2_6),
       pharmacistCategoryId = "supplement",
       icon = Icons.Rounded.WaterDrop,
@@ -217,8 +217,8 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       photoResId = R.drawable.img_supp_iron,
       accentRole = TopicAccentRole.CORAL,
       recommendedDosageTitleFa = "دوز مرجع پیشنهادی (بر اساس وزن و غلظت)",
-      recommendedDosageFa = "دوز رایج پیشگیری در شیرخوار تمام‌مدت (۶ تا ۲۴ ماه): حدود ۱ میلی‌گرم آهن المنتال به ازای هر کیلوگرم وزن در روز (حداکثر حدود ۱۵ میلی‌گرم/روز). تعداد قطره بسته به غلظت برند متفاوت است.",
-      dosageTimingFa = "روزانه با ۱ تا ۲ ساعت فاصله از شیر و لبنیات",
+      recommendedDosageFa = "دوز رایج پیشگیری در شیرخوار تمام‌مدت (۶ تا ۲۴ ماه): حدود ۱ میلی‌گرم آهن المنتال به ازای هر کیلوگرم وزن در روز (حداکثر حدود ۱۵ میلی‌گرم/روز). تعداد قطره یا حجم شربت بسته به غلظت برند متفاوت است.",
+      dosageTimingFa = "قطره معمولی بین وعده‌ها (۱–۲ ساعت فاصله از شیر)؛ لیپوزومال در ساعت ثابت؛ شربت پس از ناهار یا شام",
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "پیشگیری و کمک به درمان کم‌خونی فقر آهن، حمایت از خون‌سازی، اکسیژن‌رسانی، انرژی و تکامل شناختی کودک.",
       maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
@@ -240,9 +240,9 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
     RecommendedChildCareProduct(
       id = "rec_zinc_multi",
       group = ChildCareProductGroup.SUPPLEMENTS,
-      titleFa = "مکمل زینک (روی) و مولتی‌ویتامین کودکان",
-      subtitleFa = "مصرف هدفمند در کمبود تغذیه‌ای یا اسهال حاد • پرهیز از تداخل",
-      categoryTagFa = "ریزمغذی‌ها",
+      titleFa = "قطره و شربت مولتی‌ویتامین و زینک (سانستول، پدیابست، میم)",
+      subtitleFa = "قطره و شربت • مصرف صبح یا ظهر همراه غذا (نه شب)",
+      categoryTagFa = "مولتی‌ویتامین و زینک",
       ageHintFa = "۶ ماه تا ۶ سال",
       ageFilters = setOf(ChildCareAgeFilter.MONTHS_6_24, ChildCareAgeFilter.YEARS_2_6),
       pharmacistCategoryId = "supplement",
@@ -251,8 +251,8 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       photoResId = R.drawable.img_supp_zinc_multi,
       accentRole = TopicAccentRole.TEAL,
       recommendedDosageTitleFa = "دوز مرجع پیشنهادی (WHO / AAP)",
-      recommendedDosageFa = "در دوره اسهال حاد با نظر پزشک یا داروساز: زیر ۶ ماه معمولاً ۱۰ میلی‌گرم و ۶ ماه تا ۵ سال ۲۰ میلی‌گرم زینک المنتال روزانه به مدت ۱۰ تا ۱۴ روز. مصرف روزمره مولتی‌ویتامین در کودک سالم ضروری نیست.",
-      dosageTimingFa = "با پیمانه مدرج استاندارد؛ پرهیز از هم‌پوشانی با سایر مکمل‌ها",
+      recommendedDosageFa = "در دوره اسهال حاد با نظر پزشک یا داروساز: زیر ۶ ماه معمولاً ۱۰ میلی‌گرم و ۶ ماه تا ۵ سال ۲۰ میلی‌گرم زینک المنتال روزانه به مدت ۱۰ تا ۱۴ روز. مقدار قطره یا شربت مولتی‌ویتامین طبق سن و بروشور برند تعیین می‌شود.",
+      dosageTimingFa = "صبح پس از صبحانه یا ظهر همراه ناهار (نه شب)؛ ۱–۲ ساعت فاصله بین زینک و آهن",
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "کاهش طول و شدت اسهال حاد کودک (پروتکل WHO)، جبران کمبود روی، کمک به ترمیم پوست و مخاط و حمایت از رشد و ایمنی.",
       maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
@@ -274,9 +274,9 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
     RecommendedChildCareProduct(
       id = "rec_probiotic",
       group = ChildCareProductGroup.SUPPLEMENTS,
-      titleFa = "قطره پروبیوتیک شیرخوار و کودک",
-      subtitleFa = "کمک به تعادل فلور روده و آرامش گوارش • نگهداری حساس به دما",
-      categoryTagFa = "گوارش کودک",
+      titleFa = "پروبیوتیک کودک (پدی‌لاکت، بایوکید، پروکید، کیدی‌لاکت)",
+      subtitleFa = "قطره و ساشه • دمای ولرم/خنک، ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک",
+      categoryTagFa = "قطره و ساشه پروبیوتیک",
       ageHintFa = "نوزادی تا ۶ سال",
       ageFilters = setOf(ChildCareAgeFilter.UNDER_6M, ChildCareAgeFilter.MONTHS_6_24, ChildCareAgeFilter.YEARS_2_6),
       pharmacistCategoryId = "supplement",
@@ -285,8 +285,8 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       photoResId = R.drawable.img_supp_probiotic,
       accentRole = TopicAccentRole.SKY,
       recommendedDosageTitleFa = "مقدار مصرف مرجع (وابسته به سویه و برند)",
-      recommendedDosageFa = "بسته به سویه باکتریایی روی بروشور محصول: در بسیاری از قطره‌های استاندارد شیرخواران ۵ قطره (حدود ۱۰۰ میلیون تا ۱ میلیارد CFU) یک‌بار در روز توصیه می‌شود.",
-      dosageTimingFa = "یک‌بار در روز در دمای ولرم یا خنک؛ حداقل ۲ ساعت فاصله از آنتی‌بیوتیک",
+      recommendedDosageFa = "بسته به سویه و شکل دارویی روی بروشور: قطره‌ها (مانند پدی‌لاکت یا پروکید) معمولاً ۵ تا ۱۵ قطره و ساشه‌ها (مانند بایوکید، پروکید یا کیدی‌لاکت) ۱ تا ۲ ساشه در روز طبق نظر پزشک.",
+      dosageTimingFa = "همراه یا پس از شیر/غذای ولرم یا خنک؛ حداقل ۲ تا ۳ ساعت فاصله از آنتی‌بیوتیک",
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "کمک به حفظ تعادل فلور مفید روده، کاهش اسهال ویروسی یا اسهال ناشی از آنتی‌بیوتیک و کمک به آرامش گوارش شیرخوار با مشورت پزشک یا داروساز.",
       maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
@@ -308,9 +308,9 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
     RecommendedChildCareProduct(
       id = "rec_omega3",
       group = ChildCareProductGroup.SUPPLEMENTS,
-      titleFa = "امگا-۳ (DHA) و اسیدهای چرب ضروری",
-      subtitleFa = "حمایت از رشد مغز و بینایی در کودکانی که ماهی کم می‌خورند",
-      categoryTagFa = "رشد و بینایی",
+      titleFa = "شربت امگا-۳ (DHA) و اسیدهای چرب ضروری",
+      subtitleFa = "حمایت از رشد مغز و بینایی • مصرف همراه ناهار یا شام",
+      categoryTagFa = "شربت امگا-۳",
       ageHintFa = "۲ تا ۶ سال",
       ageFilters = setOf(ChildCareAgeFilter.YEARS_2_6),
       pharmacistCategoryId = "supplement",
@@ -320,7 +320,7 @@ val RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS: List<RecommendedChildCareProduct> 
       accentRole = TopicAccentRole.PLUM,
       recommendedDosageTitleFa = "مقدار مرجع پیشنهادی (AAP Nutrition)",
       recommendedDosageFa = "در کودکان ۲ تا ۶ سال که ماهی کم مصرف می‌کنند: حدود ۱۰۰ تا ۲۵۰ میلی‌گرم ترکیبی EPA+DHA در روز طبق برچسب فرآورده مخصوص کودک و تأیید داروساز.",
-      dosageTimingFa = "همراه وعده اصلی غذا برای جذب بهتر و کاهش طعم ماهی",
+      dosageTimingFa = "همراه یا بلافاصله پس از وعده اصلی غذا (ناهار یا شام)",
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "تأمین اسیدهای چرب ضروری DHA و EPA برای حمایت از رشد مغز، تمرکز و تکامل بینایی در کودکانی که مصرف ماهی پایینی دارند.",
       maxDoseTitleFa = "دوز ماکسیمم مجاز روزانه (سقف ایمنی)",
@@ -588,11 +588,12 @@ fun SupplementsHygieneRecommendedCard(
           if (normQuery.isBlank()) {
             true
           } else {
+            val catalogText = PediatricSupplementCatalog.forGuideId(product.id)?.buildSearchableText().orEmpty()
             val haystack =
               PersianNormalizer.normalize(
                 "${product.titleFa} ${product.subtitleFa} ${product.categoryTagFa} ${product.ageHintFa} " +
                   "${product.indicationFa} ${product.maxDoseFa} ${product.commonInteractionsFa} " +
-                  "${product.howToUsePointsFa.joinToString(" ")} ${product.cautionPointsFa.joinToString(" ")}",
+                  "${product.howToUsePointsFa.joinToString(" ")} ${product.cautionPointsFa.joinToString(" ")} $catalogText",
               )
             haystack.contains(normQuery)
           }
@@ -656,7 +657,7 @@ fun SupplementsHygieneRecommendedCard(
             )
           }
           Text(
-            text = "کاربرد، سقف مجاز روزانه، تداخل رایج و روش مصرف ایمن",
+            text = "نحوه مصرف، زمان مصرف، سقف مجاز و تداخل قطره و شربت‌های کودک",
             style = MaterialTheme.typography.labelSmall,
             color = palette.muted,
             maxLines = 1,
@@ -815,7 +816,7 @@ fun SupplementsHygieneRecommendedCard(
           onValueChange = { searchQuery = it },
           placeholder = {
             Text(
-              text = "جست‌وجو: ویتامین D، آهن، زینک، پروبیوتیک، مسواک...",
+              text = "جست‌وجو: پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین...",
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
             )
@@ -1139,6 +1140,55 @@ fun SupplementsHygieneRecommendedCard(
             .testTag("recommended_product_sheet"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(11.dp),
+        ) {
+          SupplementsHygieneDuoIcon(
+            art = product.duoArt,
+            size = 52.dp,
+            contentDescription = product.titleFa,
+          )
+          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+              text = product.titleFa,
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.ExtraBold,
+              color = palette.ink,
+            )
+            Row(
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Surface(color = palette.sageChip, shape = RoundedCornerShape(8.dp)) {
+                Text(
+                  text = product.categoryTagFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = palette.forest,
+                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                )
+              }
+              Surface(color = ageBg, shape = RoundedCornerShape(8.dp)) {
+                Text(
+                  text = product.ageHintFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = ageInk,
+                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                )
+              }
+            }
+          }
+          IconButton(
+            onClick = { selectedProduct = null },
+            modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_sheet_close_btn"),
+          ) {
+            Icon(Icons.Rounded.Close, contentDescription = "بستن", tint = palette.muted)
+          }
+        }
+
         Column(
           modifier =
             Modifier
@@ -1147,54 +1197,6 @@ fun SupplementsHygieneRecommendedCard(
               .verticalScroll(rememberScrollState()),
           verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(11.dp),
-          ) {
-            SupplementsHygieneDuoIcon(
-              art = product.duoArt,
-              size = 52.dp,
-              contentDescription = product.titleFa,
-            )
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-              Text(
-                text = product.titleFa,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.ExtraBold,
-                color = palette.ink,
-              )
-              Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-              ) {
-                Surface(color = palette.sageChip, shape = RoundedCornerShape(8.dp)) {
-                  Text(
-                    text = product.categoryTagFa,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = palette.forest,
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                  )
-                }
-                Surface(color = ageBg, shape = RoundedCornerShape(8.dp)) {
-                  Text(
-                    text = product.ageHintFa,
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = ageInk,
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
-                  )
-                }
-              }
-            }
-            IconButton(
-              onClick = { selectedProduct = null },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_sheet_close_btn"),
-            ) {
-              Icon(Icons.Rounded.Close, contentDescription = "بستن", tint = palette.muted)
-            }
-          }
 
           if (product.photoResId != null) {
             Surface(
@@ -1203,7 +1205,7 @@ fun SupplementsHygieneRecommendedCard(
               modifier =
                 Modifier
                   .fillMaxWidth()
-                  .height(164.dp)
+                  .height(176.dp)
                   .testTag("recommended_sheet_photo_${product.id}"),
             ) {
               Image(
@@ -1221,6 +1223,21 @@ fun SupplementsHygieneRecommendedCard(
             fontWeight = FontWeight.SemiBold,
             color = palette.ink,
           )
+
+          val usageGuide = remember(product.id) { PediatricSupplementCatalog.forGuideId(product.id) }
+          if (usageGuide != null) {
+            PediatricSupplementTimingCard(
+              timingHeadlineFa = usageGuide.timingHeadlineFa,
+              timingDetailsFa = usageGuide.timingDetailsFa,
+              accentColor = accentColor,
+              testTagValue = "recommended_sheet_timing_card",
+            )
+            PediatricPharmacyProductVariantsCard(
+              usageGuide = usageGuide,
+              accentColor = accentColor,
+              testTagValue = "recommended_sheet_variants_card",
+            )
+          }
 
           // Primary Clinical Use / Indication Card
           Surface(
@@ -1433,7 +1450,7 @@ fun SupplementsHygieneRecommendedCard(
                 modifier = Modifier.size(18.dp),
               )
               Text(
-                text = "برند تجاری یا دوز اختصاصی در این کارت تعیین نمی‌شود؛ پیش از شروع یا ترکیب مکمل‌ها با داروساز مشورت کنید.",
+                text = "نام محصولات صرفاً جهت آموزش نحوه و زمان مصرف است؛ دوز اختصاصی هر کودک باید با نظر پزشک یا داروساز تعیین شود.",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.muted,
               )

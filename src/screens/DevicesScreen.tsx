@@ -15,19 +15,22 @@ export const DevicesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="devices-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCDCE9]/80 bg-gradient-to-l from-[#E1F1F7] via-[#FBF9F4] to-white p-4 shadow-xs dark:border-[#28536B]/80 dark:from-[#142E3D]/70 dark:via-[#122226] dark:to-[#122226]">
         <div>
-          <h1 className="text-xl font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#E1F1F7] px-2.5 py-0.5 text-[11px] font-bold text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
+            آزمایشگاه تجهیزات خانگی
+          </span>
+          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
             تجهیزات پایش و مراقبت خانگی کودک
           </h1>
-          <p className="mt-1 text-xs text-[#52675D] dark:text-[#B2C2BC]">
+          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
             اصول علمی استفاده از دماسنج دیجیتال، سرنگ خوراکی، اسپیسر، نبولایزر، بخور سرد و ترازوی رشد
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#165E7D] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -35,25 +38,25 @@ export const DevicesScreen: React.FC = () => {
       </div>
 
       {/* Intro Banner */}
-      <section className="grid grid-cols-1 items-center gap-5 rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728] md:grid-cols-3">
-        <div className="md:col-span-2 space-y-2.5">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+      <section className="grid grid-cols-1 items-center gap-5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226] md:grid-cols-3">
+        <div className="space-y-2.5 md:col-span-2">
+          <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
             <Cpu className="h-5 w-5" />
             <span>انتخاب وسیله درست، نیمی از ایمنی درمان خانگی است</span>
           </h2>
-          <p className="text-xs leading-6 text-[#52675D] dark:text-[#B2C2BC]">
+          <p className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
             خطای قاشق آشپزخانه در دوز شربت، اشتباه گرفتن کاربرد دستگاه بخور سرد با نبولایزر دارویی یا استفاده از دماسنج نامناسب سن، از رایج‌ترین خطاهای خانگی هستند. راهنمای هر تجهیز را در ادامه ببینید و در آزمایشگاه تعاملی تمرین کنید.
           </p>
         </div>
         <img
           src="/assets/images/img_devices_kit.jpg"
           alt="تجهیزات خانگی مراقبت از کودک"
-          className="h-40 w-full rounded-2xl border border-[#E3DFD3] object-cover dark:border-[#2A4244]"
+          className="h-40 w-full rounded-2xl border border-[#BCDCE9] object-cover dark:border-[#28536B]"
         />
       </section>
 
       {/* Device Guides Selector & Active Card */}
-      <section className="space-y-4 rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728]">
+      <section className="space-y-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="انتخاب وسیله مراقبتی">
           {DEVICE_GUIDES.map((guide, idx) => (
             <button
@@ -64,8 +67,8 @@ export const DevicesScreen: React.FC = () => {
               onClick={() => setSelectedId(guide.id)}
               className={`min-h-[42px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
                 guide.id === activeGuide.id
-                  ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-                  : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#B2C2BC]'
+                  ? 'border-[#165E7D] bg-[#E1F1F7] text-[#124C66] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+                  : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] hover:border-[#BCDCE9] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
               }`}
             >
               {toPersianDigits(idx + 1)}. {guide.titleFa}
@@ -73,19 +76,21 @@ export const DevicesScreen: React.FC = () => {
           ))}
         </div>
 
-        <div className="space-y-4 border-t border-[#E3DFD3] pt-4 dark:border-[#2A4244]">
+        <div className="space-y-4 border-t border-[#E5E0D5] pt-4 dark:border-[#264148]">
           <div>
-            <h3 className="text-base font-extrabold text-[#243D35] dark:text-[#F8F7F2]">{activeGuide.titleFa}</h3>
-            <p className="mt-1 text-xs leading-6 text-[#52675D] dark:text-[#B2C2BC]">{activeGuide.subtitleFa}</p>
+            <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              {activeGuide.titleFa}
+            </h3>
+            <p className="mt-1 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">{activeGuide.subtitleFa}</p>
           </div>
 
-          <div className="rounded-2xl border border-[#EEDBBE] bg-[#FDF5E6] p-3.5 text-xs leading-6 text-[#8A530B] dark:border-[#5A4929] dark:bg-[#332917] dark:text-[#E0C997]">
+          <div className="rounded-2xl border border-[#EAD19E] bg-[#FBF1DC] p-3.5 text-xs leading-6 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">
             <strong>نکته تفکیک کلیدی: </strong>
             {activeGuide.distinctionNoteFa}
           </div>
 
-          <div className="rounded-2xl bg-[#EDF4EF] p-4 dark:bg-[#1F3436]">
-            <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+          <div className="rounded-2xl border border-[#BCE2DC]/60 bg-[#F1F7F5] p-4 dark:border-[#264148] dark:bg-[#192F34]">
+            <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
               <CheckCircle2 className="h-4 w-4" />
               <span>چک‌لیست استفاده اصولی:</span>
             </h4>
@@ -97,7 +102,7 @@ export const DevicesScreen: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="rounded-2xl border border-[#EABAC0] bg-[#FDECEE] p-3.5 text-xs leading-6 text-[#B93838] dark:border-[#72443B] dark:bg-[#4A1D22] dark:text-[#F28B95]">
+            <div className="rounded-2xl border border-[#F2C9BE] bg-[#FCECE7] p-3.5 text-xs leading-6 text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
               <div className="flex items-center gap-1.5 font-extrabold">
                 <ShieldAlert className="h-4 w-4" />
                 <span>خطای رایج والدین:</span>
@@ -105,8 +110,8 @@ export const DevicesScreen: React.FC = () => {
               <p className="mt-1">{activeGuide.commonMistakeFa}</p>
             </div>
 
-            <div className="rounded-2xl border border-[#E3DFD3] bg-[#F8F7F2] p-3.5 text-xs leading-6 text-[#243D35] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#F8F7F2]">
-              <div className="flex items-center gap-1.5 font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+            <div className="rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3.5 text-xs leading-6 text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]">
+              <div className="flex items-center gap-1.5 font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
                 <Wrench className="h-4 w-4" />
                 <span>نگهداری و نظافت:</span>
               </div>
@@ -119,7 +124,7 @@ export const DevicesScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate({ name: 'topic-detail', slug: activeGuide.relatedArticleSlug })}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#426B59] px-4 text-xs font-bold text-white dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white transition-colors hover:bg-[#0B4643] dark:bg-[#4CC9B8] dark:text-[#0B1618]"
             >
               <BookOpen className="h-4 w-4" />
               <span>مطالعه مقاله مرتبط</span>

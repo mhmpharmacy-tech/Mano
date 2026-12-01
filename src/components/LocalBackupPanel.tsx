@@ -4,18 +4,18 @@ import { useMano } from '../state/ManoStore.tsx';
 import { LocalBackupError, MAX_LOCAL_BACKUP_FILE_BYTES, openEncryptedLocalBackup, type LocalBackupSnapshot } from '../domain/localBackup.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 
-const fieldClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 py-2 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]';
-const actionClass = 'min-h-[44px] rounded-xl bg-[#426B59] px-4 py-2 text-sm font-bold text-white disabled:opacity-50 dark:bg-[#A7E1DF] dark:text-[#0F1B1C]';
+const fieldClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 py-2 text-sm dark:border-[#264148] dark:bg-[#192F34]';
+const actionClass = 'min-h-[44px] rounded-xl bg-[#0F5C58] px-4 py-2 text-sm font-bold text-white disabled:opacity-50 dark:bg-[#66DFD1] dark:text-[#0B1618]';
 
 export const LocalBackupPanel: React.FC = () => {
   const [mode, setMode] = useState<'export' | 'import' | null>(null);
   return (
-    <section data-testid="local-backup-panel" aria-labelledby="local-backup-title" className="space-y-3 rounded-[18px] border border-[#E3DFD3] bg-white p-5 dark:border-[#2A4244] dark:bg-[#172728]">
+    <section data-testid="local-backup-panel" aria-labelledby="local-backup-title" className="space-y-3 rounded-[18px] border border-[#E5E0D5] bg-white p-5 dark:border-[#264148] dark:bg-[#122226]">
       <h2 id="local-backup-title" className="flex items-center gap-2 text-base font-extrabold"><LockKeyhole aria-hidden="true" className="h-5 w-5" />پشتیبان رمزدار و بازیابی</h2>
-      <p className="text-sm leading-7 text-[#52675D] dark:text-[#B2C2BC]">یک فایل رمزدار از ثبت‌های این مرورگر بگیرید و در جای امن نگه دارید. فایل و گذرواژه به سرور ارسال نمی‌شوند. بدون گذرواژه، بازیابی فایل امکان‌پذیر نیست.</p>
+      <p className="text-sm leading-7 text-[#476260] dark:text-[#A4BEB9]">یک فایل رمزدار از ثبت‌های این مرورگر بگیرید و در جای امن نگه دارید. فایل و گذرواژه به سرور ارسال نمی‌شوند. بدون گذرواژه، بازیابی فایل امکان‌پذیر نیست.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" data-testid="backup-export-open" onClick={() => setMode('export')} className={actionClass}><Download aria-hidden="true" className="ml-2 inline h-4 w-4" />گرفتن پشتیبان</button>
-        <button type="button" data-testid="backup-import-open" onClick={() => setMode('import')} className="min-h-[44px] rounded-xl border border-[#E3DFD3] px-4 py-2 text-sm font-bold dark:border-[#2A4244]"><FolderOpen aria-hidden="true" className="ml-2 inline h-4 w-4" />بازیابی فایل</button>
+        <button type="button" data-testid="backup-import-open" onClick={() => setMode('import')} className="min-h-[44px] rounded-xl border border-[#E5E0D5] px-4 py-2 text-sm font-bold dark:border-[#264148]"><FolderOpen aria-hidden="true" className="ml-2 inline h-4 w-4" />بازیابی فایل</button>
       </div>
       {mode ? <LocalBackupDialog mode={mode} onClose={() => setMode(null)} /> : null}
     </section>
@@ -94,13 +94,13 @@ const LocalBackupDialog: React.FC<{ mode: 'export' | 'import'; onClose: () => vo
   };
 
   return (
-    <AccessibleDialog id="mano-local-backup-dialog" label={mode === 'export' ? 'گرفتن پشتیبان رمزدار' : 'بازیابی پشتیبان رمزدار'} describedBy="backup-description" initialFocusRef={titleRef} fallbackFocusId="mano-main-content" onClose={close} closeOnEscape={!busy} backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1B1C]/70 p-4 backdrop-blur-sm" panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[#E3DFD3] bg-white p-5 outline-none dark:border-[#2A4244] dark:bg-[#172728]">
+    <AccessibleDialog id="mano-local-backup-dialog" label={mode === 'export' ? 'گرفتن پشتیبان رمزدار' : 'بازیابی پشتیبان رمزدار'} describedBy="backup-description" initialFocusRef={titleRef} fallbackFocusId="mano-main-content" onClose={close} closeOnEscape={!busy} backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/70 p-4 backdrop-blur-sm" panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[#E5E0D5] bg-white p-5 outline-none dark:border-[#264148] dark:bg-[#122226]">
       <div className="flex items-start justify-between gap-3">
         <h2 ref={titleRef} tabIndex={-1} className="text-lg font-extrabold outline-none">{mode === 'export' ? 'گرفتن پشتیبان رمزدار' : 'بازیابی پشتیبان رمزدار'}</h2>
         <button type="button" aria-label="بستن پشتیبان" disabled={busy} onClick={close} className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl disabled:opacity-50"><X aria-hidden="true" className="h-5 w-5" /></button>
       </div>
       <p id="backup-description" className="my-3 text-sm leading-7">{mode === 'export' ? 'گذرواژهٔ طولانی و ویژهٔ این فایل انتخاب کنید. آن را جدا از فایل نگه دارید؛ مانو نسخه‌ای از گذرواژه ندارد.' : 'ابتدا فایل را باز و خلاصه را بررسی کنید. جایگزینی اطلاعات فقط پس از تأیید شما انجام می‌شود؛ فایل پشتیبان، تأیید بالینی محتوا نیست.'}</p>
-      {error ? <p role="alert" data-testid="backup-error" className="my-3 rounded-xl bg-[#FDECEE] p-3 text-sm leading-7 text-[#B93838] dark:bg-[#4A1D22] dark:text-[#F28B95]">{error}</p> : null}
+      {error ? <p role="alert" data-testid="backup-error" className="my-3 rounded-xl bg-[#FCECE7] p-3 text-sm leading-7 text-[#B84231] dark:bg-[#3A201E] dark:text-[#F49586]">{error}</p> : null}
       <form onSubmit={mode === 'export' ? exportFile : inspectFile} className="space-y-4" aria-busy={busy}>
         {mode === 'import' ? <div><label htmlFor="backup-file" className="text-sm font-bold">فایل پشتیبان رمزدار</label><input id="backup-file" data-testid="backup-file-input" type="file" accept=".json,.manobackup,application/json" disabled={busy} onChange={event => { setFile(event.target.files?.[0] ?? null); invalidateReview(); }} className={`${fieldClass} max-w-full`} /></div> : null}
         {!candidate ? <>
@@ -109,7 +109,7 @@ const LocalBackupDialog: React.FC<{ mode: 'export' | 'import'; onClose: () => vo
           <button type="submit" data-testid={mode === 'export' ? 'backup-export-submit' : 'backup-inspect-submit'} disabled={busy || !passphraseValid || (mode === 'export' ? confirmation !== passphrase : !file)} className={actionClass}>{busy ? 'در حال بررسی…' : mode === 'export' ? 'ساخت و دانلود فایل رمزدار' : 'باز کردن و بررسی فایل'}</button>
         </> : null}
       </form>
-      {candidate ? <div data-testid="backup-review" className="mt-4 space-y-3 rounded-2xl border border-[#E3DFD3] p-4 text-sm leading-7 dark:border-[#2A4244]">
+      {candidate ? <div data-testid="backup-review" className="mt-4 space-y-3 rounded-2xl border border-[#E5E0D5] p-4 text-sm leading-7 dark:border-[#264148]">
         <h3 ref={reviewRef} tabIndex={-1} className="font-bold outline-none">خلاصهٔ فایل بازشده</h3>
         <p>نام مستعار: <bdi>{candidate.childProfile.aliasFa}</bdi></p>
         <p>ثبت دما: {candidate.feverLogs.length.toLocaleString('fa-IR')} · ثبت دارو: {candidate.doseLogs.length.toLocaleString('fa-IR')} · اندازه‌گیری رشد: {candidate.growthMeasurements.length.toLocaleString('fa-IR')}</p>

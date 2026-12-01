@@ -169,16 +169,28 @@ class ManoSupplementsHygieneAndNoLabTest {
       }
     }
 
+    // Dismissible educational preview notice banner appears beneath top bar and closes on tap
+    composeTestRule.onNodeWithTag("preview_notice_banner").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("preview_notice_dismiss_btn").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("preview_notice_banner").assertDoesNotExist()
+
     // Active Care Home shows MANO hero card & primary actions
     composeTestRule.onNodeWithTag("home_hero_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_menu_fever").assertIsDisplayed()
+
+    // Exact 5-tab mockup bottom navigation bar: خانه، علائم، تب‌بر، رشد، همه
+    composeTestRule.onNodeWithTag("nav_home").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("nav_symptoms").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("nav_fever").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("nav_growth").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("nav_all").assertIsDisplayed()
+
+    // Care Home displays Ask Pharmacist card & Supplements card
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("home_ask_pharmacist"))
     composeTestRule.onNodeWithTag("home_ask_pharmacist").assertIsDisplayed()
 
-    // Bottom navigation bar has Supplements & Hygiene + Pharmacist
-    composeTestRule.onNodeWithTag("nav_supplements_hygiene").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("nav_pharmacist").assertIsDisplayed()
-
-    // Care Home displays #supplements-home-card ("مکمل‌ها و بهداشت کودک") with Ask Pharmacist CTA
     composeTestRule.onNodeWithTag("home_list")
       .performScrollToNode(hasTestTag("supplements_home_card"))
     composeTestRule.onNodeWithTag("supplements_home_card").assertIsDisplayed()
@@ -193,15 +205,27 @@ class ManoSupplementsHygieneAndNoLabTest {
     }
     composeTestRule.onNodeWithTag("mano_connect_header_card").assertIsDisplayed()
 
-    // Tap bottom nav Supplements & Hygiene -> opens SupplementsHygieneScreen
-    composeTestRule.onNodeWithTag("nav_supplements_hygiene").performClick()
+    // Tap bottom nav "همه" -> opens drawer -> Supplements & Hygiene item opens SupplementsHygieneScreen
+    composeTestRule.onNodeWithTag("nav_all").assertIsDisplayed().assertHasClickAction()
+    composeTestRule.onNodeWithTag("nav_all").performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.mainClock.advanceTimeBy(1_000L)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("drawer_supplements_item").performScrollTo().assertIsDisplayed().assertHasClickAction()
+    composeTestRule.onNodeWithTag("drawer_supplements_item").performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.mainClock.advanceTimeBy(1_000L)
     composeTestRule.waitUntil(5_000L) {
       composeTestRule.onAllNodes(hasTestTag("supplements_hygiene_hero_card")).fetchSemanticsNodes().isNotEmpty()
     }
     composeTestRule.onNodeWithTag("supplements_hygiene_hero_card").assertIsDisplayed()
 
-    // Tap bottom nav Pharmacist -> opens AskPharmacistScreen
-    composeTestRule.onNodeWithTag("nav_pharmacist").performClick()
+    // Tap bottom nav "همه" -> opens drawer -> Pharmacist item opens AskPharmacistScreen
+    composeTestRule.onNodeWithTag("nav_all").assertIsDisplayed().assertHasClickAction()
+    composeTestRule.onNodeWithTag("nav_all").performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.mainClock.advanceTimeBy(1_000L)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("drawer_pharmacist_item").performScrollTo().assertIsDisplayed().assertHasClickAction()
+    composeTestRule.onNodeWithTag("drawer_pharmacist_item").performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.mainClock.advanceTimeBy(1_000L)
     composeTestRule.waitUntil(5_000L) {
       composeTestRule.onAllNodes(hasTestTag("mano_connect_header_card")).fetchSemanticsNodes().isNotEmpty()
     }
@@ -294,5 +318,45 @@ class ManoSupplementsHygieneAndNoLabTest {
     closeBtn.performSemanticsAction(SemanticsActions.OnClick)
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("recommended_product_sheet").assertDoesNotExist()
+  }
+
+  @Test
+  fun supplementsHomeCard_searchesPharmacyBrandsAndShowsTimingAndProductVariants() {
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        SupplementsHygieneRecommendedCard(
+          onAskPharmacist = {},
+        )
+      }
+    }
+
+    // Search for BioKid (بایوکید) -> finds probiotic guide with PediLact, BioKid, ProKid variants
+    composeTestRule.onNodeWithTag("recommended_card_search_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_search_input").performTextInput("بایوکید")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_rec_probiotic").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_iron_drops").assertDoesNotExist()
+
+    // Open Probiotic detail sheet -> timing card & PediLact/BioKid/ProKid variant cards are rendered
+    composeTestRule.onNodeWithTag("recommended_more_info_btn_rec_probiotic").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_sheet_timing_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_sheet_variants_card").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("variant_card_var_prob_pedilact").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("variant_card_var_prob_biokid").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("variant_card_var_prob_prokid_drop").performScrollTo().assertIsDisplayed()
+
+    // Close sheet and verify Iron drops/syrup (فروگلوبین) and Multivitamin (سانستول) searchability
+    composeTestRule.onNodeWithTag("recommended_sheet_close_btn").performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_card_search_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_card_search_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_search_input").performTextInput("فروگلوبین")
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("recommended_product_rec_iron_drops").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_probiotic").assertDoesNotExist()
   }
 }

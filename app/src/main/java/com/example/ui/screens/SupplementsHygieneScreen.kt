@@ -75,6 +75,9 @@ import com.example.ui.components.ManoCompactScreenHeader
 import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
 import com.example.ui.components.PediatricIconKind
+import com.example.ui.components.PediatricPharmacyProductVariantsCard
+import com.example.ui.components.PediatricSupplementCatalog
+import com.example.ui.components.PediatricSupplementTimingCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.TopicAccentRole
 import com.example.ui.components.resolveAccentColor
@@ -142,7 +145,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       maxDoseFa = "ویتامین D: ۰–۶ ماه حداکثر ۱۰۰۰ IU، ۷–۱۲ ماه ۱۵۰۰ IU، ۱–۳ سال ۲۵۰۰ IU و ۴–۸ سال ۳۰۰۰ IU/روز. سقف ویتامین A زیر ۳ سال حدود ۲۰۰۰ IU/روز است.",
       commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
       commonInteractionsFa = "هم‌زمانی با شیرخشک غنی‌شده یا مولتی‌ویتامین باعث تجمع بیش از حد ویتامین A و D می‌شود؛ داروهای ضدتشنج (فنوباربیتال، فنی‌توئین) و کورتون‌ها متابولیسم ویتامین D را تغییر می‌دهند.",
-      shortHighlightFa = "کاربرد: استخوان و ایمنی • سقف: ۱۰۰۰–۳۰۰۰ IU • تداخل: مولتی‌ویتامین/ضدتشنج",
+      shortHighlightFa = "زمان مصرف: صبح/ظهر همراه شیر یا غذا • سقف: ۱۰۰۰–۳۰۰۰ IU",
       howToUseTitleFa = "اصول مصرف ایمن و روزانه",
       howToUsePointsFa = listOf(
         "طبق برنامه کشوری مراقبت کودک، معمولاً از ۱۵ روزگی شروع می‌شود (نیاز روزانه رایج نوزادان ۴۰۰ واحد ویتامین D).",
@@ -158,10 +161,10 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
     SupplementOrHygieneGuide(
       id = "supp_iron",
       tab = CareGuideTab.SUPPLEMENTS,
-      shortTitleFa = "قطره آهن کودک",
-      titleFa = "قطره آهن کودک (پیشگیری از کم‌خونی)",
-      subtitleFa = "روش صحیح مصرف و جلوگیری از تغییر رنگ دندان‌ها",
-      ageLabelFa = "۶ تا ۲۴ ماه",
+      shortTitleFa = "آهن (قطره و شربت)",
+      titleFa = "قطره و شربت آهن کودک (سیدرال، لیپوزوفر، فروفورت، فروگلوبین)",
+      subtitleFa = "نحوه و زمان مصرف قطره و شربت آهن و پیشگیری از سیاهی دندان",
+      ageLabelFa = "۶ تا ۲۴ ماه+",
       ageFilters = setOf(CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
       icon = Icons.Rounded.WaterDrop,
       iconKind = PediatricIconKind.SUPPLEMENTS,
@@ -174,7 +177,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       maxDoseFa = "سقف ایمنی قابل تحمل (UL) کودکان ۱ ماه تا ۱۳ سال: حداکثر ۴۰ میلی‌گرم آهن المنتال در روز از تمام منابع. مقادیر بالاتر خطر مسمومیت حاد دارد.",
       commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
       commonInteractionsFa = "شیر، ماست، کلسیم و چای جذب را کاهش می‌دهند (۱–۲ ساعت فاصله)؛ زینک بالا با جذب آهن رقابت می‌کند؛ با لووتیروکسین، آنتی‌اسیدها و کینولون/تتراسایکلین تداخل دارد (حداقل ۲ ساعت فاصله). ویتامین C جذب را افزایش می‌دهد.",
-      shortHighlightFa = "کاربرد: پیشگیری از کم‌خونی • سقف: ۴۰ mg/روز • تداخل: شیر، کلسیم و زینک",
+      shortHighlightFa = "زمان مصرف: قطره بین وعده‌ها (۱–۲ ساعت از شیر) • شربت پس از غذا • سیدرال، لیپوزوفر، فروگلوبین",
       howToUseTitleFa = "نحوه دادن قطره آهن بدون سیاه شدن دندان",
       howToUsePointsFa = listOf(
         "معمولاً هم‌زمان با شروع غذای کمکی (پایان ۶ ماهگی) آغاز می‌شود؛ در نوزادان نارس زمان شروع ممکن است زودتر و با نظر پزشک باشد.",
@@ -190,9 +193,9 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
     SupplementOrHygieneGuide(
       id = "supp_zinc_multi",
       tab = CareGuideTab.SUPPLEMENTS,
-      shortTitleFa = "زینک و مولتی‌ویتامین",
-      titleFa = "مکمل زینک (روی) و مولتی‌ویتامین کودکان",
-      subtitleFa = "چه زمانی لازم است و چگونه از تداخل مکمل‌ها جلوگیری کنیم؟",
+      shortTitleFa = "مولتی‌ویتامین و زینک",
+      titleFa = "قطره و شربت مولتی‌ویتامین و زینک (پدیابست، آدزیر، سانستول، میم)",
+      subtitleFa = "نحوه و زمان مصرف قطره و شربت‌های مولتی‌ویتامین و روی کودک",
       ageLabelFa = "۶ ماه تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
       icon = Icons.Rounded.HealthAndSafety,
@@ -206,7 +209,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       maxDoseFa = "سقف ایمنی مصرف مزمن زینک (IOM): ۰–۶ ماه ۴ mg، ۷–۱۲ ماه ۵ mg، ۱–۳ سال ۷ mg و ۴–۸ سال ۱۲ mg/روز (در اسهال حاد کوتاه‌مدت زیر نظر پزشک تا ۲۰ mg/روز).",
       commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
       commonInteractionsFa = "هم‌زمانی با قطره آهن یا کلسیم جذب هر دو را کم می‌کند (۱–۲ ساعت فاصله)؛ مصرف طولانی دوز بالای زینک باعث کمبود مس می‌شود؛ با کینولون‌ها و تتراسایکلین تداخل جذب دارد (۲–۴ ساعت فاصله).",
-      shortHighlightFa = "کاربرد: ایمنی و اسهال حاد • سقف مزمن: ۴–۱۲ mg • تداخل: آهن، مس و آنتی‌بیوتیک",
+      shortHighlightFa = "زمان مصرف: صبح/ظهر همراه غذا (نه شب) • پدیابست، آدزیر، سانستول، میم",
       howToUseTitleFa = "راهنمای انتخاب آگاهانه",
       howToUsePointsFa = listOf(
         "برای کودکان با رشد طبیعی و تغذیه متنوع، مصرف خودسرانه شربت‌های مولتی‌ویتامین یا اشتهاآور ضروری نیست.",
@@ -222,9 +225,9 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
     SupplementOrHygieneGuide(
       id = "supp_probiotic",
       tab = CareGuideTab.SUPPLEMENTS,
-      shortTitleFa = "قطره پروبیوتیک",
-      titleFa = "قطره پروبیوتیک و مراقبت گوارش شیرخوار",
-      subtitleFa = "کمک به تعادل فلور روده و نکات نگهداری حساس به دما",
+      shortTitleFa = "پروبیوتیک کودک",
+      titleFa = "پروبیوتیک کودک (پدی‌لاکت، بایوکید، پروکید، کیدی‌لاکت)",
+      subtitleFa = "نحوه و زمان مصرف قطره و ساشه پروبیوتیک و نکات نگهداری",
       ageLabelFa = "نوزادی تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
       icon = Icons.Rounded.ChildCare,
@@ -238,7 +241,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       maxDoseFa = "سقف واحد جهانی (UL) تعریف نشده است؛ حداکثر مجاز، رعایت دقیق دوز روی برچسب همان سویه (معمولاً ۱۰⁸ تا ۱۰¹⁰ CFU/روز) و پرهیز از ترکیب چند برند هم‌زمان.",
       commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
       commonInteractionsFa = "آنتی‌بیوتیک‌های خوراکی باکتری‌های پروبیوتیک را غیرفعال می‌کنند (حداقل ۲ ساعت فاصله)؛ شیر یا غذای داغ پروبیوتیک را از بین می‌برد؛ سویه‌های مخمری با داروهای ضدقارچ تداخل دارند.",
-      shortHighlightFa = "کاربرد: فلور روده و گوارش • سقف: طبق بروشور سویه • تداخل: آنتی‌بیوتیک و گرما",
+      shortHighlightFa = "زمان مصرف: همراه شیر/غذای ولرم • ۲ ساعت از آنتی‌بیوتیک • پدی‌لاکت، بایوکید، پروکید",
       howToUseTitleFa = "نکات کلیدی مصرف و نگهداری",
       howToUsePointsFa = listOf(
         "پروبیوتیک‌ها باکتری‌های مفید زنده هستند؛ پیش از دادن، شیشه قطره را به‌آرامی تکان دهید تا سوسپانسیون یکنواخت شود.",
@@ -270,7 +273,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       maxDoseFa = "در کودکان بدون تجویز تخصصی، مجموع EPA+DHA نباید از حدود ۵۰۰ تا ۱۰۰۰ میلی‌گرم در روز فراتر رود؛ از دادن دوز بزرگسالان به کودک خودداری شود.",
       commonInteractionsTitleFa = "تداخل رایج دارویی و غذایی",
       commonInteractionsFa = "مصرف هم‌زمان با داروهای ضدانعقاد، ضدپلاکت (مثل آسپرین) و مصرف طولانی NSAIDها (ایبوپروفن) می‌تواند احتمال کبودی یا خونریزی را افزایش دهد؛ در آلرژی به ماهی منع مصرف دارد.",
-      shortHighlightFa = "کاربرد: رشد مغز و بینایی • سقف: ۵۰۰–۱۰۰۰ mg • تداخل: داروهای ضدانعقاد/آلرژی ماهی",
+      shortHighlightFa = "زمان مصرف: همراه ناهار یا شام • شربت امگا-۳ کودکان • سقف: ۵۰۰–۱۰۰۰ mg",
       howToUseTitleFa = "اصول انتخاب و مصرف ایمن",
       howToUsePointsFa = listOf(
         "بهترین منبع امگا-۳، مصرف هفتگی ماهی‌های کم‌جیوه در برنامه غذایی است؛ مکمل امگا-۳ برای کودکانی مطرح می‌شود که ماهی نمی‌خورند.",
@@ -482,11 +485,12 @@ fun SupplementsHygieneScreen(
           if (normQuery.isBlank()) {
             true
           } else {
+            val catalogText = PediatricSupplementCatalog.forGuideId(guide.id)?.buildSearchableText().orEmpty()
             val haystack =
               PersianNormalizer.normalize(
                 "${guide.titleFa} ${guide.shortTitleFa} ${guide.subtitleFa} ${guide.ageLabelFa} " +
                   "${guide.indicationFa} ${guide.maxDoseFa} ${guide.commonInteractionsFa} " +
-                  "${guide.howToUsePointsFa.joinToString(" ")} ${guide.cautionPointsFa.joinToString(" ")}"
+                  "${guide.howToUsePointsFa.joinToString(" ")} ${guide.cautionPointsFa.joinToString(" ")} $catalogText"
               )
             haystack.contains(normQuery)
           }
@@ -597,7 +601,7 @@ fun SupplementsHygieneScreen(
           OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("جست‌وجو: آهن، ویتامین D، مسواک، پوشک...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            placeholder = { Text("جست‌وجو: پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
             trailingIcon = {
               if (searchQuery.isNotEmpty()) {
@@ -810,6 +814,20 @@ fun SupplementsHygieneScreen(
             color = MaterialTheme.colorScheme.onSurface,
           )
         }
+      }
+      val usageGuide = remember(guide.id) { PediatricSupplementCatalog.forGuideId(guide.id) }
+      if (usageGuide != null) {
+        PediatricSupplementTimingCard(
+          timingHeadlineFa = usageGuide.timingHeadlineFa,
+          timingDetailsFa = usageGuide.timingDetailsFa,
+          accentColor = accent,
+          testTagValue = "supplement_guide_sheet_timing_card",
+        )
+        PediatricPharmacyProductVariantsCard(
+          usageGuide = usageGuide,
+          accentColor = accent,
+          testTagValue = "supplement_guide_sheet_variants_card",
+        )
       }
 
       Surface(
@@ -1024,7 +1042,7 @@ private fun CommonlyUsedSupplementsSection(
             color = MaterialTheme.colorScheme.onSurface,
           )
           Text(
-            text = "مرور سریع مکمل‌های رایج سنی با راهنمای مصرف و احتیاط‌ها",
+            text = "قطره، شربت و ساشه مکمل‌های کودک با نحوه مصرف و زمان مصرف",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

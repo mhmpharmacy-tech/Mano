@@ -1,56 +1,60 @@
-/* MANO Kid — Central Semantic Design Tokens: Warm Cream, Calm Sage, Luminous Cyan, Sky Blue & Coral + Auto Dark Mode. */
+/* MANO Kid — Central Semantic Design Tokens: Editorial Pediatric Sanctuary & Midnight Lagoon Dark Mode. */
 :root {
   color-scheme: light;
 
-  /* 5-Color Brand & Clinical Spectrum (Synced with ColorTheme.kt) */
-  --cream: #F8F7F2;
-  --sage: #DCE8DF;
-  --sage2: #9AC5B3;
-  --deep: #426B59;
-  --teal: #426B59;
-  --teal-soft:#DCEFF0;
-  --teal-border:#BEE3E3;
-  --teal-outline:#9AC5B3;
-  --teal-ring:rgba(66,107,89,.22);
-  --teal-glow:rgba(66,107,89,.14);
-  --teal-shadow:rgba(66,107,89,.20);
-  --teal-avatar-shadow:rgba(66,107,89,.14);
-  --teal-tint-soft:rgba(66,107,89,.14);
-  --teal-tint-subtle:rgba(66,107,89,.18);
-  --teal-border-soft:rgba(66,107,89,.24);
-  --teal-border-strong:rgba(66,107,89,.30);
+  /* 6-Family Harmonic Brand & Clinical Spectrum (Synced with ColorTheme.kt) */
+  --cream: #FBF9F4;
+  --sage: #E1F3F0;
+  --sage2: #7FC8BC;
+  --deep: #0F5C58;
+  --teal: #0F5C58;
+  --teal-soft:#F1F7F5;
+  --teal-border:#BCE2DC;
+  --teal-outline:#7FC8BC;
+  --teal-ring:rgba(15,92,88,.22);
+  --teal-glow:rgba(15,92,88,.14);
+  --teal-shadow:rgba(15,92,88,.20);
+  --teal-avatar-shadow:rgba(15,92,88,.14);
+  --teal-tint-soft:rgba(15,92,88,.14);
+  --teal-tint-subtle:rgba(15,92,88,.18);
+  --teal-border-soft:rgba(15,92,88,.24);
+  --teal-border-strong:rgba(15,92,88,.32);
 
-  --sky:#356B96;
-  --blue:#DCEAF4;
-  --sky-border:rgba(53,107,150,.24);
+  --sky:#165E7D;
+  --blue:#E1F1F7;
+  --sky-border:#BCDCE9;
 
-  --coral:#B93838;
-  --coral-soft:#FDECEE;
-  --coral-border:rgba(185,56,56,.24);
-  --coral-border-strong:rgba(185,56,56,.30);
-  --coral-tint:rgba(185,56,56,.12);
+  --coral:#B84231;
+  --coral-soft:#FCECE7;
+  --coral-border:#F2C9BE;
+  --coral-border-strong:rgba(184,66,49,.32);
+  --coral-tint:rgba(184,66,49,.12);
 
-  --gold:#A36B19;
-  --gold-soft:#FDF5E6;
-  --gold-border:#EEDBBE;
-  --gold-border-strong:rgba(163,107,25,.30);
+  --gold:#945B10;
+  --gold-soft:#FBF1DC;
+  --gold-border:#EAD19E;
+  --gold-border-strong:rgba(148,91,16,.32);
 
-  --plum:#5E4E86;
-  --lavender:#E9E5F2;
-  --plum-border:rgba(94,78,134,.24);
+  --olive:#266B45;
+  --olive-soft:#E7F3E8;
+  --olive-border:#C4E0C7;
+
+  --plum:#5B458B;
+  --lavender:#EFEBF8;
+  --plum-border:#D5CBEA;
 
   /* Surfaces, Inks & Elevation */
   --paper:#FFFFFF;
-  --elevated:#DCE8DF;
+  --elevated:#F1F7F5;
   --on-primary:#FFFFFF;
-  --ink: #243D35;
-  --muted:#52675D;
-  --stroke:#E3DFD3;
-  --sage-border:rgba(66,107,89,.22);
-  --body-bg:#F8F7F2;
-  --shell-bg:radial-gradient(ellipse at 92% 0%,var(--teal-soft) 0%,transparent 32%),linear-gradient(165deg,var(--cream) 0%,var(--paper) 48%,var(--cream) 100%);
-  --hero-bg:linear-gradient(115deg,var(--cream) 5%,var(--teal-soft) 100%);
-  --brand-badge-bg:linear-gradient(130deg,var(--teal),#335547);
+  --ink: #122B2A;
+  --muted:#476260;
+  --stroke:#E5E0D5;
+  --sage-border:#BCE2DC;
+  --body-bg:#FBF9F4;
+  --shell-bg:radial-gradient(ellipse at 14% 0%,var(--sage) 0%,transparent 36%),linear-gradient(165deg,var(--cream) 0%,var(--paper) 48%,var(--cream) 100%);
+  --hero-bg:linear-gradient(125deg,#0C3D42 0%,#135D5B 54%,#1F4A68 100%);
+  --brand-badge-bg:linear-gradient(130deg,var(--teal),#0B4643);
   --symptoms-bg:linear-gradient(150deg,var(--paper) 0%,var(--coral-soft) 100%);
   --pharmacist-bg:linear-gradient(150deg,var(--paper) 0%,var(--teal-soft) 100%);
   --tool-sage-bg:linear-gradient(160deg,var(--paper),var(--sage));
@@ -58,229 +62,233 @@
   --tool-lavender-bg:linear-gradient(160deg,var(--paper),var(--lavender));
   --note-bg:linear-gradient(115deg,var(--teal-soft),var(--cream));
   --supp-header-bg:linear-gradient(145deg,var(--teal-soft) 0%,var(--cream) 100%);
-  --bottom-bg:rgba(255,255,255,.95);
-  --cover-bg:rgba(36,61,53,.45);
-  --toast-bg:#243D35;
+  --bottom-bg:rgba(255,255,255,.96);
+  --cover-bg:rgba(18,43,42,.45);
+  --toast-bg:#122B2A;
   --toast-ink:#FFFFFF;
-  --shadow:0 7px 24px rgba(36,61,53,.06);
-  --shadow-soft:0 2px 12px rgba(36,61,53,.05);
-  --shadow-subtle:0 3px 12px rgba(36,61,53,.04);
-  --shadow-tab:0 3px 10px rgba(36,61,53,.07);
-  --shadow-bottom:0 -4px 20px rgba(36,61,53,.05);
-  --shadow-toast:0 12px 30px rgba(36,61,53,.28);
+  --shadow:0 7px 24px rgba(18,43,42,.06);
+  --shadow-soft:0 2px 12px rgba(18,43,42,.05);
+  --shadow-subtle:0 3px 12px rgba(18,43,42,.04);
+  --shadow-tab:0 3px 10px rgba(18,43,42,.07);
+  --shadow-bottom:0 -4px 20px rgba(18,43,42,.05);
+  --shadow-toast:0 12px 30px rgba(18,43,42,.28);
 
   /* Illustrative Duo-Tone & Home SVG Tokens */
   --duo-surface:#FFFFFF;
-  --duo-header-bg:#DCE8DF;
-  --duo-header-stroke:#E3DFD3;
-  --duo-header-leaf:#9AC5B3;
-  --duo-header-ink:#426B59;
-  --duo-header-dot:#D6BB86;
+  --duo-header-bg:#E1F3F0;
+  --duo-header-stroke:#E5E0D5;
+  --duo-header-leaf:#7FC8BC;
+  --duo-header-ink:#0F5C58;
+  --duo-header-dot:#D9B56F;
 
-  --duo-supp-bg:#FDF5E6;
-  --duo-supp-stroke:#EEDBBE;
-  --duo-supp-orb:#D6BB86;
-  --duo-supp-ink:#A36B19;
+  --duo-supp-bg:#FBF1DC;
+  --duo-supp-stroke:#EAD19E;
+  --duo-supp-orb:#D9B56F;
+  --duo-supp-ink:#945B10;
   --duo-supp-shine:#F2DFB4;
 
-  --duo-hyg-bg:#DCEAF4;
-  --duo-hyg-stroke:#C8DCE6;
-  --duo-hyg-bubble:#9AC5B3;
-  --duo-hyg-ink:#426B59;
+  --duo-hyg-bg:#E1F1F7;
+  --duo-hyg-stroke:#BCDCE9;
+  --duo-hyg-bubble:#7FC8BC;
+  --duo-hyg-ink:#0F5C58;
 
-  --duo-vitd-bg:#FFF5DD;
-  --duo-vitd-stroke:#F2DFB4;
-  --duo-vitd-orb:#F6C667;
-  --duo-vitd-ink:#C5841F;
+  --duo-vitd-bg:#FBF1DC;
+  --duo-vitd-stroke:#EAD19E;
+  --duo-vitd-orb:#F0BE62;
+  --duo-vitd-ink:#945B10;
   --duo-vitd-shine:#FFE7AE;
 
-  --duo-iron-bg:#FEEFE9;
-  --duo-iron-stroke:#F5D4C7;
-  --duo-iron-fill:#F09E8B;
-  --duo-iron-ink:#C75E49;
-  --duo-iron-orb:#F6C488;
+  --duo-iron-bg:#FCECE7;
+  --duo-iron-stroke:#F2C9BE;
+  --duo-iron-fill:#E88E7B;
+  --duo-iron-ink:#B84231;
+  --duo-iron-orb:#F2BE82;
 
-  --duo-prob-bg:#EAF4FC;
-  --duo-prob-stroke:#CBE1F3;
-  --duo-prob-fill:#88C8EB;
-  --duo-prob-ink:#2B7EB3;
-  --duo-prob-flora:#67C4A7;
+  --duo-prob-bg:#E1F1F7;
+  --duo-prob-stroke:#BCDCE9;
+  --duo-prob-fill:#7EC2E3;
+  --duo-prob-ink:#165E7D;
+  --duo-prob-flora:#5CC4A8;
 
-  --duo-zinc-bg:#E9F5EC;
-  --duo-zinc-stroke:#CBE5D2;
-  --duo-zinc-fill:#76C79A;
-  --duo-zinc-ink:#156E4F;
-  --duo-zinc-orb:#EDC26C;
+  --duo-zinc-bg:#E7F3E8;
+  --duo-zinc-stroke:#C4E0C7;
+  --duo-zinc-fill:#74C596;
+  --duo-zinc-ink:#266B45;
+  --duo-zinc-orb:#EBC068;
 
-  --duo-wash-bg:#E5F6F5;
-  --duo-wash-stroke:#C5E8E6;
-  --duo-wash-fill:#7ED4CE;
-  --duo-wash-ink:#17847E;
-  --duo-wash-bubble:#B7ECE9;
+  --duo-wash-bg:#E1F3F0;
+  --duo-wash-stroke:#BCE2DC;
+  --duo-wash-fill:#6ECBC3;
+  --duo-wash-ink:#0F5C58;
+  --duo-wash-bubble:#B2E8E3;
 
-  --duo-oral-bg:#F1EEFC;
-  --duo-oral-stroke:#DCD4F5;
-  --duo-oral-fill:#B3A4EC;
-  --duo-oral-ink:#6651B8;
-  --duo-oral-spark:#4FB89F;
+  --duo-oral-bg:#EFEBF8;
+  --duo-oral-stroke:#D5CBEA;
+  --duo-oral-fill:#AB9CE6;
+  --duo-oral-ink:#5B458B;
+  --duo-oral-spark:#4CC9B8;
 
-  --svg-thermo-bg:#E8F1E7;
-  --svg-thermo-rim:#A8E6CD;
+  --svg-thermo-bg:#E1F3F0;
+  --svg-thermo-rim:#96DFCE;
   --svg-thermo-fill:#FAFAF8;
-  --svg-thermo-mercury:#FA9584;
-  --svg-thermo-bulb:#FBA18E;
-  --svg-thermo-ticks:#B3D6C6;
-  --svg-thermo-warn:#FFCA82;
-  --svg-thermo-warn-ink:#654E34;
-  --svg-pharm-bg:#E3F5EF;
-  --svg-pharm-bubble:#426B59;
+  --svg-thermo-mercury:#E87D6B;
+  --svg-thermo-bulb:#E87D6B;
+  --svg-thermo-ticks:#AED4C9;
+  --svg-thermo-warn:#F6C474;
+  --svg-thermo-warn-ink:#6B410B;
+  --svg-pharm-bg:#E1F3F0;
+  --svg-pharm-bubble:#0F5C58;
   --svg-pharm-dots:#E8FFFF;
-  --svg-pharm-wave:#F4B764;
-  --svg-growth-bar1:#82C5A0;
-  --svg-growth-bar2:#51A980;
-  --svg-growth-bar3:#426B59;
-  --svg-growth-line:#A36B19;
+  --svg-pharm-wave:#F0B25A;
+  --svg-growth-bar1:#7EC69F;
+  --svg-growth-bar2:#2B8A7E;
+  --svg-growth-bar3:#0F5C58;
+  --svg-growth-line:#945B10;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --cream: #0F1B1C;
-    --sage: #1F3436;
-    --sage2: #84C4A8;
-    --deep: #426B59;
-    --teal: #A7E1DF;
-    --teal-soft:#1F3436;
-    --teal-border:#2A4244;
-    --teal-outline:#A7E1DF;
-    --teal-ring:rgba(167,225,223,.32);
-    --teal-glow:rgba(167,225,223,.20);
-    --teal-shadow:rgba(0,0,0,.36);
-    --teal-avatar-shadow:rgba(167,225,223,.18);
-    --teal-tint-soft:rgba(167,225,223,.16);
-    --teal-tint-subtle:rgba(167,225,223,.22);
-    --teal-border-soft:rgba(167,225,223,.34);
-    --teal-border-strong:rgba(167,225,223,.44);
+    --cream: #0B1618;
+    --sage: #143232;
+    --sage2: #7ED4A3;
+    --deep: #0F5C58;
+    --teal: #66DFD1;
+    --teal-soft:#192F34;
+    --teal-border:#265553;
+    --teal-outline:#66DFD1;
+    --teal-ring:rgba(102,223,209,.32);
+    --teal-glow:rgba(102,223,209,.20);
+    --teal-shadow:rgba(0,0,0,.38);
+    --teal-avatar-shadow:rgba(102,223,209,.18);
+    --teal-tint-soft:rgba(102,223,209,.16);
+    --teal-tint-subtle:rgba(102,223,209,.22);
+    --teal-border-soft:rgba(102,223,209,.34);
+    --teal-border-strong:rgba(102,223,209,.44);
 
-    --sky:#7CC6EE;
-    --blue:#1A3142;
-    --sky-border:#335C7B;
+    --sky:#75C9EE;
+    --blue:#142E3D;
+    --sky-border:#28536B;
 
-    --coral:#F28B95;
-    --coral-soft:#4A1D22;
-    --coral-border:#72443B;
-    --coral-border-strong:rgba(242,139,149,.38);
-    --coral-tint:rgba(242,139,149,.16);
+    --coral:#F49586;
+    --coral-soft:#3A201E;
+    --coral-border:#6B3934;
+    --coral-border-strong:rgba(244,149,134,.38);
+    --coral-tint:rgba(244,149,134,.16);
 
-    --gold:#E0C997;
-    --gold-soft:#332917;
-    --gold-border:#5A4929;
-    --gold-border-strong:rgba(224,201,151,.36);
+    --gold:#F0C674;
+    --gold-soft:#332714;
+    --gold-border:#5C4624;
+    --gold-border-strong:rgba(240,198,116,.36);
 
-    --plum:#C9BEDE;
-    --lavender:#2B2742;
-    --plum-border:#534C7C;
+    --olive:#7ED4A3;
+    --olive-soft:#173224;
+    --olive-border:#2B5C41;
 
-    --paper:#172728;
-    --elevated:#1F3436;
-    --on-primary:#0F1B1C;
-    --ink: #F2F7F6;
-    --muted:#A7BABA;
-    --stroke:#2A4244;
-    --sage-border:rgba(132,196,168,.28);
-    --body-bg:#0F1B1C;
-    --shell-bg:radial-gradient(ellipse at 92% 0%,rgba(79,209,197,.12) 0%,transparent 34%),linear-gradient(165deg,#0F1B1C 0%,#172728 52%,#0F1B1C 100%);
-    --hero-bg:linear-gradient(115deg,#172728 5%,#1F3436 100%);
-    --brand-badge-bg:linear-gradient(130deg,#4FD1C5,#84C4A8);
-    --symptoms-bg:linear-gradient(150deg,#172728 0%,rgba(74,29,34,.55) 100%);
-    --pharmacist-bg:linear-gradient(150deg,#172728 0%,#1F3436 100%);
-    --tool-sage-bg:linear-gradient(160deg,#172728,#1F3436);
-    --tool-sky-bg:linear-gradient(160deg,#172728,#1A3142);
-    --tool-lavender-bg:linear-gradient(160deg,#172728,#2B2742);
-    --note-bg:linear-gradient(115deg,#1F3436,#172728);
-    --supp-header-bg:linear-gradient(145deg,#1F3436 0%,#172728 100%);
-    --bottom-bg:rgba(23,39,40,.94);
-    --cover-bg:rgba(9,16,17,.72);
-    --toast-bg:#4FD1C5;
-    --toast-ink:#0F1B1C;
-    --shadow:0 8px 26px rgba(0,0,0,.32);
+    --plum:#C4B3F0;
+    --lavender:#27213B;
+    --plum-border:#4B3F6E;
+
+    --paper:#122226;
+    --elevated:#192F34;
+    --on-primary:#0B1618;
+    --ink: #F6F4EE;
+    --muted:#A4BEB9;
+    --stroke:#264148;
+    --sage-border:#265553;
+    --body-bg:#0B1618;
+    --shell-bg:radial-gradient(ellipse at 92% 0%,rgba(102,223,209,.10) 0%,transparent 34%),linear-gradient(165deg,#0B1618 0%,#122226 52%,#0B1618 100%);
+    --hero-bg:linear-gradient(125deg,#082529 0%,#0E3B3E 54%,#15324A 100%);
+    --brand-badge-bg:linear-gradient(130deg,#66DFD1,#4CC9B8);
+    --symptoms-bg:linear-gradient(150deg,#122226 0%,rgba(58,32,30,.65) 100%);
+    --pharmacist-bg:linear-gradient(150deg,#122226 0%,#143232 100%);
+    --tool-sage-bg:linear-gradient(160deg,#122226,#143232);
+    --tool-sky-bg:linear-gradient(160deg,#122226,#142E3D);
+    --tool-lavender-bg:linear-gradient(160deg,#122226,#27213B);
+    --note-bg:linear-gradient(115deg,#192F34,#122226);
+    --supp-header-bg:linear-gradient(145deg,#192F34 0%,#122226 100%);
+    --bottom-bg:rgba(18,34,38,.95);
+    --cover-bg:rgba(7,15,17,.74);
+    --toast-bg:#66DFD1;
+    --toast-ink:#0B1618;
+    --shadow:0 8px 26px rgba(0,0,0,.34);
     --shadow-soft:0 2px 12px rgba(0,0,0,.24);
     --shadow-subtle:0 3px 12px rgba(0,0,0,.22);
     --shadow-tab:0 3px 10px rgba(0,0,0,.28);
     --shadow-bottom:0 -4px 20px rgba(0,0,0,.34);
     --shadow-toast:0 12px 30px rgba(0,0,0,.45);
 
-    --duo-surface:#172728;
-    --duo-header-bg:#1F3436;
-    --duo-header-stroke:#2A4244;
-    --duo-header-leaf:#84C4A8;
-    --duo-header-ink:#4FD1C5;
-    --duo-header-dot:#E0C997;
+    --duo-surface:#122226;
+    --duo-header-bg:#143232;
+    --duo-header-stroke:#264148;
+    --duo-header-leaf:#7ED4A3;
+    --duo-header-ink:#66DFD1;
+    --duo-header-dot:#F0C674;
 
-    --duo-supp-bg:#332917;
-    --duo-supp-stroke:#5A4929;
-    --duo-supp-orb:#E0C997;
-    --duo-supp-ink:#F2DFB4;
+    --duo-supp-bg:#332714;
+    --duo-supp-stroke:#5C4624;
+    --duo-supp-orb:#F0C674;
+    --duo-supp-ink:#F8E3B8;
     --duo-supp-shine:#FFF1CE;
 
-    --duo-hyg-bg:#1F3436;
-    --duo-hyg-stroke:#2A4244;
-    --duo-hyg-bubble:#84C4A8;
-    --duo-hyg-ink:#4FD1C5;
+    --duo-hyg-bg:#142E3D;
+    --duo-hyg-stroke:#28536B;
+    --duo-hyg-bubble:#7ED4A3;
+    --duo-hyg-ink:#66DFD1;
 
-    --duo-vitd-bg:#362D18;
-    --duo-vitd-stroke:#69562A;
+    --duo-vitd-bg:#332714;
+    --duo-vitd-stroke:#5C4624;
     --duo-vitd-orb:#D69A32;
-    --duo-vitd-ink:#F4CA69;
+    --duo-vitd-ink:#F0C674;
     --duo-vitd-shine:#FFE5A5;
 
-    --duo-iron-bg:#3B2420;
-    --duo-iron-stroke:#72443B;
+    --duo-iron-bg:#3A201E;
+    --duo-iron-stroke:#6B3934;
     --duo-iron-fill:#C8604B;
-    --duo-iron-ink:#F49783;
+    --duo-iron-ink:#F49586;
     --duo-iron-orb:#FAC08B;
 
-    --duo-prob-bg:#1A3142;
-    --duo-prob-stroke:#335C7B;
+    --duo-prob-bg:#142E3D;
+    --duo-prob-stroke:#28536B;
     --duo-prob-fill:#3E94CB;
-    --duo-prob-ink:#7EC8F4;
+    --duo-prob-ink:#75C9EE;
     --duo-prob-flora:#9AE5CE;
 
-    --duo-zinc-bg:#1C382B;
-    --duo-zinc-stroke:#366852;
+    --duo-zinc-bg:#173224;
+    --duo-zinc-stroke:#2B5C41;
     --duo-zinc-fill:#42A174;
-    --duo-zinc-ink:#78D8A8;
-    --duo-zinc-orb:#F0CF7E;
+    --duo-zinc-ink:#7ED4A3;
+    --duo-zinc-orb:#F0C674;
 
-    --duo-wash-bg:#18363A;
-    --duo-wash-stroke:#30676E;
+    --duo-wash-bg:#143232;
+    --duo-wash-stroke:#265553;
     --duo-wash-fill:#3CA3AA;
-    --duo-wash-ink:#75DCE2;
+    --duo-wash-ink:#66DFD1;
     --duo-wash-bubble:#BEEFF2;
 
-    --duo-oral-bg:#2B2742;
-    --duo-oral-stroke:#534C7C;
+    --duo-oral-bg:#27213B;
+    --duo-oral-stroke:#4B3F6E;
     --duo-oral-fill:#7B6BC9;
-    --duo-oral-ink:#B8A9F5;
+    --duo-oral-ink:#C4B3F0;
     --duo-oral-spark:#8BE2CD;
 
-    --svg-thermo-bg:#2A4244;
-    --svg-thermo-rim:#84C4A8;
-    --svg-thermo-fill:#1F3436;
-    --svg-thermo-mercury:#F28B95;
-    --svg-thermo-bulb:#F28B95;
-    --svg-thermo-ticks:#A7BABA;
-    --svg-thermo-warn:#E0C997;
-    --svg-thermo-warn-ink:#172728;
-    --svg-pharm-bg:#1F3436;
-    --svg-pharm-bubble:#4FD1C5;
-    --svg-pharm-dots:#0F1B1C;
-    --svg-pharm-wave:#E0C997;
-    --svg-growth-bar1:#84C4A8;
-    --svg-growth-bar2:#4FD1C5;
+    --svg-thermo-bg:#264148;
+    --svg-thermo-rim:#7ED4A3;
+    --svg-thermo-fill:#192F34;
+    --svg-thermo-mercury:#F49586;
+    --svg-thermo-bulb:#F49586;
+    --svg-thermo-ticks:#A4BEB9;
+    --svg-thermo-warn:#F0C674;
+    --svg-thermo-warn-ink:#122226;
+    --svg-pharm-bg:#143232;
+    --svg-pharm-bubble:#66DFD1;
+    --svg-pharm-dots:#0B1618;
+    --svg-pharm-wave:#F0C674;
+    --svg-growth-bar1:#7ED4A3;
+    --svg-growth-bar2:#66DFD1;
     --svg-growth-bar3:#2A9D8F;
-    --svg-growth-line:#E0C997;
+    --svg-growth-line:#F0C674;
   }
 }
 
@@ -292,6 +300,7 @@ body{
   line-height:1.75;
   -webkit-font-smoothing:antialiased;
 }
+h1,h2,h3,.welcome,.hero-title,.brand{font-family:'Readex Pro',Vazirmatn,'Noto Sans Arabic UI',Tahoma,Arial,sans-serif}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}

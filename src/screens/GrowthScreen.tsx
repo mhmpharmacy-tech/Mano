@@ -102,19 +102,19 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           testId="growth-age-conflict"
         />
       ) : null}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCDCE9]/75 bg-gradient-to-l from-[#E1F1F7]/80 via-white to-white p-4 dark:border-[#28536B] dark:from-[#142E3D]/70 dark:via-[#122226] dark:to-[#122226]">
         <div>
-          <h1 className="text-xl font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
             پایش رشد WHO و نقاط عطف تکامل کودک
           </h1>
-          <p className="mt-1 text-xs text-[#52675D] dark:text-[#B2C2BC]">
+          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
             منحنی رسمی سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -126,10 +126,10 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
         <button
           type="button"
           onClick={() => setActiveTab('chart')}
-          className={`min-h-[44px] rounded-xl border px-4 text-xs font-bold ${
+          className={`min-h-[44px] rounded-xl border px-4 text-xs font-bold transition-colors ${
             activeTab === 'chart'
-              ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-              : 'border-[#E3DFD3] bg-white text-[#52675D] dark:border-[#2A4244] dark:bg-[#172728]'
+              ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+              : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]'
           }`}
         >
           منحنی رشد استاندارد WHO
@@ -137,10 +137,10 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
         <button
           type="button"
           onClick={() => setActiveTab('milestones')}
-          className={`min-h-[44px] rounded-xl border px-4 text-xs font-bold ${
+          className={`min-h-[44px] rounded-xl border px-4 text-xs font-bold transition-colors ${
             activeTab === 'milestones'
-              ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-              : 'border-[#E3DFD3] bg-white text-[#52675D] dark:border-[#2A4244] dark:bg-[#172728]'
+              ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+              : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]'
           }`}
         >
           نقاط عطف تکامل ({toPersianDigits(checkedMilestones.length)})
@@ -152,11 +152,11 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           {/* Measurement Form */}
           <form
             onSubmit={handleRecordMeasurement}
-            className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-4 dark:border-[#2A4244] dark:bg-[#172728]"
+            className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <div className="text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">
+                <div className="text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
                   ۱. جنسیت کودک (الزامی برای جداول WHO)
                 </div>
                 <div className="mt-2 flex gap-2">
@@ -166,8 +166,8 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                     onClick={() => setSelectedSex('boy')}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'boy'
-                        ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-                        : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436]'
+                        ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
+                        : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
                     }`}
                   >
                     پسر
@@ -178,8 +178,8 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                     onClick={() => setSelectedSex('girl')}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'girl'
-                        ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-                        : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436]'
+                        ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
+                        : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
                     }`}
                   >
                     دختر
@@ -188,7 +188,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
               </div>
 
               <div>
-                <div className="text-xs font-bold text-[#243D35] dark:text-[#F8F7F2]">۲. شاخص اندازه‌گیری</div>
+                <div className="text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">۲. شاخص اندازه‌گیری</div>
                 <div className="mt-2 flex gap-2">
                   <button
                     type="button"
@@ -198,8 +198,8 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                     }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       metricId === 'weight_for_age'
-                        ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-                        : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436]'
+                        ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+                        : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
                     }`}
                   >
                     وزن برای سن (kg)
@@ -212,8 +212,8 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                     }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       metricId === 'height_for_age'
-                        ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-                        : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#52675D] dark:border-[#2A4244] dark:bg-[#1F3436]'
+                        ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+                        : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
                     }`}
                   >
                     قد برای سن (cm)
@@ -235,7 +235,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   value={ageMonthsText}
                   onChange={(e) => setAgeMonthsText(e.target.value)}
                   placeholder="مثلاً 12"
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm tabular-nums dark:border-[#2A4244] dark:bg-[#1F3436]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
                 />
               </div>
               <div>
@@ -250,14 +250,14 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   value={measuredValueText}
                   onChange={(e) => setMeasuredValueText(e.target.value)}
                   placeholder={metricId === 'weight_for_age' ? 'مثلاً 9.5' : 'مثلاً 75.5'}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm tabular-nums dark:border-[#2A4244] dark:bg-[#1F3436]"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
                   data-testid="growth-save-btn"
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#426B59] px-4 text-xs font-bold text-white dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
                 >
                   <Plus className="h-4 w-4" />
                   <span>ثبت و رسم روی نمودار</span>
@@ -266,12 +266,12 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
             </div>
 
             {metricId === 'height_for_age' ? (
-              <label className="flex items-start gap-2.5 rounded-2xl border border-[#EEDBBE] bg-[#FDF5E6] p-3 text-xs font-bold text-[#6A4008] dark:border-[#5A4929] dark:bg-[#332917] dark:text-[#F4DFB8]">
+              <label className="flex items-start gap-2.5 rounded-2xl border border-[#EAD19E] bg-[#FBF1DC] p-3 text-xs font-bold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
                 <input
                   type="checkbox"
                   checked={heightMethodConfirmed}
                   onChange={(e) => setHeightMethodConfirmed(e.target.checked)}
-                  className="mt-0.5 h-5 w-5 accent-[#426B59]"
+                  className="mt-0.5 h-5 w-5 accent-[#0F5C58]"
                 />
                 <span>
                   تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و بالای ۲۴ ماه به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
@@ -307,17 +307,17 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           )}
 
           {/* Recorded Growth History */}
-          <section className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-3 dark:border-[#2A4244] dark:bg-[#172728]">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold">
-              <Scale className="h-4 w-4 text-[#426B59] dark:text-[#A7E1DF]" />
+          <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+            <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
+              <Scale className="h-4 w-4 text-[#165E7D] dark:text-[#75C9EE]" />
               <span>تاریخچه اندازه‌گیری‌های ثبت‌شده ({toPersianDigits(growthMeasurements.length)})</span>
             </h2>
             {growthMeasurements.length === 0 ? (
-              <p className="text-xs text-[#52675D] dark:text-[#B2C2BC]">
+              <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
                 هنوز اندازه‌گیری ثبت نشده است. با فرم بالا اولین وزن یا قد کودک را ثبت کنید تا روند رشد شکل بگیرد.
               </p>
             ) : (
-              <ul className="divide-y divide-[#E3DFD3] dark:divide-[#2A4244]">
+              <ul className="divide-y divide-[#E5E0D5] dark:divide-[#264148]">
                 {growthMeasurements.map((entry) => (
                   <li key={entry.id} className="flex items-center justify-between gap-2 py-2.5 text-xs">
                     <div>
@@ -325,8 +325,8 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                         {entry.metricId === 'weight_for_age' ? 'وزن' : 'قد'} ·{' '}
                         {toPersianDigits(entry.measuredValue)} {entry.metricId === 'weight_for_age' ? 'kg' : 'cm'}
                       </span>
-                      <span className="mx-1.5 text-[#52675D]">·</span>
-                      <span className="text-[#52675D] dark:text-[#B2C2BC]">
+                      <span className="mx-1.5 text-[#476260]">·</span>
+                      <span className="text-[#476260] dark:text-[#A4BEB9]">
                         سن {toPersianDigits(entry.ageMonths)} ماه · {entry.bandLabelFa}
                       </span>
                     </div>
@@ -334,7 +334,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                       type="button"
                       onClick={() => deleteGrowthMeasurement(entry.id)}
                       aria-label="حذف اندازه‌گیری"
-                      className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[#52675D] hover:text-[#B93838]"
+                      className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[#476260] hover:text-[#B84231]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -358,14 +358,14 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
               return (
                 <article
                   key={ms.id}
-                  className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-3 dark:border-[#2A4244] dark:bg-[#172728]"
+                  className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-xs font-semibold text-[#426B59] dark:text-[#A7E1DF]">
+                      <div className="text-xs font-semibold text-[#165E7D] dark:text-[#75C9EE]">
                         {ms.ageRangeLabelFa} · {ms.domainLabelFa}
                       </div>
-                      <h3 className="mt-1 text-sm font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+                      <h3 className="font-display-fa mt-1 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
                         مهارت‌های مورد انتظار این بازه
                       </h3>
                     </div>
@@ -374,8 +374,8 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                       onClick={() => toggleMilestone(ms.id)}
                       className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold ${
                         checked
-                          ? 'border-[#426B59] bg-[#DCE8DF] text-[#426B59] dark:border-[#A7E1DF] dark:bg-[#1F3436] dark:text-[#A7E1DF]'
-                          : 'border-[#E3DFD3] text-[#52675D] dark:border-[#2A4244]'
+                          ? 'border-[#266B45] bg-[#E7F3E8] text-[#266B45] dark:border-[#7ED4A3] dark:bg-[#173224] dark:text-[#7ED4A3]'
+                          : 'border-[#E5E0D5] text-[#476260] dark:border-[#264148] dark:text-[#A4BEB9]'
                       }`}
                     >
                       <CheckSquare className="h-4 w-4" />
@@ -383,13 +383,13 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                     </button>
                   </div>
 
-                  <ul className="list-disc space-y-1 pr-5 text-xs leading-6 text-[#243D35] dark:text-[#F8F7F2]">
+                  <ul className="list-disc space-y-1 pr-5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
                     {[...ms.motorSkillsFa, ...ms.languageSocialFa].map((s, idx) => (
                       <li key={idx}>{s}</li>
                     ))}
                   </ul>
 
-                  <div className="rounded-2xl bg-[#FDF5E6] p-3 text-xs text-[#6A4008] dark:bg-[#332917] dark:text-[#F4DFB8]">
+                  <div className="rounded-2xl border border-[#EAD19E]/60 bg-[#FBF1DC] p-3 text-xs text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
                     <span className="font-bold">چه زمانی با پزشک مطرح شود: </span>
                     {ms.whenToDiscussFa}
                   </div>

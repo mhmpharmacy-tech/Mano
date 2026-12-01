@@ -18,30 +18,30 @@ const STYLE_MAP: Record<
 > = {
   danger: {
     container:
-      'bg-[#FDECEE] dark:bg-[#4A1D22] border-[#EABAC0] dark:border-[#72443B] text-[#6B1D1D] dark:text-[#FDECEE]',
-    title: 'text-[#B93838] dark:text-[#F28B95]',
-    iconWrap: 'bg-[#FADADF] dark:bg-[#5E282E] text-[#B93838] dark:text-[#F28B95]',
+      'bg-[#FCECE7] dark:bg-[#3A201E] border-[#F2C9BE] dark:border-[#6B3934] text-[#8E2B1E] dark:text-[#FCECE7]',
+    title: 'text-[#B84231] dark:text-[#F49586]',
+    iconWrap: 'bg-[#F9DDD4] dark:bg-[#522A27] text-[#B84231] dark:text-[#F49586]',
     Icon: ShieldAlert,
   },
   caution: {
     container:
-      'bg-[#FDF5E6] dark:bg-[#332917] border-[#EEDBBE] dark:border-[#5A4929] text-[#6A4008] dark:text-[#F4DFB8]',
-    title: 'text-[#8A530B] dark:text-[#E0C997]',
-    iconWrap: 'bg-[#F4DFB8] dark:bg-[#473920] text-[#8A530B] dark:text-[#E0C997]',
+      'bg-[#FBF1DC] dark:bg-[#332714] border-[#EAD19E] dark:border-[#5C4624] text-[#6B410B] dark:text-[#F8E3B8]',
+    title: 'text-[#74450A] dark:text-[#F0C674]',
+    iconWrap: 'bg-[#F5E3BE] dark:bg-[#49371D] text-[#74450A] dark:text-[#F0C674]',
     Icon: AlertTriangle,
   },
   success: {
     container:
-      'bg-[#EDF4EF] dark:bg-[#1C382B] border-[#BEDAC9] dark:border-[#366852] text-[#1D4D37] dark:text-[#DDF5E8]',
-    title: 'text-[#426B59] dark:text-[#84C4A8]',
-    iconWrap: 'bg-[#DCE8DF] dark:bg-[#244838] text-[#426B59] dark:text-[#84C4A8]',
+      'bg-[#E7F3E8] dark:bg-[#173224] border-[#C4E0C7] dark:border-[#2B5C41] text-[#1D5436] dark:text-[#E7F3E8]',
+    title: 'text-[#266B45] dark:text-[#7ED4A3]',
+    iconWrap: 'bg-[#D6ECDA] dark:bg-[#224734] text-[#266B45] dark:text-[#7ED4A3]',
     Icon: CheckCircle2,
   },
   info: {
     container:
-      'bg-[#DCEAF4] dark:bg-[#1A3142] border-[#B8D2E3] dark:border-[#335C7B] text-[#1D405C] dark:text-[#D8EEFA]',
-    title: 'text-[#2A587D] dark:text-[#7CC6EE]',
-    iconWrap: 'bg-[#DCEAF4] dark:bg-[#223F54] text-[#2A587D] dark:text-[#7CC6EE]',
+      'bg-[#E1F1F7] dark:bg-[#142E3D] border-[#BCDCE9] dark:border-[#28536B] text-[#124C66] dark:text-[#D8F1FC]',
+    title: 'text-[#124C66] dark:text-[#75C9EE]',
+    iconWrap: 'bg-[#CEE7F1] dark:bg-[#1E4155] text-[#165E7D] dark:text-[#75C9EE]',
     Icon: Info,
   },
 };
@@ -72,7 +72,7 @@ export const SeverityAlert: React.FC<SeverityAlertProps> = ({
           <Icon className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1 space-y-1.5">
-          <h3 className={`text-sm font-bold leading-6 ${palette.title}`}>{title}</h3>
+          <h3 className={`font-display-fa text-sm font-bold leading-6 ${palette.title}`}>{title}</h3>
           {body ? <p className="text-sm leading-6 whitespace-pre-line">{body}</p> : null}
           {bullets && bullets.length > 0 ? (
             <ul className="list-disc space-y-1 pr-5 text-sm leading-6">

@@ -35,17 +35,17 @@ function CareWorkspace({client,role,pharmacyId}: Props) {
     setCards(await client.listCare(id));setView('care');
   }
   async function refreshCards(){setCards(await client.listCare(selected));}
-  const btn='rounded-xl border border-[#E3DFD3] bg-white px-4 py-3 text-sm font-semibold text-[#426B59] disabled:opacity-50';
-  return <section dir="rtl" className="space-y-4 text-[#243D35]" aria-label="پیش‌نمایش داخلی چرخه مراقبت">
-    <p role="note" className="rounded-xl bg-[#FDF5E6] p-3 text-sm">محیط آزمایشی با داده ساختگی؛ برای درمان یا اطلاعات بیمار استفاده نشود.</p>
-    <h2 className="text-lg font-extrabold">{role==='parent'?'مراقبت خانواده':'پنل آزمایشی داروساز'}</h2>
+  const btn='rounded-xl border border-[#E5E0D5] bg-white px-4 py-3 text-sm font-semibold text-[#0F5C58] transition-colors hover:border-[#0F5C58] disabled:opacity-50 dark:border-[#264148] dark:bg-[#192F34] dark:text-[#66DFD1]';
+  return <section dir="rtl" className="space-y-4 text-[#122B2A] dark:text-[#F6F4EE]" aria-label="پیش‌نمایش داخلی چرخه مراقبت">
+    <p role="note" className="rounded-xl border border-[#EAD19E] bg-[#FBF1DC] p-3 text-sm text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">محیط آزمایشی با داده ساختگی؛ برای درمان یا اطلاعات بیمار استفاده نشود.</p>
+    <h2 className="font-display-fa text-lg font-extrabold">{role==='parent'?'مراقبت خانواده':'پنل آزمایشی داروساز'}</h2>
     <nav aria-label="مسیر آزمایشی مراقبت" className="flex flex-wrap gap-2">
       <button className={btn} disabled={busy} onClick={()=>setView('home')}>خانه</button>
       <button className={btn} disabled={busy} onClick={()=>void run(async()=>{await loadProfiles();setView('profile');})}>پرونده کودک</button>
       <button className={btn} disabled={busy||!selected} onClick={()=>void run(async()=>{await refreshCards();setView('care');})}>کارت مراقبت</button>
     </nav>
-    {view==='home'&&<div className="rounded-2xl border border-[#E3DFD3] bg-[#EDF4EF] p-4">
-      <h3 className="font-bold">ادامه مراقبت قبلی</h3>
+    {view==='home'&&<div className="rounded-[20px] border border-[#E5E0D5] bg-[#F1F7F5] p-4 dark:border-[#264148] dark:bg-[#122226]">
+      <h3 className="font-display-fa font-bold">ادامه مراقبت قبلی</h3>
       <button className={btn} disabled={busy} onClick={()=>void run(async()=>{await loadProfiles();setView('profile');})}>انتخاب پرونده آزمایشی</button>
     </div>}
     {view==='profile'&&<div className="space-y-2">
@@ -54,14 +54,14 @@ function CareWorkspace({client,role,pharmacyId}: Props) {
       {profiles.map(p=><button key={p.id} className={btn+' block w-full text-right'} disabled={busy} onClick={()=>void run(()=>selectProfile(p.id))}>{p.alias} ـ {p.ageMonths} ماه</button>)}
     </div>}
     {view==='care'&&selected&&<div className="space-y-3">
-      {role==='parent'&&<div className="rounded-xl border border-[#E3DFD3] p-3">
+      {role==='parent'&&<div className="rounded-xl border border-[#E5E0D5] p-3 dark:border-[#264148]">
         <label className="flex items-center gap-2"><input type="checkbox" checked={consent} disabled={busy} onChange={e=>setConsent(e.target.checked)} /> رضایت آزمایشی برای همین داروخانه</label>
         <div className="flex flex-wrap gap-2">
           <button className={btn} disabled={busy||!consent} onClick={()=>void run(async()=>{await client.grant(selected,pharmacyId,consent);setConsent(false);await refreshCards();})}>اعطای دسترسی</button>
           <button className={btn} disabled={busy} onClick={()=>void run(async()=>{await client.revoke(selected,pharmacyId);setConsent(false);await refreshCards();})}>لغو دسترسی</button>
         </div>
       </div>}
-      {role==='pharmacist'&&<div className="rounded-xl border border-[#E3DFD3] p-3">
+      {role==='pharmacist'&&<div className="rounded-xl border border-[#E5E0D5] p-3 dark:border-[#264148]">
         <label className="flex items-center gap-2"><input type="checkbox" checked={consent} disabled={busy} onChange={e=>setConsent(e.target.checked)} /> تأیید صدور کارت نمونه</label>
         <button className={btn} disabled={busy||!consent} onClick={()=>void run(async()=>{await client.issueCare(selected,pharmacyId,consent);setConsent(false);await refreshCards();})}>صدور کارت مراقبت آزمایشی</button>
       </div>}
@@ -69,8 +69,8 @@ function CareWorkspace({client,role,pharmacyId}: Props) {
       {cards.length===0&&<p>کارت قابل مشاهده وجود ندارد.</p>}
       {cards.map(c=>{
         const next=role==='parent'?(c.state==='issued'?'acknowledged':c.state==='acknowledged'?'followup_requested':null):c.state==='followup_requested'?'closed':null;
-        return <article key={c.id} className="rounded-2xl border border-[#E3DFD3] bg-white p-4 space-y-2">
-          <h3 className="font-bold">کارت مراقبت نمونه</h3><p>{labels[c.state]}</p>
+        return <article key={c.id} className="space-y-2 rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+          <h3 className="font-display-fa font-bold">کارت مراقبت نمونه</h3><p>{labels[c.state]}</p>
           {next&&<button className={btn} disabled={busy} onClick={()=>void run(async()=>{await client.transitionCare(selected,c.id,next);await refreshCards();})}>{next==='acknowledged'?'تأیید دریافت':next==='followup_requested'?'درخواست پیگیری':'بستن پیگیری آزمایشی'}</button>}
         </article>;
       })}

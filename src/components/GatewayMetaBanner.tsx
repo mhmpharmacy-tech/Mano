@@ -20,8 +20,8 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
       : 'پیش‌نویس دستیار — نیازمند تایید (ASSISTANT_DRAFT)';
 
   const containerStyle = isUnknown || isReview
-    ? 'border-[#EEDBBE] bg-[#FDF5E6] text-[#6A4008] dark:border-[#5A4929] dark:bg-[#332917] dark:text-[#F4DFB8]'
-    : 'border-[#E3DFD3] bg-[#EDF4EF] text-[#243D35] dark:border-[#2A4244] dark:bg-[#1F3436] dark:text-[#F8F7F2]';
+    ? 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]'
+    : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]';
 
   return (
     <div
@@ -35,7 +35,7 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
           ) : isReview ? (
             <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
           ) : (
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#426B59] dark:text-[#A7E1DF]" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#0F5C58] dark:text-[#66DFD1]" />
           )}
           <span>{badgeLabel}</span>
         </span>
@@ -44,7 +44,7 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
         </span>
       </div>
 
-      {policyError ? <p className="font-semibold text-[#B93838] dark:text-[#F28B95]">{policyError}</p> : null}
+      {policyError ? <p className="font-semibold text-[#B84231] dark:text-[#F49586]">{policyError}</p> : null}
 
       {meta.warningsFa.length > 0 ? (
         <ul className="list-disc pr-4 space-y-0.5 opacity-90">

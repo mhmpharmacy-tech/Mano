@@ -5,6 +5,11 @@ import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -31,6 +36,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -50,6 +56,7 @@ import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DeviceThermostat
+import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Language
@@ -260,6 +267,7 @@ private data class NavTab(
   val route: Any,
   val tag: String,
   val accentRole: TopicAccentRole,
+  val opensDrawer: Boolean = false,
 )
 
 private data class DrawerNavItem(
@@ -332,6 +340,7 @@ fun ManoApp(
   var showGlobalSearchSheet by remember { mutableStateOf(false) }
   var showVisitDraftSheet by remember { mutableStateOf(false) }
   var manualOnboardingOpen by remember { mutableStateOf(forceShowOnboarding) }
+  var isPreviewBannerDismissed by remember { mutableStateOf(false) }
   var localEraseEpoch by remember { mutableIntStateOf(0) }
   val caregiverSessionKey = "${currentUser?.uid ?: "guest"}_$localEraseEpoch"
 
@@ -759,9 +768,9 @@ fun ManoApp(
       listOf(
         NavTab("خانه", Icons.Rounded.Home, Icons.Outlined.Home, HomeRoute, "nav_home", TopicAccentRole.TEAL),
         NavTab("علائم", Icons.Rounded.HealthAndSafety, Icons.Outlined.HealthAndSafety, SymptomsRoute(), "nav_symptoms", TopicAccentRole.CORAL),
-        NavTab("مکمل و بهداشت", Icons.Rounded.Spa, Icons.Outlined.Spa, SupplementsHygieneRoute, "nav_supplements_hygiene", TopicAccentRole.SAGE),
-        NavTab("داروساز", Icons.Rounded.LocalPharmacy, Icons.Outlined.LocalPharmacy, AskPharmacistRoute(), "nav_pharmacist", TopicAccentRole.TEAL),
-        NavTab("رشد", Icons.Rounded.ChildCare, Icons.Outlined.ChildCare, GrowthRoute, "nav_growth", TopicAccentRole.SKY),
+        NavTab("تب‌بر", Icons.Rounded.DeviceThermostat, Icons.Rounded.DeviceThermostat, FeverDoseCalculatorRoute(), "nav_fever", TopicAccentRole.TEAL),
+        NavTab("رشد", Icons.Rounded.ChildCare, Icons.Outlined.ChildCare, GrowthRoute, "nav_growth", TopicAccentRole.SAGE),
+        NavTab("همه", Icons.Rounded.GridView, Icons.Rounded.GridView, HomeRoute, "nav_all", TopicAccentRole.PLUM, opensDrawer = true),
       )
     }
 
@@ -781,8 +790,9 @@ fun ManoApp(
     }
     val poppedWithinTab =
       when {
-        route is SupplementsHygieneRoute && currentDest?.hasRoute<SkinRoute>() == true ->
-          navController.popBackStack<SupplementsHygieneRoute>(inclusive = false)
+        route is FeverDoseCalculatorRoute &&
+          (currentDest?.hasRoute<MedicinesRoute>() == true || currentDest?.hasRoute<MedicineDetailRoute>() == true) ->
+          navController.popBackStack<FeverDoseCalculatorRoute>(inclusive = false)
         route is GrowthRoute &&
           (currentDest?.hasRoute<NutritionRoute>() == true || currentDest?.hasRoute<VaccinesRoute>() == true) ->
           navController.popBackStack<GrowthRoute>(inclusive = false)
@@ -826,22 +836,22 @@ fun ManoApp(
 
           val drawerLinks =
             listOf(
-              DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.TEAL, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
-              DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
-              DrawerNavItem("داروهای کودک و سرنگ دوز", Icons.Rounded.MedicalServices, MedicinesRoute, TopicAccentRole.TEAL, PediatricIconKind.MEDICINE, testTag = "drawer_medicines_item"),
-              DrawerNavItem("مکمل‌ها و بهداشت کودک", Icons.Rounded.Spa, SupplementsHygieneRoute, TopicAccentRole.TEAL, PediatricIconKind.SUPPLEMENTS),
-              DrawerNavItem("سوال از داروساز (مشاوره دارویی)", Icons.Rounded.LocalPharmacy, AskPharmacistRoute(), TopicAccentRole.TEAL, PediatricIconKind.SAFETY_SHIELD),
+              DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
+              DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.PLUM, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
+              DrawerNavItem("داروهای کودک و سرنگ دوز", Icons.Rounded.MedicalServices, MedicinesRoute, TopicAccentRole.SKY, PediatricIconKind.MEDICINE, testTag = "drawer_medicines_item"),
+              DrawerNavItem("مکمل‌ها و بهداشت کودک", Icons.Rounded.Spa, SupplementsHygieneRoute, TopicAccentRole.GOLD, PediatricIconKind.SUPPLEMENTS, testTag = "drawer_supplements_item"),
+              DrawerNavItem("سوال از داروساز (مشاوره دارویی)", Icons.Rounded.LocalPharmacy, AskPharmacistRoute(), TopicAccentRole.PLUM, PediatricIconKind.SAFETY_SHIELD, testTag = "drawer_pharmacist_item"),
               DrawerNavItem("موضوعات سلامت", Icons.Rounded.HealthAndSafety, TopicsRoute(), TopicAccentRole.CORAL, PediatricIconKind.URGENT),
               DrawerNavItem("پوست و پوشک", Icons.Rounded.Spa, SkinRoute, TopicAccentRole.SAGE, PediatricIconKind.DIAPER),
               DrawerNavItem("وسایل مراقبتی (نبولایزر/بخور)", Icons.Rounded.MedicalServices, DevicesRoute, TopicAccentRole.SKY, PediatricIconKind.DEVICE),
-              DrawerNavItem("رشد و تکامل", Icons.Rounded.ChildCare, GrowthRoute, TopicAccentRole.SKY, PediatricIconKind.GROWTH),
-              DrawerNavItem("برنامه واکسیناسیون و یادآور", Icons.Rounded.Vaccines, VaccinesRoute, TopicAccentRole.SAGE, PediatricIconKind.VACCINE),
-              DrawerNavItem("غذای سالم و مقوی کودک", Icons.Rounded.Restaurant, NutritionRoute, TopicAccentRole.MANGO, PediatricIconKind.SUPPLEMENTS),
-              DrawerNavItem("پرسش‌های پرتکرار (FAQ)", Icons.AutoMirrored.Rounded.Help, FaqRoute(), TopicAccentRole.PLUM, PediatricIconKind.FAQ),
-              DrawerNavItem("فرزند من", Icons.Rounded.PersonOutline, MyChildRoute, TopicAccentRole.MANGO, PediatricIconKind.CHILD_HEALTH),
-              DrawerNavItem("منابع علمی و حریم خصوصی", Icons.Rounded.HealthAndSafety, InfoRoute("sources"), TopicAccentRole.GOLD, PediatricIconKind.COMPARE_LAB),
+              DrawerNavItem("رشد و تکامل", Icons.Rounded.ChildCare, GrowthRoute, TopicAccentRole.SAGE, PediatricIconKind.GROWTH),
+              DrawerNavItem("برنامه واکسیناسیون و یادآور", Icons.Rounded.Vaccines, VaccinesRoute, TopicAccentRole.PLUM, PediatricIconKind.VACCINE),
+              DrawerNavItem("غذای سالم و مقوی کودک", Icons.Rounded.Restaurant, NutritionRoute, TopicAccentRole.SAGE, PediatricIconKind.SUPPLEMENTS),
+              DrawerNavItem("پرسش‌های پرتکرار (FAQ)", Icons.AutoMirrored.Rounded.Help, FaqRoute(), TopicAccentRole.GOLD, PediatricIconKind.FAQ),
+              DrawerNavItem("فرزند من", Icons.Rounded.PersonOutline, MyChildRoute, TopicAccentRole.TEAL, PediatricIconKind.CHILD_HEALTH),
+              DrawerNavItem("منابع علمی و حریم خصوصی", Icons.Rounded.HealthAndSafety, InfoRoute("sources"), TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB),
               DrawerNavItem("اتصال دامنه (manokid.ir)", Icons.Rounded.Language, InfoRoute("domain"), TopicAccentRole.SKY, PediatricIconKind.FOLLOW_UP),
-              DrawerNavItem("تنظیمات دستگاه و انتشار", Icons.Rounded.Tune, InfoRoute("release"), TopicAccentRole.AQUA, PediatricIconKind.REMINDERS),
+              DrawerNavItem("تنظیمات دستگاه و انتشار", Icons.Rounded.Tune, InfoRoute("release"), TopicAccentRole.TEAL, PediatricIconKind.REMINDERS),
             )
 
           drawerLinks.forEach { item ->
@@ -995,156 +1005,234 @@ fun ManoApp(
           contentWindowInsets = WindowInsets.safeDrawing,
           snackbarHost = { SnackbarHost(snackbarHostState) },
           topBar = {
-            TopAppBar(
-              colors =
-                TopAppBarDefaults.topAppBarColors(
-                  containerColor = Color.Transparent,
-                  titleContentColor = MaterialTheme.colorScheme.onSurface,
-                ),
-              navigationIcon = {
-                if (!isHome) {
-                  IconButton(
-                    onClick = { navController.popBackStack() },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_back"),
-                  ) {
-                    Surface(
-                      color = topChipBg,
-                      shape = RoundedCornerShape(14.dp),
-                      border = BorderStroke(1.dp, topChipBorder),
-                      modifier = Modifier.size(38.dp),
+            Column(modifier = Modifier.fillMaxWidth()) {
+              TopAppBar(
+                colors =
+                  TopAppBarDefaults.topAppBarColors(
+                    containerColor = colors.background,
+                    titleContentColor = colors.ink,
+                  ),
+                navigationIcon = {
+                  if (!isHome) {
+                    IconButton(
+                      onClick = { navController.popBackStack() },
+                      modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_back"),
                     ) {
-                      Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                          Icons.AutoMirrored.Rounded.ArrowBack,
-                          contentDescription = "بازگشت",
-                          tint = TopicAccentRole.TEAL.resolveAccentColor(),
-                          modifier = Modifier.size(19.dp),
-                        )
+                      Surface(
+                        color = topChipBg,
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, topChipBorder),
+                        modifier = Modifier.size(38.dp),
+                      ) {
+                        Box(contentAlignment = Alignment.Center) {
+                          Icon(
+                            Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "بازگشت",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(19.dp),
+                          )
+                        }
                       }
                     }
                   }
-                } else {
-                  IconButton(
+                },
+                title = {
+                  Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier =
+                      Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable { navigateTopLevel(HomeRoute) }
+                        .padding(vertical = 4.dp, horizontal = 2.dp),
+                  ) {
+                    Image(
+                      painter = painterResource(R.drawable.img_mano_orbit_hero),
+                      contentDescription = "نشان مانو کید",
+                      contentScale = ContentScale.Fit,
+                      modifier = Modifier.size(32.dp),
+                    )
+                    Text(
+                      text = "مانو کید",
+                      style = MaterialTheme.typography.titleLarge,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = if (isDark) colors.ink else MaterialTheme.colorScheme.primary,
+                      maxLines = 1,
+                    )
+                  }
+                },
+                actions = {
+                  Surface(
                     onClick = { scope.launch { drawerState.open() } },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_menu"),
+                    color = MaterialTheme.colorScheme.primary,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier =
+                      Modifier
+                        .padding(end = 6.dp)
+                        .minimumInteractiveComponentSize()
+                        .testTag("topbar_menu"),
+                  ) {
+                    Row(
+                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                      Icon(
+                        imageVector = Icons.Rounded.GridView,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(16.dp),
+                      )
+                      Text(
+                        text = "ابزارها و پرونده",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        maxLines = 1,
+                      )
+                    }
+                  }
+                  if (useNavigationRail) {
+                    IconButton(
+                      onClick = { showGlobalSearchSheet = true },
+                      modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_search"),
+                    ) {
+                      Surface(
+                        color = colors.elevated,
+                        shape = CircleShape,
+                        border = BorderStroke(1.dp, topChipBorder),
+                        modifier = Modifier.size(38.dp),
+                      ) {
+                        Box(contentAlignment = Alignment.Center) {
+                          Icon(
+                            Icons.Rounded.Search,
+                            contentDescription = "جست‌وجوی سراسری",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp),
+                          )
+                        }
+                      }
+                    }
+                    IconButton(
+                      onClick = { viewModel.toggleDayNightTheme(isDark) },
+                      modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_theme_toggle"),
+                    ) {
+                      Surface(
+                        color = colors.elevated,
+                        shape = CircleShape,
+                        border = BorderStroke(1.dp, topChipBorder),
+                        modifier = Modifier.size(38.dp),
+                      ) {
+                        Box(contentAlignment = Alignment.Center) {
+                          Icon(
+                            imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                            contentDescription = if (isDark) "تغییر به حالت روز" else "تغییر به حالت شب",
+                            tint = if (isDark) MinimalGoldDark else MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp),
+                          )
+                        }
+                      }
+                    }
+                  }
+                  IconButton(
+                    onClick = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_my_child"),
                   ) {
                     Surface(
-                      color = topChipBg,
-                      shape = RoundedCornerShape(14.dp),
+                      color = colors.elevated,
+                      shape = CircleShape,
                       border = BorderStroke(1.dp, topChipBorder),
                       modifier = Modifier.size(38.dp),
                     ) {
                       Box(contentAlignment = Alignment.Center) {
                         Icon(
-                          Icons.Rounded.Menu,
-                          contentDescription = "فهرست دسترسی سریع",
-                          tint = TopicAccentRole.TEAL.resolveAccentColor(),
+                          Icons.Rounded.PersonOutline,
+                          contentDescription = "پروفایل فرزند من",
+                          tint = MaterialTheme.colorScheme.primary,
                           modifier = Modifier.size(19.dp),
                         )
                       }
                     }
                   }
-                }
-              },
-              title = {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                  Surface(
-                    color = topChipBg,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, topChipBorder),
-                    modifier = Modifier.size(36.dp),
-                  ) {
-                    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(3.dp)) {
-                      ManoBrandCrest(size = 30.dp, isDark = isDark)
-                    }
-                  }
-                  ManoKidWordmark(isDark = isDark, fontSize = 16.sp)
-                }
-              },
-              actions = {
-                IconButton(
-                  onClick = { viewModel.toggleDayNightTheme(isDark) },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_theme_toggle"),
+                },
+              )
+              HorizontalDivider(thickness = 0.75.dp, color = colors.border)
+              AnimatedVisibility(
+                visible = !isPreviewBannerDismissed,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+              ) {
+                Surface(
+                  color = colors.previewBanner.container,
+                  modifier = Modifier.fillMaxWidth().testTag("preview_notice_banner"),
                 ) {
-                  Surface(
-                    color = topChipBg,
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, topChipBorder),
-                    modifier = Modifier.size(38.dp),
-                  ) {
-                    Box(contentAlignment = Alignment.Center) {
-                      Icon(
-                        imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                        contentDescription = if (isDark) "تغییر به حالت روز" else "تغییر به حالت شب",
-                        tint = if (isDark) MinimalGoldDark else TopicAccentRole.PLUM.resolveAccentColor(),
-                        modifier = Modifier.size(19.dp),
+                  Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                      modifier =
+                        Modifier
+                          .fillMaxWidth()
+                          .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                      Text(
+                        text = "پیش‌نمایش داخلی و آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود.",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Medium,
+                        color = colors.previewBanner.accentInk,
+                        modifier = Modifier.weight(1f),
                       )
+                      IconButton(
+                        onClick = { isPreviewBannerDismissed = true },
+                        modifier =
+                          Modifier
+                            .minimumInteractiveComponentSize()
+                            .testTag("preview_notice_dismiss_btn"),
+                      ) {
+                        Icon(
+                          imageVector = Icons.Rounded.Close,
+                          contentDescription = "بستن پیام آموزشی",
+                          tint = colors.previewBanner.accentInk,
+                          modifier = Modifier.size(18.dp),
+                        )
+                      }
                     }
+                    HorizontalDivider(thickness = 0.75.dp, color = colors.previewBanner.border)
                   }
                 }
-                IconButton(
-                  onClick = { showGlobalSearchSheet = true },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_search"),
-                ) {
-                  Surface(
-                    color = topChipBg,
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, topChipBorder),
-                    modifier = Modifier.size(38.dp),
-                  ) {
-                    Box(contentAlignment = Alignment.Center) {
-                      Icon(
-                        Icons.Rounded.Search,
-                        contentDescription = "جست‌وجوی سراسری",
-                        tint = TopicAccentRole.TEAL.resolveAccentColor(),
-                        modifier = Modifier.size(19.dp),
-                      )
-                    }
-                  }
-                }
-                IconButton(
-                  onClick = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_my_child"),
-                ) {
-                  Surface(
-                    color = topChipBg,
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, topChipBorder),
-                    modifier = Modifier.size(38.dp),
-                  ) {
-                    Box(contentAlignment = Alignment.Center) {
-                      Icon(
-                        Icons.Rounded.PersonOutline,
-                        contentDescription = "پروفایل فرزند من",
-                        tint = TopicAccentRole.SKY.resolveAccentColor(),
-                        modifier = Modifier.size(19.dp),
-                      )
-                    }
-                  }
-                }
-              },
-            )
+              }
+            }
           },
           bottomBar = {
             if (!useNavigationRail) {
               ManoFloatingBottomNavBar(
                 tabs = primaryTabs,
                 isTabSelected = { tab ->
-                  when (tab.route) {
-                    is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
-                    is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
-                    is SupplementsHygieneRoute ->
-                      currentDest?.hasRoute<SupplementsHygieneRoute>() == true ||
-                        currentDest?.hasRoute<SkinRoute>() == true
-                    is AskPharmacistRoute -> currentDest?.hasRoute<AskPharmacistRoute>() == true
-                    is GrowthRoute ->
-                      currentDest?.hasRoute<GrowthRoute>() == true ||
-                        currentDest?.hasRoute<NutritionRoute>() == true ||
-                        currentDest?.hasRoute<VaccinesRoute>() == true
-                    else -> false
+                  if (tab.opensDrawer) {
+                    drawerState.isOpen
+                  } else {
+                    when (tab.route) {
+                      is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
+                      is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
+                      is FeverDoseCalculatorRoute ->
+                        currentDest?.hasRoute<FeverDoseCalculatorRoute>() == true ||
+                          currentDest?.hasRoute<MedicinesRoute>() == true ||
+                          currentDest?.hasRoute<MedicineDetailRoute>() == true
+                      is GrowthRoute ->
+                        currentDest?.hasRoute<GrowthRoute>() == true ||
+                          currentDest?.hasRoute<NutritionRoute>() == true ||
+                          currentDest?.hasRoute<VaccinesRoute>() == true
+                      else -> false
+                    }
                   }
                 },
-                onSelectTab = { tab -> navigateTopLevel(tab.route) },
+                onSelectTab = { tab ->
+                  if (tab.opensDrawer) {
+                    scope.launch { drawerState.open() }
+                  } else {
+                    navigateTopLevel(tab.route)
+                  }
+                },
               )
             }
           },
@@ -1152,25 +1240,29 @@ fun ManoApp(
           Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             if (useNavigationRail) {
               NavigationRail(
-                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.90f),
+                containerColor = colors.card,
                 modifier = Modifier.fillMaxHeight(),
               ) {
                 primaryTabs.forEach { tab ->
                   val selected =
-                    when (tab.route) {
-                      is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
-                      is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
-                      is SupplementsHygieneRoute ->
-                        currentDest?.hasRoute<SupplementsHygieneRoute>() == true ||
-                          currentDest?.hasRoute<SkinRoute>() == true
-                      is AskPharmacistRoute -> currentDest?.hasRoute<AskPharmacistRoute>() == true
-                      is GrowthRoute ->
-                        currentDest?.hasRoute<GrowthRoute>() == true ||
-                          currentDest?.hasRoute<NutritionRoute>() == true ||
-                          currentDest?.hasRoute<VaccinesRoute>() == true
-                      else -> false
+                    if (tab.opensDrawer) {
+                      drawerState.isOpen
+                    } else {
+                      when (tab.route) {
+                        is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
+                        is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
+                        is FeverDoseCalculatorRoute ->
+                          currentDest?.hasRoute<FeverDoseCalculatorRoute>() == true ||
+                            currentDest?.hasRoute<MedicinesRoute>() == true ||
+                            currentDest?.hasRoute<MedicineDetailRoute>() == true
+                        is GrowthRoute ->
+                          currentDest?.hasRoute<GrowthRoute>() == true ||
+                            currentDest?.hasRoute<NutritionRoute>() == true ||
+                            currentDest?.hasRoute<VaccinesRoute>() == true
+                        else -> false
+                      }
                     }
-                  val railAccent = tab.accentRole.resolveAccentColor()
+                  val railAccent = MaterialTheme.colorScheme.primary
                   val railProgress by
                     animateFloatAsState(
                       targetValue = if (selected) 1f else 0f,
@@ -1179,7 +1271,13 @@ fun ManoApp(
                     )
                   NavigationRailItem(
                     selected = selected,
-                    onClick = { navigateTopLevel(tab.route) },
+                    onClick = {
+                      if (tab.opensDrawer) {
+                        scope.launch { drawerState.open() }
+                      } else {
+                        navigateTopLevel(tab.route)
+                      }
+                    },
                     icon = {
                       ManoAlgorithmicNavIcon(
                         tabTag = tab.tag,
@@ -1339,6 +1437,7 @@ fun ManoApp(
                   hapticIntensity = hapticIntensity,
                   onNavigateTreatmentPlan = { navController.navigate(TreatmentPlanRoute) { launchSingleTop = true } },
                   treatmentPlanMedCount = treatmentPlan.medications.size,
+                  onNavigateFaq = { navController.navigate(FaqRoute()) { launchSingleTop = true } },
                 )
               }
 
@@ -2412,82 +2511,87 @@ private fun ManoFloatingBottomNavBar(
   isTabSelected: (NavTab) -> Boolean,
   onSelectTab: (NavTab) -> Unit,
 ) {
-  val isDark = LocalManoDarkTheme.current
   val colors = ManoTheme.colors
   val spacing = ManoTheme.spacing
-  val pillShape = ManoTheme.shapes.floatingDock
-  val borderColor = colors.border.copy(alpha = 0.88f)
 
-  Box(
-    modifier =
-      Modifier
-        .fillMaxWidth()
-        .navigationBarsPadding()
-        .padding(horizontal = spacing.md, vertical = spacing.xs),
-    contentAlignment = Alignment.Center,
+  Surface(
+    color = colors.card,
+    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+    border = BorderStroke(1.dp, colors.border),
+    shadowElevation = 4.dp,
+    modifier = Modifier.fillMaxWidth(),
   ) {
-    Surface(
-      color = colors.card.copy(alpha = 0.98f),
-      shape = pillShape,
-      border = BorderStroke(1.dp, borderColor),
-      shadowElevation = 0.dp,
-      modifier = Modifier.fillMaxWidth(),
+    Row(
+      modifier =
+        Modifier
+          .fillMaxWidth()
+          .navigationBarsPadding()
+          .padding(horizontal = spacing.sm, vertical = spacing.xs),
+      horizontalArrangement = Arrangement.spacedBy(spacing.xxs),
+      verticalAlignment = Alignment.CenterVertically,
     ) {
-      Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.xs, vertical = spacing.xxs),
-        horizontalArrangement = Arrangement.spacedBy(spacing.xxs),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        tabs.forEach { tab ->
-          val selected = isTabSelected(tab)
-          val tabAccent = tab.accentRole.resolveAccentColor()
-          val selectionProgress by
-            animateFloatAsState(
-              targetValue = if (selected) 1f else 0f,
-              animationSpec = spring(),
-              label = "navTabProgress_${tab.tag}",
-            )
-          val iconScale by
-            animateFloatAsState(
-              targetValue = if (selected) 1.06f else 1.0f,
-              animationSpec = spring(),
-              label = "navTabScale_${tab.tag}",
-            )
-          val activePillColor = tabAccent.copy(alpha = if (isDark) 0.16f else 0.10f)
-          val itemShape = RoundedCornerShape(22.dp)
+      tabs.forEach { tab ->
+        val selected = isTabSelected(tab)
+        val tabAccent = if (selected) tab.accentRole.resolveAccentColor() else colors.muted
+        val selectedBg =
+          when (tab.accentRole) {
+            TopicAccentRole.CORAL -> colors.coral.container
+            TopicAccentRole.SAGE -> colors.olive.container
+            TopicAccentRole.PLUM -> colors.lavender.container
+            else -> colors.sage.container
+          }
+        val selectedBorder =
+          when (tab.accentRole) {
+            TopicAccentRole.CORAL -> colors.coral.border
+            TopicAccentRole.SAGE -> colors.olive.border
+            TopicAccentRole.PLUM -> colors.lavender.border
+            else -> colors.sage.border
+          }
+        val selectionProgress by
+          animateFloatAsState(
+            targetValue = if (selected) 1f else 0f,
+            animationSpec = spring(),
+            label = "navTabProgress_${tab.tag}",
+          )
+        val iconScale by
+          animateFloatAsState(
+            targetValue = if (selected) 1.06f else 1.0f,
+            animationSpec = spring(),
+            label = "navTabScale_${tab.tag}",
+          )
+        val itemShape = RoundedCornerShape(14.dp)
 
-          Box(
-            contentAlignment = Alignment.Center,
-            modifier =
-              Modifier
-                .weight(1f)
-                .clip(itemShape)
-                .then(if (selected) Modifier.background(activePillColor) else Modifier)
-                .clickable { onSelectTab(tab) }
-                .minimumInteractiveComponentSize()
-                .padding(vertical = spacing.xs, horizontal = spacing.xxs)
-                .testTag(tab.tag),
+        Surface(
+          onClick = { onSelectTab(tab) },
+          color = if (selected) selectedBg else Color.Transparent,
+          border = if (selected) BorderStroke(1.dp, selectedBorder) else null,
+          shape = itemShape,
+          modifier =
+            Modifier
+              .weight(1f)
+              .minimumInteractiveComponentSize()
+              .testTag(tab.tag),
+        ) {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(vertical = spacing.xs, horizontal = spacing.xxs),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(3.dp),
           ) {
-            Column(
-              horizontalAlignment = Alignment.CenterHorizontally,
-              verticalArrangement = Arrangement.spacedBy(spacing.xxs),
-            ) {
-              ManoAlgorithmicNavIcon(
-                tabTag = tab.tag,
-                selectionProgress = selectionProgress,
-                accentColor = tabAccent,
-                inactiveColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
-                modifier = Modifier.size(23.dp).scale(iconScale),
-              )
-              Text(
-                text = tab.label,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                color = if (selected) tabAccent else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.84f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-              )
-            }
+            ManoAlgorithmicNavIcon(
+              tabTag = tab.tag,
+              selectionProgress = selectionProgress,
+              accentColor = tabAccent,
+              inactiveColor = colors.muted,
+              modifier = Modifier.size(22.dp).scale(iconScale),
+            )
+            Text(
+              text = tab.label,
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+              color = if (selected) tabAccent else colors.muted,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
           }
         }
       }

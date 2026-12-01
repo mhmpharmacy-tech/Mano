@@ -20,14 +20,14 @@ export const NonDrugFeverCareSheet: React.FC<NonDrugFeverCareSheetProps> = ({ op
       initialFocusRef={titleRef}
       onClose={onClose}
       closeOnBackdrop
-      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1B1C]/70 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[18px] border border-[#E3DFD3] bg-[#FFFFFF] p-5 shadow-2xl outline-none dark:border-[#2A4244] dark:bg-[#172728] sm:p-6"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/70 p-4 backdrop-blur-sm"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[18px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-2xl outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
     >
         <p id="mano-non-drug-fever-description" className="sr-only">مرور روش‌های مراقبت و هشدارها. برای بستن، کلید Escape را بزنید.</p>
-        <div className="flex items-center justify-between border-b border-[#E3DFD3] pb-3 dark:border-[#2A4244]">
+        <div className="flex items-center justify-between border-b border-[#E5E0D5] pb-3 dark:border-[#264148]">
           <div className="flex items-center gap-2.5">
-            <ThermometerSun className="h-5 w-5 text-[#426B59] dark:text-[#A7E1DF]" />
-            <h2 ref={titleRef} tabIndex={-1} className="text-base font-extrabold text-[#243D35] outline-none dark:text-[#F8F7F2]">
+            <ThermometerSun className="h-5 w-5 text-[#0F5C58] dark:text-[#66DFD1]" />
+            <h2 ref={titleRef} tabIndex={-1} className="text-base font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
               مراقبت‌های غیردارویی تب کودک
             </h2>
           </div>
@@ -35,15 +35,15 @@ export const NonDrugFeverCareSheet: React.FC<NonDrugFeverCareSheetProps> = ({ op
             type="button"
             onClick={onClose}
             aria-label="بستن"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#52675D] hover:bg-[#EDF4EF] dark:text-[#B2C2BC] dark:hover:bg-[#1F3436]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="mt-4 space-y-4 text-sm leading-6 text-[#243D35] dark:text-[#F8F7F2]">
-          <div className="rounded-2xl bg-[#EDF4EF] p-4 dark:bg-[#1F3436]">
-            <h3 className="mb-2 flex items-center gap-2 font-bold text-[#426B59] dark:text-[#A7E1DF]">
+        <div className="mt-4 space-y-4 text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+          <div className="rounded-2xl bg-[#F1F7F5] p-4 dark:bg-[#192F34]">
+            <h3 className="mb-2 flex items-center gap-2 font-bold text-[#0F5C58] dark:text-[#66DFD1]">
               <Droplets className="h-4 w-4" />
               <span>کارهای ایمن و کمک‌کننده:</span>
             </h3>
@@ -68,7 +68,7 @@ export const NonDrugFeverCareSheet: React.FC<NonDrugFeverCareSheetProps> = ({ op
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] w-full rounded-xl bg-[#426B59] px-4 text-sm font-bold text-white hover:bg-[#335547] dark:bg-[#A7E1DF] dark:text-[#0F1B1C]"
+            className="min-h-[44px] w-full rounded-xl bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
           >
             متوجه شدم
           </button>

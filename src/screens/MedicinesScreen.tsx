@@ -39,19 +39,19 @@ export const MedicinesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="medicines-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCE2DC]/75 bg-gradient-to-l from-[#E1F3F0]/80 via-white to-white p-4 dark:border-[#264148] dark:from-[#192F34]/80 dark:via-[#122226] dark:to-[#122226]">
         <div>
-          <h1 className="text-xl font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
             دارونامه اطفال، بررسی تداخل و چک‌لیست ایمنی
           </h1>
-          <p className="mt-1 text-xs text-[#52675D] dark:text-[#B2C2BC]">
+          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
             ۱۰ راهنمای تخصصی داروی کودک همراه با بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E3DFD3] px-3 text-xs font-bold dark:border-[#2A4244]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -59,8 +59,8 @@ export const MedicinesScreen: React.FC = () => {
       </div>
 
       {/* Pairwise Overlap Checker */}
-      <section className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-4 dark:border-[#2A4244] dark:bg-[#172728]">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+      <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
           <ArrowLeftRight className="h-5 w-5" />
           <span>بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو</span>
         </div>
@@ -71,7 +71,7 @@ export const MedicinesScreen: React.FC = () => {
             <select
               value={firstSlug}
               onChange={(e) => setFirstSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
             >
               {ALL_MEDICATIONS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -85,7 +85,7 @@ export const MedicinesScreen: React.FC = () => {
             <select
               value={secondSlug}
               onChange={(e) => setSecondSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E3DFD3] bg-[#EDF4EF] px-3 text-sm dark:border-[#2A4244] dark:bg-[#1F3436]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
             >
               {ALL_MEDICATIONS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -107,17 +107,17 @@ export const MedicinesScreen: React.FC = () => {
       {/* Searchable 10 Medications Grid */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+          <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
             فهرست داروهای کودک ({toPersianDigits(filteredMeds.length)})
           </h2>
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[#52675D]" />
+            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[#476260]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: استامینوفن، سیتیریزین، قطره آهن..."
-              className="min-h-[42px] w-full rounded-xl border border-[#E3DFD3] bg-white pr-9 pl-3 text-xs dark:border-[#2A4244] dark:bg-[#172728]"
+              className="min-h-[42px] w-full rounded-xl border border-[#E5E0D5] bg-white pr-9 pl-3 text-xs dark:border-[#264148] dark:bg-[#122226]"
             />
           </div>
         </div>
@@ -128,50 +128,50 @@ export const MedicinesScreen: React.FC = () => {
               key={med.slug}
               type="button"
               onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-              className="flex items-start justify-between gap-3 rounded-[18px] border border-[#E3DFD3] bg-white p-5 text-right transition-colors hover:border-[#426B59] dark:border-[#2A4244] dark:bg-[#172728] dark:hover:border-[#A7E1DF]"
+              className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 text-right shadow-xs transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#DCE8DF] text-[#426B59] dark:bg-[#1F3436] dark:text-[#A7E1DF]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
                   <Pill className="h-5 w-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-semibold text-[#52675D] dark:text-[#B2C2BC]">
+                  <div className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
                     {med.categoryFa} · {med.genericNameEn}
                   </div>
-                  <h3 className="mt-1 text-base font-extrabold text-[#243D35] dark:text-[#F8F7F2]">
+                  <h3 className="font-display-fa mt-1 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
                     {med.nameFa}
                   </h3>
-                  <p className="mt-1 text-xs leading-5 text-[#52675D] dark:text-[#B2C2BC]">
+                  <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
                     {med.shortSummaryFa}
                   </p>
                 </div>
               </div>
-              <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-[#52675D]" />
+              <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-[#476260]" />
             </button>
           ))}
         </div>
       </section>
 
       {/* 8-Step Medication Safety Checklist */}
-      <section className="rounded-[18px] border border-[#E3DFD3] bg-white p-5 space-y-4 dark:border-[#2A4244] dark:bg-[#172728]">
+      <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="flex items-center gap-2 text-base font-extrabold">
-              <ShieldCheck className="h-5 w-5 text-[#426B59] dark:text-[#A7E1DF]" />
+            <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold">
+              <ShieldCheck className="h-5 w-5 text-[#266B45] dark:text-[#7ED4A3]" />
               <span>چک‌لیست ۸ مرحله‌ای ایمنی مصرف دارو</span>
             </h2>
-            <p className="mt-0.5 text-xs text-[#52675D] dark:text-[#B2C2BC]">
+            <p className="mt-0.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
               {checklistProgress.statusHeadlineFa} — {checklistProgress.statusSublineFa}
             </p>
           </div>
-          <span className="tabular-nums text-sm font-extrabold text-[#426B59] dark:text-[#A7E1DF]">
+          <span className="tabular-nums text-sm font-extrabold text-[#266B45] dark:text-[#7ED4A3]">
             {toPersianDigits(checklistProgress.checkedCount)} از {toPersianDigits(checklistProgress.totalCount)}
           </span>
         </div>
 
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[#E3DFD3] dark:bg-[#2A4244]">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5E0D5] dark:bg-[#264148]">
           <div
-            className="h-full bg-[#426B59] transition-all dark:bg-[#A7E1DF]"
+            className="h-full bg-[#266B45] transition-all dark:bg-[#7ED4A3]"
             style={{ width: `${Math.round(checklistProgress.progressFraction * 100)}%` }}
           />
         </div>
@@ -179,7 +179,7 @@ export const MedicinesScreen: React.FC = () => {
         <div className="space-y-4">
           {MEDICATION_CHECK_CATEGORIES.map((cat) => (
             <div key={cat.id} className="space-y-2">
-              <h3 className="text-xs font-extrabold text-[#426B59] dark:text-[#A7E1DF]">{cat.labelFa}</h3>
+              <h3 className="text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">{cat.labelFa}</h3>
               <div className="space-y-2">
                 {MEDICATION_SAFETY_CHECKLIST_ITEMS.filter((i) => i.category === cat.id).map((item) => {
                   const checked = checkedMedSafetyIds.includes(item.id);
@@ -188,22 +188,22 @@ export const MedicinesScreen: React.FC = () => {
                       key={item.id}
                       className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3 text-xs leading-5 ${
                         checked
-                          ? 'border-[#BEDAC9] bg-[#EDF4EF] dark:border-[#366852] dark:bg-[#1C382B]'
-                          : 'border-[#E3DFD3] bg-[#EDF4EF] dark:border-[#2A4244] dark:bg-[#1F3436]'
+                          ? 'border-[#C4E0C7] bg-[#E7F3E8] dark:border-[#2B5C41] dark:bg-[#173224]'
+                          : 'border-[#E5E0D5] bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleMedSafetyItem(item.id)}
-                        className="mt-0.5 h-5 w-5 shrink-0 accent-[#426B59]"
+                        className="mt-0.5 h-5 w-5 shrink-0 accent-[#0F5C58]"
                       />
                       <div>
-                        <div className="font-bold text-[#243D35] dark:text-[#F8F7F2]">
-                          <CheckSquare className="ml-1 inline h-3.5 w-3.5 text-[#426B59] dark:text-[#A7E1DF]" />
+                        <div className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+                          <CheckSquare className="ml-1 inline h-3.5 w-3.5 text-[#266B45] dark:text-[#7ED4A3]" />
                           {item.stepNumberFa}: {item.titleFa}
                         </div>
-                        <div className="mt-0.5 text-[#52675D] dark:text-[#B2C2BC]">{item.detailTipFa}</div>
+                        <div className="mt-0.5 text-[#476260] dark:text-[#A4BEB9]">{item.detailTipFa}</div>
                       </div>
                     </label>
                   );
