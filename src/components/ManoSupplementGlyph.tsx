@@ -17,7 +17,7 @@ export function ManoSupplementGlyph({ productId }: { productId: string }) {
   const uid = useId();
   const layers = spec.icons[productId];
   if (!layers) return null;
-  return <span aria-hidden="true" data-testid={`supplement-glyph-${productId}`} className={`flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[16px] ${tones[productId]}`}>
+  return <span aria-hidden="true" data-testid={`supplement-glyph-${productId}`} className={`flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full ${tones[productId]}`}>
     <svg focusable="false" className="h-[43px] w-[43px]" viewBox={`0 0 ${spec.viewBox} ${spec.viewBox}`}>
       <defs>{layers.map((layer, i) => <linearGradient key={i} id={`${uid}-${i}`} gradientUnits="userSpaceOnUse" x1="6" y1="2" x2="40" y2="44">
         <stop offset="0" stopColor={layer.colors[0]}/><stop offset="1" stopColor={layer.colors[1]}/>

@@ -581,7 +581,7 @@ private fun BespokeIllustratedHeroBanner(
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val heroShape = RoundedCornerShape(24.dp)
+  val heroShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 48.dp, bottomEnd = 24.dp)
 
   Surface(
     shape = heroShape,
@@ -679,8 +679,7 @@ private fun BespokeIllustratedHeroBanner(
             )
             Surface(
               shape = CircleShape,
-              color = colors.heroGlass,
-              border = BorderStroke(1.25.dp, colors.heroGlassBorder),
+              color = Color.Transparent,
               modifier = Modifier.size(156.dp),
             ) {
               Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(10.dp)) {
@@ -738,8 +737,7 @@ private fun BespokeIllustratedHeroBanner(
               )
               Surface(
                 shape = CircleShape,
-                color = colors.heroGlass,
-                border = BorderStroke(1.2.dp, colors.heroGlassBorder),
+                color = Color.Transparent,
                 modifier = Modifier.size(74.dp),
               ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(6.dp)) {
@@ -1012,7 +1010,7 @@ private fun PracticalCareToolGroups(tools: List<HomeCareToolItem>, glyphs: Map<S
       if (items.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
           Text(group, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = colors.ink)
-          Surface(shape = RoundedCornerShape(18.dp), color = colors.card, border = BorderStroke(1.dp, colors.border)) {
+          Surface(color = Color.Transparent) {
             Column {
               items.forEachIndexed { index, tool ->
                 if (index > 0) HorizontalDivider(color = colors.border, modifier = Modifier.padding(horizontal = 12.dp))
@@ -1035,7 +1033,7 @@ private fun PracticalCareToolCard(
   val colors = ManoTheme.colors
   Surface(
     onClick = tool.onClick,
-    color = colors.card,
+    color = Color.Transparent,
     modifier = modifier.minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
     Row(
@@ -1047,9 +1045,8 @@ private fun PracticalCareToolCard(
         modifier =
           Modifier
             .size(46.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(tool.family.container)
-            .border(1.dp, tool.family.border, RoundedCornerShape(14.dp)),
+            .clip(CircleShape)
+            .background(tool.family.container),
         contentAlignment = Alignment.Center,
       ) {
         if (glyph != null) {
@@ -1091,10 +1088,7 @@ private fun FeverTimelineOverviewCard(
 ) {
   val colors = ManoTheme.colors
   Surface(
-    shape = RoundedCornerShape(20.dp),
-    color = colors.card,
-    border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 2.dp,
+    color = Color.Transparent,
     modifier = Modifier.fillMaxWidth().testTag("home_fever_timeline_card"),
   ) {
     Column(

@@ -20,6 +20,7 @@ import {
 import type { SupplementOrHygieneGuide } from '../domain/models.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoSupplementGlyph } from '../components/ManoSupplementGlyph.tsx';
 import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygieneRecommendedCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
@@ -42,6 +43,7 @@ import {
 } from '../domain/supplementAgeContext.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
+const GUIDE_ARTWORK: Record<string, string> = { supp_vit_ad_d3: 'rec_vit_d3', supp_iron: 'rec_iron_drops', supp_zinc_multi: 'rec_zinc_multi', supp_probiotic: 'rec_probiotic', supp_omega3: 'rec_omega3' };
 
 export const SupplementsHygieneScreen: React.FC<{
   initialTab?: 'supplements' | 'hygiene';
@@ -108,8 +110,8 @@ export const SupplementsHygieneScreen: React.FC<{
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
   return (
-    <div className="space-y-6" data-testid="supplements-hygiene-screen">
-      <div className="relative overflow-hidden rounded-[22px] border border-[#E5E0D5] bg-gradient-to-l from-[#E7F3E8]/55 via-white to-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:from-[#173224]/45 dark:via-[#122226] dark:to-[#122226]">
+    <div className="mano-flow-page space-y-7" data-testid="supplements-hygiene-screen">
+      <div className="relative overflow-hidden rounded-[24px_24px_48px_24px] bg-gradient-to-l from-[#E7F3E8]/75 via-transparent to-transparent p-5 dark:from-[#173224]/65">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-11 w-1 shrink-0 rounded-full bg-[#266B45] dark:bg-[#7ED4A3]" />
@@ -134,7 +136,7 @@ export const SupplementsHygieneScreen: React.FC<{
       </div>
 
       {/* Step 1: Tabs + Age Filter + Search */}
-      <section className="space-y-3.5 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]">
+      <section className="mano-flow-section space-y-3.5 px-3 py-4 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-extrabold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
             گام ۱ از ۳ · انتخاب بخش، سن کودک و جست‌وجو
@@ -271,7 +273,7 @@ export const SupplementsHygieneScreen: React.FC<{
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-1 md:grid-cols-2">
             {filteredGuides.map((guide) => {
               const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
               return (
@@ -281,13 +283,15 @@ export const SupplementsHygieneScreen: React.FC<{
                   onClick={() => setSelectedGuide(guide)}
                   data-testid={`supplement-guide-${guide.id}`}
                   aria-haspopup="dialog"
-                  className="group flex items-start justify-between gap-3.5 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-[0_2px_12px_rgba(18,43,42,0.03)] transition-all hover:border-[#0F5C58]/55 hover:shadow-sm dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]/60"
+                  className="group flex min-w-0 items-start justify-between gap-2.5 rounded-[18px] border-b border-[#E5E0D5]/80 px-2 py-4 text-right transition-colors hover:bg-[#E1F3F0]/50 dark:border-[#264148] dark:hover:bg-[#192F34]"
                 >
-                  {guide.photoPath ? (
+                  {GUIDE_ARTWORK[guide.id] ? (
+                    <ManoSupplementGlyph productId={GUIDE_ARTWORK[guide.id]} />
+                  ) : guide.photoPath ? (
                     <img
                       src={guide.photoPath}
                       alt={guide.titleFa}
-                      className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5]/80 object-contain dark:border-[#264148]"
+                      className="mano-product-photo aspect-[4/3] w-16 shrink-0 object-contain sm:w-20"
                     />
                   ) : null}
                   <div className="min-w-0 flex-1 space-y-1.5">
@@ -343,7 +347,7 @@ export const SupplementsHygieneScreen: React.FC<{
       <SupplementsHygieneRecommendedCard onAskPharmacist={(category) => navigate({ name: 'ask-pharmacist', initialTopic: category === 'skin' ? 'skin' : 'supplement' })} />
 
       {/* Daily Routine Progress Card */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+      <section className="mano-flow-section flex flex-wrap items-center justify-between gap-4 px-3 py-4 sm:px-5">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#E7F3E8] text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
             <ListChecks className="h-5 w-5" />
@@ -417,7 +421,7 @@ export const SupplementsHygieneScreen: React.FC<{
               <img
                 src={selectedGuide.photoPath}
                 alt={selectedGuide.titleFa}
-                className="mano-product-photo h-36 w-full rounded-[16px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
+                className="mano-product-photo h-36 w-full object-contain"
               />
             ) : null}
 

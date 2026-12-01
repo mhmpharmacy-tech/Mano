@@ -299,10 +299,14 @@
 .mano-product-photo {
   object-fit: contain;
   padding: .2rem;
-  background: linear-gradient(145deg, #f8faf7, #e1f3f0 70%, #efebf8);
+  background: transparent;
   border: 0;
-  border-radius: 22px;
+  border-radius: 10px;
 }
-.dark .mano-product-photo {
-  background: linear-gradient(145deg, #192f34, #143232 70%, #27213b);
-}
+/* The underlying packaging pixels are never recolored or masked. */
+.mano-flow-page { isolation: isolate; }
+.mano-flow-section { border-block-start: 1px solid var(--stroke); }
+.mano-flow-band { border-radius: 32px 32px 56px 32px; background: linear-gradient(145deg, color-mix(in srgb,var(--sage) 36%,transparent), transparent 68%); }
+.mano-flow-band > .mano-flow-section { border-block-start: 0; }
+@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--stroke); } }
+@media (prefers-reduced-motion: reduce) { .mano-flow-page * { scroll-behavior: auto; } }

@@ -77,3 +77,14 @@ test('five supplement artworks share one production asset without replacing deta
   const webCard = readFileSync(new URL('../components/SupplementsHygieneRecommendedCard.tsx', import.meta.url), 'utf8');
   assert.match(webCard, /selectedProduct\.photoPath/);
 });
+
+test('home and supplement lists use open flow sections and preserve emergency and detail paths', () => {
+  const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  const guides = readFileSync(new URL('../screens/SupplementsHygieneScreen.tsx', import.meta.url), 'utf8');
+  assert.match(home, /mano-flow-band/);
+  assert.match(home, /open-offline-emergency-btn/);
+  assert.match(home, /mano-orbit-transparent\.png/);
+  assert.match(guides, /GUIDE_ARTWORK\[guide.id\]/);
+  assert.match(guides, /selectedGuide\.photoPath/);
+  assert.match(guides, /mano-flow-section/);
+});
