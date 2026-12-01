@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "status": "unverified_intake",
+  "sourceArchive": "manokid_pediatric_catalog(20261201-154516).zip",
+  "sourceSha256": "f6b1ec3a25ce4937ede869e9eee70551c34b0f1ccc70fe6b4417ee50a8ad1677",
+  "categories": [
+    {
+      "id": "multivitamin",
+      "titleFa": "مولتی‌ویتامین کودکان",
+      "products": [
+        {
+          "id": "multi-sanostol",
+          "nameFa": "شربت مولتی سانستول (ساده)"
+        },
+        {
+          "id": "sanostol-plus-iron",
+          "nameFa": "شربت مولتی ویتامین سانستول پلاس آهن"
+        },
+        {
+          "id": "sanostol-plus-zinc",
+          "nameFa": "شربت مولتی ویتامین سانستول پلاس زینک"
+        },
+        {
+          "id": "vivakids-multivitamin-liquid",
+          "nameFa": "لیکوئید مولتی ویتامین ویواکیدز"
+        },
+        {
+          "id": "eurhovital-kinder-multivitamin",
+          "nameFa": "شربت کیندر مولتی ویتامین یوروویتال"
+        },
+        {
+          "id": "eurhovital-baby-juice",
+          "nameFa": "قطره مولتی ویتامین بیبی جویس یوروویتال"
+        },
+        {
+          "id": "alhavi-vitokid",
+          "nameFa": "قطره مولتی ویتامین ویتوکید الحاوی"
+        },
+        {
+          "id": "meyer-mim-drops",
+          "nameFa": "قطره مولتی ویتامین میم اورنج میر"
+        },
+        {
+          "id": "meyer-mim-syrup",
+          "nameFa": "شربت مولتی ویتامین میم اورنج میر"
+        },
+        {
+          "id": "sandrous-multivitamin-zinc",
+          "nameFa": "شربت مولتی ویتامین پلاس زینک سندروس"
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "titleFa": "مکمل‌های آهن کودکان",
+      "products": [
+        {
+          "id": "bsk-liposofer",
+          "nameFa": "قطره آهن لیپوزوفر بنیان سلامت کسری"
+        },
+        {
+          "id": "pharmanutra-sideral-gocce",
+          "nameFa": "قطره آهن سیدرال گوچه فارمانوترا"
+        },
+        {
+          "id": "eurhovital-ferrokids",
+          "nameFa": "قطره آهن فروکیدز یوروویتال"
+        },
+        {
+          "id": "kimiakala-lipiferr-forte",
+          "nameFa": "قطره آهن لیپیفر فورت کیمیا کالای رازی"
+        },
+        {
+          "id": "abidi-ferro-fort-children",
+          "nameFa": "قطره آهن فروفورت کودکان عبیدی"
+        },
+        {
+          "id": "intrapharm-fefol-kids",
+          "nameFa": "قطره آهن ففول کیدز اینترافارم"
+        },
+        {
+          "id": "freshmorning-lipoferrous",
+          "nameFa": "قطره آهن لیپوفروس فرش مورنینگ"
+        },
+        {
+          "id": "vivakids-ferosis-liposomal",
+          "nameFa": "شربت آهن فروسیس لیپوزومال ویوا کیدز"
+        }
+      ]
+    },
+    {
+      "id": "zinc",
+      "titleFa": "مکمل‌های زینک (روی) کودکان",
+      "products": [
+        {
+          "id": "eurhovital-zinc-plus",
+          "nameFa": "شربت زینک پلاس یوروویتال"
+        },
+        {
+          "id": "vivakids-zinc-plus",
+          "nameFa": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)"
+        },
+        {
+          "id": "alhavi-neo-zinc",
+          "nameFa": "شربت نئوزینک الحاوی"
+        },
+        {
+          "id": "alborzdarou-zinc-sulfate",
+          "nameFa": "شربت زینک سولفات البرز دارو (۱۲۰ میلی‌لیتر)"
+        },
+        {
+          "id": "razak-zinc-sulfate-5",
+          "nameFa": "شربت زینک سولفات ۵ میلی‌گرم رازک"
+        },
+        {
+          "id": "razak-zinc-sulfate-10",
+          "nameFa": "شربت زینک سولفات ۱۰ میلی‌گرم رازک"
+        },
+        {
+          "id": "abyan-liqo-zinc",
+          "nameFa": "شربت لیکو زینک ابیان فارمد"
+        },
+        {
+          "id": "hihealth-zinc-sulfate-drops",
+          "nameFa": "قطره زینک سولفات ۳۰ میلی‌لیتر های هلث"
+        }
+      ]
+    },
+    {
+      "id": "vitamin_ad",
+      "titleFa": "قطره ویتامین A+D کودکان",
+      "products": [
+        {
+          "id": "alhavi-adokid",
+          "nameFa": "قطره ویتامین آ د آدوکید الحاوی"
+        },
+        {
+          "id": "eurhovital-ad-drops",
+          "nameFa": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)"
+        },
+        {
+          "id": "vivakids-ad-drops",
+          "nameFa": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)"
+        },
+        {
+          "id": "pediabest-ad-drops",
+          "nameFa": "قطره ویتامین آ د پدیابست"
+        },
+        {
+          "id": "hihealth-camvit-ad",
+          "nameFa": "قطره ویتامین آ د کامویت های هلث"
+        },
+        {
+          "id": "hegmatan-ad-drops",
+          "nameFa": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)"
+        },
+        {
+          "id": "kharazmi-adsol",
+          "nameFa": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)"
+        },
+        {
+          "id": "dayonix-kidssi-ad",
+          "nameFa": "قطره ویتامین آ د کیدزی دایونیکس فارما"
+        }
+      ]
+    },
+    {
+      "id": "probiotics",
+      "titleFa": "پروبیوتیک‌های کودکان",
+      "products": [
+        {
+          "id": "zisttakhmir-pedilact",
+          "nameFa": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)"
+        },
+        {
+          "id": "zisttakhmir-kidilact",
+          "nameFa": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)"
+        },
+        {
+          "id": "zisttakhmir-kidilact-zinc",
+          "nameFa": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)"
+        },
+        {
+          "id": "zisttakhmir-kidiguard",
+          "nameFa": "ساشه پروبیوتیک کیدی گارد زیست تخمیر"
+        },
+        {
+          "id": "biogaia-drops",
+          "nameFa": "قطره پروبیوتیک بیوگایا (BioGaia)"
+        },
+        {
+          "id": "takgene-biolact",
+          "nameFa": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)"
+        },
+        {
+          "id": "takgene-biokid",
+          "nameFa": "پودر پروبیوتیک بایوکید تک ژن فارما"
+        },
+        {
+          "id": "gmp-prokid-drops",
+          "nameFa": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)"
+        },
+        {
+          "id": "gmp-prokid-sachet",
+          "nameFa": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد"
+        },
+        {
+          "id": "gmp-protect-pouya",
+          "nameFa": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد"
+        },
+        {
+          "id": "parsilact-kidiflora",
+          "nameFa": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت"
+        },
+        {
+          "id": "yomogi-capsule",
+          "nameFa": "کپسول پروبیوتیک یوموگی آیریانیک"
+        }
+      ]
+    },
+    {
+      "id": "omega3",
+      "titleFa": "امگا ۳ کودکان",
+      "products": [
+        {
+          "id": "eurhovital-omega3-plus",
+          "nameFa": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال"
+        },
+        {
+          "id": "eurhovital-omega3-zinc-kids",
+          "nameFa": "شربت امگا ۳ پلاس زینک کیدز یوروویتال"
+        },
+        {
+          "id": "sanostol-omega3",
+          "nameFa": "شربت سانستول امگا ۳"
+        },
+        {
+          "id": "pediabest-omega3",
+          "nameFa": "شربت امگا ۳ پدیابست (طعم لیمو)"
+        },
+        {
+          "id": "eternivit-omega3",
+          "nameFa": "شربت امگا ۳ اترنیویت"
+        }
+      ]
+    },
+    {
+      "id": "calcium_growth",
+      "titleFa": "کلسیم و رشد قد کودکان",
+      "products": [
+        {
+          "id": "vitabiotics-osteocare",
+          "nameFa": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس"
+        },
+        {
+          "id": "eurhovital-osteo-juice",
+          "nameFa": "شربت استئو جویس یوروویتال"
+        },
+        {
+          "id": "kharazmi-calcicare",
+          "nameFa": "شربت کلسی کر خوارزمی"
+        },
+        {
+          "id": "vitalogic-osteo-wellchild",
+          "nameFa": "شربت استئو ول چایلد ویتالوجیک"
+        },
+        {
+          "id": "osteo-quinone-syrup",
+          "nameFa": "شربت استئوکینون آرین سلامت سینا"
+        },
+        {
+          "id": "healthaid-argitall",
+          "nameFa": "شربت آرژیتال هلث اید (ال-آرژنین)"
+        },
+        {
+          "id": "kinder-l-arginine-plus",
+          "nameFa": "شربت ال آرژنین پلاس کیندر"
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "titleFa": "خواب و آرامش کودکان",
+      "products": [
+        {
+          "id": "pediabest-sleep",
+          "nameFa": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)"
+        },
+        {
+          "id": "arsham-baby-sleep",
+          "nameFa": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)"
+        },
+        {
+          "id": "kharazmi-meldox",
+          "nameFa": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)"
+        },
+        {
+          "id": "amivital-melatonin-25",
+          "nameFa": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال"
+        },
+        {
+          "id": "vitaviva-melatonight",
+          "nameFa": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)"
+        }
+      ]
+    },
+    {
+      "id": "baby_care",
+      "titleFa": "بهداشت و مراقبت پوست و موی کودکان",
+      "products": [
+        {
+          "id": "irox-nappy-cream-10",
+          "nameFa": "کرم محافظ پای بچه ایروکس ۱۰٪ زینک اکساید (۱۰۰ گرم)"
+        },
+        {
+          "id": "irox-nappy-cream-20",
+          "nameFa": "کرم محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)"
+        },
+        {
+          "id": "firooz-nappy-cream-calendula",
+          "nameFa": "کرم محافظ پای کودک حاوی عصاره کالاندولا فیروز"
+        },
+        {
+          "id": "mustela-vitamin-barrier-123",
+          "nameFa": "کرم محافظ پای کودک موستلا ویتامین بریر 1-2-3 (۵۰ میلی‌لیتر)"
+        },
+        {
+          "id": "sudocrem-125g",
+          "nameFa": "کرم ترمیم‌کننده و سوختگی پای نوزاد سودوکرم (۱۲۵ گرم)"
+        },
+        {
+          "id": "irox-sweet-sleep-hair-body",
+          "nameFa": "شامپو سر و بدن بچه سوییت اسلیپ ایروکس (۲۰۰ گرم)"
+        },
+        {
+          "id": "irox-sweet-sleep-shampoo",
+          "nameFa": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)"
+        },
+        {
+          "id": "irox-baby-body-lotion",
+          "nameFa": "لوسیون بدن بچه ایروکس (۱۰۰ گرم)"
+        },
+        {
+          "id": "firooz-baby-lotion",
+          "nameFa": "لوسیون بچه فیروز"
+        },
+        {
+          "id": "firooz-baby-moisturizing-cream",
+          "nameFa": "کرم مرطوب‌کننده کودک فیروز"
+        },
+        {
+          "id": "seagull-kids-sunscreen-spf30",
+          "nameFa": "کرم ضد آفتاب کودکان SPF30 سی گل"
+        },
+        {
+          "id": "seagull-kids-sunscreen-spray-spf50",
+          "nameFa": "اسپری ضد آفتاب صورت و بدن کودکان SPF50 سی گل"
+        }
+      ]
+    },
+    {
+      "id": "infant_formula",
+      "titleFa": "انواع شیر خشک نوزاد و کودک",
+      "products": [
+        {
+          "id": "aptamil-1",
+          "nameFa": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)"
+        },
+        {
+          "id": "aptamil-2",
+          "nameFa": "شیر خشک آپتامیل ۲ نوتریشیا (۴۰۰ گرم)"
+        },
+        {
+          "id": "aptamil-3",
+          "nameFa": "شیر خشک آپتامیل ۳ نوتریشیا (۴۰۰ گرم)"
+        },
+        {
+          "id": "aptamil-pepti-1",
+          "nameFa": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)"
+        },
+        {
+          "id": "aptamil-pepti-2",
+          "nameFa": "شیر خشک آپتامیل پپتی ۲ نوتریشیا"
+        },
+        {
+          "id": "nan-optipro-1",
+          "nameFa": "شیر خشک نان ۱ اپتی‌پرو نستله"
+        },
+        {
+          "id": "nan-optipro-2",
+          "nameFa": "شیر خشک نان ۲ اپتی‌پرو نستله"
+        },
+        {
+          "id": "nan-optipro-3",
+          "nameFa": "شیر خشک نان ۳ اپتی‌پرو نستله"
+        },
+        {
+          "id": "nan-ha-1",
+          "nameFa": "شیر خشک نان اچ آ ۱ نستله (۴۰۰ گرم)"
+        },
+        {
+          "id": "nan-al110",
+          "nameFa": "شیر خشک نان AL 110 نستله (بدون لاکتوز)"
+        },
+        {
+          "id": "bebelac-1",
+          "nameFa": "شیر خشک ببلاک ۱ میلوپا (۴۰۰ گرم)"
+        },
+        {
+          "id": "bebelac-2",
+          "nameFa": "شیر خشک ببلاک ۲ میلوپا (۴۰۰ گرم)"
+        },
+        {
+          "id": "bebelac-3",
+          "nameFa": "شیر خشک ببلاک ۳ میلوپا (۴۰۰ گرم)"
+        },
+        {
+          "id": "bebelac-ar",
+          "nameFa": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)"
+        },
+        {
+          "id": "bebelac-lf",
+          "nameFa": "شیر خشک ببلاک LF (بدون لاکتوز) میلوپا (۴۰۰ گرم)"
+        },
+        {
+          "id": "bebelac-comfort",
+          "nameFa": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)"
+        },
+        {
+          "id": "biomil-plus-1",
+          "nameFa": "شیر خشک بیومیل پلاس ۱ فاسکا"
+        },
+        {
+          "id": "biomil-2",
+          "nameFa": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)"
+        },
+        {
+          "id": "biomil-soy",
+          "nameFa": "شیر خشک بیومیل سوی فاسکا (۴۰۰ گرم)"
+        },
+        {
+          "id": "supramil-1",
+          "nameFa": "شیر خشک سوپرامیل ۱ فاسکا (۴۰۰ گرم)"
+        },
+        {
+          "id": "supramil-2",
+          "nameFa": "شیر خشک سوپرامیل ۲ فاسکا (۴۰۰ گرم)"
+        },
+        {
+          "id": "guigoz-1",
+          "nameFa": "شیر خشک گیگوز ۱ نستله (۴۰۰ گرم)"
+        }
+      ]
+    }
+  ]
+}

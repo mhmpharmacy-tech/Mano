@@ -44,6 +44,8 @@ android {
         }
     }
 
+    sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

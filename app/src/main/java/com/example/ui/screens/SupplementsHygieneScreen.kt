@@ -77,6 +77,8 @@ import com.example.ui.components.FlowchartDownConnector
 import com.example.ui.components.ManoCompactScreenHeader
 import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
+import com.example.BuildConfig
+import com.example.ui.components.CatalogIntakeReviewCard
 import com.example.ui.components.IranianBrandComparatorCard
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
@@ -759,6 +761,10 @@ fun SupplementsHygieneScreen(
           preferredLeftVariantId = compareLeftVariantId,
           showHygieneByDefault = activeTab == CareGuideTab.HYGIENE,
         )
+      }
+
+      if (BuildConfig.CARE_REVIEW_BUILD) {
+        item(key = "catalog_intake_review") { CatalogIntakeReviewCard() }
       }
 
       // 6. Compact Bottom 2-Button Quick Strip (Skin & Nutrition)
