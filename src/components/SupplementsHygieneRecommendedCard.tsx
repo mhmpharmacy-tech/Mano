@@ -126,7 +126,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 <img
                   src={product.photoPath}
                   alt={product.titleFa}
-                  className="aspect-[4/3] w-16 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                  className="mano-product-photo aspect-[4/3] w-16 shrink-0 rounded-[12px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
                 />
               ) : (
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#F1F7F5] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
@@ -196,7 +196,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               <img
                 src={selectedProduct.photoPath}
                 alt={selectedProduct.titleFa}
-                className="h-32 w-full rounded-[16px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                className="mano-product-photo h-32 w-full rounded-[16px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
               />
             ) : null}
 

@@ -57,3 +57,17 @@ test('canonical orbital mascot restores the missing cap and lower body while pre
   for (const [x,y] of [[0,0],[511,0],[0,511],[511,511],[100,360],[438,330]]) assert.equal(after.data[(y*512+x)*4+3],before.data[(y*512+x)*4+3], 'Do not fill background or ring openings');
   for(let i=0;i<before.data.length;i+=4) if(before.data[i+3]===255) assert.ok(before.data.subarray(i,i+4).equals(after.data.subarray(i,i+4)), 'Original opaque pixels must be preserved');
 });
+
+
+test('dedicated iron packaging photos are installed before release', async () => {
+  const catalog=await readFile(new URL('../src/data/iranianPediatricCatalog.ts',import.meta.url),'utf8');
+  const products={"var_iron_sideral":"sideral-gocce","var_iron_ferrofort":"ferro-fort-children","var_iron_pediabest":"pediabest-iron"};
+  for(const [id,name] of Object.entries(products)){
+    const path='/assets/images/products/'+name+'.webp';
+    const segment=catalog.slice(catalog.indexOf("id: '"+id+"'"));
+    assert.ok(segment.slice(0,segment.indexOf('servingUnitFa')).includes(path), 'Wrong packaging association: '+id);
+    const bytes=await readFile(new URL('../public'+path,import.meta.url));
+    assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+    assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+  }
+});

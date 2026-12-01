@@ -72,7 +72,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   <img
                     src={variant.photoPath}
                     alt={variant.nameFa}
-                    className="aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                    className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
                   />
                   <div className="min-w-0 flex-1 space-y-1">
                     <h5 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">

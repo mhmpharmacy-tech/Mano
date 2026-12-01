@@ -96,7 +96,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'فارمانوترا • عرضه داروخانه‌ای ایران',
         dosageFormFa: 'قطره سوکروزومیال',
         ageRangeFa: '۶ تا ۲۴ ماه (و زیر ۳ سال)',
-        photoPath: '/assets/images/img_prod_iron_liposomal.jpg',
+        photoPath: '/assets/images/products/sideral-gocce.webp',
         servingUnitFa: 'در هر ۱ میلی‌لیتر (۱۰ قطره)',
         ingredients: [
           { nameFa: 'آهن المنتال سوکروزومیال (Sucrosomial Iron)', amountPerDoseFa: '۷ میلی‌گرم', roleOrNoteFa: 'پوشش محافظ؛ جذب بالا بدون تماس مستقیم با دندان' },
@@ -135,7 +135,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'داروسازی دکتر عبیدی • ایران',
         dosageFormFa: 'قطره لیپوزومال + ویتامین C',
         ageRangeFa: '۶ تا ۲۴ ماه',
-        photoPath: '/assets/images/img_prod_iron_liposomal.jpg',
+        photoPath: '/assets/images/products/ferro-fort-children.webp',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
         ingredients: [
           { nameFa: 'آهن المنتال لیپوزومال', amountPerDoseFa: '۱۵ میلی‌گرم', roleOrNoteFa: 'غلظت بالاتر نسبت به سیدرال/لیپوزوفر (۱۵ در برابر ۷ mg)' },
@@ -155,7 +155,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'پدیابست • داروخانه‌ای ایران',
         dosageFormFa: 'قطره لیپوزومال',
         ageRangeFa: '۶ تا ۲۴ ماه',
-        photoPath: '/assets/images/img_supp_iron.jpg',
+        photoPath: '/assets/images/products/pediabest-iron.webp',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
         ingredients: [
           { nameFa: 'آهن المنتال لیپوزومال', amountPerDoseFa: '۷ میلی‌گرم', roleOrNoteFa: 'جذب ملایم بدون سیاهی دندان' },

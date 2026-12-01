@@ -292,3 +292,15 @@
     box-shadow: none !important;
   }
 }
+
+/* Pharmacy catalog: restrained MANO palette. The actual photo and printed label stay untouched. */
+.mano-product-photo {
+  object-fit: contain;
+  padding: .2rem;
+  background: linear-gradient(145deg, #f8faf7, #e1f3f0 70%, #efebf8);
+  border: 0;
+  border-radius: 22px;
+}
+.dark .mano-product-photo {
+  background: linear-gradient(145deg, #192f34, #143232 70%, #27213b);
+}

@@ -214,7 +214,7 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
                 <img
                   src={guide.photoPath}
                   alt={guide.titleFa}
-                  className="aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                  className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
                 />
               ) : null}
               <div className="min-w-0 flex-1 space-y-1.5">
@@ -292,7 +292,7 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
               <img
                 src={selectedGuide.photoPath}
                 alt={selectedGuide.titleFa}
-                className="h-36 w-full rounded-[16px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                className="mano-product-photo h-36 w-full rounded-[16px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
               />
             ) : null}
 

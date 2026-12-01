@@ -201,7 +201,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
               <img
                 src={variant.photoPath}
                 alt={variant.nameFa}
-                className="aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
+                className="mano-product-photo aspect-[4/3] w-24 shrink-0 rounded-[12px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
               />
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="text-[11px] font-bold text-[#0F5C58] dark:text-[#66DFD1]">{variant.brandMakerFa}</div>
