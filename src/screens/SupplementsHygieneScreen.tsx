@@ -25,6 +25,7 @@ import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygi
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
 import { IranianProductVariantsSection } from '../components/IranianProductVariantsSection.tsx';
+import { CatalogIntakeReview } from '../components/CatalogIntakeReview.tsx';
 import { IranianBrandComparator } from '../components/IranianBrandComparator.tsx';
 import {
   buildIranianCatalogSearchText,
@@ -251,6 +252,8 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
         preferredLeftVariantId={compareLeftVariantId}
         defaultHygiene={activeTab === 'hygiene'}
       />
+
+      {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && <CatalogIntakeReview />}
 
       {/* Non-commercial Recommended Categories */}
       <SupplementsHygieneRecommendedCard

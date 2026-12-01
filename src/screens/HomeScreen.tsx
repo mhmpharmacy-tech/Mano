@@ -56,16 +56,16 @@ export const HomeScreen: React.FC = () => {
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className={`group flex min-h-[76px] w-full min-w-0 items-center gap-3 border-b border-[#D2E7E3]/80 px-2 py-3 text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]`}
+        className={`group grid min-h-[76px] w-full min-w-0 grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-[12px] border-b border-[#D2E7E3]/80 px-[8px] py-[12px] text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]`}
       >
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
-          <Icon aria-hidden="true" className="h-5 w-5" />
+        <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
+          <Icon aria-hidden="true" className="h-[20px] w-[20px]" />
         </span>
-        <span className="min-w-0 flex-1">
+        <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-display-fa block text-sm font-bold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
           <span className="mt-0.5 block text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{feature.descriptionFa}</span>
         </span>
-        <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] dark:text-[#A4BEB9]" />
+        <ChevronLeft aria-hidden="true" className="h-[16px] w-[16px] shrink-0 text-[#476260] dark:text-[#A4BEB9]" />
       </button>
     );
   };
@@ -76,7 +76,7 @@ export const HomeScreen: React.FC = () => {
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-hidden rounded-t-[42px] px-3 pb-6 pt-5 text-[#122B2A] dark:text-white sm:px-7 sm:pt-7"
+        className="relative isolate overflow-clip rounded-t-[42px] px-3 pb-6 pt-5 text-[#122B2A] dark:text-white sm:px-7 sm:pt-7"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
@@ -365,19 +365,19 @@ export const HomeScreen: React.FC = () => {
 
       {/* Expandable Secondary Guides */}
       {GUIDE_GROUPS.length > 0 ? (
-        <section aria-labelledby="home-guides-heading" className="space-y-3 px-2 py-5 sm:px-5">
+        <section aria-labelledby="home-guides-heading" className="min-w-0 space-y-3 px-[8px] py-5 sm:px-5">
           <div>
             <h2 id="home-guides-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">راهنماهای تکمیلی</h2>
             <p className="mt-0.5 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">سایر بخش‌های آموزشی، تغذیه، پوست و تجهیزات خانگی کودک</p>
           </div>
           <div className="grid grid-cols-1">
             {GUIDE_GROUPS.map((group) => (
-              <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group border-b border-[#D2E7E3] dark:border-[#264148]">
+              <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group min-w-0 border-b border-[#D2E7E3] dark:border-[#264148]">
                 <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-3 px-2 py-3 text-sm font-bold text-[#122B2A] marker:content-none [&::-webkit-details-marker]:hidden dark:text-[#F6F4EE]">
                   <span>{group.titleFa}</span>
                   <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] transition-transform group-open:rotate-180 dark:text-[#A4BEB9]" />
                 </summary>
-                <div className="grid gap-0 px-3 pb-3 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
+                <div className="grid min-w-0 grid-cols-1 gap-0 px-[12px] pb-3 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
               </details>
             ))}
           </div>
