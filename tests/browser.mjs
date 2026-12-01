@@ -281,6 +281,16 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
   await waitForSavedAge(page, 18);
   await openRoute(page, "home", "home-screen");
+  for (const id of ["rec_vit_d3", "rec_iron_drops", "rec_zinc_multi", "rec_probiotic", "rec_omega3"]) {
+    const card = page.getByTestId("home-supplement-" + id);
+    await card.waitFor();
+    const glyph = card.getByTestId("supplement-glyph-" + id);
+    assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");
+    assert.equal(await glyph.getAttribute("aria-hidden"), "true");
+    assert.ok(await glyph.locator("svg path").count() >= 4, "Layered icon geometry must render");
+    assert.equal(await card.locator("img").count(), 0, "Category artwork is not a package photo");
+  }
+
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");

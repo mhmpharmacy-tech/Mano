@@ -107,7 +107,7 @@ const LegacyCareCardsScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="care-cards-screen">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCDCE9]/75 bg-gradient-to-l from-[#E1F1F7]/80 via-white to-white p-4 dark:border-[#28536B] dark:from-[#142E3D]/70 dark:via-[#122226] dark:to-[#122226]">
+      <div className="mano-page-intro no-print flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#E1F1F7]/80 via-transparent to-transparent p-4 dark:from-[#142E3D]/70 dark:via-transparent dark:to-transparent">
         <div>
           <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
             کارت‌های مراقبت و تحویل کودک

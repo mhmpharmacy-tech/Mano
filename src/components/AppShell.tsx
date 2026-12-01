@@ -379,9 +379,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                       setHubOpen(false);
                       navigate(dest.route);
                     }}
-                    className={`group flex items-start gap-2.5 rounded-[18px] border border-[#E5E0D5] bg-[#FBF9F4]/85 p-3 text-right transition-colors dark:border-[#264148] dark:bg-[#192F34]/65 ${family.cardHoverClass}`}
+                    className={`group flex min-h-[48px] items-start gap-2.5 rounded-[16px] p-3 text-right transition-colors hover:bg-[#E1F3F0]/60 dark:hover:bg-[#192F34] ${family.cardHoverClass}`}
                   >
-                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] transition-colors ${family.iconTileClass}`}>
+                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
                       <ManoFeatureGlyph iconKey={dest.iconKey} className="h-[20px] w-[20px]" />
                     </span>
                     <div className="min-w-0">

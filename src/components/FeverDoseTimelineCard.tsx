@@ -137,7 +137,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className="min-w-0 rounded-[22px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"
+      className={compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "min-w-0 rounded-[22px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"}
     >
       <div className="space-y-3">
         <div>
@@ -215,7 +215,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 <span className={`font-bold tabular-nums ${st.severity === 'danger' ? 'text-[#B84231] dark:text-[#F49586]' : countClass}`}>
                   {toPersianDigits(st.dosesLast24h)} از {toPersianDigits(st.maxDoses24h)} نوبت (۲۴س)
                 </span>
-                <span className="truncate text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
+                <span className="min-w-0 break-words text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
               </div>
 
               {st.nextSafeDoseTimeLabelFa ? (

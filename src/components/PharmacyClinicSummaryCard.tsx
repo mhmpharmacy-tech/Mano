@@ -38,7 +38,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
     <section
       data-testid="pharmacy-clinic-summary-card"
       className={`rounded-[18px] border border-[#BCDCE9]/85 bg-[#F1F7F5]/70 dark:border-[#28536B] dark:bg-[#142E3D]/55 ${
-        compact ? 'space-y-2.5 p-3.5' : 'space-y-3 p-4 shadow-[0_4px_18px_rgba(18,43,42,0.04)] sm:p-5'
+        compact ? 'mano-compact-summary space-y-2.5 p-3.5' : 'space-y-3 p-4 shadow-[0_4px_18px_rgba(18,43,42,0.04)] sm:p-5'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2.5">
@@ -77,7 +77,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-2">
         <div className="rounded-[12px] border border-[#E5E0D5]/70 bg-white/95 px-3 py-2 dark:border-[#264148] dark:bg-[#122226]">
           <div className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">کودک و سن</div>
           <div className="mt-0.5 text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">

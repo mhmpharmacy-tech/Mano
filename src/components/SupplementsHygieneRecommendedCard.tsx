@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { ManoSupplementGlyph, hasManoSupplementGlyph } from './ManoSupplementGlyph.tsx';
 import {
   AlertTriangle,
   Baby,
@@ -56,9 +57,9 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
   return (
     <section
       data-testid="supplements-hygiene-recommended-card"
-      className="overflow-hidden rounded-[18px] border border-[#E5E0D5] bg-white dark:border-[#264148] dark:bg-[#122226]"
+      className="mano-flow-section overflow-hidden"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D5] bg-[#E1F3F0]/70 px-5 py-4 dark:border-[#264148] dark:bg-[#192F34]/80">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D5] px-3 py-4 dark:border-[#264148] sm:px-5">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#0F5C58]/15 text-[#0F5C58] dark:bg-[#66DFD1]/15 dark:text-[#66DFD1]">
             <Sparkles className="h-5 w-5" />
@@ -122,11 +123,13 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
             className="flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[14px] px-2 py-3 text-right transition-colors hover:bg-[#F1F7F5] dark:hover:bg-[#192F34]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              {product.photoPath ? (
+              {hasManoSupplementGlyph(product.id) ? (
+                <ManoSupplementGlyph productId={product.id} />
+              ) : product.photoPath ? (
                 <img
                   src={product.photoPath}
                   alt={product.titleFa}
-                  className="mano-product-photo aspect-[4/3] w-16 shrink-0 rounded-[12px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
+                  className="mano-product-photo aspect-[4/3] w-16 shrink-0 object-contain"
                 />
               ) : (
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#F1F7F5] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
@@ -196,7 +199,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               <img
                 src={selectedProduct.photoPath}
                 alt={selectedProduct.titleFa}
-                className="mano-product-photo h-32 w-full rounded-[16px] border border-[#E5E0D5] object-contain dark:border-[#264148]"
+                className="mano-product-photo h-32 w-full object-contain"
               />
             ) : null}
 

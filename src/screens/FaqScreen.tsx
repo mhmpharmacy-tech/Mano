@@ -129,7 +129,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
 
   return (
     <div className="space-y-6" data-testid="faq-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#EAD19E]/80 bg-gradient-to-l from-[#FBF1DC] via-[#FBF9F4] to-white p-4 shadow-xs dark:border-[#5C4624]/80 dark:from-[#332714]/70 dark:via-[#122226] dark:to-[#122226]">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#FBF1DC] via-transparent to-transparent p-4 dark:from-[#332714]/70 dark:via-transparent dark:to-transparent">
         <div>
           <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF1DC] px-2.5 py-0.5 text-[11px] font-bold text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]">
             دانشنامه بالینی مرور‌شده
