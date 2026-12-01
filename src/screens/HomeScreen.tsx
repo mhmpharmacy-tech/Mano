@@ -75,41 +75,41 @@ export const HomeScreen: React.FC = () => {
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="mano-hero-surface relative overflow-hidden rounded-[26px] border border-[#1F4A68]/40 p-5 text-white shadow-[0_14px_36px_rgba(12,61,66,0.22)] sm:p-7 dark:border-[#265553]/70 dark:shadow-[0_16px_42px_rgba(0,0,0,0.45)]"
+        className="mano-hero-surface relative overflow-hidden rounded-[26px] border border-[#D2E7E3] p-5 text-[#122B2A] shadow-[0_8px_28px_rgba(12,61,66,0.08)] dark:text-white sm:p-7 dark:border-[#265553]/70 dark:shadow-[0_16px_42px_rgba(0,0,0,0.45)]"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
           src="/assets/images/img_mano_hero_banner.jpg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15 dark:opacity-35 mix-blend-luminosity"
         />
 
         {/* Deep Atmospheric Gradient Scrim & Warm Apricot + Cyan Sanctuary Glows */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#0C3D42]/92 via-[#135D5B]/82 to-[#1F4A68]/86 dark:from-[#082529]/95 dark:via-[#0E3B3E]/88 dark:to-[#15324A]/90"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#FAFCFA]/95 via-[#F0F8F6]/90 to-[#DDEFF1]/86 dark:from-[#082529]/95 dark:via-[#0E3B3E]/88 dark:to-[#15324A]/90"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#4CC9B8]/25 blur-3xl"
+          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#A7DEDC]/25 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#F2A679]/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#E7E5F3]/25 blur-3xl"
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
           {/* Right Column (RTL Start): Eyebrow, Readex Pro Headline, High-Contrast CTAs, Frosted Child Strip */}
           <div className="space-y-4 md:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/14 px-3 py-1 text-[11px] font-bold text-[#E0F4F2] backdrop-blur-md">
-                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#F2A679]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D2E7E3] bg-white/70 px-3 py-1 text-[11px] font-bold text-[#0F5C58] dark:border-white/25 dark:bg-white/14 dark:text-[#E0F4F2] backdrop-blur-md">
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[#317F79] dark:text-[#F2A679]" />
                 <span>دستیار مراقبت هوشمند و شواهد‌محور کودک</span>
               </span>
 
               {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/15 p-1.5 shadow-lg backdrop-blur-md md:hidden">
+              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#D2E7E3] bg-[#E8F5F4] p-1.5 shadow-sm dark:border-white/30 dark:bg-white/15 backdrop-blur-md md:hidden">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl bg-[#4CC9B8]/25 blur-md" />
                 <img
                   src="/assets/images/img_mano_hero_clean.png"
@@ -123,11 +123,11 @@ export const HomeScreen: React.FC = () => {
             <div className="space-y-2">
               <h1
                 id="home-heading"
-                className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
+                className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-[#122B2A] dark:text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
               >
                 مراقبت دقیق و آرام کودک در خانه، بر پایه شواهد بالینی
               </h1>
-              <p className="max-w-xl text-xs leading-6 text-[#E0F4F2]/92 sm:text-sm sm:leading-7">
+              <p className="max-w-xl text-xs leading-6 text-[#476260] dark:text-[#E0F4F2]/92 sm:text-sm sm:leading-7">
                 بررسی ساختاریافته علائم هشدار، محاسبه‌گر ایمن دوز تب‌بر و پیگیری ۲۴ ساعته داروهای کودک؛ همراه خانواده در کنار پزشک و داروساز.
               </p>
             </div>
@@ -138,7 +138,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
                 data-testid="home-cta-symptoms"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] bg-white px-5 py-3 text-sm font-extrabold text-[#0F5C58] shadow-[0_8px_20px_rgba(8,37,41,0.22)] transition-all hover:bg-[#F1F7F5]"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] bg-[#0F5C58] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition-all hover:bg-[#0B4643] dark:bg-white dark:text-[#0F5C58] dark:hover:bg-[#F1F7F5]"
               >
                 <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>بررسی علائم کودک</span>
@@ -148,7 +148,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['fever-dose'].route)}
                 data-testid="home-cta-fever-dose"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] border border-white/35 bg-white/14 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/22"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[14px] border border-[#82B6AF] bg-white/60 px-5 py-3 text-sm font-bold text-[#0F5C58] backdrop-blur-md transition-all hover:bg-white dark:border-white/35 dark:bg-white/14 dark:text-white dark:hover:bg-white/22"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>محاسبه دوز تب‌بر</span>
@@ -161,7 +161,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['my-child'].route)}
                 data-testid="home-child-profile-btn"
-                className="flex min-h-[60px] w-full items-center gap-3 rounded-[16px] border border-white/25 bg-white/14 px-3.5 py-2.5 text-right text-white backdrop-blur-md transition-colors hover:bg-white/22 md:w-auto md:min-w-[290px]"
+                className="flex min-h-[60px] w-full items-center gap-3 rounded-[16px] border border-[#D2E7E3] bg-[#E5F1F0]/80 px-3.5 py-2.5 text-right text-[#122B2A] backdrop-blur-md transition-colors hover:bg-white dark:border-white/25 dark:bg-white/14 dark:text-white dark:hover:bg-white/22 md:w-auto md:min-w-[290px]"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/95 p-1 shadow-sm">
                   <img
@@ -172,14 +172,14 @@ export const HomeScreen: React.FC = () => {
                   />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-extrabold text-white">
+                  <span className="block truncate text-xs font-extrabold text-[#122B2A] dark:text-white">
                     {profileHasDetails ? `پرونده فعال کودک — ${childProfile.aliasFa}` : 'پرونده فعال کودک — ثبت مشخصات'}
                   </span>
-                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#E0F4F2]">
+                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#476260] dark:text-[#476260] dark:text-[#E0F4F2]">
                     {ageLabel}{childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}
                   </span>
                 </span>
-                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#E0F4F2]" />
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] dark:text-[#476260] dark:text-[#E0F4F2]" />
               </button>
 
               <div className="hidden items-center gap-2 lg:flex">
@@ -187,9 +187,9 @@ export const HomeScreen: React.FC = () => {
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   data-testid="home-search-btn"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-white/25 bg-white/12 px-3 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#D2E7E3] bg-white/60 px-3 text-xs font-bold text-[#0F5C58] backdrop-blur-md transition-colors hover:bg-white dark:border-white/25 dark:bg-white/12 dark:text-white dark:hover:bg-white/22"
                 >
-                  <Search aria-hidden="true" className="h-4 w-4 text-[#66DFD1]" />
+                  <Search aria-hidden="true" className="h-4 w-4 text-[#317F79] dark:text-[#66DFD1]" />
                   <span>جست‌وجو</span>
                 </button>
                 <button
@@ -197,9 +197,9 @@ export const HomeScreen: React.FC = () => {
                   onClick={toggleTheme}
                   data-testid="home-theme-toggle-btn"
                   aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-white/25 bg-white/12 px-3 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#D2E7E3] bg-white/60 px-3 text-xs font-bold text-[#0F5C58] backdrop-blur-md transition-colors hover:bg-white dark:border-white/25 dark:bg-white/12 dark:text-white dark:hover:bg-white/22"
                 >
-                  {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[#F0C674]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[#E0F4F2]" />}
+                  {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[#F0C674]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[#476260] dark:text-[#E0F4F2]" />}
                   <span>{theme === 'dark' ? 'روشن' : 'تیره'}</span>
                 </button>
               </div>
@@ -210,13 +210,13 @@ export const HomeScreen: React.FC = () => {
           <div className="relative hidden items-center justify-center md:col-span-5 md:flex">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-[#4CC9B8]/38 via-[#F2A679]/22 to-transparent blur-2xl"
+              className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-[#A7DEDC]/60 via-[#DCDFF0]/40 to-transparent dark:from-[#4CC9B8]/38 dark:via-[#F2A679]/22 blur-2xl"
             />
-            <div className="relative z-10 flex h-60 w-60 items-center justify-center rounded-[32px] border border-white/25 bg-white/10 p-5 shadow-[0_20px_48px_rgba(8,37,41,0.34)] backdrop-blur-md lg:h-64 lg:w-64">
+            <div className="relative z-10 flex h-60 w-60 items-center justify-center rounded-[32px] p-3 dark:border dark:border-white/25 dark:bg-white/10 dark:p-5 dark:shadow-[0_20px_48px_rgba(8,37,41,0.34)] dark:backdrop-blur-md lg:h-64 lg:w-64">
               <img
                 src="/assets/images/img_mano_hero_clean.png"
                 alt="دستیار دیجیتال سلامت کودک مانو کید"
-                className="h-full w-full object-contain drop-shadow-[0_18px_30px_rgba(8,37,41,0.38)]"
+                className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(8,37,41,0.18)] dark:drop-shadow-[0_18px_30px_rgba(8,37,41,0.38)]"
                 referrerPolicy="no-referrer"
               />
             </div>
