@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ApprovedPackagePhoto } from './ApprovedPackagePhoto.tsx';
+import { CatalogCategoryIcon } from './CatalogCategoryIcon.tsx';
 import raw from '../data/catalog-review/pediatric-products.json?raw';
 import { filterIntakeProducts, type IntakeProduct } from '../domain/catalogIntakeReview.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
@@ -29,9 +30,12 @@ export function CatalogIntakeReview() {
               <button key={c.id} type="button" aria-pressed={c.id === category.id}
                 data-testid={`intake-category-${c.id}`}
                 onClick={() => { setCategoryId(c.id); setQuery(''); }}
-                className={`min-h-[48px] rounded-[12px] border px-2.5 py-2 text-start text-xs leading-5 font-bold ${c.id === category.id ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]' : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'}`}>
-                <span className="block">{c.titleFa}</span>
-                <span className="block font-normal">{toPersianDigits(c.products.length)} محصول</span>
+                className={`flex min-h-[56px] min-w-0 items-center gap-[8px] rounded-[12px] border px-[10px] py-[8px] text-start text-xs leading-5 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C58] dark:focus-visible:outline-[#66DFD1] ${c.id === category.id ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]' : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'}`}>
+                <CatalogCategoryIcon categoryId={c.id} />
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  <span className="block">{c.titleFa}</span>
+                  <span className="block font-normal">{toPersianDigits(c.products.length)} محصول</span>
+                </span>
               </button>
             ))}
           </div>

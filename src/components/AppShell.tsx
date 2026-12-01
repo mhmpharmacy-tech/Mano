@@ -271,7 +271,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   : 'border border-transparent text-[#476260] dark:text-[#A4BEB9]'
               }`}
             >
-              <tab.Icon className="h-[19px] w-[19px]" />
+              <tab.Icon aria-hidden="true" strokeWidth={1.75} className="h-[22px] w-[22px]" />
               <span>{tab.label}</span>
             </button>
           ))}
@@ -369,7 +369,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     className={`group flex items-start gap-2.5 rounded-[18px] border border-[#E5E0D5] bg-[#FBF9F4]/85 p-3 text-right transition-colors dark:border-[#264148] dark:bg-[#192F34]/65 ${family.cardHoverClass}`}
                   >
                     <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] transition-colors ${family.iconTileClass}`}>
-                      <Icon className="h-4 w-4" />
+                      <Icon aria-hidden="true" strokeWidth={1.75} className="h-[20px] w-[20px]" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">{dest.labelFa}</div>

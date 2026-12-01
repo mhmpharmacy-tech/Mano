@@ -59,7 +59,7 @@ export const HomeScreen: React.FC = () => {
         className={`group grid min-h-[76px] w-full min-w-0 grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-[12px] border-b border-[#D2E7E3]/80 px-[8px] py-[12px] text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]`}
       >
         <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
-          <Icon aria-hidden="true" className="h-[20px] w-[20px]" />
+          <Icon aria-hidden="true" strokeWidth={1.75} className="h-[22px] w-[22px]" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-display-fa block text-sm font-bold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>

@@ -1,0 +1,13 @@
+# Icon and catalog design review — 2026-12-01
+
+Scope: code review of current home, navigation and pediatric catalog review; not a new screenshot-based or caregiver usability audit. Preserve MANO brand crest, mascot, existing typefaces, routes and safety language.
+
+Implemented: shared 24-unit category vector geometry (1.75 stroke) read by web and Android internal review. Icons are decorative and never replace names/selection semantics. Categories have distinct shapes (not color-only), no gradients or cartoon faces. Web category target minimum 56px, resilient wrapping. Web home and hub use more literal glyphs: droplets for supplements/hygiene, shield for skin, thermometer for devices, notebook for local draft, document for printable care cards. Do not imply real consultation or verified clinical safety. Existing Android home custom icon assets were not replaced in this patch.
+
+Remaining issues:
+- P0: catalog photos and product metadata are preliminary, not approved for clinical selection. Exact strength/size/IRC and source reuse review remain open; public repo must not be used as private review storage.
+- P1: web category-only search clears query on category change; users who don't know the category can miss a product. Add all-catalog search with category label and explicit filter reset.
+- P1: 80px package previews cannot reliably display fine strength/size text. Add full-size photo viewer and structured pack size/strength sourced from labels, with accessible keyboard/zoom behavior.
+- P1: 16 home destinations, multiple navigation metaphors, multiple art systems (bitmap, line icons, custom canvas). Consolidate role-based navigation and harmonize Android/web rather than decorate every button.
+- P1: actual pharmacist messaging is not implemented for the local-draft path. Test user comprehension; don't portray it as a live connection.
+- P2: audit all dark mode, 200% zoom, mobile touch sizes, low-memory Android and device screenshots on the exact new build. UI tests and prior synthetic builds do not prove parent usability.

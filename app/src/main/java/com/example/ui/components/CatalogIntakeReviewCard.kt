@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -99,12 +100,16 @@ fun CatalogIntakeReviewCard() {
           val category = categories.firstOrNull { it.id == categoryId } ?: categories.first()
           val items = remember(category, query) { filterIntakeProducts(category.products, query) }
           Text("دسته‌بندی محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+          val categoryIcons = rememberCatalogCategoryIcons()
           FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             categories.forEach { cat ->
               FilterChip(
                 selected = category.id == cat.id,
                 onClick = { categoryId = cat.id; query = "" },
                 label = { Text(cat.titleFa + " (" + intakeDigits(cat.products.size) + ")", style = MaterialTheme.typography.labelMedium) },
+                leadingIcon = if (categoryIcons.containsKey(cat.id)) {
+                  { CatalogCategoryIcon(categoryIcons.getValue(cat.id), Modifier.size(20.dp)) }
+                } else null,
                 modifier = Modifier.testTag("intake_category_" + cat.id),
               )
             }
