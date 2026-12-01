@@ -71,3 +71,25 @@ test('dedicated iron packaging photos are installed before release', async () =>
     assert.equal(bytes.subarray(8,12).toString(),'WEBP');
   }
 });
+
+
+test('product photo review covers each catalog variant and approved images match reviewed hashes', async () => {
+  const {createHash} = await import('node:crypto');
+  const catalog=await readFile(new URL('../src/data/iranianPediatricCatalog.ts',import.meta.url),'utf8');
+  const review=JSON.parse(await readFile(new URL('../docs/product-photo-review.json',import.meta.url),'utf8'));
+  const ids=[...catalog.matchAll(/id: '((?:var_|hyg_)[^']+)'/g)].map(m=>m[1]).sort();
+  assert.deepEqual(review.records.map(r=>r.id).sort(),ids);
+  assert.equal(new Set(review.records.map(r=>r.id)).size,ids.length);
+  for(const record of review.records){
+    if(record.status!=='approved') continue;
+    assert.match(record.localPath,/^\/assets\/images\/products\/[a-z0-9-]+\.webp$/);
+    assert.match(record.approvedSha256,/^[a-f0-9]{64}$/);
+    const bytes=await readFile(new URL('../public'+record.localPath,import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),record.approvedSha256);
+  }
+  for(const path of ['IranianBrandComparator','IranianProductVariantsSection']){
+    const source=await readFile(new URL('../src/components/'+path+'.tsx',import.meta.url),'utf8');
+    assert.match(source,/<VerifiedProductPhoto variant=\{variant\}/);
+    assert.doesNotMatch(source,/<img\s+src=\{variant.photoPath\}/);
+  }
+});

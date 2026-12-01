@@ -85,7 +85,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
               مقایسه برندهای ایرانی مکمل و محصولات بهداشتی
             </h2>
             <p className="mt-0.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
-              مقایسه هم‌زمان میزان مواد مؤثره در هر دوز، شرایط نگهداری و هشدارهای هم‌پوشانی
+              مقایسه ترکیبات بر اساس واحد درج‌شده، شرایط نگهداری و هشدارهای هم‌پوشانی
             </p>
           </div>
         </div>
@@ -96,18 +96,17 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
       </div>
 
       {/* Category Switcher */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="دسته‌بندی مقایسه برندهای ایرانی">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی مقایسه برندهای ایرانی">
         {IRANIAN_COMPARE_CATEGORIES.map((cat) => {
           const selected = cat.id === activeCategory.id;
           return (
             <button
               key={cat.id}
               type="button"
-              role="tab"
-              aria-selected={selected}
+              aria-pressed={selected}
               data-testid={`compare-cat-${cat.id}`}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`min-h-[40px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] rounded-full border px-3 text-xs font-bold transition-colors ${
                 selected
                   ? cat.isHygiene
                     ? 'border-[#266B45] bg-[#E7F3E8] text-[#266B45] dark:border-[#7ED4A3] dark:bg-[#173224] dark:text-[#7ED4A3]'
@@ -135,6 +134,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                   key={v.id}
                   type="button"
                   data-testid={`compare-left-${v.id}`}
+                  aria-pressed={selected}
                   onClick={() => {
                     setLeftId(v.id);
                     if (rightVariant.id === v.id) {
@@ -142,7 +142,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                       if (alt) setRightId(alt.id);
                     }
                   }}
-                  className={`min-h-[38px] rounded-[10px] border px-2.5 text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-2.5 text-xs font-bold transition-colors ${
                     selected
                       ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
                       : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
@@ -167,6 +167,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                   key={v.id}
                   type="button"
                   data-testid={`compare-right-${v.id}`}
+                  aria-pressed={selected}
                   onClick={() => {
                     setRightId(v.id);
                     if (leftVariant.id === v.id) {
@@ -174,7 +175,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                       if (alt) setLeftId(alt.id);
                     }
                   }}
-                  className={`min-h-[38px] rounded-[10px] border px-2.5 text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-2.5 text-xs font-bold transition-colors ${
                     selected
                       ? 'border-[#165E7D] bg-[#165E7D] text-white dark:border-[#75C9EE] dark:bg-[#75C9EE] dark:text-[#0B1618]'
                       : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
@@ -188,6 +189,9 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         </div>
       </div>
 
+      <p className="border-s-2 border-[#82B6AF] ps-3 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]" data-testid="compare-serving-basis-note">
+        مقادیر هر محصول بر اساس واحد درج‌شده در جدول همان محصول است. یک میلی‌لیتر، یک قطره یا یک پیمانه لزوماً معادل هم نیستند؛ از روی این جدول دوز را تبدیل یا جایگزین نکنید.
+      </p>
       {/* Side-by-Side Comparison Panels */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {[
@@ -219,9 +223,9 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
               </div>
               <div className="divide-y divide-[#E5E0D5]/70 dark:divide-[#264148]/70">
                 {variant.ingredients.map((ing, idx) => (
-                  <div key={idx} className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                  <div key={idx} className="flex flex-wrap items-start justify-between gap-2 px-3 py-2 text-xs">
                     <span className="font-semibold text-[#122B2A] dark:text-[#F6F4EE]">{ing.nameFa}</span>
-                    <span className="shrink-0 font-extrabold tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">
+                    <span className="max-w-full break-words font-extrabold tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">
                       {ing.amountPerDoseFa}
                     </span>
                   </div>

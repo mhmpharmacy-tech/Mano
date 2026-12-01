@@ -1,6 +1,6 @@
 {
   "reviewDate": "2026-12-01",
-  "policy": "Actual packaging only; no generated medical labels, no third-party hotlinks. Candidate pages are not verified photos or permission grants.",
+  "policy": "Actual packaging only; no generated medical labels, no third-party hotlinks. Candidate pages are not verified photos or permission grants. A photo may render in brand cards only after a reviewer approves the exact product, permission and file hash.",
   "records": [
     {
       "id": "var_vit_ad_drops",
@@ -8,7 +8,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_d3_drops",
@@ -16,7 +17,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_sideral",
@@ -24,7 +26,8 @@
       "status": "awaiting-local-import",
       "localPath": "/assets/images/products/sideral-gocce.webp",
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_liposofer",
@@ -32,7 +35,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_ferrofort",
@@ -40,7 +44,8 @@
       "status": "awaiting-local-import",
       "localPath": "/assets/images/products/ferro-fort-children.webp",
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_pediabest",
@@ -48,7 +53,8 @@
       "status": "awaiting-local-import",
       "localPath": "/assets/images/products/pediabest-iron.webp",
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_feroglobin",
@@ -56,7 +62,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_pediabest_drops",
@@ -64,7 +71,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://sabads.com/product/pedia-best-multivitamin-drops/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_adzir",
@@ -72,7 +80,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_sanostol",
@@ -80,15 +89,17 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C%E2%80%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_mim_zinc",
       "name": "شربت میم اورنج (Mim Orange — ویتابیوتیکس)",
-      "status": "source-required",
+      "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "candidateSource": "https://digionlinepharmacy.com/product/mimorange-liquid/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_sulfate_syrup",
@@ -96,7 +107,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_pedilact",
@@ -104,7 +116,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_prokid_drop",
@@ -112,7 +125,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_biokid",
@@ -120,15 +134,17 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_prokid_kidilact_sachet",
       "name": "ساشه سین‌بیوتیک کیدی‌لاکت (KidiLact — زیست‌تخمیر)",
-      "status": "source-required",
+      "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "candidateSource": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "var_omega3_syrup",
@@ -136,7 +152,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_irox_diaper",
@@ -144,15 +161,17 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://iroxcare.com/shop/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_ardene_diaper",
       "name": "کرم محافظ پای کودک آردن بیبی (Ardene Baby)",
-      "status": "source-required",
+      "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "candidateSource": "https://www.davacenter.com/product/ardene-nappy-cream/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_hydroderm_diaper",
@@ -160,23 +179,26 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_firooz_shampoo",
       "name": "شامپو بچه فیروز (Firooz Baby Shampoo)",
-      "status": "source-required",
+      "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "candidateSource": "https://baladdaroo.com/product/firooz-baby-shampoo/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_hydroderm_wash",
       "name": "شامپو سر و بدن هیدرودرم بیبی (Hydroderm Baby 2-in-1)",
-      "status": "source-required",
+      "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "candidateSource": "https://www.ramin24.com/products/79320",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_babyfirst_wash",
@@ -184,7 +206,8 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://mer30daru.com/product/86668/seagull-new-born-foam-shampoo/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_firooz_toothpaste",
@@ -192,7 +215,8 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_seagull_toothpaste",
@@ -200,7 +224,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_saline_drops",
@@ -208,7 +233,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_saline_spray",
@@ -216,7 +242,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_firooz_bottle_wash",
@@ -224,7 +251,8 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     },
     {
       "id": "hyg_babyfirst_bottle_wash",
@@ -232,7 +260,8 @@
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork."
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
     }
   ]
 }
