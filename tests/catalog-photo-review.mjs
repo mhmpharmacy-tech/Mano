@@ -17,7 +17,7 @@ try {
   for (const [name, engine] of [['chromium', chromium], ['firefox', firefox]]) {
     const browser = await engine.launch({ headless: true });
     try {
-      const page = await browser.newPage({ viewport: { width: 375, height: 812 }, locale: 'fa-IR', reducedMotion: 'reduce' });
+      const page = await browser.newPage({ acceptDownloads: true, viewport: { width: 375, height: 812 }, locale: 'fa-IR', reducedMotion: 'reduce' });
       await page.addInitScript(() => {
         if (!sessionStorage.getItem('__mano_photo_review_seeded')) {
           const staleKey = 'probiotics/zisttakhmir-kidilact-zinc/' + '0'.repeat(64);
@@ -76,7 +76,7 @@ try {
       await matchButton.click();
       assert.match(await catalog.getByTestId('photo-review-status-' + id).textContent(), /تطبیق ظاهری ثبت شده/);
       assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۱ از ۹۷|1 از 97/);
-      await page.waitForFunction(() => localStorage.getItem('mano.catalog.photo-review.v1')?.includes('matched') === true);
+      await page.waitForFunction(() => localStorage.getItem('mano.catalog.photo-review.v2')?.includes('matched') === true);
       await page.reload({ waitUntil: 'networkidle' });
       const reloadedCatalog = page.getByTestId('catalog-intake-review');
       await reloadedCatalog.locator('summary').click();
