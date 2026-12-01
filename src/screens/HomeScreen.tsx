@@ -66,14 +66,14 @@ export const HomeScreen: React.FC = () => {
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className={`group grid min-h-[72px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-3 rounded-[16px] border border-[#E5E0D5]/75 bg-[#FBF9F4]/70 px-3 py-2.5 text-right transition-all hover:shadow-xs dark:border-[#264148]/80 dark:bg-[#192F34]/55 ${family.cardHoverClass}`}
+        className={`group grid min-h-[72px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-[8px] rounded-[16px] border border-[#E5E0D5]/75 bg-[#FBF9F4]/70 px-[8px] py-[10px] text-right transition-all hover:shadow-xs dark:border-[#264148]/80 dark:bg-[#192F34]/55 ${family.cardHoverClass}`}
       >
         <span className={`flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[13px] transition-colors ${family.iconTileClass}`}>
           <Icon aria-hidden="true" className="h-[20px] w-[20px]" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
-          <span className="font-display-fa block text-sm font-bold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
-          <span className="mt-0.5 block text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{feature.descriptionFa}</span>
+          <span className="font-display-fa block text-sm font-bold leading-[1.4] text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
+          <span className="mt-0.5 block text-xs leading-[1.5] text-[#476260] dark:text-[#A4BEB9]">{feature.descriptionFa}</span>
         </span>
         <ChevronLeft aria-hidden="true" className="h-[16px] w-[16px] shrink-0 text-[#476260] transition-transform group-hover:-translate-x-0.5 dark:text-[#A4BEB9]" />
       </button>
@@ -246,7 +246,7 @@ export const HomeScreen: React.FC = () => {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         <section
           aria-labelledby="home-daily-tools-heading"
-          className="min-w-0 space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226] lg:col-span-8"
+          className="min-w-0 space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-[12px] sm:p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226] lg:col-span-8"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 id="home-daily-tools-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
