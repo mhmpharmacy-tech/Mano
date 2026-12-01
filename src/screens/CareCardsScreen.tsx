@@ -6,6 +6,7 @@ import { AGE_BANDS } from '../domain/models.ts';
 import { currentTimeFa } from '../domain/treatmentPlan.ts';
 import { formatTempC } from '../domain/feverDoseTimelineEngine.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
 
 export const CareCardsScreen: React.FC = () => privateCareEnabled ? <PrivateCareScreen surface="cards"/> : <LegacyCareCardsScreen/>;
 const LegacyCareCardsScreen: React.FC = () => {
@@ -125,6 +126,7 @@ const LegacyCareCardsScreen: React.FC = () => {
         </button>
       </div>
 
+      <PharmacyClinicSummaryCard />
 
       {/* Card Builder */}
       <form

@@ -1,0 +1,261 @@
+package com.example
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import com.example.domain.model.AgeBand
+import com.example.domain.model.ChildProfileDemo
+import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.FeverDoseTimelineSnapshot
+import com.example.domain.util.TimelineDosePoint
+import com.example.domain.util.TimelineTempPoint
+import com.example.ui.components.FeverDoseTimelineCard
+import com.example.ui.components.PediatricSupplementCatalog
+import com.example.ui.components.PharmacyClinicSummaryBuilder
+import com.example.ui.components.PharmacyClinicSummaryCard
+import com.example.ui.theme.ManoKidsTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "fa-rIR-w411dp-h915dp-xhdpi")
+class ManoCooldownAndSummaryTest {
+
+  @get:Rule
+  val composeTestRule = createComposeRule()
+
+  @Test
+  fun feverDoseTimelineEngine_computesNextSafeDoseAndDuplicateCaregiverWarning() {
+    val now = 1_764_250_000_000L
+    val snapshot =
+      FeverDoseTimelineSnapshot(
+        tempPoints = emptyList(),
+        dosePoints =
+          listOf(
+            TimelineDosePoint(
+              id = "a1",
+              medicationSlug = "acetaminophen-pediatric",
+              medicationNameFa = "استامینوفن کودکان",
+              dosageFormFa = "شربت ۱۲۰mg/5mL",
+              volumeMlText = "۵ mL",
+              timestampMs = now - 60L * 60_000L,
+              givenAtLabelFa = FeverDoseTimelineEngine.formatHourMinute(now - 60L * 60_000L),
+              caregiverFa = "مادر",
+            ),
+            TimelineDosePoint(
+              id = "i1",
+              medicationSlug = "ibuprofen-pediatric",
+              medicationNameFa = "ایبوپروفن کودکان",
+              dosageFormFa = "سوسپانسیون ۱۰۰mg/5mL",
+              volumeMlText = "۴ mL",
+              timestampMs = now - 7L * 3_600_000L,
+              givenAtLabelFa = FeverDoseTimelineEngine.formatHourMinute(now - 7L * 3_600_000L),
+              caregiverFa = "مادر",
+            ),
+            TimelineDosePoint(
+              id = "i2",
+              medicationSlug = "ibuprofen-pediatric",
+              medicationNameFa = "ایبوپروفن کودکان",
+              dosageFormFa = "سوسپانسیون ۱۰۰mg/5mL",
+              volumeMlText = "۴ mL",
+              timestampMs = now - 3L * 3_600_000L,
+              givenAtLabelFa = FeverDoseTimelineEngine.formatHourMinute(now - 3L * 3_600_000L),
+              noteFa = "مراقب: پدر",
+            ),
+          ),
+        peakTemp24h = null,
+        latestTempCelsius = null,
+        doseCount24h = 3,
+        acetaminophenCount24h = 1,
+        ibuprofenCount24h = 2,
+        hasFeverAlert = false,
+      )
+
+    val statuses = FeverDoseTimelineEngine.evaluateCooldownStatuses(snapshot, now)
+    val acet = statuses.first { it.medicationKey == "acetaminophen" }
+    val ibu = statuses.first { it.medicationKey == "ibuprofen" }
+
+    assertEquals(180, acet.minutesRemaining)
+    assertNotNull(acet.nextSafeDoseTimeLabelFa)
+    assertEquals("مادر", acet.lastCaregiverFa)
+    assertTrue(acet.duplicateCaregiverWarningFa?.contains("مادر") == true)
+
+    assertEquals(180, ibu.minutesRemaining)
+    assertEquals("پدر", ibu.lastCaregiverFa)
+    assertTrue(ibu.duplicateCaregiverWarningFa?.contains("کمتر از ۶ ساعت") == true)
+
+    // After 5h with single acetaminophen dose, cooldown is cleared
+    val laterSnapshot =
+      snapshot.copy(
+        dosePoints =
+          listOf(
+            TimelineDosePoint(
+              id = "a_old",
+              medicationSlug = "acetaminophen-pediatric",
+              medicationNameFa = "استامینوفن کودکان",
+              dosageFormFa = "شربت",
+              volumeMlText = "۵ mL",
+              timestampMs = now - 5L * 3_600_000L,
+              givenAtLabelFa = "10:00",
+            )
+          ),
+        doseCount24h = 1,
+      )
+    val laterAcet = FeverDoseTimelineEngine.evaluateCooldownStatuses(laterSnapshot, now).first { it.medicationKey == "acetaminophen" }
+    assertEquals(0, laterAcet.minutesRemaining)
+    assertNull(laterAcet.nextSafeDoseTimeLabelFa)
+    assertNull(laterAcet.duplicateCaregiverWarningFa)
+  }
+
+  @Test
+  fun pediatricSupplementCatalog_includesOpenedShelfLifeOnSensitiveVariants() {
+    val sideral = PediatricSupplementCatalog.IRON_DROPS_AND_SYRUPS.variants.first { it.id == "var_iron_sideral" }
+    val pedilact = PediatricSupplementCatalog.PROBIOTICS_DROPS_AND_SACHETS.variants.first { it.id == "var_prob_pedilact" }
+    val omega3 = PediatricSupplementCatalog.OMEGA3_SYRUP.variants.first { it.id == "var_omega3_syrup" }
+    assertTrue(sideral.openedShelfLifeFa?.contains("۳۰ روز") == true)
+    assertTrue(pedilact.openedShelfLifeFa?.contains("۲ ماه") == true)
+    assertTrue(omega3.openedShelfLifeFa?.contains("یخچال") == true)
+  }
+
+  @Test
+  fun feverDoseTimelineCard_displaysNextSafeDoseAndDuplicateCaregiverGuard() {
+    val now = System.currentTimeMillis()
+    val snapshot =
+      FeverDoseTimelineSnapshot(
+        tempPoints = emptyList(),
+        dosePoints =
+          listOf(
+            TimelineDosePoint(
+              id = "d1",
+              medicationSlug = "acetaminophen-pediatric",
+              medicationNameFa = "استامینوفن کودکان",
+              dosageFormFa = "شربت",
+              volumeMlText = "۵ mL",
+              timestampMs = now - 30L * 60_000L,
+              givenAtLabelFa = FeverDoseTimelineEngine.formatHourMinute(now - 30L * 60_000L),
+              caregiverFa = "مادر",
+            )
+          ),
+        peakTemp24h = null,
+        latestTempCelsius = null,
+        doseCount24h = 1,
+        acetaminophenCount24h = 1,
+        ibuprofenCount24h = 0,
+        hasFeverAlert = false,
+      )
+
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        FeverDoseTimelineCard(
+          focusTemperatureEntry = false,
+          onTemperatureEntryFocused = {},
+          snapshot = snapshot,
+          childProfile = null,
+          isCloudSynced = false,
+          onSaveTempLog = { _, _, _, _, _, _ -> },
+          onDeleteTempLog = { _, _ -> },
+          onDeleteDoseLog = { _, _ -> },
+          onOpenUrgentDoctorGuide = {},
+          selectedSymptomFlow = null,
+          savedVisitDraftsCount = 0,
+          onOpenVisitDraftStudio = {},
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag("fever_next_dose_cooldown_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("next_safe_dose_acetaminophen").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("duplicate_caregiver_guard_banner").assertIsDisplayed()
+  }
+
+  @Test
+  fun pharmacyClinicSummaryCard_buildsDeterministicSummaryAndDisplaysCopyAction() {
+    val now = System.currentTimeMillis()
+    val emptySummary =
+      PharmacyClinicSummaryBuilder.build(
+        childProfile = null,
+        timelineSnapshot = FeverDoseTimelineSnapshot(emptyList(), emptyList(), null, null, 0, 0, 0, false),
+        nowMs = now,
+      )
+    assertEquals("ثبت‌نشده", emptySummary.childAliasFa)
+    assertEquals("ثبت‌نشده", emptySummary.weightLabelFa)
+    assertNull(emptySummary.redFlagNoticeFa)
+
+    val newbornProfile =
+      ChildProfileDemo(
+        aliasFa = "آرتین",
+        birthDateOrAgeFa = "۲ ماه",
+        ageBand = AgeBand.NEWBORN,
+        weightKgText = "4.8",
+        weightDateFa = "امروز",
+        allergiesFa = "حساسیت به پنی‌سیلین",
+        currentMedsFa = "قطره A+D",
+        consentGranted = true,
+        ageMonthsExact = 2,
+      )
+    val snapshot =
+      FeverDoseTimelineSnapshot(
+        tempPoints =
+          listOf(
+            TimelineTempPoint(
+              id = "t1",
+              tempCelsius = 38.2f,
+              siteFa = "زیربغلی",
+              timeLabelFa = "۱۳:۴۰",
+              caregiverFa = "مادر",
+              timestampMs = now - 15L * 60_000L,
+            )
+          ),
+        dosePoints =
+          listOf(
+            TimelineDosePoint(
+              id = "d1",
+              medicationSlug = "acetaminophen-pediatric",
+              medicationNameFa = "قطره استامینوفن",
+              dosageFormFa = "۱۰۰mg/mL",
+              volumeMlText = "۰٫۵ mL",
+              timestampMs = now - 30L * 60_000L,
+              givenAtLabelFa = "۱۳:۲۵",
+              caregiverFa = "مادر",
+            )
+          ),
+        peakTemp24h = 38.2f,
+        latestTempCelsius = 38.2f,
+        doseCount24h = 1,
+        acetaminophenCount24h = 1,
+        ibuprofenCount24h = 0,
+        hasFeverAlert = false,
+      )
+
+    val richSummary =
+      PharmacyClinicSummaryBuilder.build(
+        childProfile = newbornProfile,
+        timelineSnapshot = snapshot,
+        nowMs = now,
+      )
+    assertEquals("آرتین", richSummary.childAliasFa)
+    assertTrue(richSummary.redFlagNoticeFa?.contains("زیر ۳ ماه") == true)
+    assertTrue(richSummary.plainTextFa.contains("حساسیت به پنی‌سیلین"))
+    assertTrue(richSummary.plainTextFa.contains("زودترین نوبت مجاز بعدی"))
+
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        PharmacyClinicSummaryCard(
+          childProfile = newbornProfile,
+          timelineSnapshot = snapshot,
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag("pharmacy_clinic_summary_card").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("pharmacy_clinic_redflag").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("pharmacy_clinic_copy_btn").assertIsDisplayed()
+  }
+}

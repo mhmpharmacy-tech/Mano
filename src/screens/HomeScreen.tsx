@@ -1,7 +1,7 @@
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
-  ArrowLeft, Calculator, ChevronDown, ChevronLeft, Moon, Search, ShieldAlert, Sparkles, Stethoscope, Sun,
+  AlertOctagon, ArrowLeft, Calculator, ChevronDown, ChevronLeft, Moon, Search, ShieldAlert, Sparkles, Stethoscope, Sun,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { initialAgeMonthsFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
@@ -13,6 +13,8 @@ import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
 import { getFeatureTheme } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
+import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
+import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
 
 // Core tasks read as a continuous list rather than independent cards.
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
@@ -34,6 +36,13 @@ const GUIDE_GROUPS = FEATURE_GROUPS.map((group) => ({
 })).filter((group) => group.featureIds.length > 0);
 
 const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements' && p.photoPath);
+const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
+  rec_vit_d3: 'supp_vit_ad_d3',
+  rec_iron_drops: 'supp_iron',
+  rec_zinc_multi: 'supp_zinc_multi',
+  rec_probiotic: 'supp_probiotic',
+  rec_omega3: 'supp_omega3',
+};
 
 export const HomeScreen: React.FC = () => {
   const {
@@ -41,6 +50,7 @@ export const HomeScreen: React.FC = () => {
     treatmentPlan, vaccineSummary, setSearchOpen,
   } = useMano();
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
+  const [emergencyOpen, setEmergencyOpen] = useState(false);
   const slotCounts = getTreatmentSlotCounts(treatmentPlan);
   const knownAgeMonths = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
   const ageLabel = knownAgeMonths === null ? 'سن کودک ثبت نشده است' : `${toPersianDigits(knownAgeMonths)} ماه`;
@@ -55,7 +65,7 @@ export const HomeScreen: React.FC = () => {
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className={`group grid min-h-[76px] w-full min-w-0 grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-[12px] border-b border-[#D2E7E3]/80 px-[8px] py-[12px] text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]`}
+        className={`group grid min-h-[72px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-3 rounded-[16px] border border-[#E5E0D5]/75 bg-[#FBF9F4]/70 px-3 py-2.5 text-right transition-all hover:shadow-xs dark:border-[#264148]/80 dark:bg-[#192F34]/55 ${family.cardHoverClass}`}
       >
         <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
           <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[22px] w-[22px]" />
@@ -64,39 +74,35 @@ export const HomeScreen: React.FC = () => {
           <span className="font-display-fa block text-sm font-bold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
           <span className="mt-0.5 block text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{feature.descriptionFa}</span>
         </span>
-        <ChevronLeft aria-hidden="true" className="h-[16px] w-[16px] shrink-0 text-[#476260] dark:text-[#A4BEB9]" />
+        <ChevronLeft aria-hidden="true" className="h-[16px] w-[16px] shrink-0 text-[#476260] transition-transform group-hover:-translate-x-0.5 dark:text-[#A4BEB9]" />
       </button>
     );
   };
 
   return (
-    <div className="space-y-0" data-testid="home-screen">
+    <div className="space-y-6" data-testid="home-screen">
       {/* BESPOKE ILLUSTRATED DEEP-GRADIENT HERO BANNER (Mobile & Desktop 1:1 Parity with Android) */}
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-clip rounded-t-[42px] px-3 pb-6 pt-5 text-[#122B2A] dark:text-white sm:px-7 sm:pt-7"
+        className="relative isolate overflow-clip rounded-[28px] border border-[#1E5C5E]/40 bg-gradient-to-br from-[#0C3D42] via-[#135D5B] to-[#1F4A68] px-4 pb-6 pt-5 text-white shadow-[0_16px_38px_rgba(12,61,66,0.18)] dark:border-[#265553]/70 dark:from-[#082529] dark:via-[#0E3B3E] dark:to-[#15324A] sm:rounded-[34px] sm:px-8 sm:py-8"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
           src="/assets/images/img_mano_hero_banner.jpg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.07] dark:opacity-10 [mask-image:linear-gradient(to_bottom,black_0%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.14] mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_20%,transparent_100%)]"
         />
 
-        {/* Deep Atmospheric Gradient Scrim & Warm Apricot + Cyan Sanctuary Glows */}
+        {/* Luminous Teal & Warm Apricot Sanctuary Glows */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#E1F3F0] via-[#F0F8F6]/70 to-transparent dark:from-[#143232] dark:via-[#122226]/65"
+          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#4CC9B8]/28 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#A7DEDC]/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#E7E5F3]/25 blur-3xl"
+          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#F2A679]/20 blur-3xl"
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
@@ -109,12 +115,12 @@ export const HomeScreen: React.FC = () => {
               </span>
 
               {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
-              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center md:hidden">
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[#A7DEDC]/30 blur-xl" />
+              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/14 p-1.5 backdrop-blur-md md:hidden">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[#4CC9B8]/35 blur-xl" />
                 <img
                   src="/assets/images/mano-orbit-transparent.png"
                   alt="دستیار سلامت کودک مانو کید"
-                  className="relative z-10 h-full w-full object-contain drop-shadow-[0_4px_8px_rgba(12,61,66,0.12)]"
+                  className="relative z-10 h-full w-full object-contain drop-shadow-[0_6px_12px_rgba(8,37,41,0.35)]"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -123,7 +129,7 @@ export const HomeScreen: React.FC = () => {
             <div className="space-y-2">
               <h1
                 id="home-heading"
-                className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-[#122B2A] dark:text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
+                className="font-display-fa text-balance text-2xl font-bold leading-[1.42] text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.35]"
               >
                 مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم
               </h1>
@@ -138,7 +144,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
                 data-testid="home-cta-symptoms"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#0F5C58] px-5 py-3 text-sm font-extrabold text-white shadow-sm transition-all hover:bg-[#0B4643] dark:bg-white dark:text-[#0F5C58] dark:hover:bg-[#F1F7F5]"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#0C3D42] shadow-md transition-all hover:bg-[#E1F3F0]"
               >
                 <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>بررسی علائم کودک</span>
@@ -148,7 +154,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['fever-dose'].route)}
                 data-testid="home-cta-fever-dose"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[#82B6AF] bg-white/50 px-5 py-3 text-sm font-bold text-[#0F5C58] backdrop-blur-md transition-all hover:bg-white dark:border-white/35 dark:bg-white/14 dark:text-white dark:hover:bg-white/22"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-white/35 bg-white/14 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition-all hover:bg-white/22"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>نمایش حجم تب‌بر</span>
@@ -156,14 +162,14 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             {/* Frosted Glass Active Child Profile Strip + Subtle Desktop Utilities */}
-            <div className="flex flex-wrap items-center gap-2.5 border-t border-[#D2E7E3]/80 pt-3 dark:border-[#264148]">
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-3.5">
               <button
                 type="button"
                 onClick={() => navigate(FEATURES['my-child'].route)}
                 data-testid="home-child-profile-btn"
-                className="flex min-h-[60px] w-full items-center gap-3 rounded-[24px] bg-[#E5F1F0]/65 px-3.5 py-2.5 text-right text-[#122B2A] backdrop-blur-md transition-colors hover:bg-white dark:border-white/25 dark:bg-white/14 dark:text-white dark:hover:bg-white/22 md:w-auto md:min-w-[290px]"
+                className="flex min-h-[60px] w-full items-center gap-3 rounded-[20px] border border-white/25 bg-white/14 px-3.5 py-2.5 text-right text-white backdrop-blur-md transition-colors hover:bg-white/22 md:w-auto md:min-w-[290px]"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/12 p-1">
                   <img
                     src="/assets/images/mano-orbit-transparent.png"
                     alt=""
@@ -172,14 +178,14 @@ export const HomeScreen: React.FC = () => {
                   />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-extrabold text-[#122B2A] dark:text-white">
+                  <span className="block truncate text-xs font-extrabold text-white">
                     {profileHasDetails ? `پرونده فعال کودک — ${childProfile.aliasFa}` : 'پرونده فعال کودک — ثبت مشخصات'}
                   </span>
-                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#476260] dark:text-[#E0F4F2]">
+                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#E0F4F2]">
                     {ageLabel}{childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}
                   </span>
                 </span>
-                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] dark:text-[#E0F4F2]" />
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#E0F4F2]" />
               </button>
 
               <div className="hidden items-center gap-2 lg:flex">
@@ -187,9 +193,9 @@ export const HomeScreen: React.FC = () => {
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   data-testid="home-search-btn"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#D2E7E3] bg-white/60 px-3 text-xs font-bold text-[#0F5C58] backdrop-blur-md transition-colors hover:bg-white dark:border-white/25 dark:bg-white/12 dark:text-white dark:hover:bg-white/22"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-white/25 bg-white/12 px-3 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22"
                 >
-                  <Search aria-hidden="true" className="h-4 w-4 text-[#317F79] dark:text-[#66DFD1]" />
+                  <Search aria-hidden="true" className="h-4 w-4 text-[#66DFD1]" />
                   <span>جست‌وجو</span>
                 </button>
                 <button
@@ -197,9 +203,9 @@ export const HomeScreen: React.FC = () => {
                   onClick={toggleTheme}
                   data-testid="home-theme-toggle-btn"
                   aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#D2E7E3] bg-white/60 px-3 text-xs font-bold text-[#0F5C58] backdrop-blur-md transition-colors hover:bg-white dark:border-white/25 dark:bg-white/12 dark:text-white dark:hover:bg-white/22"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-white/25 bg-white/12 px-3 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-white/22"
                 >
-                  {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[#F0C674]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[#476260] dark:text-[#E0F4F2]" />}
+                  {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[#F0C674]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[#E0F4F2]" />}
                   <span>{theme === 'dark' ? 'روشن' : 'تیره'}</span>
                 </button>
               </div>
@@ -210,13 +216,13 @@ export const HomeScreen: React.FC = () => {
           <div className="relative hidden items-center justify-center md:col-span-5 md:flex">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute h-64 w-64 rounded-full bg-gradient-to-br from-[#A7DEDC]/60 via-[#DCDFF0]/40 to-transparent dark:from-[#4CC9B8]/38 dark:via-[#F2A679]/22 blur-2xl"
+              className="pointer-events-none absolute h-68 w-68 rounded-full bg-gradient-to-br from-[#4CC9B8]/40 via-[#F2A679]/24 to-transparent blur-2xl"
             />
-            <div className="relative z-10 flex h-60 w-60 max-w-full items-center justify-center lg:h-72 lg:w-72">
+            <div className="relative z-10 flex h-56 w-56 max-w-full items-center justify-center rounded-full border border-white/25 bg-white/12 p-5 backdrop-blur-md shadow-[0_20px_42px_rgba(8,37,41,0.36)] lg:h-64 lg:w-64">
               <img
                 src="/assets/images/mano-orbit-transparent.png"
                 alt="دستیار دیجیتال سلامت کودک مانو کید"
-                className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(8,37,41,0.18)] dark:drop-shadow-[0_18px_30px_rgba(8,37,41,0.38)]"
+                className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(8,37,41,0.42)]"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -235,9 +241,12 @@ export const HomeScreen: React.FC = () => {
         </button>
       )}
 
-      {/* MAIN WORKSPACE: 8-col Curated 6-Family Tools Grid + 4-col Live 24h Fever & Dose Timeline Card */}
-      <div className="grid grid-cols-1 items-start gap-0 border-y border-[#D2E7E3] bg-gradient-to-b from-[#F0F8F6]/50 to-transparent py-4 dark:border-[#264148] dark:from-[#143232]/30 lg:grid-cols-12">
-        <section aria-labelledby="home-daily-tools-heading" className="min-w-0 space-y-3 px-2 sm:px-5 lg:col-span-8">
+      {/* MAIN WORKSPACE: 8-col Curated 6-Family Tools Card + 4-col Live 24h Fever & Dose Timeline Card */}
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <section
+          aria-labelledby="home-daily-tools-heading"
+          className="min-w-0 space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226] lg:col-span-8"
+        >
           <div className="flex items-center justify-between gap-2">
             <h2 id="home-daily-tools-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
               ابزارهای کاربردی مراقبت امروز
@@ -246,21 +255,21 @@ export const HomeScreen: React.FC = () => {
               {toPersianDigits(PRACTICAL_TOOL_IDS.length)} ابزار کلیدی
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {PRACTICAL_TOOL_IDS.map(renderFeature)}
           </div>
         </section>
 
-        <div className="min-w-0 border-t border-[#D2E7E3] pt-3 dark:border-[#264148] lg:col-span-4 lg:border-s lg:border-t-0 lg:pt-0">
+        <div className="min-w-0 lg:col-span-4">
           <FeverDoseTimelineCard compact />
         </div>
       </div>
 
-      {/* BOTTOM SUMMARY ROW: Safety Monitoring Summary + Supplements Highlights */}
-      <div className="grid grid-cols-1 gap-0 border-b border-[#D2E7E3] py-3 dark:border-[#264148] lg:grid-cols-12">
+      {/* BOTTOM SUMMARY ROW: Safety Monitoring Summary Card + Supplements Highlights Card */}
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         <section
           aria-labelledby="home-records-heading"
-          className="min-w-0 space-y-3.5 px-2 py-4 sm:px-5 lg:col-span-5"
+          className="min-w-0 space-y-3.5 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226] lg:col-span-5"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
@@ -273,7 +282,7 @@ export const HomeScreen: React.FC = () => {
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="space-y-1 border-b border-[#D2E7E3] py-3 dark:border-[#264148]">
+            <div className="space-y-1 rounded-[14px] border border-[#E5E0D5]/80 bg-[#FBF9F4] px-3.5 py-2.5 dark:border-[#264148] dark:bg-[#192F34]/65">
               <h3 className="text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{FEATURES['treatment-plan'].labelFa}</h3>
               <p className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
                 {slotCounts.totalDailySlots > 0
@@ -281,7 +290,7 @@ export const HomeScreen: React.FC = () => {
                   : 'هنوز برنامه دارویی برای امروز ثبت نشده است.'}
               </p>
             </div>
-            <div className="space-y-1 border-b border-[#D2E7E3] py-3 dark:border-[#264148]">
+            <div className="space-y-1 rounded-[14px] border border-[#E5E0D5]/80 bg-[#FBF9F4] px-3.5 py-2.5 dark:border-[#264148] dark:bg-[#192F34]/65">
               <h3 className="text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{FEATURES.vaccines.labelFa}</h3>
               <p data-testid="home-vaccine-next-summary" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
                 {vaccineBirthDateEpochMs === null
@@ -299,6 +308,20 @@ export const HomeScreen: React.FC = () => {
 
           <button
             type="button"
+            onClick={() => setEmergencyOpen(true)}
+            data-testid="open-offline-emergency-btn"
+            aria-haspopup="dialog"
+            className="flex min-h-[50px] w-full items-center justify-between gap-3 rounded-[14px] bg-[#B84231] px-4 py-2.5 text-right text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#9E3526] dark:bg-[#9E3526] dark:hover:bg-[#B84231]"
+          >
+            <span className="flex items-center gap-2">
+              <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <span>حالت بحران آفلاین و تماس فوری ۱۱۵</span>
+            </span>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </button>
+
+          <button
+            type="button"
             onClick={() => setComfortSheetOpen(true)}
             data-testid="home-fever-comfort-btn"
             className="flex min-h-[46px] w-full items-center justify-between gap-3 rounded-[14px] border border-[#BCE2DC] bg-[#F1F7F5] px-4 py-2.5 text-right text-xs font-bold text-[#0F5C58] transition-colors hover:border-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]"
@@ -306,12 +329,14 @@ export const HomeScreen: React.FC = () => {
             <span>راهنمای مراقبت غیردارویی تب در خانه</span>
             <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
           </button>
+
+          <PharmacyClinicSummaryCard compact />
         </section>
 
         <section
           aria-labelledby="home-supplements-heading"
           data-testid="home-supplements-card"
-          className="min-w-0 space-y-3.5 border-t border-[#D2E7E3] px-2 py-4 dark:border-[#264148] sm:px-5 lg:col-span-7 lg:border-s lg:border-t-0"
+          className="min-w-0 space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226] lg:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -342,8 +367,15 @@ export const HomeScreen: React.FC = () => {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => navigate({ name: 'supplements-hygiene' })}
-                className="flex min-w-0 items-center gap-3 border-b border-[#D2E7E3] py-3 text-right transition-colors hover:bg-[#FBF1DC]/60 dark:border-[#264148] dark:hover:bg-[#192F34]"
+                data-testid={`home-supplement-${item.id}`}
+                onClick={() =>
+                  navigate({
+                    name: 'supplements-hygiene',
+                    initialTab: 'supplements',
+                    initialGuideId: SUPPLEMENT_HIGHLIGHT_GUIDE_IDS[item.id],
+                  })
+                }
+                className="flex min-w-0 items-center gap-3 rounded-[14px] border border-[#E5E0D5]/80 bg-[#FBF9F4]/70 p-2.5 text-right transition-colors hover:border-[#EAD19E] hover:bg-[#FBF1DC]/55 dark:border-[#264148] dark:bg-[#192F34]/55 dark:hover:border-[#5C4624] dark:hover:bg-[#192F34]"
               >
                 {item.photoPath ? (
                   <img
@@ -364,19 +396,22 @@ export const HomeScreen: React.FC = () => {
 
       {/* Expandable Secondary Guides */}
       {GUIDE_GROUPS.length > 0 ? (
-        <section aria-labelledby="home-guides-heading" className="min-w-0 space-y-3 px-[8px] py-5 sm:px-5">
+        <section
+          aria-labelledby="home-guides-heading"
+          className="min-w-0 space-y-3 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"
+        >
           <div>
             <h2 id="home-guides-heading" className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">راهنماهای تکمیلی</h2>
             <p className="mt-0.5 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">سایر بخش‌های آموزشی، تغذیه، پوست و تجهیزات خانگی کودک</p>
           </div>
-          <div className="grid grid-cols-1">
+          <div className="grid grid-cols-1 divide-y divide-[#E5E0D5]/80 dark:divide-[#264148]">
             {GUIDE_GROUPS.map((group) => (
-              <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group min-w-0 border-b border-[#D2E7E3] dark:border-[#264148]">
-                <summary className="flex min-h-[54px] cursor-pointer list-none items-center justify-between gap-3 px-2 py-3 text-sm font-bold text-[#122B2A] marker:content-none [&::-webkit-details-marker]:hidden dark:text-[#F6F4EE]">
+              <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group min-w-0">
+                <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-2 py-3 text-sm font-bold text-[#122B2A] marker:content-none [&::-webkit-details-marker]:hidden dark:text-[#F6F4EE]">
                   <span>{group.titleFa}</span>
                   <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] transition-transform group-open:rotate-180 dark:text-[#A4BEB9]" />
                 </summary>
-                <div className="grid min-w-0 grid-cols-1 gap-0 px-[12px] pb-3 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
+                <div className="grid min-w-0 grid-cols-1 gap-2.5 pb-3 pt-1 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
               </details>
             ))}
           </div>
@@ -384,6 +419,7 @@ export const HomeScreen: React.FC = () => {
       ) : null}
 
       <NonDrugFeverCareSheet open={comfortSheetOpen} onClose={() => setComfortSheetOpen(false)} />
+      <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
     </div>
   );
 };

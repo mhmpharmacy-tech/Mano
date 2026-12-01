@@ -167,12 +167,15 @@ export function CatalogIntakeReview() {
   };
 
   if (catalog.schemaVersion !== 1 || catalog.status !== 'unverified_intake') return null;
+
   return (
     <details dir="rtl" data-testid="catalog-intake-review" className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs text-[#122B2A] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]">
       <summary className="font-display-fa min-h-[44px] cursor-pointer text-sm font-extrabold">کاتالوگ محصولات کودک — بازبینی</summary>
       <div className="mt-3 space-y-4">
         <div className="rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] p-3 text-xs leading-6 text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]">
-          <p className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">{toPersianDigits(97)} محصول در {toPersianDigits(10)} دسته مستقل</p>
+          <p className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+            {toPersianDigits(totalProducts)} محصول در {toPersianDigits(catalog.categories.length)} دسته مستقل
+          </p>
           <p role="note">فقط برای بازبینی؛ نام و هویت فرآورده، دوز، تصویر و ادعاها هنوز تأیید نشده‌اند. برای انتخاب یا تجویز استفاده نشود.</p>
           <p>تصاویر دارای برچسب در حال بازبینی، صرفاً برای تطبیق بسته‌بندی هستند و تأیید نهایی ندارند.</p>
         </div>

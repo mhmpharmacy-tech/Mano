@@ -21,34 +21,58 @@ import type { SupplementOrHygieneGuide } from '../domain/models.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
-import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygieneRecommendedCard.tsx';
-import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
 import { IranianProductVariantsSection } from '../components/IranianProductVariantsSection.tsx';
 import { CatalogIntakeReview } from '../components/CatalogIntakeReview.tsx';
 import { IranianBrandComparator } from '../components/IranianBrandComparator.tsx';
+import { VerifiedInfantFormulaGuideCard } from '../components/VerifiedInfantFormulaGuideCard.tsx';
 import {
   buildIranianCatalogSearchText,
   findCompareCategoryByVariantId,
   getIranianCatalogForGuideId,
   type IranianPharmacyProductVariant,
 } from '../data/iranianPediatricCatalog.ts';
+import {
+  careBracketFromAgeMonths,
+  careBracketLabelFa,
+  formatChildAgeLabelFa,
+  resolveEffectiveChildAgeMonths,
+} from '../domain/supplementAgeContext.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 
-export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | 'hygiene' }> = ({
+export const SupplementsHygieneScreen: React.FC<{
+  initialTab?: 'supplements' | 'hygiene';
+  initialGuideId?: string;
+}> = ({
   initialTab = 'supplements',
+  initialGuideId,
 }) => {
-  const { checkedHygieneIds, toggleHygieneItem, navigate } = useMano();
-  const [activeTab, setActiveTab] = useState<'supplements' | 'hygiene'>(initialTab);
+  const preselectedGuide = initialGuideId
+    ? SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === initialGuideId) ?? null
+    : null;
+  const { checkedHygieneIds, toggleHygieneItem, navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
+  const [activeTab, setActiveTab] = useState<'supplements' | 'hygiene'>(preselectedGuide?.tab ?? initialTab);
   const [ageFilter, setAgeFilter] = useState<AgeFilter>('ALL');
   const [query, setQuery] = useState('');
-  const [selectedGuide, setSelectedGuide] = useState<SupplementOrHygieneGuide | null>(null);
+  const [selectedGuide, setSelectedGuide] = useState<SupplementOrHygieneGuide | null>(preselectedGuide);
   const [checklistModalOpen, setChecklistModalOpen] = useState(false);
   const [compareCategoryId, setCompareCategoryId] = useState<string | null>(null);
   const [compareLeftVariantId, setCompareLeftVariantId] = useState<string | null>(null);
   const guideTitleRef = useRef<HTMLHeadingElement>(null);
   const checklistTitleRef = useRef<HTMLHeadingElement>(null);
+
+  const effectiveChildAgeMonths = useMemo(
+    () => resolveEffectiveChildAgeMonths(childProfile, vaccineBirthDateEpochMs),
+    [childProfile, vaccineBirthDateEpochMs],
+  );
+  const recommendedChildBracket = useMemo(
+    () => careBracketFromAgeMonths(effectiveChildAgeMonths),
+    [effectiveChildAgeMonths],
+  );
+  const childAgeLabelFa = formatChildAgeLabelFa(effectiveChildAgeMonths);
+  const childDisplayName = childProfile.aliasFa?.trim() || 'کودک';
+  const childWeightFa = childProfile.weightKgText?.trim();
 
   const handleCompareVariant = (variant: IranianPharmacyProductVariant) => {
     const cmpCat = findCompareCategoryByVariantId(variant.id);
@@ -83,54 +107,41 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
 
   return (
     <div className="space-y-6" data-testid="supplements-hygiene-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C4E0C7]/75 bg-gradient-to-l from-[#E7F3E8]/80 via-white to-white p-4 dark:border-[#2B5C41] dark:from-[#173224]/70 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            راهنمای آموزشی مکمل و بهداشت کودک
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک
-          </p>
+      <div className="relative overflow-hidden rounded-[22px] border border-[#E5E0D5] bg-gradient-to-l from-[#E7F3E8]/55 via-white to-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:from-[#173224]/45 dark:via-[#122226] dark:to-[#122226]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-11 w-1 shrink-0 rounded-full bg-[#266B45] dark:bg-[#7ED4A3]" />
+            <div>
+              <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                راهنمای آموزشی مکمل و بهداشت کودک
+              </h1>
+              <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+                مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate({ name: 'home' })}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+          >
+            <ArrowRight className="h-4 w-4" />
+            <span>خانه</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
       </div>
 
-      {/* Daily Routine Progress Card */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#E7F3E8] text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
-            <ListChecks className="h-5 w-5" />
+      {/* Step 1: Tabs + Age Filter + Search */}
+      <section className="space-y-3.5 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-extrabold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+            گام ۱ از ۳ · انتخاب بخش، سن کودک و جست‌وجو
           </span>
-          <div>
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-              چک‌لیست روزانه مکمل و بهداشت کودک
-            </h2>
-            <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
-              انجام‌شده: {toPersianDigits(completedCount)} از {toPersianDigits(DAILY_HYGIENE_CHECKLIST.length)} مورد روزانه
-            </p>
-          </div>
+          <span className="text-[11px] font-bold text-[#476260] dark:text-[#A4BEB9]">
+            {toPersianDigits(filteredGuides.length)} راهنمای منطبق
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setChecklistModalOpen(true)}
-          data-testid="supplements-open-checklist-btn"
-          aria-haspopup="dialog"
-          className="min-h-[48px] rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
-        >
-          تیک زدن برنامه امروز
-        </button>
-      </section>
-
-      {/* Tabs + Age Filter + Search */}
-      <section className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
         <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="بخش‌های مکمل و بهداشت">
           <button
             type="button"
@@ -196,69 +207,176 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
             />
           </div>
         </div>
-      </section>
 
-      {/* Guides Grid */}
-      <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        {filteredGuides.map((guide) => {
-          const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
-          return (
+        {recommendedChildBracket ? (
+          <div
+            data-testid="supplements-child-age-banner"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#BCDCE9] bg-[#E1F1F7]/65 px-3 py-2 text-xs dark:border-[#28536B] dark:bg-[#142E3D]"
+          >
+            <div className="min-w-0 font-semibold text-[#124C66] dark:text-[#D8F1FC]">
+              <span>پرونده فعال: </span>
+              <strong className="font-extrabold">{childDisplayName}</strong>
+              <span> · {childAgeLabelFa}</span>
+              {childWeightFa ? <span> · {toPersianDigits(childWeightFa)} کیلوگرم</span> : null}
+            </div>
             <button
-              key={guide.id}
               type="button"
-              onClick={() => setSelectedGuide(guide)}
-              data-testid={`supplement-guide-${guide.id}`}
-              aria-haspopup="dialog"
-              className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-colors hover:border-[#266B45] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#7ED4A3]"
+              data-testid="supplements-match-child-age-btn"
+              onClick={() =>
+                setAgeFilter(ageFilter === recommendedChildBracket ? 'ALL' : recommendedChildBracket)
+              }
+              className={`min-h-[38px] rounded-full border px-3 py-1 text-[11px] font-extrabold transition-colors ${
+                ageFilter === recommendedChildBracket
+                  ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
+                  : 'border-[#0F5C58]/35 bg-white text-[#0F5C58] hover:bg-[#E1F3F0] dark:border-[#66DFD1]/35 dark:bg-[#192F34] dark:text-[#66DFD1]'
+              }`}
             >
-              {guide.photoPath ? (
-                <img
-                  src={guide.photoPath}
-                  alt={guide.titleFa}
-                  className="aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5] object-cover dark:border-[#264148]"
-                />
-              ) : null}
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="text-xs font-semibold text-[#266B45] dark:text-[#7ED4A3]">
-                  {guide.ageGroupFa} · {guide.sourceLabelFa}
-                </div>
-                <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{guide.titleFa}</h3>
-                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{guide.summaryFa}</p>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {catalogCount > 0 ? (
-                    <span className="inline-block rounded-[10px] bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-                      {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
-                    </span>
-                  ) : null}
-                  {guide.shortHighlightFa ? (
-                    <span className="inline-block rounded-[10px] bg-[#E7F3E8] px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
-                      {guide.shortHighlightFa}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-                <span>جدول ترکیبات</span>
-                <ChevronLeft className="h-3.5 w-3.5" />
-              </span>
+              {ageFilter === recommendedChildBracket
+                ? `فیلتر فعال: متناسب با سن ${childDisplayName} (نمایش همه)`
+                : `فیلتر متناسب با سن ${childDisplayName} (${careBracketLabelFa(recommendedChildBracket)})`}
             </button>
-          );
-        })}
+          </div>
+        ) : null}
       </section>
 
-      {/* Interactive Iranian Brand Side-by-Side Comparator */}
-      <IranianBrandComparator
-        preferredCategoryId={compareCategoryId}
-        preferredLeftVariantId={compareLeftVariantId}
-        defaultHygiene={activeTab === 'hygiene'}
-      />
+      {/* Step 2: Unified Guide Cards + Iranian Formulations */}
+      <section className="space-y-3" aria-labelledby="supplements-step2-heading">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-[#FBF1DC] px-2.5 py-0.5 text-[11px] font-extrabold text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]">
+              گام ۲ از ۳ · راهنمای ۴بخشی و فرم‌های داروخانه ایران
+            </span>
+            <h2 id="supplements-step2-heading" className="font-display-fa mt-1 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              روی هر مورد بزنید تا کاربرد، دوز، سقف ایمنی، تداخل و برندهای ایرانی باز شود
+            </h2>
+          </div>
+        </div>
 
-      {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && <CatalogIntakeReview />}
+        {filteredGuides.length === 0 ? (
+          <div className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 text-center dark:border-[#264148] dark:bg-[#122226]">
+            <p className="text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setAgeFilter('ALL');
+                setQuery('');
+              }}
+              className="min-h-[44px] rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white dark:bg-[#66DFD1] dark:text-[#0B1618]"
+            >
+              نمایش همه موارد
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {filteredGuides.map((guide) => {
+              const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
+              return (
+                <button
+                  key={guide.id}
+                  type="button"
+                  onClick={() => setSelectedGuide(guide)}
+                  data-testid={`supplement-guide-${guide.id}`}
+                  aria-haspopup="dialog"
+                  className="group flex items-start justify-between gap-3.5 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-[0_2px_12px_rgba(18,43,42,0.03)] transition-all hover:border-[#0F5C58]/55 hover:shadow-sm dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]/60"
+                >
+                  {guide.photoPath ? (
+                    <img
+                      src={guide.photoPath}
+                      alt={guide.titleFa}
+                      className="aspect-[4/3] w-24 shrink-0 rounded-[14px] border border-[#E5E0D5]/80 object-cover dark:border-[#264148]"
+                    />
+                  ) : null}
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="text-[11px] font-bold text-[#266B45] dark:text-[#7ED4A3]">
+                      {guide.ageGroupFa} · {guide.sourceLabelFa}
+                    </div>
+                    <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{guide.titleFa}</h3>
+                    <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{guide.summaryFa}</p>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      {catalogCount > 0 ? (
+                        <span className="inline-block rounded-[8px] bg-[#E1F3F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                          {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
+                        </span>
+                      ) : null}
+                      {guide.shortHighlightFa ? (
+                        <span className="inline-block rounded-[8px] bg-[#FBF9F4] px-2 py-0.5 text-[11px] font-semibold text-[#476260] dark:bg-[#192F34]/80 dark:text-[#A4BEB9]">
+                          {guide.shortHighlightFa}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F1F7F5] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] transition-colors group-hover:bg-[#E1F3F0] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                    <span>جزئیات</span>
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
-      {/* Non-commercial Recommended Categories */}
-      <SupplementsHygieneRecommendedCard
-        onAskPharmacist={(cat) => navigate({ name: 'ask-pharmacist', initialTopic: cat })}
-      />
+      {/* Step 3: Interactive Iranian Brand Side-by-Side Comparator + Daily Routine */}
+      <div className="space-y-3">
+        <div className="px-1">
+          <span className="inline-flex items-center rounded-full bg-[#E7F3E8] px-2.5 py-0.5 text-[11px] font-extrabold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+            گام ۳ از ۳ · مقایسه کنارهم برندها و برنامه روزانه
+          </span>
+        </div>
+
+        <IranianBrandComparator
+          preferredCategoryId={compareCategoryId}
+          preferredLeftVariantId={compareLeftVariantId}
+          defaultHygiene={activeTab === 'hygiene'}
+        />
+
+        <VerifiedInfantFormulaGuideCard
+          childAgeMonths={effectiveChildAgeMonths}
+          childAliasFa={childDisplayName}
+        />
+      </div>
+
+      {/* Daily Routine Progress Card */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#E7F3E8] text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+            <ListChecks className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              چک‌لیست روزانه مکمل و بهداشت کودک
+            </h2>
+            <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+              انجام‌شده: {toPersianDigits(completedCount)} از {toPersianDigits(DAILY_HYGIENE_CHECKLIST.length)} مورد روزانه
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setChecklistModalOpen(true)}
+            data-testid="supplements-open-checklist-btn"
+            aria-haspopup="dialog"
+            className="min-h-[48px] rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+          >
+            تیک زدن برنامه امروز
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate({ name: 'ask-pharmacist', initialTopic: activeTab === 'supplements' ? 'supplement' : 'skin' })}
+            className="min-h-[48px] rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-4 text-xs font-bold text-[#122B2A] hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+          >
+            پرسش از داروساز
+          </button>
+        </div>
+      </section>
+
+      {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && (
+        <CatalogIntakeReview childAgeMonths={effectiveChildAgeMonths} childAliasFa={childDisplayName} />
+      )}
 
       {/* Guide Detail Modal */}
       {selectedGuide ? (
@@ -315,6 +433,7 @@ export const SupplementsHygieneScreen: React.FC<{ initialTab?: 'supplements' | '
               <IranianProductVariantsSection
                 catalog={getIranianCatalogForGuideId(selectedGuide.id)!}
                 onCompareVariant={handleCompareVariant}
+                childAgeMonths={effectiveChildAgeMonths}
               />
             ) : null}
 

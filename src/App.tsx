@@ -56,12 +56,13 @@ const RouteView: React.FC = () => {
     case 'topic-detail':
       return <TopicDetailScreen key={route.slug} slug={route.slug} />;
     case 'faq':
-      return <FaqScreen />;
+      return <FaqScreen key={route.initialQuery || 'default'} initialQuery={route.initialQuery} />;
     case 'supplements-hygiene':
       return (
         <SupplementsHygieneScreen
-          key={route.initialTab || 'supplements'}
+          key={`${route.initialTab || 'supplements'}:${route.initialGuideId || 'none'}`}
           initialTab={route.initialTab}
+          initialGuideId={route.initialGuideId}
         />
       );
     case 'skin':

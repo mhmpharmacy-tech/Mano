@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Bell, Calendar, CheckCircle2, Clock, RotateCcw, Syringe } from 'lucide-react';
+import { Bell, Calendar, CheckCircle2, Clock, RotateCcw, Syringe } from 'lucide-react';
 import type { VaccineFilter } from '../domain/models.ts';
 import {
   formatPersianDate,
@@ -8,6 +8,7 @@ import {
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
 const FILTER_OPTIONS: { id: VaccineFilter; labelFa: string }[] = [
   { id: 'ALL', labelFa: 'همه نوبت‌ها' },
@@ -56,24 +57,13 @@ export const VaccinesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="vaccines-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C4E0C7]/75 bg-gradient-to-l from-[#E7F3E8]/80 via-white to-white p-4 dark:border-[#2B5C41] dark:from-[#173224]/70 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            جدول واکسیناسیون کشوری کودکان
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            محاسبه خودکار موعد نوبت‌ها بر اساس تاریخ تولد شمسی یا میلادی و ثبت تاریخ تزریق
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        accentTone="olive"
+        eyebrowFa="برنامه ایمن‌سازی کشوری"
+        titleFa="جدول واکسیناسیون کشوری کودکان"
+        descriptionFa="محاسبه خودکار موعد نوبت‌ها بر اساس تاریخ تولد شمسی یا میلادی و ثبت تاریخ تزریق"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Birth Date Input & Summary KPIs */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">

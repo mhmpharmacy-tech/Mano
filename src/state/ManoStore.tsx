@@ -71,6 +71,7 @@ interface ManoContextValue {
     medicationNameFa: string;
     dosageFormFa: string;
     volumeMlText: string;
+    caregiverFa?: string;
     noteFa: string;
     administeredAtMs?: number;
   }) => void;
@@ -326,6 +327,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       medicationNameFa: string;
       dosageFormFa: string;
       volumeMlText: string;
+      caregiverFa?: string;
       noteFa: string;
       administeredAtMs?: number;
     }) => {
@@ -336,6 +338,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         notify('دارو، غلظت، مقدار واقعاً مصرف‌شده و زمان معتبر ثبت شود.', 'danger');
         return;
       }
+      const cleanCaregiver = input.caregiverFa?.trim();
       const entry: TimelineDosePoint = {
         id: `dose_${crypto.randomUUID()}`,
         medicationSlug: input.medicationSlug,
@@ -345,6 +348,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         timestampMs: administeredAtMs,
         recordedAtMs: now,
         givenAtLabelFa: currentTimeFa(administeredAtMs),
+        ...(cleanCaregiver ? { caregiverFa: cleanCaregiver } : {}),
         noteFa: input.noteFa.trim(),
       };
       setTimelineNowMs(now);

@@ -11,8 +11,8 @@ export type AppRoute =
   | { name: 'medicine-detail'; slug: string }
   | { name: 'topics' }
   | { name: 'topic-detail'; slug: string }
-  | { name: 'faq' }
-  | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene' }
+  | { name: 'faq'; initialQuery?: string }
+  | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene'; initialGuideId?: string }
   | { name: 'skin' }
   | { name: 'devices' }
   | { name: 'ask-pharmacist'; initialTopic?: string }
@@ -35,10 +35,17 @@ export function routeToHash(route: AppRoute): string {
       return `#/topics/${encodeURIComponent(route.slug)}`;
     case 'growth':
       return route.initialTab === 'milestones' ? '#/growth?tab=milestones' : '#/growth';
-    case 'supplements-hygiene':
-      return route.initialTab === 'hygiene'
-        ? '#/supplements-hygiene?tab=hygiene'
-        : '#/supplements-hygiene';
+    case 'faq':
+      return route.initialQuery
+        ? `#/faq?q=${encodeURIComponent(route.initialQuery)}`
+        : '#/faq';
+    case 'supplements-hygiene': {
+      const search = new URLSearchParams();
+      if (route.initialTab === 'hygiene') search.set('tab', 'hygiene');
+      if (route.initialGuideId) search.set('guide', route.initialGuideId);
+      const qs = search.toString();
+      return qs ? `#/supplements-hygiene?${qs}` : '#/supplements-hygiene';
+    }
     case 'ask-pharmacist':
       return route.initialTopic
         ? `#/ask-pharmacist?topic=${encodeURIComponent(route.initialTopic)}`
@@ -85,13 +92,18 @@ export function parseHashToRoute(hash: string): AppRoute {
         return segs[1]
           ? { name: 'topic-detail', slug: decodeURIComponent(segs[1]) }
           : { name: 'topics' };
-      case 'faq':
-        return { name: 'faq' };
-      case 'supplements-hygiene':
+      case 'faq': {
+        const initialQuery = query.get('q') || undefined;
+        return initialQuery ? { name: 'faq', initialQuery } : { name: 'faq' };
+      }
+      case 'supplements-hygiene': {
+        const initialGuideId = query.get('guide') || undefined;
         return {
           name: 'supplements-hygiene',
           initialTab: query.get('tab') === 'hygiene' ? 'hygiene' : 'supplements',
+          ...(initialGuideId ? { initialGuideId } : {}),
         };
+      }
       case 'skin':
         return { name: 'skin' };
       case 'devices':

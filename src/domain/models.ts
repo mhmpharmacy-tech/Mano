@@ -241,6 +241,7 @@ export interface TimelineDosePoint {
   timestampMs: number;
   recordedAtMs?: number;
   givenAtLabelFa: string;
+  caregiverFa?: string;
   noteFa: string;
   isSyncedCloud?: boolean;
 }

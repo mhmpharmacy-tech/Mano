@@ -164,7 +164,10 @@ class ManoSafetyTriageAiViewModel(
               actionableStepsFa = res.data.actionableStepsFa,
               whenToVisitPediatricianFa = res.data.whenToVisitPediatricianFa,
               citedSourcesFa = citedTitles,
-              safetyDisclaimerFa = "${res.verificationState.labelFa} — ${res.data.safetyDisclaimerFa}",
+              safetyDisclaimerFa = buildString {
+                append("${res.verificationState.labelFa} — ${res.data.safetyDisclaimerFa}")
+                if (!res.userNoticeFa.isNullOrBlank()) append(" (${res.userNoticeFa})")
+              },
             ),
           )
       } catch (e: CancellationException) {

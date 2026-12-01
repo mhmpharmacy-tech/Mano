@@ -235,7 +235,7 @@ export const SkinScreen: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => navigate({ name: 'medicine-detail', slug: 'cetirizine-pediatric' })}
+          onClick={() => navigate({ name: 'medicine-detail', slug: 'cetirizine-antihistamine-pediatric' })}
           className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">

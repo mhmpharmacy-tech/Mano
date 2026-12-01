@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
   Calculator,
   Camera,
   Loader2,
@@ -32,6 +31,7 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
 export const SyrupScannerScreen: React.FC = () => {
   const { childProfile, vaccineBirthDateEpochMs, savedSyrupScans, saveSyrupScan, navigate } =
@@ -203,24 +203,13 @@ export const SyrupScannerScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="syrup-scanner-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCDCE9]/75 bg-gradient-to-l from-[#E1F1F7]/80 via-white to-white p-4 dark:border-[#28536B] dark:from-[#142E3D]/70 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            اسکنر هوشمند برچسب شربت و تطبیق غلظت
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            خواندن غلظت میلی‌گرم بر میلی‌لیتر از تصویر بطری یا انتخاب کالیبره‌شده با تأیید اجباری والد
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        accentTone="sky"
+        eyebrowFa="دستیار خواندن برچسب بطری"
+        titleFa="اسکنر هوشمند برچسب شربت و تطبیق غلظت"
+        descriptionFa="خواندن غلظت میلی‌گرم بر میلی‌لیتر از تصویر بطری یا انتخاب کالیبره‌شده با تأیید اجباری والد"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Image Upload & Calibrated Quick Presets */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">

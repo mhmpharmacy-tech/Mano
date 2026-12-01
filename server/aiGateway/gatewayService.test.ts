@@ -33,7 +33,7 @@ const VALID_PNG_BASE64 = Buffer.from([
 function makeConfig(overrides: Record<string, string | undefined> = {}) {
   return resolveAiGatewayConfig({
     GEMINI_API_KEY: 'test-server-secret-key-do-not-leak',
-    GEMINI_MODEL: 'gemini-2.5-flash',
+    GEMINI_MODEL: 'gemini-3.8-flash',
     GEMINI_TIMEOUT_MS: '500',
     GEMINI_MAX_RETRIES: '2',
     GEMINI_RETRY_BASE_MS: '10',
@@ -57,18 +57,47 @@ function validVisitDraftJson(overrides: Record<string, unknown> = {}): string {
   });
 }
 
-test('1. Model identifier configuration validates against supported allowlist and never leaks secrets', () => {
-  const invalidConfig = makeConfig({ GEMINI_MODEL: 'gemini-4-hydrogen' });
-  assert.ok(invalidConfig.modelConfigError);
+test('1. Model identifier configuration validates against supported allowlist and never leaks secrets', async () => {
+  const defaultConfig = resolveAiGatewayConfig({});
+  assert.equal(defaultConfig.model, 'gemini-3.8-flash');
+  assert.deepEqual(defaultConfig.allowedModels, [
+    'gemini-3.8-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-4-argon',
+  ]);
 
-  const gwInvalid = new AiGatewayService({ config: invalidConfig });
-  const healthInvalid = gwInvalid.getHealthStatus();
-  assert.equal(healthInvalid.hasGeminiKey, false);
-  assert.equal(JSON.stringify(healthInvalid).includes('test-server-secret-key'), false);
+  for (const rejectedModel of ['gemini-4-hydrogen', 'gemini-2.5-flash']) {
+    const invalidConfig = makeConfig({ GEMINI_MODEL: rejectedModel });
+    assert.ok(invalidConfig.modelConfigError, `Expected ${rejectedModel} to be rejected`);
 
-  const validConfig = makeConfig({ GEMINI_MODEL: 'gemini-2.5-pro' });
+    let calls = 0;
+    const gwInvalid = new AiGatewayService({
+      config: invalidConfig,
+      transport: {
+        generateJson: async () => {
+          calls += 1;
+          return validVisitDraftJson();
+        },
+      },
+    });
+    const healthInvalid = gwInvalid.getHealthStatus();
+    assert.equal(healthInvalid.hasGeminiKey, false);
+    assert.equal(JSON.stringify(healthInvalid).includes('test-server-secret-key'), false);
+
+    const fallbackRes = await gwInvalid.handleVisitDraft(
+      { chiefComplaintFa: 'تب از دیشب', childContextSummaryFa: 'سن ۱۸ ماهه' },
+      `client-invalid-${rejectedModel}`,
+    );
+    assert.equal(calls, 0);
+    assert.equal(fallbackRes.httpStatus, 200);
+    assert.equal(fallbackRes.body.meta.outcome, 'FALLBACK_OFFLINE');
+    assert.equal(fallbackRes.body.meta.fallbackUsed, true);
+    assert.equal(fallbackRes.body.meta.verificationState, 'REQUIRE_REVIEW');
+  }
+
+  const validConfig = makeConfig({ GEMINI_MODEL: 'gemini-4-argon' });
   assert.equal(validConfig.modelConfigError, null);
-  assert.equal(validConfig.model, 'gemini-2.5-pro');
+  assert.equal(validConfig.model, 'gemini-4-argon');
 
   const gwValid = new AiGatewayService({
     config: validConfig,
@@ -76,7 +105,7 @@ test('1. Model identifier configuration validates against supported allowlist an
   });
   const health = gwValid.getHealthStatus();
   assert.equal(health.hasGeminiKey, true);
-  assert.equal(health.model, 'gemini-2.5-pro');
+  assert.equal(health.model, 'gemini-4-argon');
   assert.equal(health.gatewayMode, 'RESTRICTED_AUDITABLE');
   assert.equal(health.offlineEnginesIndependent, true);
   assert.equal(JSON.stringify(health).includes('test-server-secret-key'), false);

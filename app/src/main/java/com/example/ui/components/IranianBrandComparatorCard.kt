@@ -228,6 +228,107 @@ fun IranianBrandComparatorCard(
         )
       }
 
+      // Pure Elemental Per-mL Comparison Highlight + Concentration Mismatch Alert
+      if (!leftVariant.elementalPerMlFa.isNullOrBlank() || !rightVariant.elementalPerMlFa.isNullOrBlank()) {
+        val mismatchWarningFa = PediatricSupplementCatalog.detectConcentrationMismatchFa(leftVariant, rightVariant)
+        Surface(
+          color = ManoTheme.colors.cyan.container,
+          shape = RoundedCornerShape(14.dp),
+          border = BorderStroke(1.dp, ManoTheme.colors.cyan.border),
+          modifier = Modifier.fillMaxWidth().testTag("compare_elemental_per_ml_card"),
+        ) {
+          Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+              Icon(
+                imageVector = Icons.Rounded.Science,
+                contentDescription = null,
+                tint = ManoTheme.colors.cyan.accentInk,
+                modifier = Modifier.size(16.dp),
+              )
+              Text(
+                text = "مقایسه سریع ماده مؤثره خالص در هر ۱ میلی‌لیتر / واحد پایه",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = ManoTheme.colors.cyan.accentInk,
+              )
+            }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              Surface(
+                color = manoCardSurface(),
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, primaryAccent.copy(alpha = 0.25f)),
+                modifier = Modifier.weight(1f),
+              ) {
+                Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                  Text(
+                    text = leftVariant.nameFa.substringBefore(" ("),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                  Text(
+                    text = leftVariant.elementalPerMlFa ?: leftVariant.servingUnitFa,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = primaryAccent,
+                  )
+                }
+              }
+              Surface(
+                color = manoCardSurface(),
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, ManoTheme.colors.cyan.accent.copy(alpha = 0.28f)),
+                modifier = Modifier.weight(1f),
+              ) {
+                Column(modifier = Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                  Text(
+                    text = rightVariant.nameFa.substringBefore(" ("),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                  Text(
+                    text = rightVariant.elementalPerMlFa ?: rightVariant.servingUnitFa,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = ManoTheme.colors.cyan.accentInk,
+                  )
+                }
+              }
+            }
+            if (mismatchWarningFa != null) {
+              Surface(
+                color = ManoTheme.colors.gold.container,
+                shape = RoundedCornerShape(10.dp),
+                border = BorderStroke(1.dp, ManoTheme.colors.gold.border),
+                modifier = Modifier.fillMaxWidth().testTag("compare_concentration_mismatch_banner"),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 9.dp, vertical = 7.dp),
+                  horizontalArrangement = Arrangement.spacedBy(6.dp),
+                  verticalAlignment = Alignment.Top,
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.WarningAmber,
+                    contentDescription = null,
+                    tint = ManoTheme.colors.gold.accentInk,
+                    modifier = Modifier.size(15.dp),
+                  )
+                  Text(
+                    text = mismatchWarningFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = ManoTheme.colors.gold.accentInk,
+                  )
+                }
+              }
+            }
+          }
+        }
+      }
+
       // Serving Unit & Ingredients Comparison
       Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,

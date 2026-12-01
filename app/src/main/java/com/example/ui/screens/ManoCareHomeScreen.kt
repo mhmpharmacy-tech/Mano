@@ -51,6 +51,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +73,8 @@ import com.example.domain.model.PreviousCare
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.PersianNormalizer
+import com.example.ui.components.OfflineEmergencyDialog
+import com.example.ui.components.PharmacyClinicSummaryCard
 import com.example.ui.components.SupplementsHygieneRecommendedCard
 import com.example.ui.components.CatalogCategoryIcon
 import com.example.ui.components.CatalogIconSpec
@@ -508,11 +514,53 @@ fun ManoCareHomeScreen(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
               )
             }
+            Button(
+              onClick = { showEmergencyDialog = true },
+              colors =
+                ButtonDefaults.buttonColors(
+                  containerColor = colors.coral.accent,
+                  contentColor = Color.White,
+                ),
+              shape = RoundedCornerShape(14.dp),
+              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("emergency_crisis_btn"),
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.HealthAndSafety,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+              )
+              Spacer(Modifier.width(6.dp))
+              Text("حالت بحران آفلاین و تماس فوری ۱۱۵", fontWeight = FontWeight.ExtraBold)
+            }
           }
         }
       }
 
+      // 5. One-Tap Pharmacy & Clinic Summary Card
+      item {
+        Box(
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .widthIn(max = contentMaxWidth),
+        ) {
+          PharmacyClinicSummaryCard(
+            childProfile = childProfile,
+            timelineSnapshot = timelineSnapshot,
+          )
+        }
+      }
+
       item { Spacer(modifier = Modifier.height(12.dp)) }
+    }
+
+    if (showEmergencyDialog) {
+      OfflineEmergencyDialog(
+        childProfile = childProfile,
+        childBirthDateEpochMs = null,
+        timelineSnapshot = timelineSnapshot,
+        onDismiss = { showEmergencyDialog = false },
+      )
     }
   }
 }

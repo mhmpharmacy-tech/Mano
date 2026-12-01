@@ -56,8 +56,8 @@ test('Liara preflight validates both main app and isolated PostgreSQL care app w
     env: {
       MANO_TRUST_PROXY: '1',
       MANO_CLINICAL_SERVICE_ENABLED: 'false',
-      GEMINI_MODEL: 'gemini-2.5-flash',
-      GEMINI_ALLOWED_MODELS: 'gemini-2.5-flash,gemini-2.5-flash-lite',
+      GEMINI_MODEL: 'gemini-3.8-flash',
+      GEMINI_ALLOWED_MODELS: 'gemini-3.8-flash,gemini-3.5-flash-lite,gemini-4-argon',
     },
   });
   assert.equal(mainReport.ok, true, `Unexpected preflight errors: ${mainReport.errors.join('; ')}`);

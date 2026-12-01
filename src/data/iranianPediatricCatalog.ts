@@ -12,6 +12,8 @@ export interface IranianPharmacyProductVariant {
   ageRangeFa: string;
   photoPath: string;
   servingUnitFa: string;
+  elementalPerMlFa?: string;
+  openedShelfLifeFa?: string;
   ingredients: PediatricIngredientRow[];
   highlightsFa: string[];
   howToUseFa: string;
@@ -50,6 +52,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۱۵ روزگی تا ۲ سال',
         photoPath: '/assets/images/img_supp_vit_d3.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر (حدود ۲۵ قطره استاندارد)',
+        elementalPerMlFa: '۴۰۰ IU D3 + ۱۵۰۰ IU A در ۱ mL',
         ingredients: [
           { nameFa: 'ویتامین A (رتینیل پالمیتات)', amountPerDoseFa: '۱۵۰۰ واحد (IU)', roleOrNoteFa: 'حمایت از بینایی، مخاط و ایمنی' },
           { nameFa: 'ویتامین D3 (کوله‌کلسیفرول)', amountPerDoseFa: '۴۰۰ واحد (IU)', roleOrNoteFa: 'جذب کلسیم و پیشگیری از راشیتیسم' },
@@ -70,6 +73,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۱۵ روزگی تا ۶ سال',
         photoPath: '/assets/images/img_supp_vit_d3.jpg',
         servingUnitFa: 'در هر دوز مرجع روی برچسب (۱ میلی‌لیتر یا ۱ قطره)',
+        elementalPerMlFa: '۴۰۰ IU D3 در ۱ mL یا ۱ قطره (برچسب چک شود)',
         ingredients: [
           { nameFa: 'ویتامین D3 خالص (Cholecalciferol)', amountPerDoseFa: '۴۰۰ واحد (IU)', roleOrNoteFa: 'بدون ویتامین A؛ مناسب شیرخشک غنی‌شده' },
           { nameFa: 'پایه روغنی MCT / خوراکی', amountPerDoseFa: 'کمک به جذب محلول در چربی', roleOrNoteFa: 'فاقد قند و رنگ مصنوعی' },
@@ -98,6 +102,8 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۶ تا ۲۴ ماه (و زیر ۳ سال)',
         photoPath: '/assets/images/img_prod_iron_liposomal.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر (۱۰ قطره)',
+        elementalPerMlFa: '۷ mg آهن خالص در ۱ mL',
+        openedShelfLifeFa: 'پس از ترکیب: تا ۳۰ روز در یخچال',
         ingredients: [
           { nameFa: 'آهن المنتال سوکروزومیال (Sucrosomial Iron)', amountPerDoseFa: '۷ میلی‌گرم', roleOrNoteFa: 'پوشش محافظ؛ جذب بالا بدون تماس مستقیم با دندان' },
           { nameFa: 'ماده کمکی محافظ گوارش', amountPerDoseFa: 'فاقد گلوتن', roleOrNoteFa: 'حداقل دل‌درد، یبوست و طعم فلزی' },
@@ -118,6 +124,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۶ تا ۲۴ ماه (شربت: ۱ سال+)',
         photoPath: '/assets/images/img_prod_iron_liposomal.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
+        elementalPerMlFa: '۷ mg آهن خالص در ۱ mL',
         ingredients: [
           { nameFa: 'آهن المنتال لیپوزومال (فریک پیروفسفات)', amountPerDoseFa: '۷ میلی‌گرم', roleOrNoteFa: 'جذب ملایم با حداقل تغییر رنگ دندان' },
           { nameFa: 'طعم‌دهنده ملایم تافی', amountPerDoseFa: 'فاقد الکل و گلوتن', roleOrNoteFa: 'پذیرش آسان‌تر در شیرخواران بدغذا' },
@@ -137,6 +144,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۶ تا ۲۴ ماه',
         photoPath: '/assets/images/img_prod_iron_liposomal.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
+        elementalPerMlFa: '۱۵ mg آهن خالص در ۱ mL',
         ingredients: [
           { nameFa: 'آهن المنتال لیپوزومال', amountPerDoseFa: '۱۵ میلی‌گرم', roleOrNoteFa: 'غلظت بالاتر نسبت به سیدرال/لیپوزوفر (۱۵ در برابر ۷ mg)' },
           { nameFa: 'ویتامین C (آسکوربیک اسید)', amountPerDoseFa: '۲۵ میلی‌گرم', roleOrNoteFa: 'افزایش جذب روده‌ای آهن' },
@@ -157,6 +165,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۶ تا ۲۴ ماه',
         photoPath: '/assets/images/img_supp_iron.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
+        elementalPerMlFa: '۷ mg آهن خالص در ۱ mL',
         ingredients: [
           { nameFa: 'آهن المنتال لیپوزومال', amountPerDoseFa: '۷ میلی‌گرم', roleOrNoteFa: 'جذب ملایم بدون سیاهی دندان' },
           { nameFa: 'ویتامین E', amountPerDoseFa: '۳ میلی‌گرم', roleOrNoteFa: 'پایداری فرمولاسیون و آنتی‌اکسیدان' },
@@ -176,6 +185,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۱ تا ۱۲ سال',
         photoPath: '/assets/images/img_prod_iron_syrup.jpg',
         servingUnitFa: 'در هر ۵ میلی‌لیتر (۱ پیمانه)',
+        elementalPerMlFa: '۱٫۴ mg آهن + ۱ mg زینک در ۱ mL',
         ingredients: [
           { nameFa: 'آهن المنتال (کمپلکس ملایم)', amountPerDoseFa: '۷ میلی‌گرم', roleOrNoteFa: 'کمک به خون‌سازی و رفع خستگی' },
           { nameFa: 'زینک (روی)', amountPerDoseFa: '۵ میلی‌گرم', roleOrNoteFa: 'حمایت از رشد و سیستم ایمنی' },
@@ -206,6 +216,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۱۵ روزگی تا ۲ سال',
         photoPath: '/assets/images/img_supp_zinc_multi.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
+        elementalPerMlFa: '۴۰۰ IU D3 + ۱۵۰۰ IU A در ۱ mL',
         ingredients: [
           { nameFa: 'ویتامین A و ویتامین D3', amountPerDoseFa: '۱۵۰۰ IU A + ۴۰۰ IU D3', roleOrNoteFa: 'تأمین کامل نیاز پایه روزانه نوزاد' },
           { nameFa: 'ویتامین C', amountPerDoseFa: '۳۵ میلی‌گرم', roleOrNoteFa: 'حمایت از ایمنی و کمک به جذب آهن' },
@@ -227,6 +238,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۶ تا ۲۴ ماه',
         photoPath: '/assets/images/img_supp_zinc_multi.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
+        elementalPerMlFa: '۱۵ mg آهن + ۵ mg زینک + ۴۰۰ IU D3 در ۱ mL',
         ingredients: [
           { nameFa: 'آهن المنتال (فریک آمونیوم سیترات)', amountPerDoseFa: '۱۵ میلی‌گرم', roleOrNoteFa: 'تأمین کامل آهن روزانه ۶ تا ۲۴ ماه' },
           { nameFa: 'ویتامین A و ویتامین D3', amountPerDoseFa: '۱۵۰۰ IU A + ۴۰۰ IU D3', roleOrNoteFa: 'تأمین کامل نیاز پایه A+D' },
@@ -248,6 +260,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۱ تا ۶ سال به بالا',
         photoPath: '/assets/images/img_prod_multi_syrup.jpg',
         servingUnitFa: 'در هر ۵ میلی‌لیتر (۱ پیمانه)',
+        elementalPerMlFa: '۲۰ IU D3 + ۲۴۰ IU A در ۱ mL',
         ingredients: [
           { nameFa: 'ویتامین A و ویتامین D3', amountPerDoseFa: '۱۲۰۰ IU A + ۱۰۰ IU D3', roleOrNoteFa: 'نسخه پایه؛ میزان D3 کمتر از ۴۰۰ IU است' },
           { nameFa: 'ویتامین C و ویتامین E', amountPerDoseFa: '۵۰ mg C + ۲٫۵ mg E', roleOrNoteFa: 'آنتی‌اکسیدان و تقویت ایمنی' },
@@ -269,6 +282,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۱ تا ۱۲ سال',
         photoPath: '/assets/images/img_prod_multi_syrup.jpg',
         servingUnitFa: 'در هر ۵ میلی‌لیتر (نصف پیمانه ۱۰ میلی‌لیتری برچسب)',
+        elementalPerMlFa: '۱٫۸ mg آهن + ۰٫۷۵ mg زینک در ۱ mL',
         ingredients: [
           { nameFa: 'آهن المنتال', amountPerDoseFa: '۹ میلی‌گرم', roleOrNoteFa: 'معادل ۱۸ mg در ۱۰ mL؛ توجه به واحد پیمانه!' },
           { nameFa: 'زینک (روی)', amountPerDoseFa: '۳٫۷۵ میلی‌گرم', roleOrNoteFa: 'معادل ۷٫۵ mg در ۱۰ mL' },
@@ -291,6 +305,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۶ ماه تا ۱۲ سال',
         photoPath: '/assets/images/img_prod_multi_syrup.jpg',
         servingUnitFa: 'در هر ۵ میلی‌لیتر (۱ پیمانه)',
+        elementalPerMlFa: '۱ mg زینک خالص در ۱ mL',
         ingredients: [
           { nameFa: 'زینک المنتال (سولفات یا گلوکونات روی)', amountPerDoseFa: '۵ میلی‌گرم', roleOrNoteFa: 'دوز استاندارد کودکان؛ پروتکل WHO اسهال حاد فقط با نظر پزشک' },
           { nameFa: 'ویتامین‌های گروه B (در نسخه زینک پلاس)', amountPerDoseFa: 'B-Complex + ویتامین C', roleOrNoteFa: 'در نسخه ساده فقط زینک وجود دارد' },
@@ -319,6 +334,8 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: 'نوزادی تا ۲ سال',
         photoPath: '/assets/images/img_prod_probiotic_drop.jpg',
         servingUnitFa: 'در هر ۱ میلی‌لیتر (و دوز روزانه ۵ تا ۱۵ قطره)',
+        elementalPerMlFa: '۱۰⁹ CFU در ۱ mL (۳ سویه + FOS)',
+        openedShelfLifeFa: 'پس از باز شدن: تا ۲ ماه در یخچال',
         ingredients: [
           { nameFa: 'سویه‌های زنده (L. reuteri + L. rhamnosus + B. infantis)', amountPerDoseFa: 'حداقل ۱۰⁹ CFU در ۱ mL', roleOrNoteFa: '۳ سویه اختصاصی گوارش و کولیک شیرخوار' },
           { nameFa: 'پری‌بیوتیک FOS (فروکتوالیگوساکارید)', amountPerDoseFa: 'تغذیه باکتری‌های مفید', roleOrNoteFa: 'تبدیل فرمول به سین‌بیوتیک با ماندگاری بالاتر' },
@@ -340,6 +357,8 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: 'از بدو تولد تا ۲ سال',
         photoPath: '/assets/images/img_prod_probiotic_drop.jpg',
         servingUnitFa: 'در هر دوز روزانه (۵ تا ۱۰ قطره)',
+        elementalPerMlFa: '۱۰⁹ CFU در دوز ۵ قطره',
+        openedShelfLifeFa: 'پس از باز شدن: ۱ تا ۲ ماه زیر ۲۵°C (برچسب چک شود)',
         ingredients: [
           { nameFa: 'لاکتوباسیلوس روتری (Lactobacillus reuteri)', amountPerDoseFa: 'حداقل ۱۰⁹ CFU', roleOrNoteFa: 'سویه شناخته‌شده برای آرامش کولیک و گوارش نوزاد' },
           { nameFa: 'پایه روغن آفتابگردان / MCT', amountPerDoseFa: 'پایدار در دمای اتاق', roleOrNoteFa: 'حفاظت از باکتری زنده بدون نیاز به یخچال' },
@@ -359,6 +378,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: 'کودکان ۲ سال+ (یا طبق نظر پزشک)',
         photoPath: '/assets/images/img_prod_probiotic_sachet.jpg',
         servingUnitFa: 'در هر ۱ ساشه (۱ گرم پودر)',
+        elementalPerMlFa: '۱۰⁹ CFU در ۱ ساشه تک‌دوز',
         ingredients: [
           { nameFa: 'بیفیدوباکتریوم لاکتیس (Bifidobacterium lactis)', amountPerDoseFa: 'حداقل ۱۰⁹ CFU', roleOrNoteFa: 'حمایت از فلور روده در اسهال، نفخ و دوره آنتی‌بیوتیک' },
           { nameFa: 'فرمول فاقد گلوتن و لبنیات', amountPerDoseFa: 'مناسب سلیاک و عدم تحمل لاکتوز', roleOrNoteFa: 'پروبیوتیک خالص (مولتی‌ویتامین نیست)' },
@@ -378,6 +398,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: 'کودکان ۲ تا ۱۰ سال',
         photoPath: '/assets/images/img_prod_probiotic_sachet.jpg',
         servingUnitFa: 'در هر ۱ ساشه (۱ گرم پودر)',
+        elementalPerMlFa: '۱۰⁹ CFU (۱۰ سویه + FOS) در ۱ ساشه',
         ingredients: [
           { nameFa: '۱۰ سویه پروبیوتیک (لاکتوباسیلوس، بیفیدوباکتریوم و استرپتوکوکوس)', amountPerDoseFa: 'حداقل ۱۰⁹ CFU', roleOrNoteFa: 'پوشش گسترده اسهال حاد، یبوست و تقویت ایمنی گوارشی' },
           { nameFa: 'پری‌بیوتیک FOS (فروکتوالیگوساکارید)', amountPerDoseFa: 'تأمین غذای باکتری‌های مفید', roleOrNoteFa: 'افزایش کلونیزاسیون مفید در روده کودک' },
@@ -405,6 +426,8 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         ageRangeFa: '۲ تا ۶ سال به بالا',
         photoPath: '/assets/images/img_supp_omega3.jpg',
         servingUnitFa: 'در هر ۵ میلی‌لیتر (۱ پیمانه مرجع)',
+        elementalPerMlFa: '۲۰–۳۰ mg DHA در ۱ mL',
+        openedShelfLifeFa: 'پس از باز شدن: نگهداری در یخچال تا حدود ۴۵–۶۰ روز',
         ingredients: [
           { nameFa: 'DHA (دوکوزاهگزانوئیک اسید)', amountPerDoseFa: 'حدود ۱۰۰ تا ۱۵۰ میلی‌گرم', roleOrNoteFa: 'اسید چرب کلیدی رشد مغز و شبکیه چشم' },
           { nameFa: 'EPA (ایکوزاپنتانوئیک اسید)', amountPerDoseFa: 'حدود ۶۰ تا ۱۰۰ میلی‌گرم', roleOrNoteFa: 'تعدیل التهاب و حمایت عروقی' },
@@ -744,4 +767,22 @@ export const IRANIAN_COMPARE_CATEGORIES: IranianCompareCategory[] = [
 
 export function findCompareCategoryByVariantId(variantId: string): IranianCompareCategory | undefined {
   return IRANIAN_COMPARE_CATEGORIES.find((cat) => cat.variants.some((v) => v.id === variantId));
+}
+
+export function detectConcentrationMismatchFa(
+  left: IranianPharmacyProductVariant,
+  right: IranianPharmacyProductVariant,
+): string | null {
+  if (left.id === right.id) return null;
+  const leftUnit = left.servingUnitFa.trim();
+  const rightUnit = right.servingUnitFa.trim();
+  const leftStrength = left.elementalPerMlFa?.trim();
+  const rightStrength = right.elementalPerMlFa?.trim();
+  if (leftStrength && rightStrength && leftStrength !== rightStrength) {
+    return `تفاوت غلظت مؤثر: ${left.nameFa.split(' (')[0]} (${leftStrength}) در برابر ${right.nameFa.split(' (')[0]} (${rightStrength}) — حجم میلی‌لیتر یا تعداد قطره را یکسان نگیرید.`;
+  }
+  if (leftUnit !== rightUnit) {
+    return `تفاوت واحد پیمانه: «${leftUnit}» در برابر «${rightUnit}» — هنگام جابه‌جایی برند، معیار پیمانه را با برچسب تطبیق دهید.`;
+  }
+  return null;
 }

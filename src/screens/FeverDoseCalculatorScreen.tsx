@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, CheckSquare, ClipboardCopy, Minus, Plus, Save, ShieldCheck } from 'lucide-react';
+import { CheckSquare, ClipboardCopy, Minus, Plus, Save, ShieldCheck } from 'lucide-react';
 import {
   LIQUID_FORMULATION_LIST,
   evaluateLiquidDose,
@@ -17,6 +17,7 @@ import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
 export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({
   prefillFormulationId,
@@ -101,24 +102,13 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
 
   return (
     <div className="space-y-6" data-testid="fever-dose-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#BCE2DC]/75 bg-gradient-to-l from-[#E1F3F0]/80 via-white to-white p-4 dark:border-[#264148] dark:from-[#192F34]/80 dark:via-[#122226] dark:to-[#122226]">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-            نمایش آموزشی حجم داروی مایع کودک
-          </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
-            نمایش حجم بر پایه اطلاعات واردشده؛ این پیش‌نمایش، توصیه مصرف یا جایگزین نسخه نیست.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        accentTone="emerald"
+        eyebrowFa="سرنگ دوز وزن/سن · کنترل برچسب"
+        titleFa="نمایش آموزشی حجم داروی مایع کودک"
+        descriptionFa="نمایش حجم بر پایه اطلاعات واردشده؛ این پیش‌نمایش، توصیه مصرف یا جایگزین نسخه نیست."
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Step 1: Select Formulation */}
       <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
