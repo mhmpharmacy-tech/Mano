@@ -23,12 +23,17 @@
     {
       "id": "var_iron_sideral",
       "name": "قطره آهن سیدرال گوچه (SiderAL Gocce)",
-      "status": "awaiting-local-import",
+      "status": "approved",
       "localPath": "/assets/images/products/sideral-gocce.webp",
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. User-supplied original packaging prepared as lossless WebP; expected hash identifies the actual supplied import, not an approval.",
-      "approvedSha256": null,
-      "expectedImportSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324"
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. User-supplied original packaging prepared as lossless WebP; expected hash identifies the actual supplied import, not an approval. Actual original-package WebP imported; Git blob verified against prepared file.",
+      "approvedSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "expectedImportSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "photoApproval": {
+        "date": "2026-12-01",
+        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
+        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      }
     },
     {
       "id": "var_iron_liposofer",
@@ -42,22 +47,32 @@
     {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "awaiting-local-import",
+      "status": "approved",
       "localPath": "/assets/images/products/ferro-fort-children.webp",
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. User-supplied original packaging prepared as lossless WebP; expected hash identifies the actual supplied import, not an approval.",
-      "approvedSha256": null,
-      "expectedImportSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. User-supplied original packaging prepared as lossless WebP; expected hash identifies the actual supplied import, not an approval. Actual original-package WebP imported; Git blob verified against prepared file.",
+      "approvedSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "expectedImportSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "photoApproval": {
+        "date": "2026-12-01",
+        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
+        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      }
     },
     {
       "id": "var_iron_pediabest",
       "name": "قطره آهن پدیابست (PediaBest Iron)",
-      "status": "awaiting-local-import",
+      "status": "approved",
       "localPath": "/assets/images/products/pediabest-iron.webp",
       "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. User-supplied original packaging prepared as lossless WebP; expected hash identifies the actual supplied import, not an approval.",
-      "approvedSha256": null,
-      "expectedImportSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8"
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork. User-supplied original packaging prepared as lossless WebP; expected hash identifies the actual supplied import, not an approval. Actual original-package WebP imported; Git blob verified against prepared file.",
+      "approvedSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "expectedImportSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "photoApproval": {
+        "date": "2026-12-01",
+        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
+        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      }
     },
     {
       "id": "var_iron_feroglobin",
