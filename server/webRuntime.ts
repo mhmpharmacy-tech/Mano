@@ -50,7 +50,15 @@ export function resolveTrustProxySetting(
   env: Record<string, string | undefined> = process.env,
 ): number | string | false {
   const raw = (env.MANO_TRUST_PROXY ?? '').trim().toLowerCase();
-  if (!raw || raw === 'false' || raw === '0' || raw === 'off') return false;
+  if (!raw) {
+    const runningOnLiara = Boolean(
+      (env.LIARA_APP_NAME ?? '').trim() ||
+      (env.LIARA_URL ?? '').trim() ||
+      (env.LIARA_REGION ?? '').trim(),
+    );
+    return runningOnLiara ? 1 : false;
+  }
+  if (raw === 'false' || raw === '0' || raw === 'off') return false;
   if (raw === 'loopback') return 'loopback';
   if (/^[1-3]$/.test(raw)) return Number.parseInt(raw, 10);
   throw new Error('Invalid MANO_TRUST_PROXY value. Use "false", "loopback", or an integer hop count between 1 and 3.');
