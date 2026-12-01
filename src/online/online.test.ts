@@ -253,7 +253,7 @@ test('deletion policy and status parsing reject malformed retention claims and u
 });
 
 test('all selectable web intake flows map to the current server flow allowlist', () => {
-  const allowed = new Set(['fever', 'cough', 'runny_nose', 'wet_cough', 'eye', 'ear', 'diarrhea', 'constipation', 'rash', 'otc_question', 'supplement_question', 'general']);
+  const allowed = new Set(['fever', 'cough', 'runny_nose', 'wet_cough', 'eye', 'ear', 'diarrhea', 'constipation', 'rash', 'abdominal_pain', 'skin_rash', 'otc_question', 'supplement_question', 'general']);
   assert.ok(ONLINE_FLOWS.length >= 11);
   for (const flow of ONLINE_FLOWS) {
     const built = buildOnlineTriageInput({ ...draft, flowId: flow.id, selectedFlags: [], flagsReviewed: true });
