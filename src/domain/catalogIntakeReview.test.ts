@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { filterIntakeProducts } from './catalogIntakeReview.ts';
 
 test('intake is a neutral shared 97-product index, not a clinical catalog', () => {
   const data = JSON.parse(readFileSync(new URL('../data/catalog-review/pediatric-products.json', import.meta.url), 'utf8'));
@@ -18,4 +19,12 @@ test('intake is a neutral shared 97-product index, not a clinical catalog', () =
     assert.match(product.id, /^[a-z0-9-]+$/);
     assert.ok(product.nameFa.trim());
   }
+});
+
+test('search stays within its selected category and normalizes Persian/Arabic letters and digits', () => {
+  const items = [{id:'zinc-10', nameFa:'زینک ۱۰ میلی‌گرم'}, {id:'zinc-5', nameFa:'زینک ۵ میلی‌گرم'}];
+  assert.deepEqual(filterIntakeProducts(items, 'زينك 10'), [items[0]]);
+  assert.deepEqual(filterIntakeProducts(items, 'آهن'), []);
+  assert.deepEqual(filterIntakeProducts(items, ''), items);
+  assert.deepEqual(filterIntakeProducts(items, 'zinc-5'), [items[1]]);
 });
