@@ -917,12 +917,12 @@ fun SupplementsHygieneRecommendedCard(
                   val accent = product.accentRole.resolveAccentColor()
                   Surface(
                     color = accent.copy(alpha = 0.10f),
-                    shape = RoundedCornerShape(13.dp),
+                    shape = RoundedCornerShape(18.dp),
                     border = BorderStroke(1.dp, accent.copy(alpha = 0.22f)),
                     modifier = Modifier.size(46.dp).testTag("recommended_product_glyph_${product.id}"),
                   ) {
                     Box(contentAlignment = Alignment.Center) {
-                      CatalogCategoryIcon(supplementGlyph, Modifier.size(24.dp), tint = accent)
+                      ManoSupplementCategoryGlyph(supplementGlyph, Modifier.size(30.dp), tint = accent)
                     }
                   }
                 } else if (product.photoResId != null) {

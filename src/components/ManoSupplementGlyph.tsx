@@ -16,8 +16,9 @@ export function hasManoSupplementGlyph(productId: string) {
 export function ManoSupplementGlyph({ productId }: { productId: string }) {
   const paths = spec.icons[productId];
   if (!paths) return null;
-  return <span aria-hidden="true" data-testid={`supplement-glyph-${productId}`} className={`flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[13px] border ${tones[productId]}`}>
-    <svg focusable="false" className="h-[24px] w-[24px]" viewBox={`0 0 ${spec.viewBox} ${spec.viewBox}`} fill="none" stroke="currentColor" strokeWidth={spec.strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+  return <span aria-hidden="true" data-testid={`supplement-glyph-${productId}`} className={`flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-[18px] border ${tones[productId]}`}>
+    <svg focusable="false" className="h-[30px] w-[30px]" viewBox={`0 0 ${spec.viewBox} ${spec.viewBox}`} fill="none" stroke="currentColor" strokeWidth={spec.strokeWidth} strokeLinecap="round" strokeLinejoin="round">
+      <path d={paths[0]} fill="currentColor" fillOpacity={0.17} stroke="none"/>
       {paths.map(path => <path key={path} d={path}/>)}
     </svg>
   </span>;

@@ -50,3 +50,16 @@ internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Mod
     }
   }
 }
+
+/** Layered supplement artwork. Keep its silhouette fill identical to the web renderer. */
+@Composable
+internal fun ManoSupplementCategoryGlyph(spec: CatalogIconSpec, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
+  Canvas(modifier = modifier) {
+    scale(scaleX = size.width / spec.viewBox, scaleY = size.height / spec.viewBox, pivot = Offset.Zero) {
+      spec.paths.firstOrNull()?.let { drawPath(it, tint.copy(alpha = 0.17f)) }
+      spec.paths.forEach { path ->
+        drawPath(path, tint, style = Stroke(width = spec.strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
+      }
+    }
+  }
+}
