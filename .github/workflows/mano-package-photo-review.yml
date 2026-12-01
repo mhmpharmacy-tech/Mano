@@ -72,6 +72,10 @@ jobs:
           assert len(expected)==97 and expected <= hashes
           print("Web review build contains all 97 candidate images by checksum.")
           PY
+      - name: Install Chromium and Firefox for actual photo interaction checks
+        run: npx playwright install --with-deps chromium firefox
+      - name: Verify review search, filter and local photo viewer in both browsers
+        run: node tests/catalog-photo-review.mjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
