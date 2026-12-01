@@ -1,17 +1,17 @@
-name: Remaining package photos (review only)
+name: Last three alternate package photos (review only)
 on:
   pull_request:
     types: [synchronize]
     branches: [main]
     paths:
-      - 'scripts/photo-review/remaining-sources.txt'
+      - 'scripts/photo-review/three-alternate-sources.txt'
 permissions:
   contents: read
 jobs:
   acquire:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'review/darukade-photo-acquisition-20261201'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,10 +20,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1
-      - run: python scripts/photo-review/download-remaining.py
+      - run: python scripts/photo-review/download-last-three.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: remaining-photo-candidates-unverified
-          path: remaining-photo-candidates/
+          name: last-three-photo-candidates-unverified
+          path: last-three-photo-candidates/
           retention-days: 3
