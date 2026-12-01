@@ -40,11 +40,31 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   React.useEffect(() => {
     let frame = 0;
+    const root = document.documentElement;
+    const previousTop = root.style.scrollPaddingTop;
+    const previousBottom = root.style.scrollPaddingBottom;
+    const observedMain = mainRef.current;
+    const previousMainPadding = observedMain?.style.paddingBottom ?? '';
+    const updateChromeInsets = () => {
+      const header = headerRef.current;
+      const nav = mobileNavRef.current;
+      const top = header?.getBoundingClientRect().height ?? 0;
+      const bottom = nav && nav.getClientRects().length ? nav.getBoundingClientRect().height : 0;
+      root.style.scrollPaddingTop = `${Math.ceil(top) + 8}px`;
+      root.style.scrollPaddingBottom = `${Math.ceil(bottom) + 8}px`;
+      if (mainRef.current) mainRef.current.style.paddingBottom = `${Math.ceil(bottom) + 32}px`;
+    };
+    updateChromeInsets();
+    const observer = new ResizeObserver(updateChromeInsets);
+    if (headerRef.current) observer.observe(headerRef.current);
+    if (mobileNavRef.current) observer.observe(mobileNavRef.current);
+    window.addEventListener('resize', updateChromeInsets);
     const revealFocusedControl = () => {
       const main = mainRef.current;
       const focused = document.activeElement;
       if (!(focused instanceof HTMLElement) || !main || focused === main ||
-          !main.contains(focused) || !focused.matches(':focus-visible')) return;
+          !main.contains(focused)) return;
+      updateChromeInsets();
 
       const rect = focused.getBoundingClientRect();
       const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
@@ -72,6 +92,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     document.addEventListener('keyup', onTabUp);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('resize', updateChromeInsets);
+      root.style.scrollPaddingTop = previousTop;
+      root.style.scrollPaddingBottom = previousBottom;
+      if (observedMain) observedMain.style.paddingBottom = previousMainPadding;
       document.removeEventListener('focusin', scheduleReveal);
       document.removeEventListener('keyup', onTabUp);
     };
