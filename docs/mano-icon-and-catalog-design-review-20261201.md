@@ -11,3 +11,6 @@ Remaining issues:
 - P1: 16 home destinations, multiple navigation metaphors, multiple art systems (bitmap, line icons, custom canvas). Consolidate role-based navigation and harmonize Android/web rather than decorate every button.
 - P1: actual pharmacist messaging is not implemented for the local-draft path. Test user comprehension; don't portray it as a live connection.
 - P2: audit all dark mode, 200% zoom, mobile touch sizes, low-memory Android and device screenshots on the exact new build. UI tests and prior synthetic builds do not prove parent usability.
+
+## Iteration: shared home glyphs and navigation hierarchy
+The web home list and all-tools hub and the active Android home use shared 24-unit feature glyphs. Android keeps its existing routes and test tags, with three connected groups rather than separate cards and no truncation of tool descriptions. Copy distinguishes educational volume calculation, manual label entry, and local draft versus confirmed delivery. Mascot, fonts and other legacy screens unchanged. The bottom navigation art and legacy Android home are not yet unified; clinical approval, live delivery, and actual caregiver/device testing remain open. No deployment.

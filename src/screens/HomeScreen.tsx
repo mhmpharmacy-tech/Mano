@@ -9,7 +9,7 @@ import { getTreatmentSlotCounts } from '../domain/treatmentPlan.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
 import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
-import { FEATURE_ICONS } from '../components/featureIcons.ts';
+import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
 import { getFeatureTheme } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
@@ -48,7 +48,6 @@ export const HomeScreen: React.FC = () => {
 
   const renderFeature = (id: FeatureId) => {
     const feature = FEATURES[id];
-    const Icon = FEATURE_ICONS[feature.iconKey];
     const family = getFeatureTheme(id);
     return (
       <button
@@ -59,7 +58,7 @@ export const HomeScreen: React.FC = () => {
         className={`group grid min-h-[76px] w-full min-w-0 grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-[12px] border-b border-[#D2E7E3]/80 px-[8px] py-[12px] text-right transition-colors hover:bg-[#E1F3F0]/60 dark:border-[#264148] dark:hover:bg-[#192F34]`}
       >
         <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
-          <Icon aria-hidden="true" strokeWidth={1.75} className="h-[22px] w-[22px]" />
+          <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[22px] w-[22px]" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-display-fa block text-sm font-bold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{feature.labelFa}</span>
@@ -317,7 +316,7 @@ export const HomeScreen: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[#EAD19E] bg-[#FBF1DC] text-[#945B10] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">
-                <Sparkles aria-hidden="true" className="h-5 w-5" />
+                <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />
               </span>
               <div>
                 <h2 id="home-supplements-heading" className="font-display-fa text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -40,8 +41,7 @@ internal fun rememberCatalogCategoryIcons(): Map<String, CatalogIconSpec> {
 
 /** Decorative glyph. The parent chip's text and selected semantics remain authoritative. */
 @Composable
-internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Modifier) {
-  val tint = LocalContentColor.current
+internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
   Canvas(modifier = modifier) {
     scale(scaleX = size.width / spec.viewBox, scaleY = size.height / spec.viewBox, pivot = Offset.Zero) {
       spec.paths.forEach { path ->
