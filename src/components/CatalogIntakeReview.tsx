@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ApprovedPackagePhoto } from './ApprovedPackagePhoto.tsx';
 import raw from '../data/catalog-review/pediatric-products.json?raw';
 import { filterIntakeProducts, type IntakeProduct } from '../domain/catalogIntakeReview.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
@@ -43,7 +44,10 @@ export function CatalogIntakeReview() {
         </div>
         {items.length === 0 ? <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">محصولی با این جستجو یافت نشد.</p> : (
           <ul className="divide-y divide-[#E5E0D5] rounded-[14px] border border-[#E5E0D5] dark:divide-[#264148] dark:border-[#264148]">
-            {items.map(p => <li key={p.id} className="px-3 py-3 text-xs font-semibold leading-6" data-testid={`intake-product-${p.id}`}>{p.nameFa}</li>)}
+            {items.map(p => <li key={p.id} className="flex items-center gap-3 px-3 py-3 text-xs font-semibold leading-6" data-testid={`intake-product-${p.id}`}>
+              <ApprovedPackagePhoto category={category.id} productId={p.id} name={p.nameFa} />
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{p.nameFa}</span>
+            </li>)}
           </ul>
         )}
       </div>
