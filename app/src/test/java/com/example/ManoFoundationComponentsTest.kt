@@ -3,6 +3,7 @@ package com.example
 import android.app.Application
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.MedicalServices
@@ -20,6 +21,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.ui.components.CatalogCategoryIcon
+import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCard
@@ -39,6 +42,25 @@ import org.robolectric.annotation.Config
 class ManoFoundationComponentsTest {
 
   @get:Rule val composeTestRule = createComposeRule()
+
+  @Test
+  fun sharedFeatureGlyphAssetsLoadAndRenderForAndroidNavigation() {
+    var loadedKeys = emptySet<String>()
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        val glyphs = rememberManoFeatureGlyphs()
+        loadedKeys = glyphs.keys
+        Column {
+          listOf("Home", "GridView", "Stethoscope", "Calculator", "Scale").forEach { key ->
+            glyphs[key]?.let { CatalogCategoryIcon(it, Modifier.size(24.dp)) }
+          }
+        }
+      }
+    }
+    composeTestRule.waitForIdle()
+    assertEquals(18, loadedKeys.size)
+    assertTrue(loadedKeys.containsAll(listOf("Home", "GridView", "Stethoscope", "Calculator", "Scale")))
+  }
 
   @Test
   fun manoButton_supportsVariantsMinTouchTargetRtlAndLoadingStates() {

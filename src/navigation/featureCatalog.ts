@@ -4,8 +4,9 @@ export type FeatureId = Exclude<AppRoute['name'], 'home' | 'medicine-detail' | '
 export type FeatureGroupId = 'care' | 'tracking' | 'learn' | 'profile';
 export type FeatureIconKey =
   | 'Stethoscope' | 'Calculator' | 'ScanLine' | 'Scale' | 'Syringe'
-  | 'ClipboardList' | 'HelpCircle' | 'Pill' | 'Utensils' | 'Sparkles'
-  | 'Baby' | 'Cpu' | 'BookOpen' | 'UserCheck' | 'QrCode';
+  | 'ClipboardList' | 'HelpCircle' | 'Pill' | 'Utensils'
+  | 'Baby' | 'Thermometer' | 'BookOpen' | 'NotebookPen' | 'FileText' | 'Droplets' | 'Shield'
+  | 'Home' | 'GridView';
 
 export interface FeatureDefinition<Id extends FeatureId = FeatureId> {
   labelFa: string;
@@ -104,7 +105,7 @@ export const FEATURES: FeatureCatalog = {
     labelFa: 'مکمل و بهداشت کودک',
     descriptionFa: 'مرور نکات مکمل‌ها و بهداشت کودک',
     route: { name: 'supplements-hygiene' },
-    iconKey: 'Sparkles',
+    iconKey: 'Droplets',
     group: 'care',
     availability: 'local',
   },
@@ -112,7 +113,7 @@ export const FEATURES: FeatureCatalog = {
     labelFa: 'پوست و سوختگی پوشک',
     descriptionFa: 'مرور نکات مراقبت پوست و سوختگی پوشک',
     route: { name: 'skin' },
-    iconKey: 'Baby',
+    iconKey: 'Shield',
     group: 'care',
     availability: 'local',
   },
@@ -120,7 +121,7 @@ export const FEATURES: FeatureCatalog = {
     labelFa: 'تجهیزات خانگی کودک',
     descriptionFa: 'آشنایی با دماسنج، سرنگ و ابزارهای خانگی',
     route: { name: 'devices' },
-    iconKey: 'Cpu',
+    iconKey: 'Thermometer',
     group: 'care',
     availability: 'local',
   },
@@ -136,7 +137,7 @@ export const FEATURES: FeatureCatalog = {
     labelFa: 'یادداشت پرسش دارویی',
     descriptionFa: 'ذخیره پیش‌نویس در این دستگاه؛ برای داروساز ارسال نمی‌شود',
     route: { name: 'ask-pharmacist' },
-    iconKey: 'UserCheck',
+    iconKey: 'NotebookPen',
     group: 'learn',
     availability: 'local-draft',
   },
@@ -144,7 +145,7 @@ export const FEATURES: FeatureCatalog = {
     labelFa: 'کارت‌های مراقبت',
     descriptionFa: 'ساخت و ذخیره خلاصه قابل چاپ از ثبت‌های این دستگاه',
     route: { name: 'care-cards' },
-    iconKey: 'QrCode',
+    iconKey: 'FileText',
     group: 'tracking',
     availability: 'local',
   },

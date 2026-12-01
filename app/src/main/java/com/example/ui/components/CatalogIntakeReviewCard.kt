@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -36,6 +37,7 @@ import org.json.JSONObject
 
 internal data class IntakeProduct(val id: String, val nameFa: String)
 internal data class IntakeCategory(val id: String, val titleFa: String, val products: List<IntakeProduct>)
+internal data class IntakeSearchResult(val category: IntakeCategory, val product: IntakeProduct)
 
 internal enum class IntakeFormulaSubFilter(val id: String, val labelFa: String) {
   ALL("all", "همه شیرخشک‌ها"),
@@ -132,12 +134,9 @@ internal fun filterIntakeProducts(
   }
 }
 
-internal fun formulaSubFilterFromAgeMonths(ageMonths: Int?): IntakeFormulaSubFilter? =
-  when {
-    ageMonths == null || ageMonths < 0 -> null
-    ageMonths < 6 -> IntakeFormulaSubFilter.STAGE_1_0_6M
-    ageMonths < 12 -> IntakeFormulaSubFilter.STAGE_2_6_12M
-    else -> IntakeFormulaSubFilter.STAGE_3_12M_PLUS
+internal fun searchIntakeCatalog(categories: List<IntakeCategory>, categoryId: String, query: String): List<IntakeSearchResult> =
+  categories.filter { categoryId == "all" || it.id == categoryId }.flatMap { category ->
+    filterIntakeProducts(category.products, query).map { IntakeSearchResult(category, it) }
   }
 
 private fun intakeDigits(value: Int): String =
@@ -157,13 +156,9 @@ fun CatalogIntakeReviewCard(
     }.getOrNull()
   }
   var opened by rememberSaveable { mutableStateOf(false) }
-  var categoryId by rememberSaveable { mutableStateOf("multivitamin") }
-  var formulaFilterId by rememberSaveable { mutableStateOf(IntakeFormulaSubFilter.ALL.id) }
+  var categoryId by rememberSaveable { mutableStateOf("all") }
   var query by rememberSaveable { mutableStateOf("") }
-  val activeFormulaFilter =
-    IntakeFormulaSubFilter.entries.firstOrNull { it.id == formulaFilterId } ?: IntakeFormulaSubFilter.ALL
-  val recommendedFormulaFilter = formulaSubFilterFromAgeMonths(childAgeMonths)
-
+  var visibleCount by rememberSaveable { mutableStateOf(20) }
   Surface(
     color = manoCardSurface(), shape = RoundedCornerShape(20.dp),
     border = BorderStroke(1.dp, manoBorderColor()),
@@ -183,26 +178,27 @@ fun CatalogIntakeReviewCard(
         )
         Text("فقط برای بازبینی؛ نام و هویت فرآورده، دوز، تصویر و ادعاها هنوز تأیید نشده‌اند. برای انتخاب یا تجویز استفاده نشود.",
           style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("تصاویر دارای برچسب در حال بازبینی، صرفاً برای تطبیق بسته‌بندی هستند و تأیید نهایی ندارند.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (categories == null) {
           Text("کاتالوگ بازبینی در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
         } else {
-          val category = categories.firstOrNull { it.id == categoryId } ?: categories.first()
-          val isFormulaCategory = category.id == "infant_formula"
-          val appliedFilter = if (isFormulaCategory) activeFormulaFilter else IntakeFormulaSubFilter.ALL
-          val items = remember(category, query, appliedFilter) {
-            filterIntakeProducts(category.products, query, appliedFilter)
-          }
+          val category = categories.firstOrNull { it.id == categoryId }
+          val items = remember(categories, categoryId, query) { searchIntakeCatalog(categories, categoryId, query) }
+          val total = category?.products?.size ?: 97
           Text("دسته‌بندی محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+          val categoryIcons = rememberCatalogCategoryIcons()
           FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            FilterChip(selected = categoryId == "all", onClick = { categoryId = "all"; visibleCount = 20 },
+              label = { Text("همه دسته‌ها (۹۷)", style = MaterialTheme.typography.labelMedium) },
+              modifier = Modifier.testTag("intake_category_all"))
             categories.forEach { cat ->
               FilterChip(
-                selected = category.id == cat.id,
-                onClick = {
-                  categoryId = cat.id
-                  query = ""
-                  formulaFilterId = IntakeFormulaSubFilter.ALL.id
-                },
+                selected = categoryId == cat.id,
+                onClick = { categoryId = cat.id; visibleCount = 20 },
                 label = { Text(cat.titleFa + " (" + intakeDigits(cat.products.size) + ")", style = MaterialTheme.typography.labelMedium) },
+                leadingIcon = if (categoryIcons.containsKey(cat.id)) {
+                  { CatalogCategoryIcon(categoryIcons.getValue(cat.id), Modifier.size(20.dp)) }
+                } else null,
                 modifier = Modifier.testTag("intake_category_" + cat.id),
               )
             }
@@ -248,42 +244,37 @@ fun CatalogIntakeReviewCard(
             }
           }
           OutlinedTextField(
-            value = query, onValueChange = { query = it }, label = { Text("جستجو در " + category.titleFa, style = MaterialTheme.typography.labelMedium) },
+            value = query, onValueChange = { query = it; visibleCount = 20 }, label = { Text("جستجو در " + (category?.titleFa ?: "همه محصولات"), style = MaterialTheme.typography.labelMedium) },
             singleLine = true, textStyle = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.fillMaxWidth().testTag("intake_search"),
           )
-          Text(category.titleFa, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-          Text(intakeDigits(items.size) + " از " + intakeDigits(category.products.size), style = MaterialTheme.typography.labelMedium)
+          if (query.isNotEmpty() || category != null) {
+            OutlinedButton(onClick = { query = ""; categoryId = "all"; visibleCount = 20 },
+              modifier = Modifier.testTag("intake_reset")) { Text("پاک کردن جستجو و فیلتر") }
+          }
+          Text(category?.titleFa ?: "همه محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+          Text(intakeDigits(items.size) + " از " + intakeDigits(total), style = MaterialTheme.typography.labelMedium)
           if (items.isEmpty()) {
             Text("محصولی با این جستجو یافت نشد.", style = MaterialTheme.typography.bodySmall)
           } else {
-            items.forEachIndexed { index, product ->
+            items.take(visibleCount).forEachIndexed { index, result ->
+              val product = result.product
               if (index > 0) HorizontalDivider(color = manoBorderColor())
-              val badge = if (isFormulaCategory) classifyIntakeFormula(product).badgeFa else null
               Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp).testTag("intake_product_" + product.id),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
               ) {
-                Text(
-                  product.nameFa,
-                  style = MaterialTheme.typography.bodySmall,
-                  fontWeight = FontWeight.SemiBold,
-                  modifier = Modifier.weight(1f),
-                )
-                if (badge != null) {
-                  Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(999.dp),
-                  ) {
-                    Text(
-                      text = badge,
-                      style = MaterialTheme.typography.labelSmall,
-                      color = MaterialTheme.colorScheme.onSecondaryContainer,
-                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                    )
-                  }
+                ApprovedPackagePhoto(result.category.id, product.id, product.nameFa)
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(product.nameFa, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                  Text(result.category.titleFa, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+              }
+            }
+            if (visibleCount < items.size) {
+              OutlinedButton(onClick = { visibleCount += 20 }, modifier = Modifier.fillMaxWidth().testTag("intake_more")) {
+                Text("نمایش محصولات بیشتر (" + intakeDigits(visibleCount.coerceAtMost(items.size)) + " از " + intakeDigits(items.size) + ")")
               }
             }
           }

@@ -170,7 +170,9 @@ import com.example.ui.auth.authStateFlow
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.EmptyState
 import com.example.ui.components.HighFeverUrgentAlertDialog
-import com.example.ui.components.ManoAlgorithmicNavIcon
+import com.example.ui.components.CatalogCategoryIcon
+import com.example.ui.components.CatalogIconSpec
+import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.components.ManoAtmosphericBackdrop
 import com.example.ui.components.ManoBrandCrest
 import com.example.ui.components.ManoDeviceTiltProvider
@@ -264,8 +266,7 @@ import kotlinx.coroutines.withContext
 
 private data class NavTab(
   val label: String,
-  val selectedIcon: ImageVector,
-  val unselectedIcon: ImageVector,
+  val glyphKey: String,
   val route: Any,
   val tag: String,
   val accentRole: TopicAccentRole,
@@ -296,6 +297,7 @@ fun ManoApp(
   forceShowOnboarding: Boolean = false,
 ) {
   val context = LocalContext.current
+  val navGlyphs = rememberManoFeatureGlyphs()
   var auth by remember(context) { mutableStateOf<FirebaseAuth?>(null) }
   LaunchedEffect(context) {
     val resolvedAuth =
@@ -768,11 +770,11 @@ fun ManoApp(
   val primaryTabs =
     remember {
       listOf(
-        NavTab("خانه", Icons.Rounded.Home, Icons.Outlined.Home, HomeRoute, "nav_home", TopicAccentRole.TEAL),
-        NavTab("علائم", Icons.Rounded.HealthAndSafety, Icons.Outlined.HealthAndSafety, SymptomsRoute(), "nav_symptoms", TopicAccentRole.CORAL),
-        NavTab("تب‌بر", Icons.Rounded.DeviceThermostat, Icons.Rounded.DeviceThermostat, FeverDoseCalculatorRoute(), "nav_fever", TopicAccentRole.TEAL),
-        NavTab("رشد", Icons.Rounded.ChildCare, Icons.Outlined.ChildCare, GrowthRoute, "nav_growth", TopicAccentRole.SAGE),
-        NavTab("همه", Icons.Rounded.GridView, Icons.Rounded.GridView, HomeRoute, "nav_all", TopicAccentRole.PLUM, opensDrawer = true),
+        NavTab("خانه", "Home", HomeRoute, "nav_home", TopicAccentRole.TEAL),
+        NavTab("علائم", "Stethoscope", SymptomsRoute(), "nav_symptoms", TopicAccentRole.CORAL),
+        NavTab("تب‌بر", "Calculator", FeverDoseCalculatorRoute(), "nav_fever", TopicAccentRole.TEAL),
+        NavTab("رشد", "Scale", GrowthRoute, "nav_growth", TopicAccentRole.SAGE),
+        NavTab("همه", "GridView", HomeRoute, "nav_all", TopicAccentRole.PLUM, opensDrawer = true),
       )
     }
 
@@ -1211,6 +1213,7 @@ fun ManoApp(
             if (!useNavigationRail) {
               ManoFloatingBottomNavBar(
                 tabs = primaryTabs,
+                glyphs = navGlyphs,
                 isTabSelected = { tab ->
                   if (tab.opensDrawer) {
                     drawerState.isOpen
@@ -1267,12 +1270,6 @@ fun ManoApp(
                       }
                     }
                   val railAccent = MaterialTheme.colorScheme.primary
-                  val railProgress by
-                    animateFloatAsState(
-                      targetValue = if (selected) 1f else 0f,
-                      animationSpec = spring(),
-                      label = "railProgress_${tab.tag}",
-                    )
                   NavigationRailItem(
                     selected = selected,
                     onClick = {
@@ -1283,13 +1280,12 @@ fun ManoApp(
                       }
                     },
                     icon = {
-                      ManoAlgorithmicNavIcon(
-                        tabTag = tab.tag,
-                        selectionProgress = railProgress,
-                        accentColor = railAccent,
-                        inactiveColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(24.dp),
-                      )
+                      val glyph = navGlyphs[tab.glyphKey]
+                      if (glyph != null) {
+                        CatalogCategoryIcon(glyph, Modifier.size(24.dp), tint = if (selected) railAccent else MaterialTheme.colorScheme.onSurfaceVariant)
+                      } else {
+                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(24.dp))
+                      }
                     },
                     label = { Text(tab.label) },
                     colors =
@@ -2550,6 +2546,7 @@ fun ManoApp(
 @Composable
 private fun ManoFloatingBottomNavBar(
   tabs: List<NavTab>,
+  glyphs: Map<String, CatalogIconSpec>,
   isTabSelected: (NavTab) -> Boolean,
   onSelectTab: (NavTab) -> Unit,
 ) {
@@ -2589,12 +2586,6 @@ private fun ManoFloatingBottomNavBar(
             TopicAccentRole.PLUM -> colors.lavender.border
             else -> colors.sage.border
           }
-        val selectionProgress by
-          animateFloatAsState(
-            targetValue = if (selected) 1f else 0f,
-            animationSpec = spring(),
-            label = "navTabProgress_${tab.tag}",
-          )
         val iconScale by
           animateFloatAsState(
             targetValue = if (selected) 1.06f else 1.0f,
@@ -2619,13 +2610,12 @@ private fun ManoFloatingBottomNavBar(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(3.dp),
           ) {
-            ManoAlgorithmicNavIcon(
-              tabTag = tab.tag,
-              selectionProgress = selectionProgress,
-              accentColor = tabAccent,
-              inactiveColor = colors.muted,
-              modifier = Modifier.size(22.dp).scale(iconScale),
-            )
+            val glyph = glyphs[tab.glyphKey]
+            if (glyph != null) {
+              CatalogCategoryIcon(glyph, Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
+            } else {
+              Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
+            }
             Text(
               text = tab.label,
               style = MaterialTheme.typography.labelSmall,

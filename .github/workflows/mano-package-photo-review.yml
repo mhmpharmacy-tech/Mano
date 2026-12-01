@@ -1,0 +1,133 @@
+name: MANO package photo review integration (disposable)
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/stage-candidate-packshots.py'
+      - '.github/workflows/mano-package-photo-review.yml'
+      - 'src/components/CatalogIntakeReview.tsx'
+      - 'src/components/ApprovedPackagePhoto.tsx'
+      - 'src/components/CatalogCategoryIcon.tsx'
+      - 'src/domain/catalogIntakeReview.ts'
+      - 'src/data/catalog-review/**'
+      - 'tests/catalog-photo-review.mjs'
+      - 'src/data/feature-glyphs/**'
+      - 'src/navigation/featureCatalog.ts'
+      - 'src/navigation/featureGlyphs.test.ts'
+      - 'src/components/ManoFeatureGlyph.tsx'
+      - 'src/components/featureIcons.ts'
+      - 'src/components/AppShell.tsx'
+      - 'src/screens/HomeScreen.tsx'
+      - 'app/build.gradle.kts'
+      - 'app/src/main/java/com/example/ui/ManoApp.kt'
+      - 'app/src/main/java/com/example/ui/components/ManoFeatureGlyph.kt'
+      - 'app/src/main/java/com/example/ui/components/CatalogCategoryIcon.kt'
+      - 'app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt'
+      - 'app/src/test/java/com/example/ManoFoundationComponentsTest.kt'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'review/catalog-package-photos-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: darukade-photo-candidates-unverified
+          run-id: 46697792495
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch1
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-photo-candidates-unverified
+          run-id: 46707176683
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch2
+      - uses: actions/download-artifact@v4
+        with:
+          name: last-three-photo-candidates-unverified
+          run-id: 46708294472
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch3
+      - uses: actions/download-artifact@v4
+        with:
+          name: five-replacement-photo-candidates
+          run-id: 46713689675
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch4
+      - uses: actions/download-artifact@v4
+        with:
+          name: two-bebelac-photo-candidates
+          run-id: 46714374849
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/batch5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/stage-candidate-packshots.py "$RUNNER_TEMP/batch1" "$RUNNER_TEMP/batch2" "$RUNNER_TEMP/batch3" "$RUNNER_TEMP/batch4" "$RUNNER_TEMP/batch5"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Build review web app with actual candidate photos
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'true'
+        run: npm run build
+      - name: Check exact 97 candidate image bytes included in the web build
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          expected={r["sha256"] for r in json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]}
+          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist").rglob("*.webp")}
+          assert len(expected)==97 and expected <= hashes
+          print("Web review build contains all 97 candidate images by checksum.")
+          PY
+      - name: Install Chromium and Firefox for actual photo interaction checks
+        run: npx playwright install --with-deps chromium firefox
+      - name: Verify review search, filter and local photo viewer in both browsers
+        run: node tests/catalog-photo-review.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+          cache-disabled: true
+      - name: Build Android internal review using the same local candidate assets
+        run: |
+          set -euo pipefail
+          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+          python3 scripts/prepare-android-review.py
+          gradle :app:assembleInternalReview -PmanoCareOrigin=https://care-review.invalid --no-daemon --no-build-cache --no-configuration-cache --stacktrace
+          apk=$(find app/build/outputs/apk/internalReview -name '*.apk' -type f -print -quit)
+          test -n "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          APK="$apk" python - <<'PY'
+          import os,json,hashlib,zipfile
+          from pathlib import Path
+          records=json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]
+          glyph_file=Path("src/data/feature-glyphs/feature-glyphs.json")
+          glyph_bytes=glyph_file.read_bytes()
+          glyph_spec=json.loads(glyph_bytes)
+          assert len(glyph_spec["icons"])==18
+          with zipfile.ZipFile(os.environ["APK"]) as z:
+              assert z.read("assets/feature-glyphs.json")==glyph_bytes, "Android navigation glyphs must match the web source exactly"
+              for r in records:
+                  data=z.read("assets/candidate-photos/"+r["category"]+"/"+r["id"]+".webp")
+                  assert hashlib.sha256(data).hexdigest()==r["sha256"]
+          assert len(records)==97
+          print("Android review APK contains the exact shared web/Android glyph JSON and all 97 candidate images.")
+          PY
+      # Intentionally no upload of binaries or photos, no repository writes, no deployment.
