@@ -175,11 +175,11 @@ export const HomeScreen: React.FC = () => {
                   <span className="block truncate text-xs font-extrabold text-[#122B2A] dark:text-white">
                     {profileHasDetails ? `پرونده فعال کودک — ${childProfile.aliasFa}` : 'پرونده فعال کودک — ثبت مشخصات'}
                   </span>
-                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#476260] dark:text-[#476260] dark:text-[#E0F4F2]">
+                  <span data-testid="home-child-age" className="mt-0.5 block truncate text-[11px] text-[#476260] dark:text-[#E0F4F2]">
                     {ageLabel}{childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}
                   </span>
                 </span>
-                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] dark:text-[#476260] dark:text-[#E0F4F2]" />
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[#476260] dark:text-[#E0F4F2]" />
               </button>
 
               <div className="hidden items-center gap-2 lg:flex">
