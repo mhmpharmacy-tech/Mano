@@ -1,0 +1,28 @@
+name: Darukade package photo acquisition (review only)
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/darukade-sources.txt'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'review/darukade-photo-acquisition-20261201'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch listed originals once with a bounded request rate
+        run: python3 scripts/photo-review/download-darukade.py
+      - name: Save review candidates and download report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: darukade-photo-candidates-unverified
+          path: darukade-photo-candidates/
+          retention-days: 1
+          if-no-files-found: warn
