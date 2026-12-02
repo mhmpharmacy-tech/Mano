@@ -102,7 +102,7 @@ import org.json.JSONObject
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
      Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
-      UnifiedEvidenceNative(p,states)
+      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"))
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
       HistoricalRecallPanel(key)
       IngredientReferenceNative(p)
@@ -149,7 +149,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  Text("تطبیق هویت و برچسب هر دو بسته در انتظار بررسی داروساز است. IRC و GTIN اختیاری‌اند. این مقایسه مبنای جایگزینی دارو یا شیرخشک نیست.", style = MaterialTheme.typography.bodySmall)
 }
 
-@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>){
+@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
@@ -166,12 +166,21 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  Text("سن، دوز و برچسب: "+missing)
  Text(if(p.isNull("photoReference"))"مرجع عکس ثبت نشده در این رجیستر" else "مرجع عکس؛ فایل و مجوز انتشار تأیید نشده")
  val photoRef=p.opt("photoReference") as? String
- if(!photoRef.isNullOrBlank())SelectionContainer{Text("مرجع اولیه عکس (تأیید نشده): "+photoRef,style=MaterialTheme.typography.bodySmall)}
  val duplicates=p.optJSONArray("duplicateCandidates")
  if(duplicates!=null&&duplicates.length()>0)Text("نام/شناسه مشابه؛ ادغام نشده: "+(0 until duplicates.length()).joinToString("، "){duplicates.optString(it)},style=MaterialTheme.typography.bodySmall)
  if(!p.isNull("note"))Text(p.optString("note"),style=MaterialTheme.typography.bodySmall)
  val sources=p.optJSONArray("sources")
- if(sources!=null)SelectionContainer{Column{for(i in 0 until sources.length())Text(sources.optString(i),style=MaterialTheme.typography.bodySmall)}}
+ val links=linkedMapOf<String,Pair<String,MutableList<String>>>()
+ fun addLink(url:String?,role:String){
+  if(url.isNullOrBlank() || !url.startsWith("https://")) return
+  val normalized=url.trim().substringBefore('#').trimEnd('/')
+  val entry=links.getOrPut(normalized){Pair(url,mutableListOf())}
+  if(role !in entry.second)entry.second.add(role)
+ }
+ if(sources!=null)for(i in 0 until sources.length())addLink(sources.optString(i),"مرجع محصول")
+ addLink(photoRef,"مرجع عکس (تأیید نشده)")
+ addLink(manufacturerSource,"اطلاعات سازنده")
+ if(links.isNotEmpty())SelectionContainer{Column{links.values.forEach{(url,roles)->Text(roles.joinToString(" · ")+": "+url,style=MaterialTheme.typography.bodySmall)}}}
  Text("موجودی نامعلوم · بدون تأیید بالینی",style=MaterialTheme.typography.bodySmall)
 }
 
@@ -187,7 +196,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   }
  }
  Text(facts.getString("note"))
- SelectionContainer { Text(facts.getString("checkedOn") + " · " + facts.getString("source"), style = MaterialTheme.typography.bodySmall) }
+ Text("تاریخ بررسی سازنده: "+facts.getString("checkedOn"),style=MaterialTheme.typography.bodySmall)
 }
 
 @Composable private fun HistoricalRecallPanel(productKey:String){
