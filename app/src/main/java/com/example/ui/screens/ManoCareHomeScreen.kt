@@ -1252,12 +1252,12 @@ private fun TimelineMedicationTrackRow(
         val remHours = (remainingMs / 3_600_000L).toInt()
         val remMins = ((remainingMs % 3_600_000L) / 60_000L).toInt()
         if (remHours > 0) {
-          "فاصله ایمن: ${toPersianDigitsHome(remHours)}س ${toPersianDigitsHome(remMins)}د"
+          "فاصله زمانی باقی‌مانده: ${toPersianDigitsHome(remHours)}س ${toPersianDigitsHome(remMins)}د"
         } else {
-          "فاصله ایمن: ${toPersianDigitsHome(remMins.coerceAtLeast(1))} دقیقه"
+          "فاصله زمانی باقی‌مانده: ${toPersianDigitsHome(remMins.coerceAtLeast(1))} دقیقه"
         }
       }
-      lastDoseMs != null -> "فاصله ایمن (${toPersianDigitsHome(minIntervalHours)}س) سپری شده"
+      lastDoseMs != null -> "فقط فاصله زمانی سپری شده؛ ایمنی دوز تأیید نشده"
       else -> "ثبتی در ۲۴ ساعت اخیر نیست"
     }
 
@@ -1342,9 +1342,7 @@ private fun TimelineMedicationTrackRow(
           text = statusMessageFa,
           style = MaterialTheme.typography.labelSmall,
           color = colors.muted,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.padding(start = 8.dp),
+          modifier = Modifier.weight(1f).padding(start = 8.dp),
         )
       }
     }

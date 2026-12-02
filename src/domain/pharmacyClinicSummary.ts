@@ -70,11 +70,11 @@ export function buildPharmacyClinicSummary({
   for (const st of [timelineSnapshot.acetaminophenStatus, timelineSnapshot.ibuprofenStatus]) {
     if (st.nextSafeDoseTimeLabelFa) {
       nextSafeDoseLinesFa.push(
-        `${st.medFamilyLabelFa}: زودترین نوبت مجاز بعدی ساعت ${toPersianDigits(st.nextSafeDoseTimeLabelFa)} (${toPersianDigits(st.dosesLast24h)} از ${toPersianDigits(st.maxDoses24h)} نوبت ۲۴س)`,
+        `${st.medFamilyLabelFa}: پایان حداقل فاصله زمانی ساعت ${toPersianDigits(st.nextSafeDoseTimeLabelFa)} (${toPersianDigits(st.dosesLast24h)} از ${toPersianDigits(st.maxDoses24h)} نوبت ۲۴س)`,
       );
     } else if (st.dosesLast24h > 0) {
       nextSafeDoseLinesFa.push(
-        `${st.medFamilyLabelFa}: ${toPersianDigits(st.dosesLast24h)} نوبت در ۲۴س (فاصله ${toPersianDigits(st.minIntervalHours)} ساعته کامل شده)`,
+        `${st.medFamilyLabelFa}: ${toPersianDigits(st.dosesLast24h)} نوبت در ۲۴س ؛ ${st.statusMessageFa}`,
       );
     }
   }
@@ -98,7 +98,7 @@ export function buildPharmacyClinicSummary({
   }
 
   if (nextSafeDoseLinesFa.length > 0) {
-    lines.push('زمان ایمن نوبت بعدی:');
+    lines.push('بررسی زمان ثبت‌ها؛ مجوز مصرف نیست:');
     nextSafeDoseLinesFa.forEach((row) => lines.push(`• ${row}`));
   }
 

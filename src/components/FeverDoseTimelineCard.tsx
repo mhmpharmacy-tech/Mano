@@ -223,16 +223,15 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   data-testid={`next-safe-dose-${st.medicationKey}`}
                   className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[#F2C9BE] bg-white/85 px-2.5 py-1.5 text-[11px] font-extrabold text-[#B84231] dark:border-[#6B3934] dark:bg-[#122226] dark:text-[#F49586]"
                 >
-                  <span>زودترین نوبت مجاز بعدی:</span>
+                  <span>پایان حداقل فاصله زمانی (نه مجوز مصرف):</span>
                   <span className="tabular-nums">ساعت {toPersianDigits(st.nextSafeDoseTimeLabelFa)}</span>
                 </div>
               ) : st.dosesLast24h > 0 ? (
                 <div
                   data-testid={`next-safe-dose-${st.medicationKey}`}
-                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[#C4E0C7] bg-white/75 px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:border-[#2B5C41] dark:bg-[#122226] dark:text-[#7ED4A3]"
+                  className="mt-2 flex flex-wrap items-center gap-2 rounded-[10px] border border-[#E5E0D5] bg-white/75 px-2.5 py-1 text-[11px] font-bold text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]"
                 >
-                  <span>فاصله ایمن {toPersianDigits(st.minIntervalHours)} ساعته کامل شده</span>
-                  <span>مجاز در صورت نیاز</span>
+                  <span>{st.severity === 'danger' ? 'پیش از نوبت دیگر هماهنگ کنید' : 'فقط فاصله زمانی بررسی شده؛ ایمنی دوز تأیید نشده'}</span>
                 </div>
               ) : null}
             </div>
@@ -250,6 +249,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           {ibuStatus.duplicateCaregiverWarningFa ? <p>{ibuStatus.duplicateCaregiverWarningFa}</p> : null}
         </div>
       ) : null}
+
+      <p className="mt-3 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">این جدول فقط زمان و تعداد نوبت‌های ثبت‌شده را بررسی می‌کند؛ مقدار کل، غلظت، وزن و تداخلات تأیید نشده‌اند. نبود ثبت به معنی عدم مصرف نیست.</p>
 
       {/* Chronological Event Feed */}
       <div className="mt-4">

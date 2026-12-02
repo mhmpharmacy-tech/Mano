@@ -139,36 +139,42 @@ function evaluateAntipyreticInterval(
       duplicateCaregiverWarningFa: null,
       lastDoseSummaryFa: null,
       severity: 'info',
-      statusMessageFa: `در ۲۴ ساعت گذشته نوبتی ثبت نشده است (حداقل فاصله ایمن معمول: هر ${minIntervalHours} ساعت).`,
+      statusMessageFa: `در ۲۴ ساعت گذشته نوبتی ثبت نشده است ؛ نبود ثبت به معنی عدم مصرف نیست.`,
     };
   }
 
   const elapsedMin = Math.max(0, Math.floor((nowMs - latest.timestampMs) / 60_000));
   const minReqMin = minIntervalHours * 60;
   const remainingMin = Math.max(0, minReqMin - elapsedMin);
-  const nextSafeDoseTimeMs = latest.timestampMs + minReqMin * 60_000;
-  const nextSafeDoseTimeLabelFa = remainingMin > 0 ? formatHourMinute(nextSafeDoseTimeMs) : null;
+  const intervalEndMs = latest.timestampMs + minReqMin * 60_000;
   const lastCaregiverFa = latest.caregiverFa?.trim() || null;
   const summary = `${latest.volumeMlText} در ساعت ${latest.givenAtLabelFa} (${formatDurationFa(elapsedMin)} پیش)`;
 
-  const prev = sortedDesc[1] ?? null;
-  const hasShortOverlap = prev !== null && latest.timestampMs - prev.timestampMs < minReqMin * 60_000;
+  const overlapIndex = sortedDesc.findIndex((dose, index) => index + 1 < sortedDesc.length && dose.timestampMs - sortedDesc[index + 1].timestampMs < minReqMin * 60_000);
+  const hasShortOverlap = overlapIndex >= 0;
+  const requiresReview = hasShortOverlap || count >= maxDoses24h;
+  // Legacy field names: this is an interval end, not dosing authorization.
+  const nextSafeDoseTimeMs = !requiresReview && remainingMin > 0 ? intervalEndMs : null;
+  const nextSafeDoseTimeLabelFa = nextSafeDoseTimeMs === null ? null : formatHourMinute(nextSafeDoseTimeMs);
 
   let duplicateCaregiverWarningFa: string | null = null;
   if (hasShortOverlap) {
-    const gapMin = Math.max(0, Math.round((latest.timestampMs - prev.timestampMs) / 60_000));
+    const gapMin = Math.max(0, Math.round((sortedDesc[overlapIndex].timestampMs - sortedDesc[overlapIndex + 1].timestampMs) / 60_000));
     duplicateCaregiverWarningFa = `هشدار دوز تکراری بین مراقبان: دو نوبت ${medFamilyLabelFa} با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${minIntervalHours} ساعت) ثبت شده است؛ پیش از نوبت بعدی با پزشک یا داروساز هماهنگ کنید.`;
-  } else if (remainingMin > 0) {
+  } else if (nextSafeDoseTimeLabelFa !== null) {
     const whoPart = lastCaregiverFa ? ` توسط «${lastCaregiverFa}»` : '';
-    duplicateCaregiverWarningFa = `محافظت دوز تکراری بین مراقبان: آخرین نوبت ${medFamilyLabelFa} در ساعت ${latest.givenAtLabelFa}${whoPart} داده شده است؛ زودترین نوبت مجاز بعدی ساعت ${nextSafeDoseTimeLabelFa} است.`;
+    duplicateCaregiverWarningFa = `محافظت دوز تکراری بین مراقبان: آخرین نوبت ${medFamilyLabelFa} در ساعت ${latest.givenAtLabelFa}${whoPart} داده شده است؛ پایان حداقل فاصله ثبت‌شده ساعت ${nextSafeDoseTimeLabelFa} است؛ این زمان مجوز مصرف نیست.`;
   }
 
-  let severity: AlertSeverity = 'success';
-  let msg = `حداقل فاصله ${minIntervalHours} ساعته سپری شده (${count} از ${maxDoses24h} نوبت در ۲۴ ساعت اخیر).`;
+  let severity: AlertSeverity = 'info';
+  let msg = `حداقل فاصله زمانی سپری شده (${count} از ${maxDoses24h} نوبت ثبت‌شده)؛ ایمنی دوز بررسی نشده است.`;
 
   if (count >= maxDoses24h) {
     severity = 'danger';
     msg = `هشدار سقف ۲۴ ساعته: ${count} نوبت در ۲۴ ساعت اخیر ثبت شده (سقف رایج ${maxDoses24h} نوبت). پیش از هر دوز جدید با پزشک یا داروساز مشورت کنید.`;
+  } else if (hasShortOverlap) {
+    severity = 'danger';
+    msg = 'فاصله کوتاه میان ثبت‌ها؛ پیش از نوبت دیگر با پزشک یا داروساز هماهنگ کنید.';
   } else if (remainingMin > 0) {
     severity = 'danger';
     msg = `حداقل فاصله ${minIntervalHours} ساعته هنوز کامل نشده! ${formatDurationFa(remainingMin)} تا ساعت ${nextSafeDoseTimeLabelFa} باقی مانده است.`;

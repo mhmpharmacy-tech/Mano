@@ -3,7 +3,7 @@ import test from 'node:test';
 import { buildTimelineSnapshot } from './feverDoseTimelineEngine.ts';
 import { buildPharmacyClinicSummary } from './pharmacyClinicSummary.ts';
 
-test('computes earliest next safe dose time and warns caregivers on short overlap', () => {
+test('reports minimum interval end without authorizing a dose and suppresses time on overlap', () => {
   const now = new Date(2026, 10, 27, 14, 0, 0).getTime();
   const acetOneHourAgo = now - 60 * 60_000;
   const ibuThreeHoursAgo = now - 3 * 60 * 60_000;
@@ -56,7 +56,8 @@ test('computes earliest next safe dose time and warns caregivers on short overla
   assert.ok(snapshotActive.acetaminophenStatus.duplicateCaregiverWarningFa?.includes('17:00'));
 
   assert.equal(snapshotActive.ibuprofenStatus.minutesRemainingSafeInterval, 180);
-  assert.equal(snapshotActive.ibuprofenStatus.nextSafeDoseTimeLabelFa, '17:00');
+  assert.equal(snapshotActive.ibuprofenStatus.nextSafeDoseTimeLabelFa, null);
+  assert.equal(snapshotActive.ibuprofenStatus.severity, 'danger');
   assert.ok(snapshotActive.ibuprofenStatus.duplicateCaregiverWarningFa?.includes('کمتر از 6 ساعت'));
 });
 
@@ -119,5 +120,21 @@ test('builds deterministic pharmacy & clinic handoff summary without inventing m
   assert.ok(fullSummary.weightLabelFa.includes('۴.۸') || fullSummary.weightLabelFa.includes('۴٫۸') || fullSummary.weightLabelFa.includes('4.8'));
   assert.ok(fullSummary.redFlagNoticeFa?.includes('زیر ۳ ماه'));
   assert.ok(fullSummary.plainTextFa.includes('حساسیت به پنی‌سیلین'));
-  assert.ok(fullSummary.plainTextFa.includes('زودترین نوبت مجاز بعدی'));
+  assert.ok(fullSummary.plainTextFa.includes('پایان حداقل فاصله زمانی'));
+  assert.ok(fullSummary.plainTextFa.includes('مجوز مصرف نیست'));
+});
+
+test('older overlapping records and count ceiling do not advertise a next dose time', () => {
+  const now = Date.UTC(2026, 11, 2, 12);
+  const dose = (id: string, hours: number) => ({ id, medicationSlug: 'acetaminophen', medicationNameFa: 'استامینوفن', dosageFormFa: 'شربت', volumeMlText: '۵ mL', timestampMs: now-hours*3600000, givenAtLabelFa: '12:00', caregiverFa: '', noteFa: '' });
+  const overlap = buildTimelineSnapshot([], [dose('a', 10),dose('b',9),dose('c',1)], now).acetaminophenStatus;
+  assert.equal(overlap.severity, 'danger');
+  assert.equal(overlap.nextSafeDoseTimeLabelFa, null);
+  assert.ok(overlap.duplicateCaregiverWarningFa);
+  const ceiling = buildTimelineSnapshot([], [dose('a',20),dose('b',16),dose('c',12),dose('d',8),dose('e',1)], now).acetaminophenStatus;
+  assert.equal(ceiling.severity,'danger');
+  assert.equal(ceiling.nextSafeDoseTimeMs,null);
+  const elapsed = buildTimelineSnapshot([], [dose('a',5)], now).acetaminophenStatus;
+  assert.equal(elapsed.severity,'info');
+  assert.match(elapsed.statusMessageFa,/ایمنی دوز بررسی نشده/);
 });

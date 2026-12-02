@@ -112,6 +112,8 @@ class ManoCooldownAndSummaryTest {
     assertEquals(0, laterAcet.minutesRemaining)
     assertNull(laterAcet.nextSafeDoseTimeLabelFa)
     assertNull(laterAcet.duplicateCaregiverWarningFa)
+    assertTrue(laterAcet.statusMessageFa.contains("ایمنی دوز بررسی نشده"))
+    assertNull(ibu.nextSafeDoseTimeLabelFa)
   }
 
   @Test
@@ -243,7 +245,8 @@ class ManoCooldownAndSummaryTest {
     assertEquals("آرتین", richSummary.childAliasFa)
     assertTrue(richSummary.redFlagNoticeFa?.contains("زیر ۳ ماه") == true)
     assertTrue(richSummary.plainTextFa.contains("حساسیت به پنی‌سیلین"))
-    assertTrue(richSummary.plainTextFa.contains("زودترین نوبت مجاز بعدی"))
+    assertTrue(richSummary.plainTextFa.contains("پایان حداقل فاصله زمانی"))
+    assertTrue(richSummary.plainTextFa.contains("مجوز مصرف نیست"))
 
     composeTestRule.setContent {
       ManoKidsTheme {

@@ -111,13 +111,13 @@ object PharmacyClinicSummaryBuilder {
       cooldowns.forEach { st ->
         if (st.nextSafeDoseTimeLabelFa != null) {
           add(
-            "${st.medFamilyLabelFa}: زودترین نوبت مجاز بعدی ساعت ${st.nextSafeDoseTimeLabelFa} " +
+            "${st.medFamilyLabelFa}: پایان حداقل فاصله زمانی ساعت ${st.nextSafeDoseTimeLabelFa} " +
               "(${PersianNormalizer.toPersianDigits(st.dosesLast24h.toString())} از ${PersianNormalizer.toPersianDigits(st.maxDoses24h.toString())} نوبت ۲۴س)"
           )
         } else if (st.dosesLast24h > 0) {
           add(
             "${st.medFamilyLabelFa}: ${PersianNormalizer.toPersianDigits(st.dosesLast24h.toString())} نوبت در ۲۴س " +
-              "(فاصله ${PersianNormalizer.toPersianDigits(st.minIntervalHours.toString())} ساعته کامل شده)"
+              "؛ ${st.statusMessageFa}"
           )
         }
       }
@@ -139,7 +139,7 @@ object PharmacyClinicSummaryBuilder {
         add("نوبت‌های اخیر تب‌بر: موردی در ۲۴ ساعت اخیر ثبت نشده")
       }
       if (nextSafeLines.isNotEmpty()) {
-        add("زمان ایمن نوبت بعدی:")
+        add("بررسی زمان ثبت‌ها؛ مجوز مصرف نیست:")
         nextSafeLines.forEach { add("• $it") }
       }
       if (redFlag != null) {

@@ -559,28 +559,28 @@ object FeverDoseTimelineEngine {
         nextSafeDoseTimeLabelFa = null,
         lastCaregiverFa = null,
         duplicateCaregiverWarningFa = null,
-        statusMessageFa = "در ۲۴ ساعت اخیر نوبتی ثبت نشده (حداقل فاصله ایمن: هر ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت).",
+        statusMessageFa = "در ۲۴ ساعت اخیر نوبتی ثبت نشده؛ نبود ثبت به معنی عدم مصرف نیست.",
       )
 
     val elapsedMin = ((nowMs - latest.timestampMs) / 60_000L).toInt().coerceAtLeast(0)
     val minReqMin = minIntervalHours * 60
     val remainingMin = (minReqMin - elapsedMin).coerceAtLeast(0)
     val nextSafeDoseTimeMs = latest.timestampMs + minReqMin * 60_000L
-    val nextSafeLabelFa = if (remainingMin > 0) formatHourMinute(nextSafeDoseTimeMs) else null
     val lastCaregiver = extractCaregiver(latest)
 
-    val prev = sortedDesc.getOrNull(1)
-    val hasShortOverlap = prev != null && (latest.timestampMs - prev.timestampMs) < minReqMin * 60_000L
+    val overlap = sortedDesc.zipWithNext().firstOrNull { (newer, older) -> newer.timestampMs - older.timestampMs < minReqMin * 60_000L }
+    val hasShortOverlap = overlap != null
+    val nextSafeLabelFa = if (!hasShortOverlap && doses24h.size < maxDoses24h && remainingMin > 0) formatHourMinute(nextSafeDoseTimeMs) else null
     val duplicateWarning =
       when {
         hasShortOverlap -> {
-          val gapMin = (((latest.timestampMs - prev!!.timestampMs) / 60_000L).toInt()).coerceAtLeast(0)
-          "هشدار دوز تکراری بین مراقبان: دو نوبت $medFamilyLabelFa با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت) ثبت شده است."
+          val gapMin = (((overlap!!.first.timestampMs - overlap.second.timestampMs) / 60_000L).toInt()).coerceAtLeast(0)
+          "هشدار دوز تکراری بین مراقبان: دو نوبت $medFamilyLabelFa با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت) ثبت شده است؛ پیش از نوبت دیگر با پزشک یا داروساز هماهنگ کنید."
         }
-        remainingMin > 0 -> {
+        nextSafeLabelFa != null -> {
           val whoPart = if (lastCaregiver != null) " توسط «$lastCaregiver»" else ""
           val shownTime = latest.givenAtLabelFa.ifBlank { formatHourMinute(latest.timestampMs) }
-          "محافظت دوز تکراری بین مراقبان: آخرین نوبت $medFamilyLabelFa در ساعت $shownTime$whoPart ثبت شده؛ زودترین نوبت مجاز بعدی ساعت $nextSafeLabelFa است."
+          "محافظت دوز تکراری بین مراقبان: آخرین نوبت $medFamilyLabelFa در ساعت $shownTime$whoPart ثبت شده؛ پایان حداقل فاصله زمانی ساعت $nextSafeLabelFa است؛ مجوز مصرف نیست."
         }
         else -> null
       }
@@ -589,10 +589,11 @@ object FeverDoseTimelineEngine {
       when {
         doses24h.size >= maxDoses24h ->
           "سقف ۲۴ ساعته (${PersianNormalizer.toPersianDigits(doses24h.size.toString())} از ${PersianNormalizer.toPersianDigits(maxDoses24h.toString())}) پر شده است؛ پیش از دوز جدید با پزشک مشورت کنید."
+        hasShortOverlap -> "فاصله کوتاه میان ثبت‌ها؛ پیش از نوبت دیگر هماهنگ کنید."
         remainingMin > 0 ->
-          "${formatDurationFa(remainingMin)} تا ساعت $nextSafeLabelFa باقی مانده است."
+          "${formatDurationFa(remainingMin)} تا پایان حداقل فاصله زمانی باقی مانده؛ مجوز مصرف نیست."
         else ->
-          "فاصله ایمن ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعته کامل شده (${PersianNormalizer.toPersianDigits(doses24h.size.toString())} از ${PersianNormalizer.toPersianDigits(maxDoses24h.toString())} نوبت)."
+          "حداقل فاصله زمانی سپری شده؛ ایمنی دوز بررسی نشده است."
       }
 
     return AntipyreticCooldownStatus(
