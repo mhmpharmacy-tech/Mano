@@ -2954,6 +2954,291 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "supplement-amino-growth-1",
+      "active": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آمینواسیدی رشد",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
+        "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://medlineplus.gov/ency/article/003021.htm",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:kasra-vitargin-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-amino-growth-2",
+      "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آمینواسیدی رشد",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
+        "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://medlineplus.gov/ency/article/003021.htm",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:abian-liquo-up-250"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-amino-growth-3",
+      "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آمینواسیدی رشد",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
+        "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://medlineplus.gov/ency/article/003021.htm",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitamediq-tallfactor-240"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-amino-growth-4",
+      "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آمینواسیدی رشد",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
+        "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://medlineplus.gov/ency/article/003021.htm",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:buddy-baby-arginine-multi-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-amino-growth-5",
+      "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آمینواسیدی رشد",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
+        "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://medlineplus.gov/ency/article/003021.htm",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:eurhovital-argi-plus-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-amino-growth-6",
+      "active": "ال آرژینین + ال لیزین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آمینواسیدی رشد",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
+        "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://medlineplus.gov/ency/article/003021.htm",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:smartymax-arginine-lysine-150"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-immune-nutrients-1",
+      "active": "فولات + روی + ویتامین C",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ویتامین و مینرال ترکیبی",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:shayegan-quatrekids-zinc-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-immune-nutrients-2",
+      "active": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ویتامین و مینرال ترکیبی",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:bsk-adzofer-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-immune-nutrients-3",
+      "active": "ویتامین A + ویتامین D + ویتامین C",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ویتامین و مینرال ترکیبی",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitane-kids-plus-drops-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-immune-nutrients-4",
+      "active": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ویتامین و مینرال ترکیبی",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitane-immusense-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-omega-extra-1",
+      "active": "EPA + DHA + ویتامین D و E",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "امگا ۳ همراه ویتامین",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "warnings": [
+        "مقدار EPA و DHA و ویتامین‌های همراه، آلرژن‌ها و دریافت تجمعی بررسی شود."
+      ],
+      "interactions": [
+        "مصرف ضدانعقادها و سایر مکمل‌ها بررسی شود."
+      ],
+      "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitabiotics-ultra-omega-d-250"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
