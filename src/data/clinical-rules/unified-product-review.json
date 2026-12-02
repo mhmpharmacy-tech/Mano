@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.35"
+    "family": "2026-12-02.36"
   },
   "groups": {
     "medicine": "دارو",
@@ -17254,6 +17254,40 @@
         "form": "غذای غله‌ای کودک",
         "strength": null,
         "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "id": "lactulose-kimazi-120",
+      "origin": "family",
+      "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "کیمیا کالای رازی (کیمازی)",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+      "note": "صفحه رسمی سازنده و نمای مستقل جعبه و بطری، نام Lactulose Syrup، 10 g/15 mL و 120 mL خوانا است. عکس نماینده گروه است؛ برچسب کامل، موجودی و مجوز بازنشر تأیید نشده‌اند.",
+      "drugGroup": "gastrointestinal",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "120 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
