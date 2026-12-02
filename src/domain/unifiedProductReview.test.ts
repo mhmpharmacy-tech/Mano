@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 459 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,459);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,362);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 472 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,472);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,375);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":397,"missing_pack":40,"missing_manufacturer":412,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":410,"missing_pack":40,"missing_manufacturer":424,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -205,4 +205,16 @@ test('probiotic candidates retain reported organisms, count units and uncertain 
  assert.equal(rows[1]?.reportedIdentity?.strength,null);
  assert.equal(rows[4]?.reportedIdentity?.strength,null);
  assert.ok(rows[5]?.reportedIdentity?.active?.includes('BB-12'));
+});
+
+test('mineral and omega-3 candidates preserve source serving basis and uncertainty',()=>{
+ const byId=(id:string)=>d.items.find(p=>p.key==='family:'+id);
+ const ids=['eurhovital-calcikid-200','alltone-albone-150','vitane-calcisure-200','vanda-bonizom-plus-150','kharazmi-calcicare-200','arian-calcipower-300','apovital-omega3-150','bioformula-megakid-200','dana-omega3-plus-kids-100','eurhovital-omega3-max-200','vitabiotics-ultra-omega-d-250','nova-liposomag-omega3-120','kasra-vitargin-200'];
+ assert.ok(ids.every(id=>{const p=byId(id);return p&&p.group==='supplement'&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved}));
+ assert.ok(byId('eurhovital-calcikid-200')?.reportedIdentity?.strength?.includes('250 mg'));
+ assert.equal(byId('alltone-albone-150')?.reportedIdentity?.strength,null);
+ assert.equal(byId('kharazmi-calcicare-200')?.reportedIdentity?.strength,null);
+ assert.ok(byId('apovital-omega3-150')?.reportedIdentity?.strength?.endsWith('/ 5 mL'));
+ assert.ok(byId('eurhovital-omega3-max-200')?.reportedIdentity?.strength?.endsWith('/ 10 mL'));
+ assert.ok(byId('nova-liposomag-omega3-120')?.reportedIdentity?.strength?.includes('نامشخص'));
 });
