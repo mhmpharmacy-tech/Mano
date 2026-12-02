@@ -77,3 +77,40 @@ test('visual candidate assets stay separate from approved photos and match catal
   }
   assert.deepEqual(actual.sort(),[...paths].sort());
 });
+
+
+test('family review photos match exact source product identities and never overlap legacy hashes', () => {
+  const dir = fileURLToPath(new URL('../data/catalog-review/', import.meta.url));
+  const catalog = JSON.parse(readFileSync(join(dir,'../clinical-rules/family-care-intake.json'),'utf8'));
+  const registry = JSON.parse(readFileSync(join(dir,'family-photo-candidates.json'),'utf8'));
+  const legacy = JSON.parse(readFileSync(join(dir,'photo-candidates.json'),'utf8'));
+  const approvals = JSON.parse(readFileSync(join(dir,'photo-approvals.json'),'utf8'));
+  assert.equal(registry.schemaVersion,1);
+  assert.equal(registry.status,'visual_review_only');
+  assert.ok(Array.isArray(registry.candidates));
+  const ids = new Set<string>(catalog.products.filter((p:{photoReference:unknown})=>p.photoReference!==null).map((p:{category:string;id:string})=>p.category+'/'+p.id));
+  const hashes = new Set<string>([...legacy.candidates,...approvals.approved].map((p:{sha256:string})=>p.sha256));
+  const paths = new Set<string>();
+  for (const entry of registry.candidates) {
+    assert.deepEqual(Object.keys(entry).sort(), ['category','id','sha256']);
+    const key = entry.category+'/'+entry.id;
+    assert.ok(ids.has(key));
+    assert.match(entry.sha256,/^[a-f0-9]{64}$/);
+    assert.ok(!hashes.has(entry.sha256) && !paths.has(key+'.webp'));
+    hashes.add(entry.sha256); paths.add(key+'.webp');
+    const buf = readFileSync(join(dir,'family-candidate-photos',key+'.webp'));
+    assert.ok(buf.length > 20 && buf.length <= 1024*1024);
+    assert.equal(buf.toString('ascii',0,4),'RIFF');
+    assert.equal(buf.toString('ascii',8,12),'WEBP');
+    assert.equal(createHash('sha256').update(buf).digest('hex'),entry.sha256);
+  }
+  const actual: string[] = [];
+  const photos = join(dir,'family-candidate-photos');
+  if (existsSync(photos)) for (const c of readdirSync(photos,{withFileTypes:true})) {
+    assert.ok(c.isDirectory());
+    for (const f of readdirSync(join(photos,c.name),{withFileTypes:true})) {
+      assert.ok(f.isFile()); actual.push(c.name+'/'+f.name);
+    }
+  }
+  assert.deepEqual(actual.sort(),[...paths].sort());
+});
