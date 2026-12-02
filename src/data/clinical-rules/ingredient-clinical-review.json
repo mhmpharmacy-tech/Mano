@@ -1125,6 +1125,62 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "simethicone-drops",
+      "active": "سایمتیکون",
+      "forms": [
+        "سوسپانسیون قطره خوراکی"
+      ],
+      "className": "ضدنفخ",
+      "scope": "تسکین علائم گاز؛ اثبات درمان کولیک نیست.",
+      "warnings": [
+        "در مصرف بیش از حد ارزیابی پزشکی لازم است."
+      ],
+      "interactions": [
+        "مرجع منتخب تداخل اختصاصی ذکر نکرده؛ بررسی مستقل لازم است."
+      ],
+      "administration": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b0fde90-35ae-498e-99cc-d120f1a87182",
+      "sourceSection": "Drug Facts",
+      "dose": null,
+      "productKeys": [
+        "family:simethicone-amin",
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:dicolic-gut-kharazmi",
+        "family:salinal-sehat"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "sodium-picosulfate-drops",
+      "active": "سدیم پیکوسولفات",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "ملین محرک",
+      "scope": "یبوست کودک با تجویز متخصص؛ مرجع آموزشی اطفال نه برچسب ایرانی.",
+      "warnings": [
+        "مصرف بیش از حد باعث کرامپ، اسهال و دهیدراتاسیون می‌شود."
+      ],
+      "interactions": [
+        "نیازمند بررسی مستقل."
+      ],
+      "administration": "شروع اثر معمولاً ۶ تا ۱۲ ساعت؛ غلظت و ابزار مدرج بسته بررسی شود.",
+      "source": "https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/",
+      "sourceSection": "Why important; onset; overdose",
+      "dose": null,
+      "productKeys": [
+        "family:picolaxin-behsa-15",
+        "family:picodrop-nona-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
