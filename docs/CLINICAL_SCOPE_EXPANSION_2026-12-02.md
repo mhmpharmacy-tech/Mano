@@ -53,3 +53,11 @@ Local Iranian SKU, package leaflet, lot-specific instructions, signed review, pr
 
 ## CL-05 checkpoint — cough evidence review
 11 selected substances across non-herbal medicines, herbal preparations and honey (food), shared review-only data with exact generic lookup, category filter, per-entry linked evidence and age-context warnings. FDA, NICE, EMA, CDC and example DailyMed label scope is explicit. No automated age eligibility, treatment ranking, dosing, Iranian brand mapping or interaction clearance. Exact local labels, combination ingredient reconciliation, clinician review, and patient-facing activation remain separate release gates.
+
+## CL-08/10 checkpoint — neonatal drops review
+Five review-only groups (D3, A+D, elemental iron, strain-specific probiotics, simethicone) with shared linked references. Removed universal 20 drops/mL from legacy fever calculator and its caregiver report, generic vitamin D drop count and generic probiotic drop counts in selected web/native guides; replaced broad iron prophylaxis claim with review context and removed advice to give water/food solely after medication to infants. Pharmacist-only theoretical arithmetic requires explicit exact product, device, source, volume and documented drops/mL; no rounding or dose authorization. Confirmation is self-reported, not verification. Exact Iran labels, remaining product-specific catalog surfaces, clinical sign-off and actual device calibration remain pending.
+- CDC / AAP — Vitamin D and breastfeeding: https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html
+- NIH ODS — Vitamin A and carotenoids: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/
+- NIH ODS — Iron: https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/
+- FDA — Preterm infant probiotic warning: https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast
+- DailyMed — example simethicone drops label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b0fde90-35ae-498e-99cc-d120f1a87182

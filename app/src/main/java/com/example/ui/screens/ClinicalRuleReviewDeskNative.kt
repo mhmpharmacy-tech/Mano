@@ -55,5 +55,6 @@ fun ClinicalRuleReviewDeskNative() {
   }
   G6pdReviewDeskNative()
   CoughReviewDeskNative()
+  NeonatalDropsReviewDeskNative()
 
 }

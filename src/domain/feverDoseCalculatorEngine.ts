@@ -369,10 +369,8 @@ export function calculateFeverDose(
 
   const rawUncappedTargetMg = safeWeight * formulation.targetMgPerKg;
   const ceilingApplied = rawUncappedTargetMg >= formulation.maxSingleDoseMg - 0.1;
-  const approxDropsCount =
-    formulation.key === 'ACETAMINOPHEN_DROPS_100'
-      ? Math.round(evalResult.recommendedMl * 20)
-      : null;
+  // No universal drops/mL factor: exact product and measuring device are not known here.
+  const approxDropsCount = null;
   const isIbuprofen = formulation.key === 'IBUPROFEN_SYRUP_100_5';
 
   return {
@@ -408,15 +406,12 @@ export function buildCaregiverReportText(
   const mlFa = formatPersianDecimal(result.recommendedMl);
   const kgFa = formatPersianDecimal(result.weightKg);
   const mgFa = toPersianDigits(Math.round(result.recommendedMg));
-  const dropsLine =
-    result.approxDropsCount !== null
-      ? `\n• معادل تقریبی با قطره‌چکان استاندارد: ${toPersianDigits(result.approxDropsCount)} قطره`
-      : '';
+  const dropsLine = result.formulation.key === 'ACETAMINOPHEN_DROPS_100' ? '\n• تبدیل به تعداد قطره بدون اطلاعات قطره‌چکان همین فرآورده انجام نمی‌شود.' : '';
   return [
     `گزارش دوز تب‌بر «${childName}» (وب‌اپ مانو کید)`,
     `• دارو: ${result.formulation.titleFa}`,
     `• وزن کودک: ${kgFa} کیلوگرم (${result.ageGroup.labelFa})`,
-    `• مقدار داده‌شده با سرنگ مدرج: ${mlFa} سی‌سی (${mgFa} میلی‌گرم)${dropsLine}`,
+    `• مقدار محاسبه‌شده (نه ثبت مصرف واقعی): ${mlFa} سی‌سی (${mgFa} میلی‌گرم)${dropsLine}`,
     `• ساعت مصرف این نوبت: ${givenAtTimeLabelFa}`,
     `• پایان حداقل فاصله زمانی: حدود ساعت ${nextSafeTimeLabelFa}؛ مجوز مصرف نیست`,
     `• منبع دوزینگ: ${result.clinicalSourceTagFa}`,

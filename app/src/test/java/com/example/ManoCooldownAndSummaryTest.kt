@@ -17,6 +17,7 @@ import com.example.domain.util.summarizeRecordedWeightMass
 import com.example.domain.util.ClinicalRuleReview
 import com.example.domain.util.G6pdReview
 import com.example.domain.util.CoughReview
+import com.example.domain.util.NeonatalDropsReview
 import com.example.domain.util.clinicalReviewWorksheet
 import com.example.domain.util.buildClinicalReviewWorksheetText
 import org.robolectric.RuntimeEnvironment
@@ -368,5 +369,15 @@ class ManoCooldownAndSummaryTest {
     listOf("","DM","codeine + other","ivy syrup","unknown").forEach{assertNull(CoughReview.find(data,it))}
     assertNull(CoughReview.load(raw.replace("REVIEW_ONLY","ACTIVE")))
     assertNull(CoughReview.load(raw.replace("NEEDS_CLINICAL_REVIEW","APPROVED")))
+  }
+  @Test
+  fun neonatalDropsRequireDocumentedDeviceFactor(){
+    val raw=RuntimeEnvironment.getApplication().assets.open("neonatal-drops-review.json").bufferedReader().use{it.readText()}
+    assertEquals(5,NeonatalDropsReview.load(raw)?.entries?.size)
+    assertNull(NeonatalDropsReview.load(raw.replace("REVIEW_ONLY","ACTIVE")))
+    assertEquals(11.5,NeonatalDropsReview.theoreticalCount("demo","device","label",true,"۰٫۵","۲۳") ?: -1.0,0.000001)
+    assertNull(NeonatalDropsReview.theoreticalCount("demo","device","label",false,"1","23"))
+    assertNull(NeonatalDropsReview.theoreticalCount("demo","","label",true,"1","23"))
+    assertNull(NeonatalDropsReview.theoreticalCount("demo","device","label",true,"1","0"))
   }
 }
