@@ -1,3 +1,4 @@
+import {UnifiedProductReviewDesk} from './UnifiedProductReviewDesk.tsx';
 import {FamilyCareProductIntake} from './FamilyCareIntake.tsx';
 import {IranProductEvidenceDesk} from './IranProductEvidenceDesk.tsx';
 import {useState} from 'react';
@@ -49,6 +50,7 @@ export function ClinicalRuleReviewDesk() {
     <SupplementCompareDesk />
     <AntibioticLabelDesk />
     <CounselingReviewDesk />
+    <UnifiedProductReviewDesk />
     <IranProductEvidenceDesk />
     <FamilyCareProductIntake />
   </section>;

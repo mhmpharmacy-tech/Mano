@@ -59,6 +59,7 @@ fun ClinicalRuleReviewDeskNative() {
   SupplementCompareDeskNative()
   AntibioticLabelDeskNative()
   CounselingReviewDeskNative()
+  UnifiedProductReviewDeskNative()
   IranProductEvidenceDeskNative()
   FamilyCareProductIntakeNative()
 

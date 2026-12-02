@@ -1,0 +1,31 @@
+import {useState,useMemo} from 'react';
+import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
+const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
+const missing='نامشخص — نیازمند تطبیق';
+function ProductEvidence({p}:{p:UnifiedProduct}){
+ return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
+ <h4 className="font-bold">{p.name}</h4>
+ <dl className="grid gap-1"><dt className="font-bold">شرکت گزارش‌شده</dt><dd>{p.company??missing}</dd><dt className="font-bold">بسته ساختاریافته</dt><dd>{p.pack??missing}</dd><dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">IRC / GTIN، سن، دوز، برچسب</dt><dd>{missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
+ {p.note&&<p>{p.note}</p>}{p.sources.map(s=><p key={s}><a className="underline break-all" href={s} target="_blank" rel="noreferrer">مرجع محصول</a></p>)}
+ {p.duplicateCandidates.length>0&&<p className="font-bold">نام/شناسه مشابه: {p.duplicateCandidates.join('، ')}؛ ادغام نشده</p>}
+ <p className="text-xs">موجودی نامعلوم · بدون تأیید بالینی · بدون مجوز عکس</p>
+ </div>;
+}
+export function UnifiedProductReviewDesk(){
+ const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[status,setStatus]=useState('all'),[photo,setPhoto]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState<string[]>([]),[detail,setDetail]=useState('');
+ const valid=useMemo(()=>validateUnifiedProductReview(),[]);
+ const results=useMemo(()=>searchUnifiedProducts(query,group,status,photo),[query,group,status,photo]);
+ const pair=useMemo(()=>compareUnifiedProducts(selected),[selected]);
+ const reset=()=>{setPage(0);setSelected([]);setDetail('');};
+ const current=results.slice(page*12,page*12+12);
+ return <details className="space-y-4 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]" data-testid="unified-product-review">
+ <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
+ {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
+ <p className="text-sm leading-6">{data.items.length.toLocaleString('fa-IR')} رکورد منبع، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>
+ <div className="grid gap-2 sm:grid-cols-2"><label className="text-xs">جست‌وجو<input className={field} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label><label className="text-xs">گروه<select className={field} value={group} onChange={e=>{setGroup(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(data.groups).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">شواهد<select className={field} value={status} onChange={e=>{setStatus(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(sourceStatusLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">مرجع عکس<select className={field} value={photo} onChange={e=>{setPhoto(e.target.value);reset();}}><option value="all">همه</option><option value="linked">مرجع ثبت‌شده</option><option value="missing">بدون مرجع ثبت‌شده</option></select></label></div>
+ <p role="status" className="text-xs">{results.length.toLocaleString('fa-IR')} نتیجه · تصاویر این نما تأیید انتشار ندارند</p>
+ <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={selected.length>=2&&!selected.includes(p.key)} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای مقایسه مستندات</label>{detail===p.key&&<ProductEvidence p={p}/>}</article>)}</div>
+ <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="min-h-[44px] rounded-lg border px-3" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
+ {selected.length===2&&(pair?<section className="space-y-3"><h4 className="font-bold">مقایسه هویت و مستندات — نه جایگزینی دارویی</h4><div className="grid gap-4 sm:grid-cols-2">{pair.map(p=><ProductEvidence key={p.key} p={p}/>)}</div></section>:<p role="status">برای مقایسه، دو رکورد از یک دسته و گروه دارویی انتخاب کنید.</p>)}</>}
+ </details>;
+}
