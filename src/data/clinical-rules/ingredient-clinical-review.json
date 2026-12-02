@@ -420,6 +420,40 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "oseltamivir-oral-capsule",
+      "active": "اسلتامیویر (به صورت فسفات)",
+      "forms": [
+        "کپسول خوراکی"
+      ],
+      "className": "مهارکننده نورآمینیداز ویروس آنفلوانزا",
+      "scope": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند.",
+      "warnings": [
+        "حساسیت شدید به دارو منع مصرف است.",
+        "واکنش پوستی شدید یا آنافیلاکسی نیازمند ارزیابی فوری است.",
+        "تغییر رفتار یا گیجی کودک مبتلا به آنفلوانزا نیازمند ارزیابی فوری است؛ نقش علّی دارو قطعی نیست.",
+        "اختلال کلیوی نیازمند بررسی دوز اختصاصی است."
+      ],
+      "interactions": [
+        "واکسن زنده داخل بینی آنفلوانزا؛ فاصله زمانی و ضرورت مصرف همزمان بررسی شود."
+      ],
+      "administration": "قدرت کپسول و توانایی بلع بررسی شود؛ آماده‌سازی مایع از کپسول تنها طبق دستور معتبر و با نظارت داروساز.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b015d73a-f3b6-4258-8972-6fc4a043aed8",
+      "sourceSection": "Sections 2, 4, 5, 7",
+      "dose": null,
+      "productKeys": [
+        "family:asflu-dorna-75",
+        "family:influvir-fakhr-75",
+        "family:tamiflu-roche-75",
+        "family:mahbaflu-75",
+        "family:tamiflu-rojin-30",
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
