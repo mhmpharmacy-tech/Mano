@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import com.example.domain.util.IranProductEvidence
 import com.example.domain.util.iranEvidenceStatus
+import com.example.domain.util.buildProductCounselingWorksheet
 import com.example.ui.components.SectionCard
 
 @Composable
@@ -21,7 +22,8 @@ private fun EvidenceSelection(label:String, options:Map<String,String>, value:St
 @Composable
 fun IranProductEvidenceDeskNative(){
  val context=LocalContext.current
- val d=remember(context){IranProductEvidence.read(runCatching{context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()}}.getOrNull())}
+ val raw=remember(context){runCatching{context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()}}.getOrNull()}
+ val d=remember(raw){IranProductEvidence.read(raw)}
  var expanded by remember{mutableStateOf(false)}
  var query by remember{mutableStateOf("")}
  var status by remember{mutableStateOf("RESEARCHED")}
@@ -42,9 +44,15 @@ fun IranProductEvidenceDeskNative(){
     else EvidenceSelection("انتخاب پرونده",mapOf("" to "انتخاب پرونده")+results.associate{it.id to it.nameFa},selected){selected=it}
     val p=results.find{it.id==selected}
     if(p!=null){
+     var showWorksheet by remember(p.id){mutableStateOf(false)}
      Text(p.nameFa,fontWeight=FontWeight.Bold)
      Text(iranEvidenceStatus[p.status].orEmpty(),fontWeight=FontWeight.Bold)
      SelectionContainer{Text(listOf("شناسه داخلی: ${p.id}","سازنده: ${p.manufacturer?:"نامعلوم"} • کد سازنده: ${p.manufacturerSku?:"نامعلوم"}","بسته گزارش‌شده: ${p.pack?:"نامعلوم"}","ترکیبات گزارش‌شده (ناقص): ${p.ingredients.joinToString("، ").ifBlank{"نامعلوم"}}","یادداشت: ${p.note}","IRC و GTIN تأیید نشده‌اند؛ موجودی نامعلوم.","تصویر: ${if(p.photoStatus=="front_match_candidate")"نامزد تطبیق نمای جلو؛ نه تأیید بسته" else "تطبیق نشده"}؛ فاقد مجوز انتشار.","منابع برای بررسی مستقل:",p.sources.joinToString("\n")).joinToString("\n"),style=MaterialTheme.typography.bodySmall)}
+     val worksheet=remember(raw,p.id){buildProductCounselingWorksheet(raw,p.id)}
+     if(worksheet!=null){
+      OutlinedButton(onClick={showWorksheet=!showWorksheet},modifier=Modifier.fillMaxWidth()){Text(if(showWorksheet)"بستن برگه" else "برگه مستندسازی همین فرآورده")}
+      if(showWorksheet)SelectionContainer{Text(worksheet,style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("product_counseling_worksheet"))}
+     }
     }
    }
   }

@@ -1,5 +1,6 @@
 package com.example
 import com.example.domain.util.IranProductEvidence
+import com.example.domain.util.buildProductCounselingWorksheet
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
@@ -16,5 +17,16 @@ class IranProductEvidenceTest{
   assertNull(IranProductEvidence.read(raw.replace("review_only","published")))
   assertNull(IranProductEvidence.read(raw.replace("not_cleared","cleared")))
   assertNull(IranProductEvidence.read(raw.replace("unknown","available")))
+ }
+ @Test fun worksheetsAreCategorySpecificAndNeverApprove(){
+  val raw=listOf(File("../src/data/clinical-rules/iran-product-evidence.json"),File("src/data/clinical-rules/iran-product-evidence.json")).first{it.isFile}.readText()
+  val d=requireNotNull(IranProductEvidence.read(raw))
+  d.products.forEach{p->
+   val w=requireNotNull(buildProductCounselingWorksheet(raw,p.id))
+   assertTrue(w.contains(p.id)&&w.contains(p.nameFa)&&w.contains("NEEDS_CLINICAL_REVIEW")&&w.contains("بازبین مستقل"))
+   assertTrue(w.contains(when(p.categoryId){"infant_formula"->"نسبت آماده‌سازی";"baby_care"->"محل مصرف";else->"واحد مصرف برچسب"}))
+  }
+  assertNull(buildProductCounselingWorksheet(raw,"missing"))
+  assertNull(buildProductCounselingWorksheet(raw.replace("review_only","published"),d.products.first().id))
  }
 }

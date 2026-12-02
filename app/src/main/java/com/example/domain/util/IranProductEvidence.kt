@@ -26,3 +26,24 @@ object IranProductEvidence {
   return d.products.filter{(status=="ALL"||(if(status=="RESEARCHED")it.status!="pending" else it.status==status))&&(q.isBlank()||normalized(it.nameFa).contains(q)||normalized(it.id).contains(q))}
  }
 }
+
+fun buildProductCounselingWorksheet(raw:String?,id:String):String? {
+ val d=IranProductEvidence.read(raw)?:return null
+ val p=d.products.find{it.id==id}?:return null
+ val category=when(p.categoryId){
+  "infant_formula"->listOf("نوع و ترکیب دقیق شیرخشک","نسبت آماده‌سازی و پیمانه دقیق سازنده","بهداشت، نگهداری و شرایط نیازمند بررسی پزشک")
+  "baby_care"->listOf("نوع کالا و محل مصرف","ترکیبات، حساسیت و تحریک","روش استفاده و معیار مراجعه")
+  else->listOf("مقدار ماده مؤثره در واحد مصرف برچسب","وسیله اندازه‌گیری و محدودیت سن","هم‌پوشانی با سایر مکمل‌ها و داروها")
+ }
+ val fields=listOf("نام دقیق، نوع فرآورده و شکل عرضه","شناسه IRC/GTIN و بسته واقعی","مرجع برچسب ایران، نسخه، تاریخ و بخش دقیق","ترکیبات و واحدهای برچسب","محدودیت سنی و کاربرد","احتیاط‌ها و معیار ارجاع","نگهداری قبل و بعد از بازکردن")+category+listOf("تطبیق عکس و مجوز مستقل انتشار","تعارض منابع و نتیجه بررسی","بازبین اول و تاریخ","بازبین مستقل و تاریخ","تاریخ بازبینی بعدی")
+ return (listOf(
+  "MANO • پیش‌نویس مستندسازی فرآورده؛ نه توصیه مصرف",
+  "نسخه رجیستر: ${d.revision} | شناسه: ${p.id}",
+  "نام ورودی: ${p.nameFa}","وضعیت: ${iranEvidenceStatus[p.status]}",
+  "سازنده گزارش‌شده: ${p.manufacturer?:"نامعلوم"}","بسته گزارش‌شده: ${p.pack?:"نامعلوم"}",
+  "ترکیبات اولیه (ناقص): ${p.ingredients.joinToString("، ").ifBlank{"نامعلوم"}}",
+  "یادداشت: ${p.note}","منابع اولیه (نه تأیید):"
+ )+p.sources.ifEmpty{listOf("نامعلوم")}+fields.map{"□ $it: …"}+listOf(
+ "NEEDS_CLINICAL_REVIEW — انتشار ممنوع","بدون اطلاعات بیمار؛ هیچ امضا یا تأیید رسمی ثبت نمی‌شود."
+ )).joinToString("\n")
+}
