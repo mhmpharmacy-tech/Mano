@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
 test('unified review preserves 245 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,245);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,148);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
-test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,12);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
+test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
 test('different antibiotics cannot be selected as a pair; strength variants retain their own label evidence', () => {
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":12,"missing_photo":199,"missing_pack":45,"missing_manufacturer":239,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":199,"missing_pack":35,"missing_manufacturer":239,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -67,4 +67,10 @@ test('ambiguous probiotic variant and cosmetic mass-volume conflicts remain expl
  for(const id of ['irox-sweet-sleep-shampoo','irox-baby-body-lotion','firooz-baby-moisturizing-cream']){
  const p=d.items.find(p=>p.key==='base:'+id);assert.ok(p);assert.equal(p.sourceStatus,'conflict');assert.equal(p.pack,null);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);
  }
+});
+
+test('unresolved drop identity, multiple iron strengths and sleep products stay unapproved',()=>{
+ const p=d.items.find(p=>p.key==='base:meyer-mim-drops');assert.ok(p);assert.equal(p.sourceStatus,'pending');assert.equal(p.sources.length,0);assert.equal(p.pack,null);
+ const f=d.items.find(p=>p.key==='base:intrapharm-fefol-kids');assert.ok(f);assert.match(f.note??'',/۷ و ۱۴/);assert.ok(f.ingredients.every(v=>!v.includes('mg')));
+ for(const row of d.items.filter(p=>p.origin==='base'&&p.sourceCategory==='sleep')){assert.equal(row.clinicalApproved,false);assert.equal(row.labelVerified,false);assert.equal(row.irc,null);}
 });
