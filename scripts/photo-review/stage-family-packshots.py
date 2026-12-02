@@ -27,11 +27,14 @@ def stage(folder):
     if output.exists() or json.loads(manifest.read_text())["candidates"]:
         raise ValueError("refusing to overwrite staged assets")
     legacy = json.loads((DEST / "photo-candidates.json").read_text())["candidates"]
-    hashes = {r["sha256"] for r in legacy}
+    approved = json.loads((DEST / "photo-approvals.json").read_text())["approved"]
+    hashes = {r["sha256"] for r in legacy + approved}
     records = []
     staged = []
+    rejected = []
     for row in report:
         if row["status"] != "candidate_unreviewed":
+            rejected.append(dict(id=row["id"], reason=row["status"]))
             continue
         pid = row["id"]
         p = products[pid]
@@ -48,6 +51,7 @@ def stage(folder):
         if digest != row["sha256"] or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
             raise ValueError("invalid candidate bytes")
         if len(data) > 1024 * 1024 or digest in hashes:
+            rejected.append(dict(id=pid, reason="oversize" if len(data) > 1024 * 1024 else "duplicate_image"))
             continue
         hashes.add(digest)
         records.append(dict(category=category, id=pid, sha256=digest))
@@ -56,7 +60,15 @@ def stage(folder):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     manifest.write_text(json.dumps(dict(schemaVersion=1, status="visual_review_only", candidates=records), indent=2)+"\n", encoding="utf-8")
+    summary = dict(registryRevision=registry["revision"], totalProducts=len(products),
+                   references=len(report), staged=len(records), rejected=len(rejected),
+                   missingReference=len(products)-len(report), approved=0,
+                   rejectedItems=rejected)
+    if summary["staged"] + summary["rejected"] != summary["references"]:
+        raise ValueError("staging totals do not reconcile")
+    (folder / "staging-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print("Staged family candidates:", len(records), "; approved: 0")
+    return summary
 
 
 if __name__ == "__main__":
