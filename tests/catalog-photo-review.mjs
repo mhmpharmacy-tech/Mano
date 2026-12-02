@@ -52,7 +52,7 @@ try {
       assert.equal(await row.getByText('در حال بازبینی', { exact: true }).count(), 1);
       const thumbnail = row.getByTestId('intake-photo-' + id);
       await thumbnail.click();
-      const dialog = page.locator('#mano-packshot-' + id);
+      const dialog = page.getByRole('dialog', { name: /تصویر پیشنهادی برای بازبینی/ });
       await dialog.waitFor();
       assert.equal(await dialog.getAttribute('role'), 'dialog');
       const image = dialog.locator('img');
@@ -113,6 +113,47 @@ try {
       await reloadedCatalog.getByTestId('intake-reset').click();
       assert.equal(await search.inputValue(), '');
       assert.equal(await items.count(), 20);
+      const familyRegistry = JSON.parse(await readFile('src/data/catalog-review/family-photo-candidates.json','utf8'));
+      const byRepresentative = new Map();
+      for (const [id, rep] of Object.entries(familyRegistry.representatives ?? {})) {
+        if (!byRepresentative.has(rep.id)) byRepresentative.set(rep.id, []);
+        byRepresentative.get(rep.id).push(id);
+      }
+      const shared = [...byRepresentative.entries()].find(([, ids]) => ids.length > 1);
+      if (familyRegistry.candidates.length > 0) {
+        assert.ok(shared, 'At least one actual shared medicine photo is needed to validate representative rendering');
+        const unified = page.getByTestId('unified-product-review');
+        await unified.locator('summary').click();
+        const search = unified.getByPlaceholder('نام، ترکیب، غلظت، شرکت');
+        const [representative, ids] = shared;
+        const other = ids.find(id => id !== representative);
+        const data = JSON.parse(await readFile('src/data/clinical-rules/unified-product-review.json','utf8'));
+        const paths = [];
+        for (const id of [representative, other]) {
+          const product = data.items.find(p => p.key === 'family:'+id);
+          assert.ok(product);
+          await search.fill(id);
+          await unified.getByRole('button', {name:product.name, exact:true}).click();
+          const detail = unified.getByTestId('unified-detail-family:'+id);
+          const thumbnail = detail.getByTestId('intake-photo-'+id);
+          await thumbnail.waitFor();
+          assert.equal(await detail.getByText('عکس نماینده',{exact:true}).count(),1);
+          const path = await thumbnail.locator('img').evaluate(async el => {
+            await el.decode();
+            return el.src;
+          });
+          assert.equal(new URL(path).origin,origin);
+          paths.push(path);
+          await thumbnail.click();
+          const modal = page.getByRole('dialog',{name:/تصویر نماینده برای بازبینی/});
+          await modal.waitFor();
+          assert.match(await modal.textContent(),/برند و حجم بسته ممکن است/);
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'hidden'});
+        }
+        assert.equal(paths[0],paths[1],'Identical drug group must use the same local image URL');
+        console.log(name + ': representative medicine photo alias and explicit brand warning passed');
+      }
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
   }
