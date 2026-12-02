@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 361 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,361);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,264);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 397 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,397);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,300);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":299,"missing_pack":36,"missing_manufacturer":335,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":335,"missing_pack":36,"missing_manufacturer":371,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -147,4 +147,13 @@ test('ophthalmic and otic forms remain separate and unknown packaging remains un
  assert.equal(compare(['family:ciplex-sina-5','family:ciplex-sina-10'])?.length,2);
  assert.equal(compare(['family:ketoftalmic-sina-5','family:ketozifen-behvazan-5'])?.length,2);
  const x=d.items.find(p=>p.key==='family:ciprosonate-sina-otic');assert.ok(x);assert.equal(x.reportedIdentity?.pack,null);assert.equal(x.clinicalApproved,false);assert.equal(x.irc,null);
+});
+
+test('dermatologic dosage forms, salts and strength variants remain distinct',()=>{
+ assert.equal(compare(['family:hydrocortisone-irandarou-cream-15','family:hydrocortisone-irandarou-oint-15']),null);
+ assert.equal(compare(['family:ketoconazole-daroupakhsh-cream-30','family:ketoconazole-daroupakhsh-lotion-20']),null);
+ assert.equal(compare(['family:clotrimazole-tehranchemie-cream-15','family:clotrimazole-betamethasone-caspian-15']),null);
+ assert.deepEqual(compare(['family:tacril-tehranchemie-003-30','family:tacril-tehranchemie-01-30'])?.map(p=>p.reportedIdentity?.strength),['0.03%','0.1%']);
+ assert.equal(compare(['family:hydrocortisone-irandarou-cream-15','family:hydrocortisone-toliddaru-cream-15'])?.length,2);
+ const rows=d.items.filter(p=>p.drugGroup==='dermatologic');assert.equal(rows.length,36);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
 });
