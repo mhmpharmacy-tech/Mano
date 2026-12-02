@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.23",
+  "revision": "2026-12-02.24",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -8250,6 +8250,121 @@
         "form": "پودر",
         "strength": null,
         "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "alfamino-400-recall-review",
+      "category": "special_formula",
+      "name": "آلفامینو ۴۰۰ گرم — سابقه فراخوان سری ساخت؛ بررسی شماره سری و اطلاعیه جاری الزامی",
+      "brand": "نستله",
+      "source": "https://www.tasnimnews.ir/fa/news/1404/11/01/3498124/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "فرمول آمینواسیدی؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": "Nestrade S.A",
+        "authorizationHolder": "Nestrade S.A"
+      }
+    },
+    {
+      "id": "bebelac-ha-400",
+      "category": "special_formula",
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "brand": "میلوپا",
+      "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "پروتئین وی هیدرولیزشده؛ درجه هیدرولیز نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "aptamil-ha1-400",
+      "category": "special_formula",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "brand": "نوتریشیا",
+      "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "ترکیب دقیق و درجه هیدرولیز نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "biomil-plus-junior-400",
+      "category": "food",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد",
+      "brand": "فاسکا",
+      "source": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "kidowit-junior-vitap-500",
+      "category": "food",
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم",
+      "brand": "ویتاپی",
+      "source": "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%DA%A9%DB%8C%D8%AF%D9%88%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%BE%DB%8C-500-%DA%AF%D8%B1%D9%85/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "پودر مکمل غذایی؛ جدول مواد مغذی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "500 گرم",
         "manufacturer": null,
         "authorizationHolder": null
       }
