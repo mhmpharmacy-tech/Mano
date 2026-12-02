@@ -154,7 +154,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
  Text(p.optString("name"),fontWeight=FontWeight.Bold)
- ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family")
+ ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
  Text("نام تجاری یا شرکت درج‌شده در منبع: "+value("company"))
  val identity = p.optJSONObject("reportedIdentity")
  Text("مقدار بسته در منبع: "+((identity?.opt("pack") as? String) ?: value("pack")))
