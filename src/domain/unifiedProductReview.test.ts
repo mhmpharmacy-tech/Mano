@@ -1,3 +1,4 @@
+import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
@@ -272,5 +273,20 @@ test('Sabular, Ramnoflor, BB Care and ArgiPlus have separately sourced packshot 
   assert.equal(p.photoApproved,false);
   assert.equal(p.clinicalApproved,false);
   assert.equal(p.labelVerified,false);
+ }
+});
+
+
+test('all 97 legacy packshot identities match the unified base catalog exactly',()=>{
+ const legacy=intakeCatalog.categories.flatMap(category=>category.products.map(p=>({id:p.id,name:p.nameFa,category:category.id})));
+ const rows=d.items.filter(p=>p.origin==='base');
+ assert.equal(legacy.length,97);
+ assert.equal(rows.length,97);
+ assert.equal(new Set(legacy.map(p=>p.category+'/'+p.id)).size,97);
+ for(const p of legacy){
+  const match=rows.filter(row=>row.id===p.id&&row.sourceCategory===p.category);
+  assert.equal(match.length,1);
+  assert.equal(match[0].name,p.name);
+  assert.equal(match[0].photoApproved,false);
  }
 });
