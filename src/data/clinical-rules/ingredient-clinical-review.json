@@ -1377,14 +1377,15 @@
       "scope": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن.",
       "warnings": [
         "در کودک خردسال خطر خفگی و محدودیت سنی بررسی شود.",
-        "مصرف همزمان مترونیدازول به دلیل خطر واکنش شدید پوستی اجتناب شود."
+        "مصرف همزمان مترونیدازول به دلیل خطر واکنش شدید پوستی اجتناب شود.",
+        "در انتروبیاز طبق CDC تکرار درمان پس از دو هفته برای کرم‌های تازه خارج‌شده از تخم ضروری است؛ در کودک زیر دو سال ارزیابی سود و زیان لازم است. رژیم سایر انگل‌ها متفاوت است."
       ],
       "interactions": [
         "مترونیدازول: اجتناب از مصرف همزمان؛ سایر تداخلات نیازمند بررسی."
       ],
       "administration": "توانایی جویدن و دستور برچسب بررسی شود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a682315.html",
-      "sourceSection": "Candidate reference; source verification pending",
+      "source": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only",
       "dose": null,
       "productKeys": [
         "family:mebendazole-mehr-100",
@@ -1405,14 +1406,15 @@
       "className": "ضدانگل بنزیمیدازولی",
       "scope": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است.",
       "warnings": [
-        "در دوره طولانی پایش CBC و کبد لازم است؛ بارداری در نوجوان بررسی شود."
+        "در دوره طولانی پایش CBC و کبد لازم است؛ بارداری در نوجوان بررسی شود.",
+        "رژیم انتروبیاز با رژیم عفونت بافتی یکسان نیست؛ CDC برای انتروبیاز مصرف ناشتا و تکرار پس از دو هفته را ذکر می‌کند. در کودک زیر دو سال سود و زیان بررسی شود؛ رژیم برنامه‌های جمعیتی به درمان فردی تعمیم داده نشود."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
       "administration": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است.",
-      "source": "https://medlineplus.gov/druginfo/meds/a610019.html",
-      "sourceSection": "Candidate reference; source verification pending",
+      "source": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only",
       "dose": null,
       "productKeys": [
         "family:albendazole-cipla-400",
@@ -1459,14 +1461,15 @@
       "className": "فلوروکینولون چشمی",
       "scope": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است.",
       "warnings": [
-        "حساسیت به کینولون ها؛ درد شدید یا کاهش دید ارجاع فوری."
+        "حساسیت به کینولون ها؛ درد شدید یا کاهش دید ارجاع فوری.",
+        "در برچسب آمریکایی پماد چشمی سیلوکسان، ایمنی و اثربخشی زیر دو سال ثابت نشده است. رژیم قطره و پماد و نیز زخم قرنیه و کونژکتیویت جداگانه‌اند؛ نوزاد با ترشح یا قرمزی چشم نیازمند ارزیابی فوری است."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "دستور قطره و پماد جداگانه بررسی شود؛ لنز در عفونت استفاده نشود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a605005.html",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09ca5374-2a16-4a95-91b3-70591d78254e",
+      "sourceSection": "Pediatric Use; Dosage and Administration; ointment only; solution label in batch 06",
       "dose": null,
       "productKeys": [
         "family:ciplex-sina-5",
@@ -1587,14 +1590,15 @@
       "className": "فلوروکینولون همراه کورتیکواستروئید",
       "scope": "اوتیت خارجی یا اوتیت میانی با لوله تهویه طبق مجوز فرآورده",
       "warnings": [
-        "حساسیت به کینولون و عفونت قارچی یا ویروسی بررسی شود."
+        "حساسیت به کینولون و عفونت قارچی یا ویروسی بررسی شود.",
+        "مرجع آمریکا برای سوسپانسیون گوشی 0.3%/0.1% از شش ماهگی در اوتیت خارجی یا اوتیت میانی حاد همراه لوله تهویه است. مسیر گوشی فقط؛ برای چشم یا هر درد گوش استفاده خودکار نشود."
       ],
       "interactions": [
         "بررسی مستقل تداخلات لازم است."
       ],
       "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a607010.html",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89fef4d2-7078-47f1-96bf-aca50b135a97",
+      "sourceSection": "Indications and Usage; Dosage and Administration",
       "dose": null,
       "productKeys": [
         "family:ciprosonate-sina-otic"
@@ -1614,14 +1618,15 @@
       "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
-        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+        "عفونت درمان نشده و مصرف طولانی بررسی شود.",
+        "NHS برای مصرف خودمراقبتی هیدروکورتیزون پوستی زیر ده سال مشورت حرفه‌ای و برای مصرف بیش از هفت روز دستور پزشک یا داروساز را لازم می‌داند. این محدودیت عمومی بریتانیا تأیید نمک استات یا برچسب ایران نیست."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://www.nhs.uk/conditions/topical-steroids/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.nhs.uk/medicines/hydrocortisone-for-skin/",
+      "sourceSection": "Who can and cannot use; How and when to use; general hydrocortisone guidance",
       "dose": null,
       "productKeys": [
         "family:hydrocortisone-irandarou-cream-15",
@@ -1810,14 +1815,15 @@
       "className": "آنتی بیوتیک موضعی",
       "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد.",
       "warnings": [
-        "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است."
+        "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است.",
+        "در برچسب پماد ۲٪ آمریکا شواهد اطفال از دو ماهگی برای زردزخم وجود دارد. پایه پلی‌اتیلن گلیکول در سطح آسیب‌دیده وسیع، به‌خصوص اختلال کلیوی متوسط یا شدید، خطر جذب دارد؛ پایه ایرانی باید تأیید شود. پماد پوستی برای داخل بینی نیست."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=mupirocin",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c9cd7fc-b72e-406e-b9aa-0f1bc035b832",
+      "sourceSection": "Sections 1, 2, 5.6–5.7, 8.4",
       "dose": null,
       "productKeys": [
         "family:afirocin-oint-15",
@@ -1969,14 +1975,15 @@
       "className": "ضدقارچ همراه استروئید",
       "scope": "مجوز و محدودیت سنی اختصاصی؛ توصیه خودکار برای کودک نشود.",
       "warnings": [
-        "خطر سرکوب محور HPA، آتروفی و پوشاندن عفونت؛ برای دایپر راش توصیه نشود."
+        "خطر سرکوب محور HPA، آتروفی و پوشاندن عفونت؛ برای دایپر راش توصیه نشود.",
+        "برچسب منتخب آمریکا برای ترکیب کلوتریمازول و بتامتازون دی‌پروپیونات از ۱۷ سالگی است؛ مصرف زیر ۱۷ سال و در درماتیت پوشک توصیه نمی‌شود. این محدودیت خارجی مستقل از مجوز ایران است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clotrimazole%20betamethasone",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e947a6be-90ae-40d8-b9dd-afa14a66bb9d",
+      "sourceSection": "Pediatric Use; Warnings; US combination cream",
       "dose": null,
       "productKeys": [
         "family:clotrimazole-betamethasone-caspian-15"

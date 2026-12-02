@@ -108,3 +108,15 @@ test('respiratory evidence retains route, indication and inhaler strength bounda
   assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
  }
 });
+
+
+test('antiparasitic and local therapy evidence stays indication and route specific',()=>{
+ for(const [key,warning] of [["family:mebendazole-mehr-100","در انتروبیاز طبق CDC تکرار درمان پس از دو هفته برای کرم‌های تازه خارج‌شده از تخم ضروری است؛ در کودک زیر دو سال ارزیابی سود و زیان لازم است. رژیم سایر انگل‌ها متفاوت است."],["family:albendazole-cipla-400","رژیم انتروبیاز با رژیم عفونت بافتی یکسان نیست؛ CDC برای انتروبیاز مصرف ناشتا و تکرار پس از دو هفته را ذکر می‌کند. در کودک زیر دو سال سود و زیان بررسی شود؛ رژیم برنامه‌های جمعیتی به درمان فردی تعمیم داده نشود."],["family:ciplex-sina-5","در برچسب آمریکایی پماد چشمی سیلوکسان، ایمنی و اثربخشی زیر دو سال ثابت نشده است. رژیم قطره و پماد و نیز زخم قرنیه و کونژکتیویت جداگانه‌اند؛ نوزاد با ترشح یا قرمزی چشم نیازمند ارزیابی فوری است."],["family:ciprosonate-sina-otic","مرجع آمریکا برای سوسپانسیون گوشی 0.3%/0.1% از شش ماهگی در اوتیت خارجی یا اوتیت میانی حاد همراه لوله تهویه است. مسیر گوشی فقط؛ برای چشم یا هر درد گوش استفاده خودکار نشود."],["family:hydrocortisone-irandarou-cream-15","NHS برای مصرف خودمراقبتی هیدروکورتیزون پوستی زیر ده سال مشورت حرفه‌ای و برای مصرف بیش از هفت روز دستور پزشک یا داروساز را لازم می‌داند. این محدودیت عمومی بریتانیا تأیید نمک استات یا برچسب ایران نیست."],["family:afirocin-oint-15","در برچسب پماد ۲٪ آمریکا شواهد اطفال از دو ماهگی برای زردزخم وجود دارد. پایه پلی‌اتیلن گلیکول در سطح آسیب‌دیده وسیع، به‌خصوص اختلال کلیوی متوسط یا شدید، خطر جذب دارد؛ پایه ایرانی باید تأیید شود. پماد پوستی برای داخل بینی نیست."],["family:clotrimazole-betamethasone-caspian-15","برچسب منتخب آمریکا برای ترکیب کلوتریمازول و بتامتازون دی‌پروپیونات از ۱۷ سالگی است؛ مصرف زیر ۱۷ سال و در درماتیت پوشک توصیه نمی‌شود. این محدودیت خارجی مستقل از مجوز ایران است."]]){
+  const p=data.items.find(p=>p.key===key);
+  if(!p)throw new Error(key);
+  const r=ingredientReviewFor(p);
+  if(!r)throw new Error(key);
+  assert.ok(r.warnings.includes(warning),key);
+  assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
+ }
+});
