@@ -7,14 +7,14 @@ const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
  const [lot,setLot]=useState('');
  const notice=recallNotices.find(n=>n.productKey===productKey);
- if(!notice)return null;
+ if(!notice&&productKey!=='family:alfamino-400-recall-review')return null;
  const result=checkHistoricalRecall(productKey,lot);
  return <section className="space-y-2 rounded-xl border border-[#D6B986] p-3" aria-label="بازبینی فراخوان تاریخی">
  <h4 className="font-bold">بررسی سری ساخت — فراخوان تاریخی</h4>
  <p className="text-xs">تاریخ اطلاعیه: ۱ بهمن ۱۴۰۴ · داده ایستا؛ بررسی ابلاغیه جاری و بسته واقعی الزامی است.</p>
  <label className="block text-xs">شماره LOT روی بسته<input dir="ltr" className={field} maxLength={64} value={lot} onChange={e=>setLot(e.target.value)} autoComplete="off" spellCheck={false}/></label>
  <p role="status" className="text-sm font-medium">{recallLabels[result]}</p>
- {notice.sources.map((s,i)=><p key={s}><a className="underline text-xs" href={s} target="_blank" rel="noopener noreferrer">بازنشر اطلاعیه {i+1}</a></p>)}
+ {notice?.sources.map((s,i)=><p key={s}><a className="underline text-xs" href={s} target="_blank" rel="noopener noreferrer">بازنشر اطلاعیه {i+1}</a></p>)}
  </section>;
 }
 function ProductEvidence({p}:{p:UnifiedProduct}){
