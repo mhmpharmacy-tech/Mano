@@ -318,6 +318,38 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "azithromycin-oral-suspension",
+      "active": "آزیترومایسین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "آنتی‌بیوتیک ماکرولید (آزالید)",
+      "scope": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است.",
+      "warnings": [
+        "سابقه حساسیت به ماکرولیدها یا اختلال کبدی ناشی از آزیترومایسین منع مصرف است.",
+        "خطر طولانی شدن QT و آریتمی؛ سابقه آریتمی و اختلال الکترولیت بررسی شود.",
+        "آسیب کبدی، واکنش حساسیتی شدید و اسهال مرتبط با C. difficile نیازمند ارزیابی هستند.",
+        "در نوزادان احتمال تنگی هیپرتروفیک پیلور گزارش شده است؛ استفراغ یا بی‌قراری هنگام تغذیه نیازمند ارزیابی پزشکی است."
+      ],
+      "interactions": [
+        "داروهای طولانی‌کننده QT؛ بررسی خطر آریتمی.",
+        "وارفارین؛ پایش زمان پروترومبین و INR.",
+        "نلفیناویر؛ پایش عوارض آزیترومایسین."
+      ],
+      "administration": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=3209b147-11ce-4eeb-8427-5f8e6fb2c83d&type=pdf",
+      "sourceSection": "Sections 1, 2.4, 4, 5, 7, 8",
+      "dose": null,
+      "productKeys": [
+        "family:zimexir-exir",
+        "family:azithromycin-toliddaru",
+        "family:azithromycin-farabi"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
