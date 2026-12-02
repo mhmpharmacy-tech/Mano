@@ -26,3 +26,15 @@ test('structured identity search supports reported manufacturer, strengths and P
  for(const p of search('','all','all','linked')) assert.notEqual(p.photoReference,null);
  for(const p of search('','all','all','missing')) assert.equal(p.photoReference,null);
 });
+
+test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
+ const counts={"missing_source":93,"missing_photo":199,"missing_pack":118,"missing_manufacturer":239,"medicine_identity":0,"duplicate":12};
+ for(const [gap,count] of Object.entries(counts)){
+  const rows=search('','all','all','all',gap);
+  assert.equal(rows.length,count,gap);
+  assert.ok(rows.every(p=>!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+ }
+ assert.equal(search('','all','all','linked','missing_photo').length,0);
+ assert.equal(search('','all','all','all','unknown-gap').length,0);
+ assert.ok(search('','all','all','all','duplicate').every(p=>p.duplicateCandidates.length>0));
+});
