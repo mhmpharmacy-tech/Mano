@@ -380,4 +380,27 @@ class ManoCooldownAndSummaryTest {
     assertNull(NeonatalDropsReview.theoreticalCount("demo","","label",true,"1","23"))
     assertNull(NeonatalDropsReview.theoreticalCount("demo","device","label",true,"1","0"))
   }
+
+  @Test
+  fun timelineSnapshotExcludesStaleAndFutureRecordsLikeWeb() {
+    val now = 1_764_250_000_000L
+    val day = 24L * 3600L * 1000L
+    fun t(id: String, ms: Long, temp: Float) = TimelineTempPoint(id, temp, "زیر بغل", "12:00", "مادر", timestampMs = ms)
+    fun d(id: String, ms: Long) = TimelineDosePoint(id=id, medicationSlug="acetaminophen", medicationNameFa="استامینوفن", dosageFormFa="شربت", volumeMlText="2 mL", timestampMs=ms)
+    val old = t("old",now-day-1,40f)
+    val future = t("future",now+60_001,41f)
+    val empty = FeverDoseTimelineEngine.buildSnapshot(localFeverLogs=listOf(old,future),localDoseLogs=listOf(d("old",now-day-1),d("future",now+60_001)),nowMs=now)
+    assertTrue(empty.tempPoints.isEmpty())
+    assertTrue(empty.dosePoints.isEmpty())
+    assertNull(empty.peakTemp24h)
+    assertNull(empty.latestTempCelsius)
+    assertFalse(empty.hasFeverAlert)
+    assertEquals(0,empty.doseCount24h)
+    val bounded = FeverDoseTimelineEngine.buildSnapshot(localFeverLogs=listOf(old,t("boundary",now-day,38f),t("recent",now,37f),future),localDoseLogs=listOf(d("old",now-day-1),d("boundary",now-day),d("recent",now),d("future",now+60_001)),nowMs=now)
+    assertEquals(listOf("boundary","recent"),bounded.tempPoints.map{it.id})
+    assertEquals(listOf("boundary","recent"),bounded.dosePoints.map{it.id})
+    assertEquals(38f,bounded.peakTemp24h ?: -1f,0.001f)
+    assertEquals(37f,bounded.latestTempCelsius ?: -1f,0.001f)
+    assertEquals(2,bounded.acetaminophenCount24h)
+  }
 }

@@ -576,6 +576,7 @@ object FeverDoseTimelineEngine {
     localFeverLogs: List<TimelineTempPoint> = emptyList(),
     cloudDoseLogs: List<MedicationDoseLogCloud> = emptyList(),
     localDoseLogs: List<TimelineDosePoint> = emptyList(),
+    nowMs: Long = System.currentTimeMillis(),
   ): FeverDoseTimelineSnapshot {
     val mergedTemps = (
       cloudFeverLogs.map { c ->
@@ -610,12 +611,13 @@ object FeverDoseTimelineEngine {
       } + localDoseLogs
       ).distinctBy { it.id }.sortedBy { it.timestampMs }
 
-    val now = System.currentTimeMillis()
-    val cutoff24h = now - 24L * 3600L * 1000L
-    val temps24 = mergedTemps.filter { it.timestampMs >= cutoff24h }
-    val doses24 = mergedDoses.filter { it.timestampMs >= cutoff24h }
-    val peak24 = temps24.maxOfOrNull { it.tempCelsius } ?: mergedTemps.maxOfOrNull { it.tempCelsius }
-    val latest = mergedTemps.lastOrNull()?.tempCelsius
+    // Same bounded window as web; persisted logs remain untouched.
+    val cutoff24h = nowMs - 24L * 3600L * 1000L
+    val window = cutoff24h..(nowMs + 60_000L)
+    val temps24 = mergedTemps.filter { it.timestampMs in window }
+    val doses24 = mergedDoses.filter { it.timestampMs in window }
+    val peak24 = temps24.maxOfOrNull { it.tempCelsius }
+    val latest = temps24.lastOrNull()?.tempCelsius
     val acetCount = doses24.count {
       val n = PersianNormalizer.normalize("${it.medicationSlug} ${it.medicationNameFa}")
       n.contains("acetaminophen") || n.contains("استامینوفن")
@@ -626,8 +628,8 @@ object FeverDoseTimelineEngine {
     }
 
     return FeverDoseTimelineSnapshot(
-      tempPoints = mergedTemps,
-      dosePoints = mergedDoses,
+      tempPoints = temps24,
+      dosePoints = doses24,
       peakTemp24h = peak24,
       latestTempCelsius = latest,
       doseCount24h = doses24.size,

@@ -86,3 +86,6 @@ Separate pilot SQL schema (not installed by the production care schema) stores i
 
 ## CL-12 — live review-readiness gate, 2026-12-02
 Repaired malformed SQL introduced by the prior string replacement. Added an explicitly non-authorizing, session-scoped readiness query in the disposable schema. It recomputes content integrity, checks unknown sections, rejects conflicting decisions, consults live author/reviewer eligibility in the original pharmacy, checks review expiry and requires two separate reviewer accounts. Rejection, expiry and deactivation are covered by synthetic tests. No outcome grants publication or care-card transfer. A distinct release policy, independent person-level identity verification, clinical validation, retention/backup controls and authenticated UI/API integration are still required. Existing production card paths are unchanged.
+
+## Final QA checkpoint — 2026-12-02
+Android timeline snapshot had included unbounded future records in counts, and stale temperature fallback in 24-hour peak/latest values. Align the in-memory clinical snapshot with the existing web window (24 hours, existing 60-second clock tolerance), without changing persisted history or clinical thresholds. Added deterministic boundary tests. No release authorization; physical-device and human clinical review remain pending.
