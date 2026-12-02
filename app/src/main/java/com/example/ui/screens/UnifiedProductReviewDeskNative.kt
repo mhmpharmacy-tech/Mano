@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.SectionCard
+import com.example.ui.components.ApprovedPackagePhoto
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -153,6 +154,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
  Text(p.optString("name"),fontWeight=FontWeight.Bold)
+ if(p.optString("origin")=="base")ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"))
  Text("نام تجاری یا شرکت درج‌شده در منبع: "+value("company"))
  val identity = p.optJSONObject("reportedIdentity")
  Text("مقدار بسته در منبع: "+((identity?.opt("pack") as? String) ?: value("pack")))
