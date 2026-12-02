@@ -77,7 +77,7 @@ import org.json.JSONObject
      val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
       NativeEvidenceComparison(pair, states)
-     } else Text("دو فرآورده از یک دسته انتخاب کنید. برای دارو، مادهٔ مؤثره نیز باید یکسان باشد.")
+     } else Text("مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.")
     }
     rows.drop(page*12).take(12).forEach{p->
      val key=p.getString("key")
@@ -98,6 +98,7 @@ import org.json.JSONObject
 }
 private fun comparableEvidence(first: JSONObject, second: JSONObject): Boolean {
  if (listOf("group","sourceCategory","drugGroup").any { first.opt(it) != second.opt(it) }) return false
+ if (first.optString("group") in setOf("formula", "special_formula", "special_nutrition")) return false
  if (first.optString("group") != "medicine") return true
  val active = first.optJSONObject("reportedIdentity")?.opt("active") as? String
  if (active.isNullOrBlank() || active != second.optJSONObject("reportedIdentity")?.opt("active")) return false
