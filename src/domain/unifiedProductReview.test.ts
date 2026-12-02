@@ -259,7 +259,8 @@ test('official packshot evidence is linked separately without granting photo app
 test('three retailer packshot links pending recheck remain evidence only',()=>{
  for(const id of ['meyer-kidicare-200','supplex-multivitamin-mineral-300','coral-calcium-d-citrate-180']){
   const p=d.items.find(p=>p.key==='family:'+id);
-  assert.ok(p?.photoReference?.startsWith('https://www.davacenter.com/product/'));
+  if (!p) throw new Error('Missing product: '+id);
+  assert.ok(p.photoReference?.startsWith('https://www.davacenter.com/product/'));
   assert.equal(p.photoApproved,false);
   assert.equal(p.clinicalApproved,false);
   assert.equal(p.labelVerified,false);
@@ -270,7 +271,8 @@ test('three retailer packshot links pending recheck remain evidence only',()=>{
 test('Sabular, Ramnoflor, BB Care and ArgiPlus have separately sourced packshot evidence',()=>{
  for(const id of ['farabiotic-sabular-sachet-10','farabiotic-ramnoflor-drops-5','zist-bbcare-15','eurhovital-argi-plus-200']){
   const p=d.items.find(p=>p.key==='family:'+id);
-  assert.ok(p?.photoReference?.startsWith('https://sabads.com/product/'));
+  if (!p) throw new Error('Missing product: '+id);
+  assert.ok(p.photoReference?.startsWith('https://sabads.com/product/'));
   assert.equal(p.photoApproved,false);
   assert.equal(p.clinicalApproved,false);
   assert.equal(p.labelVerified,false);
