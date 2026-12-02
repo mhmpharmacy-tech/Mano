@@ -167,7 +167,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  Text("تاریخ اطلاعیه: ۱ بهمن ۱۴۰۴ · داده ایستا؛ ابلاغیه جاری و بسته واقعی را بررسی کنید.",style=MaterialTheme.typography.bodySmall)
  OutlinedTextField(value=lot,onValueChange={lot=it.take(64)},label={Text("شماره LOT روی بسته")},singleLine=true,modifier=Modifier.fillMaxWidth(),textStyle=LocalTextStyle.current.copy(textDirection=androidx.compose.ui.text.style.TextDirection.Ltr))
  Text(recallResultLabel(checkHistoricalRecall(registry,productKey,lot)),style=MaterialTheme.typography.bodyMedium)
- val notices=registry?.optJSONArray("notices")
+ val notices=registry?.takeIf{validateRecallRegistry(it)}?.optJSONArray("notices")
  val notice=notices?.let{a->(0 until a.length()).mapNotNull{a.optJSONObject(it)}.firstOrNull{it.optString("productKey")==productKey}}
  val sources=notice?.optJSONArray("sources")
  if(sources!=null)SelectionContainer{Column{for(i in 0 until sources.length())Text(sources.optString(i),style=MaterialTheme.typography.bodySmall)}}
