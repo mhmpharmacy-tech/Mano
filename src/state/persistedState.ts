@@ -136,7 +136,7 @@ const persistedShape = shape({
     birthDateEpochMs: optional(nullable('number')),
   }),
   feverLogs: list(shape({ id: 'string', tempCelsius: 'number', timestampMs: 'number', timeLabelFa: 'string', siteFa: 'string', caregiverFa: 'string', noteFa: 'string', recordedAtMs: optional('number'), isSyncedCloud: optional('boolean') })),
-  doseLogs: list(shape({ id: 'string', medicationSlug: 'string', medicationNameFa: 'string', dosageFormFa: 'string', volumeMlText: 'string', timestampMs: 'number', givenAtLabelFa: 'string', noteFa: 'string', recordedAtMs: optional('number'), isSyncedCloud: optional('boolean') })),
+  doseLogs: list(shape({ id: 'string', medicationSlug: 'string', medicationNameFa: 'string', dosageFormFa: 'string', volumeMlText: 'string', reportedLiquidLabel: optional(nullable(shape({ ingredient: 'string', strengthMg: 'number', perMl: 'number', provenance: 'string' }))), timestampMs: 'number', givenAtLabelFa: 'string', noteFa: 'string', recordedAtMs: optional('number'), isSyncedCloud: optional('boolean') })),
   growthMeasurements: list(shape({ id: 'string', metricId: 'string', sex: 'string', ageMonths: 'number', measuredValue: 'number', zScore: 'number', percentile: 'number', bandLabelFa: 'string', recordedAtLabelFa: 'string' })),
   checkedMilestones: stringList, vaccineBirthDateEpochMs: nullable('number'),
   vaccineRecords: { record: shape({ vaccineId: 'string', updatedAtMs: 'number', administeredDateEpochMs: optional(nullable('number')), customDueDateEpochMs: optional(nullable('number')), isDeferred: optional('boolean'), facilityNameFa: optional('string'), lotNumber: optional('string'), noteFa: optional('string') }) },

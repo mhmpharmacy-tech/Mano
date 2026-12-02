@@ -1,4 +1,6 @@
 import { parseClinicalDecimal } from './clinicalNumberInput.ts';
+import { toAsciiDigits } from './persianNormalizer.ts';
+import type { RecordedLiquidLabel } from './models.ts';
 
 export const TIMELINE_TEMPERATURE_SITES = [
   'زیر بغل (دیجیتال)', 'پیشانی (غیرتماسی)', 'گوشی (تیمپانیک)', 'مقعدی (نوزاد)', 'روش اندازه‌گیری نامشخص',
@@ -47,4 +49,19 @@ export function validateTimelineDose(input: {
       !TIMELINE_DOSE_UNITS.some((unit) => unit === input.unit) || administeredAtMs === null ||
       (input.unit === 'قطره' && !Number.isInteger(amount))) return null;
   return { amount, administeredAtMs, amountText: `${amount} ${input.unit}` };
+}
+
+// Strict label transcription, not a clinical strength whitelist or approval.
+export function parseReportedLiquidLabel(input: { medication: string; strengthMg: string; perMl: string; confirmed: boolean }): RecordedLiquidLabel | null {
+  if (!input.confirmed || (input.medication !== 'acetaminophen' && input.medication !== 'ibuprofen')) return null;
+  const positive = (raw: string) => {
+    const value = toAsciiDigits(raw).replace(/٫/g,'.').trim();
+    if (!/^\d+(?:\.\d+)?$/.test(value)) return null;
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 && n <= Number.MAX_SAFE_INTEGER ? n : null;
+  };
+  const strengthMg = positive(input.strengthMg);
+  const perMl = positive(input.perMl);
+  if (strengthMg === null || perMl === null || !Number.isFinite(strengthMg / perMl)) return null;
+  return { ingredient: input.medication, strengthMg, perMl, provenance: 'caregiver-reported' };
 }

@@ -12,6 +12,7 @@ import {
   TIMELINE_TEMPERATURE_SITES,
   formatTimelineDateTimeInput,
   validateTimelineDose,
+  parseReportedLiquidLabel,
   validateTimelineTemperature,
 } from '../domain/timelineEntryInput.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
@@ -50,6 +51,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const [doseForm, setDoseForm] = useState('');
   const [doseMl, setDoseMl] = useState('');
   const [doseUnit, setDoseUnit] = useState('');
+  const [labelMg, setLabelMg] = useState('');
+  const [labelMl, setLabelMl] = useState('');
+  const [labelConfirmed, setLabelConfirmed] = useState(false);
+  const clearLabelEvidence = () => { setLabelMg(''); setLabelMl(''); setLabelConfirmed(false); };
   const [doseTime, setDoseTime] = useState('');
   const [doseCaregiver, setDoseCaregiver] = useState('');
   const [doseNote, setDoseNote] = useState('');
@@ -69,6 +74,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const openDoseForm = () => {
     setEntryNowMs(Date.now());
     setDoseMedSlug(''); setDoseForm(''); setDoseMl(''); setDoseUnit(''); setDoseTime(''); setDoseCaregiver(''); setDoseNote('');
+    clearLabelEvidence();
     setDoseError(null);
     setDoseModalOpen(true);
   };
@@ -105,6 +111,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       administeredAtMs: validated.administeredAtMs,
       medicationNameFa: doseMedSlug === 'acetaminophen' ? 'استامینوفن کودکان' : 'ایبوپروفن کودکان',
       dosageFormFa: doseForm.trim(),
+      reportedLiquidLabel: doseUnit === 'mL' ? parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed }) : null,
       volumeMlText: validated.amountText,
       caregiverFa: doseCaregiver.trim(),
       noteFa: doseNote,
@@ -479,7 +486,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 aria-pressed={doseMedSlug === 'acetaminophen'}
                 onClick={() => {
                   setDoseMedSlug('acetaminophen');
-                  setDoseForm('');
+                  setDoseForm(''); clearLabelEvidence();
                 }}
                 className={`min-h-[46px] rounded-[14px] border text-xs font-bold transition-colors ${
                   doseMedSlug === 'acetaminophen'
@@ -495,7 +502,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 aria-pressed={doseMedSlug === 'ibuprofen'}
                 onClick={() => {
                   setDoseMedSlug('ibuprofen');
-                  setDoseForm('');
+                  setDoseForm(''); clearLabelEvidence();
                 }}
                 className={`min-h-[46px] rounded-[14px] border text-xs font-bold transition-colors ${
                   doseMedSlug === 'ibuprofen'
@@ -514,7 +521,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 data-testid="timeline-dose-form-input"
                 type="text"
                 value={doseForm}
-                onChange={(e) => setDoseForm(e.target.value)}
+                onChange={(e) => { setDoseForm(e.target.value); setLabelConfirmed(false); }}
                 placeholder="عیناً مطابق برچسب داروی مصرف‌شده"
                 className={fieldClass}
               />
@@ -542,13 +549,33 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 id="timeline-dose-unit-select"
                 data-testid="timeline-dose-unit-select"
                 value={doseUnit}
-                onChange={(e) => setDoseUnit(e.target.value)}
+                onChange={(e) => { setDoseUnit(e.target.value); clearLabelEvidence(); }}
                 className={fieldClass}
               >
                 <option value="" disabled>واحد واقعی را انتخاب کنید</option>
                 {TIMELINE_DOSE_UNITS.map((unit) => <option key={unit} value={unit}>{unit}</option>)}
               </select>
             </div>
+
+            {doseUnit === 'mL' && doseMedSlug !== '' ? (
+              <fieldset className="space-y-2 border-t border-[#E5E0D5] pt-3 dark:border-[#264148]">
+                <legend className="font-bold text-xs">غلظت ثبت‌شده روی برچسب (اختیاری)</legend>
+                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">اگر مطمئن نیستید، این قسمت را خالی بگذارید. ثبت مصرف حفظ می‌شود اما مقدار میلی‌گرم نامعلوم خواهد بود. برای محاسبه، شکل دارو را دقیقاً «قطره»، «شربت» یا «سوسپانسیون» وارد کنید؛ در صورت نوشتن غلظت در متن، باید با اعداد زیر یکسان باشد.</p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <label className="text-xs font-bold">مقدار ماده مؤثره (mg)
+                    <input data-testid="timeline-label-mg" inputMode="decimal" value={labelMg} onChange={e => { setLabelMg(e.target.value); setLabelConfirmed(false); }} className={fieldClass} />
+                  </label>
+                  <label className="text-xs font-bold">در حجم درج‌شده (mL)
+                    <input data-testid="timeline-label-ml" inputMode="decimal" value={labelMl} onChange={e => { setLabelMl(e.target.value); setLabelConfirmed(false); }} className={fieldClass} />
+                  </label>
+                </div>
+                <label className="flex items-start gap-2 text-xs leading-6">
+                  <input type="checkbox" data-testid="timeline-label-confirm" checked={labelConfirmed} onChange={e => setLabelConfirmed(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
+                  <span>برچسب همین فرآورده را خوانده‌ام؛ فقط ماده مؤثره انتخاب‌شده را دارد و اعداد بالا عیناً از برچسب وارد شده‌اند. این تأیید خانواده است، نه تأیید داروساز.</span>
+                </label>
+                {labelConfirmed && !parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed }) ? <p role="status" className="text-xs font-bold text-[#B84231] dark:text-[#F49586]">اطلاعات غلظت ناقص یا نامعتبر است؛ مقدار قابل محاسبه نیست.</p> : null}
+              </fieldset>
+            ) : null}
 
             <div>
               <label htmlFor="timeline-dose-time-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">زمان واقعی مصرف دارو</label>

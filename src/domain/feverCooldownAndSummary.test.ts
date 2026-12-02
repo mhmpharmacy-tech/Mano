@@ -148,3 +148,13 @@ test('recorded mass converts only explicit single-ingredient mg or mL with unamb
   assert.deepEqual(summarizeRecordedMass([],'acetaminophen'),{knownMg:null,knownCount:0,unknownCount:0});
   assert.deepEqual(summarizeRecordedMass([{...d,dosageFormFa:'نامشخص'}],'acetaminophen'),{knownMg:null,knownCount:0,unknownCount:1});
 });
+
+test('new liquid records require explicit reported label and reject contradictory strength or ingredient', () => {
+  const d = { id:'d', medicationSlug:'acetaminophen', medicationNameFa:'استامینوفن کودکان', dosageFormFa:'شربت', volumeMlText:'۲٫۵ mL', timestampMs:1, givenAtLabelFa:'12:00', noteFa:'', reportedLiquidLabel:{ ingredient:'acetaminophen' as const, strengthMg:120, perMl:5, provenance:'caregiver-reported' as const } };
+  assert.equal(recordedSingleIngredientMassMg(d,'acetaminophen'),60);
+  assert.equal(recordedSingleIngredientMassMg({...d,reportedLiquidLabel:null},'acetaminophen'),null);
+  assert.equal(recordedSingleIngredientMassMg({...d,dosageFormFa:'شربت ۱۶۰mg/5mL'},'acetaminophen'),null);
+  assert.equal(recordedSingleIngredientMassMg({...d,dosageFormFa:'ترکیبی 120mg/5mL'},'acetaminophen'),null);
+  assert.equal(recordedSingleIngredientMassMg({...d,reportedLiquidLabel:{...d.reportedLiquidLabel,ingredient:'ibuprofen'}},'acetaminophen'),null);
+  assert.equal(recordedSingleIngredientMassMg({...d,reportedLiquidLabel:{...d.reportedLiquidLabel,perMl:0}},'acetaminophen'),null);
+});

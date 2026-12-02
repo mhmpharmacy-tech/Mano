@@ -19,3 +19,6 @@ Record for each item:
 6. Generative AI output cannot inherit approval solely because its prompt references reviewed material.
 
 Use redacted references where personal reviewer registration details are private. Do not publish a government license number or identification record without explicit approval.
+
+## 2026-12-02 — reported liquid-label evidence (engineering only)
+New web dose records may carry an explicit caregiver-reported ingredient and two concentration numbers. A null evidence field means unknown; missing means legacy. Neither proves product identity, complete 24h exposure, or a safe next dose. Backup validation preserves the distinction. Android existing free-text records remain provisional; native structured entry, reconciliation and approved mg/kg rules are still release gates. No new clinical thresholds or item-level approvals are introduced.

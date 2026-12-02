@@ -34,6 +34,18 @@ export function recordedSingleIngredientMassMg(dose: TimelineDosePoint, family: 
   if (!amount) return null;
   const value = Number(amount[1]);
   if (!Number.isFinite(value) || value <= 0) return null;
+  // New records without explicit label evidence are intentionally unknown; legacy records retain provisional arithmetic.
+  if (dose.reportedLiquidLabel === null) return null;
+  if (dose.reportedLiquidLabel !== undefined) {
+    const label = dose.reportedLiquidLabel;
+    if (label.provenance !== 'caregiver-reported' || label.ingredient !== family || !Number.isFinite(label.strengthMg) || !Number.isFinite(label.perMl) || label.strengthMg <= 0 || label.perMl <= 0 || label.strengthMg > Number.MAX_SAFE_INTEGER || label.perMl > Number.MAX_SAFE_INTEGER || amount[2] !== 'ml') return null;
+    const raw = normalizeRecordedMassText(dose.dosageFormFa);
+    // A second explicit strength must agree; free-text combinations or unparseable names stay unknown.
+    const explicit = /^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$/.exec(raw);
+    if (!/^(قطره|شربت|سوسپانسیون)$/.test(raw) && (!explicit || Number(explicit[1]) !== label.strengthMg || Number(explicit[2] ?? '1') !== label.perMl)) return null;
+    const mg = value * label.strengthMg / label.perMl;
+    return Number.isFinite(mg) && mg > 0 ? mg : null;
+  }
   if (amount[2] === 'mg') return value;
   const strength = /^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$/.exec(normalizeRecordedMassText(dose.dosageFormFa));
   if (!strength) return null;

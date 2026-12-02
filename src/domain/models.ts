@@ -233,7 +233,17 @@ export interface TimelineTempPoint {
   isSyncedCloud?: boolean;
 }
 
+// Explicit caregiver-reported label information; never pharmacist approval.
+export interface RecordedLiquidLabel {
+  ingredient: 'acetaminophen' | 'ibuprofen';
+  strengthMg: number;
+  perMl: number;
+  provenance: 'caregiver-reported';
+}
+
 export interface TimelineDosePoint {
+  // undefined = legacy record; null = new record without sufficient label evidence.
+  reportedLiquidLabel?: RecordedLiquidLabel | null;
   id: string;
   medicationSlug: string;
   medicationNameFa: string;

@@ -71,6 +71,7 @@ interface ManoContextValue {
     medicationNameFa: string;
     dosageFormFa: string;
     volumeMlText: string;
+      reportedLiquidLabel?: TimelineDosePoint['reportedLiquidLabel'];
     caregiverFa?: string;
     noteFa: string;
     administeredAtMs?: number;
@@ -327,6 +328,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       medicationNameFa: string;
       dosageFormFa: string;
       volumeMlText: string;
+      reportedLiquidLabel?: TimelineDosePoint['reportedLiquidLabel'];
       caregiverFa?: string;
       noteFa: string;
       administeredAtMs?: number;
@@ -345,6 +347,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
         medicationNameFa: input.medicationNameFa,
         dosageFormFa: input.dosageFormFa,
         volumeMlText: input.volumeMlText,
+        ...(input.reportedLiquidLabel !== undefined ? { reportedLiquidLabel: input.reportedLiquidLabel } : {}),
         timestampMs: administeredAtMs,
         recordedAtMs: now,
         givenAtLabelFa: currentTimeFa(administeredAtMs),

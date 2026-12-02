@@ -4,6 +4,7 @@ import {
   formatTimelineDateTimeInput,
   parseTimelineEventTime,
   validateTimelineDose,
+  parseReportedLiquidLabel,
   validateTimelineTemperature,
 } from './timelineEntryInput.ts';
 
@@ -48,4 +49,10 @@ test('dose documentation cannot fabricate missing medication, strength, amount, 
   });
   assert.equal(validateTimelineDose({ ...actualDose, amount: '0.5', unit: 'عدد' }, now)?.amountText, '0.5 عدد');
   assert.equal(validateTimelineDose({ ...actualDose, amount: '0.5', unit: 'قطره' }, now), null);
+});
+
+test('label transcription requires an explicit confirmation and strict positive numbers', () => {
+  const base = {medication:'acetaminophen',strengthMg:'۱۲۰',perMl:'۵',confirmed:true};
+  assert.deepEqual(parseReportedLiquidLabel(base),{ingredient:'acetaminophen',strengthMg:120,perMl:5,provenance:'caregiver-reported'});
+  for (const edit of [{confirmed:false},{strengthMg:'1 20'},{strengthMg:'-1'},{perMl:'0'},{perMl:''},{medication:'unknown'},{perMl:'Infinity'}]) assert.equal(parseReportedLiquidLabel({...base,...edit}),null);
 });

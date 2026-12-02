@@ -292,3 +292,13 @@ describe('encrypted local backup', () => {
     await assert.rejects(openEncryptedLocalBackup(file, `${persian} `), errorCode('BACKUP_DECRYPT_FAILED'));
   });
 });
+
+it('preserves reported liquid evidence and explicit unknown across encrypted backup restore', async () => {
+  const input = snapshot();
+  const original = input.doseLogs[0];
+  input.doseLogs = [{...original, reportedLiquidLabel:null}, {...original,id:'dose_label', medicationSlug:'acetaminophen', medicationNameFa:'استامینوفن', dosageFormFa:'شربت', volumeMlText:'2.5 mL', reportedLiquidLabel:{ingredient:'acetaminophen',strengthMg:120,perMl:5,provenance:'caregiver-reported'}}];
+  const restored = prepareLocalBackupForRestore(input,NOW);
+  assert.deepEqual(restored.doseLogs.map(d=>d.reportedLiquidLabel),input.doseLogs.map(d=>d.reportedLiquidLabel));
+  const invalid = {...input,doseLogs:[{...input.doseLogs[1],reportedLiquidLabel:{...input.doseLogs[1].reportedLiquidLabel!,perMl:0}}]};
+  assert.throws(()=>validateLocalBackupSnapshot(invalid,NOW),errorCode('BACKUP_INVALID_DATA'));
+});
