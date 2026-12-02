@@ -13,6 +13,7 @@ import com.example.domain.util.parseActualDoseTimeMs
 import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.recordedLiquidLabelFromCloud
 import com.example.domain.util.summarizeRecordedMass
+import com.example.domain.util.summarizeRecordedWeightMass
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
@@ -298,5 +299,18 @@ class ManoCooldownAndSummaryTest {
     assertNull(parseActualDoseTimeMs("2099-01-01 08:30"))
     assertTrue(isRecordedDoseAmountValid("۲٫۵ mL"))
     assertFalse(isRecordedDoseAmountValid("2.5 قطره"))
+  }
+  @Test
+  fun weightedRecordedMassNeverUsesCurrentProfileOrMixesWeights() {
+    val label = parseReportedLiquidLabel("acetaminophen", "120", "5", true, "10")
+    assertEquals(label, recordedLiquidLabelFromCloud(label.toCloudMap()))
+    val d = TimelineDosePoint(id="d", medicationSlug="acetaminophen", medicationNameFa="استامینوفن", dosageFormFa="شربت", volumeMlText="2.5 mL", reportedLiquidLabel=label)
+    assertEquals(6.0, summarizeRecordedWeightMass(listOf(d),"acetaminophen").totalMgPerKg ?: -1.0, 0.000001)
+    assertEquals(12.0, summarizeRecordedWeightMass(listOf(d,d.copy(id="e")),"acetaminophen").totalMgPerKg ?: -1.0, 0.000001)
+    for (weight in listOf(null, 0.0, 2.9, 40.1, Double.NaN, Double.POSITIVE_INFINITY, 11.0)) {
+      assertNull(summarizeRecordedWeightMass(listOf(d,d.copy(id="e",reportedLiquidLabel=label.copy(weightAtDoseKg=weight))),"acetaminophen").totalMgPerKg)
+    }
+    assertNull(summarizeRecordedWeightMass(listOf(d,d.copy(id="e",volumeMlText="10 قطره")),"acetaminophen").totalMgPerKg)
+    assertNull(summarizeRecordedWeightMass(emptyList(),"acetaminophen").totalMgPerKg)
   }
 }

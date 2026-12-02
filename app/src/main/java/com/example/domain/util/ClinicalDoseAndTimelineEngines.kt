@@ -356,14 +356,15 @@ data class RecordedLiquidLabel(
   val ingredient: String? = null,
   val strengthMg: Double? = null,
   val perMl: Double? = null,
+  val weightAtDoseKg: Double? = null,
 ) {
   fun toCloudMap(): Map<String, Any> =
     if (provenance == "caregiver-reported" && ingredient != null && strengthMg != null && perMl != null)
-      mapOf("provenance" to provenance, "ingredient" to ingredient, "strengthMg" to strengthMg, "perMl" to perMl)
+      mapOf("provenance" to provenance, "ingredient" to ingredient, "strengthMg" to strengthMg, "perMl" to perMl) + (weightAtDoseKg?.takeIf { it.isFinite() && it in 3.0..40.0 }?.let { mapOf("weightAtDoseKg" to it) } ?: emptyMap())
     else mapOf("provenance" to "unknown")
 }
 
-fun parseReportedLiquidLabel(medication: String, strength: String, volume: String, confirmed: Boolean): RecordedLiquidLabel {
+fun parseReportedLiquidLabel(medication: String, strength: String, volume: String, confirmed: Boolean, weightAtDose: String = ""): RecordedLiquidLabel {
   if (!confirmed || medication !in setOf("acetaminophen", "ibuprofen")) return RecordedLiquidLabel()
   fun positive(raw: String): Double? {
     val text = recordedMassText(raw)
@@ -373,7 +374,7 @@ fun parseReportedLiquidLabel(medication: String, strength: String, volume: Strin
   val mg = positive(strength) ?: return RecordedLiquidLabel()
   val ml = positive(volume) ?: return RecordedLiquidLabel()
   if (!(mg / ml).isFinite()) return RecordedLiquidLabel()
-  return RecordedLiquidLabel("caregiver-reported", medication, mg, ml)
+  return RecordedLiquidLabel("caregiver-reported", medication, mg, ml, positive(weightAtDose)?.takeIf { it in 3.0..40.0 })
 }
 
 fun recordedLiquidLabelFromCloud(raw: Map<String, Any>?): RecordedLiquidLabel? {
@@ -382,10 +383,10 @@ fun recordedLiquidLabelFromCloud(raw: Map<String, Any>?): RecordedLiquidLabel? {
   val ingredient = raw["ingredient"] as? String ?: return RecordedLiquidLabel()
   val mg = (raw["strengthMg"] as? Number)?.toDouble() ?: return RecordedLiquidLabel()
   val ml = (raw["perMl"] as? Number)?.toDouble() ?: return RecordedLiquidLabel()
-  if (raw.keys != setOf("provenance", "ingredient", "strengthMg", "perMl") ||
+  if (!raw.keys.containsAll(setOf("provenance", "ingredient", "strengthMg", "perMl")) || !setOf("provenance", "ingredient", "strengthMg", "perMl", "weightAtDoseKg").containsAll(raw.keys) ||
       ingredient !in setOf("acetaminophen", "ibuprofen") || !mg.isFinite() || !ml.isFinite() ||
       mg <= 0 || ml <= 0 || mg > 9007199254740991.0 || ml > 9007199254740991.0 || !(mg / ml).isFinite()) return RecordedLiquidLabel()
-  return RecordedLiquidLabel("caregiver-reported", ingredient, mg, ml)
+  return RecordedLiquidLabel("caregiver-reported", ingredient, mg, ml, (raw["weightAtDoseKg"] as? Number)?.toDouble()?.takeIf { it.isFinite() && it in 3.0..40.0 })
 }
 
 // Actual local administration date and time, not an inferred or clamped clock time.
@@ -477,7 +478,36 @@ fun formatRecordedMassFa(summary: RecordedMassSummary): String {
   return "$amount؛ ${summary.unknownCount} ثبت با مقدار نامعلوم؛ اطلاعات گزارش‌شده و ناقص، نه تأیید دوز یا کل مصرف واقعی."
 }
 
+// Descriptive arithmetic, never an assessment of a safe dose or complete exposure.
+data class RecordedWeightDose(val id: String, val timeLabelFa: String, val mgPerKg: Double, val weightKg: Double)
+data class RecordedWeightMassSummary(val perDose: List<RecordedWeightDose>, val unavailableCount: Int, val totalMgPerKg: Double?)
+fun summarizeRecordedWeightMass(doses: List<TimelineDosePoint>, family: String): RecordedWeightMassSummary {
+  val perDose = mutableListOf<RecordedWeightDose>()
+  var totalMg = 0.0
+  doses.forEach { dose ->
+    val label = dose.reportedLiquidLabel
+    val kg = label?.weightAtDoseKg
+    val mg = recordedSingleIngredientMassMg(dose, family)
+    if (label?.provenance == "caregiver-reported" && kg != null && kg.isFinite() && kg in 3.0..40.0 && mg != null) {
+      val ratio = mg / kg
+      if (ratio.isFinite() && ratio > 0) {
+        perDose.add(RecordedWeightDose(dose.id, dose.givenAtLabelFa, ratio, kg))
+        totalMg += mg
+      }
+    }
+  }
+  val common = perDose.firstOrNull()?.weightKg
+  val total = if (common != null && perDose.size == doses.size && perDose.all { it.weightKg == common }) (totalMg / common).takeIf { it.isFinite() && it > 0 } else null
+  return RecordedWeightMassSummary(perDose, doses.size - perDose.size, total)
+}
+fun formatRecordedWeightMassFa(s: RecordedWeightMassSummary): String {
+  val perDose = s.perDose.takeLast(4).joinToString("؛ ") { "${it.timeLabelFa}: حدود " + String.format(Locale.ROOT, "%.6g", it.mgPerKg) + " mg/kg" }
+  val total = s.totalMgPerKg?.let { "مجموع همین ثبت‌ها: حدود " + String.format(Locale.ROOT, "%.6g", it) + " mg/kg" } ?: "مجموع mg/kg نامعلوم (اطلاعات ناقص یا وزن‌ها متفاوت)"
+  return (if (perDose.isNotEmpty()) "$perDose؛ " else "") + "$total؛ ${s.unavailableCount} ثبت بدون محاسبه وزنی. محاسبه بر اساس وزن گزارش‌شده هر نوبت؛ نه کل مصرف واقعی یا تأیید ایمنی."
+}
+
 data class AntipyreticCooldownStatus(
+  val recordedWeightMass: RecordedWeightMassSummary = RecordedWeightMassSummary(emptyList(), 0, null),
   val recordedMass: RecordedMassSummary = RecordedMassSummary(null, 0, 0),
   val medFamilyLabelFa: String,
   val medicationKey: String,
@@ -670,6 +700,7 @@ object FeverDoseTimelineEngine {
         minIntervalHours = minIntervalHours,
         maxDoses24h = maxDoses24h,
         recordedMass = summarizeRecordedMass(doses24h, medicationKey),
+      recordedWeightMass = summarizeRecordedWeightMass(doses24h, medicationKey),
         dosesLast24h = 0,
         minutesRemaining = 0,
         nextSafeDoseTimeLabelFa = null,
@@ -718,6 +749,7 @@ object FeverDoseTimelineEngine {
       minIntervalHours = minIntervalHours,
       maxDoses24h = maxDoses24h,
       recordedMass = summarizeRecordedMass(doses24h, medicationKey),
+      recordedWeightMass = summarizeRecordedWeightMass(doses24h, medicationKey),
       dosesLast24h = doses24h.size,
       minutesRemaining = remainingMin,
       nextSafeDoseTimeLabelFa = nextSafeLabelFa,

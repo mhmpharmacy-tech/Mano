@@ -58,11 +58,12 @@ service cloud.firestore {
       return label is map &&
         ((label.keys().hasOnly(['provenance']) && label.provenance == 'unknown') ||
          (label.keys().hasAll(['provenance','ingredient','strengthMg','perMl']) &&
-          label.keys().hasOnly(['provenance','ingredient','strengthMg','perMl']) &&
+          label.keys().hasOnly(['provenance','ingredient','strengthMg','perMl','weightAtDoseKg']) &&
           label.provenance == 'caregiver-reported' &&
           label.ingredient in ['acetaminophen','ibuprofen'] &&
           label.strengthMg is number && label.strengthMg > 0 && label.strengthMg <= 9007199254740991 &&
-          label.perMl is number && label.perMl > 0 && label.perMl <= 9007199254740991));
+          label.perMl is number && label.perMl > 0 && label.perMl <= 9007199254740991 &&
+          (!('weightAtDoseKg' in label) || (label.weightAtDoseKg is number && label.weightAtDoseKg >= 3 && label.weightAtDoseKg <= 40))));
     }
 
     function isValidDoseLog(data) {

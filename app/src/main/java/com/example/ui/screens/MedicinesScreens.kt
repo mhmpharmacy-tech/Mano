@@ -248,7 +248,8 @@ fun MedicinesScreen(
   var reportedMg by remember { mutableStateOf("") }
   var reportedMl by remember { mutableStateOf("") }
   var labelConfirmed by remember { mutableStateOf(false) }
-  fun clearLabel() { reportedMg = ""; reportedMl = ""; labelConfirmed = false }
+  var weightAtDose by remember { mutableStateOf("") }
+  fun clearLabel() { reportedMg = ""; reportedMl = ""; labelConfirmed = false; weightAtDose = "" }
   var logNoteInput by remember { mutableStateOf("") }
   var logFormError by remember { mutableStateOf<String?>(null) }
 
@@ -691,7 +692,7 @@ fun MedicinesScreen(
                 )
                 OutlinedTextField(
                   value = timeLabelInput,
-                  onValueChange = { timeLabelInput = it },
+                  onValueChange = { timeLabelInput = it; weightAtDose = "" },
                   label = { Text("تاریخ و ساعت واقعی") },
                   placeholder = { Text("2026-12-02 08:30") },
                   singleLine = true,
@@ -709,6 +710,8 @@ fun MedicinesScreen(
                   Checkbox(checked = labelConfirmed, onCheckedChange = { labelConfirmed = it }, modifier = Modifier.testTag("native_label_confirm"))
                   Text("برچسب را خوانده‌ام؛ فقط ماده مؤثره انتخاب‌شده را دارد. این تأیید خانواده است، نه تأیید داروساز.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                 }
+                OutlinedTextField(value = weightAtDose, onValueChange = { weightAtDose = it }, label = { Text("وزن اندازه‌گیری‌شده همین نوبت (kg، اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("native_weight_at_dose"))
+                Text("وزن فعلی پرونده جایگزین وزن زمان مصرف نمی‌شود. محدوده محاسباتی: ۳ تا ۴۰ کیلوگرم؛ وزن خارج از محدوده برای محاسبه وزنی استفاده نمی‌شود.", style = MaterialTheme.typography.bodySmall)
                 if (labelConfirmed && parseReportedLiquidLabel(ingredient, reportedMg, reportedMl, true).provenance != "caregiver-reported") Text("غلظت ناقص یا نامعتبر؛ مقدار نامعلوم است.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
               }
 
@@ -812,7 +815,7 @@ fun MedicinesScreen(
                   } else if (parseActualDoseTimeMs(timeLabelInput) == null) {
                     logFormError = "تاریخ و ساعت واقعی غیرآینده را به شکل YYYY-MM-DD HH:mm وارد کنید."
                   } else {
-                    val label = if (vol.trim().endsWith("ml", ignoreCase = true)) parseReportedLiquidLabel(ingredient, reportedMg, reportedMl, labelConfirmed) else RecordedLiquidLabel()
+                    val label = if (vol.trim().endsWith("ml", ignoreCase = true)) parseReportedLiquidLabel(ingredient, reportedMg, reportedMl, labelConfirmed, weightAtDose) else RecordedLiquidLabel()
                     val medName = when (ingredient) {
                       "acetaminophen" -> "استامینوفن کودکان"
                       "ibuprofen" -> "ایبوپروفن کودکان"

@@ -61,6 +61,7 @@ import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.formatRecordedMassFa
+import com.example.domain.util.formatRecordedWeightMassFa
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
@@ -391,6 +392,7 @@ fun FeverDoseTimelineCard(
             )
             if (st.dosesLast24h > 0) {
               Text(formatRecordedMassFa(st.recordedMass), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              Text(formatRecordedWeightMassFa(st.recordedWeightMass), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (st.nextSafeDoseTimeLabelFa != null) {
               Text(
