@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.33"
+    "family": "2026-12-02.34"
   },
   "groups": {
     "medicine": "دارو",
@@ -15128,8 +15128,8 @@
         "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/",
-      "note": "نام BB Care، قطره خوراکی و 15 mL روی جعبه خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است. بازبینی مستقیم فایل در 2026-12-02 موفق نبود؛ این مرجع نیازمند دریافت و تطبیق مجدد است.",
+      "photoReference": "https://sabads.com/product/zist-takhmir-bbcare-drop-15ml/",
+      "note": "نام BB Care و 15 mL Oral Drops روی جعبه مشاهده شد؛ جایگزین مرجع قبلی نیازمند بازبینی. تصویر صفحه محصول در 2026-12-02 مشاهده شد؛ فایل محلی، برچسب کامل و مجوز بازنشر تأیید نشده‌اند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15946,8 +15946,8 @@
         "https://ebneyamin.ir/Store/eurhovital-argi-plus-syrup-200-ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://sabads.com/product/eurho-vital-argi-plus/",
+      "note": "نام EuRho Vital ArgiPlus و حجم 200 mL روی بسته مشاهده شد؛ فقط مرجع هویت و عکس است، بدون تأیید ادعاهای رشد یا دوز. تصویر صفحه محصول در 2026-12-02 مشاهده شد؛ فایل محلی، برچسب کامل و مجوز بازنشر تأیید نشده‌اند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
