@@ -33,13 +33,48 @@ class CoverageTest(unittest.TestCase):
         result = module.build_coverage(registry, report)
         self.assertEqual(result["counts"], dict(total_products=6, source_links=5,
             missing_reference=1, not_acquired=1, candidate_unreviewed=1,
-            duplicate_needs_identity_review=3, approved_images=0))
+            duplicate_needs_identity_review=3, shared_reference_not_downloaded=0, approved_images=0))
         self.assertEqual(len(result["items"]), 6)
         self.assertTrue(all(r["photoApproval"] is None for r in result["items"]))
         with self.assertRaises(ValueError):
             module.build_coverage(registry, report[:-1])
         with self.assertRaises(ValueError):
             module.build_coverage(registry, report + [report[0]])
+
+
+    def test_group_queue_prefers_screened_then_manufacturer_and_falls_back(self):
+        def product(pid, strength="120 mg/5mL", form="suspension", category="medicine", source_type="retailer"):
+            return dict(id=pid, name=pid, category=category, source="https://example.invalid/"+pid,
+                        reportedIdentity=dict(active="acetaminophen", form=form, strength=strength),
+                        photoReference=dict(page="https://example.invalid/"+pid,
+                                            image="https://example.invalid/"+pid+".webp", type=source_type))
+        a=product("a", source_type="manufacturer")
+        b=product("b")
+        c=product("c")
+        d=product("d", strength="250 mg/5mL")
+        e=product("e", form="solution")
+        f=product("f", category="supplement")
+        g=product("g", category="supplement")
+        h=product("h"); h["photoReference"]=None
+        registry=dict(revision="synthetic",products=[a,b,c,d,e,f,g,h])
+        queue=module.build_photo_queue(registry,{"b":b["photoReference"]["image"]})
+        self.assertEqual(len(queue),5)
+        self.assertEqual(queue[0]["candidates"],["b","a","c"])
+        self.assertEqual(queue[0]["members"],["a","b","c","h"])
+        self.assertEqual(queue[1]["members"],["d"])
+        self.assertEqual(queue[2]["members"],["e"])
+        calls=[]
+        def fake_download(p,out):
+            calls.append(p["id"])
+            return dict(id=p["id"], status="not_acquired" if p["id"]=="b" else "candidate_unreviewed")
+        report=module.acquire_group([b,a,c],None,downloader=fake_download)
+        self.assertEqual(calls,["b","a"])
+        self.assertEqual(report[2]["status"],"shared_reference_not_downloaded")
+        self.assertEqual(report[2]["representative"],"a")
+        coverage=module.build_coverage(dict(revision="synthetic",products=[a,b,c,h]),report)
+        self.assertEqual(coverage["counts"]["shared_reference_not_downloaded"],1)
+        self.assertEqual(coverage["counts"]["missing_reference"],1)
+        self.assertEqual(coverage["counts"]["approved_images"],0)
 
 
 if __name__ == "__main__":
