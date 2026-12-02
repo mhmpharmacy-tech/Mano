@@ -1979,6 +1979,33 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "ivy-dry-extract-syrup",
+      "active": "عصاره خشک برگ عشقه",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "خلط آور گیاهی",
+      "scope": "مرجع پیشنهادی EMA برای Hedera helix؛ گونه، نوع عصاره و نسبت استخراج محصولات ایرانی هنوز تایید نشده و کاربرد مرجع قابل تعمیم خودکار نیست.",
+      "warnings": [
+        "در مرجع EMA مصرف زیر دو سال منع شده است؛ این حد سنی مجوز مصرف محصول ایرانی نیست.",
+        "احتمال تهوع، استفراغ، اسهال و حساسیت؛ تنگی نفس یا تب نیازمند ارزیابی است."
+      ],
+      "interactions": [
+        "فهرست تداخلات اختصاصی نیازمند بررسی برچسب و منبع است."
+      ],
+      "administration": "تا تطبیق گونه گیاه، عصاره، غلظت و برچسب هیچ دوزی ارائه نشود.",
+      "source": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:behestan-prospan-cherry-100",
+        "family:sina-icough-kids-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
