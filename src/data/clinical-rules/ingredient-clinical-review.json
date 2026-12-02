@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "mode": "ingredient_reference_review_only",
+  "reviewDate": "2026-12-02",
+  "profiles": [
+    {
+      "id": "acetaminophen-oral",
+      "active": "استامینوفن",
+      "forms": [
+        "سوسپانسیون خوراکی",
+        "محلول خوراکی"
+      ],
+      "className": "مسکن و تب‌بر غیر NSAID",
+      "scope": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است.",
+      "warnings": [
+        "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن.",
+        "بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند.",
+        "در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است."
+      ],
+      "interactions": [
+        "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری.",
+        "وارفارین؛ نیازمند بررسی داروساز."
+      ],
+      "administration": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است.",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:tylofen-exir",
+        "family:minophen-minoo",
+        "family:volotil-kharazmi",
+        "family:acetaminophen-shafa",
+        "family:acetaminophen-soha",
+        "family:acetaminophen-emad",
+        "family:acetaminophen-kharazmi-susp",
+        "family:sasfen-pharmachemi",
+        "family:novafen-children-alhavi",
+        "family:acetaminophen-hakim"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ibuprofen-oral",
+      "active": "ایبوپروفن",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "className": "NSAID؛ مسکن و تب‌بر",
+      "scope": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است.",
+      "warnings": [
+        "کم‌آبی، استفراغ یا اسهال با از دست رفتن مایعات و بیماری کلیوی نیازمند ارزیابی پیش از مصرف هستند.",
+        "خطر خونریزی گوارشی؛ مدفوع سیاه یا استفراغ خونی نیازمند ارزیابی فوری است.",
+        "سابقه حساسیت به NSAID یا واکنش به داروهای تب‌بر بررسی شود."
+      ],
+      "interactions": [
+        "NSAID دیگر، ضدانعقاد، کورتیکواستروئید و دیورتیک؛ بررسی خطر و شرایط مصرف لازم است."
+      ],
+      "administration": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
+      "sourceSection": "Drug Facts: Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:adwikid-alhavi",
+        "family:ibukim-hakim",
+        "family:ibuprofen-kharazmi",
+        "family:ibuprofen-daroupakhsh"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ondansetron-oral",
+      "active": "اندانسترون",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "className": "آنتاگونیست گیرنده 5-HT3؛ ضدتهوع",
+      "scope": "اندیکاسیون وابسته به وضعیت بالینی است؛ تعمیم به هر نوع استفراغ کودک مجاز نیست.",
+      "warnings": [
+        "در سندرم مادرزادی QT طولانی از مصرف اجتناب شود؛ اختلال الکترولیت، آریتمی و نارسایی قلبی نیازمند بررسی هستند.",
+        "خطر سندرم سروتونین، به‌ویژه همراه داروهای سروتونرژیک."
+      ],
+      "interactions": [
+        "مصرف هم‌زمان آپومورفین منع مصرف دارد.",
+        "داروهای طولانی‌کننده QT و داروهای سروتونرژیک نیازمند بررسی هستند."
+      ],
+      "administration": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
+      "sourceSection": "Contraindications; Warnings and Precautions; Drug Interactions",
+      "dose": null,
+      "productKeys": [
+        "family:ondansetron-exir",
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}
