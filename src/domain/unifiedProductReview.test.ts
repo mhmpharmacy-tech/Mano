@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 397 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,397);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,300);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 414 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,414);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,317);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":335,"missing_pack":36,"missing_manufacturer":371,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":352,"missing_pack":37,"missing_manufacturer":372,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -156,4 +156,14 @@ test('dermatologic dosage forms, salts and strength variants remain distinct',()
  assert.deepEqual(compare(['family:tacril-tehranchemie-003-30','family:tacril-tehranchemie-01-30'])?.map(p=>p.reportedIdentity?.strength),['0.03%','0.1%']);
  assert.equal(compare(['family:hydrocortisone-irandarou-cream-15','family:hydrocortisone-toliddaru-cream-15'])?.length,2);
  const rows=d.items.filter(p=>p.drugGroup==='dermatologic');assert.equal(rows.length,36);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+});
+
+test('antiviral and antiparasitic review preserves form, strength, manufacturer and packaging evidence',()=>{
+ assert.equal(compare(['family:cloviraz-razan-120','family:zoviramin-amin-120']),null);
+ assert.equal(compare(['family:mahbaflu-30','family:oseltamivir-mahhakim-60']),null);
+ assert.deepEqual(compare(['family:mahbaflu-30','family:mahbaflu-75'])?.map(p=>p.reportedIdentity?.strength),['30 mg','75 mg']);
+ assert.equal(compare(['family:mebendazole-mehr-100','family:alenda-sina-400']),null);
+ const c=d.items.find(p=>p.key==='family:cloviraz-razan-120');assert.ok(c);assert.equal(c.reportedIdentity?.manufacturer,'داروسازی روژین');assert.equal(c.reportedIdentity?.authorizationHolder,'رازان فارمد ایرانیان');
+ const m=d.items.find(p=>p.key==='family:mebendazole-modava-100');assert.ok(m);assert.equal(m.reportedIdentity?.pack,null);
+ assert.ok(d.items.filter(p=>['antiviral','antiparasitic'].includes(p.drugGroup??'')).every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
 });
