@@ -631,6 +631,61 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "fluticasone-propionate-mdi",
+      "active": "فلوتیکازون پروپیونات",
+      "className": "کورتیکواستروئید استنشاقی ICS",
+      "scope": "کنترل آسم؛ نه حمله حاد. مرجع منتخب از ۴ سالگی؛ قابل تعمیم مستقیم به قدرت‌های ایرانی نیست.",
+      "warnings": [
+        "کاندیدیاز دهانی، سرکوب آدرنال و کاهش سرعت رشد نیازمند پایش هستند.",
+        "حساسیت شدید و حمله حاد نیازمند بررسی فوری است."
+      ],
+      "interactions": [
+        "مهارکننده‌های قوی CYP3A4 مانند ریتوناویر توصیه نمی‌شوند."
+      ],
+      "administration": "پس از استنشاق دهان شسته شود؛ تکنیک دستگاه و قدرت واقعی هر پاف بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27a9b531-f0fd-44ee-b197-ac4b7d64b30c",
+      "forms": [
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      ],
+      "sourceSection": "Sections 1, 2, 4, 5, 7",
+      "dose": null,
+      "productKeys": [
+        "family:flutizox-jaber-mdi-50",
+        "family:flixotide-armad-mdi-125"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "salmeterol-fluticasone-mdi",
+      "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+      "className": "ICS + LABA",
+      "scope": "کنترل آسم؛ نه درمان حمله حاد. مرجع HFA آمریکا از ۱۲ سالگی؛ سن و قدرت ایرانی نیازمند تطبیق مستقل.",
+      "warnings": [
+        "مصرف همزمان LABA دیگر ممنوع است.",
+        "کاندیدیاز دهانی، رشد، اثرات قلبی و هیپوکالمی پایش شوند.",
+        "برای درمان حمله حاد یا MART مناسب نیست."
+      ],
+      "interactions": [
+        "مهارکننده‌های قوی CYP3A4؛ بتابلوکرها؛ MAOI/TCA؛ دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
+      ],
+      "administration": "شستشوی دهان پس از مصرف؛ مقدار تحویلی از دهانه و مقدار اندازه‌گیری‌شده یکسان فرض نشوند.",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
+      "forms": [
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      ],
+      "sourceSection": "Sections 1, 2, 4, 5, 7",
+      "dose": null,
+      "productKeys": [
+        "family:catosin-plus-sina-mdi-25-125",
+        "family:seroflo-koushan-mdi-25-125"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
