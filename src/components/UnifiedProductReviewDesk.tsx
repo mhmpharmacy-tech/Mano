@@ -4,7 +4,7 @@ import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
 import {ingredientReviewFor} from '../domain/ingredientClinicalReview.ts';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
-import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
+import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
 const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
@@ -39,8 +39,8 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  <ApprovedPackagePhoto key={p.key} category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'}/>
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
  {p.reportedIdentity && Object.entries({active:'مادهٔ مؤثره',form:'شکل فرآورده',strength:'قدرت یا غلظت',manufacturer:'تولیدکننده',authorizationHolder:'صاحب پروانه'} as const).map(([key,label])=><div key={key}><dt className="font-bold">{label}</dt><dd><bdi>{p.reportedIdentity?.[key as keyof NonNullable<UnifiedProduct['reportedIdentity']>]??missing}</bdi></dd></div>)}<dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">سن، دوز و برچسب</dt><dd>{missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
- {p.photoReference&&<p><a className="underline break-all" href={p.photoReference} target="_blank" rel="noopener noreferrer">مشاهده مرجع اولیه عکس (تأیید نشده)</a></p>}
- {p.note&&<p>{p.note}</p>}{p.sources.map(s=><p key={s}><a className="underline break-all" href={s} target="_blank" rel="noreferrer">مرجع محصول</a></p>)}
+ {p.note&&<p>{p.note}</p>}
+ {productEvidenceLinks(p.sources,p.photoReference,facts?.source).map(link=><p key={link.url}><a className="underline break-all" href={link.url} target="_blank" rel="noopener noreferrer">{link.roles.join(" · ")}</a></p>)}
  {p.duplicateCandidates.length>0&&<p className="font-bold">نام/شناسه مشابه: {p.duplicateCandidates.join('، ')}؛ ادغام نشده</p>}
  <p className="text-xs">موجودی نامعلوم · بدون تأیید بالینی · بدون مجوز عکس</p>
  {facts&&<section aria-label="مشخصات اعلام‌شده سازنده" className="space-y-1 border-t py-2">
@@ -48,7 +48,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  {facts.stageFromCompletedMonths!==null&&<p>مرحلهٔ غذایی از پایان {facts.stageFromCompletedMonths.toLocaleString('fa-IR')} ماهگی</p>}
  {facts.basis&&<><p>مقدار ترکیبات در <bdi>{facts.basis.value} {facts.basis.unit}</bdi></p>
  <ul>{facts.amounts.map(a=><li key={a.ingredient}>{a.ingredient} <bdi>{a.value} {a.unit}</bdi></li>)}</ul></>}
- <p>{facts.note}</p><a className="underline" href={facts.source} target="_blank" rel="noopener noreferrer">صفحهٔ سازنده · {facts.checkedOn}</a>
+ <p>{facts.note}</p><p className="text-xs">تاریخ بررسی سازنده: {facts.checkedOn}</p>
  </section>}
  <RecallReview key={p.key} productKey={p.key}/>
  <IngredientReference p={p}/>
