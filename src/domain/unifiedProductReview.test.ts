@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
 test('unified review preserves 245 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,245);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,148);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
-test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,2);assert.equal(search('','all','pending','all').length,81);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
+test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,2);assert.equal(search('','all','pending','all').length,59);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
 test('different antibiotics cannot be selected as a pair; strength variants retain their own label evidence', () => {
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":81,"missing_photo":199,"missing_pack":106,"missing_manufacturer":239,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":59,"missing_photo":199,"missing_pack":86,"missing_manufacturer":239,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -42,4 +42,13 @@ test('review queue reflects source gaps without treating missing metadata as cli
 test('Kinder vitamin K source conflict stays explicit and unapproved',()=>{
  const p=search('','all','conflict','all').find(p=>p.key==='base:eurhovital-kinder-multivitamin');
  assert.ok(p);assert.ok(p.sources.length>=2);assert.equal(p.labelVerified,false);assert.equal(p.clinicalApproved,false);assert.match(p.note??'',/K/);
+});
+
+test('formula stage and specialty identities stay separate and source-only',()=>{
+ const rows=d.items.filter(p=>p.origin==='base'&&p.sourceCategory==='infant_formula');
+ assert.equal(rows.length,22);assert.ok(rows.every(p=>p.sources.length>0&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified));
+ assert.equal(rows.filter(p=>p.pack==='400 g').length,20);
+ assert.equal(rows.find(p=>p.key==='base:aptamil-pepti-2')?.pack,null);
+ assert.equal(rows.find(p=>p.key==='base:biomil-soy')?.pack,null);
+ assert.match(rows.find(p=>p.key==='base:nan-ha-1')?.note??'',/8978765730360055/);
 });
