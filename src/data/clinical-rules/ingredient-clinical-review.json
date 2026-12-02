@@ -544,6 +544,35 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "budesonide-nebulizer",
+      "active": "بودزوناید",
+      "forms": [
+        "سوسپانسیون استنشاقی نبولایزر"
+      ],
+      "className": "کورتیکواستروئید استنشاقی (ICS)",
+      "scope": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست.",
+      "warnings": [
+        "حساسیت به اجزای فرآورده و درمان اولیه حمله شدید آسم از موارد منع مصرف مرجع هستند.",
+        "کاندیدیاز دهانی، سرکوب آدرنال و اثر بر رشد نیازمند توجه و پایش هستند.",
+        "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است."
+      ],
+      "interactions": [
+        "مهارکننده‌های قوی CYP3A4 نیازمند بررسی اختصاصی هستند."
+      ],
+      "administration": "طبق مرجع از نبولایزر جت استفاده شود؛ سازگاری دستگاه و اختلاط با داروهای دیگر بر اساس برچسب واقعی بررسی شود. پس از مصرف دهان شسته شود.",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e8ef9489-83a2-4817-b21c-ea3fecd8c8dd",
+      "sourceSection": "Sections 1, 2, 4, 5",
+      "dose": null,
+      "productKeys": [
+        "family:pulmicort-cobel-neb-05",
+        "family:pulmicort-cobel-neb-025",
+        "family:budecort-koushan-neb-05"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
