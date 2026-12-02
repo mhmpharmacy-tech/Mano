@@ -135,6 +135,35 @@ def mark_duplicate_images(report):
                        sameImageAs=sorted(groups[row["id"]]))
 
 
+
+def build_group_coverage(queue, report, screened):
+    """Count unique photo groups, not brands; no download or source link equals approval."""
+    by_id = {row["id"]: row for row in report}
+    counts = dict(total_groups=len(queue), missing_reference=0, needs_visual_screen=0,
+                  screened_not_acquired=0, duplicate_needs_identity_review=0,
+                  ready_for_staging=0, approved=0)
+    items = []
+    for group in queue:
+        ids = group["candidates"]
+        eligible = [pid for pid in ids if pid in screened]
+        ready = [pid for pid in eligible if by_id.get(pid, {}).get("status") == "candidate_unreviewed"]
+        duplicate = [pid for pid in eligible if by_id.get(pid, {}).get("status") == "duplicate_needs_identity_review"]
+        if not ids:
+            state = "missing_reference"
+        elif not eligible:
+            state = "needs_visual_screen"
+        elif ready:
+            state = "ready_for_staging"
+        elif duplicate:
+            state = "duplicate_needs_identity_review"
+        else:
+            state = "screened_not_acquired"
+        counts[state] += 1
+        items.append(dict(group=group["group"], members=group["members"], references=ids,
+                          screened=eligible, status=state, candidate=ready[0] if ready else None))
+    return dict(schemaVersion=1, mode="review_only", counts=counts, items=items)
+
+
 def build_coverage(registry, report):
     """Inventory every product exactly once, including unlinked and failed downloads."""
     rows_by_id = {row["id"]: row for row in report}
@@ -205,6 +234,9 @@ def acquire(out, queue_only=False):
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     coverage = build_coverage(registry, report)
     (out / "coverage.json").write_text(json.dumps(coverage, ensure_ascii=False, indent=2), encoding="utf-8")
+    group_coverage = build_group_coverage(queue, report, screened)
+    (out / "group-coverage.json").write_text(json.dumps(group_coverage, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("Unique image group coverage:", json.dumps(group_coverage["counts"], ensure_ascii=False))
     print("Photo coverage:", json.dumps(coverage["counts"], ensure_ascii=False))
     print("Photo groups:", len(queue), "; lacking reference:", sum(g["status"] == "missing_reference" for g in queue))
     print("Coverage includes all family records; downloaded candidates are NOT approved product images.")
