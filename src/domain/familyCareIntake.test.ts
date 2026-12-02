@@ -30,3 +30,5 @@ test('printed lab boundaries preserve exact decimals, scripts and unit case', ()
 });
 
 test('respiratory market group is separate and remains review only',()=>{const p=filterFamilyMarket('','medicine','all','respiratory');assert.equal(p.length,46);assert.ok(p.every(x=>x.clinicalApproval===null&&x.verifiedLabel===null&&x.irc===null));assert.equal(filterFamilyMarket('','cough','all','respiratory').length,0);});
+
+test('ophthalmic and otic source groups are distinct',()=>{for(const [group,count] of [['ophthalmic',14],['otic',5]] as const){const rows=filterFamilyMarket('','medicine','all',group);assert.equal(rows.length,count);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));}});
