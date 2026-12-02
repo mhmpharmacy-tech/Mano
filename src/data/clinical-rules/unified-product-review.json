@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-02.2",
+    "base": "2026-12-02.3",
     "family": "2026-12-02.8"
   },
   "groups": {
@@ -131,12 +131,19 @@
       "group": "supplement",
       "sourceCategory": "multivitamin",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "مولتی‌ویتامین",
+        "روی"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/"
+      ],
+      "sourceStatus": "conflict",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "مرجع عرضه‌کننده در پاسخ 2025-09-30 وجود ویتامین K را خطای چاپی دانسته، در حالی که یک فروشگاه K را در ترکیبات ذکر کرده است. K و مقدار ترکیبات تا تطبیق برچسب و نسخه محصول نامشخص؛ تولیدکننده دقیق نامعلوم.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -517,12 +524,19 @@
       "group": "supplement",
       "sourceCategory": "zinc",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "روی",
+        "ویتامین C",
+        "ویتامین‌های گروه B"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+        "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "ترکیبات اولیه عرضه‌کننده و بسته گزارش داروخانه؛ مقدار روی المنتال و سایر اجزا و تولیدکننده نیازمند تطبیق برچسب.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -916,13 +930,21 @@
       "name": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
       "group": "supplement",
       "sourceCategory": "probiotics",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "زیست تخمیر",
+      "pack": "15 mL",
+      "ingredients": [
+        "Lactobacillus reuteri",
+        "Lactobacillus rhamnosus",
+        "Bifidobacterium infantis",
+        "FOS"
+      ],
+      "sources": [
+        "https://digionlinepharmacy.com/product/pedilact/",
+        "https://www.daroosazi.com/drug-brands/pedilact-15ml-oral-drops/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "گونه‌های گزارش‌شده در داروخانه، نه شناسه سویه یا تضمین CFU؛ تولیدکننده گزارش منابع. نسخه برچسب ایران و شرایط نگهداری باید بررسی شود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -941,13 +963,21 @@
       "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
       "group": "supplement",
       "sourceCategory": "probiotics",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "زیست تخمیر",
+      "pack": "15 sachets",
+      "ingredients": [
+        "Lactobacillus reuteri",
+        "Lactobacillus rhamnosus",
+        "Bifidobacterium infantis",
+        "FOS"
+      ],
+      "sources": [
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "فقط بخشی از ترکیبات گزارش منبع، نه فهرست کامل یا تایید شناسه سویه/CFU؛ برچسب نسخه واقعی لازم است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -966,13 +996,20 @@
       "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
       "group": "supplement",
       "sourceCategory": "probiotics",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "زیست تخمیر",
+      "pack": "15 sachets",
+      "ingredients": [
+        "پروبیوتیک",
+        "روی"
+      ],
+      "sources": [
+        "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "ترکیب کلی منبع؛ تعداد سویه‌ها و مقدار روی و CFU نیازمند تطبیق برچسب است. با کیدی لاکت ساده ادغام نشود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -991,13 +1028,19 @@
       "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
       "group": "supplement",
       "sourceCategory": "probiotics",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "زیست تخمیر",
+      "pack": "15 sachets",
+      "ingredients": [
+        "Streptococcus salivarius K12",
+        "سوربیتول"
+      ],
+      "sources": [
+        "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/",
+        "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "شناسه K12 گزارش فروشگاه؛ CFU و برچسب واقعی تأیید نشده. با پروبیوتیک‌های گوارشی معادل فرض نشود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1242,12 +1285,23 @@
       "group": "supplement",
       "sourceCategory": "omega3",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "EPA",
+        "DHA",
+        "روی",
+        "ویتامین D",
+        "ویتامین C",
+        "ویتامین E",
+        "ویتامین B6"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "ترکیبات گزارش عرضه‌کننده و حجم گزارش داروخانه؛ مقدار دقیق و منبع روغن/آلرژن و برچسب تأیید نشده.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
