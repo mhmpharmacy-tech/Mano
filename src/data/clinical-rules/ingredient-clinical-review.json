@@ -752,14 +752,15 @@
       "scope": "برچسب مرجع ترکیب ثابت برای COPD بزرگسالان است؛ ایمنی و اثربخشی زیر ۱۸ سال در این برچسب اثبات نشده است. کاربرد تخصصی ایپراتروپیوم کمکی در تشدید آسم کودک با تأیید ترکیب ثابت یکسان نیست.",
       "warnings": [
         "حساسیت به اجزا یا مشتقات آتروپین؛ برونکواسپاسم پارادوکسیک؛ تاکی‌کاردی و هیپوکالمی.",
-        "خطر تشدید گلوکوم زاویه بسته در تماس چشمی و احتباس ادرار."
+        "خطر تشدید گلوکوم زاویه بسته در تماس چشمی و احتباس ادرار.",
+        "برچسب ترکیب ثابت آمریکا برای COPD بزرگسالان است و ایمنی و اثربخشی زیر ۱۸ سال ثابت نشده است؛ از پروتکل تخصصی تشدید آسم کودک، دوز ترکیب ثابت استنباط نشود."
       ],
       "interactions": [
         "داروهای آنتی‌کولینرژیک و سمپاتومیمتیک دیگر، بتابلوکرها و دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
       ],
       "administration": "فقط استنشاق با دستگاه سازگار؛ از تماس محلول یا مه با چشم جلوگیری شود. مصرف کودک نیازمند دستور تخصصی است.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38f9a201-3954-4370-8e71-7ec2df88a1ff",
-      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions; Pediatric Use",
+      "sourceSection": "Pediatric use; US fixed combination",
       "dose": null,
       "productKeys": [
         "family:iprasal-sina-neb-2p5",
@@ -1327,14 +1328,15 @@
       "className": "سالین بینی",
       "scope": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود.",
       "warnings": [
-        "از اشتراک ابزار بینی اجتناب شود؛ در نوزاد از فشار زیاد اجتناب شود."
+        "از اشتراک ابزار بینی اجتناب شود؛ در نوزاد از فشار زیاد اجتناب شود.",
+        "FDA سالین بینی و تخلیه ملایم ترشحات با پوآر را از اقدامات حمایتی کودک معرفی می‌کند؛ غلظت، استریلیتی و روش مصرف هر بسته جداگانه بررسی شوند. رژیم حجمی واحد برای تمام اسپری‌ها و قطره‌ها تعیین نشود."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
       "administration": "غلظت، استریل بودن و روش مصرف طبق بسته بررسی شود.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Candidate reference; source verification pending",
+      "sourceSection": "Supportive measures for children",
       "dose": null,
       "productKeys": [
         "family:saline-ani-spray-065",
@@ -1534,14 +1536,15 @@
       "className": "روان کننده چشمی",
       "scope": "تسکین خشکی چشم؛ علت خشکی در کودک بررسی شود.",
       "warnings": [
-        "تاری گذرا ممکن است رخ دهد؛ درد یا کاهش دید پایدار ارجاع شود."
+        "تاری گذرا ممکن است رخ دهد؛ درد یا کاهش دید پایدار ارجاع شود.",
+        "در SmPC ژل تک‌دوز کربومر بریتانیا، شواهد اطفال بر تجربه بالینی متکی است و داده کارآزمایی وجود ندارد؛ ژل بعد از سایر فرآورده‌های چشمی با فاصله حداقل پنج دقیقه مصرف می‌شود. دستور تک‌دوز به تیوب ایرانی تعمیم داده نشود."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "دستور فاصله با سایر قطره ها و لنز طبق برچسب بررسی شود.",
-      "source": "https://www.nhs.uk/medicines/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.medicines.org.uk/emc/product/2311/smpc",
+      "sourceSection": "UK Viscotears SDU sections 4.2–4.5",
       "dose": null,
       "productKeys": [
         "family:carbomer-sina-gel-10"
@@ -1585,14 +1588,15 @@
       "className": "اسیدی کننده موضعی همراه کورتیکواستروئید",
       "scope": "التهاب و عفونت مجرای خارجی گوش؛ نیازمند تشخیص",
       "warnings": [
-        "سلامت پرده صماخ و محدودیت سنی بررسی شود؛ احتمال سوزش موضعی."
+        "سلامت پرده صماخ و محدودیت سنی بررسی شود؛ احتمال سوزش موضعی.",
+        "برچسب محلول گوشی هیدروکورتیزون ۱٪ و استیک اسید ۲٪ آمریکا، ایمنی و اثربخشی زیر سه سال را تثبیت‌شده نمی‌داند؛ پارگی پرده صماخ منع مصرف است. غلظت و مجوز ایران مستقل بررسی شوند."
       ],
       "interactions": [
         "بررسی مستقل تداخلات لازم است."
       ],
       "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=hydrocortisone%20acetic%20acid",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9a3597c-2c9d-46cc-818b-8bb3aa5c4f32",
+      "sourceSection": "Contraindications; pediatric use; US 1%/2% solution",
       "dose": null,
       "productKeys": [
         "family:otisept-sina-10"
@@ -1783,14 +1787,15 @@
       "className": "ضدقارچ آزولی موضعی",
       "scope": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است.",
       "warnings": [
-        "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند."
+        "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند.",
+        "مرجع آموزشی اطفال بریتانیا استعمال موضعی برای عفونت قارچی پوست را معمولاً دو تا سه بار در روز توصیف می‌کند؛ مدت و شکل دقیق باید مطابق تشخیص و برچسب تعیین شوند. رژیم پوست به چشم، گوش یا مخاط منتقل نشود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clotrimazole",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.medicinesforchildren.org.uk/medicines/clotrimazole-for-fungal-infections/",
+      "sourceSection": "UK educational leaflet; how and when to give",
       "dose": null,
       "productKeys": [
         "family:clotrimazole-tehranchemie-cream-15",
@@ -1812,14 +1817,15 @@
       "className": "ضدقارچ آزولی موضعی",
       "scope": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است.",
       "warnings": [
-        "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند."
+        "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند.",
+        "راهنمای NHS مصرف شامپو کتوکونازول را از ۱۲ سالگی ذکر می‌کند؛ این حد سنی به کرم و لوسیون قابل تعمیم نیست. دفعات و مدت درمان وابسته به تشخیص و شکل فرآورده است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ketoconazole",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.nhs.uk/medicines/ketoconazole-cream-and-shampoo/",
+      "sourceSection": "UK general guidance; cream and shampoo",
       "dose": null,
       "productKeys": [
         "family:ketoconazole-daroupakhsh-cream-30",
@@ -1867,14 +1873,15 @@
       "className": "آنتی بیوتیک موضعی",
       "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد.",
       "warnings": [
-        "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است."
+        "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است.",
+        "راهنمای NICE برای زردزخم موضعی غیرتاولی در شرایط مشخص، فوزیدیک اسید ۲٪ را در صورت نامناسب بودن یا عدم اثربخشی هیدروژن پراکسید موضعی معرفی می‌کند؛ سه بار در روز برای پنج روز در جدول ذکر شده است. رژیم به سایر عفونت‌ها تعمیم داده نشود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=fusidic-acid",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.nice.org.uk/guidance/ng153/chapter/Recommendations",
+      "sourceSection": "NICE NG153 topical antibiotic table; impetigo",
       "dose": null,
       "productKeys": [
         "family:fusidin-behestan-cream-15",
@@ -1949,14 +1956,15 @@
       "className": "محافظ سد پوستی",
       "scope": "محافظت پوست در برابر رطوبت و تحریک پوشک.",
       "warnings": [
-        "ضایعات شدید، تب یا احتمال عفونت نیازمند ارزیابی است."
+        "ضایعات شدید، تب یا احتمال عفونت نیازمند ارزیابی است.",
+        "برچسب پماد محافظ پوست آمریکا استعمال هنگام تعویض پوشک را ذکر می‌کند؛ پوست تمیز و خشک باشد. درمان عفونت قارچی یا باکتریایی از این مرجع استنباط نشود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zinc%20oxide",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=014d0028-486e-4f1c-a14f-8162e393ebca",
+      "sourceSection": "Drug Facts; diaper rash ointment",
       "dose": null,
       "productKeys": [
         "family:zinc-irandarou-oint-30",
@@ -1976,14 +1984,15 @@
       "className": "ضدقارچ همراه استروئید",
       "scope": "فقط در اندیکاسیون مشخص و مدت محدود طبق مجوز.",
       "warnings": [
-        "خطر پوشاندن عفونت، آتروفی و جذب سیستمیک؛ مصرف زیر پوشک بدون ارزیابی ممنوع شود."
+        "خطر پوشاندن عفونت، آتروفی و جذب سیستمیک؛ مصرف زیر پوشک بدون ارزیابی ممنوع شود.",
+        "SmPC بریتانیا برای کرم کلوتریمازول و هیدروکورتیزون استات حداکثر هفت روز درمان را ذکر می‌کند؛ زیر پوشک یا پانسمان بسته و سطح وسیع مصرف نشود. نسبت ماده پایه و نمک استات و مجوز ایران مستقل بررسی شوند."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
-      "source": "https://www.nhs.uk/medicines/clotrimazole/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.medicines.org.uk/emc/product/6970/smpc",
+      "sourceSection": "Canesten HC SmPC sections 2,4.1–4.4",
       "dose": null,
       "productKeys": [
         "family:clotrimazole-hydrocortisone-tolid-15"
@@ -2028,14 +2037,15 @@
       "scope": "التهاب چشمی پاسخ دهنده به استروئید همراه عفونت باکتریایی یا خطر آن؛ فقط پس از ارزیابی تخصصی.",
       "warnings": [
         "خطر افزایش فشار داخل چشم، تاخیر ترمیم و پوشاندن عفونت؛ در عفونت هرپسی اپیتلیال یا قارچی چشم مصرف نشود.",
-        "درد شدید یا کاهش دید نیازمند ارزیابی فوری است."
+        "درد شدید یا کاهش دید نیازمند ارزیابی فوری است.",
+        "برچسب سوسپانسیون چشمی ۰٫۳٪/۰٫۱٪ آمریکا، ایمنی و اثربخشی زیر دو سال را تثبیت‌شده نمی‌داند. خطر افزایش فشار داخل چشم و تأخیر ترمیم وجود دارد؛ برای قرمزی چشم بدون تشخیص تخصصی توصیه نشود."
       ],
       "interactions": [
         "تداخلات و سایر داروهای چشمی نیازمند بررسی اختصاصی."
       ],
       "administration": "سوسپانسیون طبق برچسب تکان داده شود؛ نوک قطره چکان با چشم تماس نداشته باشد؛ سن و مدت درمان طبق مجوز بررسی شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=tobramycin%20dexamethasone",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=33de419e-a89b-47e5-952b-87e837f5d531",
+      "sourceSection": "US 0.3%/0.1% ophthalmic suspension; pediatric use and warnings",
       "dose": null,
       "productKeys": [
         "family:combistil-sinapishgam-5",
@@ -3320,14 +3330,15 @@
       "warnings": [
         "محلول تغییررنگ‌داده یا کدر استفاده نشود.",
         "درد چشم، تغییر دید، قرمزی یا تحریک مداوم نیازمند ارزیابی است.",
-        "در صورت بدتر شدن یا تداوم علائم بیش از ۷۲ ساعت، ارزیابی پزشکی لازم است."
+        "در صورت بدتر شدن یا تداوم علائم بیش از ۷۲ ساعت، ارزیابی پزشکی لازم است.",
+        "برچسب روان‌کننده چشمی پلی‌وینیل الکل ۱٫۴٪ آمریکا در صورت درد، تغییر دید یا تداوم علائم بیش از ۷۲ ساعت ارزیابی پزشکی را توصیه می‌کند؛ از آن سن مجاز یا دوز اختصاصی کودک ایرانی استنباط نشود."
       ],
       "interactions": [
         "اطلاعات تداخل اختصاصی و فاصله مصرف با سایر فرآورده‌های چشمی در برچسب ایرانی بررسی شود."
       ],
       "administration": "نوک قطره‌چکان با سطوح تماس نداشته باشد و پس از مصرف درپوش بسته شود. وضعیت لنز، نگهدارنده و سن کودک نیازمند تطبیق برچسب است.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79ebe079-e006-4157-9efb-9aadae21e00d",
-      "sourceSection": "Active ingredient, Uses, Warnings; external formulation reference",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f18b61da-4033-341a-e053-2a95a90a8ebf",
+      "sourceSection": "Drug Facts; 1.4% ophthalmic lubricant",
       "productKeys": [
         "family:sinatears-sina-10"
       ],
@@ -3347,14 +3358,15 @@
       "warnings": [
         "در صورت پارگی یا نامشخص بودن سلامت پرده گوش، مصرف خودسرانه مجاز نیست.",
         "درد گوش، ترشح، سابقه جراحی یا لوله تهویه نیازمند ارزیابی بالینی است.",
-        "ایمنی اختصاصی فنل-گلیسرین و حداقل سن مصرف کودک از برچسب معتبر تأیید نشده است."
+        "ایمنی اختصاصی فنل-گلیسرین و حداقل سن مصرف کودک از برچسب معتبر تأیید نشده است.",
+        "راهنمای عمومی جرم گوش، استفاده از نرم‌کننده جرم گوش را زیر سه سال و در پرده صماخ غیرسالم توصیه نمی‌کند؛ این راهنما تأیید اختصاصی فنل و گلیسرین نیست. هیچ دوز کودک برای دو برند ایرانی تعیین نشود."
       ],
       "interactions": [
         "تداخلات اختصاصی این دو فرآورده نامشخص است؛ مصرف هم‌زمان فرآورده‌های گوشی توسط داروساز بررسی شود."
       ],
       "administration": "فقط مسیر گوشی ثبت شده است. مقدار مصرف، مدت، روش و صلاحیت مصرف کودک تا تطبیق برچسب و ارزیابی پرده گوش تعیین نشود.",
-      "source": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599816671491",
-      "sourceSection": "Cerumen impaction guideline: modifying factors, treatment and referral; not product-specific dosing",
+      "source": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599816678832",
+      "sourceSection": "AAO-HNSF executive summary 2017; general cerumen management",
       "productKeys": [
         "family:phenolglycerin-kimiagar-10",
         "family:phenolglycerin-hannan-10"
