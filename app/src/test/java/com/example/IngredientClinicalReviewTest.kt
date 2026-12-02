@@ -104,4 +104,16 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
   }
  }
+ @Test fun gastrointestinalAndAntiviralReferencesRemainReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:ondansetron-exir" to "راهنمای CPS برای گاستروانتریت حاد در اورژانس: از ۶ ماهگی، کم‌آبی خفیف تا متوسط یا شکست ORS، یک نوبت؛ در اسهال متوسط تا شدید غالب، مصرف روتین توصیه نمی‌شود. رژیم خارج بیمارستان یا تکرار خودکار دوز از این مرجع استنباط نشود.","family:famotidine-shayegan" to "برچسب آمریکا برای GERD در زیر ۳ ماه و ۳ تا کمتر از ۱۲ ماه فاصله مصرف متفاوت دارد. دوز ایمن و مؤثر در کودکان مبتلا به اختلال کلیوی تثبیت نشده است؛ جدول بزرگسالان استفاده نشود.","family:asflu-dorna-75" to "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.","family:oseltamivir-mahhakim-60" to "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.","family:lactulose-exir" to "اثر ملین فوری نیست؛ در صورت عدم بهبود پس از ۲ تا ۳ روز با پزشک مشورت شود. افزایش دوز خودکار در سامانه مجاز نیست.","family:nystat-jaber" to "دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود.")
+  for((key,warning) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }
