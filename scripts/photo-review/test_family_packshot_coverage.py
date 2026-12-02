@@ -108,5 +108,69 @@ class CoverageTest(unittest.TestCase):
         self.assertIsNone(result["items"][5]["candidate"])
 
 
+class StagingTest(unittest.TestCase):
+    def test_one_screened_image_per_group_and_no_cross_strength_alias(self):
+        import hashlib
+        import json
+        import tempfile
+        from PIL import Image
+        stage_path = path.with_name("stage-family-packshots.py")
+        stage_spec = importlib.util.spec_from_file_location("stage_family_packshots", stage_path)
+        staging = importlib.util.module_from_spec(stage_spec)
+        stage_spec.loader.exec_module(staging)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            dest = root / "src/data/catalog-review"
+            dest.mkdir(parents=True)
+            clinical = root / "src/data/clinical-rules"
+            clinical.mkdir()
+            acquisition = Path(tmp) / "acquisition"
+            acquisition.mkdir()
+            staging.ROOT = root
+            staging.DEST = dest
+
+            def put(file, data):
+                file.write_text(json.dumps(data), encoding="utf-8")
+            def product(pid, strength="120 mg/5 mL", category="medicine", linked=True):
+                return dict(id=pid, name=pid, category=category,
+                    reportedIdentity=dict(active="acetaminophen", form="suspension", strength=strength),
+                    photoReference=dict(page="https://example.invalid/"+pid,
+                        image="https://example.invalid/"+pid+".webp", type="manufacturer") if linked else None)
+            products=[product("a"), product("b"), product("c",linked=False),
+                      product("d","250 mg/5 mL"), product("e",category="supplement"),
+                      product("f",category="supplement")]
+            put(clinical/"family-care-intake.json",dict(mode="review_only",revision="fixture",products=products))
+            put(dest/"photo-candidates.json",dict(candidates=[]))
+            put(dest/"photo-approvals.json",dict(approved=[]))
+            put(dest/"family-photo-candidates.json",dict(schemaVersion=1,status="visual_review_only",candidates=[]))
+            put(dest/"family-photo-visual-screen.json",dict(schemaVersion=1,mode="source_visual_screen_only",
+                entries=[dict(id=p["id"],image=p["photoReference"]["image"],
+                    status="single_product_packshot_candidate") for p in products if p["id"] in ("a","b","d","e")]))
+            report=[]
+            for index,p in enumerate(products):
+                ref=p["photoReference"]
+                if not ref:
+                    continue
+                file=acquisition/(p["id"]+".webp")
+                Image.new("RGB",(128,128),(index*35,20,100)).save(file,format="WEBP")
+                report.append(dict(id=p["id"],page=ref["page"],image=ref["image"],
+                    status="candidate_unreviewed",sha256=hashlib.sha256(file.read_bytes()).hexdigest(),
+                    photoApproval=None,clinicalApproval=None,reusePermission="not_verified"))
+            put(acquisition/"report.json",report)
+            put(acquisition/"coverage.json",dict(registryRevision="fixture"))
+            summary=staging.stage(acquisition)
+            manifest=json.loads((dest/"family-photo-candidates.json").read_text())
+            self.assertEqual([r["id"] for r in manifest["candidates"]],["a","d","e"])
+            self.assertEqual({k:v["id"] for k,v in manifest["representatives"].items()},
+                {"a":"a","b":"a","c":"a","d":"d"})
+            self.assertEqual(summary["staged"],3)
+            self.assertEqual(summary["approved"],0)
+            self.assertEqual({r["id"]:r["reason"] for r in summary["rejectedItems"]},
+                {"b":"shared_medicine_reference","f":"visual_screen_required"})
+            with self.assertRaises(ValueError):
+                staging.stage(acquisition)
+
+
 if __name__ == "__main__":
     unittest.main()
