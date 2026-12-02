@@ -17,7 +17,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(294,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(298,items.count{ingredientReviewFor(registry,it)!=null})
   val profiles=registry.getJSONArray("profiles")
   for(i in 0 until profiles.length()){
    val profile=profiles.getJSONObject(i)
@@ -50,5 +50,17 @@ class IngredientClinicalReviewTest {
   assertTrue(f.getJSONArray("warnings").toString().contains("QT"))
   assertTrue(f.isNull("dose"));assertFalse(f.getBoolean("clinicalApproved"))
   assertEquals("desloratadine-oral",ref("family:dezokid-alhavi-120")!!.getString("id"))
+  val expected = mapOf("family:lactulose-kimazi-120" to "lactulose-syrup",
+    "family:neotadine-abidi-120" to "desloratadine-oral",
+    "family:cetirizine-abidi-60" to "cetirizine-oral",
+    "family:nystatin-kimazi" to "nystatin-oral-powder")
+  for ((key,profile) in expected) {
+    val r=ref(key)!!
+    assertEquals(profile,r.getString("id"))
+    assertTrue(r.isNull("dose"))
+    assertFalse(r.getBoolean("clinicalApproved"))
+  }
+  for (key in listOf("family:sinatears-sina-10","family:phenolglycerin-kimiagar-10","family:phenolglycerin-hannan-10")) assertNull(ref(key))
+
  }
 }
