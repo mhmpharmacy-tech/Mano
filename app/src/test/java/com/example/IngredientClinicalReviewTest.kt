@@ -14,7 +14,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(17,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(31,items.count{ingredientReviewFor(registry,it)!=null})
   val p=items.first{it.getString("key")=="family:tylofen-exir"}
   val r=ingredientReviewFor(registry,p)
   assertNotNull(r);assertTrue(r!!.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
@@ -22,5 +22,19 @@ class IngredientClinicalReviewTest {
   assertNull(ingredientReviewFor(registry,altered))
   assertNull(ingredientReviewFor(registry,items.first{it.getString("key")=="family:stadin-g-raha-200"}))
   assertNull(ingredientReviewFor(null,p))
+ }
+
+ @Test fun montelukastAndFamotidineSafetyWarningsAreReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  fun ref(key:String)=ingredientReviewFor(registry,items.first{it.getString("key")==key})
+  val m=ref("family:actolukast-4-gran")!!
+  assertTrue(m.getJSONArray("warnings").toString().contains("Boxed Warning"))
+  assertEquals(m.getString("id"),ref("family:actolukast-5-chew")!!.getString("id"))
+  val f=ref("family:famotidine-shayegan")!!
+  assertTrue(f.getJSONArray("warnings").toString().contains("QT"))
+  assertTrue(f.isNull("dose"));assertFalse(f.getBoolean("clinicalApproved"))
+  assertEquals("desloratadine-oral",ref("family:dezokid-alhavi-120")!!.getString("id"))
  }
 }
