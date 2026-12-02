@@ -927,6 +927,145 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "guaifenesin-chlorpheniramine-phenylephrine",
+      "active": "گایافنزین + کلرفنیرآمین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ترکیب چندجزئی سرماخوردگی",
+      "scope": "غربالگری اولیه ایمنی بر مبنای هشدار عمومی FDA؛ برچسب اختصاصی ترکیب و اندیکاسیون ایرانی تایید نشده.",
+      "warnings": [
+        "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
+        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
+        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است."
+      ],
+      "interactions": [
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+      ],
+      "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "dose": null,
+      "productKeys": [
+        "family:cofex-toliddaru-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "acetaminophen-guaifenesin-phenylephrine",
+      "active": "استامینوفن + گایافنزین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ترکیب چندجزئی سرماخوردگی",
+      "scope": "غربالگری اولیه ایمنی بر مبنای هشدار عمومی FDA؛ برچسب اختصاصی ترکیب و اندیکاسیون ایرانی تایید نشده.",
+      "warnings": [
+        "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
+        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
+        "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود."
+      ],
+      "interactions": [
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+      ],
+      "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "dose": null,
+      "productKeys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+      "active": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ترکیب چندجزئی سرماخوردگی",
+      "scope": "غربالگری اولیه ایمنی بر مبنای هشدار عمومی FDA؛ برچسب اختصاصی ترکیب و اندیکاسیون ایرانی تایید نشده.",
+      "warnings": [
+        "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
+        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
+        "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود.",
+        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است."
+      ],
+      "interactions": [
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+      ],
+      "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "dose": null,
+      "productKeys": [
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:fourcold-tidi-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "acetaminophen-diphenhydramine-phenylephrine",
+      "active": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ترکیب چندجزئی سرماخوردگی",
+      "scope": "غربالگری اولیه ایمنی بر مبنای هشدار عمومی FDA؛ برچسب اختصاصی ترکیب و اندیکاسیون ایرانی تایید نشده.",
+      "warnings": [
+        "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
+        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
+        "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود.",
+        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است."
+      ],
+      "interactions": [
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+      ],
+      "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "dose": null,
+      "productKeys": [
+        "family:stadin-d-raha-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "dextromethorphan-guaifenesin-phenylephrine",
+      "active": "دکسترومتورفان + گایافنزین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ترکیب چندجزئی سرماخوردگی",
+      "scope": "غربالگری اولیه ایمنی بر مبنای هشدار عمومی FDA؛ برچسب اختصاصی ترکیب و اندیکاسیون ایرانی تایید نشده.",
+      "warnings": [
+        "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
+        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است."
+      ],
+      "interactions": [
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+      ],
+      "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "dose": null,
+      "productKeys": [
+        "family:stadex-raha-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
