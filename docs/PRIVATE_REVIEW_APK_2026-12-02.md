@@ -1,15 +1,15 @@
 # MANO Kid — دریافت نسخه داخلی بدون انتشار عمومی
 
-این شاخه ابزار بسته‌بندی محلی است؛ PR 66 و آزمون‌های آن تغییر نمی‌کنند. مخزن در زمان بررسی عمومی بوده است؛ GitHub Actions artifact در مخزن عمومی محل توزیع خصوصی نیست.
+این ابزار برای بسته‌بندی محلی نسخه بررسی داخلی است؛ هیچ انتشار خودکار یا تغییر زیرساختی انجام نمی‌دهد. مخزن در زمان بررسی عمومی بوده است؛ GitHub Actions artifact در مخزن عمومی محل توزیع خصوصی نیست.
 
 ## ساخت محلی (Linux / WSL)
 
-- یک checkout تازه از این شاخه؛ Java 21، Gradle 9.3.1، Python 3، Android SDK، build-tools 36.0.0 و platform موردنیاز پروژه (طبق CI). بدون فایل google-services.json واقعی.
+- یک checkout تازه از main؛ Java 21، Gradle 9.3.1، Python 3، Android SDK، build-tools 36.0.0 و platform موردنیاز پروژه (طبق CI). بدون فایل google-services.json واقعی.
 - `ANDROID_HOME` را به SDK محلی تنظیم کنید.
 - خروجی را خارج از مخزن و در یک مسیر خصوصی جدید ایجاد کنید:
 
 ```bash
-git clone --branch qa/local-review-apk-20261202 https://github.com/mhmpharmacy-tech/Mano.git mano-review
+git clone --branch main https://github.com/mhmpharmacy-tech/Mano.git mano-review
 cd mano-review
 bash scripts/build-local-review-apk.sh "$HOME/mano-review-private"
 ```
