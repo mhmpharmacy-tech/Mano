@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 267 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,267);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,170);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 277 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,277);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,180);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":210,"missing_pack":35,"missing_manufacturer":257,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":220,"missing_pack":35,"missing_manufacturer":266,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -88,10 +88,17 @@ test('eight new drops keep source-only strength and image status separate',()=>{
  assert.equal(rows.filter(p=>p?.reportedIdentity?.strength).length,2);
 });
 
-test('vitamin D strengths preserve their units and disputed Forte strength remains unset',()=>{
+test('vitamin D strengths preserve their units and Forte strength uses drops without inferring mL',()=>{
  const normal=d.items.find(p=>p.key==='family:bsk-kid3-15');
  const forte=d.items.find(p=>p.key==='family:bsk-kid3-fort-15');
- assert.ok(normal&&forte);assert.equal(normal.reportedIdentity?.strength,'400 IU/mL');assert.equal(forte.reportedIdentity?.strength,null);assert.notEqual(normal.key,forte.key);
+ assert.ok(normal&&forte);assert.equal(normal.reportedIdentity?.strength,'400 IU/mL');assert.equal(forte.reportedIdentity?.strength,'400 IU/drop');assert.notEqual(normal.key,forte.key);
  assert.ok(!normal.clinicalApproved&&!forte.clinicalApproved&&!forte.labelVerified);assert.equal(forte.irc,null);
  assert.equal(d.items.find(p=>p.key==='family:pediabest-d3-30')?.reportedIdentity?.strength,'1000 IU/mL');
+});
+
+test('oral antihistamine candidates distinguish molecule, pack and brand; never approve substitution',()=>{
+ const ids=['fexofenadine-shayegan-120','fexofenadine-kharazmi-120','fexofenadine-amin-120','kidofast-alhavi-120','allerband-darudarman-120','allegrax-omid-100','dezokid-alhavi-120','desloratadine-asa-60','loratadine-tehranchemie-60','loratadine-nixada-60'];
+ const rows=ids.map(id=>d.items.find(p=>p.key==='family:'+id));assert.ok(rows.every(p=>p&&p.drugGroup==='antihistamine'&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified));
+ assert.equal(compare(['family:dezokid-alhavi-120','family:loratadine-tehranchemie-60']),null);
+ assert.deepEqual(compare(['family:kidofast-alhavi-120','family:allegrax-omid-100'])?.map(p=>p.reportedIdentity?.pack),['120 میلی‌لیتر','100 میلی‌لیتر']);
 });
