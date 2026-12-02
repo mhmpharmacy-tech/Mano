@@ -53,5 +53,5 @@ export function compareUnifiedProducts(keys:string[]):UnifiedProduct[]|null{
  const x=data.items.find(p=>p.key===keys[0]),y=data.items.find(p=>p.key===keys[1]);
  return x&&y&&x.group===y.group&&x.sourceCategory===y.sourceCategory&&x.drugGroup===y.drugGroup &&
   (x.group!=='medicine'||(x.reportedIdentity?.active && x.reportedIdentity.active===y.reportedIdentity?.active))&&
-  (!['respiratory','ophthalmic','otic','dermatologic'].includes(x.drugGroup??'')||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
+  (!['respiratory','ophthalmic','otic','dermatologic','antiparasitic','antiviral'].includes(x.drugGroup??'')||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
 }
