@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.9",
+  "revision": "2026-12-02.10",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -3776,6 +3776,220 @@
       "drugGroup": null,
       "reportedIdentity": {
         "active": "فولات + روی + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "simorgh-ferrosomal-30",
+      "category": "supplement",
+      "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+      "brand": "سیمرغ داروی عطار",
+      "source": "https://www.davacenter.com/product/ferrosomal-drop-30ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/ferrosomal-drop-30ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2021/06/%D9%81%D8%B1%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84.jpg",
+        "type": "retailer",
+        "note": "تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "vitabiotics-wellbaby-iron-30",
+      "category": "supplement",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "brand": "ویتابیوتیکس",
+      "source": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-%DB%B3%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "ویتابیوتیکس فارمد",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "pediabest-multivitamin-drops-30",
+      "category": "supplement",
+      "name": "قطره مولتی ویتامین پدیابست — 30 میلی‌لیتر",
+      "brand": "پدیابست",
+      "source": "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "vitane-vitaglobin-drops-30",
+      "category": "supplement",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "brand": "ویتان",
+      "source": "https://www.davacenter.com/product/vitaglobin-drop-vitane/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/vitaglobin-drop-vitane/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2021/02/%D9%88%DB%8C%D8%AA%D8%A7%DA%AF%D9%84%D9%88%D8%A8%DB%8C%D9%86.jpg",
+        "type": "retailer",
+        "note": "تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "آهن + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "bsk-adzofer-30",
+      "category": "supplement",
+      "name": "قطره آدزوفر بنیان سلامت کسری — 30 میلی‌لیتر",
+      "brand": "بنیان سلامت کسری",
+      "source": "https://www.davacenter.com/product/a-d-vitamin-zinc-drop-30-ml-adzofer/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/a-d-vitamin-zinc-drop-30-ml-adzofer/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2021/06/729.jpg",
+        "type": "retailer",
+        "note": "تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "apovital-multivitamin-tropfen-30",
+      "category": "supplement",
+      "name": "قطره مولتی ویتامین تروفن آپوویتال — 30 میلی‌لیتر",
+      "brand": "آپوویتال",
+      "source": "https://www.davacenter.com/product/apovital-multivitamin-drops-30ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/apovital-multivitamin-drops-30ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/06/apovital-tropfen-multivitamin-for-kids-drop-30ml.jpg",
+        "type": "retailer",
+        "note": "تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "eadeh-sunactin-forte-30",
+      "category": "supplement",
+      "name": "قطره سان اکتین فورت ایده دارو طب — 30 میلی‌لیتر",
+      "brand": "ایده دارو طب",
+      "source": "https://www.davacenter.com/product/eadeh-forte-drop-30ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/eadeh-forte-drop-30ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/11/Frame2-Recovered-4-600x600.jpg",
+        "type": "retailer",
+        "note": "تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله",
+        "form": "قطره خوراکی",
+        "strength": "15 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "vitane-kids-plus-drops-30",
+      "category": "supplement",
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
+      "brand": "ویتان",
+      "source": "https://www.davacenter.com/product/vitane-kids-drops-30ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/vitane-kids-drops-30ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/09/%DA%A9%DB%8C%D8%AF%D8%B2-%D9%BE%D9%84%D8%A7%D8%B3.jpg",
+        "type": "retailer",
+        "note": "تصویر بسته در صفحه منبع مشاهده شد؛ اطلاعات روی بسته اولیه است. تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ فایل در مخزن ذخیره نشده است."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D + ویتامین C",
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
