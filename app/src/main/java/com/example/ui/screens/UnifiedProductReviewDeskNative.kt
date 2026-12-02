@@ -27,7 +27,10 @@ import org.json.JSONObject
  var page by remember{mutableStateOf(0)}
  var detail by remember{mutableStateOf("")}
  var chosen by remember{mutableStateOf(emptyList<String>())}
- val items=remember(data){val a=data?.optJSONArray("items");if(data?.optString("mode")!="review_only"||data.optInt("schemaVersion")!=1||a==null)emptyList() else (0 until a.length()).mapNotNull{a.optJSONObject(it)}.takeIf{rows->rows.size==a.length()&&rows.map{it.optString("key")}.distinct().size==rows.size&&rows.all{it.optString("identityStatus")=="needs_exact_irc_match"&&it.has("irc")&&it.isNull("irc")&&it.has("gtin")&&it.isNull("gtin")&&it.has("labelVerified")&&!it.optBoolean("labelVerified",true)&&it.has("clinicalApproved")&&!it.optBoolean("clinicalApproved",true)&&it.has("photoApproved")&&!it.optBoolean("photoApproved",true)&&it.optString("stock")=="unknown"}}?:emptyList()}
+ val base=remember(context){runCatching{JSONObject(context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val family=remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val items=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+
  val groups=remember(data){val g=data?.optJSONObject("groups");linkedMapOf("all" to "همه").apply{g?.keys()?.forEach{put(it,g.optString(it))}}}
  val states=mapOf("pending" to "منبع بررسی نشده","manufacturer_reference" to "مرجع سازنده؛ اولیه","retail_reference" to "مرجع فروشگاهی؛ اولیه","conflict" to "تعارض منبع","market_reference" to "مرجع بازار؛ اولیه")
  fun norm(s:String)=java.text.Normalizer.normalize(s,java.text.Normalizer.Form.NFKC).replace('ي','ی').replace('ى','ی').replace('ك','ک').map{ch->when(ch){in '۰'..'۹'->('0'.code+ch.code-'۰'.code).toChar();in '٠'..'٩'->('0'.code+ch.code-'٠'.code).toChar();'\u200c','\u200d','ـ'->' ';else->ch}}.joinToString("").lowercase(java.util.Locale.ROOT).replace(Regex("\\s+")," ").trim()
@@ -190,4 +193,32 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   Text("دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
   SelectionContainer{Text("DailyMed — "+r.optString("sourceSection")+"\n"+r.optString("source"),style=MaterialTheme.typography.bodySmall)}
  }
+}
+
+internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family:JSONObject?):List<JSONObject>{
+ if(data==null||base==null||family==null||data.opt("schemaVersion")!=1||data.opt("mode")!="review_only")return emptyList()
+ val revisions=data.optJSONObject("sourceRevisions")?:return emptyList()
+ if(revisions.opt("base")!=base.opt("revision")||revisions.opt("family")!=family.opt("revision"))return emptyList()
+ val b=base.optJSONArray("products")?:return emptyList()
+ val f=family.optJSONArray("products")?:return emptyList()
+ val a=data.optJSONArray("items")?:return emptyList()
+ if(a.length()!=b.length()+f.length())return emptyList()
+ val mapping=mapOf("multivitamin" to "supplement","iron" to "supplement","zinc" to "supplement","vitamin_ad" to "supplement","probiotics" to "supplement","omega3" to "supplement","calcium_growth" to "appetite_growth","sleep" to "supplement","baby_care" to "skin_care","infant_formula" to "formula")
+ val keys=mutableSetOf<String>()
+ val rows=mutableListOf<JSONObject>()
+ for(i in 0 until a.length()){
+  val x=a.optJSONObject(i)?:return emptyList()
+  val id=x.opt("id") as? String?:return emptyList()
+  val origin=x.opt("origin") as? String?:return emptyList()
+  val key=x.opt("key") as? String?:return emptyList()
+  if(origin !in setOf("base","family")||key!="$origin:$id"||!keys.add(key)||x.opt("name") !is String||x.opt("identityStatus")!="needs_exact_irc_match"||listOf("irc","gtin").any{!x.has(it)||!x.isNull(it)}||listOf("labelVerified","clinicalApproved","photoApproved").any{x.opt(it)!=false}||x.opt("stock")!="unknown")return emptyList()
+  val source=if(origin=="base")b else f
+  val p=(0 until source.length()).mapNotNull{source.optJSONObject(it)}.singleOrNull{it.opt("id")==id}?:return emptyList()
+  if(origin=="base"){
+   val category=p.optString("categoryId")
+   if(mapping[category]==null||x.opt("group")!=mapping[category]||x.opt("sourceCategory")!=category||!x.has("drugGroup")||!x.isNull("drugGroup")||x.opt("name")!=p.opt("nameFa"))return emptyList()
+  }else if(x.opt("group")!=p.opt("category")||x.opt("sourceCategory")!=p.opt("category")||x.opt("drugGroup")!=p.opt("drugGroup")||x.opt("name")!=p.opt("name"))return emptyList()
+  rows.add(x)
+ }
+ return rows
 }
