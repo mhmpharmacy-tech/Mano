@@ -1822,6 +1822,136 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "pimecrolimus-skin",
+      "active": "پیمکرولیموس",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "className": "مهارکننده کلسینورین",
+      "scope": "درماتیت آتوپیک؛ سن و مجوز بررسی شود.",
+      "warnings": [
+        "سوزش موضعی؛ از مصرف روی عفونت فعال و مواجهه بیش از حد UV اجتناب شود؛ هشدار بدخیمی و محدودیت مصرف طولانی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات لازم است."
+      ],
+      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a603027.html",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:exidel-aburaihan-cream-30",
+        "family:pimoderm-tehranchemie-cream-15",
+        "family:pimoderm-tehranchemie-cream-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "tacrolimus-skin",
+      "active": "تاکرولیموس",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "className": "مهارکننده کلسینورین",
+      "scope": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است.",
+      "warnings": [
+        "سوزش موضعی، عفونت فعال، مواجهه UV و هشدار بدخیمی بررسی شوند."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات لازم است."
+      ],
+      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a602020.html",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:tacril-tehranchemie-003-30",
+        "family:tacril-tehranchemie-01-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "zinc-oxide-skin",
+      "active": "زینک اکساید",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "className": "محافظ سد پوستی",
+      "scope": "محافظت پوست در برابر رطوبت و تحریک پوشک.",
+      "warnings": [
+        "ضایعات شدید، تب یا احتمال عفونت نیازمند ارزیابی است."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات لازم است."
+      ],
+      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zinc%20oxide",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zinc-irandarou-oint-30",
+        "family:zinc-sobhan-oint-30",
+        "family:behzinc-behvazan-oint-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "clotrimazole-hydrocortisone-skin",
+      "active": "کلوتریمازول + هیدروکورتیزون استات",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "className": "ضدقارچ همراه استروئید",
+      "scope": "فقط در اندیکاسیون مشخص و مدت محدود طبق مجوز.",
+      "warnings": [
+        "خطر پوشاندن عفونت، آتروفی و جذب سیستمیک؛ مصرف زیر پوشک بدون ارزیابی ممنوع شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات لازم است."
+      ],
+      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
+      "source": "https://www.nhs.uk/medicines/clotrimazole/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:clotrimazole-hydrocortisone-tolid-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "clotrimazole-betamethasone-skin",
+      "active": "کلوتریمازول + بتامتازون دی‌پروپیونات",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "className": "ضدقارچ همراه استروئید",
+      "scope": "مجوز و محدودیت سنی اختصاصی؛ توصیه خودکار برای کودک نشود.",
+      "warnings": [
+        "خطر سرکوب محور HPA، آتروفی و پوشاندن عفونت؛ برای دایپر راش توصیه نشود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات لازم است."
+      ],
+      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clotrimazole%20betamethasone",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:clotrimazole-betamethasone-caspian-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
