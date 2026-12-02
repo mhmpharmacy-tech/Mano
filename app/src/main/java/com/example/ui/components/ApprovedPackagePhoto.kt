@@ -41,7 +41,7 @@ import com.example.ui.theme.manoCardSurface
 import org.json.JSONObject
 
 @Composable
-internal fun ApprovedPackagePhoto(category: String, productId: String, name: String, family: Boolean = false) {
+internal fun ApprovedPackagePhoto(category: String, productId: String, name: String, family: Boolean = false, identity: JSONObject? = null) {
   val context = LocalContext.current
   val representative = remember(context, category, productId, family) {
     if (!family || category != "medicine" || !BuildConfig.CARE_REVIEW_BUILD) null else runCatching {
@@ -77,6 +77,31 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
   }
   val bitmap = photo?.first
+  val active = identity?.opt("active") as? String
+  val form = identity?.opt("form") as? String
+  val strength = identity?.opt("strength") as? String
+  if (bitmap == null && family && category == "medicine" && !active.isNullOrBlank() && !form.isNullOrBlank() && !strength.isNullOrBlank()) {
+    Surface(color = manoCardSurface(), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, manoBorderColor()), modifier = Modifier.width(220.dp)) {
+      Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+          Surface(color = Color.White, shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color(0xFF74978B)), modifier = Modifier.size(40.dp,64.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+              Surface(color = Color(0xFF52876C), modifier = Modifier.fillMaxWidth().size(8.dp)) {}
+              Surface(color = Color(0xFFA6C4B8), modifier = Modifier.padding(horizontal = 4.dp).fillMaxWidth().size(4.dp)) {}
+              Surface(color = Color(0xFFDCE5DD), modifier = Modifier.padding(horizontal = 4.dp).fillMaxWidth().size(4.dp)) {}
+            }
+          }
+          Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(active, style = MaterialTheme.typography.titleSmall)
+            Text(form, style = MaterialTheme.typography.bodySmall)
+            Text(strength, style = MaterialTheme.typography.titleSmall)
+          }
+        }
+        Text("نمای شماتیک · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز", style = MaterialTheme.typography.labelSmall)
+      }
+    }
+    return
+  }
   Column(modifier = Modifier.width(80.dp), horizontalAlignment = Alignment.CenterHorizontally) {
   Surface(
     color = if (bitmap == null) manoCardSurface() else Color.White,
