@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.36",
+  "revision": "2026-12-02.37",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -6594,7 +6594,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://darunet.com/drugs/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88/",
+        "image": "https://darunet.com/wp-content/uploads/2024/06/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88.jpg",
+        "type": "retailer",
+        "note": "نمای مستقل جعبه هیدروکورتیزون ایران دارو ۱ درصد پماد موضعی ۱۵ گرم؛ استات در مرجع هویت پیلیکس med-7kog آمده است؛ متن توضیحی فروشگاه درباره بوتیرات متعارض است و به عنوان مرجع بالینی استفاده نمی‌شود. فقط مرجع تصویری برای بازبینی؛ فایل محلی و مجوز بازنشر تأیید نشده‌اند."
+      },
       "drugGroup": "dermatologic",
       "reportedIdentity": {
         "active": "هیدروکورتیزون استات",
@@ -7054,7 +7059,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://darunet.com/drugs/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%85%D9%88%D9%BE%DB%8C%D8%B1%D9%88%D8%B3%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88/",
+        "image": "https://darunet.com/wp-content/uploads/2024/06/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%85%D9%88%D9%BE%DB%8C%D8%B1%D9%88%D8%B3%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88.jpg",
+        "type": "retailer",
+        "note": "نمای مستقل جعبه موپیروسین ناژو ۲ درصد پماد موضعی ۱۵ گرم؛ از تصویر خوانا است. فقط مرجع تصویری برای بازبینی؛ فایل محلی و مجوز بازنشر تأیید نشده‌اند."
+      },
       "drugGroup": "dermatologic",
       "reportedIdentity": {
         "active": "موپیروسین",
