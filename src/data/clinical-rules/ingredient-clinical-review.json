@@ -350,6 +350,39 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "cefixime-oral-suspension",
+      "active": "سفیکسیم",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "سفالوسپورین خوراکی نسل سوم",
+      "scope": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است.",
+      "warnings": [
+        "حساسیت شناخته‌شده به سفیکسیم یا سفالوسپورین‌ها منع مصرف است.",
+        "در واکنش حساسیتی شدید ارزیابی فوری لازم است.",
+        "اسهال شدید یا پایدار نیازمند بررسی C. difficile است.",
+        "اختلال کلیوی و خطر خونریزی نیازمند ارزیابی پیش از تجویز هستند."
+      ],
+      "interactions": [
+        "کاربامازپین؛ احتمال افزایش غلظت پلاسمایی.",
+        "وارفارین و سایر ضدانعقادها؛ احتمال افزایش زمان پروترومبین.",
+        "احتمال اختلال در برخی روش‌های آزمایش گلوکز ادرار و تست کومبس."
+      ],
+      "administration": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
+      "sourceSection": "Sections 2, 4, 5, 7, 8.4, 8.6",
+      "dose": null,
+      "productKeys": [
+        "family:cefixime-tehranchemie",
+        "family:afaxim-afachemi",
+        "family:loprax-exir",
+        "family:cefixigen-behestan"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
