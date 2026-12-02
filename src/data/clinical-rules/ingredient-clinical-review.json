@@ -1495,6 +1495,81 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "neomycin-combination-ear",
+      "active": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+      "forms": [
+        "سوسپانسیون قطره گوشی"
+      ],
+      "className": "آنتی بیوتیک آمینوگلیکوزیدی ترکیبی با کورتیکواستروئید",
+      "scope": "عفونت حساس مجرای خارجی گوش",
+      "warnings": [
+        "در سوراخ بودن پرده صماخ مصرف نشود؛ خطر اتوتوکسیسیته و حساسیت تماسی."
+      ],
+      "interactions": [
+        "بررسی مستقل تداخلات لازم است."
+      ],
+      "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a601061.html",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:mixacort-sina-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "acetic-hydrocortisone-ear",
+      "active": "هیدروکورتیزون + استیک اسید",
+      "forms": [
+        "محلول قطره گوشی"
+      ],
+      "className": "اسیدی کننده موضعی همراه کورتیکواستروئید",
+      "scope": "التهاب و عفونت مجرای خارجی گوش؛ نیازمند تشخیص",
+      "warnings": [
+        "سلامت پرده صماخ و محدودیت سنی بررسی شود؛ احتمال سوزش موضعی."
+      ],
+      "interactions": [
+        "بررسی مستقل تداخلات لازم است."
+      ],
+      "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=hydrocortisone%20acetic%20acid",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:otisept-sina-10"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ciprofloxacin-dexamethasone-ear",
+      "active": "سیپروفلوکساسین + دگزامتازون",
+      "forms": [
+        "سوسپانسیون قطره گوشی"
+      ],
+      "className": "فلوروکینولون همراه کورتیکواستروئید",
+      "scope": "اوتیت خارجی یا اوتیت میانی با لوله تهویه طبق مجوز فرآورده",
+      "warnings": [
+        "حساسیت به کینولون و عفونت قارچی یا ویروسی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی مستقل تداخلات لازم است."
+      ],
+      "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a607010.html",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:ciprosonate-sina-otic"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
