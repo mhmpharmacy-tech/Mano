@@ -57,5 +57,6 @@ fun ClinicalRuleReviewDeskNative() {
   CoughReviewDeskNative()
   NeonatalDropsReviewDeskNative()
   SupplementCompareDeskNative()
+  IranProductEvidenceDeskNative()
 
 }
