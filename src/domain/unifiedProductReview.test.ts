@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":453,"missing_pack":43,"missing_manufacturer":456,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":1,"missing_photo":451,"missing_pack":43,"missing_manufacturer":456,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -239,4 +239,16 @@ test('legacy product classification cannot be altered to bypass formula comparis
  const bad=JSON.parse(JSON.stringify(d));const p=bad.items.find((x:{origin:string;group:string})=>x.origin==='base'&&x.group==='formula');assert.ok(p);p.group='supplement';assert.equal(validate(bad),false);
  p.group='formula';p.drugGroup='respiratory';assert.equal(validate(bad),false);
  p.drugGroup=null;p.name=null;assert.equal(validate(bad),false);
+});
+
+
+test('official packshot evidence is linked separately without granting photo approval',()=>{
+ for(const id of ['pre-nan-400','bsk-dear-bear-multi-60']){
+  const p=d.items.find(p=>p.key==='family:'+id);
+  assert.ok(p?.photoReference);
+  assert.ok(p.sources.includes(p.photoReference));
+  assert.equal(p.photoApproved,false);
+  assert.equal(p.clinicalApproved,false);
+  assert.equal(p.labelVerified,false);
+ }
 });
