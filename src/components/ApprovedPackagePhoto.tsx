@@ -1,11 +1,13 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useId } from 'react';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { X } from 'lucide-react';
 import raw from '../data/catalog-review/photo-approvals.json?raw';
 import candidateRaw from '../data/catalog-review/photo-candidates.json?raw';
+import familyRaw from '../data/catalog-review/family-photo-candidates.json?raw';
 
 const files = import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' });
 const candidateFiles = import.meta.glob<string>('../data/catalog-review/candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' });
+const familyFiles = import.meta.glob<string>('../data/catalog-review/family-candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' });
 type Entry = {category: string; id: string; sha256: string};
 const registry = JSON.parse(raw) as {schemaVersion: number; approved: Entry[]};
 const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e => e.category + '/' + e.id) : []);
@@ -13,16 +15,19 @@ const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e 
 const candidateRegistry = JSON.parse(candidateRaw) as {schemaVersion: number; status: string; candidates: Entry[]};
 const candidates = new Set(candidateRegistry.schemaVersion === 1 && candidateRegistry.status === 'visual_review_only' ? candidateRegistry.candidates.map(e => e.category + '/' + e.id) : []);
 
-export function ApprovedPackagePhoto({category, productId, name}: {category: string; productId: string; name: string}) {
+const familyRegistry = JSON.parse(familyRaw) as typeof candidateRegistry;
+const familyCandidates = new Set(familyRegistry.schemaVersion === 1 && familyRegistry.status === 'visual_review_only' ? familyRegistry.candidates.map(e => e.category + '/' + e.id) : []);
+
+export function ApprovedPackagePhoto({category, productId, name, family = false}: {category: string; productId: string; name: string; family?: boolean}) {
   const key = category + '/' + productId;
-  const approvedPath = approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined;
-  const candidatePath = import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined;
+  const approvedPath = !family && approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined;
+  const candidatePath = import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' ? (family ? (familyCandidates.has(key) ? familyFiles['../data/catalog-review/family-candidate-photos/' + key + '.webp'] : undefined) : (candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined)) : undefined;
   const path = approvedPath ?? candidatePath;
   const [failedUrl, setFailedUrl] = useState<string>();
   const [opened, setOpened] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const dialogId = 'mano-packshot-' + productId;
+  const dialogId = 'mano-packshot-' + useId();
   const label = (approvedPath ? 'تصویر بسته‌بندی ' : 'تصویر پیشنهادی برای بازبینی ') + name;
   const frame = "flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-[12px] border border-[#E5E0D5] bg-white dark:border-[#264148]";
   return path && path !== failedUrl ? (
