@@ -15,6 +15,8 @@ import com.example.domain.util.recordedLiquidLabelFromCloud
 import com.example.domain.util.summarizeRecordedMass
 import com.example.domain.util.summarizeRecordedWeightMass
 import com.example.domain.util.ClinicalRuleReview
+import com.example.domain.util.clinicalReviewWorksheet
+import com.example.domain.util.buildClinicalReviewWorksheetText
 import org.robolectric.RuntimeEnvironment
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.TimelineDosePoint
@@ -323,5 +325,21 @@ class ManoCooldownAndSummaryTest {
     assertNull(ClinicalRuleReview.inspect(raw.replace("REVIEW_ONLY","ACTIVE")).pendingCount)
     assertNull(ClinicalRuleReview.inspect(raw.replace("NEEDS_CLINICAL_REVIEW","APPROVED")).pendingCount)
     assertNull(ClinicalRuleReview.inspect(null).pendingCount)
+  }
+  @Test
+  fun clinicalReviewWorksheetIsReadOnlyAndVersionBound() {
+    val raw = RuntimeEnvironment.getApplication().assets.open("fever-rule-review.json").bufferedReader().use { it.readText() }
+    val desk = clinicalReviewWorksheet(raw)
+    assertEquals(8, desk?.rules?.size)
+    desk?.rules?.forEach { rule ->
+      assertTrue(rule.inputsFa.isNotEmpty())
+      assertTrue(rule.sources.isNotEmpty())
+      val draft = buildClinicalReviewWorksheetText(raw,rule.id).orEmpty()
+      assertTrue(draft.contains("NEEDS_CLINICAL_REVIEW"))
+      assertTrue(draft.contains("فعال‌سازی: ممنوع"))
+      assertTrue(draft.contains("بازبین مستقل"))
+    }
+    assertNull(buildClinicalReviewWorksheetText(raw,"missing"))
+    assertNull(clinicalReviewWorksheet(raw.replace("REVIEW_ONLY","ACTIVE")))
   }
 }

@@ -35,3 +35,44 @@ object ClinicalRuleReview {
     ClinicalRuleReviewStatus(rules.size)
   }.getOrElse { ClinicalRuleReviewStatus(null) }
 }
+
+// Read-only worksheet from the same validated bundled manifest. No user role or UI action can activate a rule.
+data class ClinicalReviewSource(val publisher: String, val locator: String, val url: String)
+data class ClinicalReviewRule(val id: String, val titleFa: String, val inputsFa: List<String>, val sources: List<ClinicalReviewSource>)
+data class ClinicalReviewWorksheet(val revision: String, val rules: List<ClinicalReviewRule>)
+val clinicalReviewGapsFa = listOf("تطبیق برچسب و فرآورده ایران","نسخه ثابت منبع و هش شواهد","حدود و استثناهای بالینی مستند","بررسی مستقل دو بازبین","تاریخ بازبینی و مجوز فعال‌سازی")
+private val reviewInputLabels = mapOf("ageAtDose" to "سن زمان مصرف","weightAtDose" to "وزن اندازه‌گیری‌شده زمان مصرف","actualIngredient" to "ماده مؤثره واقعی","productLabel" to "برچسب واقعی فرآورده","recordedMass" to "مقدار ثبت‌شده به میلی‌گرم","clinicalExceptions" to "استثناهای بالینی","allProducts24h" to "تمام فرآورده‌های ۲۴ ساعت اخیر","completeExposureHistory" to "سابقه کامل مصرف","indication" to "اندیکاسیون","verifiedIngredientLists" to "فهرست اجزای تأییدشده","clinicianInstruction" to "دستور مکتوب پزشک","allergies" to "حساسیت‌ها","comorbidities" to "بیماری‌های همراه","concurrentMedications" to "داروهای هم‌زمان","hydration" to "وضعیت آب بدن")
+fun clinicalReviewWorksheet(raw: String?): ClinicalReviewWorksheet? {
+  if (ClinicalRuleReview.inspect(raw).pendingCount == null) return null
+  return runCatching {
+    val root = Json.parseToJsonElement(requireNotNull(raw)).jsonObject
+    val sources = root.getValue("sources").jsonObject
+    ClinicalReviewWorksheet(root.getValue("revision").jsonPrimitive.content, root.getValue("rules").jsonArray.map { item ->
+      val rule = item.jsonObject
+      ClinicalReviewRule(rule.getValue("id").jsonPrimitive.content, rule.getValue("titleFa").jsonPrimitive.content,
+        rule.getValue("requiredInputs").jsonArray.map { input -> input.jsonPrimitive.content.let { reviewInputLabels[it] ?: it } },
+        rule.getValue("sourceIds").jsonArray.map { source ->
+          val s = sources.getValue(source.jsonPrimitive.content).jsonObject
+          ClinicalReviewSource(s.getValue("publisher").jsonPrimitive.content, s.getValue("locator").jsonPrimitive.content, s.getValue("url").jsonPrimitive.content)
+        })
+    })
+  }.getOrNull()
+}
+fun buildClinicalReviewWorksheetText(raw: String?, id: String): String? {
+  val desk = clinicalReviewWorksheet(raw) ?: return null
+  val rule = desk.rules.firstOrNull { it.id == id } ?: return null
+  return buildList {
+    add("MANO • پیش‌نویس بازبینی علمی؛ نه تأیید درمان")
+    add("نسخه: ${desk.revision} | شناسه: ${rule.id}")
+    add(rule.titleFa)
+    add("ورودی‌های مورد نیاز: " + rule.inputsFa.joinToString("، "))
+    rule.sources.forEach { add("${it.publisher} | ${it.locator} | ${it.url}") }
+    add("موارد تکمیل‌نشده:")
+    clinicalReviewGapsFa.forEach { add("□ $it") }
+    add("نتیجه بررسی و دلیل: …")
+    add("بازبین اول و تاریخ: …")
+    add("بازبین مستقل و تاریخ: …")
+    add("وضعیت: NEEDS_CLINICAL_REVIEW — فعال‌سازی: ممنوع")
+    add("این برگه بدون اطلاعات بیمار و بدون ثبت تأیید رسمی است.")
+  }.joinToString("\n")
+}
