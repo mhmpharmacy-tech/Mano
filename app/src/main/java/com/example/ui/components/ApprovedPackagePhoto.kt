@@ -43,6 +43,17 @@ import org.json.JSONObject
 @Composable
 internal fun ApprovedPackagePhoto(category: String, productId: String, name: String, family: Boolean = false) {
   val context = LocalContext.current
+  val representative = remember(context, category, productId, family) {
+    if (!family || category != "medicine" || !BuildConfig.CARE_REVIEW_BUILD) null else runCatching {
+      val registry = context.assets.open("family-photo-candidates.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      require(registry.getInt("schemaVersion") == 1 && registry.getString("status") == "visual_review_only")
+      registry.optJSONObject("representatives")?.optJSONObject(productId)?.let {
+        it.getString("id") to it.getString("name")
+      }
+    }.getOrNull()
+  }
+  val imageProductId = representative?.first ?: productId
+  val imageName = representative?.second ?: name
   var opened by remember(category, productId, family) { mutableStateOf(false) }
   var zoomed by remember(category, productId, family) { mutableStateOf(false) }
   val photo = remember(context, category, productId, family) {
@@ -54,9 +65,9 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
         val list = root.getJSONArray(listName)
         val match = (0 until list.length()).any { i ->
           val entry = list.getJSONObject(i)
-          entry.getString("category") == category && entry.getString("id") == productId
+          entry.getString("category") == category && entry.getString("id") == imageProductId
         }
-        if (!match) null else context.assets.open("$folder/$category/$productId.webp").use {
+        if (!match) null else context.assets.open("$folder/$category/$imageProductId.webp").use {
           BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 })?.asImageBitmap()?.let { bitmap -> bitmap to candidate }
         }
       }.getOrNull()
@@ -75,7 +86,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   ) {
     Box(contentAlignment = Alignment.Center) {
       if (bitmap != null) {
-        Image(bitmap = bitmap, contentDescription = if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
+        Image(bitmap = bitmap, contentDescription = if (representative != null) "تصویر نماینده برای بازبینی $imageName" else if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
       } else {
         Text("تصویر تأیید نشده", style = MaterialTheme.typography.labelSmall,
           textAlign = TextAlign.Center, modifier = Modifier.padding(4.dp))
@@ -83,7 +94,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
   }
     if (photo?.second == true) {
-      Text("در حال بازبینی", style = MaterialTheme.typography.labelSmall,
+      Text(if (representative != null) "عکس نماینده" else "در حال بازبینی", style = MaterialTheme.typography.labelSmall,
         textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
     }
   }
@@ -91,22 +102,23 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     val full = remember(context, category, productId, family, photo.second) {
       runCatching {
         val folder = if (family) "family-candidate-photos" else if (photo.second) "candidate-photos" else "photos"
-        context.assets.open("$folder/$category/$productId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+        context.assets.open("$folder/$category/$imageProductId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
       }.getOrNull()
     }
     Dialog(onDismissRequest = { opened = false }) {
       Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
         Column(modifier = Modifier.padding(14.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-          Text(name, style = MaterialTheme.typography.titleSmall)
+          Text(imageName, style = MaterialTheme.typography.titleSmall)
+          if (representative != null) Text("عکس نماینده است؛ برند و حجم بسته ممکن است با محصول انتخاب‌شده تفاوت داشته باشد.", style = MaterialTheme.typography.bodySmall)
           Text("مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست.", style = MaterialTheme.typography.bodySmall)
           if (full != null) {
             OutlinedButton(onClick = { zoomed = !zoomed }) { Text(if (zoomed) "نمایش متناسب با صفحه" else "بزرگ‌نمایی جزئیات") }
             if (zoomed) {
               Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
-                Image(bitmap = full, contentDescription = name, contentScale = ContentScale.Fit, modifier = Modifier.size(640.dp))
+                Image(bitmap = full, contentDescription = imageName, contentScale = ContentScale.Fit, modifier = Modifier.size(640.dp))
               }
             } else {
-              Image(bitmap = full, contentDescription = name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp))
+              Image(bitmap = full, contentDescription = imageName, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp))
             }
           } else Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
           TextButton(onClick = { opened = false }, modifier = Modifier.align(Alignment.End)) { Text("بستن تصویر") }
