@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.1",
+  "revision": "2026-12-02.2",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -25,7 +25,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "cerelac-wheat-apple-milk",
@@ -38,7 +39,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "cerelac-rice-milk",
@@ -51,7 +53,13 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.nestle.ir/fa/brands/cerelac-6-months",
+        "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/6month.png",
+        "type": "manufacturer",
+        "note": "تصویر فرنی برنج؛ ترکیب و وزن دقیق هنوز نیازمند تطبیق"
+      }
     },
     {
       "id": "cerelac-wheat-date-milk",
@@ -64,7 +72,13 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/8month.png",
+        "type": "manufacturer",
+        "note": "تصویر گندم و تکه‌های خرما؛ وزن و شناسه دقیق هنوز نیازمند تطبیق"
+      }
     },
     {
       "id": "tru-vital-rice-milk",
@@ -77,7 +91,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "trulac-wheat-milk",
@@ -90,7 +105,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "pelargin-kids",
@@ -103,7 +119,13 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://pharmindo.com/product/pelargin-kids-syrup-2/",
+        "image": "https://pharmindo.com/wp-content/uploads/2024/11/pelargin-kid-1.jpg",
+        "type": "retailer",
+        "note": "نمای جعبه و بطری ۱۲۰ میلی‌لیتر؛ نسخه برچسب نیازمند بررسی"
+      }
     },
     {
       "id": "pediabest-cough",
@@ -116,7 +138,13 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://dr-shima.com/product/pedia-best-cough/",
+        "image": "https://dr-shima.com/wp-content/uploads/2025/03/syrup-best-cough.webp",
+        "type": "retailer",
+        "note": "نمای بسته ۱۵۰ میلی‌لیتر؛ برچسب دقیق و حقوق بازنشر بررسی نشده"
+      }
     },
     {
       "id": "tylofen-exir",
@@ -129,7 +157,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "minophen-minoo",
@@ -142,7 +171,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "volotil-kharazmi",
@@ -155,7 +185,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "acetaminophen-shafa",
@@ -168,7 +199,8 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
     },
     {
       "id": "pediabest-iron",
@@ -181,7 +213,218 @@
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
-      "photoApproval": null
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "zingavish-artiman",
+      "category": "cough",
+      "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر",
+      "brand": "سلامت گستر آرتیمان",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "tussiyan-kids-goldaru",
+      "category": "cough",
+      "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
+      "brand": "گل دارو",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "bronchotidi-toliddaru",
+      "category": "cough",
+      "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر",
+      "brand": "تولید دارو",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "pelargin-drops",
+      "category": "cough",
+      "name": "قطره پلارژین ۳۰ میلی‌لیتر",
+      "brand": "پارس گیتا دارو",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "asmavit-vitabiotics",
+      "category": "cough",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "brand": "ویتابیوتیکس",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "bb-cold-goldaru",
+      "category": "cough",
+      "name": "پماد ب ب کلد ۳۰ گرم",
+      "brand": "گل دارو",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "ivoramy-kids-ahura",
+      "category": "cough",
+      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+      "brand": "اهورادارو",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "pedi-cough-dineh",
+      "category": "cough",
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
+      "brand": "دینه",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "respovit-vitane",
+      "category": "cough",
+      "name": "شربت رسپوویت ۲۰۰ میلی‌لیتر",
+      "brand": "ویتان",
+      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "cerelac-wheat-fruit-milk",
+      "category": "food",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "brand": "نستله",
+      "source": "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "cerelac-wheat-honey-milk",
+      "category": "food",
+      "name": "سرلاک گندم و عسل با شیر ۴۰۰ گرم",
+      "brand": "نستله",
+      "source": "https://digionlinepharmacy.com/product/cerelac-wheat-and-honey-with-milk/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "cerelac-wheat-banana-milk",
+      "category": "food",
+      "name": "سرلاک گندم و موز با شیر ۴۰۰ گرم",
+      "brand": "نستله",
+      "source": "https://daroocheh.com/Product/nestle-cerelac-wheat-and-banana-with-milk-400-g/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "cerelac-multigrain-fruit",
+      "category": "food",
+      "name": "سرلاک چند غله چند میوه همراه شیر ۴۰۰ گرم",
+      "brand": "نستله",
+      "source": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "cerelac-almond-puree",
+      "category": "food",
+      "name": "سرلاک پوره بادام (هویت بسته نیازمند بررسی)",
+      "brand": "نستله",
+      "source": "https://www.nestle.ir/fa/brands/cerelac-6-months",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "cerelac-nutribiscuit",
+      "category": "food",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "brand": "نستله",
+      "source": "https://www.nestle.ir/fa/brands/nutribiscuit",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
     }
   ]
 }

@@ -78,6 +78,8 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
     Text(p.getString("name"),fontWeight=FontWeight.Bold)
     Text(p.getString("brand")+" — نیازمند تطبیق برچسب",style=MaterialTheme.typography.bodySmall)
     SelectionContainer{Text(p.getString("source"),style=MaterialTheme.typography.bodySmall)}
+    val photo=p.optJSONObject("photoReference")
+    if(photo!=null){Text("مرجع عکس — فایل محلی دریافت نشده",style=MaterialTheme.typography.bodySmall);SelectionContainer{Text(photo.getString("page"),style=MaterialTheme.typography.bodySmall)}}else Text("عکس دقیق هنوز پیدا نشده است.",style=MaterialTheme.typography.bodySmall)
     HorizontalDivider()
    }
   }

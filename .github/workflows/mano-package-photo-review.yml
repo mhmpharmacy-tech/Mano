@@ -30,7 +30,7 @@ permissions:
   actions: read
 jobs:
   review:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'review/catalog-package-photos-20261201' || github.head_ref == 'review/catalog-release-integration-20261202')
+    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'review/catalog-package-photos-20261201' || github.head_ref == 'review/catalog-release-integration-20261202' || github.head_ref == 'feature/premium-family-care-20261202')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
