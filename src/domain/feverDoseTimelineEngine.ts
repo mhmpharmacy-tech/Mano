@@ -4,6 +4,7 @@ import type {
   TimelineDosePoint,
   TimelineTempPoint,
 } from './models.ts';
+import { clinicalRuleReviewStatus } from './clinicalRuleReview.ts';
 import { resolveClinicalAge, shouldShowFeverAlert } from './clinicalAge.ts';
 import { toAsciiDigits } from './persianNormalizer.ts';
 
@@ -431,5 +432,12 @@ export function buildDoctorTimelineReportFa(
         lines.push(`• ${d.givenAtLabelFa}: ${d.medicationNameFa} — ${d.volumeMlText}${notePart}`);
       });
   }
+  for (const st of [snapshot.acetaminophenStatus, snapshot.ibuprofenStatus]) {
+    if (st.dosesLast24h > 0) {
+      lines.push(st.medFamilyLabelFa + ': ' + formatRecordedMassFa(st.recordedMass));
+      lines.push(st.medFamilyLabelFa + ': ' + formatRecordedWeightMassFa(st.recordedWeightMass));
+    }
+  }
+  lines.push(clinicalRuleReviewStatus().noticeFa);
   return lines.join('\n');
 }

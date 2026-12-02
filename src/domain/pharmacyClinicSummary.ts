@@ -1,3 +1,4 @@
+import { clinicalRuleReviewStatus } from './clinicalRuleReview.ts';
 import type { ChildProfile } from './models.ts';
 import type { FeverDoseTimelineSnapshot } from './feverDoseTimelineEngine.ts';
 import { evaluateHighFeverAlert, formatTempC, formatRecordedMassFa, formatRecordedWeightMassFa } from './feverDoseTimelineEngine.ts';
@@ -110,6 +111,7 @@ export function buildPharmacyClinicSummary({
     lines.push(`هشدار بالینی فعال: ${redFlagNoticeFa}`);
   }
 
+  lines.push(clinicalRuleReviewStatus().noticeFa);
   lines.push('توضیح: خلاصه داده‌های ثبت‌شده توسط خانواده برای بررسی پزشک یا داروساز.');
 
   return {

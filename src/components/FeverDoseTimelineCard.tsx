@@ -16,6 +16,7 @@ import {
   parseReportedLiquidLabel,
   validateTimelineTemperature,
 } from '../domain/timelineEntryInput.ts';
+import { clinicalRuleReviewStatus } from '../domain/clinicalRuleReview.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { AccessibleDialog } from './AccessibleDialog.tsx';
 import { PharmacyClinicSummaryCard } from './PharmacyClinicSummaryCard.tsx';
@@ -265,6 +266,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
       <p className="mt-3 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">این جدول فقط زمان و تعداد نوبت‌های ثبت‌شده را بررسی می‌کند؛ مقدار کل، غلظت، وزن و تداخلات تأیید نشده‌اند. نبود ثبت به معنی عدم مصرف نیست.</p>
 
+      <p data-testid="clinical-rule-review-notice" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">{clinicalRuleReviewStatus().noticeFa}</p>
       {/* Chronological Event Feed */}
       <div className="mt-4">
         {displayEvents.length === 0 ? (

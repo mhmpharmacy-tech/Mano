@@ -62,6 +62,8 @@ import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.formatRecordedMassFa
 import com.example.domain.util.formatRecordedWeightMassFa
+import com.example.domain.util.ClinicalRuleReview
+import androidx.compose.ui.platform.LocalContext
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
@@ -309,6 +311,8 @@ fun FeverDoseTimelineCard(
   onOpenVisitDraftStudio: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val context = LocalContext.current
+  val clinicalReview = remember(context) { ClinicalRuleReview.inspect(runCatching { context.assets.open("fever-rule-review.json").bufferedReader().use { it.readText() } }.getOrNull()) }
   val tempFocusRequester = remember { FocusRequester() }
   var tempText by remember { mutableStateOf("") }
   var selectedSite by remember { mutableStateOf("زیربغلی") }
@@ -419,6 +423,8 @@ fun FeverDoseTimelineCard(
       style = MaterialTheme.typography.bodySmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+
+    Text(clinicalReview.noticeFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("clinical_rule_review_notice"))
 
     if (activeDuplicateWarnings.isNotEmpty()) {
       SeverityAlert(

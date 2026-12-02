@@ -14,6 +14,8 @@ import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.recordedLiquidLabelFromCloud
 import com.example.domain.util.summarizeRecordedMass
 import com.example.domain.util.summarizeRecordedWeightMass
+import com.example.domain.util.ClinicalRuleReview
+import org.robolectric.RuntimeEnvironment
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
@@ -312,5 +314,14 @@ class ManoCooldownAndSummaryTest {
     }
     assertNull(summarizeRecordedWeightMass(listOf(d,d.copy(id="e",volumeMlText="10 قطره")),"acetaminophen").totalMgPerKg)
     assertNull(summarizeRecordedWeightMass(emptyList(),"acetaminophen").totalMgPerKg)
+  }
+  @Test
+  fun clinicalRuleAssetIsReviewOnlyAndFailsClosed() {
+    val raw = RuntimeEnvironment.getApplication().assets.open("fever-rule-review.json").bufferedReader().use { it.readText() }
+    assertEquals(8, ClinicalRuleReview.inspect(raw).pendingCount)
+    assertEquals(0, ClinicalRuleReview.inspect(raw).activeCount)
+    assertNull(ClinicalRuleReview.inspect(raw.replace("REVIEW_ONLY","ACTIVE")).pendingCount)
+    assertNull(ClinicalRuleReview.inspect(raw.replace("NEEDS_CLINICAL_REVIEW","APPROVED")).pendingCount)
+    assertNull(ClinicalRuleReview.inspect(null).pendingCount)
   }
 }

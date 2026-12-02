@@ -39,6 +39,7 @@ import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.formatRecordedMassFa
 import com.example.domain.util.formatRecordedWeightMassFa
+import com.example.domain.util.CLINICAL_RULE_NOTICE_FA
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
@@ -151,6 +152,7 @@ object PharmacyClinicSummaryBuilder {
       if (redFlag != null) {
         add("هشدار بالینی فعال: $redFlag")
       }
+      add(CLINICAL_RULE_NOTICE_FA)
       add("توضیح: خلاصه داده‌های ثبت‌شده توسط خانواده برای بررسی پزشک یا داروساز.")
     }
 
