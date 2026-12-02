@@ -35,27 +35,69 @@ import org.json.JSONObject
     OutlinedTextField(query,{query=it.take(100);page=0;chosen=emptyList();detail=""},label={Text("جست‌وجوی نام یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
     Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;chosen=emptyList();detail="";menu=false})}}}
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
+    if (chosen.size == 2) {
+     val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
+     if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
+      NativeEvidenceComparison(pair, states)
+     } else Text("دو فرآورده از یک دسته انتخاب کنید. برای دارو، مادهٔ مؤثره نیز باید یکسان باشد.")
+    }
     rows.drop(page*12).take(12).forEach{p->
      val key=p.getString("key")
      TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.getString("name"),fontWeight=FontWeight.Bold)}
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
      Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای مقایسه مستندات")}
-     if(detail==key)UnifiedEvidenceNative(p,states)
+     if(detail==key) androidx.compose.runtime.key(key) {
+      UnifiedEvidenceNative(p,states)
+      CounselingReviewDeskNative(productName = p.getString("name"))
+     }
      HorizontalDivider()
     }
     Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<rows.size,onClick={page++}){Text("بعدی")};TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}}
-    if(chosen.size==2){val pair=items.filter{it.optString("key") in chosen};if(pair.size==2&&listOf("group","sourceCategory","drugGroup").all{pair[0].optString(it)==pair[1].optString(it)}){Text("مقایسه هویت و مستندات — نه جایگزینی",fontWeight=FontWeight.Bold);pair.forEach{UnifiedEvidenceNative(it,states)}}else Text("دو محصول از یک دسته و گروه دارویی انتخاب کنید.")}
+
    }
   }
  }
 }
+private fun comparableEvidence(first: JSONObject, second: JSONObject): Boolean {
+ if (listOf("group","sourceCategory","drugGroup").any { first.opt(it) != second.opt(it) }) return false
+ if (first.optString("group") != "medicine") return true
+ val active = first.optJSONObject("reportedIdentity")?.opt("active") as? String
+ return !active.isNullOrBlank() && active == second.optJSONObject("reportedIdentity")?.opt("active")
+}
+
+private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strength" to "قدرت یا غلظت", "form" to "شکل فرآورده", "manufacturer" to "تولیدکننده", "authorizationHolder" to "صاحب پروانه")
+
+@Composable private fun NativeEvidenceComparison(pair: List<JSONObject>, states: Map<String,String>) {
+ Text("مقایسه مشخصات گزارش‌شده", fontWeight = FontWeight.Bold)
+ val fields = buildList<Pair<String,List<String?>>> {
+  add("فرآورده" to pair.map { it.optString("name").substringBefore(" — ").substringBefore("،") })
+  reportedFields.forEach { (key,label) -> add(label to pair.map { it.optJSONObject("reportedIdentity")?.opt(key) as? String }) }
+  add("مقدار بسته" to pair.map { (it.optJSONObject("reportedIdentity")?.opt("pack") as? String) ?: it.opt("pack") as? String })
+  add("برند یا شرکت منبع" to pair.map { it.opt("company") as? String })
+  add("ترکیبات ثبت‌شده" to pair.map { p -> p.optJSONArray("ingredients")?.let { a -> (0 until a.length()).joinToString("، ") { a.optString(it) } } })
+  add("وضعیت شواهد" to pair.map { states[it.optString("sourceStatus")] })
+ }
+ fields.filter { (_, values) -> values.any { !it.isNullOrBlank() } }.forEach { (label,values) ->
+  Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+   Text(label, Modifier.weight(0.8f), style = MaterialTheme.typography.labelSmall)
+   values.forEach { Text(it?.takeIf(String::isNotBlank) ?: "نامشخص", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall) }
+  }
+  HorizontalDivider()
+ }
+ Text("تطبیق IRC و برچسب هر دو بسته در انتظار بررسی داروساز است.", style = MaterialTheme.typography.bodySmall)
+}
+
 @Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
  Text(p.optString("name"),fontWeight=FontWeight.Bold)
- Text("شرکت گزارش‌شده: "+value("company"))
- Text("بسته ساختاریافته: "+value("pack"))
+ Text("نام تجاری یا شرکت درج‌شده در منبع: "+value("company"))
+ val identity = p.optJSONObject("reportedIdentity")
+ Text("مقدار بسته در منبع: "+((identity?.opt("pack") as? String) ?: value("pack")))
+ if (identity != null) {
+  reportedFields.forEach { (key, label) -> Text("$label: "+((identity.opt(key) as? String) ?: missing)) }
+ }
  Text("ترکیبات اولیه: "+if(ing==null||ing.length()==0)missing else (0 until ing.length()).joinToString("، "){ing.optString(it)})
  Text("وضعیت شواهد: "+(states[p.optString("sourceStatus")]?:missing))
  Text("IRC / GTIN، سن، دوز و برچسب: "+missing)

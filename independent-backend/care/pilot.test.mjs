@@ -143,6 +143,34 @@ try{
   assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
   const desk=s.getByTestId('private-care-desk');
+  const lab=profile.getByTestId('child-lab-worksheet');
+  await lab.locator('summary').click();
+  for (const [label,value] of [['نام آزمایش','نمونه'],['نتیجه عددی','۱۲٫۵'],['حد پایین چاپ‌شده','۱۰'],['حد بالای چاپ‌شده','۱۵'],['واحد کنار نتیجه','mg/L'],['واحد محدوده مرجع','mg/dL']]) {
+    await lab.getByLabel(label,{exact:true}).fill(value);
+  }
+  await lab.getByRole('checkbox').first().check();
+  await lab.getByText(/واحدها یکسان نیستند/).waitFor();
+  await lab.getByLabel('واحد محدوده مرجع').fill('mg/L');
+  assert.equal(await lab.getByRole('checkbox').first().isChecked(),false);
+  await lab.getByRole('checkbox').first().check();
+  await lab.getByText(/در محدوده عددی چاپ‌شده/).waitFor();
+  await lab.getByRole('checkbox').nth(1).check();
+  await lab.getByRole('alert').waitFor();
+  assert.equal(await lab.getByText(/در محدوده عددی چاپ‌شده/).count(),0);
+  await lab.getByRole('button',{name:'پاک کردن کاربرگ'}).click();
+  await lab.locator('summary').click();
+  assert.equal(await profile.getByTestId('unified-product-review').count(),0);
+  const reviewDesk=desk.getByTestId('unified-product-review');
+  await reviewDesk.locator('summary').click();
+  await reviewDesk.getByLabel('جست‌وجو',{exact:true}).fill('آموراکس');
+  const choices=reviewDesk.getByRole('checkbox');
+  assert.equal(await choices.count(),2);
+  await choices.nth(0).check();
+  await choices.nth(1).check();
+  const comparison=reviewDesk.getByTestId('product-comparison');
+  await comparison.getByText('125 mg/5 mL',{exact:true}).waitFor();
+  await comparison.getByText('250 mg/5 mL',{exact:true}).waitFor();
+  await reviewDesk.locator('summary').click();
   const guard=desk.getByTestId('private-liquid-consistency');
   await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
   for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await guard.locator('[name='+name+']').fill(value);

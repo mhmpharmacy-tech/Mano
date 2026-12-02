@@ -1,12 +1,20 @@
 import registry from '../data/clinical-rules/family-care-intake.json';
 export const familyCareRegistry=registry;
-export const familyCareCategories:Record<string,string>={food:'سرلاک و غذای کمکی',cough:'سرفه و سرماخوردگی',medicine:'دارو',supplement:'مکمل',appetite_growth:'محصولات عرضه‌شده برای اشتها و رشد',colic_support:'فرآورده‌های کولیک و نفخ',teething:'محصولات دندان‌درآوردن',oral_care:'بهداشت دهان و دندان',diaper_care:'محافظت پوست ناحیه پوشک',skin_care:'مراقبت پوست کودک',baby_cleanser:'شوینده کودک',sun_care:'ضدآفتاب کودک',special_formula:'شیرخشک‌های تخصصی — صرفاً شناسایی',special_nutrition:'غذاهای ویژه پزشکی — صرفاً شناسایی'};
-export function comparePrintedLabRange(value:string,low:string,high:string,unit:string,confirmed:boolean):'below'|'within'|'above'|null{
- if(!confirmed||!unit.trim()||unit.length>40)return null;
- const parse=(v:string)=>{const a=v.trim().replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/٫/g,'.');if(!/^-?\d+(?:\.\d+)?$/.test(a)||a.length>24)return null;const n=Number(a);return Number.isFinite(n)?n:null;};
- const v=parse(value),l=parse(low),h=parse(high);
- if(v===null||l===null||h===null||l>=h)return null;
- return v<l?'below':v>h?'above':'within';
+export const familyCareCategories:Record<string,string>={formula:'شیرخشک',food:'سرلاک و غذای کمکی',cough:'سرفه و سرماخوردگی',medicine:'دارو',supplement:'مکمل',appetite_growth:'محصولات عرضه‌شده برای اشتها و رشد',colic_support:'فرآورده‌های کولیک و نفخ',teething:'محصولات دندان‌درآوردن',oral_care:'بهداشت دهان و دندان',diaper_care:'محافظت پوست ناحیه پوشک',skin_care:'مراقبت پوست کودک',baby_cleanser:'شوینده کودک',sun_care:'ضدآفتاب کودک',special_formula:'شیرخشک‌های تخصصی — صرفاً شناسایی',special_nutrition:'غذاهای ویژه پزشکی — صرفاً شناسایی'};
+// Scale all accepted decimals to the same precision so rounding cannot change a boundary.
+function printedNumber(input: string): bigint | null {
+ const decimal = input.trim().replace(/[۰-۹]/g, c => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)))
+  .replace(/[٠-٩]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace('٫', '.');
+ if (decimal.length > 24 || !/^-?\d+(?:\.\d+)?$/.test(decimal)) return null;
+ const [integer, fraction = ''] = decimal.split('.');
+ return BigInt(integer + fraction.padEnd(24, '0'));
+}
+
+export function comparePrintedLabRange(value: string, low: string, high: string, unit: string, confirmed: boolean, rangeUnit = unit): 'below' | 'within' | 'above' | null {
+ if (!confirmed || !unit.trim() || unit.length > 40 || rangeUnit.length > 40 || rangeUnit.trim() !== unit.trim()) return null;
+ const v = printedNumber(value), l = printedNumber(low), h = printedNumber(high);
+ if (v === null || l === null || h === null || l >= h) return null;
+ return v < l ? 'below' : v > h ? 'above' : 'within';
 }
 export const labRangeLabel={below:'کمتر از حد پایین چاپ‌شده',within:'در محدوده عددی چاپ‌شده',above:'بیشتر از حد بالای چاپ‌شده'} as const;
 

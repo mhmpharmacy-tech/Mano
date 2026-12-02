@@ -12,12 +12,12 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.components.SectionCard
 import org.json.JSONObject
 
-fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confirmed:Boolean):String? {
- if(!confirmed || unit.isBlank() || unit.length>40)return null
- fun number(raw:String):Double? {
+fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confirmed:Boolean,rangeUnit:String=unit):String? {
+ if(!confirmed || unit.isBlank() || unit.length>40 || rangeUnit.length>40 || unit.trim()!=rangeUnit.trim())return null
+ fun number(raw:String):java.math.BigDecimal? {
   val v=raw.trim().map { ch -> when(ch){ in '۰'..'۹' -> ('0'.code+ch.code-'۰'.code).toChar(); in '٠'..'٩' -> ('0'.code+ch.code-'٠'.code).toChar(); '٫'->'.'; else->ch } }.joinToString("")
   if(v.length>24||!Regex("""-?\d+(?:\.\d+)?""").matches(v))return null
-  return v.toDoubleOrNull()?.takeIf{it.isFinite()}
+  return v.toBigDecimalOrNull()
  }
  val v=number(value)?:return null;val l=number(low)?:return null;val h=number(high)?:return null
  if(l>=h)return null
@@ -40,26 +40,29 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
   }
  }
 }
-@Composable fun LabRangeWorksheetNative(){
+@Composable fun LabRangeWorksheetNative(onEdit: () -> Unit = {}){
  var expanded by remember{mutableStateOf(false)}
  var name by remember{mutableStateOf("")};var value by remember{mutableStateOf("")};var low by remember{mutableStateOf("")};var high by remember{mutableStateOf("")};var unit by remember{mutableStateOf("")}
+ var rangeUnit by remember{mutableStateOf("")}
  var confirmed by remember{mutableStateOf(false)};var critical by remember{mutableStateOf(false)}
  SectionCard(modifier=Modifier.testTag("child_lab_worksheet")){
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("بررسی آزمایش کودک من — کاربرگ آموزشی",fontWeight=FontWeight.Bold)}
   if(expanded){
-   Text("مقایسه عددی با محدوده چاپ‌شده همان آزمایشگاه، نه تشخیص. محدوده و واحد باید متناسب با سن و نمونه باشد. ذخیره یا ارسال نمی‌شود؛ نام کودک و شناسه بیمار وارد نکنید.",style=MaterialTheme.typography.bodySmall)
-   OutlinedTextField(name,{name=it.take(80);confirmed=false},label={Text("نام آزمایش")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-   OutlinedTextField(value,{value=it.take(40);confirmed=false},label={Text("نتیجه عددی")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-   OutlinedTextField(low,{low=it.take(40);confirmed=false},label={Text("حد پایین چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-   OutlinedTextField(high,{high=it.take(40);confirmed=false},label={Text("حد بالای چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-   OutlinedTextField(unit,{unit=it.take(40);confirmed=false},label={Text("واحد مشترک نتیجه و محدوده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-   Row{Checkbox(confirmed,{confirmed=it});Text("محدوده و واحد از همان گزارش و مناسب کودک هستند.")}
-   Row{Checkbox(critical,{critical=it;confirmed=false});Text("آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.")}
-   val result=if(name.isNotBlank()&&!critical)comparePrintedLabRange(value,low,high,unit,confirmed)else null
+   Text("نتیجه، واحد و محدودهٔ مخصوص سن کودک را از همان برگه وارد کنید. کاربرگ فقط جای عدد در محدوده را نشان می‌دهد. اطلاعات در همین صفحه می‌ماند؛ نام کودک را وارد نکنید.",style=MaterialTheme.typography.bodySmall)
+   OutlinedTextField(name,{name=it.take(80);confirmed=false;onEdit()},label={Text("نام آزمایش")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(value,{value=it.take(40);confirmed=false;onEdit()},label={Text("نتیجه عددی")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(low,{low=it.take(40);confirmed=false;onEdit()},label={Text("حد پایین چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(high,{high=it.take(40);confirmed=false;onEdit()},label={Text("حد بالای چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(unit,{unit=it.take(40);confirmed=false;onEdit()},label={Text("واحد کنار نتیجه")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(rangeUnit,{rangeUnit=it.take(40);confirmed=false;onEdit()},label={Text("واحد محدوده مرجع")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   if(!critical && unit.isNotBlank() && rangeUnit.isNotBlank() && unit.trim()!=rangeUnit.trim())Text("واحدها یکسان نیستند. واحدها را از روی برگه بررسی کنید؛ تبدیل خودکار انجام نمی‌شود.")
+   Row{Checkbox(confirmed,{confirmed=it;onEdit()});Text("محدوده و واحد از همان گزارش و مناسب کودک هستند.")}
+   Row{Checkbox(critical,{critical=it;confirmed=false;onEdit()});Text("آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.")}
+   val result=if(name.isNotBlank()&&!critical)comparePrintedLabRange(value,low,high,unit,confirmed,rangeUnit)else null
    if(critical)Text("طبق دستور فوری آزمایشگاه عمل کنید و منتظر مانو نمانید.",color=MaterialTheme.colorScheme.error,fontWeight=FontWeight.Bold)
    else if(result!=null)Text(when(result){"below"->"کمتر از حد پایین چاپ‌شده";"above"->"بیشتر از حد بالای چاپ‌شده";else->"در محدوده عددی چاپ‌شده"}+" — معادل سالم یا بیمار بودن نیست.")
    else Text("تا تکمیل اطلاعات معتبر و تأیید شما، نتیجه عددی نمایش داده نمی‌شود.")
-   TextButton(onClick={name="";value="";low="";high="";unit="";confirmed=false;critical=false}){Text("پاک کردن کاربرگ")}
+   TextButton(onClick={name="";value="";low="";high="";unit="";rangeUnit="";confirmed=false;critical=false;onEdit()}){Text("پاک کردن کاربرگ")}
    Text("مرجع: MedlinePlus — خواندن نتایج آزمایش",style=MaterialTheme.typography.bodySmall)
   }
  }
@@ -71,7 +74,7 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
  var group by remember{mutableStateOf("all")}
  var category by remember{mutableStateOf("all")}
  var categoryOpen by remember{mutableStateOf(false)}
- val categories=linkedMapOf("all" to "همه محصولات","food" to "سرلاک و غذای کمکی","cough" to "سرفه و سرماخوردگی","medicine" to "دارو","supplement" to "مکمل","appetite_growth" to "محصولات عرضه‌شده برای اشتها و رشد","colic_support" to "کولیک و نفخ","teething" to "دندان‌درآوردن","oral_care" to "بهداشت دهان و دندان", "diaper_care" to "محافظت پوست ناحیه پوشک", "skin_care" to "مراقبت پوست کودک", "baby_cleanser" to "شوینده کودک", "sun_care" to "ضدآفتاب کودک", "special_formula" to "شیرخشک تخصصی — صرفاً شناسایی", "special_nutrition" to "غذای ویژه پزشکی — صرفاً شناسایی")
+ val categories=linkedMapOf("all" to "همه محصولات","formula" to "شیرخشک","food" to "سرلاک و غذای کمکی","cough" to "سرفه و سرماخوردگی","medicine" to "دارو","supplement" to "مکمل","appetite_growth" to "محصولات عرضه‌شده برای اشتها و رشد","colic_support" to "کولیک و نفخ","teething" to "دندان‌درآوردن","oral_care" to "بهداشت دهان و دندان", "diaper_care" to "محافظت پوست ناحیه پوشک", "skin_care" to "مراقبت پوست کودک", "baby_cleanser" to "شوینده کودک", "sun_care" to "ضدآفتاب کودک", "special_formula" to "شیرخشک تخصصی — صرفاً شناسایی", "special_nutrition" to "غذای ویژه پزشکی — صرفاً شناسایی")
  val groups=mapOf("all" to "همه", "analgesic" to "تب و درد", "antihistamine" to "آنتی‌هیستامین", "antibiotic" to "آنتی‌بیوتیک", "gastrointestinal" to "گوارش", "oral_antifungal" to "ضدقارچ خوراکی", "nasal" to "فرآورده‌های بینی")
  val reg=familyRegistry()
  SectionCard{
@@ -92,7 +95,7 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
     Text(p.getString("brand")+" — نیازمند تطبیق برچسب",style=MaterialTheme.typography.bodySmall)
     SelectionContainer{Text(p.getString("source"),style=MaterialTheme.typography.bodySmall)}
     val photo=p.optJSONObject("photoReference")
-    if(photo!=null){Text("مرجع عکس — فایل محلی دریافت نشده",style=MaterialTheme.typography.bodySmall);SelectionContainer{Text(photo.getString("page"),style=MaterialTheme.typography.bodySmall)}}else Text("عکس دقیق هنوز پیدا نشده است.",style=MaterialTheme.typography.bodySmall)
+    if(photo!=null){Text("مرجع عکس؛ فایل در این نما نمایش داده نمی‌شود",style=MaterialTheme.typography.bodySmall);SelectionContainer{Text(photo.getString("page"),style=MaterialTheme.typography.bodySmall)}}else Text("عکس دقیق هنوز پیدا نشده است.",style=MaterialTheme.typography.bodySmall)
     HorizontalDivider()
    }
   }

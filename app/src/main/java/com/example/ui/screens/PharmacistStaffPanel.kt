@@ -495,7 +495,7 @@ private fun StaffInboxCaseCard(
       ConsultationStatus.PENDING -> {
         OutlinedTextField(
           value = internalNoteInput,
-          onValueChange = { internalNoteInput = it },
+          onValueChange = { internalNoteInput = it; attested = false },
           label = { Text("یادداشت داخلی پذیرش (اختیاری — محرمانه برای کادر داروخانه)") },
           minLines = 2,
           modifier = Modifier.fillMaxWidth().testTag("staff_internal_note_${item.caseId}"),
@@ -523,9 +523,10 @@ private fun StaffInboxCaseCard(
       }
 
       ConsultationStatus.RECEIVED -> {
+        androidx.compose.runtime.key(item.caseId) { LabRangeWorksheetNative(onEdit = { attested = false }) }
         OutlinedTextField(
           value = internalNoteInput,
-          onValueChange = { internalNoteInput = it },
+          onValueChange = { internalNoteInput = it; attested = false },
           label = { Text("یادداشت داخلی کادر درمان (اختیاری — به والد نمایش داده نمی‌شود)") },
           minLines = 2,
           modifier = Modifier.fillMaxWidth().testTag("staff_internal_note_${item.caseId}"),
@@ -550,6 +551,7 @@ private fun StaffInboxCaseCard(
               label = chipLabel,
               selected = parentReplyInput.contains(snippetFa),
               onClick = {
+                attested = false
                 parentReplyInput =
                   if (parentReplyInput.isBlank()) snippetFa
                   else "${parentReplyInput.trim()} $snippetFa"
@@ -559,7 +561,7 @@ private fun StaffInboxCaseCard(
         }
         OutlinedTextField(
           value = parentReplyInput,
-          onValueChange = { parentReplyInput = it },
+          onValueChange = { parentReplyInput = it; attested = false },
           label = { Text("پاسخ علمی غیرتشخیصی برای والد (حداقل ۱۰ کاراکتر)") },
           minLines = 3,
           modifier = Modifier.fillMaxWidth().testTag("staff_parent_reply_${item.caseId}"),

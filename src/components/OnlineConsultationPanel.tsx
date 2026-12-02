@@ -1,3 +1,4 @@
+import { LabRangeWorksheet } from './FamilyCareIntake.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { ClinicalRuleReviewDesk } from './ClinicalRuleReviewDesk.tsx';
 import { useOnline } from '../online/context.ts';
@@ -133,6 +134,7 @@ const PharmacistDesk: React.FC = () => {
       {item.status === 'PENDING' && <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => updateCase(item, false))}>ثبت دریافت این پرسش</button>}
       {item.status === 'RECEIVED' && selected !== item.caseId && <button type="button" className={buttonClass} disabled={busy} onClick={() => { setSelected(item.caseId); setReply(''); setNote(''); setAttested(false); }}>نوشتن پاسخ برای این پرسش</button>}
       {selected === item.caseId && item.status === 'RECEIVED' && <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (!attested || reply.trim().length < 10 || reply.trim().length > 2000) return; void perform(() => updateCase(item, true)); }}>
+        <LabRangeWorksheet key={item.caseId} onEdit={()=>setAttested(false)} />
         <label className="block text-xs font-bold">پاسخ قابل مشاهده برای مراقب<textarea className={`${inputClass} min-h-28`} minLength={10} maxLength={2000} required value={reply} disabled={busy} onChange={event => { setReply(event.target.value); setAttested(false); }} /></label>
         <label className="block text-xs font-bold">یادداشت داخلی اختیاری؛ برای مراقب منتشر نمی‌شود<textarea className={inputClass} maxLength={1000} value={note} disabled={busy} onChange={event => { setNote(event.target.value); setAttested(false); }} /></label>
         <label className="flex min-h-[44px] items-start gap-2 text-xs leading-6"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" required checked={attested} disabled={busy} onChange={event => setAttested(event.target.checked)} />این پرسش و متن پاسخ فعلی را شخصاً بررسی کرده‌ام و انتشار آن را با مسئولیت حرفه‌ای خود تأیید می‌کنم.</label>

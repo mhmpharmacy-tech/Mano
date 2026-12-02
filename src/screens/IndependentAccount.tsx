@@ -1,3 +1,5 @@
+import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
+import { UnifiedProductReviewDesk } from '../components/UnifiedProductReviewDesk.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
 import { useMano } from '../state/ManoStore.tsx';
@@ -219,9 +221,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
         </div>
+        {surface === 'desk' && !family && data && <UnifiedProductReviewDesk />}
         {surface === 'desk' && !family && data && <PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
         {surface === 'profile' && family && data && <>
+          <LabRangeWorksheet key={user.context} />
           {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
           <form className={section} onSubmit={e => send(e, 'children')}>
             <Field name="alias" max={80} /><Field name="ageMonths" max={3} />

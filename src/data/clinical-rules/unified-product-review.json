@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.1",
-    "family": "2026-12-02.7"
+    "family": "2026-12-02.8"
   },
   "groups": {
     "medicine": "دارو",
@@ -45,7 +45,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:sanostol-plus-iron",
@@ -69,7 +70,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:sanostol-plus-zinc",
@@ -93,7 +95,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vivakids-multivitamin-liquid",
@@ -117,7 +120,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-kinder-multivitamin",
@@ -141,7 +145,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-baby-juice",
@@ -165,7 +170,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:alhavi-vitokid",
@@ -189,7 +195,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:meyer-mim-drops",
@@ -213,7 +220,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:meyer-mim-syrup",
@@ -237,7 +245,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:sandrous-multivitamin-zinc",
@@ -261,7 +270,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bsk-liposofer",
@@ -285,7 +295,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:pharmanutra-sideral-gocce",
@@ -309,7 +320,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-ferrokids",
@@ -333,7 +345,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:kimiakala-lipiferr-forte",
@@ -357,7 +370,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:abidi-ferro-fort-children",
@@ -381,7 +395,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:intrapharm-fefol-kids",
@@ -405,7 +420,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:freshmorning-lipoferrous",
@@ -429,7 +445,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vivakids-ferosis-liposomal",
@@ -453,7 +470,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-zinc-plus",
@@ -477,7 +495,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vivakids-zinc-plus",
@@ -501,7 +520,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:alhavi-neo-zinc",
@@ -525,7 +545,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:alborzdarou-zinc-sulfate",
@@ -549,7 +570,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:razak-zinc-sulfate-5",
@@ -573,7 +595,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:razak-zinc-sulfate-10",
@@ -597,7 +620,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:abyan-liqo-zinc",
@@ -621,7 +645,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:hihealth-zinc-sulfate-drops",
@@ -645,7 +670,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:alhavi-adokid",
@@ -669,7 +695,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-ad-drops",
@@ -693,7 +720,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vivakids-ad-drops",
@@ -717,7 +745,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:pediabest-ad-drops",
@@ -741,7 +770,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:hihealth-camvit-ad",
@@ -765,7 +795,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:hegmatan-ad-drops",
@@ -789,7 +820,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:kharazmi-adsol",
@@ -813,7 +845,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:dayonix-kidssi-ad",
@@ -837,7 +870,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:zisttakhmir-pedilact",
@@ -861,7 +895,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:zisttakhmir-kidilact",
@@ -885,7 +920,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:zisttakhmir-kidilact-zinc",
@@ -909,7 +945,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:zisttakhmir-kidiguard",
@@ -933,7 +970,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:biogaia-drops",
@@ -957,7 +995,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:takgene-biolact",
@@ -981,7 +1020,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:takgene-biokid",
@@ -1005,7 +1045,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:gmp-prokid-drops",
@@ -1029,7 +1070,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:gmp-prokid-sachet",
@@ -1053,7 +1095,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:gmp-protect-pouya",
@@ -1077,7 +1120,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:parsilact-kidiflora",
@@ -1101,7 +1145,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:yomogi-capsule",
@@ -1125,7 +1170,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-omega3-plus",
@@ -1149,7 +1195,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-omega3-zinc-kids",
@@ -1173,7 +1220,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:sanostol-omega3",
@@ -1197,7 +1245,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:pediabest-omega3",
@@ -1221,7 +1270,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eternivit-omega3",
@@ -1245,7 +1295,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vitabiotics-osteocare",
@@ -1269,7 +1320,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:eurhovital-osteo-juice",
@@ -1293,7 +1345,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:kharazmi-calcicare",
@@ -1317,7 +1370,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vitalogic-osteo-wellchild",
@@ -1341,7 +1395,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:osteo-quinone-syrup",
@@ -1365,7 +1420,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:healthaid-argitall",
@@ -1389,7 +1445,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:kinder-l-arginine-plus",
@@ -1413,7 +1470,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:pediabest-sleep",
@@ -1437,7 +1495,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:arsham-baby-sleep",
@@ -1461,7 +1520,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:kharazmi-meldox",
@@ -1485,7 +1545,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:amivital-melatonin-25",
@@ -1509,7 +1570,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:vitaviva-melatonight",
@@ -1533,7 +1595,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:irox-nappy-cream-10",
@@ -1567,7 +1630,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:irox-nappy-cream-20",
@@ -1594,7 +1658,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:firooz-nappy-cream-calendula",
@@ -1629,7 +1694,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:mustela-vitamin-barrier-123",
@@ -1653,7 +1719,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:sudocrem-125g",
@@ -1677,7 +1744,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:irox-sweet-sleep-hair-body",
@@ -1712,7 +1780,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:irox-sweet-sleep-shampoo",
@@ -1736,7 +1805,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:irox-baby-body-lotion",
@@ -1760,7 +1830,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:firooz-baby-lotion",
@@ -1784,7 +1855,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:firooz-baby-moisturizing-cream",
@@ -1808,7 +1880,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:seagull-kids-sunscreen-spf30",
@@ -1832,7 +1905,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:seagull-kids-sunscreen-spray-spf50",
@@ -1856,7 +1930,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:aptamil-1",
@@ -1880,7 +1955,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:aptamil-2",
@@ -1904,7 +1980,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:aptamil-3",
@@ -1928,7 +2005,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:aptamil-pepti-1",
@@ -1952,7 +2030,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:aptamil-pepti-2",
@@ -1976,7 +2055,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:nan-optipro-1",
@@ -2000,7 +2080,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:nan-optipro-2",
@@ -2024,7 +2105,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:nan-optipro-3",
@@ -2048,7 +2130,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:nan-ha-1",
@@ -2072,7 +2155,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:nan-al110",
@@ -2096,7 +2180,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bebelac-1",
@@ -2120,7 +2205,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bebelac-2",
@@ -2144,7 +2230,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bebelac-3",
@@ -2168,7 +2255,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bebelac-ar",
@@ -2192,7 +2280,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bebelac-lf",
@@ -2216,7 +2305,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:bebelac-comfort",
@@ -2240,7 +2330,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:biomil-plus-1",
@@ -2264,7 +2355,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:biomil-2",
@@ -2288,7 +2380,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:biomil-soy",
@@ -2312,7 +2405,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:supramil-1",
@@ -2336,7 +2430,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:supramil-2",
@@ -2360,7 +2455,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "base:guigoz-1",
@@ -2384,7 +2480,8 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": null
     },
     {
       "key": "family:cerelac-wheat-milk",
@@ -2410,7 +2507,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-wheat-apple-milk",
@@ -2426,8 +2531,8 @@
         "https://daroomar.com/shop/nestle-wheat-and-apple-with-milk-cerelac-from-7-months"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://daroomar.com/shop/nestle-wheat-and-apple-with-milk-cerelac-from-7-months",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -2436,7 +2541,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-rice-milk",
@@ -2462,7 +2575,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-wheat-date-milk",
@@ -2488,7 +2609,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:tru-vital-rice-milk",
@@ -2514,7 +2643,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:trulac-wheat-milk",
@@ -2540,7 +2677,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pelargin-kids",
@@ -2566,7 +2711,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pediabest-cough",
@@ -2592,7 +2745,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:tylofen-exir",
@@ -2618,7 +2779,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:minophen-minoo",
@@ -2644,7 +2813,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:volotil-kharazmi",
@@ -2670,7 +2847,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:acetaminophen-shafa",
@@ -2696,7 +2881,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pediabest-iron",
@@ -2722,7 +2915,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:zingavish-artiman",
@@ -2748,7 +2949,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:tussiyan-kids-goldaru",
@@ -2774,7 +2983,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:bronchotidi-toliddaru",
@@ -2800,7 +3017,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pelargin-drops",
@@ -2826,7 +3051,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:asmavit-vitabiotics",
@@ -2852,7 +3085,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:bb-cold-goldaru",
@@ -2878,7 +3119,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "پماد",
+        "strength": null,
+        "pack": "30 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ivoramy-kids-ahura",
@@ -2904,7 +3153,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pedi-cough-dineh",
@@ -2930,7 +3187,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:respovit-vitane",
@@ -2956,7 +3221,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-wheat-fruit-milk",
@@ -2972,8 +3245,8 @@
         "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -2982,7 +3255,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-wheat-honey-milk",
@@ -2998,8 +3279,8 @@
         "https://digionlinepharmacy.com/product/cerelac-wheat-and-honey-with-milk/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://digionlinepharmacy.com/product/cerelac-wheat-and-honey-with-milk/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -3008,7 +3289,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-wheat-banana-milk",
@@ -3024,8 +3313,8 @@
         "https://daroocheh.com/Product/nestle-cerelac-wheat-and-banana-with-milk-400-g/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://daroocheh.com/Product/nestle-cerelac-wheat-and-banana-with-milk-400-g/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -3034,7 +3323,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-multigrain-fruit",
@@ -3050,8 +3347,8 @@
         "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -3060,7 +3357,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-almond-puree",
@@ -3086,7 +3391,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cerelac-nutribiscuit",
@@ -3112,7 +3425,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "80 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:acetaminophen-soha",
@@ -3138,7 +3459,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:acetaminophen-emad",
@@ -3164,7 +3493,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:acetaminophen-kharazmi-susp",
@@ -3190,7 +3527,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:sasfen-pharmachemi",
@@ -3216,7 +3561,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:novafen-children-alhavi",
@@ -3242,7 +3595,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:acetaminophen-hakim",
@@ -3268,7 +3629,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:adwikid-alhavi",
@@ -3294,7 +3663,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ibukim-hakim",
@@ -3320,7 +3697,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ibuprofen-kharazmi",
@@ -3348,7 +3733,15 @@
       "stock": "unknown",
       "duplicateCandidates": [
         "family:ibuprofen-daroupakhsh"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ibuprofen-daroupakhsh",
@@ -3376,7 +3769,15 @@
       "stock": "unknown",
       "duplicateCandidates": [
         "family:ibuprofen-kharazmi"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cetirizine-amin",
@@ -3404,7 +3805,15 @@
       "stock": "unknown",
       "duplicateCandidates": [
         "family:cetirizine-daroupakhsh"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "ستیریزین",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cetirizine-daroupakhsh",
@@ -3432,7 +3841,15 @@
       "stock": "unknown",
       "duplicateCandidates": [
         "family:cetirizine-amin"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "ستیریزین",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cetirizine-nixada",
@@ -3458,7 +3875,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ستیریزین",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ketotifen-alborz",
@@ -3484,7 +3909,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:amiten-amin",
@@ -3510,7 +3943,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ketotifen-kharazmi-60",
@@ -3536,7 +3977,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ketotifen-abidi",
@@ -3562,7 +4011,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:zadikid-alhavi",
@@ -3588,7 +4045,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ketof-behestan",
@@ -3614,7 +4079,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:amoxicillin-kowsar",
@@ -3643,7 +4116,15 @@
       "duplicateCandidates": [
         "family:amoxicillin-farabi",
         "family:amoxicillin-loghman"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:amoxicillin-farabi",
@@ -3672,7 +4153,15 @@
       "duplicateCandidates": [
         "family:amoxicillin-kowsar",
         "family:amoxicillin-loghman"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:amoxicillin-loghman",
@@ -3701,7 +4190,15 @@
       "duplicateCandidates": [
         "family:amoxicillin-kowsar",
         "family:amoxicillin-farabi"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:amorax-dana",
@@ -3727,7 +4224,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:afamox-afachemi",
@@ -3753,7 +4258,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:amoxil-jaber",
@@ -3779,7 +4292,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cefixime-tehranchemie",
@@ -3805,7 +4326,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:afaxim-afachemi",
@@ -3831,7 +4360,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:loprax-exir",
@@ -3857,7 +4394,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:cefixigen-behestan",
@@ -3883,7 +4428,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:clavicillin-kowsar",
@@ -3909,7 +4462,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "400 mg + 57 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:clavonate-arad",
@@ -3935,7 +4496,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "400 mg + 57 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:coamoxiclav-jaber",
@@ -3961,7 +4530,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "400 mg + 57 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:zimexir-exir",
@@ -3987,7 +4564,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آزیترومایسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "200 mg/5 mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:azithromycin-toliddaru",
@@ -4015,7 +4600,15 @@
       "stock": "unknown",
       "duplicateCandidates": [
         "family:azithromycin-farabi"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "آزیترومایسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "200 mg/5 mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:azithromycin-farabi",
@@ -4043,7 +4636,15 @@
       "stock": "unknown",
       "duplicateCandidates": [
         "family:azithromycin-toliddaru"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "آزیترومایسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "200 mg/5 mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ondansetron-exir",
@@ -4072,7 +4673,15 @@
       "duplicateCandidates": [
         "family:ondansetron-asa",
         "family:ondansetron-daroupakhsh"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "اندانسترون",
+        "form": "محلول خوراکی",
+        "strength": "4 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ondansetron-asa",
@@ -4101,7 +4710,15 @@
       "duplicateCandidates": [
         "family:ondansetron-exir",
         "family:ondansetron-daroupakhsh"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "اندانسترون",
+        "form": "محلول خوراکی",
+        "strength": "4 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ondansetron-daroupakhsh",
@@ -4130,7 +4747,15 @@
       "duplicateCandidates": [
         "family:ondansetron-exir",
         "family:ondansetron-asa"
-      ]
+      ],
+      "reportedIdentity": {
+        "active": "اندانسترون",
+        "form": "محلول خوراکی",
+        "strength": "4 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:simethicone-amin",
@@ -4156,7 +4781,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:dimetin-toliddaru",
@@ -4182,7 +4815,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:dimetimax-shahrdaru",
@@ -4208,7 +4849,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:dicolic-kharazmi",
@@ -4234,7 +4883,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:dicolic-gut-kharazmi",
@@ -4260,7 +4917,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:salinal-sehat",
@@ -4286,7 +4951,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-exir",
@@ -4312,7 +4985,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-shahrdaru",
@@ -4338,7 +5019,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-yarateb",
@@ -4364,7 +5053,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-razak",
@@ -4390,7 +5087,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-asa",
@@ -4416,7 +5121,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-alborz",
@@ -4442,7 +5155,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:lactulose-ramo",
@@ -4468,7 +5189,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:famotidine-shayegan",
@@ -4494,7 +5223,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "فاموتیدین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "40 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:metronidazole-emad",
@@ -4520,7 +5257,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "مترونیدازول",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:metronidazole-pakdaru",
@@ -4546,7 +5291,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "مترونیدازول",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:metromax-tehranchemie",
@@ -4572,7 +5325,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "مترونیدازول",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:metronidazole-alhavi",
@@ -4598,7 +5359,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "مترونیدازول",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:nystat-jaber",
@@ -4624,7 +5393,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "نیستاتین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100000 IU/mL",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:nystatin-emad",
@@ -4650,7 +5427,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "نیستاتین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100000 IU/mL",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:saline-ani-spray-065",
@@ -4676,7 +5461,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:saline-ramo-drop-065",
@@ -4702,7 +5495,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "10 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:normonix-jaber",
@@ -4728,7 +5529,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.65%",
+        "pack": "25 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:soloride-kharazmi",
@@ -4754,7 +5563,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:rhinop-drop-065",
@@ -4780,7 +5597,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:saline-ani-spray-09",
@@ -4806,7 +5631,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.9%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:rhinop-spray-09",
@@ -4832,7 +5665,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.9%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:db-saline-spray",
@@ -4858,7 +5699,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:saline-toliddaru-drop",
@@ -4884,7 +5733,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:saline-amin-drop",
@@ -4910,7 +5767,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "18 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:rinosaltin-sina",
@@ -4936,7 +5801,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:rhinop-spray-065",
@@ -4962,7 +5835,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pediabest-appetite",
@@ -4988,7 +5869,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:rasip-raha",
@@ -5014,7 +5903,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:kidssi-appetite",
@@ -5030,8 +5927,8 @@
         "https://digionlinepharmacy.com/product/kidssi-appetite/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://digionlinepharmacy.com/product/kidssi-appetite/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -5040,7 +5937,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:argibest-nutribest",
@@ -5066,7 +5971,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pediabest-arginine",
@@ -5082,8 +5995,8 @@
         "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%DB%8C%D9%86%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%DB%8C%D9%86%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -5092,7 +6005,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pediabest-multivitamin",
@@ -5118,7 +6039,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:colicez-vitane",
@@ -5144,7 +6073,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:gripe-mixture-nurse-harveyse",
@@ -5170,7 +6107,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "145 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:dentikid-barij",
@@ -5186,8 +6131,8 @@
         "https://www.davacenter.com/product/barij-dentikid-gel-5g/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -5196,7 +6141,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "5 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:adt-baby-vanilla",
@@ -5222,7 +6175,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "15 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:vione-bubblegum-60",
@@ -5238,8 +6199,8 @@
         "https://digionlinepharmacy.com/product/%D8%AE%D9%85%DB%8C%D8%B1%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%88%DB%8C-%D9%88%D8%A7%D9%86-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%A2%D8%AF%D8%A7%D9%85%D8%B3-60-%DA%AF%D8%B1%D9%85/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://digionlinepharmacy.com/product/%D8%AE%D9%85%DB%8C%D8%B1%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%88%DB%8C-%D9%88%D8%A7%D9%86-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%A2%D8%AF%D8%A7%D9%85%D8%B3-60-%DA%AF%D8%B1%D9%85/",
+      "note": "تصویر منبع برای بازبینی بسته دریافت شد؛ تطبیق IRC و مجوز انتشار در انتظار بررسی",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -5248,7 +6209,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "60 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:misswake-kitty-50",
@@ -5274,7 +6243,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:misswake-labubu-50",
@@ -5300,7 +6277,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:firooz-zinc-10-50",
@@ -5326,7 +6311,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:ardene-nappy",
@@ -5352,7 +6345,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:proderma-cicavest",
@@ -5378,7 +6379,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:seagull-babyfirst-nappy",
@@ -5404,7 +6413,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:matilda-nappy-3in1",
@@ -5430,7 +6447,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:eczacin-atopy-control-50",
@@ -5456,7 +6481,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:matilda-atopic-200",
@@ -5473,7 +6506,7 @@
       ],
       "sourceStatus": "market_reference",
       "photoReference": "https://sabads.com/product/matilda-baby-atopic-emollient-cream/",
-      "note": "پیوند گالری اختصاصی؛ دریافت و مشاهده فایل تأیید نشده است.",
+      "note": "روی نمای جلویی نام Baby Atopic Emollient Cream و حجم 200 mL دیده شد. IRC و پشت بسته بررسی نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -5482,7 +6515,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:matilda-cradle-cap-50",
@@ -5508,7 +6549,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:matilda-atopic-cleanser",
@@ -5534,7 +6583,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:matilda-gentle-shampoo",
@@ -5551,7 +6608,7 @@
       ],
       "sourceStatus": "market_reference",
       "photoReference": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
-      "note": "پیوند گالری اختصاصی؛ دریافت و مشاهده فایل تأیید نشده است.",
+      "note": "روی نمای جلویی نام Baby Gentle Shampoo و حجم 200 mL دیده شد. این بطری با کرم آتوپیک هم‌برند متفاوت است. IRC بررسی نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -5560,7 +6617,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:babyline-hair-body-shampoo",
@@ -5586,7 +6651,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:my-kids-roll-spf50plus",
@@ -5612,7 +6685,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:matilda-kids-roll-spf50plus",
@@ -5638,7 +6719,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "لوسیون",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:hydroderm-kids-spf30",
@@ -5664,7 +6753,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:sunsafe-kids-spf30",
@@ -5690,7 +6787,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:similac-neosure-400",
@@ -5716,7 +6821,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:similac-total-comfort-1-400",
@@ -5742,7 +6855,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:similac-total-comfort-2-400",
@@ -5768,7 +6889,15 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "family:pediasure-fsmp-400",
@@ -5794,7 +6923,627 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": []
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:guigoz-2-400",
+      "id": "guigoz-2-400",
+      "origin": "family",
+      "name": "شیر خشک گیگوز ۲ نستله ۴۰۰ گرم",
+      "group": "formula",
+      "sourceCategory": "formula",
+      "company": "نستله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B2-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B2-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:guigoz-3-400",
+      "id": "guigoz-3-400",
+      "origin": "family",
+      "name": "شیر خشک گیگوز ۳ نستله ۴۰۰ گرم",
+      "group": "formula",
+      "sourceCategory": "formula",
+      "company": "نستله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B3-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B3-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:biomil-plus-3-400",
+      "id": "biomil-plus-3-400",
+      "origin": "family",
+      "name": "شیر خشک بیومیل پلاس ۳ فاسبل ۴۰۰ گرم",
+      "group": "formula",
+      "sourceCategory": "formula",
+      "company": "فاسبل",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B3-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B1-%D8%AA%D8%A7-%DB%B3/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B3-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B1-%D8%AA%D8%A7-%DB%B3/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:majan-rice-135",
+      "id": "majan-rice-135",
+      "origin": "family",
+      "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
+      "group": "food",
+      "sourceCategory": "food",
+      "company": "ماجان کاله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroomaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://daroomaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:majan-grains-date",
+      "id": "majan-grains-date",
+      "origin": "family",
+      "name": "پوره چندغله با خرما ماجان",
+      "group": "food",
+      "sourceCategory": "food",
+      "company": "ماجان کاله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:zadiron-30",
+      "id": "zadiron-30",
+      "origin": "family",
+      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "یوروویتال",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://digionlinepharmacy.com/product/zadiron/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://digionlinepharmacy.com/product/zadiron/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:liposofer-multi",
+      "id": "liposofer-multi",
+      "origin": "family",
+      "name": "قطره لیپوزوفر مولتی",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "بنیان سلامت کسری",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:firooz-soap-aloe",
+      "id": "firooz-soap-aloe",
+      "origin": "family",
+      "name": "صابون بچه حاوی عصاره آلوئه ورا",
+      "group": "baby_cleanser",
+      "sourceCategory": "baby_cleanser",
+      "company": "فیروز",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%a8%da%86%d9%87-%d8%ad%d8%a7%d9%88%db%8c-%d8%b9%d8%b5%d8%a7%d8%b1%d9%87-%d8%a2%d9%84%d9%88%d8%a6%d9%87-%d9%88%d8%b1%d8%a7/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%a8%da%86%d9%87-%d8%ad%d8%a7%d9%88%db%8c-%d8%b9%d8%b5%d8%a7%d8%b1%d9%87-%d8%a2%d9%84%d9%88%d8%a6%d9%87-%d9%88%d8%b1%d8%a7/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "صابون",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:firooz-shampoo-tropical",
+      "id": "firooz-shampoo-tropical",
+      "origin": "family",
+      "name": "شامپو ویتامینه کودک با رایحه میوه‌های استوایی",
+      "group": "baby_cleanser",
+      "sourceCategory": "baby_cleanser",
+      "company": "فیروز",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:firooz-soap-blueberry",
+      "id": "firooz-soap-blueberry",
+      "origin": "family",
+      "name": "صابون ویتامینه کودک فیروز با رایحه بلوبری",
+      "group": "baby_cleanser",
+      "sourceCategory": "baby_cleanser",
+      "company": "فیروز",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d9%81%db%8c%d8%b1%d9%88%d8%b2-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d8%a8%d9%84%d9%88/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d9%81%db%8c%d8%b1%d9%88%d8%b2-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d8%a8%d9%84%d9%88/",
+      "note": "روی بسته Baby Vitamin Soap و 75 gr دیده شد. رایحهٔ بلوبری از همین نما قابل تأیید نیست؛ تطبیق واریانت باز است.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "صابون",
+        "strength": null,
+        "pack": "75 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "id": "majan-wheat-honey-135",
+      "origin": "family",
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
+      "group": "food",
+      "sourceCategory": "food",
+      "company": "ماجان کاله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://lifepulsepharma.com/product/kaleh-majan-wheat-and-honey-puree/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "id": "amorax-dana-125",
+      "origin": "family",
+      "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "داروسازی دانا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-wk0f"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://pillix.ir/medicine/med-wk0f",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "داروسازی دانا",
+        "authorizationHolder": "داروسازی دانا"
+      }
+    },
+    {
+      "key": "family:amoxicillin-tehranchemie-125",
+      "id": "amoxicillin-tehranchemie-125",
+      "origin": "family",
+      "name": "آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "داروسازی تهران شیمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-wu33"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://pillix.ir/medicine/med-wu33",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "داروسازی تهران شیمی"
+      }
+    },
+    {
+      "key": "family:coamoxiclav-tehranchemie-125",
+      "id": "coamoxiclav-tehranchemie-125",
+      "origin": "family",
+      "name": "کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "داروسازی تهران شیمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-hy2i"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://pillix.ir/medicine/med-hy2i",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg + 31.25 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "داروسازی تهران شیمی"
+      }
+    },
+    {
+      "key": "family:amoxicillin-loghman-125",
+      "id": "amoxicillin-loghman-125",
+      "origin": "family",
+      "name": "آموکسی‌سیلین لقمان — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "داروئی و بهداشتی لقمان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-ejo8"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://pillix.ir/medicine/med-ejo8",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "داروئی و بهداشتی لقمان",
+        "authorizationHolder": "داروئی و بهداشتی لقمان"
+      }
+    },
+    {
+      "key": "family:coamoxiclav-shafa-125",
+      "id": "coamoxiclav-shafa-125",
+      "origin": "family",
+      "name": "کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "لابراتوار داروسازی و بهداشتی شفا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-1kf5"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg + 31.25 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": "لابراتوار داروسازی و بهداشتی شفا"
+      }
+    },
+    {
+      "key": "family:coamoxiclav-afachemi-125",
+      "id": "coamoxiclav-afachemi-125",
+      "origin": "family",
+      "name": "کوآموکسی‌کلاو آفا شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "آفا شیمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-nped"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://pillix.ir/medicine/med-nped",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg + 31.25 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "آفا شیمی"
+      }
+    },
+    {
+      "key": "family:faramox-bd-200",
+      "id": "faramox-bd-200",
+      "origin": "family",
+      "name": "فاراموکس بی دی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 70 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "دارو سازی فارابی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-98oj"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://pillix.ir/medicine/med-98oj",
+      "note": "تصویر معرفی‌شده در صفحه منبع؛ تطبیق بسته و مجوز انتشار در انتظار بررسی",
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "200 mg/5 mL",
+        "pack": "70 میلی‌لیتر",
+        "manufacturer": "دارو سازی فارابی",
+        "authorizationHolder": "دارو سازی فارابی"
+      }
     }
   ]
 }

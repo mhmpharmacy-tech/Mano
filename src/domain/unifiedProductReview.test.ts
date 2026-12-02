@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 227 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,227);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,130);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 245 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,245);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,148);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,1);assert.equal(search('','all','pending','all').length,93);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
+
+test('different antibiotics cannot be selected as a pair; strength variants retain their own label evidence', () => {
+ assert.equal(compare(['family:amorax-dana-125','family:afaxim-afachemi']),null);
+ const variants = compare(['family:amorax-dana-125','family:amorax-dana']);
+ assert.deepEqual(variants?.map(p=>p.reportedIdentity?.strength),['125 mg/5 mL','250 mg/5 mL']);
+ const contract=search('amoxicillin-tehranchemie-125','medicine','all','all')[0].reportedIdentity;
+ assert.equal(contract?.manufacturer,'آفا شیمی');
+ assert.equal(contract?.authorizationHolder,'داروسازی تهران شیمی');
+});

@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from urllib.request import Request,urlopen,HTTPRedirectHandler,build_opener
 from PIL import Image,ImageOps
 ROOT=Path(__file__).resolve().parents[2]
-ALLOWED={"www.nestle.ir","pharmindo.com","dr-shima.com","api.sabads.com","irc.fda.gov.ir"}
+ALLOWED={"api.sabads.com", "bsk.ir", "daroocheh.com", "daroomar.com", "daroomaroo.com", "digionlinepharmacy.com", "dr-shima.com", "firooz.com", "irc.fda.gov.ir", "khayyampharmacy.com", "multikade.ir", "pharmindo.com", "www.davacenter.com", "www.nestle.ir"}
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
 def acquire(out):

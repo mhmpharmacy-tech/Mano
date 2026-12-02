@@ -13,15 +13,15 @@ import com.example.domain.util.CounselingReviewDraft
 import com.example.domain.util.CounselingReviewSection
 import com.example.ui.components.SectionCard
 
-@Composable fun CounselingReviewDeskNative(){
+@Composable fun CounselingReviewDeskNative(productName: String = ""){
  val context=LocalContext.current
  val registry=remember(context){CounselingReview.read(runCatching{context.assets.open("counseling-review.json").bufferedReader().use{it.readText()}}.getOrNull())}
  var expanded by remember{mutableStateOf(false)}
- var draft by remember{mutableStateOf(CounselingReviewDraft())}
+ var draft by remember{mutableStateOf(CounselingReviewDraft(product=productName))}
  var confirmed by remember{mutableStateOf(false)}
  fun change(d:CounselingReviewDraft){draft=d;confirmed=false}
  SectionCard(modifier=Modifier.testTag("counseling_review_desk")){
-  Text("پرونده مشاوره اختصاصی دارو",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+  Text("پرونده مشاوره اختصاصی فرآورده",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
   Text("مستندسازی عمومی فرآورده برای بازبینی مستقل، نه نسخه بیمار. اطلاعات شخصی کودک یا خانواده وارد نکنید.",style=MaterialTheme.typography.bodySmall)
   if(registry==null)Text("رجیستر معتبر نیست؛ بازبینی متوقف است.",color=MaterialTheme.colorScheme.error)
   else{
@@ -48,7 +48,7 @@ import com.example.ui.components.SectionCard
       Checkbox(checked=confirmed,onCheckedChange={confirmed=it})
       Text("صرفاً مستندسازی اولیه؛ بررسی مستقل لازم است.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.weight(1f))
      }
-     OutlinedButton(onClick={change(CounselingReviewDraft())},modifier=Modifier.fillMaxWidth()){Text("پاک کردن پیش‌نویس")}
+     OutlinedButton(onClick={change(CounselingReviewDraft(product=productName))},modifier=Modifier.fillMaxWidth()){Text("پاک کردن پیش‌نویس")}
      val output=CounselingReview.build(registry,draft,confirmed)
      if(output==null)Text("هویت، مرجع، اطلاعات بخش‌های انتخاب‌شده و تأیید رونویسی لازم است.",style=MaterialTheme.typography.bodySmall)
      else SelectionContainer{Text(output,style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("counseling_review_draft"))}
