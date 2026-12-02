@@ -776,19 +776,21 @@
         "شربت خوراکی"
       ],
       "className": "آنتاگونیست H1 با خاصیت تثبیت ماست سل",
-      "scope": "اطلاعات ایمنی ماده موثره از مونـوگراف قرص کانادا؛ سن، اندیکاسیون و دوز شربت ایرانی نیازمند مرجع اختصاصی است. برای رفع حمله حاد آسم نیست.",
+      "scope": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست.",
       "warnings": [
         "خواب آلودگی و افزایش وزن ممکن است رخ دهد.",
         "سابقه تشنج نیازمند بررسی اختصاصی است.",
         "حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است.",
-        "درمان کنترل کننده آسم نباید خودسرانه قطع شود."
+        "درمان کنترل کننده آسم نباید خودسرانه قطع شود.",
+        "در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد."
       ],
       "interactions": [
-        "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند."
+        "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند.",
+        "در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند."
       ],
       "administration": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود.",
-      "source": "https://pdf.hres.ca/dpd_pm/00067932.PDF",
-      "sourceSection": "Sections 1, 2, 7, 8, 9; tablet reference only",
+      "source": "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+      "sourceSection": "HPRA SmPC (2021), sections 2, 4.1–4.5, pages 1–2; oral solution, not verified Iranian syrup",
       "dose": null,
       "productKeys": [
         "family:ketotifen-alborz",
@@ -813,14 +815,15 @@
       "warnings": [
         "حساسیت به اجزا منع مصرف است.",
         "درد چشم، تغییر بینایی، قرمزی یا تداوم خارش بیش از ۷۲ ساعت نیازمند ارزیابی است.",
-        "برای تحریک ناشی از لنز استفاده نشود."
+        "برای تحریک ناشی از لنز استفاده نشود.",
+        "برچسب OTC آمریکا غلظت 0.025% کتوتیفن پایه معادل 0.035% فومارات را ذکر می‌کند؛ از سه سالگی رژیم مشخص دارد و زیر سه سال نیازمند پزشک است. مبنای غلظت نمک یا پایه در بسته ایرانی بررسی شود."
       ],
       "interactions": [
         "مرجع OTC تداخل دارویی اختصاصی فهرست نکرده است؛ نبود تداخل اثبات نشده است."
       ],
       "administration": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e7be193-63ec-474d-a596-e22fc8b1be0f",
-      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "sourceSection": "Drug Facts, active ingredient, directions",
       "dose": null,
       "productKeys": [
         "family:ketoftalmic-sina-5",
@@ -1173,14 +1176,15 @@
       "className": "ضدنفخ",
       "scope": "تسکین علائم گاز؛ اثبات درمان کولیک نیست.",
       "warnings": [
-        "در مصرف بیش از حد ارزیابی پزشکی لازم است."
+        "در مصرف بیش از حد ارزیابی پزشکی لازم است.",
+        "برچسب منتخب آمریکا برای 20 mg/0.3 mL و علائم گاز، حداکثر ۱۲ نوبت در روز را ذکر می‌کند؛ حجم و ابزار آن به قطره‌های با غلظت متفاوت ایران منتقل نشود. وجود گاز یا گریه شیرخوار به تنهایی تشخیص کولیک نیست."
       ],
       "interactions": [
         "مرجع منتخب تداخل اختصاصی ذکر نکرده؛ بررسی مستقل لازم است."
       ],
       "administration": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b0fde90-35ae-498e-99cc-d120f1a87182",
-      "sourceSection": "Drug Facts",
+      "sourceSection": "Drug Facts, active ingredient, directions",
       "dose": null,
       "productKeys": [
         "family:simethicone-amin",
@@ -1203,14 +1207,15 @@
       "className": "ملین محرک",
       "scope": "یبوست کودک با تجویز متخصص؛ مرجع آموزشی اطفال نه برچسب ایرانی.",
       "warnings": [
-        "مصرف بیش از حد باعث کرامپ، اسهال و دهیدراتاسیون می‌شود."
+        "مصرف بیش از حد باعث کرامپ، اسهال و دهیدراتاسیون می‌شود.",
+        "مرجع آموزشی بریتانیا پیکوسولفات را بخشی از برنامه درمان یبوست پس از ملین اسمزی توصیف می‌کند. شروع اثر حدود ۶ تا ۱۲ ساعت است؛ ضعف عضلانی، تپش قلب و نشانه‌های کم‌آبی نیازمند ارزیابی هستند. دوز قطره ایرانی از محلول 5 mg/5 mL استنباط نشود."
       ],
       "interactions": [
         "نیازمند بررسی مستقل."
       ],
       "administration": "شروع اثر معمولاً ۶ تا ۱۲ ساعت؛ غلظت و ابزار مدرج بسته بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/",
-      "sourceSection": "Why important; onset; overdose",
+      "sourceSection": "Why important; timing; adverse effects; older educational leaflet, review date February 2017",
       "dose": null,
       "productKeys": [
         "family:picolaxin-behsa-15",
@@ -1446,14 +1451,15 @@
       "className": "آنتی بیوتیک چشمی",
       "scope": "عفونت باکتریایی حساس؛ سن و مجوز بسته بررسی شود.",
       "warnings": [
-        "سابقه اختلالات خونی و حساسیت بررسی شود؛ درد شدید یا کاهش دید ارجاع فوری."
+        "سابقه اختلالات خونی و حساسیت بررسی شود؛ درد شدید یا کاهش دید ارجاع فوری.",
+        "بازبینی MHRA در ۲۰۲۱ محدودیت ناشی از بافر بورات در قطره کلرامفنیکل را برای صفر تا دو سال برطرف کرد، در صورت اندیکاسیون و تجویز مناسب. این نتیجه مجوز خوددرمانی یا تأیید همه برندهای ایرانی نیست؛ نوزاد مبتلا به ترشح یا قرمزی چشم نیازمند ارزیابی فوری است."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "نوک قطره چکان با چشم تماس نداشته باشد.",
-      "source": "https://www.nhs.uk/medicines/chloramphenicol/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.gov.uk/drug-safety-update/chloramphenicol-eye-drops-containing-borax-or-boric-acid-buffers-use-in-children-younger-than-2-years",
+      "sourceSection": "MHRA July 2021 safety update, benefit-risk conclusion",
       "dose": null,
       "productKeys": [
         "family:clobiotic-sina-5",
@@ -1502,14 +1508,15 @@
       "className": "آنتی هیستامین چشمی",
       "scope": "خارش ناشی از آلرژی؛ حداقل سن و دفعات وابسته به غلظت و برچسب.",
       "warnings": [
-        "برای قرمزی ناشی از لنز استفاده نشود؛ درد یا کاهش دید نیازمند ارزیابی است."
+        "برای قرمزی ناشی از لنز استفاده نشود؛ درد یا کاهش دید نیازمند ارزیابی است.",
+        "برچسب آمریکا برای اولوپاتادین 0.1% از دو سالگی رژیم دوبار در روز دارد؛ این تعداد دفعات به غلظت‌های 0.2% یا 0.7% تعمیم داده نشود. زیر دو سال نیازمند نظر پزشک است."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "غلظت و وجود نگهدارنده و فاصله مصرف با لنز بررسی شود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a602025.html",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea97d3d8-dc96-4c40-91e7-f076c588bf12",
+      "sourceSection": "Drug Facts: Directions, 0.1% only",
       "dose": null,
       "productKeys": [
         "family:olantin-sina-5"
@@ -1664,14 +1671,15 @@
       "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
-        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+        "عفونت درمان نشده و مصرف طولانی بررسی شود.",
+        "در SmPC بریتانیا برای کرم Betnovate، زیر یک سال منع مصرف و دوره درمان کودک حداکثر پنج روز بدون پانسمان بسته ذکر شده است. محدودیت همان کرم به پماد یا سایر قدرت‌ها بدون تطبیق برچسب منتقل نشود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://www.nhs.uk/conditions/topical-steroids/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.medicines.org.uk/emc/product/929/smpc",
+      "sourceSection": "Sections 4.1, 4.2, 4.3, 4.4; UK cream only",
       "dose": null,
       "productKeys": [
         "family:betamethasone-aburaihan-cream-15",
@@ -1693,14 +1701,15 @@
       "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
-        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+        "عفونت درمان نشده و مصرف طولانی بررسی شود.",
+        "برچسب کرم مومتازون 0.1% آمریکا از دو سالگی مصرف یک بار در روز را ذکر می‌کند؛ در محل پوشک، صورت، کشاله و زیربغل استفاده نشود. در عدم پاسخ پس از دو هفته تشخیص بازبینی شود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://www.nhs.uk/conditions/topical-steroids/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad47cceb-e471-48d6-85d6-e4a3f10e2ac6",
+      "sourceSection": "Sections 1, 2, 5.1, 8.4",
       "dose": null,
       "productKeys": [
         "family:mometasone-irandarou-cream-15"
@@ -1719,14 +1728,15 @@
       "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
-        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+        "عفونت درمان نشده و مصرف طولانی بررسی شود.",
+        "برچسب منتخب آمریکا برای پماد دزوناید 0.05% ایمنی و اثربخشی در اطفال را تثبیت‌شده نمی‌داند؛ حداقل سن ژل یا فوم به پماد تعمیم داده نشود. دوز بزرگسال برای کودک استنباط نشود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://www.nhs.uk/conditions/topical-steroids/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d4d19d4-e47b-407e-9df4-fed5f3db91b9",
+      "sourceSection": "Pediatric Use, precautions; ointment only",
       "dose": null,
       "productKeys": [
         "family:janonide-desonide-oint-15"
@@ -1745,14 +1755,15 @@
       "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
-        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+        "عفونت درمان نشده و مصرف طولانی بررسی شود.",
+        "برچسب پماد تریامسینولون آمریکا خطر سرکوب محور HPA، سندرم کوشینگ، اختلال رشد و افزایش فشار داخل جمجمه را در کودکان شرح می‌دهد. سطح وسیع و پوشاندن پوست جذب را افزایش می‌دهند؛ کمترین مقدار مؤثر و ارزیابی حرفه‌ای ضروری است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
-      "source": "https://www.nhs.uk/conditions/topical-steroids/",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33793dfe-1214-4e0f-904c-771711ecb125",
+      "sourceSection": "Precautions, Pediatric Use, Laboratory Tests",
       "dose": null,
       "productKeys": [
         "family:triamcinolone-irandarou-oint-15",

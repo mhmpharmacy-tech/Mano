@@ -164,4 +164,16 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
   }
  }
+ @Test fun batchNineEvidenceRemainsReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:ketotifen-alborz" to "در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد.","family:ketoftalmic-sina-5" to "برچسب OTC آمریکا غلظت 0.025% کتوتیفن پایه معادل 0.035% فومارات را ذکر می‌کند؛ از سه سالگی رژیم مشخص دارد و زیر سه سال نیازمند پزشک است. مبنای غلظت نمک یا پایه در بسته ایرانی بررسی شود.","family:simethicone-amin" to "برچسب منتخب آمریکا برای 20 mg/0.3 mL و علائم گاز، حداکثر ۱۲ نوبت در روز را ذکر می‌کند؛ حجم و ابزار آن به قطره‌های با غلظت متفاوت ایران منتقل نشود. وجود گاز یا گریه شیرخوار به تنهایی تشخیص کولیک نیست.","family:picolaxin-behsa-15" to "مرجع آموزشی بریتانیا پیکوسولفات را بخشی از برنامه درمان یبوست پس از ملین اسمزی توصیف می‌کند. شروع اثر حدود ۶ تا ۱۲ ساعت است؛ ضعف عضلانی، تپش قلب و نشانه‌های کم‌آبی نیازمند ارزیابی هستند. دوز قطره ایرانی از محلول 5 mg/5 mL استنباط نشود.","family:clobiotic-sina-5" to "بازبینی MHRA در ۲۰۲۱ محدودیت ناشی از بافر بورات در قطره کلرامفنیکل را برای صفر تا دو سال برطرف کرد، در صورت اندیکاسیون و تجویز مناسب. این نتیجه مجوز خوددرمانی یا تأیید همه برندهای ایرانی نیست؛ نوزاد مبتلا به ترشح یا قرمزی چشم نیازمند ارزیابی فوری است.","family:olantin-sina-5" to "برچسب آمریکا برای اولوپاتادین 0.1% از دو سالگی رژیم دوبار در روز دارد؛ این تعداد دفعات به غلظت‌های 0.2% یا 0.7% تعمیم داده نشود. زیر دو سال نیازمند نظر پزشک است.","family:betamethasone-aburaihan-cream-15" to "در SmPC بریتانیا برای کرم Betnovate، زیر یک سال منع مصرف و دوره درمان کودک حداکثر پنج روز بدون پانسمان بسته ذکر شده است. محدودیت همان کرم به پماد یا سایر قدرت‌ها بدون تطبیق برچسب منتقل نشود.","family:mometasone-irandarou-cream-15" to "برچسب کرم مومتازون 0.1% آمریکا از دو سالگی مصرف یک بار در روز را ذکر می‌کند؛ در محل پوشک، صورت، کشاله و زیربغل استفاده نشود. در عدم پاسخ پس از دو هفته تشخیص بازبینی شود.","family:janonide-desonide-oint-15" to "برچسب منتخب آمریکا برای پماد دزوناید 0.05% ایمنی و اثربخشی در اطفال را تثبیت‌شده نمی‌داند؛ حداقل سن ژل یا فوم به پماد تعمیم داده نشود. دوز بزرگسال برای کودک استنباط نشود.","family:triamcinolone-irandarou-oint-15" to "برچسب پماد تریامسینولون آمریکا خطر سرکوب محور HPA، سندرم کوشینگ، اختلال رشد و افزایش فشار داخل جمجمه را در کودکان شرح می‌دهد. سطح وسیع و پوشاندن پوست جذب را افزایش می‌دهند؛ کمترین مقدار مؤثر و ارزیابی حرفه‌ای ضروری است.")
+  for((key,warning) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }
