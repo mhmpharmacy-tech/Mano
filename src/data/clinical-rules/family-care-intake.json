@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.2",
+  "revision": "2026-12-02.3",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -158,7 +158,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": {
+        "page": "https://pillix.ir/medicine/med-b161",
+        "image": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4df0c414-b728-435a-b832-35854c5f06a7",
+        "type": "regulatory_attachment_reference",
+        "note": "لینک پیوست گالری بسته‌بندی در دامنه IRC؛ هنوز دریافت یا تطبیق تصویر نشده و اثبات IRC محصول نیست"
+      }
     },
     {
       "id": "minophen-minoo",
@@ -235,14 +240,19 @@
       "category": "cough",
       "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
       "brand": "گل دارو",
-      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "source": "https://sabads.com/product/goldaru-children-tussian-cough/",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
       "irc": null,
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": {
+        "page": "https://sabads.com/product/goldaru-children-tussian-cough/",
+        "image": "https://api.sabads.com/api/v1/media/01M7831W8K0DANP1FP5NJBWVGK/variants/product_main/bb9d9ce95b2277095021adc532a77b90",
+        "type": "retailer",
+        "note": "لینک گالری اختصاصی توسیان اطفال ۶۰ میلی‌لیتر؛ فایل هنوز مشاهده و تطبیق نشده"
+      }
     },
     {
       "id": "bronchotidi-toliddaru",
@@ -319,14 +329,19 @@
       "category": "cough",
       "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
       "brand": "دینه",
-      "source": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+      "source": "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
       "irc": null,
       "verifiedLabel": null,
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": {
+        "page": "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/",
+        "image": "https://api.sabads.com/api/v1/media/01M1RY4XV5V7QJ6V0VEAMWAC4G/variants/product_main/8f263d41605c78519c3bc79cc3454616",
+        "type": "retailer",
+        "note": "لینک گالری اختصاصی پدی‌کاف ۶۰ میلی‌لیتر؛ فایل هنوز مشاهده و تطبیق نشده"
+      }
     },
     {
       "id": "respovit-vitane",
@@ -418,6 +433,90 @@
       "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
       "brand": "نستله",
       "source": "https://www.nestle.ir/fa/brands/nutribiscuit",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "acetaminophen-soha",
+      "category": "medicine",
+      "name": "استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "brand": "سها",
+      "source": "https://pillix.ir/medicine/med-quu7",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "acetaminophen-emad",
+      "category": "medicine",
+      "name": "استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "brand": "عماد درمان پارس",
+      "source": "https://pillix.ir/medicine/med-c8kf",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "acetaminophen-kharazmi-susp",
+      "category": "medicine",
+      "name": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "brand": "خوارزمی",
+      "source": "https://pillix.ir/medicine/med-o6o5",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "sasfen-pharmachemi",
+      "category": "medicine",
+      "name": "ساسفن — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "brand": "فارماشیمی",
+      "source": "https://pillix.ir/medicine/med-lmto",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "novafen-children-alhavi",
+      "category": "medicine",
+      "name": "نوافن کودکان — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "brand": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-dl8m",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null
+    },
+    {
+      "id": "acetaminophen-hakim",
+      "category": "medicine",
+      "name": "استامینوفن حکیم — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "brand": "حکیم",
+      "source": "https://pillix.ir/medicine/med-u0ji",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
       "irc": null,
       "verifiedLabel": null,

@@ -66,15 +66,21 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
 }
 @Composable fun FamilyCareProductIntakeNative(){
  var expanded by remember{mutableStateOf(false)}
+ var query by remember{mutableStateOf("")}
+ var onlyMissing by remember{mutableStateOf(false)}
  val reg=familyRegistry()
  SectionCard{
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("فهرست تکمیلی فرآورده‌های ایران — صرفاً بازبینی",fontWeight=FontWeight.Bold)}
   if(expanded){
    Text("شواهد فروشگاهی/دایرکتوری؛ موجودی، IRC، بسته، دوز، سن و تصویر تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
+   OutlinedTextField(query,{query=it.take(100)},label={Text("جست‌وجوی نام یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   Row{Checkbox(onlyMissing,{onlyMissing=it});Text("فقط محصولات بدون مرجع عکس")}
    val items=reg?.optJSONArray("products")
    if(items==null)Text("فهرست در دسترس نیست.")
    else for(i in 0 until items.length()){
     val p=items.getJSONObject(i)
+    fun norm(s:String)=s.replace('ي','ی').replace('ك','ک').lowercase().trim()
+    if(!norm(p.getString("name")+" "+p.getString("brand")).contains(norm(query)) || (onlyMissing && p.optJSONObject("photoReference")!=null))continue
     Text(p.getString("name"),fontWeight=FontWeight.Bold)
     Text(p.getString("brand")+" — نیازمند تطبیق برچسب",style=MaterialTheme.typography.bodySmall)
     SelectionContainer{Text(p.getString("source"),style=MaterialTheme.typography.bodySmall)}

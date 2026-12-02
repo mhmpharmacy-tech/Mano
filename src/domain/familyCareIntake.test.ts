@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {comparePrintedLabRange as compare,familyCareRegistry as r} from './familyCareIntake.ts';
+import {comparePrintedLabRange as compare,familyCareRegistry as r,filterFamilyMarket,familyMarketRegistryValid} from './familyCareIntake.ts';
 test('lab comparison is arithmetic only and requires explicit matching units/range',()=>{
  assert.equal(compare('۱۲٫۵','۱۰','۱۵','mg/dL',true),'within');
  assert.equal(compare('9','10','15','mg/dL',true),'below');
@@ -11,3 +11,5 @@ test('all additional market records remain review only',()=>{
  assert.equal(r.mode,'review_only');assert.equal(new Set(r.products.map(p=>p.id)).size,r.products.length);
  for(const p of r.products){assert.equal(p.clinicalApproval,null);assert.equal(p.irc,null);assert.equal(p.verifiedLabel,null);assert.equal(p.stock,'unknown');assert.equal(p.photoApproval,null);assert.ok(p.source.startsWith('https://'));}
 });
+
+test('market filters and fail-closed identity/source registry',()=>{assert.equal(familyMarketRegistryValid(r),true);assert.ok(filterFamilyMarket('توسيـان'.replace('ـ',''),'cough','linked').some(p=>p.id==='tussiyan-kids-goldaru'));assert.equal(filterFamilyMarket('۱۲۰','medicine','all').length>0,true);assert.ok(filterFamilyMarket('','all','missing').every(p=>p.photoReference===null));const clone=()=>JSON.parse(JSON.stringify(r));let bad=clone();bad.products.push(bad.products[0]);assert.equal(familyMarketRegistryValid(bad),false);bad=clone();bad.products[0].clinicalApproval=true;assert.equal(familyMarketRegistryValid(bad),false);bad=clone();bad.products[0].source='http://example.org';assert.equal(familyMarketRegistryValid(bad),false);bad=clone();const linked=bad.products.find((p:typeof r.products[number])=>p.photoReference);bad.products[0].photoReference=linked.photoReference;assert.equal(familyMarketRegistryValid(bad),false);});

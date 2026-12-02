@@ -9,3 +9,26 @@ export function comparePrintedLabRange(value:string,low:string,high:string,unit:
  return v<l?'below':v>h?'above':'within';
 }
 export const labRangeLabel={below:'کمتر از حد پایین چاپ‌شده',within:'در محدوده عددی چاپ‌شده',above:'بیشتر از حد بالای چاپ‌شده'} as const;
+
+// Source links are evidence pointers, not approval. Keep cross-source and duplicate
+// decisions explicit; a brand name is not a unique identifier.
+const marketText=(s:string)=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/[\u200c\u200d]/g,' ').toLowerCase().replace(/\s+/g,' ').trim();
+export function filterFamilyMarket(query:string,category:string,photo:string){
+ const q=marketText(query);
+ return registry.products.filter(p=>(category==='all'||category===p.category)&&(photo==='all'||(photo==='linked'&&p.photoReference!==null)||(photo==='missing'&&p.photoReference===null))&&(!q||marketText(p.name+' '+p.brand+' '+p.id).includes(q)));
+}
+export function familyMarketRegistryValid(input:unknown):boolean{
+ if(!input||typeof input!=='object')return false;
+ const d=input as typeof registry;
+ if(d.schemaVersion!==1||d.mode!=='review_only'||!Array.isArray(d.products)||!d.products.length)return false;
+ const ids=new Set<string>(); const photoUrls=new Set<string>();
+ const https=(v:unknown)=>{if(typeof v!=='string')return false;try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&!!u.hostname;}catch{return false;}};
+ for(const p of d.products){
+  if(!p||typeof p.id!=='string'||!(/^[a-z0-9][a-z0-9-]*$/).test(p.id)||ids.has(p.id)||!Object.hasOwn(familyCareCategories,p.category)||typeof p.name!=='string'||!p.name.trim()||typeof p.brand!=='string'||!p.brand.trim()||!https(p.source))return false;
+  if(p.status!=='RETAIL_OR_DIRECTORY_REFERENCE_ONLY'||p.irc!==null||p.verifiedLabel!==null||p.clinicalApproval!==null||p.photoApproval!==null||p.stock!=='unknown')return false;
+  const x=p.photoReference;
+  if(x!==null){if(!x||!https(x.page)||!https(x.image)||!['manufacturer','retailer','regulatory_attachment_reference'].includes(x.type)||typeof x.note!=='string'||!x.note.trim()||photoUrls.has(x.image))return false;photoUrls.add(x.image);}
+  ids.add(p.id);
+ }
+ return true;
+}
