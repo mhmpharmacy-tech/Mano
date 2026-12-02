@@ -1,0 +1,5 @@
+# Ingredient clinical reference review — 2026-12-02
+
+Shared static web/Android reference drafts, not product monographs or clinical approvals. The registry contains 8 ingredient profiles linked to 31 of 500 source records: acetaminophen (10), ibuprofen (4), ondansetron (3), cetirizine (3), loratadine (2), desloratadine (2), famotidine (1), montelukast (6). The five new profiles use the DailyMed labels identified by source URLs and sections in the JSON. Montelukast's FDA safety communication: https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug .
+
+Matching is by explicit product key, reported active ingredient and dosage form. Product strength, label, IRC, age, dose and clinical approval remain unverified. No automated dosing or recommendation; incomplete interaction lists are explicitly identified. Web and Android tests expanded for coverage and selected warnings. Full exact-head CI and real-device checks remain required. No merge or deployment.
