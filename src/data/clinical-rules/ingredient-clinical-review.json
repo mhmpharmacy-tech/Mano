@@ -99,6 +99,152 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "cetirizine-oral",
+      "active": "ستیریزین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "آنتی‌هیستامین H1 نسل دوم",
+      "scope": "کاهش علائم آلرژی؛ اندیکاسیون و سن مجاز بسته ایرانی نیازمند بررسی است.",
+      "warnings": [
+        "احتمال خواب‌آلودگی وجود دارد.",
+        "سابقه حساسیت به ستیریزین یا هیدروکسی‌زین بررسی شود.",
+        "اختلال کلیوی یا کبدی نیازمند ارزیابی پیش از تعیین دوز است."
+      ],
+      "interactions": [
+        "داروهای آرام‌بخش و سایر عوامل تضعیف‌کننده CNS ممکن است خواب‌آلودگی را افزایش دهند."
+      ],
+      "administration": "غلظت واقعی و وسیله اندازه‌گیری مدرج بسته بررسی شود.",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9c0549cf-4c93-45d9-9eac-3948fa45554e&type=display",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:cetirizine-amin",
+        "family:cetirizine-daroupakhsh",
+        "family:cetirizine-nixada"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "loratadine-oral",
+      "active": "لوراتادین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "آنتی‌هیستامین H1 نسل دوم",
+      "scope": "تسکین علائم رینیت آلرژیک؛ سن و موارد مصرف بسته نیازمند تطبیق است.",
+      "warnings": [
+        "حساسیت به دارو یا اجزای آن منع مصرف است.",
+        "بیماری کبدی یا کلیوی نیازمند بررسی دوز است.",
+        "مصرف بیش از مقدار مجاز ممکن است باعث خواب‌آلودگی شود."
+      ],
+      "interactions": [
+        "تداخلات این پیش‌نویس کامل نیست؛ فهرست داروهای هم‌زمان نیازمند بررسی مستقل است."
+      ],
+      "administration": "غلظت و وسیله مدرج مطابق بسته واقعی بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:loratadine-tehranchemie-60",
+        "family:loratadine-nixada-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "desloratadine-oral",
+      "active": "دس لوراتادین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "آنتی‌هیستامین H1 نسل دوم",
+      "scope": "علائم رینیت آلرژیک و کهیر؛ سن و اندیکاسیون بسته ایرانی هنوز تأیید نشده‌اند.",
+      "warnings": [
+        "حساسیت به دس‌لوراتادین یا لوراتادین منع مصرف است.",
+        "برای کودکان دارای اختلال کلیوی یا کبدی در مرجع انتخاب‌شده توصیه دوز به دلیل کمبود داده ارائه نشده است.",
+        "واکنش حساسیتی جدی نیازمند ارزیابی فوری است."
+      ],
+      "interactions": [
+        "بررسی داروهای هم‌زمان لازم است؛ فهرست کامل تداخلات هنوز تدوین نشده است."
+      ],
+      "administration": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
+      "sourceSection": "Indications; Dosage and Administration; Contraindications; Warnings",
+      "dose": null,
+      "productKeys": [
+        "family:dezokid-alhavi-120",
+        "family:desloratadine-asa-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "famotidine-oral-suspension",
+      "active": "فاموتیدین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "آنتاگونیست گیرنده H2؛ کاهش ترشح اسید معده",
+      "scope": "بیماری‌های مرتبط با اسید؛ هر نوع استفراغ یا رفلاکس فیزیولوژیک شیرخوار اندیکاسیون خودکار نیست.",
+      "warnings": [
+        "در اختلال کلیوی متوسط و شدید خطر عوارض CNS و طولانی شدن QT گزارش شده است.",
+        "دوز کودک با اختلال کلیوی نیازمند بررسی اختصاصی است؛ جدول بزرگسال تعمیم داده نشود."
+      ],
+      "interactions": [
+        "داروهای وابسته به pH معده برای جذب؛ احتمال افت جذب.",
+        "تیزانیدین؛ افزایش احتمالی غلظت و خطر افت فشار یا خواب‌آلودگی."
+      ],
+      "administration": "مقدار آب بازسازی، غلظت نهایی، پایداری و شرایط نگهداری فقط از برچسب همان فرآورده تعیین شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1756ab7d-05c4-4726-8f72-4e8363440968",
+      "sourceSection": "Sections 2, 5.1, 7, 8.4, 8.6",
+      "dose": null,
+      "productKeys": [
+        "family:famotidine-shayegan"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "montelukast-oral",
+      "active": "مونته لوکاست (به صورت سدیم)",
+      "forms": [
+        "گرانول خوراکی",
+        "قرص جویدنی خوراکی"
+      ],
+      "className": "آنتاگونیست گیرنده لکوترین CysLT1",
+      "scope": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند.",
+      "warnings": [
+        "Boxed Warning: خطر تغییر رفتار، خلق، خواب و افکار یا رفتار خودکشی؛ بروز علائم جدید مستلزم قطع دارو و تماس فوری با پزشک است.",
+        "برای حمله حاد آسم کاربرد نجات‌بخش ندارد و جایگزین ناگهانی کورتیکواستروئید نیست.",
+        "وجود آسپارتام و فنیل‌آلانین در قرص جویدنی باید از برچسب همان محصول بررسی شود."
+      ],
+      "interactions": [
+        "القاکننده‌های قوی آنزیمی مانند فنوباربیتال و ریفامپین؛ نیازمند پایش بالینی.",
+        "جم‌فیبروزیل می‌تواند مواجهه دارویی را افزایش دهد؛ بررسی مرجع لازم است."
+      ],
+      "administration": "دستور باز کردن ساشه، مخلوط‌کردن و نحوه مصرف قرص جویدنی به برچسب محصول وابسته است.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+      "sourceSection": "Boxed Warning; Sections 5, 7, 12.3; Patient Counseling",
+      "dose": null,
+      "productKeys": [
+        "family:loterix-kimazi-4-gran",
+        "family:actolukast-4-gran",
+        "family:montelukast-daroupakhsh-5-chew",
+        "family:montex-aburaihan-5-chew",
+        "family:actolukast-5-chew",
+        "family:airokast-abidi-5-chew"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
