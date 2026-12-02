@@ -1390,6 +1390,111 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "chloramphenicol-eye",
+      "active": "کلرامفنیکل",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "className": "آنتی بیوتیک چشمی",
+      "scope": "عفونت باکتریایی حساس؛ سن و مجوز بسته بررسی شود.",
+      "warnings": [
+        "سابقه اختلالات خونی و حساسیت بررسی شود؛ درد شدید یا کاهش دید ارجاع فوری."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
+      ],
+      "administration": "نوک قطره چکان با چشم تماس نداشته باشد.",
+      "source": "https://www.nhs.uk/medicines/chloramphenicol/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:clobiotic-sina-5",
+        "family:clobiotic-sina-10"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ciprofloxacin-eye",
+      "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+      "forms": [
+        "محلول قطره چشمی",
+        "پماد چشمی"
+      ],
+      "className": "فلوروکینولون چشمی",
+      "scope": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است.",
+      "warnings": [
+        "حساسیت به کینولون ها؛ درد شدید یا کاهش دید ارجاع فوری."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
+      ],
+      "administration": "دستور قطره و پماد جداگانه بررسی شود؛ لنز در عفونت استفاده نشود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a605005.html",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:ciplex-sina-5",
+        "family:ciplex-sina-10",
+        "family:ciprofloxacin-dana-unitdose-05",
+        "family:ciprofloxacin-irandarou-ointment-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "olopatadine-eye",
+      "active": "اولوپاتادین (به صورت هیدروکلراید)",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "className": "آنتی هیستامین چشمی",
+      "scope": "خارش ناشی از آلرژی؛ حداقل سن و دفعات وابسته به غلظت و برچسب.",
+      "warnings": [
+        "برای قرمزی ناشی از لنز استفاده نشود؛ درد یا کاهش دید نیازمند ارزیابی است."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
+      ],
+      "administration": "غلظت و وجود نگهدارنده و فاصله مصرف با لنز بررسی شود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a602025.html",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:olantin-sina-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "carbomer-eye",
+      "active": "کربومر",
+      "forms": [
+        "ژل چشمی"
+      ],
+      "className": "روان کننده چشمی",
+      "scope": "تسکین خشکی چشم؛ علت خشکی در کودک بررسی شود.",
+      "warnings": [
+        "تاری گذرا ممکن است رخ دهد؛ درد یا کاهش دید پایدار ارجاع شود."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
+      ],
+      "administration": "دستور فاصله با سایر قطره ها و لنز طبق برچسب بررسی شود.",
+      "source": "https://www.nhs.uk/medicines/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:carbomer-sina-gel-10"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
