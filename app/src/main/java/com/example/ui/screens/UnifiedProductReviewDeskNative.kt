@@ -18,22 +18,40 @@ import org.json.JSONObject
  var query by remember{mutableStateOf("")}
  var group by remember{mutableStateOf("all")}
  var menu by remember{mutableStateOf(false)}
+ var status by remember{mutableStateOf("all")}
+ var photo by remember{mutableStateOf("all")}
+ var statusMenu by remember{mutableStateOf(false)}
+ var photoMenu by remember{mutableStateOf(false)}
  var page by remember{mutableStateOf(0)}
  var detail by remember{mutableStateOf("")}
  var chosen by remember{mutableStateOf(emptyList<String>())}
  val items=remember(data){val a=data?.optJSONArray("items");if(data?.optString("mode")!="review_only"||data.optInt("schemaVersion")!=1||a==null)emptyList() else (0 until a.length()).mapNotNull{a.optJSONObject(it)}.takeIf{rows->rows.size==a.length()&&rows.map{it.optString("key")}.distinct().size==rows.size&&rows.all{it.optString("identityStatus")=="needs_exact_irc_match"&&it.has("irc")&&it.isNull("irc")&&it.has("gtin")&&it.isNull("gtin")&&it.has("labelVerified")&&!it.optBoolean("labelVerified",true)&&it.has("clinicalApproved")&&!it.optBoolean("clinicalApproved",true)&&it.has("photoApproved")&&!it.optBoolean("photoApproved",true)&&it.optString("stock")=="unknown"}}?:emptyList()}
  val groups=remember(data){val g=data?.optJSONObject("groups");linkedMapOf("all" to "همه").apply{g?.keys()?.forEach{put(it,g.optString(it))}}}
  val states=mapOf("pending" to "منبع بررسی نشده","manufacturer_reference" to "مرجع سازنده؛ اولیه","retail_reference" to "مرجع فروشگاهی؛ اولیه","conflict" to "تعارض منبع","market_reference" to "مرجع بازار؛ اولیه")
- fun norm(s:String)=s.replace('ي','ی').replace('ك','ک').map{ch->when(ch){in '۰'..'۹'->('0'.code+ch.code-'۰'.code).toChar();in '٠'..'٩'->('0'.code+ch.code-'٠'.code).toChar();'\u200c','ـ'->' ';else->ch}}.joinToString("").lowercase().trim()
- val rows=items.filter{(group=="all"||it.optString("group")==group)&&norm(it.optString("name")+" "+it.optString("company")+" "+it.optString("id")).contains(norm(query))}
+ fun norm(s:String)=java.text.Normalizer.normalize(s,java.text.Normalizer.Form.NFKC).replace('ي','ی').replace('ى','ی').replace('ك','ک').map{ch->when(ch){in '۰'..'۹'->('0'.code+ch.code-'۰'.code).toChar();in '٠'..'٩'->('0'.code+ch.code-'٠'.code).toChar();'\u200c','\u200d','ـ'->' ';else->ch}}.joinToString("").lowercase(java.util.Locale.ROOT).replace(Regex("\\s+")," ").trim()
+ val terms=norm(query).split(' ').filter{it.isNotBlank()}
+ val photoStates=linkedMapOf("all" to "همه", "linked" to "مرجع ثبت‌شده", "missing" to "بدون مرجع ثبت‌شده")
+ val rows=items.filter{p->
+  val identity=p.optJSONObject("reportedIdentity")
+  val fields=buildList<String>{
+   listOf("name","company","id","pack").forEach{k->(p.opt(k) as? String)?.let{add(it)}}
+   listOf("active","strength","form","pack","manufacturer","authorizationHolder").forEach{k->(identity?.opt(k) as? String)?.let{add(it)}}
+   p.optJSONArray("ingredients")?.let{a->for(i in 0 until a.length()){(a.opt(i) as? String)?.let{add(it)}}}
+  }
+  val haystack=norm(fields.joinToString(" "))
+  val linked=!p.isNull("photoReference")
+  (group=="all"||p.optString("group")==group)&&(status=="all"||p.optString("sourceStatus")==status)&&(photo=="all"||(photo=="linked"&&linked)||(photo=="missing"&&!linked))&&terms.all{haystack.contains(it)}
+ }
  SectionCard(modifier=Modifier.testTag("unified_product_review")){
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز",fontWeight=FontWeight.Bold)}
   if(expanded){
    if(items.isEmpty())Text("رجیستر در دسترس یا معتبر نیست.")
    else {
     Text("${items.size} رکورد منبع؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
-    OutlinedTextField(query,{query=it.take(100);page=0;chosen=emptyList();detail=""},label={Text("جست‌وجوی نام یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+    OutlinedTextField(query,{query=it.take(100);page=0;chosen=emptyList();detail=""},label={Text("جست‌وجوی نام، ترکیب، غلظت یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
     Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;chosen=emptyList();detail="";menu=false})}}}
+    Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;chosen=emptyList();detail="";statusMenu=false})}}}
+    Box{OutlinedButton(onClick={photoMenu=true}){Text("مرجع عکس: "+(photoStates[photo]?:"همه"))};DropdownMenu(expanded=photoMenu,onDismissRequest={photoMenu=false}){photoStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={photo=key;page=0;chosen=emptyList();detail="";photoMenu=false})}}}
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
     if (chosen.size == 2) {
      val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
@@ -84,7 +102,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   }
   HorizontalDivider()
  }
- Text("تطبیق IRC و برچسب هر دو بسته در انتظار بررسی داروساز است.", style = MaterialTheme.typography.bodySmall)
+ Text("تطبیق IRC و برچسب هر دو بسته در انتظار بررسی داروساز است. این مقایسه مبنای جایگزینی دارو یا شیرخشک نیست.", style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>){
