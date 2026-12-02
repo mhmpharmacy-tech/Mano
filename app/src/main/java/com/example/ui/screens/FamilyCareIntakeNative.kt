@@ -69,7 +69,7 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
  var query by remember{mutableStateOf("")}
  var onlyMissing by remember{mutableStateOf(false)}
  var group by remember{mutableStateOf("all")}
- val groups=mapOf("all" to "همه", "analgesic" to "تب و درد", "antihistamine" to "آنتی‌هیستامین", "antibiotic" to "آنتی‌بیوتیک", "gastrointestinal" to "گوارش")
+ val groups=mapOf("all" to "همه", "analgesic" to "تب و درد", "antihistamine" to "آنتی‌هیستامین", "antibiotic" to "آنتی‌بیوتیک", "gastrointestinal" to "گوارش", "oral_antifungal" to "ضدقارچ خوراکی", "nasal" to "فرآورده‌های بینی")
  val reg=familyRegistry()
  SectionCard{
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("فهرست تکمیلی فرآورده‌های ایران — صرفاً بازبینی",fontWeight=FontWeight.Bold)}
