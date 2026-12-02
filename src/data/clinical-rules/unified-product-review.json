@@ -2984,7 +2984,7 @@
       "key": "family:cerelac-wheat-milk",
       "id": "cerelac-wheat-milk",
       "origin": "family",
-      "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
+      "name": "سرلاک گندم و شیر",
       "group": "food",
       "sourceCategory": "food",
       "company": "نستله (نام عرضه‌شده)",
@@ -3006,10 +3006,10 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": "پلی وینیل الکل",
-        "form": "محلول قطره چشمی",
-        "strength": "14 mg/mL",
-        "pack": "10 میلی‌لیتر",
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -11684,7 +11684,7 @@
       "key": "family:sinatears-sina-10",
       "id": "sinatears-sina-10",
       "origin": "family",
-      "name": "سینا تیرز — اشک مصنوعی (ترکیب دقیق نیازمند تطبیق برچسب) محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
+      "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
       "group": "medicine",
       "sourceCategory": "medicine",
       "company": "لابراتوارهای سینا دارو",
@@ -11706,7 +11706,7 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": "اشک مصنوعی (ترکیب دقیق نیازمند تطبیق برچسب)",
+        "active": "پلی وینیل الکل",
         "form": "محلول قطره چشمی",
         "strength": "14 mg/mL",
         "pack": "10 میلی‌لیتر",
