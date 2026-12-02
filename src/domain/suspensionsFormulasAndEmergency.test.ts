@@ -30,7 +30,9 @@ test('PEDIATRIC_SUSPENSION_GUIDES covers core Iranian pediatric suspensions and 
   const coAmox = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_co_amoxiclav');
   assert.ok(coAmox);
   assert.ok(coAmox.concentrationsFa.length >= 4, 'Co-Amoxiclav must list 156/228/312/457 strengths');
-  assert.ok(coAmox.openedShelfLifeFa.includes('۷ روز') && coAmox.openedShelfLifeFa.includes('یخچال'));
+  assert.ok(coAmox.openedShelfLifeFa.includes('۷ روز') && coAmox.openedShelfLifeFa.includes('۱۰ روز') && coAmox.openedShelfLifeFa.includes('یخچال'));
+  assert.ok(coAmox.concentrationsFa.every(s=>s.includes('+')));
+  assert.ok(coAmox.concentrationsFa.every(s=>!s.includes('هر ۱۲ ساعت')));
 
   const azithro = PEDIATRIC_SUSPENSION_GUIDES.find((g) => g.id === 'susp_azithromycin');
   assert.ok(azithro);
@@ -95,4 +97,14 @@ test('formula safety guidance distinguishes public-health recommendations from e
   assert.match(guidance,/۲۴ ساعت/);
   assert.match(guidance,/ابتدا حجم دقیق آب/);
   for(const g of VERIFIED_INFANT_FORMULA_MATRIX) assert.doesNotMatch(g.preparationRuleFa,/۴۰°C|هر ۳۰ mL|۳–۴ هفته/);
+});
+
+test('antibiotic reconstitution and stability are product-specific rather than guessed from generic drug',()=>{
+  for(const id of ['susp_amoxicillin','susp_co_amoxiclav','susp_azithromycin','susp_cefixime']){
+    const g=PEDIATRIC_SUSPENSION_GUIDES.find(x=>x.id===id)!;
+    assert.match(g.reconstitutionFa,/حجم نهایی بطری برابر حجم آب افزودنی نیست/);
+    assert.match(g.openedShelfLifeFa,/برچسب/);
+    assert.doesNotMatch(g.reconstitutionFa,/تا خط نشانه/);
+  }
+  assert.match(PEDIATRIC_SUSPENSION_GUIDES.find(g=>g.id==='susp_amoxicillin')!.openedShelfLifeFa,/یخچال ترجیحی، نه الزامی/);
 });

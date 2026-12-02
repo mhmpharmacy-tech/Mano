@@ -118,4 +118,18 @@ class ManoSuspensionsAndEmergencyTest {
       assertTrue(!g.preparationRuleFa.contains("۴۰°C") && !g.preparationRuleFa.contains("هر ۳۰ mL"))
     }
   }
+  @Test
+  fun antibioticPreparationDependsOnActualProductLabel() {
+    val catalog=PediatricSuspensionAndFormulaCatalog.SUSPENSIONS
+    listOf("susp_amoxicillin","susp_co_amoxiclav","susp_azithromycin","susp_cefixime").forEach { id ->
+      val g=catalog.first{it.id==id}
+      assertTrue(g.reconstitutionFa.contains("حجم نهایی بطری برابر حجم آب افزودنی نیست"))
+      assertTrue(g.openedShelfLifeFa.contains("برچسب"))
+      assertTrue(!g.reconstitutionFa.contains("تا خط نشانه"))
+      assertTrue(PediatricSuspensionAndFormulaCatalog.SUSPENSION_REFERENCE_LABELS[id].orEmpty().isNotEmpty())
+    }
+    val co=catalog.first{it.id=="susp_co_amoxiclav"}
+    assertTrue(co.concentrationsFa.all{it.contains("+")})
+    assertTrue(co.openedShelfLifeFa.contains("۷ روز") && co.openedShelfLifeFa.contains("۱۰ روز"))
+  }
 }

@@ -40,3 +40,13 @@ Removed blanket 40°C, heaped scoops, 30 mL/scoop and universal opened-can shelf
 - WHO: https://www.who.int/publications/i/item/9789241595414
 - FDA: https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know
 The exact Iranian product label, preparation ratio, manufacturer instructions, composition, stage suitability, full clinical sign-off and all other surfaces remain pending. The existing legacy identifier VERIFIED_* is retained only for compatibility, not evidence of review. No new product recommendation or production activation.
+
+## CL-04 checkpoint — antibiotic suspension safety, 2026-12-02
+Revised web and native guides for amoxicillin, amoxicillin/clavulanate, azithromycin and cefixime. Reference label examples only: compare storage, discard time and strength across labels; never infer Iranian brand instructions. Preserve actual prescription, exact diluent quantity, both active ingredients, actual measuring device and discard date. Distinguish final bottle volume from water to add and stability from prescribed treatment duration. No universal dosing frequency or post-opening lifetime. Sources inspected 2026-12-02:
+- susp_amoxicillin: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88e76bdd-39f2-48c4-91ca-609511afd382
+- susp_co_amoxiclav: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04a31a42-d79e-bbb4-e063-6394a90a63ee
+- susp_co_amoxiclav: https://www.medicines.org.uk/emc/product/10038/smpc
+- susp_azithromycin: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99e5bd22-a721-4e2e-a46c-d61a53c25c3d
+- susp_azithromycin: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=6cb41b00-0589-42d0-9e3e-230385768875
+- susp_cefixime: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec
+Local Iranian SKU, package leaflet, lot-specific instructions, signed review, product-specific reconstitution workflow and patient-facing care-card integration remain pending. No new dose algorithm, publication or clinical sign-off.
