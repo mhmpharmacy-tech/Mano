@@ -71,7 +71,7 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
  var group by remember{mutableStateOf("all")}
  var category by remember{mutableStateOf("all")}
  var categoryOpen by remember{mutableStateOf(false)}
- val categories=linkedMapOf("all" to "همه محصولات","food" to "سرلاک و غذای کمکی","cough" to "سرفه و سرماخوردگی","medicine" to "دارو","supplement" to "مکمل","appetite_growth" to "محصولات عرضه‌شده برای اشتها و رشد","colic_support" to "کولیک و نفخ","teething" to "دندان‌درآوردن","oral_care" to "بهداشت دهان و دندان")
+ val categories=linkedMapOf("all" to "همه محصولات","food" to "سرلاک و غذای کمکی","cough" to "سرفه و سرماخوردگی","medicine" to "دارو","supplement" to "مکمل","appetite_growth" to "محصولات عرضه‌شده برای اشتها و رشد","colic_support" to "کولیک و نفخ","teething" to "دندان‌درآوردن","oral_care" to "بهداشت دهان و دندان", "diaper_care" to "محافظت پوست ناحیه پوشک", "skin_care" to "مراقبت پوست کودک", "baby_cleanser" to "شوینده کودک", "sun_care" to "ضدآفتاب کودک", "special_formula" to "شیرخشک تخصصی — صرفاً شناسایی", "special_nutrition" to "غذای ویژه پزشکی — صرفاً شناسایی")
  val groups=mapOf("all" to "همه", "analgesic" to "تب و درد", "antihistamine" to "آنتی‌هیستامین", "antibiotic" to "آنتی‌بیوتیک", "gastrointestinal" to "گوارش", "oral_antifungal" to "ضدقارچ خوراکی", "nasal" to "فرآورده‌های بینی")
  val reg=familyRegistry()
  SectionCard{
