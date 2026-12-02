@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/photo-review/stage-candidate-packshots.py'
       - 'scripts/photo-review/acquire-family-packshots.py'
+      - 'scripts/photo-review/test_family_packshot_coverage.py'
       - 'src/data/clinical-rules/family-care-intake.json'
       - '.github/workflows/mano-package-photo-review.yml'
       - 'src/components/CatalogIntakeReview.tsx'
@@ -146,6 +147,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1
+      - name: Validate packshot coverage and duplicate detection
+        run: python scripts/photo-review/test_family_packshot_coverage.py
       - name: Acquire candidate images in ephemeral private folder
         run: |
           set -euo pipefail
