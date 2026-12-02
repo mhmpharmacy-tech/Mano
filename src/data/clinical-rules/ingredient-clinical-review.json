@@ -145,14 +145,15 @@
       "warnings": [
         "حساسیت به دارو یا اجزای آن منع مصرف است.",
         "بیماری کبدی یا کلیوی نیازمند بررسی دوز است.",
-        "مصرف بیش از مقدار مجاز ممکن است باعث خواب‌آلودگی شود."
+        "مصرف بیش از مقدار مجاز ممکن است باعث خواب‌آلودگی شود.",
+        "برچسب محلول خوراکی OTC آمریکا با غلظت 5 mg/5 mL برای سن ۲ تا کمتر از ۶ سال و سن ۶ سال به بالا رژیم جداگانه دارد؛ زیر ۲ سال یا در بیماری کلیوی یا کبدی تعیین دوز نیازمند نظر پزشک است. حجم مصرف از برچسب واقعی ایران تأیید شود."
       ],
       "interactions": [
         "تداخلات این پیش‌نویس کامل نیست؛ فهرست داروهای هم‌زمان نیازمند بررسی مستقل است."
       ],
       "administration": "غلظت و وسیله مدرج مطابق بسته واقعی بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
-      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "sourceSection": "Drug Facts: Directions, Warnings, Other Information",
       "dose": null,
       "productKeys": [
         "family:loratadine-tehranchemie-60",
@@ -483,14 +484,15 @@
         "حساسیت شدید به آسیکلوویر یا والاسیکلوویر منع مصرف است.",
         "خطر آسیب کلیوی؛ وضعیت آب بدن و عملکرد کلیه بررسی شود.",
         "راش شدید یا درگیری مخاط نیازمند قطع دارو و ارزیابی فوری است.",
-        "در بیماران دچار نقص ایمنی خطر TTP/HUS گزارش شده است."
+        "در بیماران دچار نقص ایمنی خطر TTP/HUS گزارش شده است.",
+        "رژیم خوراکی آبله‌مرغان در برچسب آمریکا از دو سالگی و در مطالعات با شروع درمان طی ۲۴ ساعت از بروز بثورات بررسی شده است. این رژیم برای هر کودک مبتلا به آبله‌مرغان، HSV نوزادی یا زونا قابل تعمیم نیست."
       ],
       "interactions": [
         "داروهای بالقوه نفروتوکسیک؛ احتمال افزایش خطر آسیب کلیوی و علائم عصبی."
       ],
       "administration": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8208711c-18ba-4615-b932-3c0bb7e6efae",
-      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bdcf22-51f3-4c81-9bd4-a2dc48bec580",
+      "sourceSection": "Clinical Trials: Chickenpox; Dosage and Administration",
       "dose": null,
       "productKeys": [
         "family:cloviraz-razan-120",
@@ -1356,14 +1358,15 @@
       "className": "کورتیکواستروئید داخل بینی",
       "scope": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون.",
       "warnings": [
-        "اپیستاکسی، تحریک مخاط؛ در مصرف طولانی رشد کودک پایش شود."
+        "اپیستاکسی، تحریک مخاط؛ در مصرف طولانی رشد کودک پایش شود.",
+        "برچسب OTC آمریکا برای اسپری بینی 50 mcg/spray در سن ۲ تا ۱۱ سال رژیم مشخص دارد؛ غلظت 0.05% به تنهایی مقدار تحویلی هر پاف را تعیین نمی‌کند. دستگاه و برچسب ایرانی باید بررسی شوند."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
       "administration": "نازل به سمت دیواره خارجی بینی هدایت شود؛ آماده سازی طبق بسته.",
-      "source": "https://medlineplus.gov/druginfo/meds/a602024.html",
-      "sourceSection": "Candidate reference; source verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48ba8c52-73b6-4ee9-ba13-756a645a9183",
+      "sourceSection": "Drug Facts: Directions (indexed excerpt)",
       "dose": null,
       "productKeys": [
         "family:momenix-jaber-nasal-15",
@@ -1549,14 +1552,15 @@
       "className": "آنتی بیوتیک آمینوگلیکوزیدی ترکیبی با کورتیکواستروئید",
       "scope": "عفونت حساس مجرای خارجی گوش",
       "warnings": [
-        "در سوراخ بودن پرده صماخ مصرف نشود؛ خطر اتوتوکسیسیته و حساسیت تماسی."
+        "در سوراخ بودن پرده صماخ مصرف نشود؛ خطر اتوتوکسیسیته و حساسیت تماسی.",
+        "در برچسب سوسپانسیون گوشی نئومایسین + پلی‌میکسین B + هیدروکورتیزون آمریکا خطر آسیب دائمی شنوایی ذکر شده است؛ پارگی پرده صماخ منع مصرف و حداکثر مدت درمان ۱۰ روز است. شکل و برچسب ایرانی جداگانه بررسی شوند."
       ],
       "interactions": [
         "بررسی مستقل تداخلات لازم است."
       ],
       "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a601061.html",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f17fae0-c6ea-452e-b84f-066caf2a95fc",
+      "sourceSection": "Warnings; US otic suspension only",
       "dose": null,
       "productKeys": [
         "family:mixacort-sina-5"
@@ -1879,14 +1883,15 @@
       "className": "مهارکننده کلسینورین",
       "scope": "درماتیت آتوپیک؛ سن و مجوز بررسی شود.",
       "warnings": [
-        "سوزش موضعی؛ از مصرف روی عفونت فعال و مواجهه بیش از حد UV اجتناب شود؛ هشدار بدخیمی و محدودیت مصرف طولانی بررسی شود."
+        "سوزش موضعی؛ از مصرف روی عفونت فعال و مواجهه بیش از حد UV اجتناب شود؛ هشدار بدخیمی و محدودیت مصرف طولانی بررسی شود.",
+        "برچسب آمریکا کرم پیمکرولیموس ۱٪ را از دو سالگی به عنوان خط دوم درمان درماتیت آتوپیک خفیف تا متوسط در افراد بدون نقص ایمنی معرفی می‌کند؛ مصرف مداوم طولانی‌مدت توصیه نمی‌شود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a603027.html",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6601e43e-ce7d-446a-8568-8e7b24b86f06",
+      "sourceSection": "Boxed Warning; Indications and Usage",
       "dose": null,
       "productKeys": [
         "family:exidel-aburaihan-cream-30",
@@ -1906,14 +1911,15 @@
       "className": "مهارکننده کلسینورین",
       "scope": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است.",
       "warnings": [
-        "سوزش موضعی، عفونت فعال، مواجهه UV و هشدار بدخیمی بررسی شوند."
+        "سوزش موضعی، عفونت فعال، مواجهه UV و هشدار بدخیمی بررسی شوند.",
+        "در برچسب آمریکا برای کودک ۲ تا ۱۵ سال فقط پماد 0.03% به عنوان خط دوم درماتیت آتوپیک متوسط تا شدید ذکر شده است؛ قدرت 0.1% به این گروه سنی تعمیم داده نشود. زیر دو سال اندیکاسیون تأییدشده ندارد."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
-      "source": "https://medlineplus.gov/druginfo/meds/a602020.html",
-      "sourceSection": "Candidate reference; verification pending",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2d2e3a1-f346-4245-b445-6dd44e371180",
+      "sourceSection": "Indications and Usage; Pediatric Use; Boxed Warning",
       "dose": null,
       "productKeys": [
         "family:tacril-tehranchemie-003-30",

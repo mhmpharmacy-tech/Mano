@@ -152,4 +152,16 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
   }
  }
+ @Test fun batchEightEvidenceRemainsReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:loratadine-tehranchemie-60" to "برچسب محلول خوراکی OTC آمریکا با غلظت 5 mg/5 mL برای سن ۲ تا کمتر از ۶ سال و سن ۶ سال به بالا رژیم جداگانه دارد؛ زیر ۲ سال یا در بیماری کلیوی یا کبدی تعیین دوز نیازمند نظر پزشک است. حجم مصرف از برچسب واقعی ایران تأیید شود.","family:momenix-jaber-nasal-15" to "برچسب OTC آمریکا برای اسپری بینی 50 mcg/spray در سن ۲ تا ۱۱ سال رژیم مشخص دارد؛ غلظت 0.05% به تنهایی مقدار تحویلی هر پاف را تعیین نمی‌کند. دستگاه و برچسب ایرانی باید بررسی شوند.","family:cloviraz-razan-120" to "رژیم خوراکی آبله‌مرغان در برچسب آمریکا از دو سالگی و در مطالعات با شروع درمان طی ۲۴ ساعت از بروز بثورات بررسی شده است. این رژیم برای هر کودک مبتلا به آبله‌مرغان، HSV نوزادی یا زونا قابل تعمیم نیست.","family:exidel-aburaihan-cream-30" to "برچسب آمریکا کرم پیمکرولیموس ۱٪ را از دو سالگی به عنوان خط دوم درمان درماتیت آتوپیک خفیف تا متوسط در افراد بدون نقص ایمنی معرفی می‌کند؛ مصرف مداوم طولانی‌مدت توصیه نمی‌شود.","family:tacril-tehranchemie-003-30" to "در برچسب آمریکا برای کودک ۲ تا ۱۵ سال فقط پماد 0.03% به عنوان خط دوم درماتیت آتوپیک متوسط تا شدید ذکر شده است؛ قدرت 0.1% به این گروه سنی تعمیم داده نشود. زیر دو سال اندیکاسیون تأییدشده ندارد.","family:mixacort-sina-5" to "در برچسب سوسپانسیون گوشی نئومایسین + پلی‌میکسین B + هیدروکورتیزون آمریکا خطر آسیب دائمی شنوایی ذکر شده است؛ پارگی پرده صماخ منع مصرف و حداکثر مدت درمان ۱۰ روز است. شکل و برچسب ایرانی جداگانه بررسی شوند.")
+  for((key,warning) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }
