@@ -2,7 +2,7 @@ import registry from '../data/clinical-rules/ingredient-clinical-review.json';
 import type {UnifiedProduct} from './unifiedProductReview.ts';
 export const ingredientReviewRegistry=registry;
 export function ingredientReviewFor(p:UnifiedProduct){
- if(registry.schemaVersion!==1||registry.mode!=='ingredient_reference_review_only'||p.group!=='medicine'||!p.reportedIdentity||p.clinicalApproved||p.labelVerified)return null;
+ if(registry.schemaVersion!==1||registry.mode!=='ingredient_reference_review_only'||(p.group!=='medicine'&&p.group!=='cough')||!p.reportedIdentity?.active||!p.reportedIdentity?.form||p.clinicalApproved||p.labelVerified)return null;
  const matches=registry.profiles.filter(r=>r.productKeys.includes(p.key));
  if(matches.length!==1)return null;
  const r=matches[0];
