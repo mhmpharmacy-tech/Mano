@@ -1,8 +1,22 @@
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
+import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
 const missing='نامشخص — نیازمند تطبیق';
+function RecallReview({productKey}:{productKey:string}){
+ const [lot,setLot]=useState('');
+ const notice=recallNotices.find(n=>n.productKey===productKey);
+ if(!notice)return null;
+ const result=checkHistoricalRecall(productKey,lot);
+ return <section className="space-y-2 rounded-xl border border-[#D6B986] p-3" aria-label="بازبینی فراخوان تاریخی">
+ <h4 className="font-bold">بررسی سری ساخت — فراخوان تاریخی</h4>
+ <p className="text-xs">تاریخ اطلاعیه: ۱ بهمن ۱۴۰۴ · داده ایستا؛ بررسی ابلاغیه جاری و بسته واقعی الزامی است.</p>
+ <label className="block text-xs">شماره LOT روی بسته<input dir="ltr" className={field} maxLength={64} value={lot} onChange={e=>setLot(e.target.value)} autoComplete="off" spellCheck={false}/></label>
+ <p role="status" className="text-sm font-medium">{recallLabels[result]}</p>
+ {notice.sources.map((s,i)=><p key={s}><a className="underline text-xs" href={s} target="_blank" rel="noopener noreferrer">بازنشر اطلاعیه {i+1}</a></p>)}
+ </section>;
+}
 function ProductEvidence({p}:{p:UnifiedProduct}){
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
@@ -12,6 +26,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  {p.note&&<p>{p.note}</p>}{p.sources.map(s=><p key={s}><a className="underline break-all" href={s} target="_blank" rel="noreferrer">مرجع محصول</a></p>)}
  {p.duplicateCandidates.length>0&&<p className="font-bold">نام/شناسه مشابه: {p.duplicateCandidates.join('، ')}؛ ادغام نشده</p>}
  <p className="text-xs">موجودی نامعلوم · بدون تأیید بالینی · بدون مجوز عکس</p>
+ <RecallReview key={p.key} productKey={p.key}/>
  <CounselingReviewDesk key={p.key} productName={p.name}/>
  </div>;
 }
