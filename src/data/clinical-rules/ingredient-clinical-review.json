@@ -513,6 +513,37 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "salbutamol-mdi",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
+      ],
+      "className": "آگونیست کوتاه‌اثر گیرنده بتا۲ (SABA)",
+      "scope": "رفع برونکواسپاسم؛ جایگزین درمان ضدالتهابی آسم نیست.",
+      "warnings": [
+        "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است.",
+        "افزایش نیاز به دارو نشانه احتمالی افت کنترل آسم است.",
+        "تاکی‌کاردی، هیپوکالمی و حساسیت شدید ممکن است رخ دهد."
+      ],
+      "interactions": [
+        "بتابلوکرها ممکن است اثر را کاهش دهند و برونکواسپاسم ایجاد کنند.",
+        "دیورتیک‌های دفع‌کننده پتاسیم خطر هیپوکالمی را افزایش می‌دهند.",
+        "MAOI و ضدافسردگی سه‌حلقه‌ای ممکن است اثر قلبی عروقی را تشدید کنند."
+      ],
+      "administration": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d617e361-5c03-45ac-9bbe-0fa418edb19f",
+      "sourceSection": "Sections 5, 6, 7",
+      "dose": null,
+      "productKeys": [
+        "family:salbutamol-jaber-mdi-200",
+        "family:asmasol-arang-mdi-200",
+        "family:starix-pars-mdi-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
