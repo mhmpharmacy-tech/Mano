@@ -86,7 +86,7 @@ import org.json.JSONObject
     Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;chosen=emptyList();detail="";statusMenu=false})}}}
     Box{OutlinedButton(onClick={photoMenu=true}){Text("مرجع عکس: "+(photoStates[photo]?:"همه"))};DropdownMenu(expanded=photoMenu,onDismissRequest={photoMenu=false}){photoStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={photo=key;page=0;chosen=emptyList();detail="";photoMenu=false})}}}
     Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;chosen=emptyList();detail="";gapMenu=false})}}}
-    Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست.",style=MaterialTheme.typography.bodySmall)
+    Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
     if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
     if (chosen.size == 2) {
@@ -145,7 +145,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   }
   HorizontalDivider()
  }
- Text("تطبیق IRC و برچسب هر دو بسته در انتظار بررسی داروساز است. این مقایسه مبنای جایگزینی دارو یا شیرخشک نیست.", style = MaterialTheme.typography.bodySmall)
+ Text("تطبیق هویت و برچسب هر دو بسته در انتظار بررسی داروساز است. IRC و GTIN اختیاری‌اند. این مقایسه مبنای جایگزینی دارو یا شیرخشک نیست.", style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>){
@@ -161,7 +161,7 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  }
  Text("ترکیبات اولیه: "+if(ing==null||ing.length()==0)missing else (0 until ing.length()).joinToString("، "){ing.optString(it)})
  Text("وضعیت شواهد: "+(states[p.optString("sourceStatus")]?:missing))
- Text("IRC / GTIN، سن، دوز و برچسب: "+missing)
+ Text("سن، دوز و برچسب: "+missing)
  Text(if(p.isNull("photoReference"))"مرجع عکس ثبت نشده در این رجیستر" else "مرجع عکس؛ فایل و مجوز انتشار تأیید نشده")
  val photoRef=p.opt("photoReference") as? String
  if(!photoRef.isNullOrBlank())SelectionContainer{Text("مرجع اولیه عکس (تأیید نشده): "+photoRef,style=MaterialTheme.typography.bodySmall)}
