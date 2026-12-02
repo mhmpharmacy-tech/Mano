@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "revision": "2026-12-02.1",
+  "drugs": [
+    {
+      "id": "susp_amoxicillin",
+      "title": "آموکسی‌سیلین",
+      "ingredients": [
+        "آموکسی‌سیلین"
+      ],
+      "sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88e76bdd-39f2-48c4-91ca-609511afd382"
+      ]
+    },
+    {
+      "id": "susp_co_amoxiclav",
+      "title": "کوآموکسی‌کلاو",
+      "ingredients": [
+        "آموکسی‌سیلین",
+        "کلاولانات"
+      ],
+      "sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+        "https://www.medicines.org.uk/emc/product/10038/smpc"
+      ]
+    },
+    {
+      "id": "susp_azithromycin",
+      "title": "آزیترومایسین",
+      "ingredients": [
+        "آزیترومایسین"
+      ],
+      "sources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99e5bd22-a721-4e2e-a46c-d61a53c25c3d",
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=6cb41b00-0589-42d0-9e3e-230385768875"
+      ]
+    },
+    {
+      "id": "susp_cefixime",
+      "title": "سفیکسیم",
+      "ingredients": [
+        "سفیکسیم"
+      ],
+      "sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "product",
+      "label": "نام دقیق فرآورده، سازنده و شناسه بسته"
+    },
+    {
+      "id": "labelRef",
+      "label": "مرجع بروشور همان بسته، نسخه و تاریخ"
+    },
+    {
+      "id": "strength1",
+      "label": "مقدار ماده مؤثره اول (mg)"
+    },
+    {
+      "id": "strength2",
+      "label": "مقدار ماده مؤثره دوم (mg)"
+    },
+    {
+      "id": "basisMl",
+      "label": "حجم مبنای غلظت (mL)"
+    },
+    {
+      "id": "waterMl",
+      "label": "حجم آب / حلال افزودنی (mL)، فقط اگر بروشور عدد دارد"
+    },
+    {
+      "id": "finalMl",
+      "label": "حجم نهایی سوسپانسیون (mL)"
+    },
+    {
+      "id": "preparation",
+      "label": "نوع حلال و مراحل بازسازی عیناً مطابق بروشور"
+    },
+    {
+      "id": "storage",
+      "label": "دمای نگهداری و شرایط پس از بازسازی"
+    },
+    {
+      "id": "discard",
+      "label": "مهلت دورریزی پس از بازسازی طبق بروشور"
+    },
+    {
+      "id": "counseling",
+      "label": "نکات اندازه‌گیری، هشدارها، تداخلات و معیار ارجاع از منبع"
+    }
+  ]
+}
