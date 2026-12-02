@@ -67,6 +67,60 @@ def download(product, out):
     return row
 
 
+
+def mark_duplicate_images(report):
+    """Flag identical originals OR display derivatives; do not auto-assign a representative."""
+    groups = {}
+    for field in ("originalSha256", "sha256"):
+        by_hash = {}
+        for row in report:
+            if row.get(field):
+                by_hash.setdefault(row[field], []).append(row["id"])
+        for ids in by_hash.values():
+            if len(ids) > 1:
+                for pid in ids:
+                    groups.setdefault(pid, set()).update(other for other in ids if other != pid)
+    for row in report:
+        if row["id"] in groups:
+            row.update(status="duplicate_needs_identity_review",
+                       sameImageAs=sorted(groups[row["id"]]))
+
+
+def build_coverage(registry, report):
+    """Inventory every product exactly once, including unlinked and failed downloads."""
+    rows_by_id = {row["id"]: row for row in report}
+    if len(rows_by_id) != len(report):
+        raise ValueError("duplicate acquisition results")
+    expected = {p["id"] for p in registry["products"] if p.get("photoReference") is not None}
+    if set(rows_by_id) != expected:
+        raise ValueError("acquisition report does not match source references")
+    counts = dict(total_products=0, source_links=0, missing_reference=0,
+                  not_acquired=0, candidate_unreviewed=0,
+                  duplicate_needs_identity_review=0, approved_images=0)
+    items = []
+    for p in registry["products"]:
+        row = rows_by_id.get(p["id"])
+        state = row["status"] if row else "missing_reference"
+        if state not in ("missing_reference", "not_acquired", "candidate_unreviewed", "duplicate_needs_identity_review"):
+            raise ValueError("unexpected acquisition status")
+        counts["total_products"] += 1
+        counts["source_links"] += int(row is not None)
+        counts[state] += 1
+        item = dict(id=p["id"], name=p["name"], category=p["category"],
+                    status=state, source=p["source"], photoApproval=None)
+        if row:
+            for key in ("page", "image", "displayFile", "sha256", "originalSha256",
+                        "errorType", "httpStatus", "sameImageAs"):
+                if key in row:
+                    item[key] = row[key]
+        items.append(item)
+    if counts["total_products"] != sum(counts[k] for k in
+            ("missing_reference", "not_acquired", "candidate_unreviewed", "duplicate_needs_identity_review")):
+        raise ValueError("coverage totals do not reconcile")
+    return dict(schemaVersion=1, mode="review_only", registryRevision=registry["revision"],
+                counts=counts, items=items)
+
+
 def acquire(out):
     out = Path(out).expanduser().resolve()
     if out == ROOT or ROOT in out.parents:
@@ -75,7 +129,7 @@ def acquire(out):
     if registry["mode"] != "review_only":
         raise ValueError("unexpected registry mode")
     products = [p for p in registry["products"] if p["photoReference"] is not None]
-    ids = [p["id"] for p in products]
+    ids = [p["id"] for p in registry["products"]]
     if len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-z0-9][a-z0-9-]*", pid) for pid in ids):
         raise ValueError("invalid or duplicate product IDs")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -83,17 +137,12 @@ def acquire(out):
     Image.MAX_IMAGE_PIXELS = 20_000_000
     with ThreadPoolExecutor(max_workers=4) as pool:
         report = list(pool.map(lambda p: download(p, out), products))
-    by_hash = {}
-    for row in report:
-        if "sha256" in row:
-            by_hash.setdefault(row["sha256"], []).append(row)
-    for group in by_hash.values():
-        if len(group) > 1:
-            for row in group:
-                row.update(status="duplicate_needs_identity_review",
-                           sameImageAs=[other["id"] for other in group if other is not row])
-    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print("Acquired", sum("originalSha256" in r for r in report), "of", len(report), "references for private review.")
+    mark_duplicate_images(report)
+    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    coverage = build_coverage(registry, report)
+    (out / "coverage.json").write_text(json.dumps(coverage, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("Photo coverage:", json.dumps(coverage["counts"], ensure_ascii=False))
+    print("Coverage includes all family records; downloaded candidates are NOT approved product images.")
 
 
 if __name__ == "__main__":
