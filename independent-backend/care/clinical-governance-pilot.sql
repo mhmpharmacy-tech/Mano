@@ -78,8 +78,25 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
  FROM mano_clinical_review.snapshots s JOIN mano_care.actor() a ON a.role='pharmacist' AND a.pharmacy_id=s.pharmacy_id
  WHERE s.id=target
 $$;
+-- Current readiness is derived from live account eligibility, never from a cached approval.
+CREATE FUNCTION mano_clinical_review.review_readiness(target uuid, expected_hash text)
+RETURNS TABLE(status text, publication_allowed boolean, care_card_transfer_allowed boolean)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
+ SELECT CASE
+  WHEN expected_hash IS DISTINCT FROM s.sha256 OR s.sha256 IS DISTINCT FROM encode(sha256(convert_to(s.evidence_text,'UTF8')),'hex') THEN 'INVALID_EVIDENCE'
+  WHEN EXISTS(SELECT 1 FROM jsonb_each(s.evidence_text::jsonb->'sections') j WHERE j.value->>'status'='unknown') THEN 'INCOMPLETE_EVIDENCE'
+  WHEN EXISTS(SELECT 1 FROM mano_clinical_review.reviews r WHERE r.snapshot_id=s.id AND r.decision='reject') THEN 'REJECTED'
+  WHEN NOT EXISTS(SELECT 1 FROM mano_care.eligible_accounts a WHERE a.id=s.author_id AND a.role='pharmacist' AND a.pharmacy_id=s.pharmacy_id) THEN 'AUTHOR_INELIGIBLE'
+  WHEN EXISTS(SELECT 1 FROM mano_clinical_review.reviews r WHERE r.snapshot_id=s.id AND NOT EXISTS(SELECT 1 FROM mano_care.eligible_accounts a WHERE a.id=r.reviewer_id AND a.role='pharmacist' AND a.pharmacy_id=s.pharmacy_id)) THEN 'REVIEWER_INELIGIBLE'
+  WHEN EXISTS(SELECT 1 FROM mano_clinical_review.reviews r WHERE r.snapshot_id=s.id AND r.review_due<=statement_timestamp()) THEN 'REVIEW_EXPIRED'
+  WHEN (SELECT count(*) FROM mano_clinical_review.reviews r WHERE r.snapshot_id=s.id AND r.decision='accept_for_further_review' AND r.reviewer_id<>s.author_id)<2 THEN 'PENDING_INDEPENDENT_REVIEW'
+  ELSE 'PACKET_COMPLETE_NOT_AUTHORIZED'
+ END,false,false
+ FROM mano_clinical_review.snapshots s JOIN mano_care.actor() a ON a.role='pharmacist' AND a.pharmacy_id=s.pharmacy_id
+ WHERE s.id=target
+$$;
 REVOKE ALL ON ALL TABLES IN SCHEMA mano_clinical_review FROM PUBLIC,mano_care_app;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA mano_clinical_review FROM PUBLIC,mano_care_app;
 GRANT USAGE ON SCHEMA mano_clinical_review TO mano_care_app;
-GRANT EXECUTE ON FUNCTION mano_clinical_review.store_snapshot(text),mano_clinical_review.record_review(uuid,text,text,text,timestamptz),mano_clinical_review.read_snapshot(uuid) TO mano_care_app;
+GRANT EXECUTE ON FUNCTION mano_clinical_review.store_snapshot(text),mano_clinical_review.record_review(uuid,text,text,text,timestamptz),mano_clinical_review.read_snapshot(uuid),mano_clinical_review.review_readiness(uuid,text) TO mano_care_app;
 COMMIT;
