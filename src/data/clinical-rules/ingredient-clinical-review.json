@@ -2093,14 +2093,16 @@
       "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
-        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
       ],
       "interactions": [
-        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
       "dose": null,
       "productKeys": [
         "family:vivakids-ferosis-drops-30"
@@ -2119,14 +2121,16 @@
       "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
-        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
       ],
       "interactions": [
-        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
       "dose": null,
       "productKeys": [
         "family:kimazi-lipiferr-drops-30"
@@ -2145,14 +2149,16 @@
       "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
-        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
       ],
       "interactions": [
-        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
       "dose": null,
       "productKeys": [
         "family:hihealth-felip-fort-30",
@@ -2174,14 +2180,16 @@
       "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
-        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
       ],
       "interactions": [
-        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
       "dose": null,
       "productKeys": [
         "family:vitane-vitaglobin-drops-30"
@@ -2200,14 +2208,16 @@
       "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
-        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
       ],
       "interactions": [
-        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
       "dose": null,
       "productKeys": [
         "family:eadeh-sunactin-forte-30"
@@ -2226,14 +2236,16 @@
       "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
-        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
       ],
       "interactions": [
-        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
       "dose": null,
       "productKeys": [
         "family:vitabiotics-wellkid-liposomal-iron-200"
@@ -2254,14 +2266,15 @@
         "مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند.",
         "غلظت قطره‌ها قابل جایگزینی خودکار نیست.",
         "مستند سازنده برای family:bsk-kid3-15: 400 IU/mL. Manufacturer page only; physical label pending. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
-        "مستند سازنده برای family:bsk-kid3-fort-15: 400 IU/drop; 1200 IU/mL. Reported units require reconciliation against actual dropper and label; do not calculate doses. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
+        "مستند سازنده برای family:bsk-kid3-fort-15: 400 IU/drop; 1200 IU/mL. Reported units require reconciliation against actual dropper and label; do not calculate doses. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+        "ویتامین D باید از همه مکمل‌ها و شیرخشک محاسبه شود؛ IU در هر قطره و IU در هر میلی‌لیتر قابل جایگزینی نیستند. حدود بالای دریافت تغذیه‌ای، دوز درمان کمبود نیستند. مغایرت واحدهای گزارش‌شده Kid3 Forte تا تطبیق برچسب و قطره‌چکان حل‌نشده باقی می‌ماند."
       ],
       "interactions": [
         "مصرف همزمان تیازیدها و مکمل‌های کلسیم نیازمند بررسی است."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Health professional fact sheet: intake recommendations, toxicity, upper limits; CDC infant guidance in batch 11",
       "dose": null,
       "productKeys": [
         "family:pediabest-d3-30",

@@ -188,4 +188,16 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
   }
  }
+ @Test fun nutrientEvidenceRemainsReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:vivakids-ferosis-drops-30" to "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.","family:kimazi-lipiferr-drops-30" to "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.","family:hihealth-felip-fort-30" to "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.","family:vitane-vitaglobin-drops-30" to "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.","family:eadeh-sunactin-forte-30" to "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.","family:vitabiotics-wellkid-liposomal-iron-200" to "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.","family:pediabest-d3-30" to "ویتامین D باید از همه مکمل‌ها و شیرخشک محاسبه شود؛ IU در هر قطره و IU در هر میلی‌لیتر قابل جایگزینی نیستند. حدود بالای دریافت تغذیه‌ای، دوز درمان کمبود نیستند. مغایرت واحدهای گزارش‌شده Kid3 Forte تا تطبیق برچسب و قطره‌چکان حل‌نشده باقی می‌ماند.")
+  for((key,warning) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }
