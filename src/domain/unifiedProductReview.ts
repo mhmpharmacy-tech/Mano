@@ -24,13 +24,27 @@ export function validateUnifiedProductReview(input:unknown=data):boolean{
  return d.items.every(x=>JSON.stringify([...x.duplicateCandidates].sort())===JSON.stringify(d.items.filter(y=>y.key!==x.key&&(normalizeProductSearch(y.name)===normalizeProductSearch(x.name)||y.id===x.id)).map(y=>y.key).sort()));
 }
 const registryValid = validateUnifiedProductReview();
-export function searchUnifiedProducts(query:string,group:string,status:string,photo:string):UnifiedProduct[]{
+export const reviewGapLabels:Record<string,string>={all:'همه',missing_source:'بدون مرجع محصول',missing_photo:'بدون مرجع عکس',missing_pack:'مقدار بسته نامشخص',missing_manufacturer:'تولیدکننده صریحاً ثبت نشده',medicine_identity:'مشخصات دارویی ناقص',duplicate:'نام یا شناسه مشابه'};
+const present=(v:unknown):boolean=>typeof v==='string'&&v.trim().length>0;
+export function matchesReviewGap(p:UnifiedProduct,gap:string):boolean{
+ switch(gap){
+  case 'all':return true;
+  case 'missing_source':return p.sources.length===0;
+  case 'missing_photo':return !present(p.photoReference);
+  case 'missing_pack':return !present(p.reportedIdentity?.pack)&&!present(p.pack);
+  case 'missing_manufacturer':return !present(p.reportedIdentity?.manufacturer);
+  case 'medicine_identity':return p.group==='medicine'&&[p.reportedIdentity?.active,p.reportedIdentity?.strength,p.reportedIdentity?.form].some(v=>!present(v));
+  case 'duplicate':return p.duplicateCandidates.length>0;
+  default:return false;
+ }
+}
+export function searchUnifiedProducts(query:string,group:string,status:string,photo:string,gap='all'):UnifiedProduct[]{
  if(!registryValid)return [];
  const terms=normalizeProductSearch(query).split(' ').filter(Boolean);
  return data.items.filter(x=>{
   const identity=x.reportedIdentity;
   const haystack=normalizeProductSearch([x.name,x.company,x.id,x.pack,...x.ingredients,identity?.active,identity?.strength,identity?.form,identity?.pack,identity?.manufacturer,identity?.authorizationHolder].filter(v=>typeof v==='string').join(' '));
-  return (group==='all'||group===x.group)&&(status==='all'||status===x.sourceStatus)&&(photo==='all'||(photo==='linked'&&x.photoReference!==null)||(photo==='missing'&&x.photoReference===null))&&terms.every(term=>haystack.includes(term));
+  return (group==='all'||group===x.group)&&(status==='all'||status===x.sourceStatus)&&(photo==='all'||(photo==='linked'&&x.photoReference!==null)||(photo==='missing'&&x.photoReference===null))&&matchesReviewGap(x,gap)&&terms.every(term=>haystack.includes(term));
  });
 }
 // Comparison is an identity/evidence comparison only; never rank or substitute products.
