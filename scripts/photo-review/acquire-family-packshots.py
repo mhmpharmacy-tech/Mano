@@ -14,7 +14,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
-ALLOWED = {"kimiakalarazi.com", "dkstatics-public.digikala.com", "api.sabads.com", "bsk.ir", "daroocheh.com", "daroomar.com", "daroomaroo.com", "digionlinepharmacy.com", "dr-shima.com", "firooz.com", "irc.fda.gov.ir", "khayyampharmacy.com", "multikade.ir", "pharmindo.com", "www.davacenter.com", "www.nestle.ir"}
+ALLOWED = {"darunet.com", "kimiakalarazi.com", "dkstatics-public.digikala.com", "api.sabads.com", "bsk.ir", "daroocheh.com", "daroomar.com", "daroomaroo.com", "digionlinepharmacy.com", "dr-shima.com", "firooz.com", "irc.fda.gov.ir", "khayyampharmacy.com", "multikade.ir", "pharmindo.com", "www.davacenter.com", "www.nestle.ir"}
 EXTENSIONS = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
 MAX_BYTES = 8 * 1024 * 1024
 
