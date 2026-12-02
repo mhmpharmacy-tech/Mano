@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.22",
+  "revision": "2026-12-02.23",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -7813,7 +7813,7 @@
         "form": "پودر شیرخشک",
         "strength": null,
         "pack": "400 گرم",
-        "manufacturer": "شرکت نیکسان",
+        "manufacturer": null,
         "authorizationHolder": null
       }
     },
@@ -7859,7 +7859,7 @@
         "form": "پودر شیر کودکان در حال رشد",
         "strength": null,
         "pack": "400 گرم",
-        "manufacturer": "شرکت نیکسان",
+        "manufacturer": null,
         "authorizationHolder": null
       }
     },
@@ -8020,6 +8020,236 @@
         "form": "پودر شیر کودکان در حال رشد",
         "strength": null,
         "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "pre-nan-400",
+      "category": "special_formula",
+      "name": "پری نان نستله — ۴۰۰ گرم",
+      "brand": "نستله",
+      "source": "https://www.nestle.ir/fa/brands/pre-nan",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "پروتئین وی، شیر بدون چربی، مالتودکسترین، MCT، لاکتوز؛ فرمول نوزاد نارس یا کم‌وزن",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": "نستله هلند",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "pre-aptamil-400",
+      "category": "special_formula",
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "brand": "نوتریشیا",
+      "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%87-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "فرمول نوزاد نارس؛ ترکیب کمی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "bebelac-premature-400",
+      "category": "special_formula",
+      "name": "ببلاک پری مچور — ۴۰۰ گرم",
+      "brand": "میلوپا",
+      "source": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "فرمول شیرخوار کم‌وزن؛ ترکیبات کمی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "sma-pro-1-400",
+      "category": "formula",
+      "name": "اس ام ای پرو ۱ — ۴۰۰ گرم",
+      "brand": "SMA Nutrition",
+      "source": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-sma-pro/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "فرمول مرحله اول؛ ترکیبات کمی نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "sma-pro-2-400",
+      "category": "formula",
+      "name": "اس ام ای پرو ۲ — ۴۰۰ گرم",
+      "brand": "SMA Nutrition",
+      "source": "https://digionlinepharmacy.com/product/sma-pro-follow-on-milk/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "فرمول تکمیلی؛ DHA و AA گزارش‌شده",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "supramil-3-400",
+      "category": "food",
+      "name": "سوپرامیل ۳ — ۴۰۰ گرم",
+      "brand": "فاسکا",
+      "source": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-3/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "aptakid-pronutra-3plus-400",
+      "category": "food",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم",
+      "brand": "نوتریشیا",
+      "source": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%DA%A9%DB%8C%D8%AF-%D9%BE%D8%B1%D9%88%D9%86%D9%88%D8%AA%D8%B1%D8%A7-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب کمی نیازمند تطبیق",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "aptamil-fms",
+      "category": "special_nutrition",
+      "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+      "brand": "نوتریشیا",
+      "source": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "پودر",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "nan-ha-2",
+      "category": "special_formula",
+      "name": "نان HA2 — بسته نامشخص",
+      "brand": "نستله",
+      "source": "https://www.daroosazi.com/drug-brands/nan-ha2-nestle-milk-powder/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "پودر",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "truvital-ar",
+      "category": "special_formula",
+      "name": "تروویتال AR — بسته نامشخص",
+      "brand": "تروویتال",
+      "source": "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "پودر",
+        "strength": null,
+        "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
       }
