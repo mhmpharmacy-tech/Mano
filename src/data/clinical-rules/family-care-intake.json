@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.11",
+  "revision": "2026-12-02.12",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -4069,7 +4069,7 @@
     {
       "id": "bsk-kid3-fort-15",
       "category": "supplement",
-      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت نیازمند رفع تعارض",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
       "brand": "بنیان سلامت کسری",
       "source": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
@@ -4083,7 +4083,7 @@
       "reportedIdentity": {
         "active": "ویتامین D3",
         "form": "قطره خوراکی",
-        "strength": null,
+        "strength": "400 IU/drop",
         "pack": "15 میلی‌لیتر",
         "manufacturer": "بنیان سلامت کسری",
         "authorizationHolder": null
@@ -4202,6 +4202,236 @@
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
+      }
+    },
+    {
+      "id": "fexofenadine-shayegan-120",
+      "category": "medicine",
+      "name": "فکسوفنادین شایگان — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "دارو افشان شایگان",
+      "source": "https://pillix.ir/medicine/med-atys",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "فکسوفنادین هیدروکلراید",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "fexofenadine-kharazmi-120",
+      "category": "medicine",
+      "name": "فکسوفنادین خوارزمی — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-7j70",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "فکسوفنادین هیدروکلراید",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "fexofenadine-amin-120",
+      "category": "medicine",
+      "name": "فکسوفنادین امین — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "داروسازی امین",
+      "source": "https://pillix.ir/medicine/med-9uv2",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "فکسوفنادین هیدروکلراید",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "kidofast-alhavi-120",
+      "category": "medicine",
+      "name": "کیدوفست الحاوی — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-ij99",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "فکسوفنادین هیدروکلراید",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "allerband-darudarman-120",
+      "category": "medicine",
+      "name": "آلربند — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "دارودرمان پارس",
+      "source": "https://pillix.ir/medicine/med-j3qh",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "فکسوفنادین هیدروکلراید",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "allegrax-omid-100",
+      "category": "medicine",
+      "name": "الگراکس — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "دارویی امید بهبود",
+      "source": "https://pillix.ir/medicine/med-lyoc",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "فکسوفنادین هیدروکلراید",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "30 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "dezokid-alhavi-120",
+      "category": "medicine",
+      "name": "دزوکید الحاوی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-imnh",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "desloratadine-asa-60",
+      "category": "medicine",
+      "name": "دس لوراتادین آسا دارو طوس — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "آسا دارو طوس",
+      "source": "https://pillix.ir/medicine/med-fqtq",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "loratadine-tehranchemie-60",
+      "category": "medicine",
+      "name": "لوراتادین تهران شیمی — لوراتادین شربت خوراکی 5 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "داروسازی تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-kjdm",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "5 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "loratadine-nixada-60",
+      "category": "medicine",
+      "name": "لوراتادین نیکسادا — لوراتادین شربت خوراکی 5 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "نیک سامان دارو",
+      "source": "https://pillix.ir/medicine/med-36h8",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "5 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "نیک سامان دارو",
+        "authorizationHolder": "نیک سامان دارو"
       }
     }
   ]
