@@ -2006,6 +2006,507 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-1",
+      "active": "آهن + فولیک اسید + ویتامین C + B12",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل آهن",
+      "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vivakids-ferosis-drops-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-2",
+      "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل آهن",
+      "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:kimazi-lipiferr-drops-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-3",
+      "active": "آهن لیپوزومال",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل آهن",
+      "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:hihealth-felip-fort-30",
+        "family:hihealth-felip-30",
+        "family:simorgh-ferrosomal-30",
+        "family:vitabiotics-wellbaby-iron-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-4",
+      "active": "آهن + ویتامین B12 + فولیک اسید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل آهن",
+      "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitane-vitaglobin-drops-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-5",
+      "active": "آهن میکروکپسوله",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل آهن",
+      "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:eadeh-sunactin-forte-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-6",
+      "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل آهن",
+      "scope": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitabiotics-wellkid-liposomal-iron-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-d3-1",
+      "active": "ویتامین D3",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ویتامین D3",
+      "scope": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود.",
+      "warnings": [
+        "مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند.",
+        "غلظت قطره‌ها قابل جایگزینی خودکار نیست."
+      ],
+      "interactions": [
+        "مصرف همزمان تیازیدها و مکمل‌های کلسیم نیازمند بررسی است."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:pediabest-d3-30",
+        "family:vitabiotics-ultra-d3-30",
+        "family:bsk-kid3-15",
+        "family:bsk-kid3-fort-15",
+        "family:vitane-d-trol-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-1",
+      "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:farabiotic-ramnoflor-drops-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-2",
+      "active": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:farabiotic-ramnoflor-sachet-10"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-3",
+      "active": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:farabiotic-atoflor-drops-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-4",
+      "active": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:farabiotic-sabular-sachet-10"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-5",
+      "active": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:farabiotic-reuteflor-sachet-10"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-6",
+      "active": "Bifidobacterium lactis BB-12 + FOS",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:arta-baby-synbiotic-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-7",
+      "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zist-bbcare-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-8",
+      "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zist-wellgut-d3-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-9",
+      "active": "پروبیوتیک + پری‌بیوتیک؛ ترکیب دقیق نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zist-wellgut-one-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-10",
+      "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zist-wellgut-eczema-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-11",
+      "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+      "forms": [
+        "قرص جویدنی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zist-wellgut-gum-gut-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-probiotic-12",
+      "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+      "forms": [
+        "قرص جویدنی"
+      ],
+      "className": "پروبیوتیک یا سین‌بیوتیک",
+      "scope": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده.",
+      "warnings": [
+        "در نقص ایمنی شدید، بیماری بحرانی یا کاتتر وریدی مرکزی خطر عفونت نیازمند ارزیابی تخصصی است.",
+        "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند."
+      ],
+      "interactions": [
+        "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:zist-wellgut-multi-kids-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
