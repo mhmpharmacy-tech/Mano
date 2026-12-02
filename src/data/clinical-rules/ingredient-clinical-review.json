@@ -743,6 +743,39 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "ketotifen-oral-syrup",
+      "active": "کتوتیفن",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "آنتاگونیست H1 با خاصیت تثبیت ماست سل",
+      "scope": "اطلاعات ایمنی ماده موثره از مونـوگراف قرص کانادا؛ سن، اندیکاسیون و دوز شربت ایرانی نیازمند مرجع اختصاصی است. برای رفع حمله حاد آسم نیست.",
+      "warnings": [
+        "خواب آلودگی و افزایش وزن ممکن است رخ دهد.",
+        "سابقه تشنج نیازمند بررسی اختصاصی است.",
+        "حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است.",
+        "درمان کنترل کننده آسم نباید خودسرانه قطع شود."
+      ],
+      "interactions": [
+        "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند."
+      ],
+      "administration": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود.",
+      "source": "https://pdf.hres.ca/dpd_pm/00067932.PDF",
+      "sourceSection": "Sections 1, 2, 7, 8, 9; tablet reference only",
+      "dose": null,
+      "productKeys": [
+        "family:ketotifen-alborz",
+        "family:amiten-amin",
+        "family:ketotifen-kharazmi-60",
+        "family:ketotifen-abidi",
+        "family:zadikid-alhavi",
+        "family:ketof-behestan"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
