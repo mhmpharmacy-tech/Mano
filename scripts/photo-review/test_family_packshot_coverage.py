@@ -63,6 +63,9 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(queue[0]["members"],["a","b","c","h"])
         self.assertEqual(queue[1]["members"],["d"])
         self.assertEqual(queue[2]["members"],["e"])
+        missing=product("missing", strength="500 mg/5mL"); missing["photoReference"]=None
+        ranked=module.build_photo_queue(dict(products=[a,missing]),{})
+        self.assertEqual(ranked[0]["members"],["missing"])
         calls=[]
         def fake_download(p,out):
             calls.append(p["id"])
@@ -75,6 +78,16 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(coverage["counts"]["shared_reference_not_downloaded"],1)
         self.assertEqual(coverage["counts"]["missing_reference"],1)
         self.assertEqual(coverage["counts"]["approved_images"],0)
+
+
+    def test_generic_image_urls_are_not_packshots(self):
+        for url in ("https://pillix.ir/images/medicine/molecule.jpg",
+                    "https://example.invalid/banner.png",
+                    "https://example.invalid/no-image.webp",
+                    "https://example.invalid/logo.svg"):
+            self.assertTrue(module.is_placeholder_url(url))
+        self.assertFalse(module.is_placeholder_url("https://example.invalid/ibuprofen-100mg.webp"))
+        self.assertFalse(module.is_placeholder_url("https://example.invalid/AttachmentApi/LoadAttachment?id=123"))
 
 
 if __name__ == "__main__":
