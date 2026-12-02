@@ -20,7 +20,7 @@ test('saline concentration and route variants remain separate',()=>{const p=filt
 
 test('new market groups are distinct review-only records',()=>{for(const [category,count] of [['appetite_growth',5],['colic_support',2],['teething',2],['oral_care',3]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null));}assert.equal(filterFamilyMarket('','appetite_growth','linked').length,4);assert.equal(filterFamilyMarket('','colic_support','linked').length,2);assert.equal(filterFamilyMarket('آرژیتال','all','all').length,0);});
 
-test('skin and special nutrition products are identity-only and separately grouped',()=>{for(const [category,count] of [['diaper_care',5],['skin_care',3],['baby_cleanser',6],['sun_care',4],['special_formula',13],['special_nutrition',2]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null&&x.stock==='unknown'));}assert.equal(filterFamilyMarket('','diaper_care','linked').length,1);assert.equal(filterFamilyMarket('','special_formula','linked').length,0);});
+test('skin and special nutrition products are identity-only and separately grouped',()=>{for(const [category,count] of [['diaper_care',5],['skin_care',3],['baby_cleanser',6],['sun_care',4],['special_formula',16],['special_nutrition',2]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null&&x.stock==='unknown'));}assert.equal(filterFamilyMarket('','diaper_care','linked').length,1);assert.equal(filterFamilyMarket('','special_formula','linked').length,0);});
 
 test('printed lab boundaries preserve exact decimals, scripts and unit case', () => {
  assert.equal(compare('۹۰۰۷۱۹۹۲۵۴۷۴۰۹۹۳','0','9007199254740992','U/L',true,'U/L'),'above');
@@ -39,7 +39,7 @@ test('antiparasitic and antiviral groups are separate and review-only',()=>{for(
 
 test('new formula stages and growing-up milks remain identity-only',()=>{
  assert.equal(filterFamilyMarket('','formula','all').length,8);
- assert.equal(filterFamilyMarket('','special_formula','all').length,13);
+ assert.equal(filterFamilyMarket('','special_formula','all').length,16);
  const rows=filterFamilyMarket('تروویتال','all','all').filter(p=>/^truvital-[123]-400$/.test(p.id));
  assert.equal(rows.length,3);assert.equal(rows.find(p=>p.id==='truvital-3-400')?.category,'food');
  assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));
