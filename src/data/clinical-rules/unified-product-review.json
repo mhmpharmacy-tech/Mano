@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.23"
+    "family": "2026-12-02.24"
   },
   "groups": {
     "medicine": "دارو",
@@ -14734,6 +14734,176 @@
         "form": "پودر",
         "strength": null,
         "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "id": "alfamino-400-recall-review",
+      "origin": "family",
+      "name": "آلفامینو ۴۰۰ گرم — سابقه فراخوان سری ساخت؛ بررسی شماره سری و اطلاعیه جاری الزامی",
+      "group": "special_formula",
+      "sourceCategory": "special_formula",
+      "company": "نستله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.tasnimnews.ir/fa/news/1404/11/01/3498124/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "فرمول آمینواسیدی؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": "Nestrade S.A",
+        "authorizationHolder": "Nestrade S.A"
+      }
+    },
+    {
+      "key": "family:bebelac-ha-400",
+      "id": "bebelac-ha-400",
+      "origin": "family",
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "group": "special_formula",
+      "sourceCategory": "special_formula",
+      "company": "میلوپا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "پروتئین وی هیدرولیزشده؛ درجه هیدرولیز نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:aptamil-ha1-400",
+      "id": "aptamil-ha1-400",
+      "origin": "family",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "group": "special_formula",
+      "sourceCategory": "special_formula",
+      "company": "نوتریشیا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ترکیب دقیق و درجه هیدرولیز نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:biomil-plus-junior-400",
+      "id": "biomil-plus-junior-400",
+      "origin": "family",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد",
+      "group": "food",
+      "sourceCategory": "food",
+      "company": "فاسکا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:kidowit-junior-vitap-500",
+      "id": "kidowit-junior-vitap-500",
+      "origin": "family",
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم",
+      "group": "food",
+      "sourceCategory": "food",
+      "company": "ویتاپی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%DA%A9%DB%8C%D8%AF%D9%88%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%BE%DB%8C-500-%DA%AF%D8%B1%D9%85/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "پودر مکمل غذایی؛ جدول مواد مغذی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "500 گرم",
         "manufacturer": null,
         "authorizationHolder": null
       }
