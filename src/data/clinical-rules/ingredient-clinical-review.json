@@ -1952,6 +1952,33 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "tobramycin-dexamethasone-eye",
+      "active": "توبرامایسین + دگزامتازون",
+      "forms": [
+        "سوسپانسیون قطره چشمی"
+      ],
+      "className": "آمینوگلیکوزید چشمی همراه کورتیکواستروئید",
+      "scope": "التهاب چشمی پاسخ دهنده به استروئید همراه عفونت باکتریایی یا خطر آن؛ فقط پس از ارزیابی تخصصی.",
+      "warnings": [
+        "خطر افزایش فشار داخل چشم، تاخیر ترمیم و پوشاندن عفونت؛ در عفونت هرپسی اپیتلیال یا قارچی چشم مصرف نشود.",
+        "درد شدید یا کاهش دید نیازمند ارزیابی فوری است."
+      ],
+      "interactions": [
+        "تداخلات و سایر داروهای چشمی نیازمند بررسی اختصاصی."
+      ],
+      "administration": "سوسپانسیون طبق برچسب تکان داده شود؛ نوک قطره چکان با چشم تماس نداشته باشد؛ سن و مدت درمان طبق مجوز بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=tobramycin%20dexamethasone",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:combistil-sinapishgam-5",
+        "family:tobradex-reza-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
