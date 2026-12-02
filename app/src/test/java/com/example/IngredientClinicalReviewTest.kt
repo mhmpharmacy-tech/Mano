@@ -116,4 +116,16 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
   }
  }
+ @Test fun respiratoryEvidenceRemainsReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:loterix-kimazi-4-gran" to "در برچسب Singulair آمریکا حداقل سن برحسب اندیکاسیون متفاوت است: آسم ۱۲ ماه، رینیت فصلی ۲ سال، رینیت دائمی ۶ ماه و برونکواسپاسم ناشی از ورزش ۶ سال. گرانول و قرص جویدنی قابل جایگزینی خودکار نیستند؛ هشدار روان‌پزشکی و محدودیت مصرف برای رینیت حفظ شود.","family:salbutamol-jaber-mdi-200" to "در برچسب منتخب آمریکا برای سن حداقل ۴ سال، مقدار تحویلی از دهانه معادل 90 mcg سالبوتامول پایه است؛ مقدار نمک و مقدار اندازه‌گیری‌شده در شیر متفاوت‌اند. تعداد پاف بدون تطبیق برچسب دستگاه ایرانی منتقل نشود.","family:pulmicort-cobel-neb-05" to "در برچسب Pulmicort Respules برای ۱۲ ماه تا ۸ سال سقف دوز نگهدارنده به درمان پیشین وابسته است. مقدار mg در کل نبول با mg/mL یکسان نیست؛ برای حمله حاد جایگزین داروی نجات‌بخش نشود.","family:salbutamol-ghazi-neb-2p5" to "برچسب محلول نبولایزر منتخب برای سن ۲ تا ۱۲ سال و قدرت‌های 0.63 یا 1.25 mg است؛ رژیم آن به نبول 2.5 mg ایرانی یا پروتکل حمله حاد تعمیم داده نشود. نیاز به رقیق‌سازی از بسته واقعی تعیین شود.","family:fluticomax-nasal-200" to "مرجع منتخب برای رینیت غیرآلرژیک دائمی از ۴ سالگی است؛ مقدار هر اسپری و تعداد سوراخ‌های بینی در محاسبه دوز روزانه لحاظ شوند. رژیم اسپری بینی به استنشاق ریوی تعمیم داده نشود.","family:flutizox-jaber-mdi-50" to "مرجع Flovent HFA برای سن ۴ تا ۱۱ سال قدرت تحویلی 44 mcg در هر پاف را به کار می‌برد؛ تعداد پاف این مرجع به اسپری 50 یا 125 mcg ایرانی منتقل نشود و مبنای مقدار اندازه‌گیری‌شده یا تحویلی بررسی شود.","family:catosin-plus-sina-mdi-25-125" to "برچسب Advair HFA آمریکا برای سن ۱۲ سال به بالا است؛ این حد برای سایر دستگاه‌ها قابل تعمیم نیست. ترکیب حاوی سالمترول برای MART یا تسکین فوری حمله استفاده نشود.","family:salbutamol-daroupakhsh-120" to "راهنمای GINA 2026 برای کودکان ۶ تا ۱۱ سال سالبوتامول خوراکی را به علت افزایش خطر عوارض توصیه نمی‌کند. وجود شربت در بازار یا اندیکاسیون برچسب قدیمی، توصیه درمانی خودکار نیست.")
+  for((key,warning) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }
