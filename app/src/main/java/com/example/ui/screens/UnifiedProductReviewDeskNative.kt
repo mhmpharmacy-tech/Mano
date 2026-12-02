@@ -104,10 +104,8 @@ private fun comparableEvidence(first: JSONObject, second: JSONObject): Boolean {
  if (first.optString("group") != "medicine") return true
  val active = first.optJSONObject("reportedIdentity")?.opt("active") as? String
  if (active.isNullOrBlank() || active != second.optJSONObject("reportedIdentity")?.opt("active")) return false
- if (first.optString("drugGroup") in setOf("respiratory", "ophthalmic", "otic", "dermatologic", "antiparasitic", "antiviral")) {
-  val form = first.optJSONObject("reportedIdentity")?.opt("form") as? String
-  if (form.isNullOrBlank() || form != second.optJSONObject("reportedIdentity")?.opt("form")) return false
- }
+ val form = first.optJSONObject("reportedIdentity")?.opt("form") as? String
+ if (form.isNullOrBlank() || form != second.optJSONObject("reportedIdentity")?.opt("form")) return false
  return true
 }
 
