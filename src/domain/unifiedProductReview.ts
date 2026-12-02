@@ -26,8 +26,12 @@ export function validateUnifiedProductReview(input:unknown=data):boolean{
 const registryValid = validateUnifiedProductReview();
 export function searchUnifiedProducts(query:string,group:string,status:string,photo:string):UnifiedProduct[]{
  if(!registryValid)return [];
- const q=normalizeProductSearch(query);
- return data.items.filter(x=>(group==='all'||group===x.group)&&(status==='all'||status===x.sourceStatus)&&(photo==='all'||(photo==='linked'&&x.photoReference!==null)||(photo==='missing'&&x.photoReference===null))&&(!q||normalizeProductSearch(x.name+' '+(x.company??'')+' '+x.id).includes(q)));
+ const terms=normalizeProductSearch(query).split(' ').filter(Boolean);
+ return data.items.filter(x=>{
+  const identity=x.reportedIdentity;
+  const haystack=normalizeProductSearch([x.name,x.company,x.id,x.pack,...x.ingredients,identity?.active,identity?.strength,identity?.form,identity?.pack,identity?.manufacturer,identity?.authorizationHolder].filter(v=>typeof v==='string').join(' '));
+  return (group==='all'||group===x.group)&&(status==='all'||status===x.sourceStatus)&&(photo==='all'||(photo==='linked'&&x.photoReference!==null)||(photo==='missing'&&x.photoReference===null))&&terms.every(term=>haystack.includes(term));
+ });
 }
 // Comparison is an identity/evidence comparison only; never rank or substitute products.
 export function compareUnifiedProducts(keys:string[]):UnifiedProduct[]|null{
