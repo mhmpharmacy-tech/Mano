@@ -127,3 +127,37 @@ test('family review photos match exact source product identities and never overl
   }
   assert.deepEqual(actual.sort(),[...paths].sort());
 });
+
+
+test('one representative image per exact medicine identity; other products retain individual images', () => {
+  const dir = fileURLToPath(new URL('../data/catalog-review/', import.meta.url));
+  type Product = {id:string;name:string;category:string;reportedIdentity?:{active:string|null;form:string|null;strength:string|null}|null};
+  const catalog = JSON.parse(readFileSync(join(dir,'../clinical-rules/family-care-intake.json'),'utf8')) as {products:Product[]};
+  const registry = JSON.parse(readFileSync(join(dir,'family-photo-candidates.json'),'utf8')) as {candidates:{id:string;category:string}[];representatives?:Record<string,{id:string;name:string}>};
+  const products = new Map(catalog.products.map(p=>[p.id,p]));
+  const key = (p:Product) => {
+    const fields = [p.reportedIdentity?.active,p.reportedIdentity?.form,p.reportedIdentity?.strength];
+    return p.category==='medicine' && fields.every(v=>typeof v==='string' && v.trim().length>0) ? JSON.stringify(fields) : null;
+  };
+  const groups = new Map<string,string>();
+  for(const candidate of registry.candidates){
+    const p=products.get(candidate.id);
+    assert.ok(p);
+    assert.equal(candidate.category,p.category);
+    const group=key(p);
+    if(group===null)continue;
+    assert.ok(!groups.has(group),'Only one image per exact medicine identity');
+    groups.set(group,p.id);
+  }
+  const expected:Record<string,{id:string;name:string}>={};
+  for(const p of catalog.products){
+    const group=key(p);
+    const id=group===null?undefined:groups.get(group);
+    if(id){
+      const representative=products.get(id);
+      assert.ok(representative);
+      expected[p.id]={id,name:representative.name};
+    }
+  }
+  assert.deepEqual(registry.representatives??{},expected);
+});
