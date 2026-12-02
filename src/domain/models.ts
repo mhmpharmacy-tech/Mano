@@ -239,6 +239,7 @@ export interface RecordedLiquidLabel {
   strengthMg: number;
   perMl: number;
   provenance: 'caregiver-reported';
+  weightAtDoseKg?: number; // Explicit measured weight for this administration, never current profile weight.
 }
 
 export interface TimelineDosePoint {

@@ -68,7 +68,36 @@ export function formatRecordedMassFa(summary: RecordedMassSummary): string {
   return `${amount}؛ ${summary.unknownCount} ثبت با مقدار نامعلوم؛ اطلاعات گزارش‌شده و ناقص، نه تأیید دوز یا کل مصرف واقعی.`;
 }
 
+export interface RecordedWeightMassSummary {
+  perDose: { id: string; timeLabelFa: string; mgPerKg: number; weightKg: number }[];
+  unavailableCount: number;
+  totalMgPerKg: number | null;
+}
+export function summarizeRecordedWeightMass(doses: TimelineDosePoint[], family: 'acetaminophen' | 'ibuprofen'): RecordedWeightMassSummary {
+  const perDose: RecordedWeightMassSummary['perDose'] = [];
+  let totalMg = 0;
+  for (const dose of doses) {
+    const label = dose.reportedLiquidLabel;
+    const kg = label?.weightAtDoseKg;
+    const mg = recordedSingleIngredientMassMg(dose, family);
+    if (label?.provenance !== 'caregiver-reported' || typeof kg !== 'number' || !Number.isFinite(kg) || kg < 3 || kg > 40 || mg === null) continue;
+    const ratio = mg / kg;
+    if (!Number.isFinite(ratio) || ratio <= 0) continue;
+    perDose.push({ id: dose.id, timeLabelFa: dose.givenAtLabelFa, mgPerKg: ratio, weightKg: kg });
+    totalMg += mg;
+  }
+  const common = perDose[0]?.weightKg;
+  const total = common !== undefined && perDose.length === doses.length && perDose.every(d => d.weightKg === common) && Number.isFinite(totalMg) ? totalMg / common : null;
+  return { perDose, unavailableCount: doses.length - perDose.length, totalMgPerKg: total !== null && Number.isFinite(total) && total > 0 ? total : null };
+}
+export function formatRecordedWeightMassFa(s: RecordedWeightMassSummary): string {
+  const perDose = s.perDose.slice(-4).map(d => `${d.timeLabelFa}: حدود ${Number(d.mgPerKg.toPrecision(6))} mg/kg`).join('؛ ');
+  const total = s.totalMgPerKg === null ? 'مجموع mg/kg نامعلوم (اطلاعات ناقص یا وزن‌ها متفاوت)' : `مجموع همین ثبت‌ها: حدود ${Number(s.totalMgPerKg.toPrecision(6))} mg/kg`;
+  return `${perDose ? perDose + '؛ ' : ''}${total}؛ ${s.unavailableCount} ثبت بدون محاسبه وزنی. محاسبه بر اساس وزن گزارش‌شده هر نوبت؛ نه کل مصرف واقعی یا تأیید ایمنی.`;
+}
+
 export interface AntipyreticIntervalStatus {
+  recordedWeightMass: RecordedWeightMassSummary;
   recordedMass: RecordedMassSummary;
   medFamilyLabelFa: string;
   medicationKey: 'acetaminophen' | 'ibuprofen';
@@ -180,12 +209,14 @@ function evaluateAntipyreticInterval(
 ): AntipyreticIntervalStatus {
   const count = matchingDoses.length;
   const recordedMass = summarizeRecordedMass(matchingDoses, medicationKey);
+  const recordedWeightMass = summarizeRecordedWeightMass(matchingDoses, medicationKey);
   const sortedDesc = [...matchingDoses].sort((a, b) => b.timestampMs - a.timestampMs);
   const latest = sortedDesc[0] ?? null;
 
   if (!latest) {
     return {
       recordedMass,
+      recordedWeightMass,
       medFamilyLabelFa,
       medicationKey,
       minIntervalHours,
@@ -242,6 +273,7 @@ function evaluateAntipyreticInterval(
 
   return {
     recordedMass,
+    recordedWeightMass,
     medFamilyLabelFa,
     medicationKey,
     minIntervalHours,

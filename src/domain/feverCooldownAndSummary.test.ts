@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildTimelineSnapshot, recordedSingleIngredientMassMg, summarizeRecordedMass } from './feverDoseTimelineEngine.ts';
+import { buildTimelineSnapshot, recordedSingleIngredientMassMg, summarizeRecordedMass, summarizeRecordedWeightMass } from './feverDoseTimelineEngine.ts';
 import { buildPharmacyClinicSummary } from './pharmacyClinicSummary.ts';
 
 test('reports minimum interval end without authorizing a dose and suppresses time on overlap', () => {
@@ -157,4 +157,16 @@ test('new liquid records require explicit reported label and reject contradictor
   assert.equal(recordedSingleIngredientMassMg({...d,dosageFormFa:'ترکیبی 120mg/5mL'},'acetaminophen'),null);
   assert.equal(recordedSingleIngredientMassMg({...d,reportedLiquidLabel:{...d.reportedLiquidLabel,ingredient:'ibuprofen'}},'acetaminophen'),null);
   assert.equal(recordedSingleIngredientMassMg({...d,reportedLiquidLabel:{...d.reportedLiquidLabel,perMl:0}},'acetaminophen'),null);
+});
+
+test('weight-normalized records require explicit event weight; mixed or incomplete records have no cumulative ratio', () => {
+  const d = { id:'d', medicationSlug:'acetaminophen', medicationNameFa:'استامینوفن کودکان', dosageFormFa:'شربت', volumeMlText:'2.5 mL', timestampMs:1, givenAtLabelFa:'12:00', noteFa:'', reportedLiquidLabel:{ ingredient:'acetaminophen' as const, strengthMg:120, perMl:5, provenance:'caregiver-reported' as const, weightAtDoseKg:10 } };
+  assert.equal(summarizeRecordedWeightMass([d],'acetaminophen').totalMgPerKg,6);
+  assert.equal(summarizeRecordedWeightMass([d,{...d,id:'e'}],'acetaminophen').totalMgPerKg,12);
+  for (const kg of [0,NaN,Infinity,2.9,40.1,undefined,11]) {
+    const result = summarizeRecordedWeightMass([d,{...d,id:'e',reportedLiquidLabel:{...d.reportedLiquidLabel,weightAtDoseKg:kg}}],'acetaminophen');
+    assert.equal(result.totalMgPerKg,null);
+  }
+  assert.equal(summarizeRecordedWeightMass([d,{...d,id:'e',volumeMlText:'10 قطره'}],'acetaminophen').totalMgPerKg,null);
+  assert.equal(summarizeRecordedWeightMass([],'acetaminophen').totalMgPerKg,null);
 });

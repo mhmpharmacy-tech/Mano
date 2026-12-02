@@ -5,6 +5,7 @@ import {
   buildDoctorTimelineReportFa,
   formatTempC,
   formatRecordedMassFa,
+  formatRecordedWeightMassFa,
   mergedChronologicalEvents,
 } from '../domain/feverDoseTimelineEngine.ts';
 import {
@@ -54,7 +55,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const [labelMg, setLabelMg] = useState('');
   const [labelMl, setLabelMl] = useState('');
   const [labelConfirmed, setLabelConfirmed] = useState(false);
-  const clearLabelEvidence = () => { setLabelMg(''); setLabelMl(''); setLabelConfirmed(false); };
+  const [weightAtDose, setWeightAtDose] = useState('');
+  const clearLabelEvidence = () => { setLabelMg(''); setLabelMl(''); setLabelConfirmed(false); setWeightAtDose(''); };
   const [doseTime, setDoseTime] = useState('');
   const [doseCaregiver, setDoseCaregiver] = useState('');
   const [doseNote, setDoseNote] = useState('');
@@ -111,7 +113,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       administeredAtMs: validated.administeredAtMs,
       medicationNameFa: doseMedSlug === 'acetaminophen' ? 'استامینوفن کودکان' : 'ایبوپروفن کودکان',
       dosageFormFa: doseForm.trim(),
-      reportedLiquidLabel: doseUnit === 'mL' ? parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed }) : null,
+      reportedLiquidLabel: doseUnit === 'mL' ? parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed, weightAtDoseKg: weightAtDose }) : null,
       volumeMlText: validated.amountText,
       caregiverFa: doseCaregiver.trim(),
       noteFa: doseNote,
@@ -227,6 +229,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               </div>
 
               {st.dosesLast24h > 0 ? <p className="mt-2 break-words text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]" data-testid={`recorded-mass-${st.medicationKey}`}>{formatRecordedMassFa(st.recordedMass)}</p> : null}
+              {st.dosesLast24h > 0 ? <p className="mt-1 break-words text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]" data-testid={`recorded-weight-mass-${st.medicationKey}`}>{formatRecordedWeightMassFa(st.recordedWeightMass)}</p> : null}
 
               {st.nextSafeDoseTimeLabelFa ? (
                 <div
@@ -573,6 +576,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   <input type="checkbox" data-testid="timeline-label-confirm" checked={labelConfirmed} onChange={e => setLabelConfirmed(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
                   <span>برچسب همین فرآورده را خوانده‌ام؛ فقط ماده مؤثره انتخاب‌شده را دارد و اعداد بالا عیناً از برچسب وارد شده‌اند. این تأیید خانواده است، نه تأیید داروساز.</span>
                 </label>
+                <label className="block text-xs font-bold">وزن اندازه‌گیری‌شده مربوط به همین نوبت (kg، اختیاری)
+                  <input data-testid="timeline-weight-at-dose" inputMode="decimal" value={weightAtDose} onChange={e => setWeightAtDose(e.target.value)} className={fieldClass} />
+                </label>
+                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">وزن فعلی پرونده به گذشته تعمیم داده نمی‌شود. فقط وزن اندازه‌گیری‌شده مرتبط با این نوبت را وارد کنید؛ محدوده محاسباتی ابزار ۳ تا ۴۰ کیلوگرم است. وزن خارج از محدوده برای محاسبه وزنی استفاده نمی‌شود.</p>
                 {labelConfirmed && !parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed }) ? <p role="status" className="text-xs font-bold text-[#B84231] dark:text-[#F49586]">اطلاعات غلظت ناقص یا نامعتبر است؛ مقدار قابل محاسبه نیست.</p> : null}
               </fieldset>
             ) : null}
@@ -585,7 +592,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 type="datetime-local"
                 value={doseTime}
                 max={formatTimelineDateTimeInput(entryNowMs)}
-                onChange={(e) => { setEntryNowMs(Date.now()); setDoseTime(e.target.value); }}
+                onChange={(e) => { setEntryNowMs(Date.now()); setDoseTime(e.target.value); setWeightAtDose(''); }}
                 className={fieldClass}
               />
             </div>

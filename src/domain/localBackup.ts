@@ -217,7 +217,7 @@ const dose = object<TimelineDosePoint>({
   medicationNameFa: text(500, 1),
   dosageFormFa: text(500, 1),
   volumeMlText: text(128, 1),
-  reportedLiquidLabel: optional(nullable(object<NonNullable<TimelineDosePoint['reportedLiquidLabel']>>({ ingredient: enumeration(['acetaminophen','ibuprofen']), strengthMg: number(Number.MIN_VALUE, Number.MAX_SAFE_INTEGER), perMl: number(Number.MIN_VALUE, Number.MAX_SAFE_INTEGER), provenance: enumeration(['caregiver-reported']) }))),
+  reportedLiquidLabel: optional(nullable(object<NonNullable<TimelineDosePoint['reportedLiquidLabel']>>({ ingredient: enumeration(['acetaminophen','ibuprofen']), strengthMg: number(Number.MIN_VALUE, Number.MAX_SAFE_INTEGER), perMl: number(Number.MIN_VALUE, Number.MAX_SAFE_INTEGER), provenance: enumeration(['caregiver-reported']), weightAtDoseKg: optional(number(3,40)) }))),
   timestampMs: pastTimestamp,
   recordedAtMs: optional(pastTimestamp),
   givenAtLabelFa: text(256),

@@ -296,7 +296,7 @@ describe('encrypted local backup', () => {
 it('preserves reported liquid evidence and explicit unknown across encrypted backup restore', async () => {
   const input = snapshot();
   const original = input.doseLogs[0];
-  input.doseLogs = [{...original, reportedLiquidLabel:null}, {...original,id:'dose_label', medicationSlug:'acetaminophen', medicationNameFa:'استامینوفن', dosageFormFa:'شربت', volumeMlText:'2.5 mL', reportedLiquidLabel:{ingredient:'acetaminophen',strengthMg:120,perMl:5,provenance:'caregiver-reported'}}];
+  input.doseLogs = [{...original, reportedLiquidLabel:null}, {...original,id:'dose_label', medicationSlug:'acetaminophen', medicationNameFa:'استامینوفن', dosageFormFa:'شربت', volumeMlText:'2.5 mL', reportedLiquidLabel:{ingredient:'acetaminophen',strengthMg:120,perMl:5,provenance:'caregiver-reported',weightAtDoseKg:10}}];
   const restored = prepareLocalBackupForRestore(input,NOW);
   assert.deepEqual(restored.doseLogs.map(d=>d.reportedLiquidLabel),input.doseLogs.map(d=>d.reportedLiquidLabel));
   const invalid = {...input,doseLogs:[{...input.doseLogs[1],reportedLiquidLabel:{...input.doseLogs[1].reportedLiquidLabel!,perMl:0}}]};

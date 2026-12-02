@@ -52,7 +52,7 @@ export function validateTimelineDose(input: {
 }
 
 // Strict label transcription, not a clinical strength whitelist or approval.
-export function parseReportedLiquidLabel(input: { medication: string; strengthMg: string; perMl: string; confirmed: boolean }): RecordedLiquidLabel | null {
+export function parseReportedLiquidLabel(input: { medication: string; strengthMg: string; perMl: string; confirmed: boolean; weightAtDoseKg?: string }): RecordedLiquidLabel | null {
   if (!input.confirmed || (input.medication !== 'acetaminophen' && input.medication !== 'ibuprofen')) return null;
   const positive = (raw: string) => {
     const value = toAsciiDigits(raw).replace(/٫/g,'.').trim();
@@ -63,5 +63,6 @@ export function parseReportedLiquidLabel(input: { medication: string; strengthMg
   const strengthMg = positive(input.strengthMg);
   const perMl = positive(input.perMl);
   if (strengthMg === null || perMl === null || !Number.isFinite(strengthMg / perMl)) return null;
-  return { ingredient: input.medication, strengthMg, perMl, provenance: 'caregiver-reported' };
+  const weight = positive(input.weightAtDoseKg ?? '');
+  return { ingredient: input.medication, strengthMg, perMl, provenance: 'caregiver-reported', ...(weight !== null && weight >= 3 && weight <= 40 ? { weightAtDoseKg: weight } : {}) };
 }
