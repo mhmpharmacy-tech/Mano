@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.29"
+    "family": "2026-12-02.30"
   },
   "groups": {
     "medicine": "دارو",
@@ -3096,8 +3096,8 @@
         "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": "https://www.nestle.ir/fa/brands/cerelac-8months",
-      "note": "تصویر گندم و تکه‌های خرما؛ وزن و شناسه دقیق هنوز نیازمند تطبیق",
+      "photoReference": null,
+      "note": null,
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -16984,6 +16984,278 @@
         "pack": "100 میلی‌لیتر",
         "manufacturer": "کوثر",
         "authorizationHolder": "کوثر"
+      }
+    },
+    {
+      "key": "family:bsk-colief-30",
+      "id": "bsk-colief-30",
+      "origin": "family",
+      "name": "کولیف بی‌اس‌کی — قطره خوراکی ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "sourceCategory": "colic_support",
+      "company": "بنیان سلامت کسری",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/",
+      "note": "تصویر بسته از صفحه سازنده؛ تطبیق IRC و مجوز بازنشر در انتظار بررسی.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سایمتیکون + روغن شوید + روغن رازیانه",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "سایمتیکون 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "id": "bsk-klevikids-30",
+      "origin": "family",
+      "name": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "بنیان سلامت کسری",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "note": "تصویر بسته از صفحه سازنده؛ تطبیق IRC و مجوز بازنشر در انتظار بررسی.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "DHA + ویتامین A + D3 + E",
+        "form": "قطره خوراکی",
+        "strength": "DHA 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "id": "bsk-dear-bear-multi-60",
+      "origin": "family",
+      "name": "پاستیل خرسی مولتی‌ویتامین دیر بیر — ۶۰ عدد",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "بنیان سلامت کسری",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:bsk-dear-bear-d3-60",
+      "id": "bsk-dear-bear-d3-60",
+      "origin": "family",
+      "name": "پاستیل خرسی ویتامین D3 دیر بیر — ۶۰ عدد",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "بنیان سلامت کسری",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "id": "pediabest-colic-mint-30",
+      "origin": "family",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "sourceCategory": "colic_support",
+      "company": "پدیابست",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/pedia-best-colic-drops-30-ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "id": "irox-kids-dental-strawberry",
+      "origin": "family",
+      "name": "ژل دندان بچه ایروکس — توت‌فرنگی",
+      "group": "oral_care",
+      "sourceCategory": "oral_care",
+      "company": "ایروکس",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "id": "irox-kids-dental-banana",
+      "origin": "family",
+      "name": "ژل دندان بچه ایروکس — موز",
+      "group": "oral_care",
+      "sourceCategory": "oral_care",
+      "company": "ایروکس",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "id": "cerelac-wheat-date-pieces",
+      "origin": "family",
+      "name": "سرلاک گندم و تکه‌های خرما",
+      "group": "food",
+      "sourceCategory": "food",
+      "company": "نستله",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.nestle.ir/fa/brands/cerelac-8months"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": null,
+        "form": "غذای غله‌ای کودک",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
       }
     }
   ]

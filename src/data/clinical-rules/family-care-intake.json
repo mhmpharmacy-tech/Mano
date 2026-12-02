@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.29",
+  "revision": "2026-12-02.30",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -35,6 +35,15 @@
         "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-7-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 7,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -63,6 +72,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-7-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 7,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -91,6 +109,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-6-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 6,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -105,12 +132,7 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": {
-        "page": "https://www.nestle.ir/fa/brands/cerelac-8months",
-        "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/8month.png",
-        "type": "manufacturer",
-        "note": "تصویر گندم و تکه‌های خرما؛ وزن و شناسه دقیق هنوز نیازمند تطبیق"
-      },
+      "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
         "active": null,
@@ -119,6 +141,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-7-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 7,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -586,6 +617,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 8,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -614,6 +654,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-12-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 12,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -642,6 +691,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-7-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 7,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -670,6 +728,15 @@
         "pack": "400 گرم",
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-12-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 12,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -693,6 +760,15 @@
         "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-6-months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 6,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     },
     {
@@ -4079,6 +4155,24 @@
         "pack": "15 میلی‌لیتر",
         "manufacturer": "بنیان سلامت کسری",
         "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": null,
+        "basis": {
+          "value": 1,
+          "unit": "mL"
+        },
+        "amounts": [
+          {
+            "ingredient": "ویتامین D3",
+            "value": 400,
+            "unit": "IU"
+          }
+        ],
+        "note": "این جدول به کید۳ معمولی متعلق است."
       }
     },
     {
@@ -9770,6 +9864,288 @@
         "pack": "100 میلی‌لیتر",
         "manufacturer": "کوثر",
         "authorizationHolder": "کوثر"
+      }
+    },
+    {
+      "id": "bsk-colief-30",
+      "category": "colic_support",
+      "name": "کولیف بی‌اس‌کی — قطره خوراکی ۳۰ میلی‌لیتر",
+      "brand": "بنیان سلامت کسری",
+      "source": "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/",
+        "image": "https://bsk.ir/wp-content/uploads/2025/10/colief.png",
+        "type": "manufacturer",
+        "note": "تصویر بسته از صفحه سازنده؛ تطبیق IRC و مجوز بازنشر در انتظار بررسی."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "سایمتیکون + روغن شوید + روغن رازیانه",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "سایمتیکون 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://bsk.ir/products/%DA%A9%D9%88%D9%84%DB%8C%D9%81/",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": null,
+        "basis": {
+          "value": 1,
+          "unit": "mL"
+        },
+        "amounts": [
+          {
+            "ingredient": "سایمتیکون",
+            "value": 40,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "روغن شوید",
+            "value": 0.005,
+            "unit": "mL"
+          },
+          {
+            "ingredient": "روغن رازیانه",
+            "value": 0.0007,
+            "unit": "mL"
+          }
+        ],
+        "note": "جدول سازنده بر حسب میلی‌لیتر است. تعداد قطره در این شاهد مشخص نشده است."
+      }
+    },
+    {
+      "id": "bsk-klevikids-30",
+      "category": "supplement",
+      "name": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
+      "brand": "بنیان سلامت کسری",
+      "source": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+        "image": "https://bsk.ir/wp-content/uploads/2025/10/klevikids.png",
+        "type": "manufacturer",
+        "note": "تصویر بسته از صفحه سازنده؛ تطبیق IRC و مجوز بازنشر در انتظار بررسی."
+      },
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "DHA + ویتامین A + D3 + E",
+        "form": "قطره خوراکی",
+        "strength": "DHA 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": null,
+        "basis": {
+          "value": 1,
+          "unit": "mL"
+        },
+        "amounts": [
+          {
+            "ingredient": "DHA",
+            "value": 40,
+            "unit": "mg"
+          },
+          {
+            "ingredient": "ویتامین A",
+            "value": 1500,
+            "unit": "IU"
+          },
+          {
+            "ingredient": "ویتامین D3",
+            "value": 600,
+            "unit": "IU"
+          },
+          {
+            "ingredient": "ویتامین E",
+            "value": 10,
+            "unit": "IU"
+          }
+        ],
+        "note": "مقدار EPA در جدول سازنده ذکر نشده است."
+      }
+    },
+    {
+      "id": "bsk-dear-bear-multi-60",
+      "category": "supplement",
+      "name": "پاستیل خرسی مولتی‌ویتامین دیر بیر — ۶۰ عدد",
+      "brand": "بنیان سلامت کسری",
+      "source": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": null,
+        "basis": null,
+        "amounts": [],
+        "note": "جدول سازنده مقدار را برای «ساشه» بیان کرده و بسته را به تعداد پاستیل معرفی می‌کند. مقدار هر پاستیل نیازمند برچسب خوانا است."
+      }
+    },
+    {
+      "id": "bsk-dear-bear-d3-60",
+      "category": "supplement",
+      "name": "پاستیل خرسی ویتامین D3 دیر بیر — ۶۰ عدد",
+      "brand": "بنیان سلامت کسری",
+      "source": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": null,
+        "basis": null,
+        "amounts": [],
+        "note": "جدول سازنده مقدار را برای «ساشه» بیان کرده و بسته را به تعداد پاستیل معرفی می‌کند. مقدار هر پاستیل نیازمند برچسب خوانا است."
+      }
+    },
+    {
+      "id": "pediabest-colic-mint-30",
+      "category": "colic_support",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر",
+      "brand": "پدیابست",
+      "source": "https://www.davacenter.com/product/pedia-best-colic-drops-30-ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "irox-kids-dental-strawberry",
+      "category": "oral_care",
+      "name": "ژل دندان بچه ایروکس — توت‌فرنگی",
+      "brand": "ایروکس",
+      "source": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "irox-kids-dental-banana",
+      "category": "oral_care",
+      "name": "ژل دندان بچه ایروکس — موز",
+      "brand": "ایروکس",
+      "source": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "cerelac-wheat-date-pieces",
+      "category": "food",
+      "name": "سرلاک گندم و تکه‌های خرما",
+      "brand": "نستله",
+      "source": "https://www.nestle.ir/fa/brands/cerelac-8months",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": null,
+        "form": "غذای غله‌ای کودک",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "manufacturerEvidence": {
+        "source": "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "checkedOn": "2026-12-02",
+        "status": "NEEDS_CLINICAL_REVIEW",
+        "stageFromCompletedMonths": 8,
+        "basis": null,
+        "amounts": [],
+        "note": "مرحلهٔ سنی اعلام‌شده برای این گونه از سرلاک. وزن بسته، فهرست آلرژن‌ها و دستور آماده‌سازی باید با برچسب همان قوطی تطبیق داده شود."
       }
     }
   ]

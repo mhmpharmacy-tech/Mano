@@ -42,3 +42,12 @@ export function familyMarketRegistryValid(input:unknown):boolean{
  }
  return true;
 }
+
+// These are manufacturer statements about one commercial product. Only the review desk consumes them.
+export function manufacturerEvidenceFor(productKey: string) {
+ const row = registry.products.find(p => 'family:' + p.id === productKey);
+ const evidence = row?.manufacturerEvidence;
+ if (!evidence || evidence.status !== 'NEEDS_CLINICAL_REVIEW' || row?.verifiedLabel !== null ||
+     row.clinicalApproval !== null || !evidence.source.startsWith('https://')) return null;
+ return evidence;
+}

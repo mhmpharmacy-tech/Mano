@@ -1,3 +1,4 @@
+import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
 import {ingredientReviewFor} from '../domain/ingredientClinicalReview.ts';
@@ -31,6 +32,7 @@ function IngredientReference({p}:{p:UnifiedProduct}){
  </details>;
 }
 function ProductEvidence({p}:{p:UnifiedProduct}){
+ const facts=manufacturerEvidenceFor(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
@@ -39,6 +41,13 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  {p.note&&<p>{p.note}</p>}{p.sources.map(s=><p key={s}><a className="underline break-all" href={s} target="_blank" rel="noreferrer">مرجع محصول</a></p>)}
  {p.duplicateCandidates.length>0&&<p className="font-bold">نام/شناسه مشابه: {p.duplicateCandidates.join('، ')}؛ ادغام نشده</p>}
  <p className="text-xs">موجودی نامعلوم · بدون تأیید بالینی · بدون مجوز عکس</p>
+ {facts&&<section aria-label="مشخصات اعلام‌شده سازنده" className="space-y-1 border-t py-2">
+ <h5 className="font-bold">مشخصات اعلام‌شده سازنده · در انتظار تأیید داروساز</h5>
+ {facts.stageFromCompletedMonths!==null&&<p>مرحلهٔ غذایی از پایان {facts.stageFromCompletedMonths.toLocaleString('fa-IR')} ماهگی</p>}
+ {facts.basis&&<><p>مقدار ترکیبات در <bdi>{facts.basis.value} {facts.basis.unit}</bdi></p>
+ <ul>{facts.amounts.map(a=><li key={a.ingredient}>{a.ingredient} <bdi>{a.value} {a.unit}</bdi></li>)}</ul></>}
+ <p>{facts.note}</p><a className="underline" href={facts.source} target="_blank" rel="noopener noreferrer">صفحهٔ سازنده · {facts.checkedOn}</a>
+ </section>}
  <RecallReview key={p.key} productKey={p.key}/>
  <IngredientReference p={p}/>
  <CounselingReviewDesk key={p.key} productName={p.name}/>

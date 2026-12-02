@@ -32,6 +32,18 @@ import org.json.JSONObject
  val family=remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val items=remember(data,base,family){validatedNativeProductRows(data,base,family)}
 
+ val manufacturerFacts = remember(family,items) {
+  val sources = family?.optJSONArray("products")
+  buildMap<String,JSONObject> {
+   if (items.isNotEmpty() && sources != null) for (i in 0 until sources.length()) {
+    val source = sources.getJSONObject(i)
+    val fact = source.optJSONObject("manufacturerEvidence") ?: continue
+    if (source.isNull("clinicalApproval") && source.isNull("verifiedLabel") &&
+        fact.optString("status") == "NEEDS_CLINICAL_REVIEW" && fact.optString("source").startsWith("https://"))
+     put("family:" + source.getString("id"), fact)
+   }
+  }
+ }
  val groups=remember(data){val g=data?.optJSONObject("groups");linkedMapOf("all" to "همه").apply{g?.keys()?.forEach{put(it,g.optString(it))}}}
  val states=mapOf("pending" to "منبع بررسی نشده","manufacturer_reference" to "مرجع سازنده؛ اولیه","retail_reference" to "مرجع فروشگاهی؛ اولیه","conflict" to "تعارض منبع","market_reference" to "مرجع بازار؛ اولیه")
  fun norm(s:String)=java.text.Normalizer.normalize(s,java.text.Normalizer.Form.NFKC).replace('ي','ی').replace('ى','ی').replace('ك','ک').map{ch->when(ch){in '۰'..'۹'->('0'.code+ch.code-'۰'.code).toChar();in '٠'..'٩'->('0'.code+ch.code-'٠'.code).toChar();'\u200c','\u200d','ـ'->' ';else->ch}}.joinToString("").lowercase(java.util.Locale.ROOT).replace(Regex("\\s+")," ").trim()
@@ -90,6 +102,7 @@ import org.json.JSONObject
      Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
       UnifiedEvidenceNative(p,states)
+      manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
       HistoricalRecallPanel(key)
       IngredientReferenceNative(p)
       CounselingReviewDeskNative(productName = p.getString("name"))
@@ -158,6 +171,21 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  val sources=p.optJSONArray("sources")
  if(sources!=null)SelectionContainer{Column{for(i in 0 until sources.length())Text(sources.optString(i),style=MaterialTheme.typography.bodySmall)}}
  Text("موجودی نامعلوم · بدون تأیید بالینی",style=MaterialTheme.typography.bodySmall)
+}
+
+@Composable private fun ManufacturerEvidenceNative(facts: JSONObject) {
+ Text("مشخصات اعلام‌شده سازنده · در انتظار تأیید داروساز", fontWeight = FontWeight.Bold)
+ if (!facts.isNull("stageFromCompletedMonths")) Text("مرحلهٔ غذایی از پایان " + facts.getInt("stageFromCompletedMonths") + " ماهگی")
+ facts.optJSONObject("basis")?.let { basis ->
+  Text("مقدار ترکیبات در " + basis.getInt("value") + " " + basis.getString("unit"))
+  val amounts = facts.getJSONArray("amounts")
+  for (i in 0 until amounts.length()) {
+   val a = amounts.getJSONObject(i)
+   Text(a.getString("ingredient") + " · " + a.get("value") + " " + a.getString("unit"))
+  }
+ }
+ Text(facts.getString("note"))
+ SelectionContainer { Text(facts.getString("checkedOn") + " · " + facts.getString("source"), style = MaterialTheme.typography.bodySmall) }
 }
 
 @Composable private fun HistoricalRecallPanel(productKey:String){

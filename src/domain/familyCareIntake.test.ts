@@ -18,7 +18,7 @@ test('specific medicine families remain separate',()=>{assert.equal(filterFamily
 
 test('saline concentration and route variants remain separate',()=>{const p=filterFamilyMarket('راینوپ','medicine','all','nasal');assert.equal(p.length,3);assert.equal(new Set(p.map(x=>x.source)).size,3);assert.ok(p.some(x=>x.name.includes('0.9%')));assert.ok(p.some(x=>x.name.includes('قطره')));});
 
-test('new market groups are distinct review-only records',()=>{for(const [category,count] of [['appetite_growth',5],['colic_support',2],['teething',2],['oral_care',3]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null));}assert.equal(filterFamilyMarket('','appetite_growth','linked').length,4);assert.equal(filterFamilyMarket('','colic_support','linked').length,2);assert.equal(filterFamilyMarket('آرژیتال','all','all').length,0);});
+test('new market groups are distinct review-only records',()=>{for(const [category,count] of [['appetite_growth',5],['colic_support',4],['teething',2],['oral_care',5]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null));}assert.equal(filterFamilyMarket('','appetite_growth','linked').length,4);assert.equal(filterFamilyMarket('','colic_support','linked').length,3);assert.equal(filterFamilyMarket('آرژیتال','all','all').length,0);});
 
 test('skin and special nutrition products are identity-only and separately grouped',()=>{for(const [category,count] of [['diaper_care',7],['skin_care',6],['baby_cleanser',12],['sun_care',8],['special_formula',16],['special_nutrition',2]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null&&x.stock==='unknown'));}assert.equal(filterFamilyMarket('','diaper_care','linked').length,1);assert.equal(filterFamilyMarket('','special_formula','linked').length,0);});
 
@@ -46,3 +46,21 @@ test('new formula stages and growing-up milks remain identity-only',()=>{
 });
 
 test('herbal cough candidates remain separate from conventional respiratory medicines',()=>{const rows=filterFamilyMarket('','cough','all');assert.equal(rows.length,17);assert.ok(rows.every(p=>p.drugGroup===null&&p.clinicalApproval===null&&p.verifiedLabel===null));});
+
+test('manufacturer quantities retain their denominator and grain variants retain their own age and photo identity',async()=>{
+ const {manufacturerEvidenceFor: facts}=await import('./familyCareIntake.ts');
+ for(const p of r.products){
+  const f=facts('family:'+p.id);
+  if(!f)continue;
+  assert.equal(f.status,'NEEDS_CLINICAL_REVIEW');
+  assert.match(f.source,/^https:\/\//);assert.match(f.checkedOn,/^\d{4}-\d{2}-\d{2}$/);
+  if(f.amounts.length){assert.deepEqual(f.basis,{value:1,unit:'mL'});assert.ok(f.amounts.every(a=>a.value>0&&['IU','mg','mL'].includes(a.unit)));}
+ }
+ assert.equal(facts('family:cerelac-wheat-date-milk')?.stageFromCompletedMonths,7);
+ assert.equal(facts('family:cerelac-wheat-date-pieces')?.stageFromCompletedMonths,8);
+ assert.equal(r.products.find(p=>p.id==='cerelac-wheat-date-milk')?.photoReference,null);
+ assert.deepEqual(facts('family:bsk-klevikids-30')?.amounts.find(a=>a.ingredient==='DHA'),{ingredient:'DHA',value:40,unit:'mg'});
+ assert.ok(!facts('family:bsk-klevikids-30')?.amounts.some(a=>a.ingredient==='EPA'));
+ assert.equal(facts('family:bsk-dear-bear-d3-60')?.basis,null);
+ assert.equal(facts('base:bsk-klevikids-30'),null);
+});
