@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 325 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,325);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,228);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 342 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,342);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,245);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":263,"missing_pack":35,"missing_manufacturer":310,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":280,"missing_pack":35,"missing_manufacturer":321,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -118,7 +118,7 @@ test('GI liquid candidates distinguish active ingredient, concentration and pack
 });
 
 test('respiratory review retains distinct active compositions and package sizes',()=>{
- const rows=d.items.filter(p=>p.drugGroup==='respiratory');assert.equal(rows.length,36);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+ const rows=d.items.filter(p=>p.drugGroup==='respiratory');assert.equal(rows.length,46);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
  assert.equal(compare(['family:guaifenesin-amin-60','family:cofex-toliddaru-60']),null);
  assert.equal(compare(['family:stadin-g-raha-200','family:cofex-toliddaru-60']),null);
  assert.deepEqual(compare(['family:dextromethorphan-exir-60','family:dextromethorphan-exir-120'])?.map(p=>p.reportedIdentity?.pack),['60 میلی‌لیتر','120 میلی‌لیتر']);
@@ -131,4 +131,12 @@ test('respiratory comparison rejects oral, metered inhaler and nebulizer cross-f
  assert.equal(compare(['family:salbutamol-jaber-mdi-200','family:asmasol-arang-mdi-200'])?.length,2);
  assert.deepEqual(compare(['family:pulmicort-cobel-neb-025','family:pulmicort-cobel-neb-05'])?.map(p=>p.reportedIdentity?.strength),['0.25 mg/mL','0.5 mg/mL']);
  assert.equal(compare(['family:stadin-dc-raha-200','family:stadin-d-raha-200']),null);
+});
+
+test('montelukast granules and chewables, nasal and inhaled steroids retain distinct identities',()=>{
+ assert.equal(compare(['family:actolukast-4-gran','family:actolukast-5-chew']),null);
+ assert.equal(compare(['family:fluticomax-nasal-200','family:flutizox-jaber-mdi-50']),null);
+ assert.equal(compare(['family:flixotide-armad-mdi-125','family:seroflo-koushan-mdi-25-125']),null);
+ assert.deepEqual(compare(['family:flutizox-jaber-mdi-50','family:flixotide-armad-mdi-125'])?.map(p=>p.reportedIdentity?.strength),['50 µg/dose','125 µg/dose']);
+ const row=d.items.find(p=>p.key==='family:loterix-kimazi-4-gran');assert.ok(row);assert.equal(row.reportedIdentity?.manufacturer,'داروسازی طب مفید نیکان');assert.equal(row.reportedIdentity?.authorizationHolder,'کیمیاکالای رازی');assert.equal(row.clinicalApproved,false);
 });
