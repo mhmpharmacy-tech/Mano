@@ -16,6 +16,7 @@ import com.example.domain.util.summarizeRecordedMass
 import com.example.domain.util.summarizeRecordedWeightMass
 import com.example.domain.util.ClinicalRuleReview
 import com.example.domain.util.G6pdReview
+import com.example.domain.util.CoughReview
 import com.example.domain.util.clinicalReviewWorksheet
 import com.example.domain.util.buildClinicalReviewWorksheetText
 import org.robolectric.RuntimeEnvironment
@@ -355,5 +356,17 @@ class ManoCooldownAndSummaryTest {
     listOf("","primaquine","aspirin","acetaminophen","co-trimoxazole","dapsone + other","داپ").forEach{assertNull(G6pdReview.find(d,it))}
     assertNull(G6pdReview.load(raw.replace("REVIEW_ONLY","ACTIVE")))
     assertNull(G6pdReview.load(raw.replace("NEEDS_CLINICAL_REVIEW","APPROVED")))
+  }
+  @Test
+  fun coughReviewRemainsEvidenceLinkedAndLocked(){
+    val raw=RuntimeEnvironment.getApplication().assets.open("cough-review.json").bufferedReader().use{it.readText()}
+    val data=CoughReview.load(raw)
+    assertEquals(11,data?.entries?.size)
+    assertTrue(CoughReview.find(data,"codeine")?.ageEvidenceFa.orEmpty().contains("۱۸ سال"))
+    assertTrue(CoughReview.find(data,"عصاره برگ عشقه")?.ageEvidenceFa.orEmpty().contains("زیر ۲ سال"))
+    assertTrue(CoughReview.find(data,"honey")?.ageEvidenceFa.orEmpty().contains("زیر ۱۲ ماه"))
+    listOf("","DM","codeine + other","ivy syrup","unknown").forEach{assertNull(CoughReview.find(data,it))}
+    assertNull(CoughReview.load(raw.replace("REVIEW_ONLY","ACTIVE")))
+    assertNull(CoughReview.load(raw.replace("NEEDS_CLINICAL_REVIEW","APPROVED")))
   }
 }

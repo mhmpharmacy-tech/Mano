@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {G6pdReviewDesk} from './G6pdReviewDesk.tsx';
+import {CoughReviewDesk} from './CoughReviewDesk.tsx';
 import {clinicalReviewWorksheet, buildClinicalReviewWorksheetText} from '../domain/clinicalRuleReview.ts';
 
 export function ClinicalRuleReviewDesk() {
@@ -37,5 +38,6 @@ export function ClinicalRuleReviewDesk() {
       </div>}
     </>}
     <G6pdReviewDesk />
+    <CoughReviewDesk />
   </section>;
 }

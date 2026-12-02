@@ -50,3 +50,6 @@ Revised web and native guides for amoxicillin, amoxicillin/clavulanate, azithrom
 - susp_azithromycin: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=6cb41b00-0589-42d0-9e3e-230385768875
 - susp_cefixime: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec
 Local Iranian SKU, package leaflet, lot-specific instructions, signed review, product-specific reconstitution workflow and patient-facing care-card integration remain pending. No new dose algorithm, publication or clinical sign-off.
+
+## CL-05 checkpoint — cough evidence review
+11 selected substances across non-herbal medicines, herbal preparations and honey (food), shared review-only data with exact generic lookup, category filter, per-entry linked evidence and age-context warnings. FDA, NICE, EMA, CDC and example DailyMed label scope is explicit. No automated age eligibility, treatment ranking, dosing, Iranian brand mapping or interaction clearance. Exact local labels, combination ingredient reconciliation, clinician review, and patient-facing activation remain separate release gates.
