@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {readProductEvidence,filterProductEvidence,evidenceStatus} from '../domain/iranProductEvidence.ts';
+import {readProductEvidence,filterProductEvidence,evidenceStatus,buildProductCounselingWorksheet} from '../domain/iranProductEvidence.ts';
 
 export function IranProductEvidenceDesk(){
  const data=readProductEvidence();
@@ -8,6 +8,8 @@ export function IranProductEvidenceDesk(){
  const [selected,setSelected]=useState('');
  const results=data?filterProductEvidence(data.products,query,status):[];
  const item=results.find(p=>p.id===selected);
+ const worksheet=item?buildProductCounselingWorksheet(item.id,data):null;
+ const [copyNotice,setCopyNotice]=useState('');
  const cls='mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white p-2 text-xs dark:bg-[#192F34]';
  return <section data-testid="iran-product-evidence-desk" className="space-y-3 border-t border-[#E5E0D5] py-4 dark:border-[#264148]">
  <h3 className="font-display-fa text-base font-extrabold">پرونده شواهد فرآورده‌های ایران</h3>
@@ -17,7 +19,7 @@ export function IranProductEvidenceDesk(){
  <details><summary className="min-h-[44px] cursor-pointer text-xs font-bold">مشاهده مستندات فرآورده</summary>
  <label className="block text-xs">وضعیت<select className={cls} value={status} onChange={e=>{setStatus(e.target.value);setSelected('')}}><option value="RESEARCHED">بررسی اولیه و تعارض</option><option value="ALL">همه</option>{Object.entries(evidenceStatus).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
  <label className="block text-xs">نام یا شناسه<input className={cls} maxLength={100} value={query} onChange={e=>{setQuery(e.target.value);setSelected('')}}/></label>
- <label className="block text-xs">نتایج ({results.length})<select className={cls} value={selected} onChange={e=>setSelected(e.target.value)}><option value="">انتخاب پرونده</option>{results.map(p=><option key={p.id} value={p.id}>{p.nameFa}</option>)}</select></label>
+ <label className="block text-xs">نتایج ({results.length})<select className={cls} value={selected} onChange={e=>{setSelected(e.target.value);setCopyNotice('')}}><option value="">انتخاب پرونده</option>{results.map(p=><option key={p.id} value={p.id}>{p.nameFa}</option>)}</select></label>
  {results.length===0&&<p className="text-xs">نتیجه‌ای در این فهرست نیست؛ نه نشانه عدم موجودی در بازار.</p>}
  {item&&<div className="space-y-2 rounded-xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
  <p className="font-bold">{item.nameFa}</p><p>{evidenceStatus[item.status]}</p>
@@ -26,6 +28,7 @@ export function IranProductEvidenceDesk(){
  <p>IRC و GTIN تأیید نشده‌اند. موجودی نامعلوم است.</p>
  <p>تصویر: {item.photoStatus==='front_match_candidate'?'نامزد تطبیق نمای جلو؛ نه تأیید بسته':'تطبیق نشده'}؛ فاقد مجوز انتشار.</p>
  {item.sources.map((url,i)=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="underline">مرجع {i+1} برای بررسی مستقل</a></p>)}
+ {worksheet&&<details><summary className="min-h-[44px] cursor-pointer font-bold">برگه مستندسازی همین فرآورده</summary><pre data-testid="product-counseling-worksheet" className="whitespace-pre-wrap break-words font-sans">{worksheet}</pre><button type="button" className="min-h-[44px] rounded-lg border border-[#E5E0D5] px-3 font-bold dark:border-[#264148]" onClick={async()=>{try{await navigator.clipboard.writeText(worksheet);setCopyNotice('پیش‌نویس کپی شد؛ تأییدی ثبت نشده است.')}catch{setCopyNotice('متن را دستی انتخاب کنید.')}}}>کپی پیش‌نویس</button><p role="status">{copyNotice}</p></details>}
  </div>}
  </details></>}
  </section>;

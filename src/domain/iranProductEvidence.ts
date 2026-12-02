@@ -30,3 +30,21 @@ export function filterProductEvidence(products:EvidenceProduct[],query:string,st
  const q=normalizePersian(query).toLowerCase();
  return products.filter(p=>(status==='ALL'||(status==='RESEARCHED'?p.status!=='pending':p.status===status))&&(!q||normalizePersian(p.nameFa).toLowerCase().includes(q)||p.id.includes(q)));
 }
+
+export function buildProductCounselingWorksheet(id:string,input:unknown=ledger):string|null {
+ const d=readProductEvidence(input),p=d?.products.find(x=>x.id===id);
+ if(!d||!p)return null;
+ const category=p.categoryId==='infant_formula'?['نوع و ترکیب دقیق شیرخشک','نسبت آماده‌سازی و پیمانه دقیق سازنده','بهداشت، نگهداری و شرایط نیازمند بررسی پزشک']:p.categoryId==='baby_care'?['نوع کالا و محل مصرف','ترکیبات، حساسیت و تحریک','روش استفاده و معیار مراجعه']:['مقدار ماده مؤثره در واحد مصرف برچسب','وسیله اندازه‌گیری و محدودیت سن','هم‌پوشانی با سایر مکمل‌ها و داروها'];
+ return [
+ 'MANO • پیش‌نویس مستندسازی فرآورده؛ نه توصیه مصرف',
+ 'نسخه رجیستر: '+d.revision+' | شناسه: '+p.id,
+ 'نام ورودی: '+p.nameFa,'وضعیت: '+evidenceStatus[p.status],
+ 'سازنده گزارش‌شده: '+(p.manufacturer??'نامعلوم'),
+ 'بسته گزارش‌شده: '+(p.pack??'نامعلوم'),
+ 'ترکیبات اولیه (ناقص): '+(p.ingredients.join('، ')||'نامعلوم'),
+ 'یادداشت: '+p.note,'منابع اولیه (نه تأیید):',...(p.sources.length?p.sources:['نامعلوم']),
+ ...['نام دقیق، نوع فرآورده و شکل عرضه','شناسه IRC/GTIN و بسته واقعی','مرجع برچسب ایران، نسخه، تاریخ و بخش دقیق','ترکیبات و واحدهای برچسب','محدودیت سنی و کاربرد','احتیاط‌ها و معیار ارجاع','نگهداری قبل و بعد از بازکردن',...category,'تطبیق عکس و مجوز مستقل انتشار','تعارض منابع و نتیجه بررسی','بازبین اول و تاریخ','بازبین مستقل و تاریخ','تاریخ بازبینی بعدی'].map(x=>'□ '+x+': …'),
+ 'NEEDS_CLINICAL_REVIEW — انتشار ممنوع',
+ 'بدون اطلاعات بیمار؛ هیچ امضا یا تأیید رسمی ثبت نمی‌شود.'
+ ].join('\n');
+}
