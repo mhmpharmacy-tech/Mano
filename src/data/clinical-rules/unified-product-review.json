@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.8"
+    "family": "2026-12-02.9"
   },
   "groups": {
     "medicine": "دارو",
@@ -8038,6 +8038,176 @@
         "pack": "70 میلی‌لیتر",
         "manufacturer": "دارو سازی فارابی",
         "authorizationHolder": "دارو سازی فارابی"
+      }
+    },
+    {
+      "key": "family:vivakids-ferosis-drops-30",
+      "id": "vivakids-ferosis-drops-30",
+      "origin": "family",
+      "name": "قطره فروسیس ویواکیدز — 30 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "ویواکیدز",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/vita-ferosis-drop-30ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://www.davacenter.com/product/vita-ferosis-drop-30ml/",
+      "note": "نمای جلوی بسته در منبع مشاهده شد؛ تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ تصویر در پروژه ذخیره نشده است.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آهن + فولیک اسید + ویتامین C + B12",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:kimazi-lipiferr-drops-30",
+      "id": "kimazi-lipiferr-drops-30",
+      "origin": "family",
+      "name": "قطره لیپیفر کیمازی — 30 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "کیمیا کالای رازی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-30-ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-30-ml/",
+      "note": "نمای جلوی بسته در منبع مشاهده شد؛ تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ تصویر در پروژه ذخیره نشده است.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:hihealth-felip-fort-30",
+      "id": "hihealth-felip-fort-30",
+      "origin": "family",
+      "name": "قطره فلیپ فورت های هلث — 30 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "های هلث",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "note": "نمای جلوی بسته در منبع مشاهده شد؛ تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ تصویر در پروژه ذخیره نشده است.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:hihealth-felip-30",
+      "id": "hihealth-felip-30",
+      "origin": "family",
+      "name": "قطره فلیپ های هلث — 30 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "های هلث",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "note": "نمای جلوی بسته در منبع مشاهده شد؛ تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ تصویر در پروژه ذخیره نشده است.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "id": "shayegan-quatrekids-zinc-30",
+      "origin": "family",
+      "name": "قطره کواترکیدز زینک — 30 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "دارو افشان شایگان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/folate-zinc-vit-c-drop-quatrekids-30ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": "https://www.davacenter.com/product/folate-zinc-vit-c-drop-quatrekids-30ml/",
+      "note": "نمای جلوی بسته در منبع مشاهده شد؛ تطبیق IRC، نسخه برچسب و حقوق انتشار تأیید نشده؛ تصویر در پروژه ذخیره نشده است.",
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "فولات + روی + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
       }
     }
   ]
