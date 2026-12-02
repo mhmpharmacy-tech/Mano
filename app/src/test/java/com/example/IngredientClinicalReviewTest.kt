@@ -68,4 +68,15 @@ class IngredientClinicalReviewTest {
   }
 
  }
+ @Test fun prioritySafetyReferencesRemainReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:tylofen-exir" to "زیر دو سال","family:adwikid-alhavi" to "زیر شش ماه","family:metoclopramide-daroupakhsh-15" to "4 mg/mL","family:domperidone-sinapishgam-120" to "فئوکروموسیتوم")
+  for((key,fragment) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   assertTrue(r.getJSONArray("warnings").toString().contains(fragment))
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
+  }
+ }
 }

@@ -47,3 +47,16 @@ test('new brands and newly sourced ingredient references remain review only',()=
   assert.equal(r?.clinicalApproved,false);
  }
 });
+
+
+test('priority pediatric safety references remain non-executable and preserve new restrictions',()=>{
+ for(const [id,fragment] of [['family:tylofen-exir','زیر دو سال'],['family:adwikid-alhavi','زیر شش ماه'],['family:metoclopramide-daroupakhsh-15','4 mg/mL'],['family:domperidone-sinapishgam-120','فئوکروموسیتوم']]){
+  const p=data.items.find(p=>p.key===id);
+  if(!p)throw new Error('Missing product: '+id);
+  const r=ingredientReviewFor(p);
+  if(!r)throw new Error('Missing review: '+id);
+  assert.ok(r.warnings.some(w=>w.includes(fragment)));
+  assert.equal(r.dose,null);
+  assert.equal(r.clinicalApproved,false);
+ }
+});
