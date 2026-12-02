@@ -458,7 +458,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         photoPath: '/assets/images/img_hyg_diaper_cream.jpg',
         servingUnitFa: 'ترکیبات فعال کلیدی در فرمولاسیون',
         ingredients: [
-          { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: 'حدود ۱۵٪', roleOrNoteFa: 'سد فیزیکی ضد رطوبت و ضد التهاب' },
+          { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: 'درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود', roleOrNoteFa: 'سد فیزیکی ضد رطوبت و ضد التهاب' },
           { nameFa: 'عصاره کالاندولا و بیزابولول', amountPerDoseFa: 'عصاره گیاهی استاندارد', roleOrNoteFa: 'التیام قرمزی و سوزش پوست حساس' },
           { nameFa: 'دکسپانتنول (ویتامین B5)', amountPerDoseFa: 'ملایم و ترمیم‌کننده', roleOrNoteFa: 'کمک به بازسازی سد پوستی' },
           { nameFa: 'روغن جوانه گندم و موم زنبور', amountPerDoseFa: 'پایه محافظ نرم‌کننده', roleOrNoteFa: 'کاهش اصطکاک پوشک بدون بستن منافذ' },
@@ -480,7 +480,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         photoPath: '/assets/images/img_hyg_diaper_cream.jpg',
         servingUnitFa: 'ترکیبات فعال کلیدی در فرمولاسیون',
         ingredients: [
-          { nameFa: 'زینک اکساید میکرونایز', amountPerDoseFa: '۱۲ تا ۱۵٪', roleOrNoteFa: 'محافظت یکنواخت بدون ایجاد سفیدک سفت' },
+          { nameFa: 'زینک اکساید میکرونایز', amountPerDoseFa: 'درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود', roleOrNoteFa: 'محافظت یکنواخت بدون ایجاد سفیدک سفت' },
           { nameFa: 'آلانتوئین و شی‌باتر', amountPerDoseFa: 'مرطوب‌کننده التیام‌بخش', roleOrNoteFa: 'کاهش خارش و خشکی پوست نوزاد' },
           { nameFa: 'روغن بادام شیرین و ویتامین E', amountPerDoseFa: 'آنتی‌اکسیدان و نرم‌کننده', roleOrNoteFa: 'تغذیه سد لیپیدی پوست' },
         ],
@@ -500,7 +500,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         photoPath: '/assets/images/img_hyg_diaper_cream.jpg',
         servingUnitFa: 'ترکیبات فعال کلیدی در فرمولاسیون',
         ingredients: [
-          { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: 'حدود ۱۵٪', roleOrNoteFa: 'عایق تنفس‌پذیر در برابر ادرار و مدفوع' },
+          { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: 'درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود', roleOrNoteFa: 'عایق تنفس‌پذیر در برابر ادرار و مدفوع' },
           { nameFa: 'کمپلکس پری‌بیوتیک (Bioecolia)', amountPerDoseFa: 'حمایت از میکروبیوم پوست', roleOrNoteFa: 'کمک به کاهش رشد باکتری‌ها و قارچ‌های فرصت‌طلب' },
           { nameFa: 'عصاره کالاندولا و پانتنول', amountPerDoseFa: 'ضد التهاب ملایم', roleOrNoteFa: 'تسریع ترمیم پوست ملتهب' },
         ],

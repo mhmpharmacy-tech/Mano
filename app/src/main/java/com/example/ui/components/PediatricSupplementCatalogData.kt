@@ -28,7 +28,7 @@ object PediatricHygieneCatalogData {
             servingUnitFa = "ترکیبات فعال کلیدی در فرمولاسیون",
             ingredients =
               listOf(
-                PediatricIngredientRow("زینک اکساید (Zinc Oxide)", "حدود ۱۵٪", "سد فیزیکی ضد رطوبت و ضد التهاب"),
+                PediatricIngredientRow("زینک اکساید (Zinc Oxide)", "درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود", "سد فیزیکی ضد رطوبت و ضد التهاب"),
                 PediatricIngredientRow("عصاره کالاندولا و بیزابولول", "عصاره گیاهی استاندارد", "التیام قرمزی و سوزش پوست حساس"),
                 PediatricIngredientRow("دکسپانتنول (ویتامین B5)", "ملایم و ترمیم‌کننده", "کمک به بازسازی سد پوستی"),
                 PediatricIngredientRow("روغن جوانه گندم و موم زنبور", "پایه محافظ نرم‌کننده", "کاهش اصطکاک پوشک بدون بستن منافذ"),
@@ -52,7 +52,7 @@ object PediatricHygieneCatalogData {
             servingUnitFa = "ترکیبات فعال کلیدی در فرمولاسیون",
             ingredients =
               listOf(
-                PediatricIngredientRow("زینک اکساید میکرونایز", "۱۲ تا ۱۵٪", "محافظت یکنواخت بدون ایجاد سفیدک سفت"),
+                PediatricIngredientRow("زینک اکساید میکرونایز", "درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود", "محافظت یکنواخت بدون ایجاد سفیدک سفت"),
                 PediatricIngredientRow("آلانتوئین و شی‌باتر", "مرطوب‌کننده التیام‌بخش", "کاهش خارش و خشکی پوست نوزاد"),
                 PediatricIngredientRow("روغن بادام شیرین و ویتامین E", "آنتی‌اکسیدان و نرم‌کننده", "تغذیه سد لیپیدی پوست"),
               ),
@@ -75,7 +75,7 @@ object PediatricHygieneCatalogData {
             servingUnitFa = "ترکیبات فعال کلیدی در فرمولاسیون",
             ingredients =
               listOf(
-                PediatricIngredientRow("زینک اکساید (Zinc Oxide)", "حدود ۱۵٪", "عایق تنفس‌پذیر در برابر ادرار و مدفوع"),
+                PediatricIngredientRow("زینک اکساید (Zinc Oxide)", "درصد وابسته به فرآورده؛ برچسب دقیق بررسی شود", "عایق تنفس‌پذیر در برابر ادرار و مدفوع"),
                 PediatricIngredientRow("کمپلکس پری‌بیوتیک (Bioecolia)", "حمایت از میکروبیوم پوست", "کمک به کاهش رشد باکتری‌ها و قارچ‌های فرصت‌طلب"),
                 PediatricIngredientRow("عصاره کالاندولا و پانتنول", "ضد التهاب ملایم", "تسریع ترمیم پوست ملتهب"),
               ),
