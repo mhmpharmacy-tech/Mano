@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":220,"missing_pack":35,"missing_manufacturer":266,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":215,"missing_pack":35,"missing_manufacturer":266,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -101,4 +101,11 @@ test('oral antihistamine candidates distinguish molecule, pack and brand; never 
  const rows=ids.map(id=>d.items.find(p=>p.key==='family:'+id));assert.ok(rows.every(p=>p&&p.drugGroup==='antihistamine'&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified));
  assert.equal(compare(['family:dezokid-alhavi-120','family:loratadine-tehranchemie-60']),null);
  assert.deepEqual(compare(['family:kidofast-alhavi-120','family:allegrax-omid-100'])?.map(p=>p.reportedIdentity?.pack),['120 میلی‌لیتر','100 میلی‌لیتر']);
+});
+
+test('five visually inspected source packshots remain unapproved and Forte volume strength stays disputed',()=>{
+ for(const id of ['bsk-kid3-15','bsk-kid3-fort-15','pediabest-d3-30','vitabiotics-ultra-d3-30','alhavi-zitokid-15']){
+ const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p?.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);
+ }
+ const forte=d.items.find(p=>p.key==='family:bsk-kid3-fort-15');assert.ok(forte);assert.match(forte.note??'',/12000 IU\/mL/);assert.match(forte.note??'',/1200 IU\/mL/);assert.equal(forte.reportedIdentity?.strength,'400 IU/drop');
 });
