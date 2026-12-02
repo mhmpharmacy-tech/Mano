@@ -17,7 +17,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(298,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(301,items.count{ingredientReviewFor(registry,it)!=null})
   val profiles=registry.getJSONArray("profiles")
   for(i in 0 until profiles.length()){
    val profile=profiles.getJSONObject(i)
@@ -60,7 +60,12 @@ class IngredientClinicalReviewTest {
     assertTrue(r.isNull("dose"))
     assertFalse(r.getBoolean("clinicalApproved"))
   }
-  for (key in listOf("family:sinatears-sina-10","family:phenolglycerin-kimiagar-10","family:phenolglycerin-hannan-10")) assertNull(ref(key))
+  for ((key,profile) in mapOf("family:sinatears-sina-10" to "polyvinyl-alcohol-ophthalmic","family:phenolglycerin-kimiagar-10" to "phenol-glycerin-otic-review","family:phenolglycerin-hannan-10" to "phenol-glycerin-otic-review")) {
+    val r=ref(key)!!
+    assertEquals(profile,r.getString("id"))
+    assertTrue(r.isNull("dose"))
+    assertFalse(r.getBoolean("clinicalApproved"))
+  }
 
  }
 }

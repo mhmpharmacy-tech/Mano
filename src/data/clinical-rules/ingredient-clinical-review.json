@@ -3246,6 +3246,61 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "polyvinyl-alcohol-ophthalmic",
+      "active": "پلی وینیل الکل",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "className": "روان‌کننده سطح چشم",
+      "scope": "تسکین خشکی و تحریک سطحی چشم. هویت گزارش‌شده سیناتیرز با پیلیکس (med-2n8k) و https://ebneyamin.ir/Store/sina-tears-sterile-ophthalmic-solution-10-ml/ هم‌خوان است؛ برچسب رسمی ایران و مواد نگهدارنده هنوز تأیید نشده‌اند. مرجع DailyMed مربوط به فرآورده خارجی است.",
+      "warnings": [
+        "محلول تغییررنگ‌داده یا کدر استفاده نشود.",
+        "درد چشم، تغییر دید، قرمزی یا تحریک مداوم نیازمند ارزیابی است.",
+        "در صورت بدتر شدن یا تداوم علائم بیش از ۷۲ ساعت، ارزیابی پزشکی لازم است."
+      ],
+      "interactions": [
+        "اطلاعات تداخل اختصاصی و فاصله مصرف با سایر فرآورده‌های چشمی در برچسب ایرانی بررسی شود."
+      ],
+      "administration": "نوک قطره‌چکان با سطوح تماس نداشته باشد و پس از مصرف درپوش بسته شود. وضعیت لنز، نگهدارنده و سن کودک نیازمند تطبیق برچسب است.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79ebe079-e006-4157-9efb-9aadae21e00d",
+      "sourceSection": "Active ingredient, Uses, Warnings; external formulation reference",
+      "productKeys": [
+        "family:cerelac-wheat-milk"
+      ],
+      "dose": null,
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "phenol-glycerin-otic-review",
+      "active": "فنل + گلیسرین",
+      "forms": [
+        "محلول قطره گوشی"
+      ],
+      "className": "نرم‌کننده جرم گوش؛ شواهد اختصاصی محدود",
+      "scope": "مطالعه بالینی https://pmc.ncbi.nlm.nih.gov/articles/PMC10925968/ فرآورده فنل-گلیسرول ۶٫۴٪ وزنی را بررسی کرده است؛ این مطالعه مربوط به برند سپیداج است، نه دو برند ثبت‌شده. راهنمای AAO-HNSF درباره مدیریت جرم گوش مرجع ایمنی عمومی است، نه تأیید این فرمول در اطفال.",
+      "warnings": [
+        "در صورت پارگی یا نامشخص بودن سلامت پرده گوش، مصرف خودسرانه مجاز نیست.",
+        "درد گوش، ترشح، سابقه جراحی یا لوله تهویه نیازمند ارزیابی بالینی است.",
+        "ایمنی اختصاصی فنل-گلیسرین و حداقل سن مصرف کودک از برچسب معتبر تأیید نشده است."
+      ],
+      "interactions": [
+        "تداخلات اختصاصی این دو فرآورده نامشخص است؛ مصرف هم‌زمان فرآورده‌های گوشی توسط داروساز بررسی شود."
+      ],
+      "administration": "فقط مسیر گوشی ثبت شده است. مقدار مصرف، مدت، روش و صلاحیت مصرف کودک تا تطبیق برچسب و ارزیابی پرده گوش تعیین نشود.",
+      "source": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599816671491",
+      "sourceSection": "Cerumen impaction guideline: modifying factors, treatment and referral; not product-specific dosing",
+      "productKeys": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ],
+      "dose": null,
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }

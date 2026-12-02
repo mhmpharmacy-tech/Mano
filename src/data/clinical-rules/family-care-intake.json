@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.39",
+  "revision": "2026-12-03.40",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -6291,7 +6291,7 @@
     {
       "id": "sinatears-sina-10",
       "category": "medicine",
-      "name": "سینا تیرز — اشک مصنوعی (ترکیب دقیق نیازمند تطبیق برچسب) محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
+      "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
       "brand": "لابراتوارهای سینا دارو",
       "source": "https://pillix.ir/medicine/med-2n8k",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
@@ -6303,7 +6303,7 @@
       "photoReference": null,
       "drugGroup": "ophthalmic",
       "reportedIdentity": {
-        "active": "اشک مصنوعی (ترکیب دقیق نیازمند تطبیق برچسب)",
+        "active": "پلی وینیل الکل",
         "form": "محلول قطره چشمی",
         "strength": "14 mg/mL",
         "pack": "10 میلی‌لیتر",

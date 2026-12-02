@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.39"
+    "family": "2026-12-03.40"
   },
   "groups": {
     "medicine": "دارو",
@@ -2984,7 +2984,7 @@
       "key": "family:cerelac-wheat-milk",
       "id": "cerelac-wheat-milk",
       "origin": "family",
-      "name": "سرلاک گندم و شیر",
+      "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
       "group": "food",
       "sourceCategory": "food",
       "company": "نستله (نام عرضه‌شده)",
@@ -3006,10 +3006,10 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
-        "form": null,
-        "strength": null,
-        "pack": null,
+        "active": "پلی وینیل الکل",
+        "form": "محلول قطره چشمی",
+        "strength": "14 mg/mL",
+        "pack": "10 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
