@@ -1268,6 +1268,128 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "saline-nasal",
+      "active": "سدیم کلراید",
+      "forms": [
+        "اسپری بینی",
+        "قطره بینی"
+      ],
+      "className": "سالین بینی",
+      "scope": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود.",
+      "warnings": [
+        "از اشتراک ابزار بینی اجتناب شود؛ در نوزاد از فشار زیاد اجتناب شود."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات نیازمند بررسی مستقل است."
+      ],
+      "administration": "غلظت، استریل بودن و روش مصرف طبق بسته بررسی شود.",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sourceSection": "Candidate reference; source verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:saline-ani-spray-065",
+        "family:saline-ramo-drop-065",
+        "family:normonix-jaber",
+        "family:soloride-kharazmi",
+        "family:rhinop-drop-065",
+        "family:saline-ani-spray-09",
+        "family:rhinop-spray-09",
+        "family:db-saline-spray",
+        "family:saline-toliddaru-drop",
+        "family:saline-amin-drop",
+        "family:rinosaltin-sina",
+        "family:rhinop-spray-065"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "mometasone-nasal",
+      "active": "مومتازون فوروآت",
+      "forms": [
+        "اسپری سوسپانسیون بینی"
+      ],
+      "className": "کورتیکواستروئید داخل بینی",
+      "scope": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون.",
+      "warnings": [
+        "اپیستاکسی، تحریک مخاط؛ در مصرف طولانی رشد کودک پایش شود."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات نیازمند بررسی مستقل است."
+      ],
+      "administration": "نازل به سمت دیواره خارجی بینی هدایت شود؛ آماده سازی طبق بسته.",
+      "source": "https://medlineplus.gov/druginfo/meds/a602024.html",
+      "sourceSection": "Candidate reference; source verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:momenix-jaber-nasal-15",
+        "family:mometomax-nasal-20",
+        "family:megacort-nasal-15",
+        "family:ravizone-raha-nasal-20",
+        "family:restanex-sina-nasal-20"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "mebendazole-chewable",
+      "active": "مبندازول",
+      "forms": [
+        "قرص جویدنی خوراکی"
+      ],
+      "className": "ضدانگل بنزیمیدازولی",
+      "scope": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن.",
+      "warnings": [
+        "در کودک خردسال خطر خفگی و محدودیت سنی بررسی شود.",
+        "مصرف همزمان مترونیدازول به دلیل خطر واکنش شدید پوستی اجتناب شود."
+      ],
+      "interactions": [
+        "مترونیدازول: اجتناب از مصرف همزمان؛ سایر تداخلات نیازمند بررسی."
+      ],
+      "administration": "توانایی جویدن و دستور برچسب بررسی شود.",
+      "source": "https://medlineplus.gov/druginfo/meds/a682315.html",
+      "sourceSection": "Candidate reference; source verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "albendazole-chewable",
+      "active": "آلبندازول",
+      "forms": [
+        "قرص جویدنی خوراکی"
+      ],
+      "className": "ضدانگل بنزیمیدازولی",
+      "scope": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است.",
+      "warnings": [
+        "در دوره طولانی پایش CBC و کبد لازم است؛ بارداری در نوجوان بررسی شود."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات نیازمند بررسی مستقل است."
+      ],
+      "administration": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است.",
+      "source": "https://medlineplus.gov/druginfo/meds/a610019.html",
+      "sourceSection": "Candidate reference; source verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
