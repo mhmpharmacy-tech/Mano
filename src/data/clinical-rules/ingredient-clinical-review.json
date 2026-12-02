@@ -454,6 +454,36 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "acyclovir-oral-suspension",
+      "active": "آسیکلوویر",
+      "forms": [
+        "سوسپانسیون خوراکی",
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "آنالوگ نوکلئوزیدی ضدویروس",
+      "scope": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است.",
+      "warnings": [
+        "حساسیت شدید به آسیکلوویر یا والاسیکلوویر منع مصرف است.",
+        "خطر آسیب کلیوی؛ وضعیت آب بدن و عملکرد کلیه بررسی شود.",
+        "راش شدید یا درگیری مخاط نیازمند قطع دارو و ارزیابی فوری است.",
+        "در بیماران دچار نقص ایمنی خطر TTP/HUS گزارش شده است."
+      ],
+      "interactions": [
+        "داروهای بالقوه نفروتوکسیک؛ احتمال افزایش خطر آسیب کلیوی و علائم عصبی."
+      ],
+      "administration": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8208711c-18ba-4615-b932-3c0bb7e6efae",
+      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions",
+      "dose": null,
+      "productKeys": [
+        "family:cloviraz-razan-120",
+        "family:zoviramin-amin-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
