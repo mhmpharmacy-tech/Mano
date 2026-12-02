@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "generated_dosage_form_illustration",
+  "width": 288,
+  "height": 288,
+  "sha256": "433ce51084014079a0a5ee3e9d1066e51afe758d609aacd1db3553738efc5d20",
+  "forms": {
+    "سوسپانسیون خوراکی": "liquid",
+    "محلول خوراکی": "liquid",
+    "شربت خوراکی": "liquid",
+    "پودر تهیه سوسپانسیون خوراکی": "carton",
+    "سوسپانسیون قطره خوراکی": "oralDrops",
+    "اسپری بینی": "nasalSpray",
+    "قطره بینی": "smallDrops",
+    "قطره خوراکی": "oralDrops",
+    "اسپری استنشاقی با دوز اندازه‌گیری‌شده": "inhaler",
+    "محلول استنشاقی نبولایزر": "nebules",
+    "سوسپانسیون استنشاقی نبولایزر": "nebules",
+    "گرانول خوراکی": "sachet",
+    "قرص جویدنی خوراکی": "tablets",
+    "اسپری سوسپانسیون بینی": "nasalSpray",
+    "محلول قطره چشمی": "smallDrops",
+    "پماد چشمی": "tube",
+    "ژل چشمی": "tube",
+    "سوسپانسیون قطره چشمی": "smallDrops",
+    "محلول قطره گوشی": "smallDrops",
+    "سوسپانسیون قطره گوشی": "smallDrops",
+    "کرم موضعی": "tube",
+    "پماد موضعی": "tube",
+    "محلول موضعی": "carton",
+    "شامپو موضعی": "carton",
+    "لوسیون موضعی": "carton",
+    "کپسول خوراکی": "carton",
+    "پودر تهیه محلول خوراکی": "carton"
+  },
+  "regions": {
+    "liquid": [
+      0,
+      0,
+      96,
+      96
+    ],
+    "oralDrops": [
+      96,
+      0,
+      96,
+      96
+    ],
+    "nasalSpray": [
+      192,
+      0,
+      96,
+      96
+    ],
+    "tube": [
+      0,
+      96,
+      96,
+      96
+    ],
+    "tablets": [
+      96,
+      96,
+      96,
+      96
+    ],
+    "inhaler": [
+      192,
+      96,
+      96,
+      96
+    ],
+    "nebules": [
+      0,
+      192,
+      96,
+      96
+    ],
+    "sachet": [
+      96,
+      192,
+      96,
+      96
+    ],
+    "smallDrops": [
+      192,
+      192,
+      96,
+      96
+    ],
+    "carton": [
+      14,
+      8,
+      39,
+      84
+    ]
+  },
+  "note": "Synthetic generic form images only. No product, manufacturer, quantity or clinical identification. Real local photo takes precedence. Render reported active/form/strength as separate text."
+}

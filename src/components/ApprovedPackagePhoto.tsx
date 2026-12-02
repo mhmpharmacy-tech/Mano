@@ -4,6 +4,9 @@ import { X } from 'lucide-react';
 import raw from '../data/catalog-review/photo-approvals.json?raw';
 import candidateRaw from '../data/catalog-review/photo-candidates.json?raw';
 import familyRaw from '../data/catalog-review/family-photo-candidates.json?raw';
+import atlasRaw from '../data/catalog-review/form-atlas.json?raw';
+import atlasUrl from '../data/catalog-review/form-atlas.webp?url';
+const atlas = JSON.parse(atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
 const files = import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' });
 const candidateFiles = import.meta.glob<string>('../data/catalog-review/candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' });
@@ -25,6 +28,8 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const approvedPath = !family && approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined;
   const candidatePath = import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' ? (family ? (familyCandidates.has(key) ? familyFiles['../data/catalog-review/family-candidate-photos/' + key + '.webp'] : undefined) : (candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined)) : undefined;
   const path = approvedPath ?? candidatePath;
+  const region = import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;
+  const atlasStyle = region ? {width:84*region[2]/region[3],height:84,backgroundImage:'url('+atlasUrl+')',backgroundSize:(atlas.width/region[2]*100)+'% '+(atlas.height/region[3]*100)+'%',backgroundPosition:(region[0]/(atlas.width-region[2])*100)+'% '+(region[1]/(atlas.height-region[3])*100)+'%'} : undefined;
   const [failedUrl, setFailedUrl] = useState<string>();
   const [opened, setOpened] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -57,19 +62,14 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
     family && category === 'medicine' && identity && [identity.active,identity.form,identity.strength].every(v=>typeof v==='string' && v.trim().length>0) ? (
       <figure className="m-0 w-full max-w-[220px] rounded-xl border border-[#DCE5DD] bg-[#FAF8F3] p-3 text-[#143F3B]" data-testid={'medicine-identity-'+productId}>
         <div className="flex items-center gap-2">
-          <div aria-hidden="true" className="relative h-16 w-10 shrink-0 rounded border border-[#74978B] bg-white shadow-sm">
-            <div className="h-2 rounded-t bg-[#52876C]"/>
-            <div className="mx-1 mt-2 h-1 rounded bg-[#A6C4B8]"/>
-            <div className="mx-1 mt-1 h-1 rounded bg-[#DCE5DD]"/>
-            <div className="absolute inset-x-1 bottom-2 h-3 rounded-sm bg-[#DCE5DD]"/>
-          </div>
+          {atlasStyle ? <div data-testid="generated-form-atlas" aria-hidden="true" className="shrink-0 rounded-lg bg-no-repeat" style={atlasStyle}/> : <div aria-hidden="true" className="h-16 w-10 shrink-0 rounded border border-[#74978B] bg-white"/>}
           <div className="min-w-0 flex-1 text-sm leading-5">
             <div className="font-bold break-words">{identity.active}</div>
             <div className="text-xs">{identity.form}</div>
             <bdi className="block font-bold tabular-nums">{identity.strength}</bdi>
           </div>
         </div>
-        <figcaption className="mt-2 border-t border-[#DCE5DD] pt-1 text-[10px] leading-5">نمای شماتیک · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز</figcaption>
+        <figcaption className="mt-2 border-t border-[#DCE5DD] pt-1 text-[10px] leading-5">{atlasStyle ? 'تصویر بازسازی‌شدهٔ شکل دارویی' : 'نمای شماتیک'} · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز</figcaption>
       </figure>
     ) : <div className={frame + " bg-[#FBF9F4] px-1 text-center text-[10px] font-normal leading-4 text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]"}>تصویر تأیید نشده</div>
   );

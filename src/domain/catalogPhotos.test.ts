@@ -161,3 +161,25 @@ test('one representative image per exact medicine identity; other products retai
   }
   assert.deepEqual(registry.representatives??{},expected);
 });
+
+
+test('generated form atlas is separate from product photos and covers every reported medicine form', () => {
+  const dir = fileURLToPath(new URL('../data/catalog-review/', import.meta.url));
+  const atlas = JSON.parse(readFileSync(join(dir,'form-atlas.json'),'utf8'));
+  const catalog = JSON.parse(readFileSync(join(dir,'../clinical-rules/family-care-intake.json'),'utf8'));
+  assert.equal(atlas.schemaVersion,1);
+  assert.equal(atlas.kind,'generated_dosage_form_illustration');
+  const bytes=readFileSync(join(dir,'form-atlas.webp'));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),atlas.sha256);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  for(const p of catalog.products.filter((x:{category:string})=>x.category==='medicine')) {
+    const region=atlas.regions[atlas.forms[p.reportedIdentity?.form]];
+    assert.ok(region,'Each medicine form must have an explicit generic illustration');
+    const [x,y,w,h]=region;
+    assert.ok([x,y,w,h].every(Number.isInteger) && x>=0 && y>=0 && w>0 && h>0 && x+w<=atlas.width && y+h<=atlas.height);
+  }
+  for(const file of ['photo-approvals.json','photo-candidates.json','family-photo-candidates.json']) {
+    const m=JSON.parse(readFileSync(join(dir,file),'utf8'));
+    assert.ok(!(m.approved??m.candidates).some((r:{sha256:string})=>r.sha256===atlas.sha256));
+  }
+});

@@ -80,16 +80,25 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   val active = identity?.opt("active") as? String
   val form = identity?.opt("form") as? String
   val strength = identity?.opt("strength") as? String
+  val generatedForm = remember(context, form, family, category) {
+    if (!BuildConfig.CARE_REVIEW_BUILD || !family || category != "medicine" || form.isNullOrBlank()) null else runCatching {
+      val atlas = context.assets.open("form-atlas.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      require(atlas.getInt("schemaVersion") == 1 && atlas.getString("kind") == "generated_dosage_form_illustration")
+      val key = atlas.getJSONObject("forms").getString(form)
+      val r = atlas.getJSONObject("regions").getJSONArray(key)
+      val image = context.assets.open("form-atlas.webp").use { BitmapFactory.decodeStream(it) } ?: error("Missing form image")
+      require(image.width == atlas.getInt("width") && image.height == atlas.getInt("height"))
+      android.graphics.Bitmap.createBitmap(image,r.getInt(0),r.getInt(1),r.getInt(2),r.getInt(3)).asImageBitmap()
+    }.getOrNull()
+  }
   if (bitmap == null && family && category == "medicine" && !active.isNullOrBlank() && !form.isNullOrBlank() && !strength.isNullOrBlank()) {
     Surface(color = manoCardSurface(), shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, manoBorderColor()), modifier = Modifier.width(220.dp)) {
       Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-          Surface(color = Color.White, shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color(0xFF74978B)), modifier = Modifier.size(40.dp,64.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-              Surface(color = Color(0xFF52876C), modifier = Modifier.fillMaxWidth().size(8.dp)) {}
-              Surface(color = Color(0xFFA6C4B8), modifier = Modifier.padding(horizontal = 4.dp).fillMaxWidth().size(4.dp)) {}
-              Surface(color = Color(0xFFDCE5DD), modifier = Modifier.padding(horizontal = 4.dp).fillMaxWidth().size(4.dp)) {}
-            }
+          if (generatedForm != null) {
+            Image(bitmap = generatedForm, contentDescription = null, modifier = Modifier.size(84.dp), contentScale = ContentScale.Fit)
+          } else {
+            Surface(color = Color.White, shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color(0xFF74978B)), modifier = Modifier.size(40.dp,64.dp)) {}
           }
           Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(active, style = MaterialTheme.typography.titleSmall)
@@ -97,7 +106,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
             Text(strength, style = MaterialTheme.typography.titleSmall)
           }
         }
-        Text("نمای شماتیک · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز", style = MaterialTheme.typography.labelSmall)
+        Text((if (generatedForm != null) "تصویر بازسازی‌شدهٔ شکل دارویی" else "نمای شماتیک") + " · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز", style = MaterialTheme.typography.labelSmall)
       }
     }
     return
