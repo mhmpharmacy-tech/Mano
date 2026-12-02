@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-02.6",
+    "base": "2026-12-02.7",
     "family": "2026-12-02.8"
   },
   "groups": {
@@ -1377,12 +1377,21 @@
       "group": "supplement",
       "sourceCategory": "omega3",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "EPA",
+        "DHA",
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین E"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+        "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "مرجع عرضه‌کننده و داروخانه؛ روغن ماهی و کبد ماهی گزارش شده؛ مقدار هر ترکیب و نسخه برچسب نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1438,12 +1447,24 @@
       "group": "supplement",
       "sourceCategory": "omega3",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "155 mL",
+      "ingredients": [
+        "EPA",
+        "DHA",
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین C",
+        "ویتامین K",
+        "ویتامین E",
+        "ویتامین B6"
+      ],
+      "sources": [
+        "https://darunex.com/product/sunstol-omega3-syrup/",
+        "https://shafacenter.com/product/syrup-amga-3-sanostol/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "ترکیبات گزارش داروخانه؛ مقدار و برچسب واقعی تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1463,12 +1484,18 @@
       "group": "supplement",
       "sourceCategory": "omega3",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "150 mL",
+      "ingredients": [
+        "EPA",
+        "DHA"
+      ],
+      "sources": [
+        "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/",
+        "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "نسخه طعم لیمو؛ مقدار EPA/DHA و محدوده سنی تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1488,12 +1515,17 @@
       "group": "supplement",
       "sourceCategory": "omega3",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "150 mL",
+      "ingredients": [
+        "EPA",
+        "DHA"
+      ],
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "طعم پرتقال گزارش داروخانه؛ مقادیر دقیق و منبع روغن نامعلوم. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1513,12 +1545,20 @@
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sources": [
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "تولید البرز دارو به سفارش ویتا آریا طبق فروشگاه دوم؛ سازنده واقعی و مقادیر ترکیبات نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1538,12 +1578,20 @@
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
+        "https://genesabz.com/product/14916/eurovital-osteojuice"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "طعم پرتقال و حجم گزارش عرضه‌کننده؛ مقدار ترکیبات و تولیدکننده دقیق تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1562,13 +1610,21 @@
       "name": "شربت کلسی کر خوارزمی",
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "داروسازی خوارزمی",
+      "pack": "200 mL",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sources": [
+        "https://sabads.com/product/kharazmi-calcicare/",
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C-%DA%A9%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%84%D8%B3%DB%8C%D9%85%D8%8C-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85%D8%8C-%D8%B2%DB%8C%D9%86%DA%A9-%D9%88/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "تولیدکننده و ترکیبات گزارش داروخانه؛ مقادیر و برچسب تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1588,12 +1644,20 @@
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sources": [
+        "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/"
+      ],
+      "sourceStatus": "conflict",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "تعارض داخلی منبع اول: جدول روی 6 mg/10 mL ولی متن 5 mg/10 mL گزارش کرده است؛ مقدار روی نامشخص، تولیدکننده و برچسب واقعی نیازمند بررسی. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1613,12 +1677,18 @@
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "300 mL",
+      "ingredients": [
+        "کلسیم",
+        "ویتامین D3",
+        "ویتامین K2-7"
+      ],
+      "sources": [
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "حجم و ترکیبات گزارش داروخانه؛ مقدار و نوع دقیق ویتامین K نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1637,13 +1707,18 @@
       "name": "شربت آرژیتال هلث اید (ال-آرژنین)",
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "امید پارسینا دماوند",
+      "pack": "250 mL",
+      "ingredients": [
+        "ال-آرژنین"
+      ],
+      "sources": [
+        "https://darunex.com/product/argital-health-aid-syrup/",
+        "https://digionlinepharmacy.com/product/argitall-liquid/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "تولیدکننده گزارش داروخانه دوم؛ هیچ ادعای افزایش قد یا اثربخشی بالینی تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1663,12 +1738,18 @@
       "group": "appetite_growth",
       "sourceCategory": "calcium_growth",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "ال-آرژنین",
+        "ویتامین‌ها",
+        "مواد معدنی"
+      ],
+      "sources": [
+        "https://www.ramin24.com/products/77530"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "فیشر کیندر طبق منبع؛ با آرژی پلاس یوروویتال ادغام نشود. مقدار دقیق اجزا و تولیدکننده نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
