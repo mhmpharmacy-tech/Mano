@@ -234,3 +234,9 @@ test('new child-care products preserve measured package units and review-only st
  const s=d.items.find(p=>p.key==='family:ardene-solaris-newgen-kids-100');assert.ok(s);assert.equal(s.reportedIdentity?.strength,'SPF50+');assert.equal(s.clinicalApproved,false);assert.equal(s.labelVerified,false);
  const c=d.items.find(p=>p.key==='family:sina-icough-kids-60');assert.ok(c);assert.equal(c.reportedIdentity?.strength,null);assert.equal(c.irc,null);
 });
+
+test('legacy product classification cannot be altered to bypass formula comparison restriction',()=>{
+ const bad=JSON.parse(JSON.stringify(d));const p=bad.items.find((x:{origin:string;group:string})=>x.origin==='base'&&x.group==='formula');assert.ok(p);p.group='supplement';assert.equal(validate(bad),false);
+ p.group='formula';p.drugGroup='respiratory';assert.equal(validate(bad),false);
+ p.drugGroup=null;p.name=null;assert.equal(validate(bad),false);
+});
