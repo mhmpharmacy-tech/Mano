@@ -107,6 +107,8 @@ jobs:
           assert len(expected)==97 and expected <= hashes
           assert not (expected & family) and family <= hashes
           print("Family candidate images in web build:",len(family))
+          if not family and __import__("os").environ.get("GITHUB_HEAD_REF") == "feature/premium-family-care-20261202":
+              raise SystemExit("Family image validation blocked: empty candidate manifest")
           print("Web review build contains all 97 candidate images by checksum.")
           PY
       - name: Install Chromium and Firefox for actual photo interaction checks
@@ -183,6 +185,21 @@ jobs:
                   assert row["reusePermission"]=="not_verified" and row["retrievedAt"]
                   assert hashlib.sha256((folder/row["originalFile"]).read_bytes()).hexdigest()==row["originalSha256"]
                   assert hashlib.sha256((folder/(row["id"]+".webp")).read_bytes()).hexdigest()==row["sha256"]
-          print("Candidate files acquired:",sum(r["status"]=="candidate_unreviewed" for r in report),"/",len(report))
+          acquired=sum(r["status"]=="candidate_unreviewed" for r in report)
+          print("Candidate files acquired:",acquired,"/",len(report))
+          if acquired == 0:
+              raise SystemExit("No unique family packshots acquired; visual validation is blocked.")
+          PY
+      - name: Independently validate family staging even if legacy archive is unavailable
+        run: |
+          set -euo pipefail
+          python scripts/photo-review/stage-family-packshots.py "$RUNNER_TEMP/mano-family-candidates"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          summary=json.loads((Path(os.environ["RUNNER_TEMP"])/"mano-family-candidates"/"staging-summary.json").read_text())
+          print("Family staging:",{k:v for k,v in summary.items() if k!="rejectedItems"})
+          assert summary["approved"]==0 and summary["staged"]>0
+          assert summary["staged"]+summary["rejected"]==summary["references"]
           PY
       # No upload of image bytes, no repo writes or deployment.
