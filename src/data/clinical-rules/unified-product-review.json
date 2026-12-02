@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.30"
+    "family": "2026-12-02.31"
   },
   "groups": {
     "medicine": "دارو",
@@ -14414,8 +14414,8 @@
         "https://www.nestle.ir/fa/brands/pre-nan"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.nestle.ir/fa/brands/pre-nan",
+      "note": "تصویر رسمی قوطی پری نان با وزن ۴۰۰ گرم مشاهده شد؛ تأیید برچسب کامل و اجازه بازنشر انجام نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -17068,8 +17068,8 @@
         "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+      "note": "تصویر رسمی بطری Dear Bear Children's Multivitamin با ۶۰ پاستیل مشاهده شد؛ نوع D3 جداگانه است. مقدار هر پاستیل و اجازه بازنشر تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
