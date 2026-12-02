@@ -9,6 +9,17 @@ ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "src/data/catalog-review"
 
 
+def medicine_photo_key(product):
+    """Exact reported identity only; never infer dose equivalence or share non-drug photos."""
+    if product["category"] != "medicine":
+        return None
+    identity = product.get("reportedIdentity") or {}
+    fields = tuple(identity.get(field) for field in ("active", "form", "strength"))
+    if not all(isinstance(value, str) and value.strip() for value in fields):
+        return None
+    return fields
+
+
 def stage(folder):
     folder = Path(folder).resolve()
     if folder == ROOT or ROOT in folder.parents:
@@ -40,8 +51,11 @@ def stage(folder):
         screened[pid] = entry["image"]
     records = []
     staged = []
+    selected_groups = {}
+    representatives = {}
     rejected = []
-    for row in report:
+    # Prefer manufacturer packshots, then stable product ID; only screened, valid bytes qualify.
+    for row in sorted(report, key=lambda r: ((products[r["id"]].get("photoReference") or {}).get("type") != "manufacturer", r["id"])):
         if row["status"] != "candidate_unreviewed":
             rejected.append(dict(id=row["id"], reason=row["status"]))
             continue
@@ -65,13 +79,23 @@ def stage(folder):
         if len(data) > 1024 * 1024 or digest in hashes:
             rejected.append(dict(id=pid, reason="oversize" if len(data) > 1024 * 1024 else "duplicate_image"))
             continue
+        group = medicine_photo_key(p)
+        if group is not None and group in selected_groups:
+            rejected.append(dict(id=pid, reason="shared_medicine_reference", representative=selected_groups[group]["id"]))
+            continue
+        if group is not None:
+            selected_groups[group] = dict(id=pid, name=p["name"])
         hashes.add(digest)
         records.append(dict(category=category, id=pid, sha256=digest))
         staged.append((output / category / (pid + ".webp"), data))
+    for p in products.values():
+        group = medicine_photo_key(p)
+        if group is not None and group in selected_groups:
+            representatives[p["id"]] = selected_groups[group]
     for path, data in staged:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    manifest.write_text(json.dumps(dict(schemaVersion=1, status="visual_review_only", candidates=records), indent=2)+"\n", encoding="utf-8")
+    manifest.write_text(json.dumps(dict(schemaVersion=1, status="visual_review_only", candidates=records, representatives=representatives), indent=2)+"\n", encoding="utf-8")
     summary = dict(registryRevision=registry["revision"], totalProducts=len(products),
                    references=len(report), staged=len(records), rejected=len(rejected),
                    missingReference=len(products)-len(report), approved=0,
