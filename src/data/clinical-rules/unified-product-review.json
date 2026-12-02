@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.12"
+    "family": "2026-12-02.13"
   },
   "groups": {
     "medicine": "دارو",
@@ -8496,8 +8496,8 @@
         "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/",
+      "note": "جعبه و بطری 30 mL مشاهده شد؛ قدرت از متن فروشگاه، نه وجه قابل مشاهده بسته. تطبیق IRC و مجوز انتشار باقی است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -8530,8 +8530,8 @@
         "https://www.davacenter.com/product/vitabiotics-d3-drops-30ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/vitabiotics-d3-drops-30ml/",
+      "note": "تصویر 30 mL و 1000 IU در 1 mL را نشان می‌دهد؛ قدرت ساختاریافته تا تطبیق برچسب نسخه ایران نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -8564,8 +8564,8 @@
         "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+      "note": "تصویر رسمی مشاهده شد: 400 IU/mL و 15 mL. تطبیق IRC، بسته واقعی و مجوز انتشار انجام نشده.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -8598,8 +8598,8 @@
         "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+      "note": "روی تصویر رسمی 12000 IU/mL و 15 mL دیده می‌شود؛ با 1200 IU/mL در متن سازنده تعارض دارد. مقدار بر حسب mL تأیید نشده؛ 400 IU/drop فقط گزارش منبع است. عدم تبدیل یا استفاده برای دوزینگ.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -8700,8 +8700,8 @@
         "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/",
+      "note": "نام ZitoKid و Multivitamin + Zinc روی جعبه مشاهده شد؛ حجم 15 mL از صفحه فروشگاه، در تصویر خوانا نیست. تطبیق بسته و حقوق نشر لازم.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
