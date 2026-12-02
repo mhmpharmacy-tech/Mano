@@ -54,5 +54,5 @@ export function compareUnifiedProducts(keys:string[]):UnifiedProduct[]|null{
  return x&&y&&x.group===y.group&&x.sourceCategory===y.sourceCategory&&x.drugGroup===y.drugGroup &&
   !['formula','special_formula','special_nutrition'].includes(x.group)&&
   (x.group!=='medicine'||(x.reportedIdentity?.active && x.reportedIdentity.active===y.reportedIdentity?.active))&&
-  (!['respiratory','ophthalmic','otic','dermatologic','antiparasitic','antiviral'].includes(x.drugGroup??'')||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
+  (x.group!=='medicine'||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
 }
