@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 414 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,414);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,317);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 422 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,422);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,325);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":352,"missing_pack":37,"missing_manufacturer":372,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":360,"missing_pack":37,"missing_manufacturer":379,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -166,4 +166,12 @@ test('antiviral and antiparasitic review preserves form, strength, manufacturer 
  const c=d.items.find(p=>p.key==='family:cloviraz-razan-120');assert.ok(c);assert.equal(c.reportedIdentity?.manufacturer,'داروسازی روژین');assert.equal(c.reportedIdentity?.authorizationHolder,'رازان فارمد ایرانیان');
  const m=d.items.find(p=>p.key==='family:mebendazole-modava-100');assert.ok(m);assert.equal(m.reportedIdentity?.pack,null);
  assert.ok(d.items.filter(p=>['antiviral','antiparasitic'].includes(p.drugGroup??'')).every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+});
+
+test('new nutrition and herbal candidates retain distinct products and do not imply clinical approval',()=>{
+ const ids=['magnum-immumax-200','vitalogic-immune-wellchild-200','vitabiotics-wellkid-liposomal-iron-200','majan-wheat-135','majan-almond-135','majan-kid-350','behestan-prospan-cherry-100','behestan-prospan-menthol-100'];
+ const rows=ids.map(id=>d.items.find(p=>p.key==='family:'+id));assert.ok(rows.every(p=>p&&p.sources.length===1&&p.reportedIdentity?.pack&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved&&p.irc===null));
+ const milk=d.items.find(p=>p.key==='family:majan-kid-350');assert.equal(milk?.group,'food');assert.notEqual(milk?.group,'formula');
+ const prospan=rows.slice(-2);assert.notEqual(prospan[0]?.reportedIdentity?.form,prospan[1]?.reportedIdentity?.form);assert.notEqual(prospan[0]?.sources[0],prospan[1]?.sources[0]);
+ assert.ok(rows.every(p=>p?.reportedIdentity?.strength===null));
 });
