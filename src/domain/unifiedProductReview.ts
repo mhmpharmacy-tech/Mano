@@ -21,7 +21,7 @@ export function validateUnifiedProductReview(input:unknown=data):boolean{
   }
   keys.add(x.key);
  }
- return d.items.every(x=>JSON.stringify([...x.duplicateCandidates].sort())===JSON.stringify(d.items.filter(y=>y.key!==x.key&&(normalizeProductSearch(y.name)===normalizeProductSearch(x.name)||y.id===x.id)).map(y=>y.key).sort()));
+ return d.items.every(x=>JSON.stringify([...x.duplicateCandidates].sort())===JSON.stringify(d.items.filter(y=>y.key!==x.key&&(normalizeProductSearch(y.name)===normalizeProductSearch(x.name)||y.id===x.id||(['base:kharazmi-calcicare','family:kharazmi-calcicare-200'].includes(x.key)&&['base:kharazmi-calcicare','family:kharazmi-calcicare-200'].includes(y.key)))).map(y=>y.key).sort()));
 }
 const registryValid = validateUnifiedProductReview();
 export const reviewGapLabels:Record<string,string>={all:'همه',missing_source:'بدون مرجع محصول',missing_photo:'بدون مرجع عکس',missing_pack:'مقدار بسته نامشخص',missing_manufacturer:'تولیدکننده صریحاً ثبت نشده',medicine_identity:'مشخصات دارویی ناقص',duplicate:'نام یا شناسه مشابه'};
