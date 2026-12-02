@@ -1,0 +1,65 @@
+"""Stage family candidate packshots for disposable internal review only."""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DEST = ROOT / "src/data/catalog-review"
+
+
+def stage(folder):
+    folder = Path(folder).resolve()
+    if folder == ROOT or ROOT in folder.parents:
+        raise ValueError("expected external acquisition folder")
+    registry = json.loads((ROOT / "src/data/clinical-rules/family-care-intake.json").read_text())
+    products = {p["id"]: p for p in registry["products"]}
+    report = json.loads((folder / "report.json").read_text())
+    coverage = json.loads((folder / "coverage.json").read_text())
+    if registry["mode"] != "review_only" or coverage["registryRevision"] != registry["revision"]:
+        raise ValueError("source revision mismatch")
+    ids = [r["id"] for r in report]
+    if len(ids) != len(set(ids)) or set(ids) != {p["id"] for p in products.values() if p["photoReference"] is not None}:
+        raise ValueError("report identity mismatch")
+    manifest = DEST / "family-photo-candidates.json"
+    output = DEST / "family-candidate-photos"
+    if output.exists() or json.loads(manifest.read_text())["candidates"]:
+        raise ValueError("refusing to overwrite staged assets")
+    legacy = json.loads((DEST / "photo-candidates.json").read_text())["candidates"]
+    hashes = {r["sha256"] for r in legacy}
+    records = []
+    staged = []
+    for row in report:
+        if row["status"] != "candidate_unreviewed":
+            continue
+        pid = row["id"]
+        p = products[pid]
+        category = p["category"]
+        if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", s) for s in (pid, category)):
+            raise ValueError("unsafe asset key")
+        ref = p["photoReference"]
+        if row["page"] != ref["page"] or row["image"] != ref["image"]:
+            raise ValueError("reference mismatch")
+        if row["photoApproval"] is not None or row["clinicalApproval"] is not None or row["reusePermission"] != "not_verified":
+            raise ValueError("unexpected approval")
+        data = (folder / (pid + ".webp")).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != row["sha256"] or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+            raise ValueError("invalid candidate bytes")
+        if len(data) > 1024 * 1024 or digest in hashes:
+            continue
+        hashes.add(digest)
+        records.append(dict(category=category, id=pid, sha256=digest))
+        staged.append((output / category / (pid + ".webp"), data))
+    for path, data in staged:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    manifest.write_text(json.dumps(dict(schemaVersion=1, status="visual_review_only", candidates=records), indent=2)+"\n", encoding="utf-8")
+    print("Staged family candidates:", len(records), "; approved: 0")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: stage-family-packshots.py /private/acquisition-folder")
+    stage(sys.argv[1])
