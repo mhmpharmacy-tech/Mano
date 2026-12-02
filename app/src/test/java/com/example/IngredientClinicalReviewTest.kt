@@ -92,4 +92,16 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
   }
  }
+ @Test fun antibioticReferenceBoundariesRemainReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:amoxicillin-kowsar" to "فارنژیت ویروسی","family:clavicillin-kowsar" to "جزء آموکسی‌سیلین","family:loprax-exir" to "200 mg/5 mL","family:cephalexin-dana-125" to "حساسیت فوری","family:zimexir-exir" to "نباید ادغام شوند","family:metronidazole-emad" to "آمیبیاز")
+  for((key,fragment) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it).contains(fragment)})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }

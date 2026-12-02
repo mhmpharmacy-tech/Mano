@@ -72,3 +72,15 @@ test('allergy and cough age limits remain indication specific and review only',(
   assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);
  }
 });
+
+
+test('antibiotic reference review preserves indication and formulation boundaries',()=>{
+ for(const [key,fragment] of [["family:amoxicillin-kowsar","فارنژیت ویروسی"],["family:clavicillin-kowsar","جزء آموکسی‌سیلین"],["family:loprax-exir","200 mg/5 mL"],["family:cephalexin-dana-125","حساسیت فوری"],["family:zimexir-exir","نباید ادغام شوند"],["family:metronidazole-emad","آمیبیاز"]]){
+  const p=data.items.find(p=>p.key===key);
+  if(!p)throw new Error(key);
+  const r=ingredientReviewFor(p);
+  if(!r)throw new Error(key);
+  assert.ok(r.warnings.some(w=>w.includes(fragment)),key);
+  assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
+ }
+});
