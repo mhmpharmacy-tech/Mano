@@ -13,3 +13,16 @@ test('different antibiotics cannot be selected as a pair; strength variants reta
  assert.equal(contract?.manufacturer,'آفا شیمی');
  assert.equal(contract?.authorizationHolder,'داروسازی تهران شیمی');
 });
+
+test('structured identity search supports reported manufacturer, strengths and Persian digits without implying approval',()=>{
+ const record=d.items.find(p=>p.key==='family:amoxicillin-tehranchemie-125');
+ assert.ok(record);
+ const found=search('آفا شیمی ۱۲۵','medicine','all','all');
+ assert.ok(found.some(p=>p.key===record.key));
+ assert.ok(found.every(p=>!p.clinicalApproved&&!p.labelVerified&&p.irc===null));
+ assert.ok(search('125 آفا شیمی','medicine','all','all').some(p=>p.key===record.key));
+ assert.equal(search('آفا شیمی ۱۲۵','medicine','conflict','all').length,0);
+ assert.deepEqual(search('unmatched-test-token','all','all','all'),[]);
+ for(const p of search('','all','all','linked')) assert.notEqual(p.photoReference,null);
+ for(const p of search('','all','all','missing')) assert.equal(p.photoReference,null);
+});
