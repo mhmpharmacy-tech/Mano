@@ -29,4 +29,4 @@ test('printed lab boundaries preserve exact decimals, scripts and unit case', ()
  assert.equal(compare('5','1','8','mU/L',true,'MU/L'),null);
 });
 
-test('respiratory market group is separate and remains review only',()=>{const p=filterFamilyMarket('','medicine','all','respiratory');assert.equal(p.length,21);assert.ok(p.every(x=>x.clinicalApproval===null&&x.verifiedLabel===null&&x.irc===null));assert.equal(filterFamilyMarket('','cough','all','respiratory').length,0);});
+test('respiratory market group is separate and remains review only',()=>{const p=filterFamilyMarket('','medicine','all','respiratory');assert.equal(p.length,36);assert.ok(p.every(x=>x.clinicalApproval===null&&x.verifiedLabel===null&&x.irc===null));assert.equal(filterFamilyMarket('','cough','all','respiratory').length,0);});
