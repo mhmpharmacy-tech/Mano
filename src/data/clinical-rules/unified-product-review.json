@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.28"
+    "family": "2026-12-02.29"
   },
   "groups": {
     "medicine": "دارو",
@@ -16712,6 +16712,278 @@
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:cephalexin-dana-125",
+      "id": "cephalexin-dana-125",
+      "origin": "family",
+      "name": "سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "دانا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-r99p"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "دانا",
+        "authorizationHolder": "دانا"
+      }
+    },
+    {
+      "key": "family:cephalexin-dana-250",
+      "id": "cephalexin-dana-250",
+      "origin": "family",
+      "name": "سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "دانا",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-8z3x"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "دانا",
+        "authorizationHolder": "دانا"
+      }
+    },
+    {
+      "key": "family:cephalexin-jaber-125",
+      "id": "cephalexin-jaber-125",
+      "origin": "family",
+      "name": "کفالکس جابر ابن حیان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "جابر ابن حیان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-jlpu"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "جابر ابن حیان",
+        "authorizationHolder": "جابر ابن حیان"
+      }
+    },
+    {
+      "key": "family:cephalexin-jaber-250",
+      "id": "cephalexin-jaber-250",
+      "origin": "family",
+      "name": "کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "جابر ابن حیان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-0suo"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "جابر ابن حیان",
+        "authorizationHolder": "جابر ابن حیان"
+      }
+    },
+    {
+      "key": "family:cephalexin-loghman-125",
+      "id": "cephalexin-loghman-125",
+      "origin": "family",
+      "name": "سفالکسین لقمان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "لقمان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-ugvl"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "لقمان",
+        "authorizationHolder": "لقمان"
+      }
+    },
+    {
+      "key": "family:cephalexin-loghman-250",
+      "id": "cephalexin-loghman-250",
+      "origin": "family",
+      "name": "سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "لقمان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-fwnt"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "لقمان",
+        "authorizationHolder": "لقمان"
+      }
+    },
+    {
+      "key": "family:cephalexin-kowsar-125",
+      "id": "cephalexin-kowsar-125",
+      "origin": "family",
+      "name": "سفالکسین کوثر — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "کوثر",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-mksd"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "125 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "کوثر",
+        "authorizationHolder": "کوثر"
+      }
+    },
+    {
+      "key": "family:cephalexin-kowsar-250",
+      "id": "cephalexin-kowsar-250",
+      "origin": "family",
+      "name": "سفلکس کوثر — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "کوثر",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-nt4u"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "antibiotic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "سفالکسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "کوثر",
+        "authorizationHolder": "کوثر"
       }
     }
   ]
