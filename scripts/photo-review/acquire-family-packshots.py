@@ -170,7 +170,7 @@ def build_coverage(registry, report):
                 counts=counts, items=items)
 
 
-def acquire(out):
+def acquire(out, queue_only=False):
     out = Path(out).expanduser().resolve()
     if out == ROOT or ROOT in out.parents:
         raise ValueError("private output must be outside repository")
@@ -192,12 +192,15 @@ def acquire(out):
     if len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-z0-9][a-z0-9-]*", pid) for pid in ids):
         raise ValueError("invalid or duplicate product IDs")
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    (out / "photo-queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2), encoding="utf-8")
+    if queue_only:
+        print("Photo groups:", len(queue), "; lacking reference:", sum(g["status"] == "missing_reference" for g in queue))
+        return
     (out / "originals").mkdir(mode=0o700)
     Image.MAX_IMAGE_PIXELS = 20_000_000
     with ThreadPoolExecutor(max_workers=4) as pool:
         batches = list(pool.map(lambda g: acquire_group([products[pid] for pid in g["candidates"]], out), queue))
     report = [row for batch in batches for row in batch]
-    (out / "photo-queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2), encoding="utf-8")
     mark_duplicate_images(report)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     coverage = build_coverage(registry, report)
@@ -208,6 +211,6 @@ def acquire(out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: acquire-family-packshots.py /private/new-folder")
-    acquire(sys.argv[1])
+    if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--queue-only"):
+        raise SystemExit("usage: acquire-family-packshots.py /private/new-folder [--queue-only]")
+    acquire(sys.argv[1], queue_only=len(sys.argv) == 3)
