@@ -383,6 +383,43 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "cephalexin-oral-suspension",
+      "active": "سفالکسین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "سفالوسپورین نسل اول",
+      "scope": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است.",
+      "warnings": [
+        "حساسیت به سفالوسپورین‌ها منع مصرف است؛ سابقه حساسیت به بتالاکتام‌ها بررسی شود.",
+        "واکنش حساسیتی شدید و اسهال مرتبط با C. difficile نیازمند ارزیابی هستند.",
+        "کم‌خونی جدید نیازمند بررسی همولیز دارویی است.",
+        "اختلال کلیوی خطر تجمع و تشنج را افزایش می‌دهد."
+      ],
+      "interactions": [
+        "متفورمین؛ افزایش مواجهه و نیاز به پایش.",
+        "پروبنسید؛ کاهش دفع کلیوی؛ مصرف همزمان توصیه نمی‌شود.",
+        "احتمال مثبت کاذب گلوکز ادرار با روش‌های بندیکت یا فهلینگ."
+      ],
+      "administration": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود.",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5858b90a-a80d-40b4-9275-b89e9121ea42",
+      "sourceSection": "Sections 1, 2, 3, 4, 5, 7, 8.6",
+      "dose": null,
+      "productKeys": [
+        "family:cephalexin-dana-125",
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-loghman-125",
+        "family:cephalexin-loghman-250",
+        "family:cephalexin-kowsar-125",
+        "family:cephalexin-kowsar-250"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
