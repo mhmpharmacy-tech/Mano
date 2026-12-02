@@ -1,3 +1,4 @@
+import {productEvidenceLinks} from './unifiedProductReview.ts';
 import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -289,4 +290,12 @@ test('all 97 legacy packshot identities match the unified base catalog exactly',
   assert.equal(match[0].name,p.name);
   assert.equal(match[0].photoApproved,false);
  }
+});
+
+
+test('duplicate source links are merged without losing evidence roles or distinct query parameters',()=>{
+ const url='https://example.invalid/product';
+ const links=productEvidenceLinks([url,url,url+'?variant=forte'],url+'/',url);
+ assert.deepEqual(links,[{url,roles:['مرجع محصول','مرجع عکس (تأیید نشده)','اطلاعات سازنده']},{url:url+'?variant=forte',roles:['مرجع محصول']}]);
+ assert.deepEqual(productEvidenceLinks([],null,null),[]);
 });
