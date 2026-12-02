@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-02.4",
+    "base": "2026-12-02.5",
     "family": "2026-12-02.8"
   },
   "groups": {
@@ -556,12 +556,19 @@
       "group": "supplement",
       "sourceCategory": "zinc",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "200 mL",
+      "ingredients": [
+        "روی",
+        "ویتامین‌های گروه B",
+        "کولین"
+      ],
+      "sources": [
+        "https://darunex.com/product/vivakids-zinc-plus-syrup/",
+        "https://mer30daru.com/product/382014/vivakids-zinc-plus-liquid-200ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "حجم و ترکیبات اولیه گزارش فروشگاهی؛ مقدار روی و تولیدکننده دقیق نیازمند تطبیق برچسب. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -580,13 +587,17 @@
       "name": "شربت نئوزینک الحاوی",
       "group": "supplement",
       "sourceCategory": "zinc",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "داروسازی الحاوی",
+      "pack": "120 mL",
+      "ingredients": [
+        "روی به فرم گلوکونات — 5 mg/5 mL"
+      ],
+      "sources": [
+        "https://digionlinepharmacy.com/product/neo-zinc/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "غلظت روی و تولیدکننده به گزارش داروخانه؛ با زینک سولفات یکسان فرض نشود. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -606,12 +617,17 @@
       "group": "supplement",
       "sourceCategory": "zinc",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "120 mL",
+      "ingredients": [
+        "زینک سولفات"
+      ],
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://sabads.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "هویت و حجم گزارش داروخانه؛ غلظت و مقدار روی المنتال نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -631,12 +647,17 @@
       "group": "supplement",
       "sourceCategory": "zinc",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "120 mL",
+      "ingredients": [
+        "روی به فرم سولفات — 5 mg/5 mL"
+      ],
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+        "https://multikade.ir/product/%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "غلظت گزارش فروشگاه؛ با نسخه ۱۰ میلی‌گرم ادغام نشود. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -656,12 +677,17 @@
       "group": "supplement",
       "sourceCategory": "zinc",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "120 mL",
+      "ingredients": [
+        "زینک سولفات"
+      ],
+      "sources": [
+        "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
+        "https://daroomaroo.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "نسخه ۱۰ میلی‌گرم در منبع، عنوان صفحه اول مبهم است؛ مبنای واحد غلظت و مقدار روی المنتال تا بررسی برچسب نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -681,12 +707,17 @@
       "group": "supplement",
       "sourceCategory": "zinc",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "250 mL",
+      "ingredients": [
+        "روی"
+      ],
+      "sources": [
+        "https://sabads.com/product/abian-pharmed-liqo-zinc/",
+        "https://daroozhi.com/product/abian-pharmed-liqo-zinc-syrup/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "حجم و هویت گزارش فروشگاهی؛ غلظت و سایر ترکیبات نیازمند بررسی. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -732,11 +763,17 @@
       "sourceCategory": "vitamin_ad",
       "company": null,
       "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sources": [
+        "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+        "https://darunex.com/product/drops-of-adokide-vitamin-a-d/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "دو بسته ۱۵ و ۳۰ میلی‌لیتر گزارش شده؛ رکورد فعلی فاقد شناسه نسخه بسته است، بنابراین حجم نامشخص باقی مانده و باید با IRC تفکیک شود. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -756,12 +793,18 @@
       "group": "supplement",
       "sourceCategory": "vitamin_ad",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A — 1500 IU/mL",
+        "ویتامین D — 400 IU/mL"
+      ],
+      "sources": [
+        "https://sabads.com/product/eurho-vital-a-d-drops-30ml/",
+        "https://darunex.com/product/eurovital-drops/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "غلظت به گزارش داروخانه، نه دستور مصرف. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -781,12 +824,18 @@
       "group": "supplement",
       "sourceCategory": "vitamin_ad",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A — 1500 IU/mL",
+        "ویتامین D — 400 IU/mL"
+      ],
+      "sources": [
+        "https://sabads.com/product/viva-kids-vitamin-a-d/",
+        "https://mer30daru.com/product-category/nutrition-supplements/vitamins/vitamin-a/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "غلظت به گزارش داروخانه؛ تولیدکننده دقیق و نسخه برچسب بررسی نشده. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -806,12 +855,17 @@
       "group": "supplement",
       "sourceCategory": "vitamin_ad",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sources": [
+        "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "هویت و بسته در صفحه داروخانه؛ مقدار ترکیبات هنوز نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -831,12 +885,18 @@
       "group": "supplement",
       "sourceCategory": "vitamin_ad",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%DA%A9%D8%A7%D9%85%D9%88%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30ml/",
+        "https://darunex.com/product/30-ml-drops-of-health-kamvits/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "نوع روغنی در منبع فروشگاهی؛ مقدار دقیق و حامل برچسب بررسی نشده. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -856,12 +916,17 @@
       "group": "supplement",
       "sourceCategory": "vitamin_ad",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sources": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-30-%D9%85%DB%8C%D9%84%DB%8C/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "فهرست بازار؛ مقدار ترکیبات و تولیدکننده دقیق برچسب بررسی نشده. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -906,12 +971,17 @@
       "group": "supplement",
       "sourceCategory": "vitamin_ad",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sources": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "هویت و وزن حجمی گزارش فروشگاه؛ مقدار و تولیدکننده دقیق برچسب نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
