@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 289 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,289);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,192);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 310 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,310);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,213);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":227,"missing_pack":35,"missing_manufacturer":278,"medicine_identity":0,"duplicate":12};
+ const counts={"missing_source":1,"missing_photo":248,"missing_pack":35,"missing_manufacturer":299,"medicine_identity":0,"duplicate":12};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -115,4 +115,11 @@ test('GI liquid candidates distinguish active ingredient, concentration and pack
  assert.equal(compare(['family:metoclopramide-amin-15','family:domperidone-nona-100']),null);
  assert.equal(compare(['family:metoclopramide-amin-15','family:picodrop-nona-15']),null);
  for(const id of ['domperidone-nona-100','metoclopramide-amin-15','picodrop-nona-15']){const x=d.items.find(x=>x.key==='family:'+id);assert.ok(x);assert.equal(x.irc,null);assert.equal(x.clinicalApproved,false);assert.equal(x.labelVerified,false);assert.equal(x.photoApproved,false);}
+});
+
+test('respiratory review retains distinct active compositions and package sizes',()=>{
+ const rows=d.items.filter(p=>p.drugGroup==='respiratory');assert.equal(rows.length,21);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+ assert.equal(compare(['family:guaifenesin-amin-60','family:cofex-toliddaru-60']),null);
+ assert.equal(compare(['family:stadin-g-raha-200','family:cofex-toliddaru-60']),null);
+ assert.deepEqual(compare(['family:dextromethorphan-exir-60','family:dextromethorphan-exir-120'])?.map(p=>p.reportedIdentity?.pack),['60 میلی‌لیتر','120 میلی‌لیتر']);
 });
