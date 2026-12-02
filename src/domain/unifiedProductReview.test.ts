@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 481 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,481);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,384);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 500 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,500);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,403);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,1);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":419,"missing_pack":40,"missing_manufacturer":433,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":1,"missing_photo":438,"missing_pack":40,"missing_manufacturer":452,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -227,4 +227,10 @@ test('Calcicare cross-source overlap is explicit and never merged or approved',(
 test('new mineral and growth-marketed supplements do not imply quantified nutrient content or clinical efficacy',()=>{
  const ids=['apovital-calcium-saft-150','coral-calcium-d-citrate-180','abian-liquo-up-250','vitamediq-tallfactor-240','buddy-baby-arginine-multi-200','eurhovital-argi-plus-200','smartymax-arginine-lysine-150','meyer-kidicare-200','supplex-multivitamin-mineral-300'];
  for(const id of ids){const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.group,'supplement');assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);}
+});
+
+test('new child-care products preserve measured package units and review-only status',()=>{
+ const p=d.items.find(p=>p.key==='family:seagull-babyfirst-shampoo-250g');assert.ok(p);assert.equal(p.reportedIdentity?.pack,'250 گرم');
+ const s=d.items.find(p=>p.key==='family:ardene-solaris-newgen-kids-100');assert.ok(s);assert.equal(s.reportedIdentity?.strength,'SPF50+');assert.equal(s.clinicalApproved,false);assert.equal(s.labelVerified,false);
+ const c=d.items.find(p=>p.key==='family:sina-icough-kids-60');assert.ok(c);assert.equal(c.reportedIdentity?.strength,null);assert.equal(c.irc,null);
 });
