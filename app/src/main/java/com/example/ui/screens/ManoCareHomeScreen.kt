@@ -1173,38 +1173,19 @@ private fun FeverTimelineOverviewCard(
         }
       }
 
-      val nowMs = System.currentTimeMillis()
-      val lastAcetMs =
-        snapshot.dosePoints.lastOrNull { pt ->
-          val n = PersianNormalizer.normalize("${pt.medicationSlug} ${pt.medicationNameFa}")
-          n.contains("acetaminophen") || n.contains("استامینوفن")
-        }?.timestampMs
-      val lastIbuMs =
-        snapshot.dosePoints.lastOrNull { pt ->
-          val n = PersianNormalizer.normalize("${pt.medicationSlug} ${pt.medicationNameFa}")
-          n.contains("ibuprofen") || n.contains("ایبوپروفن")
-        }?.timestampMs
-
-      TimelineMedicationTrackRow(
-        titleFa = "استامینوفن",
-        latinSubtitle = "Acetaminophen",
-        doses24h = snapshot.acetaminophenCount24h,
-        maxDoses24h = 4,
-        minIntervalHours = 4,
-        lastDoseMs = lastAcetMs,
-        nowMs = nowMs,
-        family = colors.sage,
-      )
-      TimelineMedicationTrackRow(
-        titleFa = "ایبوپروفن",
-        latinSubtitle = "Ibuprofen",
-        doses24h = snapshot.ibuprofenCount24h,
-        maxDoses24h = 3,
-        minIntervalHours = 6,
-        lastDoseMs = lastIbuMs,
-        nowMs = nowMs,
-        family = colors.sky,
-      )
+      val cooldowns = FeverDoseTimelineEngine.evaluateCooldownStatuses(snapshot)
+      cooldowns.forEach { status ->
+        TimelineMedicationTrackRow(
+          titleFa = status.medFamilyLabelFa,
+          latinSubtitle = if (status.medicationKey == "acetaminophen") "Acetaminophen" else "Ibuprofen",
+          doses24h = status.dosesLast24h,
+          maxDoses24h = status.maxDoses24h,
+          statusMessageFa = status.statusMessageFa,
+          isDanger = status.dosesLast24h >= status.maxDoses24h || status.duplicateCaregiverWarningFa != null,
+          isWaitActive = status.minutesRemaining > 0,
+          family = if (status.medicationKey == "acetaminophen") colors.sage else colors.sky,
+        )
+      }
 
       val latestTemp = snapshot.latestTempCelsius
       val footerText =
@@ -1228,9 +1209,9 @@ private fun TimelineMedicationTrackRow(
   latinSubtitle: String,
   doses24h: Int,
   maxDoses24h: Int,
-  minIntervalHours: Int,
-  lastDoseMs: Long?,
-  nowMs: Long,
+  statusMessageFa: String,
+  isDanger: Boolean,
+  isWaitActive: Boolean,
   family: ManoColorFamily,
 ) {
   val colors = ManoTheme.colors
@@ -1240,27 +1221,6 @@ private fun TimelineMedicationTrackRow(
     } else {
       0f
     }
-  val minIntervalMs = minIntervalHours * 3_600_000L
-  val remainingMs = if (lastDoseMs != null) (lastDoseMs + minIntervalMs - nowMs).coerceAtLeast(0L) else 0L
-  val isDanger = doses24h >= maxDoses24h
-  val isWaitActive = !isDanger && remainingMs > 0L
-
-  val statusMessageFa =
-    when {
-      isDanger -> "سقف ۲۴ ساعته تکمیل شده"
-      isWaitActive -> {
-        val remHours = (remainingMs / 3_600_000L).toInt()
-        val remMins = ((remainingMs % 3_600_000L) / 60_000L).toInt()
-        if (remHours > 0) {
-          "فاصله زمانی باقی‌مانده: ${toPersianDigitsHome(remHours)}س ${toPersianDigitsHome(remMins)}د"
-        } else {
-          "فاصله زمانی باقی‌مانده: ${toPersianDigitsHome(remMins.coerceAtLeast(1))} دقیقه"
-        }
-      }
-      lastDoseMs != null -> "فقط فاصله زمانی سپری شده؛ ایمنی دوز تأیید نشده"
-      else -> "ثبتی در ۲۴ ساعت اخیر نیست"
-    }
-
   val trackAccent =
     when {
       isDanger -> colors.coral.accent

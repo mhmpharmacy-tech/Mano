@@ -574,7 +574,7 @@ object FeverDoseTimelineEngine {
     val duplicateWarning =
       when {
         hasShortOverlap -> {
-          val gapMin = (((overlap!!.first.timestampMs - overlap.second.timestampMs) / 60_000L).toInt()).coerceAtLeast(0)
+          val gapMin = (((requireNotNull(overlap).let { it.first.timestampMs - it.second.timestampMs }) / 60_000L).toInt()).coerceAtLeast(0)
           "هشدار دوز تکراری بین مراقبان: دو نوبت $medFamilyLabelFa با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت) ثبت شده است؛ پیش از نوبت دیگر با پزشک یا داروساز هماهنگ کنید."
         }
         nextSafeLabelFa != null -> {

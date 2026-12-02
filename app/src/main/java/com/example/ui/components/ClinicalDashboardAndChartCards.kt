@@ -354,7 +354,7 @@ fun FeverDoseTimelineCard(
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       cooldownStatuses.forEach { st ->
-        val isCoolingDown = st.minutesRemaining > 0 || st.dosesLast24h >= st.maxDoses24h
+        val isCoolingDown = st.minutesRemaining > 0 || st.dosesLast24h >= st.maxDoses24h || st.duplicateCaregiverWarningFa != null
         val cardAccent = if (isCoolingDown) dangerAccent else if (st.medicationKey == "acetaminophen") tealAccent else skyAccent
         Surface(
           color = manoCardSurface(),
@@ -390,23 +390,29 @@ fun FeverDoseTimelineCard(
             )
             if (st.nextSafeDoseTimeLabelFa != null) {
               Text(
-                text = "زودترین نوبت مجاز بعدی: ساعت ${st.nextSafeDoseTimeLabelFa}",
+                text = "پایان حداقل فاصله زمانی: ساعت ${st.nextSafeDoseTimeLabelFa}؛ مجوز مصرف نیست",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = dangerAccent,
               )
             } else if (st.dosesLast24h > 0 && st.dosesLast24h < st.maxDoses24h) {
               Text(
-                text = "فاصله ایمن ${PersianNormalizer.toPersianDigits(st.minIntervalHours.toString())} ساعته کامل شده — مجاز در صورت نیاز",
+                text = if (isCoolingDown) "پیش از نوبت دیگر با پزشک یا داروساز هماهنگ کنید" else "فقط زمان بررسی شده؛ ایمنی دوز تأیید نشده",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = emeraldAccent,
+                color = if (isCoolingDown) dangerAccent else MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
           }
         }
       }
     }
+
+    Text(
+      text = "جدول فقط زمان و تعداد ثبت‌ها را بررسی می‌کند؛ مقدار کل، غلظت، وزن و تداخلات تأیید نشده‌اند.",
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 
     if (activeDuplicateWarnings.isNotEmpty()) {
       SeverityAlert(
