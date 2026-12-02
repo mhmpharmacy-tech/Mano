@@ -1066,6 +1066,65 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "domperidone-suspension",
+      "active": "دومپریدون",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "className": "آنتاگونیست D2",
+      "scope": "محدودیت ایمنی EMA ۲۰۱۴؛ تایید فعلی مصرف کودک یا مجوز ایران نیست. برای رفلاکس توصیه خودکار نشود.",
+      "warnings": [
+        "خطر QT طولانی و آریتمی بطنی؛ اختلال الکترولیت، بیماری قلبی و اختلال متوسط یا شدید کبدی بررسی شوند."
+      ],
+      "interactions": [
+        "همزمانی داروهای طولانی کننده QT و مهارکننده قوی CYP3A4 منع مصرف دارد."
+      ],
+      "administration": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند.",
+      "source": "https://www.ema.europa.eu/en/news/cmdh-confirms-recommendations-restricting-use-domperidone-containing-medicines",
+      "sourceSection": "Information to healthcare professionals; historical safety review",
+      "dose": null,
+      "productKeys": [
+        "family:domperidone-sinapishgam-120",
+        "family:domperidone-nona-100",
+        "family:motilomid-omid-100",
+        "family:domperidone-ofogh-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "metoclopramide-drops",
+      "active": "متوکلوپرامید هیدروکلراید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "آنتاگونیست D2 و پروکینتیک",
+      "scope": "EMA زیر یک سال منع مصرف؛ در کودکان بزرگتر فقط خط دوم برای اندیکاسیون محدود شیمی درمانی تاخیری یا تهوع پس از عمل، با بررسی مسیر مجاز؛ حداکثر پنج روز.",
+      "warnings": [
+        "دیستونی حاد و EPS حتی پس از یک دوز ممکن است رخ دهند.",
+        "غلظت بالاتر از ۱ میلی گرم در میلی لیتر در بررسی EMA با خطر اوردوز همراه بوده و از بازار اروپا حذف شده است."
+      ],
+      "interactions": [
+        "تداخلات نیازمند بررسی اختصاصی پیش از مصرف هستند."
+      ],
+      "administration": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است.",
+      "source": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+      "sourceSection": "Information to healthcare professionals",
+      "dose": null,
+      "productKeys": [
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-hakim-15",
+        "family:plamid-gut-kharazmi-15",
+        "family:plazilin-zahravi-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
