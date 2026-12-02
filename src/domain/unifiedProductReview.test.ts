@@ -28,7 +28,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":446,"missing_pack":43,"missing_manufacturer":456,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":1,"missing_photo":445,"missing_pack":43,"missing_manufacturer":456,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -254,10 +254,21 @@ test('official packshot evidence is linked separately without granting photo app
 });
 
 
-test('five reviewed retailer packshot links remain evidence only',()=>{
- for(const id of ['farabiotic-ramnoflor-drops-5','zist-bbcare-15','meyer-kidicare-200','supplex-multivitamin-mineral-300','coral-calcium-d-citrate-180']){
+test('four retailer packshot links pending recheck remain evidence only',()=>{
+ for(const id of ['zist-bbcare-15','meyer-kidicare-200','supplex-multivitamin-mineral-300','coral-calcium-d-citrate-180']){
   const p=d.items.find(p=>p.key==='family:'+id);
   assert.ok(p?.photoReference?.startsWith('https://www.davacenter.com/product/'));
+  assert.equal(p.photoApproved,false);
+  assert.equal(p.clinicalApproved,false);
+  assert.equal(p.labelVerified,false);
+ }
+});
+
+
+test('Sabular and Ramnoflor have separately sourced packshot evidence',()=>{
+ for(const id of ['farabiotic-sabular-sachet-10','farabiotic-ramnoflor-drops-5']){
+  const p=d.items.find(p=>p.key==='family:'+id);
+  assert.ok(p?.photoReference?.startsWith('https://sabads.com/product/'));
   assert.equal(p.photoApproved,false);
   assert.equal(p.clinicalApproved,false);
   assert.equal(p.labelVerified,false);
