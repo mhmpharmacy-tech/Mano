@@ -46,6 +46,7 @@ import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import com.example.ui.components.ManoCircularProgressSize
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import androidx.compose.material3.FilterChip
@@ -88,6 +89,10 @@ import com.example.domain.model.MedicationSafetyCategory
 import com.example.domain.model.MedicationSafetyChecklistCatalog
 import com.example.domain.model.SymptomFlow
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.RecordedLiquidLabel
+import com.example.domain.util.parseReportedLiquidLabel
+import com.example.domain.util.parseActualDoseTimeMs
+import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.ManoDomainLinks
 import com.example.domain.util.MedicationOverlapEngine
@@ -157,7 +162,7 @@ fun MedicinesScreen(
   doseLogsState: CloudDataState<List<MedicationDoseLogCloud>> = CloudDataState.Success(emptyList()),
   timelineSnapshot: FeverDoseTimelineSnapshot =
     FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList()),
-  onAddDoseLog: (slug: String, nameFa: String, formFa: String, volumeMl: String, timeLabel: String, noteFa: String, onDone: () -> Unit) -> Unit = { _, _, _, _, _, _, _ -> },
+  onAddDoseLog: (slug: String, nameFa: String, formFa: String, volumeMl: String, timeLabel: String, noteFa: String, label: RecordedLiquidLabel, onDone: () -> Unit) -> Unit = { _, _, _, _, _, _, _, _ -> },
   onDeleteDoseLog: (id: String, isCloud: Boolean) -> Unit = { _, _ -> },
   onAddFeverLog: (tempCelsius: Float, siteFa: String, timeLabelFa: String, caregiverFa: String, noteFa: String, onDone: () -> Unit) -> Unit = { _, _, _, _, _, _ -> },
   onDeleteFeverLog: (id: String, isCloud: Boolean) -> Unit = { _, _ -> },
@@ -235,11 +240,15 @@ fun MedicinesScreen(
   var expandedChecklistTipIds by remember { mutableStateOf(emptySet<String>()) }
 
   // Dose log form state
-  var selectedLogMedSlug by remember(catalog) { mutableStateOf(catalog.firstOrNull()?.slug ?: "acetaminophen-pediatric") }
-  var dosageFormInput by remember { mutableStateOf("شربت خوراکی با سرنگ مدرج mL") }
+  var selectedLogMedSlug by remember(catalog) { mutableStateOf("") }
+  var dosageFormInput by remember { mutableStateOf("") }
   var volumeMlInput by remember { mutableStateOf("") }
-  var timeLabelInput by remember { mutableStateOf("امروز") }
-  var selectedDoseCaregiver by remember { mutableStateOf("مادر") }
+  var timeLabelInput by remember { mutableStateOf("") }
+  var selectedDoseCaregiver by remember { mutableStateOf("") }
+  var reportedMg by remember { mutableStateOf("") }
+  var reportedMl by remember { mutableStateOf("") }
+  var labelConfirmed by remember { mutableStateOf(false) }
+  fun clearLabel() { reportedMg = ""; reportedMl = ""; labelConfirmed = false }
   var logNoteInput by remember { mutableStateOf("") }
   var logFormError by remember { mutableStateOf<String?>(null) }
 
@@ -521,8 +530,12 @@ fun MedicinesScreen(
               childBirthDateEpochMs = childBirthDateEpochMs,
               onOpen3DWithDose = onOpen3DWithDose,
               onLogRecommendedDose = { medFormName, mlText ->
-                volumeMlInput = mlText
-                dosageFormInput = medFormName
+                // An educational suggestion is not an administration record.
+                volumeMlInput = ""
+                dosageFormInput = ""
+                selectedLogMedSlug = ""
+                timeLabelInput = ""
+                clearLabel()
                 logFormError = null
                 activeSubTab = MedicinesSubTab.DOSE_LOGBOOK
               },
@@ -630,7 +643,7 @@ fun MedicinesScreen(
           }
 
           item {
-            val selectedMed = catalog.firstOrNull { it.slug == selectedLogMedSlug } ?: catalog.firstOrNull()
+            val selectedMed = catalog.firstOrNull { it.slug == selectedLogMedSlug }
             SectionCard(modifier = Modifier.testTag("dose_log_form_card")) {
               Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(
@@ -649,7 +662,7 @@ fun MedicinesScreen(
                 items(catalog, key = { it.slug }) { med ->
                   FilterChip(
                     selected = selectedLogMedSlug == med.slug,
-                    onClick = { selectedLogMedSlug = med.slug },
+                    onClick = { selectedLogMedSlug = med.slug; dosageFormInput = ""; volumeMlInput = ""; clearLabel() },
                     label = { Text(med.nameFa.substringBefore(" (")) },
                     colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
                   )
@@ -660,6 +673,7 @@ fun MedicinesScreen(
                 value = volumeMlInput,
                 onValueChange = {
                   volumeMlInput = it
+                  labelConfirmed = false
                   logFormError = null
                 },
                 label = { Text("مقدار داده‌شده توسط والد (مثلاً 2.5 mL یا ۱۰ قطره)") },
@@ -670,7 +684,7 @@ fun MedicinesScreen(
               Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(
                   value = dosageFormInput,
-                  onValueChange = { dosageFormInput = it },
+                  onValueChange = { dosageFormInput = it; labelConfirmed = false },
                   label = { Text("شکل دارو") },
                   singleLine = true,
                   modifier = Modifier.weight(1f).testTag("dose_log_form_input"),
@@ -678,10 +692,24 @@ fun MedicinesScreen(
                 OutlinedTextField(
                   value = timeLabelInput,
                   onValueChange = { timeLabelInput = it },
-                  label = { Text("ساعت مصرف") },
+                  label = { Text("تاریخ و ساعت واقعی") },
+                  placeholder = { Text("2026-12-02 08:30") },
                   singleLine = true,
                   modifier = Modifier.weight(1f).testTag("dose_log_time_input"),
                 )
+              }
+
+              val ingredient = when (selectedLogMedSlug) { "acetaminophen-pediatric", "acetaminophen" -> "acetaminophen"; "ibuprofen-pediatric", "ibuprofen" -> "ibuprofen"; else -> "" }
+              if (ingredient.isNotEmpty()) {
+                Text("غلظت روی برچسب همین فرآورده (اختیاری)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                Text("اگر نامطمئن هستید خالی بگذارید؛ مقدار میلی‌گرم نامعلوم می‌ماند. شکل را دقیقاً قطره، شربت یا سوسپانسیون وارد کنید.", style = MaterialTheme.typography.bodySmall)
+                OutlinedTextField(value = reportedMg, onValueChange = { reportedMg = it; labelConfirmed = false }, label = { Text("مقدار ماده مؤثره (mg)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("native_label_mg"))
+                OutlinedTextField(value = reportedMl, onValueChange = { reportedMl = it; labelConfirmed = false }, label = { Text("حجم متناظر (mL)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("native_label_ml"))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                  Checkbox(checked = labelConfirmed, onCheckedChange = { labelConfirmed = it }, modifier = Modifier.testTag("native_label_confirm"))
+                  Text("برچسب را خوانده‌ام؛ فقط ماده مؤثره انتخاب‌شده را دارد. این تأیید خانواده است، نه تأیید داروساز.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                }
+                if (labelConfirmed && parseReportedLiquidLabel(ingredient, reportedMg, reportedMl, true).provenance != "caregiver-reported") Text("غلظت ناقص یا نامعتبر؛ مقدار نامعلوم است.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
               }
 
               Text("ثبت‌کننده / مراقب (برای پیشگیری از دوز تکراری):", style = MaterialTheme.typography.labelLarge)
@@ -779,28 +807,24 @@ fun MedicinesScreen(
               Button(
                 onClick = {
                   val vol = volumeMlInput.trim()
-                  if (vol.isBlank()) {
-                    logFormError = "لطفاً مقدار mL یا قطره داده‌شده را وارد کنید."
-                  } else if (timeLabelInput.isNotBlank() && timeLabelInput.trim() != "امروز" &&
-                    FeverDoseTimelineEngine.resolveDoseTimeMs(timeLabelInput) == null) {
-                    logFormError = "ساعت مصرف را به شکل معتبر HH:mm در ۲۴ ساعت اخیر وارد کنید؛ ساعت نامعتبر مبنای هشدار دوز نیست."
+                  if (selectedMed == null || dosageFormInput.isBlank() || !isRecordedDoseAmountValid(vol)) {
+                    logFormError = "دارو، شکل واقعی و مقدار مصرف‌شده با واحد (mL، mg، قطره یا عدد) را وارد کنید."
+                  } else if (parseActualDoseTimeMs(timeLabelInput) == null) {
+                    logFormError = "تاریخ و ساعت واقعی غیرآینده را به شکل YYYY-MM-DD HH:mm وارد کنید."
                   } else {
-                    val medName = selectedMed?.nameFa ?: "داروی ثبت‌شده"
-                    val timeNow = FeverDoseTimelineEngine.formatHourMinute(System.currentTimeMillis())
+                    val label = if (vol.trim().endsWith("ml", ignoreCase = true)) parseReportedLiquidLabel(ingredient, reportedMg, reportedMl, labelConfirmed) else RecordedLiquidLabel()
+                    val medName = when (ingredient) {
+                      "acetaminophen" -> "استامینوفن کودکان"
+                      "ibuprofen" -> "ایبوپروفن کودکان"
+                      else -> selectedMed.nameFa
+                    }
                     val cleanNote = logNoteInput.trim()
-                    val mergedNote =
-                      if (cleanNote.isEmpty()) "مراقب: $selectedDoseCaregiver"
-                      else "مراقب: $selectedDoseCaregiver • $cleanNote"
-                    onAddDoseLog(
-                      selectedLogMedSlug,
-                      medName,
-                      dosageFormInput.trim().ifEmpty { "داروی خوراکی" },
-                      vol,
-                      if (timeLabelInput.trim() == "امروز" || timeLabelInput.isBlank()) timeNow else timeLabelInput.trim(),
-                      mergedNote,
-                    ) {
+                    val mergedNote = if (selectedDoseCaregiver.isBlank()) cleanNote else "مراقب: $selectedDoseCaregiver • $cleanNote"
+                    onAddDoseLog(selectedLogMedSlug, medName, dosageFormInput.trim(), vol, timeLabelInput.trim(), mergedNote, label) {
                       volumeMlInput = ""
+                      timeLabelInput = ""
                       logNoteInput = ""
+                      clearLabel()
                     }
                   }
                 },

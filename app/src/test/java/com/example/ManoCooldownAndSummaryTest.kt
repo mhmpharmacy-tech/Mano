@@ -7,6 +7,11 @@ import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.recordedSingleIngredientMassMg
+import com.example.domain.util.RecordedLiquidLabel
+import com.example.domain.util.parseReportedLiquidLabel
+import com.example.domain.util.parseActualDoseTimeMs
+import com.example.domain.util.isRecordedDoseAmountValid
+import com.example.domain.util.recordedLiquidLabelFromCloud
 import com.example.domain.util.summarizeRecordedMass
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.TimelineDosePoint
@@ -19,6 +24,7 @@ import com.example.ui.theme.ManoKidsTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -275,5 +281,22 @@ class ManoCooldownAndSummaryTest {
     assertEquals(1, partial.knownCount)
     assertEquals(1, partial.unknownCount)
     assertNull(summarizeRecordedMass(emptyList(), "acetaminophen").knownMg)
+  }
+  @Test
+  fun nativeReportedLabelRequiresExplicitEvidenceAndActualTime() {
+    val label = parseReportedLiquidLabel("acetaminophen", "۱۲۰", "۵", true)
+    assertEquals("caregiver-reported", label.provenance)
+    assertEquals(label, recordedLiquidLabelFromCloud(label.toCloudMap()))
+    assertEquals("unknown", parseReportedLiquidLabel("acetaminophen", "120", "0", true).provenance)
+    assertEquals("unknown", parseReportedLiquidLabel("acetaminophen", "120", "5", false).provenance)
+    val d = TimelineDosePoint(id="reported", medicationSlug="acetaminophen", medicationNameFa="استامینوفن", dosageFormFa="شربت", volumeMlText="2.5 mL", reportedLiquidLabel=label)
+    assertEquals(60.0, recordedSingleIngredientMassMg(d,"acetaminophen") ?: -1.0, 0.000001)
+    assertNull(recordedSingleIngredientMassMg(d.copy(reportedLiquidLabel=RecordedLiquidLabel()),"acetaminophen"))
+    assertNull(recordedSingleIngredientMassMg(d.copy(dosageFormFa="شربت 160mg/5mL"),"acetaminophen"))
+    assertNull(parseActualDoseTimeMs("2026-02-30 08:30"))
+    assertNull(parseActualDoseTimeMs("08:30"))
+    assertNull(parseActualDoseTimeMs("2099-01-01 08:30"))
+    assertTrue(isRecordedDoseAmountValid("۲٫۵ mL"))
+    assertFalse(isRecordedDoseAmountValid("2.5 قطره"))
   }
 }

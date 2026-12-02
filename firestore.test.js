@@ -470,3 +470,17 @@ test("Owner can create, read, update, and delete confirmed syrupScans; unconfirm
 });
 
 
+
+test("Dose label evidence is caregiver-only, unknown is explicit and cross-user writes remain denied", async () => {
+  const aliceDb = testEnv.authenticatedContext(ALICE_UID).firestore();
+  const bobDb = testEnv.authenticatedContext(BOB_UID).firestore();
+  const ts = validPastDate();
+  const data = {userId:ALICE_UID, medicationSlug:"acetaminophen-pediatric", medicationNameFa:"استامینوفن", dosageFormFa:"شربت", volumeMlText:"2.5 mL", givenAtLabelFa:"2026-12-02 08:30", noteFa:"", createdAt:ts, updatedAt:ts};
+  const label = {provenance:"caregiver-reported",ingredient:"acetaminophen",strengthMg:120,perMl:5};
+  const coll = aliceDb.collection(`users/${ALICE_UID}/doseLogs`);
+  await assertSucceeds(coll.doc("label_unknown").set({...data,reportedLiquidLabel:{provenance:"unknown"}}));
+  await assertSucceeds(coll.doc("label_reported").set({...data,reportedLiquidLabel:label}));
+  for (const [i,bad] of [{...label,provenance:"pharmacist-approved"},{...label,perMl:0},{...label,strengthMg:-1},{...label,extra:true},{provenance:"unknown",strengthMg:120}].entries()) await assertFails(coll.doc("bad_label_"+i).set({...data,reportedLiquidLabel:bad}));
+  await assertFails(coll.doc("label_reported").update({dosageFormFa:"قطره",updatedAt:ts}));
+  await assertFails(bobDb.collection(`users/${ALICE_UID}/doseLogs`).doc("label_spoof").set({...data,reportedLiquidLabel:label}));
+});

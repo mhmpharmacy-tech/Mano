@@ -19,6 +19,7 @@ import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.VaccinationScheduleEngine
 import com.example.domain.util.TimelineDosePoint
+import com.example.domain.util.RecordedLiquidLabel
 import com.example.domain.util.TimelineTempPoint
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
@@ -197,6 +198,7 @@ class ManoCloudRepository(
     givenAtLabelFa: String,
     noteFa: String,
     administeredAtMs: Long? = null,
+    reportedLiquidLabel: RecordedLiquidLabel? = null,
   ): Result<String> {
     val uid = requireUserId()
     val docRef = db.collection("users").document(uid).collection("doseLogs").document()
@@ -214,7 +216,7 @@ class ManoCloudRepository(
           ?: System.currentTimeMillis()),
         "createdAt" to FieldValue.serverTimestamp(),
         "updatedAt" to FieldValue.serverTimestamp(),
-      )
+      ) + (reportedLiquidLabel?.let { mapOf("reportedLiquidLabel" to it.toCloudMap()) } ?: emptyMap())
     return try {
       withTimeout(6_000L) {
         docRef.set(payload).await()
@@ -963,6 +965,7 @@ class ManoCloudRepository(
           givenAtLabelFa = dose.givenAtLabelFa.ifBlank { "هم‌اکنون" },
           noteFa = dose.noteFa,
           administeredAtMs = dose.timestampMs,
+          reportedLiquidLabel = dose.reportedLiquidLabel,
         ).isFailure
       ) {
         allSucceeded = false

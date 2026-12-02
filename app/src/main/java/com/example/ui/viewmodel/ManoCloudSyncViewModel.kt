@@ -29,6 +29,9 @@ import com.example.domain.model.StaffAccessStatus
 import com.example.domain.model.StaffConsultationCase
 import com.example.domain.model.VaccineRecord
 import com.example.domain.util.TimelineDosePoint
+import com.example.domain.util.RecordedLiquidLabel
+import com.example.domain.util.parseActualDoseTimeMs
+import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.TimelineTempPoint
 import com.google.firebase.firestore.FirebaseFirestoreException
 import java.io.IOException
@@ -573,7 +576,13 @@ class ManoCloudSyncViewModel(
     givenAtLabelFa: String,
     noteFa: String,
     onDone: () -> Unit = {},
+    reportedLiquidLabel: RecordedLiquidLabel = RecordedLiquidLabel(),
   ) {
+    val actualMs = parseActualDoseTimeMs(givenAtLabelFa)
+    if (actualMs == null || dosageFormFa.isBlank() || !isRecordedDoseAmountValid(volumeMlText)) {
+      _cloudToastFa.value = "مقدار، شکل دارو و تاریخ و ساعت واقعی را وارد کنید."
+      return
+    }
     viewModelScope.launch {
       val now = System.currentTimeMillis()
       val result =
@@ -584,7 +593,8 @@ class ManoCloudSyncViewModel(
           volumeMlText = volumeMlText,
           givenAtLabelFa = givenAtLabelFa,
           noteFa = noteFa,
-          administeredAtMs = now,
+          administeredAtMs = actualMs,
+          reportedLiquidLabel = reportedLiquidLabel,
         )
       if (result.isSuccess) {
         _cloudToastFa.value = "نوبت مصرف دارو در دفترچه ابری ثبت شد."
@@ -597,7 +607,8 @@ class ManoCloudSyncViewModel(
             medicationNameFa = medicationNameFa,
             dosageFormFa = dosageFormFa,
             volumeMlText = volumeMlText,
-            timestampMs = com.example.domain.util.FeverDoseTimelineEngine.resolveDoseTimeMs(givenAtLabelFa, now) ?: now,
+            timestampMs = actualMs,
+            reportedLiquidLabel = reportedLiquidLabel,
             givenAtLabelFa = givenAtLabelFa.trim().ifEmpty { com.example.domain.util.FeverDoseTimelineEngine.formatHourMinute(now) },
             noteFa = noteFa.trim(),
             isSyncedCloud = false,
@@ -656,6 +667,7 @@ class ManoCloudSyncViewModel(
               givenAtLabelFa = dose.givenAtLabelFa.ifBlank { "هم‌اکنون" },
               noteFa = dose.noteFa,
               administeredAtMs = dose.timestampMs,
+              reportedLiquidLabel = dose.reportedLiquidLabel,
             )
           if (res.isSuccess) {
             syncedCount++

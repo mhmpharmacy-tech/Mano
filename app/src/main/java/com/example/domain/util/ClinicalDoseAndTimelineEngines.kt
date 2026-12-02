@@ -351,6 +351,59 @@ data class TimelineTempPoint(
 )
 
 @Serializable
+data class RecordedLiquidLabel(
+  val provenance: String = "unknown",
+  val ingredient: String? = null,
+  val strengthMg: Double? = null,
+  val perMl: Double? = null,
+) {
+  fun toCloudMap(): Map<String, Any> =
+    if (provenance == "caregiver-reported" && ingredient != null && strengthMg != null && perMl != null)
+      mapOf("provenance" to provenance, "ingredient" to ingredient, "strengthMg" to strengthMg, "perMl" to perMl)
+    else mapOf("provenance" to "unknown")
+}
+
+fun parseReportedLiquidLabel(medication: String, strength: String, volume: String, confirmed: Boolean): RecordedLiquidLabel {
+  if (!confirmed || medication !in setOf("acetaminophen", "ibuprofen")) return RecordedLiquidLabel()
+  fun positive(raw: String): Double? {
+    val text = recordedMassText(raw)
+    if (!Regex("""\d+(?:\.\d+)?""").matches(text)) return null
+    return text.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0 && it <= 9007199254740991.0 }
+  }
+  val mg = positive(strength) ?: return RecordedLiquidLabel()
+  val ml = positive(volume) ?: return RecordedLiquidLabel()
+  if (!(mg / ml).isFinite()) return RecordedLiquidLabel()
+  return RecordedLiquidLabel("caregiver-reported", medication, mg, ml)
+}
+
+fun recordedLiquidLabelFromCloud(raw: Map<String, Any>?): RecordedLiquidLabel? {
+  if (raw == null) return null
+  if (raw["provenance"] != "caregiver-reported") return RecordedLiquidLabel()
+  val ingredient = raw["ingredient"] as? String ?: return RecordedLiquidLabel()
+  val mg = (raw["strengthMg"] as? Number)?.toDouble() ?: return RecordedLiquidLabel()
+  val ml = (raw["perMl"] as? Number)?.toDouble() ?: return RecordedLiquidLabel()
+  if (raw.keys != setOf("provenance", "ingredient", "strengthMg", "perMl") ||
+      ingredient !in setOf("acetaminophen", "ibuprofen") || !mg.isFinite() || !ml.isFinite() ||
+      mg <= 0 || ml <= 0 || mg > 9007199254740991.0 || ml > 9007199254740991.0 || !(mg / ml).isFinite()) return RecordedLiquidLabel()
+  return RecordedLiquidLabel("caregiver-reported", ingredient, mg, ml)
+}
+
+// Actual local administration date and time, not an inferred or clamped clock time.
+fun parseActualDoseTimeMs(raw: String, nowMs: Long = System.currentTimeMillis()): Long? {
+  val ascii = PersianNormalizer.toAsciiDigits(raw).trim()
+  if (!Regex("""\d{4}-\d{2}-\d{2} \d{2}:\d{2}""").matches(ascii)) return null
+  val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).apply { isLenient = false }
+  val date = runCatching { sdf.parse(ascii) }.getOrNull() ?: return null
+  return date.time.takeIf { it > 0 && it <= nowMs && sdf.format(date) == ascii }
+}
+
+fun isRecordedDoseAmountValid(raw: String): Boolean {
+  val match = Regex("""^(\d+(?:\.\d+)?)\s*(mg|ml|قطره|عدد)$""").matchEntire(recordedMassText(raw)) ?: return false
+  val amount = match.groupValues[1].toDoubleOrNull() ?: return false
+  return amount.isFinite() && amount > 0 && (match.groupValues[2] != "قطره" || amount % 1.0 == 0.0)
+}
+
+@Serializable
 data class TimelineDosePoint(
   val id: String,
   val medicationSlug: String,
@@ -362,6 +415,7 @@ data class TimelineDosePoint(
   val caregiverFa: String = "",
   val noteFa: String = "",
   val isSyncedCloud: Boolean = false,
+  val reportedLiquidLabel: RecordedLiquidLabel? = null,
 )
 
 // Documentation arithmetic only; never infer concentration or safety from the drug name.
@@ -387,6 +441,19 @@ fun recordedSingleIngredientMassMg(dose: TimelineDosePoint, family: String): Dou
   if (!identityMatches) return null
   val amount = Regex("""^(\d+(?:\.\d+)?)\s*(mg|ml)$""").matchEntire(recordedMassText(dose.volumeMlText)) ?: return null
   val value = amount.groupValues[1].toDoubleOrNull()?.takeIf { it.isFinite() && it > 0 } ?: return null
+  val evidence = dose.reportedLiquidLabel
+  if (evidence != null) {
+    val mg = evidence.strengthMg ?: return null
+    val ml = evidence.perMl ?: return null
+    if (evidence.provenance != "caregiver-reported" || evidence.ingredient != family ||
+      !mg.isFinite() || !ml.isFinite() || mg <= 0 || ml <= 0 ||
+      mg > 9007199254740991.0 || ml > 9007199254740991.0 || amount.groupValues[2] != "ml") return null
+    val raw = recordedMassText(dose.dosageFormFa)
+    val explicit = Regex("""^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$""").matchEntire(raw)
+    if (raw !in setOf("قطره", "شربت", "سوسپانسیون") &&
+      (explicit == null || explicit.groupValues[1].toDoubleOrNull() != mg || explicit.groupValues[2].ifEmpty { "1" }.toDoubleOrNull() != ml)) return null
+    return (value * mg / ml).takeIf { it.isFinite() && it > 0 }
+  }
   if (amount.groupValues[2] == "mg") return value
   val strength = Regex("""^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$""").matchEntire(recordedMassText(dose.dosageFormFa)) ?: return null
   val numerator = strength.groupValues[1].toDoubleOrNull() ?: return null
@@ -504,6 +571,7 @@ object FeverDoseTimelineEngine {
           medicationNameFa = c.medicationNameFa,
           dosageFormFa = c.dosageFormFa,
           volumeMlText = c.volumeMlText,
+          reportedLiquidLabel = recordedLiquidLabelFromCloud(c.reportedLiquidLabel),
           timestampMs = ts,
           givenAtLabelFa = c.givenAtLabelFa.ifBlank { formatHourMinute(ts) },
           noteFa = c.noteFa,

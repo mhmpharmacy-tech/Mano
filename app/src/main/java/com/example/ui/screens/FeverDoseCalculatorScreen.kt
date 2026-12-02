@@ -55,6 +55,8 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.parseActualDoseTimeMs
+import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
@@ -103,6 +105,8 @@ fun FeverDoseCalculatorScreen(
     mutableStateOf(childProfile?.weightKgText ?: "")
   }
   var doseNoteText by remember { mutableStateOf("") }
+  var actualDoseAmount by remember(selectedFormulation) { mutableStateOf("") }
+  var actualDoseTime by remember(selectedFormulation) { mutableStateOf("") }
 
   LaunchedEffect(prefillFormulationId) {
     val found = LiquidFormulationId.entries.firstOrNull { it.id == prefillFormulationId }
@@ -266,10 +270,14 @@ fun FeverDoseCalculatorScreen(
               modifier = Modifier.fillMaxWidth(),
             )
 
+            Text("حجم آموزشی به معنی مصرف انجام‌شده نیست. فقط مقدار واقعاً داده‌شده و زمان واقعی را ثبت کنید؛ غلظت این مسیر تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
+            OutlinedTextField(value = actualDoseAmount, onValueChange = { actualDoseAmount = it }, label = { Text("مقدار واقعی با واحد") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("dose_calc_actual_amount"))
+            OutlinedTextField(value = actualDoseTime, onValueChange = { actualDoseTime = it }, label = { Text("تاریخ و ساعت واقعی") }, placeholder = { Text("2026-12-02 08:30") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("dose_calc_actual_time"))
             Button(
+              enabled = isRecordedDoseAmountValid(actualDoseAmount) && parseActualDoseTimeMs(actualDoseTime) != null,
               onClick = {
-                val volText = LiquidDoseVisualizerEngine.formatMl(evaluation.recommendedMl)
-                val nowFa = FeverDoseTimelineEngine.formatHourMinute(System.currentTimeMillis())
+                val volText = actualDoseAmount.trim()
+                val nowFa = actualDoseTime.trim()
                 onLogDose(
                   selectedFormulation.id,
                   selectedFormulation.titleFa,
@@ -279,7 +287,9 @@ fun FeverDoseCalculatorScreen(
                   doseNoteText.trim().ifBlank { "ثبت از ابزار سرنگ آموزشی" },
                 ) {
                   doseNoteText = ""
-                  onFeedback("نوبت دارو ($volText) در خط زمانی ثبت شد.")
+                  actualDoseAmount = ""
+                  actualDoseTime = ""
+                  onFeedback("مقدار گزارش‌شده در خط زمانی ثبت شد؛ غلظت تأیید نشده است.")
                 }
               },
               modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("dose_calc_log_dose_btn"),

@@ -51,6 +51,7 @@ data class MedicationDoseLogCloud(
   val medicationNameFa: String = "",
   val dosageFormFa: String = "",
   val volumeMlText: String = "",
+  val reportedLiquidLabel: Map<String, Any>? = null,
   val givenAtLabelFa: String = "",
   val noteFa: String = "",
   val administeredAtMs: Long = 0L,
