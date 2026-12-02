@@ -1,5 +1,6 @@
 import {IranProductEvidenceDesk} from './IranProductEvidenceDesk.tsx';
 import {useState} from 'react';
+import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {AntibioticLabelDesk} from './AntibioticLabelDesk.tsx';
 import {G6pdReviewDesk} from './G6pdReviewDesk.tsx';
 import {CoughReviewDesk} from './CoughReviewDesk.tsx';
@@ -46,6 +47,7 @@ export function ClinicalRuleReviewDesk() {
     <NeonatalDropsReviewDesk />
     <SupplementCompareDesk />
     <AntibioticLabelDesk />
+    <CounselingReviewDesk />
     <IranProductEvidenceDesk />
   </section>;
 }
