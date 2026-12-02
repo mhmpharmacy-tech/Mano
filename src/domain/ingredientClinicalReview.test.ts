@@ -180,3 +180,16 @@ test('nutrient dose basis remains elemental iron or vitamin D with unverified la
   assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
  }
 });
+
+
+test('probiotic evidence does not authorize unverified product-specific indications',()=>{
+ for(const [key,warning] of [["family:farabiotic-ramnoflor-drops-5","نام گونه L. rhamnosus برای اثبات هویت LGG کافی نیست."],["family:farabiotic-ramnoflor-sachet-10","LGG گزارش‌شده باید با شناسه سویه و مقدار CFU تأیید شود؛ شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک به سایر سویه‌ها تعمیم داده نشود."],["family:farabiotic-atoflor-drops-5","ترکیب دو گونه به معنی اثربخشی هر سویه یا اثربخشی ترکیب مطالعه‌شده نیست."],["family:farabiotic-sabular-sachet-10","برای S. boulardii شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک وجود دارد؛ هویت و مقدار فرآورده ایرانی و خطر عفونت مخمری نیازمند ارزیابی‌اند."],["family:farabiotic-reuteflor-sachet-10","شواهد کولیک شیرخوار شیرمادرخوار مربوط به L. reuteri DSM 17938 است، نه همه سویه‌های L. reuteri."],["family:arta-baby-synbiotic-30","شواهد BB-12 در کولیک شیرخوار شیرمادرخوار به فرمول ترکیبی با FOS بدون تطبیق سویه و مقدار تعمیم داده نشود."],["family:zist-bbcare-15","تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود."],["family:zist-wellgut-d3-15","شناسه DSM 17938 و مقدار ویتامین D از برچسب تأیید شوند؛ دریافت تجمعی ویتامین D بررسی شود."],["family:zist-wellgut-one-15","تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود."],["family:zist-wellgut-eczema-30","نام تجاری مرتبط با اگزما اثبات اثربخشی درمان اگزما نیست؛ سویه و شواهد همان فرمول بررسی شوند."],["family:zist-wellgut-gum-gut-30","سن مجاز قرص جویدنی و توانایی جویدن بدون خطر خفگی بررسی شوند."],["family:zist-wellgut-multi-kids-30","مقدار ویتامین و مواد معدنی به تفکیک از CFU بررسی شود؛ دریافت تجمعی ریزمغذی‌ها و سن مناسب قرص جویدنی تأیید شوند."]]){
+  const p=data.items.find(p=>p.key===key);
+  if(!p)throw new Error(key);
+  const r=ingredientReviewFor(p);
+  if(!r)throw new Error(key);
+  assert.ok(r.warnings.includes(warning),key);
+  assert.ok(r.warnings.some(w=>w.includes('نوزاد نارس')),key);
+  assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
+ }
+});

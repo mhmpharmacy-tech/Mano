@@ -200,4 +200,17 @@ class IngredientClinicalReviewTest {
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
   }
  }
+ @Test fun probioticEvidenceRemainsReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:farabiotic-ramnoflor-drops-5" to "نام گونه L. rhamnosus برای اثبات هویت LGG کافی نیست.","family:farabiotic-ramnoflor-sachet-10" to "LGG گزارش‌شده باید با شناسه سویه و مقدار CFU تأیید شود؛ شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک به سایر سویه‌ها تعمیم داده نشود.","family:farabiotic-atoflor-drops-5" to "ترکیب دو گونه به معنی اثربخشی هر سویه یا اثربخشی ترکیب مطالعه‌شده نیست.","family:farabiotic-sabular-sachet-10" to "برای S. boulardii شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک وجود دارد؛ هویت و مقدار فرآورده ایرانی و خطر عفونت مخمری نیازمند ارزیابی‌اند.","family:farabiotic-reuteflor-sachet-10" to "شواهد کولیک شیرخوار شیرمادرخوار مربوط به L. reuteri DSM 17938 است، نه همه سویه‌های L. reuteri.","family:arta-baby-synbiotic-30" to "شواهد BB-12 در کولیک شیرخوار شیرمادرخوار به فرمول ترکیبی با FOS بدون تطبیق سویه و مقدار تعمیم داده نشود.","family:zist-bbcare-15" to "تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود.","family:zist-wellgut-d3-15" to "شناسه DSM 17938 و مقدار ویتامین D از برچسب تأیید شوند؛ دریافت تجمعی ویتامین D بررسی شود.","family:zist-wellgut-one-15" to "تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود.","family:zist-wellgut-eczema-30" to "نام تجاری مرتبط با اگزما اثبات اثربخشی درمان اگزما نیست؛ سویه و شواهد همان فرمول بررسی شوند.","family:zist-wellgut-gum-gut-30" to "سن مجاز قرص جویدنی و توانایی جویدن بدون خطر خفگی بررسی شوند.","family:zist-wellgut-multi-kids-30" to "مقدار ویتامین و مواد معدنی به تفکیک از CFU بررسی شود؛ دریافت تجمعی ریزمغذی‌ها و سن مناسب قرص جویدنی تأیید شوند.")
+  for((key,warning) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it).contains("نوزاد نارس")})
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
 }
