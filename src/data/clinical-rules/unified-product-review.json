@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.31"
+    "family": "2026-12-02.32"
   },
   "groups": {
     "medicine": "دارو",
@@ -14924,8 +14924,8 @@
         "https://farabiotic.com/fa_ir/ramnoflor/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/ramnoflor-drop-5-ml/",
+      "note": "نام رامنوفلور و قطره ۵ میلی‌لیتری روی بسته و بطری خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15128,8 +15128,8 @@
         "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/",
+      "note": "نام BB Care، قطره خوراکی و 15 mL روی جعبه خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15810,8 +15810,8 @@
         "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/",
+      "note": "نام Coral Citrate Liquid و 180 mL روی بطری خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -16014,8 +16014,8 @@
         "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/",
+      "note": "نام Kidicare Liquid، Meyer و 200 mL روی جعبه خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -16048,8 +16048,8 @@
         "https://www.davacenter.com/product/supplex-syrup-300ml/"
       ],
       "sourceStatus": "market_reference",
-      "photoReference": null,
-      "note": null,
+      "photoReference": "https://www.davacenter.com/product/supplex-syrup-300ml/",
+      "note": "نام Supplex، With Iron و 300 mL روی بسته خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
