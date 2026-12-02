@@ -87,6 +87,7 @@ import org.json.JSONObject
      if(detail==key) androidx.compose.runtime.key(key) {
       UnifiedEvidenceNative(p,states)
       HistoricalRecallPanel(key)
+      IngredientReferenceNative(p)
       CounselingReviewDeskNative(productName = p.getString("name"))
      }
      HorizontalDivider()
@@ -171,4 +172,24 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  val notice=notices?.let{a->(0 until a.length()).mapNotNull{a.optJSONObject(it)}.firstOrNull{it.optString("productKey")==productKey}}
  val sources=notice?.optJSONArray("sources")
  if(sources!=null)SelectionContainer{Column{for(i in 0 until sources.length())Text(sources.optString(i),style=MaterialTheme.typography.bodySmall)}}
+}
+
+@Composable private fun IngredientReferenceNative(p:JSONObject){
+ val context=LocalContext.current
+ val registry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val r=ingredientReviewFor(registry,p)?:return
+ var expanded by remember(p.optString("key")){mutableStateOf(false)}
+ TextButton(onClick={expanded=!expanded}){Text("مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی",fontWeight=FontWeight.Bold)}
+ if(expanded){
+  Text("مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.",style=MaterialTheme.typography.bodySmall)
+  Text(r.optString("className"));Text(r.optString("scope"))
+  for((key,title) in listOf("warnings" to "هشدارهای منتخب","interactions" to "تداخلات منتخب")){
+   Text(title,fontWeight=FontWeight.Bold)
+   val a=r.optJSONArray(key)
+   if(a!=null)for(i in 0 until a.length())Text("• "+a.optString(i),style=MaterialTheme.typography.bodySmall)
+  }
+  Text(r.optString("administration"))
+  Text("دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
+  SelectionContainer{Text("DailyMed — "+r.optString("sourceSection")+"\n"+r.optString("source"),style=MaterialTheme.typography.bodySmall)}
+ }
 }
