@@ -41,11 +41,11 @@ import com.example.ui.theme.manoCardSurface
 import org.json.JSONObject
 
 @Composable
-internal fun ApprovedPackagePhoto(category: String, productId: String, name: String) {
+internal fun ApprovedPackagePhoto(category: String, productId: String, name: String, family: Boolean = false) {
   val context = LocalContext.current
-  var opened by remember(category, productId) { mutableStateOf(false) }
-  var zoomed by remember(category, productId) { mutableStateOf(false) }
-  val photo = remember(context, category, productId) {
+  var opened by remember(category, productId, family) { mutableStateOf(false) }
+  var zoomed by remember(category, productId, family) { mutableStateOf(false) }
+  val photo = remember(context, category, productId, family) {
     if (!BuildConfig.CARE_REVIEW_BUILD) null else {
       fun readPhoto(registry: String, listName: String, folder: String, candidate: Boolean) = runCatching {
         val root = context.assets.open(registry).bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
@@ -60,7 +60,8 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
           BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 })?.asImageBitmap()?.let { bitmap -> bitmap to candidate }
         }
       }.getOrNull()
-      readPhoto("photo-approvals.json", "approved", "photos", false)
+      if (family) readPhoto("family-photo-candidates.json", "candidates", "family-candidate-photos", true)
+      else readPhoto("photo-approvals.json", "approved", "photos", false)
         ?: readPhoto("photo-candidates.json", "candidates", "candidate-photos", true)
     }
   }
@@ -87,9 +88,9 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
   }
   if (opened && photo != null) {
-    val full = remember(context, category, productId, photo.second) {
+    val full = remember(context, category, productId, family, photo.second) {
       runCatching {
-        val folder = if (photo.second) "candidate-photos" else "photos"
+        val folder = if (family) "family-candidate-photos" else if (photo.second) "candidate-photos" else "photos"
         context.assets.open("$folder/$category/$productId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
       }.getOrNull()
     }
