@@ -2507,6 +2507,453 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-1",
+      "active": "کلسیم + ویتامین D3 + ویتامین K2",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:eurhovital-calcikid-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-2",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:alltone-albone-150",
+        "family:vanda-bonizom-plus-150"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-3",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitane-calcisure-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-4",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:kharazmi-calcicare-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-5",
+      "active": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:arian-calcipower-300"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-6",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:apovital-calcium-saft-150"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-bone-7",
+      "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل کلسیم و استخوان",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
+        "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:coral-calcium-d-citrate-180"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-1",
+      "active": "مولتی‌ویتامین",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:pediabest-multivitamin-drops-30",
+        "family:apovital-multivitamin-tropfen-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-2",
+      "active": "مولتی‌ویتامین + روی",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:alhavi-zitokid-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-3",
+      "active": "روی + مولتی‌ویتامین",
+      "forms": [
+        "شربت"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:pediabest-zinc-plus-multi-150"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-4",
+      "active": "مولتی‌ویتامین + آهن + روی",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:vitane-multi-iron-zinc-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-5",
+      "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:magnum-immumax-200",
+        "family:vitalogic-immune-wellchild-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-6",
+      "active": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:meyer-kidicare-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multi-7",
+      "active": "مولتی‌ویتامین و مواد معدنی؛ جدول کامل نیازمند تطبیق",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+      ],
+      "interactions": [
+        "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:supplex-multivitamin-mineral-300"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-omega-1",
+      "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل امگا ۳",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود.",
+        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:apovital-omega3-150",
+        "family:bioformula-megakid-200",
+        "family:eurhovital-omega3-max-200"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-omega-2",
+      "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "forms": [
+        "کپسول خوراکی"
+      ],
+      "className": "مکمل امگا ۳",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود.",
+        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:dana-omega3-plus-kids-100"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-omega-3",
+      "active": "امگا ۳ لیپوزومال؛ EPA و DHA",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مکمل امگا ۳",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "warnings": [
+        "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود.",
+        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است."
+      ],
+      "interactions": [
+        "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود."
+      ],
+      "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:nova-liposomag-omega3-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
