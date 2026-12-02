@@ -29,6 +29,15 @@ def stage(folder):
     legacy = json.loads((DEST / "photo-candidates.json").read_text())["candidates"]
     approved = json.loads((DEST / "photo-approvals.json").read_text())["approved"]
     hashes = {r["sha256"] for r in legacy + approved}
+    screen = json.loads((DEST / "family-photo-visual-screen.json").read_text())
+    if screen["schemaVersion"] != 1 or screen["mode"] != "source_visual_screen_only":
+        raise ValueError("visual screening manifest invalid")
+    screened = {}
+    for entry in screen["entries"]:
+        pid = entry["id"]
+        if pid in screened or pid not in products or entry["status"] != "single_product_packshot_candidate" or (products[pid].get("photoReference") or {}).get("image") != entry["image"]:
+            raise ValueError("visual screening identity mismatch")
+        screened[pid] = entry["image"]
     records = []
     staged = []
     rejected = []
@@ -37,6 +46,9 @@ def stage(folder):
             rejected.append(dict(id=row["id"], reason=row["status"]))
             continue
         pid = row["id"]
+        if screened.get(pid) != row["image"]:
+            rejected.append(dict(id=pid, reason="visual_screen_required"))
+            continue
         p = products[pid]
         category = p["category"]
         if not all(re.fullmatch(r"[a-z0-9][a-z0-9_-]*", s) for s in (pid, category)):
