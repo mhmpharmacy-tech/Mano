@@ -34,3 +34,5 @@ test('respiratory market group is separate and remains review only',()=>{const p
 test('ophthalmic and otic source groups are distinct',()=>{for(const [group,count] of [['ophthalmic',14],['otic',5]] as const){const rows=filterFamilyMarket('','medicine','all',group);assert.equal(rows.length,count);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));}});
 
 test('dermatologic group is review-only and separate from cosmetic products',()=>{const rows=filterFamilyMarket('','medicine','all','dermatologic');assert.equal(rows.length,36);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));assert.equal(filterFamilyMarket('','skin_care','all','dermatologic').length,0);});
+
+test('antiparasitic and antiviral groups are separate and review-only',()=>{for(const [group,count] of [['antiparasitic',7],['antiviral',10]] as const){const rows=filterFamilyMarket('','medicine','all',group);assert.equal(rows.length,count);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));}});
