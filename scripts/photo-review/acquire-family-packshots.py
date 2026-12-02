@@ -24,12 +24,19 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def is_placeholder_url(url):
+    path = urlparse(url).path.lower()
+    return bool(re.search(r"(?:^|/)(?:molecule|placeholder|no[-_]?image|default[-_]?image|banner|logo)(?:[._/-]|$)", path))
+
+
 def download(product, out):
     reference = product["photoReference"]
     row = dict(id=product["id"], page=reference["page"], image=reference["image"],
                status="not_acquired", clinicalApproval=None, photoApproval=None,
                reusePermission="not_verified")
     try:
+        if is_placeholder_url(reference["image"]):
+            raise ValueError("generic or promotional image URL")
         url = urlparse(reference["image"])
         if url.scheme != "https" or url.hostname not in ALLOWED or url.username or url.password or url.port not in (None, 443):
             raise ValueError("unapproved source")
@@ -89,7 +96,7 @@ def build_photo_queue(registry, screened):
         queue.append(dict(group=list(key), members=[p["id"] for p in members],
                           candidates=[p["id"] for p in references],
                           status="reference_available" if references else "missing_reference"))
-    return queue
+    return sorted(queue, key=lambda g: (g["status"] != "missing_reference", g["group"][0] != "medicine", -len(g["members"]), g["members"][0]))
 
 
 def acquire_group(products, out, downloader=download):
@@ -196,6 +203,7 @@ def acquire(out):
     coverage = build_coverage(registry, report)
     (out / "coverage.json").write_text(json.dumps(coverage, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Photo coverage:", json.dumps(coverage["counts"], ensure_ascii=False))
+    print("Photo groups:", len(queue), "; lacking reference:", sum(g["status"] == "missing_reference" for g in queue))
     print("Coverage includes all family records; downloaded candidates are NOT approved product images.")
 
 
