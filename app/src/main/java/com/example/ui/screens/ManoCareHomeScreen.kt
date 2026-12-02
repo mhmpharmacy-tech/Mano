@@ -498,7 +498,7 @@ fun ManoCareHomeScreen(
                   color = colors.ink,
                 )
                 Text(
-                  text = "مرزهای اورژانسی و تصمیم ایمن در خانه",
+                  text = "راهنمای تصمیم ایمن در خانه",
                   style = MaterialTheme.typography.labelMedium,
                   color = colors.muted,
                 )
@@ -521,8 +521,8 @@ fun ManoCareHomeScreen(
               onClick = { showEmergencyDialog = true },
               colors =
                 ButtonDefaults.buttonColors(
-                  containerColor = colors.coral.accent,
-                  contentColor = Color.White,
+                  containerColor = colors.coral.container,
+                  contentColor = colors.ink,
                 ),
               shape = RoundedCornerShape(14.dp),
               modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("emergency_crisis_btn"),
@@ -533,7 +533,7 @@ fun ManoCareHomeScreen(
                 modifier = Modifier.size(18.dp),
               )
               Spacer(Modifier.width(6.dp))
-              Text("حالت بحران آفلاین و تماس فوری ۱۱۵", fontWeight = FontWeight.ExtraBold)
+              Text("راهنمای علائم خطر و تماس ۱۱۵", fontWeight = FontWeight.Bold)
             }
           }
         }

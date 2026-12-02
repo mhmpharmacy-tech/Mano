@@ -94,7 +94,7 @@ export const FEATURES: FeatureCatalog = {
     availability: 'local',
   },
   nutrition: {
-    labelFa: 'تغذیه کودک',
+    labelFa: 'تغذیه و غذای کمکی',
     descriptionFa: 'مرور نکات تغذیه؛ ساخت برنامه آنلاین فعال نیست',
     route: { name: 'nutrition' },
     iconKey: 'Utensils',
