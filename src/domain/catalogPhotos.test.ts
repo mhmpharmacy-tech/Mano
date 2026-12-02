@@ -88,7 +88,20 @@ test('family review photos match exact source product identities and never overl
   assert.equal(registry.schemaVersion,1);
   assert.equal(registry.status,'visual_review_only');
   assert.ok(Array.isArray(registry.candidates));
-  const ids = new Set<string>(catalog.products.filter((p:{photoReference:unknown})=>p.photoReference!==null).map((p:{category:string;id:string})=>p.category+'/'+p.id));
+  const screen = JSON.parse(readFileSync(join(dir,'family-photo-visual-screen.json'),'utf8'));
+  assert.equal(screen.schemaVersion,1);
+  assert.equal(screen.mode,'source_visual_screen_only');
+  const sourceProducts = new Map<string,{category:string;id:string;photoReference:{image:string}|null}>(catalog.products.map((p:{category:string;id:string;photoReference:{image:string}|null})=>[p.id,p]));
+  const ids = new Set<string>();
+  for (const entry of screen.entries) {
+    const product=sourceProducts.get(entry.id);
+    assert.ok(product && product.photoReference);
+    assert.equal(entry.status,'single_product_packshot_candidate');
+    assert.equal(entry.image,product.photoReference.image);
+    const key=product.category+'/'+product.id;
+    assert.ok(!ids.has(key));
+    ids.add(key);
+  }
   const hashes = new Set<string>([...legacy.candidates,...approvals.approved].map((p:{sha256:string})=>p.sha256));
   const paths = new Set<string>();
   for (const entry of registry.candidates) {
