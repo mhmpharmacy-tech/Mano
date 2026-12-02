@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.20",
+  "revision": "2026-12-02.21",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -7608,6 +7608,190 @@
         "pack": "60 میلی‌لیتر",
         "manufacturer": "Mcneil & Argus Pharmaceuticals Ltd.",
         "authorizationHolder": "ماه داروی حکیم"
+      }
+    },
+    {
+      "id": "magnum-immumax-200",
+      "category": "supplement",
+      "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+      "brand": "مگنوم ویتامینز",
+      "source": "https://www.ramin24.com/products/87599",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": "داروسازی افق دارو",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "vitalogic-immune-wellchild-200",
+      "category": "supplement",
+      "name": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
+      "brand": "ویتالوجیک",
+      "source": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86-%D9%88%D9%84-%DA%86%D8%A7%DB%8C%D9%84%D8%AF-%D9%88%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%D8%AC%DB%8C%DA%A9-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "vitabiotics-wellkid-liposomal-iron-200",
+      "category": "supplement",
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "brand": "ویتابیوتیکس",
+      "source": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%D9%84-%DA%A9%DB%8C%D8%AF-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "majan-wheat-135",
+      "category": "food",
+      "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+      "brand": "ماجان کاله",
+      "source": "https://www.daromaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "غذای کمکی گندم؛ ترکیب کامل نیازمند برچسب",
+        "form": "فرنی",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "majan-almond-135",
+      "category": "food",
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "brand": "ماجان کاله",
+      "source": "https://daroomaroo.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "شیر + بادام + برنج؛ آلرژن‌های شیر و بادام نیازمند تطبیق برچسب",
+        "form": "حریره",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "majan-kid-350",
+      "category": "food",
+      "name": "پودر شیر ماجان کید ۳۵۰ گرم — شیر کودکان در حال رشد، نه شیرخشک نوزاد",
+      "brand": "ماجان کید",
+      "source": "https://ebneyamin.ir/Store/%D9%BE%D9%88%D8%AF%D8%B1-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%DB%8C%D8%AF-350-%DA%AF%D8%B1%D9%85/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "پودر شیر، ریزمغذی‌ها و پروبیوتیک‌های گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "350 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "behestan-prospan-cherry-100",
+      "category": "cough",
+      "name": "شربت پروسپان بهستان بهداشت طعم گیلاس ۱۰۰ میلی‌لیتر",
+      "brand": "بهستان بهداشت",
+      "source": "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "behestan-prospan-menthol-100",
+      "category": "cough",
+      "name": "محلول پروسپان منتول بهستان بهداشت ۱۰۰ میلی‌لیتر",
+      "brand": "بهستان بهداشت",
+      "source": "https://ebneyamin.ir/Store/behestan-behdasht-prospan-liquid-100-ml/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه؛ طعم منتول",
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
       }
     }
   ]
