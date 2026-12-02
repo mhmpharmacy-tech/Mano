@@ -22,6 +22,8 @@ import org.json.JSONObject
  var photo by remember{mutableStateOf("all")}
  var statusMenu by remember{mutableStateOf(false)}
  var photoMenu by remember{mutableStateOf(false)}
+ var gap by remember{mutableStateOf("all")}
+ var gapMenu by remember{mutableStateOf(false)}
  var page by remember{mutableStateOf(0)}
  var detail by remember{mutableStateOf("")}
  var chosen by remember{mutableStateOf(emptyList<String>())}
@@ -31,6 +33,21 @@ import org.json.JSONObject
  fun norm(s:String)=java.text.Normalizer.normalize(s,java.text.Normalizer.Form.NFKC).replace('ي','ی').replace('ى','ی').replace('ك','ک').map{ch->when(ch){in '۰'..'۹'->('0'.code+ch.code-'۰'.code).toChar();in '٠'..'٩'->('0'.code+ch.code-'٠'.code).toChar();'\u200c','\u200d','ـ'->' ';else->ch}}.joinToString("").lowercase(java.util.Locale.ROOT).replace(Regex("\\s+")," ").trim()
  val terms=norm(query).split(' ').filter{it.isNotBlank()}
  val photoStates=linkedMapOf("all" to "همه", "linked" to "مرجع ثبت‌شده", "missing" to "بدون مرجع ثبت‌شده")
+ val gapStates=linkedMapOf("all" to "همه","missing_source" to "بدون مرجع محصول","missing_photo" to "بدون مرجع عکس","missing_pack" to "مقدار بسته نامشخص","missing_manufacturer" to "تولیدکننده صریحاً ثبت نشده","medicine_identity" to "مشخصات دارویی ناقص","duplicate" to "نام یا شناسه مشابه")
+ fun present(v:Any?)=v is String && v.isNotBlank()
+ fun matchesGap(p:JSONObject):Boolean{
+  val identity=p.optJSONObject("reportedIdentity")
+  return when(gap){
+   "all"->true
+   "missing_source"->p.optJSONArray("sources")?.length()==0
+   "missing_photo"->!present(p.opt("photoReference"))
+   "missing_pack"->!present(identity?.opt("pack"))&&!present(p.opt("pack"))
+   "missing_manufacturer"->!present(identity?.opt("manufacturer"))
+   "medicine_identity"->p.optString("group")=="medicine"&&listOf("active","strength","form").any{!present(identity?.opt(it))}
+   "duplicate"->(p.optJSONArray("duplicateCandidates")?.length()?:0)>0
+   else->false
+  }
+ }
  val rows=items.filter{p->
   val identity=p.optJSONObject("reportedIdentity")
   val fields=buildList<String>{
@@ -40,7 +57,7 @@ import org.json.JSONObject
   }
   val haystack=norm(fields.joinToString(" "))
   val linked=!p.isNull("photoReference")
-  (group=="all"||p.optString("group")==group)&&(status=="all"||p.optString("sourceStatus")==status)&&(photo=="all"||(photo=="linked"&&linked)||(photo=="missing"&&!linked))&&terms.all{haystack.contains(it)}
+  (group=="all"||p.optString("group")==group)&&(status=="all"||p.optString("sourceStatus")==status)&&(photo=="all"||(photo=="linked"&&linked)||(photo=="missing"&&!linked))&&matchesGap(p)&&terms.all{haystack.contains(it)}
  }
  SectionCard(modifier=Modifier.testTag("unified_product_review")){
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز",fontWeight=FontWeight.Bold)}
@@ -52,7 +69,10 @@ import org.json.JSONObject
     Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;chosen=emptyList();detail="";menu=false})}}}
     Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;chosen=emptyList();detail="";statusMenu=false})}}}
     Box{OutlinedButton(onClick={photoMenu=true}){Text("مرجع عکس: "+(photoStates[photo]?:"همه"))};DropdownMenu(expanded=photoMenu,onDismissRequest={photoMenu=false}){photoStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={photo=key;page=0;chosen=emptyList();detail="";photoMenu=false})}}}
+    Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;chosen=emptyList();detail="";gapMenu=false})}}}
+    Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست.",style=MaterialTheme.typography.bodySmall)
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
+    if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
     if (chosen.size == 2) {
      val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
@@ -120,6 +140,10 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  Text("وضعیت شواهد: "+(states[p.optString("sourceStatus")]?:missing))
  Text("IRC / GTIN، سن، دوز و برچسب: "+missing)
  Text(if(p.isNull("photoReference"))"مرجع عکس ثبت نشده در این رجیستر" else "مرجع عکس؛ فایل و مجوز انتشار تأیید نشده")
+ val photoRef=p.opt("photoReference") as? String
+ if(!photoRef.isNullOrBlank())SelectionContainer{Text("مرجع اولیه عکس (تأیید نشده): "+photoRef,style=MaterialTheme.typography.bodySmall)}
+ val duplicates=p.optJSONArray("duplicateCandidates")
+ if(duplicates!=null&&duplicates.length()>0)Text("نام/شناسه مشابه؛ ادغام نشده: "+(0 until duplicates.length()).joinToString("، "){duplicates.optString(it)},style=MaterialTheme.typography.bodySmall)
  if(!p.isNull("note"))Text(p.optString("note"),style=MaterialTheme.typography.bodySmall)
  val sources=p.optJSONArray("sources")
  if(sources!=null)SelectionContainer{Column{for(i in 0 until sources.length())Text(sources.optString(i),style=MaterialTheme.typography.bodySmall)}}
