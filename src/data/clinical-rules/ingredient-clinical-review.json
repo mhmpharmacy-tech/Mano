@@ -1570,6 +1570,258 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "hydrocortisone-skin",
+      "active": "هیدروکورتیزون استات",
+      "forms": [
+        "کرم موضعی",
+        "پماد موضعی"
+      ],
+      "className": "کورتیکواستروئید موضعی",
+      "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
+      "warnings": [
+        "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
+        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://www.nhs.uk/conditions/topical-steroids/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15",
+        "family:hydrocortisone-jaber-oint-15",
+        "family:hydrocortisone-irandarou-oint-15",
+        "family:hydrocortisone-kharazmi-oint-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "betamethasone-valerate-skin",
+      "active": "بتامتازون والرات",
+      "forms": [
+        "کرم موضعی",
+        "پماد موضعی"
+      ],
+      "className": "کورتیکواستروئید موضعی",
+      "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
+      "warnings": [
+        "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
+        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://www.nhs.uk/conditions/topical-steroids/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betazone-caspian-oint-15",
+        "family:betamethasone-behsa-oint-15",
+        "family:betamethasone-behsa-cream-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "mometasone-skin",
+      "active": "مومتازون فوروآت",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "className": "کورتیکواستروئید موضعی",
+      "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
+      "warnings": [
+        "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
+        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://www.nhs.uk/conditions/topical-steroids/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:mometasone-irandarou-cream-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "desonide-skin",
+      "active": "دزوناید",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "className": "کورتیکواستروئید موضعی",
+      "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
+      "warnings": [
+        "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
+        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://www.nhs.uk/conditions/topical-steroids/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:janonide-desonide-oint-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "triamcinolone-skin",
+      "active": "تریامسینولون استوناید",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "className": "کورتیکواستروئید موضعی",
+      "scope": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز.",
+      "warnings": [
+        "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
+        "عفونت درمان نشده و مصرف طولانی بررسی شود."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://www.nhs.uk/conditions/topical-steroids/",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "clotrimazole-skin",
+      "active": "کلوتریمازول",
+      "forms": [
+        "کرم موضعی",
+        "محلول موضعی"
+      ],
+      "className": "ضدقارچ آزولی موضعی",
+      "scope": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است.",
+      "warnings": [
+        "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clotrimazole",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:clotrimazole-tehranchemie-cream-15",
+        "family:clotrimazole-parsdaru-cream-15",
+        "family:clotrimazole-pakdaru-sol-20"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ketoconazole-skin",
+      "active": "کتوکونازول",
+      "forms": [
+        "کرم موضعی",
+        "شامپو موضعی",
+        "لوسیون موضعی"
+      ],
+      "className": "ضدقارچ آزولی موضعی",
+      "scope": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است.",
+      "warnings": [
+        "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ketoconazole",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:ketoconazole-daroupakhsh-cream-30",
+        "family:ketoconazole-behvazan-shampoo-100",
+        "family:ketoconazole-daroupakhsh-lotion-20"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "mupirocin-skin",
+      "active": "موپیروسین",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "className": "آنتی بیوتیک موضعی",
+      "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد.",
+      "warnings": [
+        "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=mupirocin",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:afirocin-oint-15",
+        "family:mupirocin-daroupakhsh-oint-15",
+        "family:mupirocin-najo-oint-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "fusidic-acid-skin",
+      "active": "فوزیدیک اسید",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "className": "آنتی بیوتیک موضعی",
+      "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد.",
+      "warnings": [
+        "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است."
+      ],
+      "interactions": [
+        "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
+      ],
+      "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=fusidic-acid",
+      "sourceSection": "Candidate reference; verification pending",
+      "dose": null,
+      "productKeys": [
+        "family:fusidin-behestan-cream-15",
+        "family:fusicid-tehranchemie-cream-15",
+        "family:fusirem-irandarou-cream-15"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
