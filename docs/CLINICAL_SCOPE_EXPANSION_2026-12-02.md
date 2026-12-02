@@ -1,0 +1,32 @@
+# MANO Kid — expanded clinical and pharmacy scope, 2026-12-02
+
+## Source and scope
+Owner's handwritten clinical-documentation note, received 2026-12-02. This is a work register, not a clinically approved treatment protocol. All items start NEEDS_CLINICAL_REVIEW. Preserve the existing MANO visual identity, age-aware family workflow, pharmacist-first approach and source validation. No personal details or image of the note are committed.
+
+| ID | Priority | Work package | Required deliverable / acceptance gate |
+|---|---|---|---|
+| CL-01 | P0 | G6PD / فاویسم | Evidence-graded ingredient-specific risk and uncertainty, local product reconciliation, distinguish confirmed deficiency from unknown status. No unreviewed universal safe list. |
+| CL-02 | P0 | Infant formula / شیرخشک | Local exact product, type and composition, age label, instructions for preparation, storage, hygiene and special formulas; distinguish manufacturer instructions from public-health guidance. No age-only clinical recommendation. |
+| CL-03 | P1 | Multivitamins / مولتی | Ingredient and strength per serving, age-specific label, overlap with other supplements, actual Iranian SKU/IRC and manufacturer. |
+| CL-04 | P0 | Pediatric medicines and antibiotics / داروها و توصیه‌های مهم آنتی‌بیوتیک | Product-specific reconstitution, dose/formulation instructions, duration as prescribed, storage before and after reconstitution, discard date, measuring device, missed dose and counseling. No universal storage/duration rule. |
+| CL-05 | P0 | Cough syrups / شربت‌های سرفه | Distinguish herbal and chemical products, individual active ingredients, age/label, indications, interactions, duplication, red flags and evidence quality; distinguish products with uncertain ingredients. |
+| CL-06 | P1 | Product topic preceding diapers, handwritten reading uncertain | May read شیرگیر; confirm exact meaning with owner before implementation. Do not silently substitute another product category. |
+| CL-07 | P1 | Diapers / پوشک | Product and material guidance, hygiene, prevention of irritant rash and when to seek care. |
+| CL-08 | P0 | Neonatal drops / قطره‌های نوزاد | Explicit ingredient, strength, age restrictions, product-specific administration, warnings, packaging and measuring device. |
+| CL-09 | P0 | Pediatric syrups / شربت کودک | Exact product strength, composition, units, measuring device, route, age restrictions and counseling; no brand inference. |
+| CL-10 | P0 | mL-to-drops / هر سی‌سی چند قطره است | Product-specific validated drops/mL or measured volume per drop and device, provenance and confidence; unknown conversion remains unknown. No assumed universal factor. |
+| CL-11 | P1 | Pediatric shampoos / انواع شامپوهای کودکان | Product type, ingredients, relevant allergies/irritation, age/label, use and warnings, separate cosmetic claims from medical claims. |
+| CL-12 | P0 | Per-drug counseling / توصیه‌های هنگام مصرف هر دارو | Structured counseling record for each exact formulation: administration, measuring, storage, missed dose, adverse reactions, interactions, referral and follow-up. No clinical content goes live before sign-off. |
+| CL-13 | P0 | Antipyretics and active safety program | Continue the existing PR 66 fever safety work, not a new confirmed transcription of the ambiguous handwritten word. |
+
+## Product names awaiting verification
+Handwritten final line appears to list «کیدو مولتی» (tentative reading) and two other product names that cannot be read reliably. Do not invent brand spelling, product composition, SKU, or clinical guidance. Verify exact packages, brand names, Iranian manufacturer and IRC before creating individual product records.
+
+## Common data contract
+For each exact item: generic/brand, manufacturer, formulation, strength and units, age/indication, administration and measuring, storage/unopened/opened/reconstituted, precautions, contraindications, interactions, counseling, relevant sources and date/edition/page, Iranian label reference, evidence uncertainty, content revision/hash, reviewer identities/roles/dates, review due date, status. A source citation alone is not a sign-off. Distinguish medicines, foods, supplements, devices and cosmetics. No automatic activation or patient information in the review register.
+
+## Execution order (proposed)
+P0: stabilize existing PR and tests, then G6PD, formula preparation, antibiotic/syrup/infant-drop counseling and exact measuring device. P1: multivitamins, diaper and shampoo product guidance. Complete brand transcription and product reconciliation separately. Build parent-facing guidance only from reviewed records; keep pharmacotherapy-specific rules behind independent clinical review.
+
+## Current engineering blockers
+Previous head 71fe8b9 web static check failed TS6133 (unused React import in ClinicalRuleReviewDesk.tsx); fix removes only unused default import. Android recovery run 46828516081 passed build/unit test stages but failed my-child emulator screen check. Diagnostic artifact 15579311580 UI hierarchy shows system dialog "Pixel Launcher isn't responding", not a verified MANO application defect. Require a successful fresh run; preserve smoke test and do not certify Android on that evidence. No production deploy, rule activation, infrastructure or database changes.

@@ -34,3 +34,6 @@ Shared registry: `src/data/clinical-rules/fever-rule-review.json`. Eight candida
 
 ## 2026-12-02 — clinical pharmacist review desk
 Read-only dossier preparation is available in the existing verified pharmacist workspace in the online web and native portal. Each rule exposes its version, required inputs, candidate references and outstanding evidence/reviewer gates, and produces a copyable unsigned worksheet. The worksheet is not a persistent review, signature, case reply, source verification, or approval; no patient data is requested or included. Only the existing role-gated UI is reused; the bundled public draft manifest is not confidential. No approval endpoint, writes, or activation path is implemented. Private independent review builds have not been wired to this desk. A server-authorized, audited item-level approval workflow remains a separate release requirement.
+
+## 2026-12-02 — expanded owner clinical scope
+See [expanded clinical work register](CLINICAL_SCOPE_EXPANSION_2026-12-02.md). The new work packages are unreviewed and do not add executable clinical rules or approve existing content.

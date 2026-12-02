@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {clinicalReviewWorksheet, buildClinicalReviewWorksheetText} from '../domain/clinicalRuleReview.ts';
 
 export function ClinicalRuleReviewDesk() {
