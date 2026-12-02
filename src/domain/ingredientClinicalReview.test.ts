@@ -120,3 +120,15 @@ test('antiparasitic and local therapy evidence stays indication and route specif
   assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
  }
 });
+
+
+test('cough and cold safety evidence remains review only',()=>{
+ for(const [key,warning] of [["family:guaiaphax-kharazmi-60","هشدار برچسب منتخب گایافنزین 100 mg/5 mL آمریکا: سرفه بیش از هفت روز، عود سرفه یا همراهی با تب، بثورات یا سردرد پایدار نیازمند ارزیابی است. مصرف تکراری گایافنزین از شربت‌های ترکیبی بررسی شود؛ برچسب ایرانی مستقل است."],["family:bromhexine-kharazmi-60","Medsafe نیوزیلند مصرف داروهای خوراکی سرفه و سرماخوردگی از جمله برم‌هگزین را به سن شش سال به بالا محدود می‌کند. EMA خطر کم اما مهم واکنش حساسیتی شدید و واکنش پوستی شدید را گزارش کرده است؛ بثورات پیشرونده نیازمند قطع و ارزیابی فوری است."],["family:behestan-prospan-cherry-100","EMA مصرف عشقه زیر دو سال را به علت خطر تشدید علائم تنفسی منع می‌کند. نوع عصاره، نسبت استخراج و مقدار ماده خشک فرآورده ایرانی باید بررسی شوند؛ دوز یک عصاره به عصاره دیگر منتقل نشود."],["family:dextromethorphan-exir-60","هم‌پوشانی دکسترومتورفان با Stadin DC و Stadex و دیگر فرآورده‌های ترکیبی باید پیش از هر توصیه بررسی شود؛ این شناسایی از هویت گزارش‌شده بازار است، نه برچسب تأییدشده."],["family:cofex-toliddaru-60","قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: guaifenesin + chlorpheniramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."],["family:stadin-g-raha-200","قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."],["family:stadin-dc-raha-200","قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + chlorpheniramine + dextromethorphan + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."],["family:stadin-d-raha-200","قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + diphenhydramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."],["family:stadex-raha-200","قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: dextromethorphan + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."]]){
+  const p=data.items.find(p=>p.key===key);
+  if(!p)throw new Error(key);
+  const r=ingredientReviewFor(p);
+  if(!r)throw new Error(key);
+  assert.ok(r.warnings.includes(warning),key);
+  assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
+ }
+});

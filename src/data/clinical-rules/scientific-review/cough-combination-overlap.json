@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only_reported_ingredients",
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+  "limitations": "Reported market identity only, not verified composition or interaction engine. Absence of a listed overlap never establishes safe coadministration.",
+  "profiles": [
+    {
+      "id": "guaifenesin-chlorpheniramine-phenylephrine",
+      "reportedActive": "گایافنزین + کلرفنیرآمین + فنیل افرین",
+      "form": "شربت خوراکی",
+      "productKeys": [
+        "family:cofex-toliddaru-60"
+      ],
+      "components": [
+        "guaifenesin",
+        "chlorpheniramine",
+        "phenylephrine"
+      ]
+    },
+    {
+      "id": "acetaminophen-guaifenesin-phenylephrine",
+      "reportedActive": "استامینوفن + گایافنزین + فنیل افرین",
+      "form": "شربت خوراکی",
+      "productKeys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ],
+      "components": [
+        "acetaminophen",
+        "guaifenesin",
+        "phenylephrine"
+      ]
+    },
+    {
+      "id": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+      "reportedActive": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+      "form": "شربت خوراکی",
+      "productKeys": [
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:fourcold-tidi-120"
+      ],
+      "components": [
+        "acetaminophen",
+        "chlorpheniramine",
+        "dextromethorphan",
+        "phenylephrine"
+      ]
+    },
+    {
+      "id": "acetaminophen-diphenhydramine-phenylephrine",
+      "reportedActive": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+      "form": "شربت خوراکی",
+      "productKeys": [
+        "family:stadin-d-raha-200"
+      ],
+      "components": [
+        "acetaminophen",
+        "diphenhydramine",
+        "phenylephrine"
+      ]
+    },
+    {
+      "id": "dextromethorphan-guaifenesin-phenylephrine",
+      "reportedActive": "دکسترومتورفان + گایافنزین + فنیل افرین",
+      "form": "شربت خوراکی",
+      "productKeys": [
+        "family:stadex-raha-200"
+      ],
+      "components": [
+        "dextromethorphan",
+        "guaifenesin",
+        "phenylephrine"
+      ]
+    }
+  ]
+}

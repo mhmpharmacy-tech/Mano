@@ -874,7 +874,8 @@
       "warnings": [
         "سرفه مزمن یا همراه خلط زیاد نیازمند ارزیابی است.",
         "مصرف بیش از حد نیازمند ارزیابی فوری است.",
-        "طبق FDA، برچسب‌های داوطلبانه داروهای OTC سرفه و سرماخوردگی آمریکا مصرف زیر ۴ سال را منع می‌کنند؛ این محدودیت عمومی جایگزین بررسی برچسب اختصاصی ایران نیست."
+        "طبق FDA، برچسب‌های داوطلبانه داروهای OTC سرفه و سرماخوردگی آمریکا مصرف زیر ۴ سال را منع می‌کنند؛ این محدودیت عمومی جایگزین بررسی برچسب اختصاصی ایران نیست.",
+        "هم‌پوشانی دکسترومتورفان با Stadin DC و Stadex و دیگر فرآورده‌های ترکیبی باید پیش از هر توصیه بررسی شود؛ این شناسایی از هویت گزارش‌شده بازار است، نه برچسب تأییدشده."
       ],
       "interactions": [
         "همزمان با MAOI یا تا ۱۴ روز پس از قطع آن مصرف نشود."
@@ -904,14 +905,15 @@
       "scope": "کمک به رقیق شدن ترشحات؛ سن مجاز بسته ایرانی تایید نشده.",
       "warnings": [
         "سرفه مزمن یا خلط فراوان نیازمند ارزیابی است.",
-        "سرفه بیش از هفت روز یا همراه تب نیازمند ارزیابی است."
+        "سرفه بیش از هفت روز یا همراه تب نیازمند ارزیابی است.",
+        "هشدار برچسب منتخب گایافنزین 100 mg/5 mL آمریکا: سرفه بیش از هفت روز، عود سرفه یا همراهی با تب، بثورات یا سردرد پایدار نیازمند ارزیابی است. مصرف تکراری گایافنزین از شربت‌های ترکیبی بررسی شود؛ برچسب ایرانی مستقل است."
       ],
       "interactions": [
         "تداخل اختصاصی در برچسب منتخب فهرست نشده؛ نبود تداخل اثبات نشده است."
       ],
       "administration": "غلظت و ابزار مدرج بررسی شود؛ از مصرف تکراری ترکیبات جلوگیری شود.",
-      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b79b476-1c99-3e65-e063-6294a90a4f0c",
-      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=034d39c0-9aad-4dff-a158-a041b9f0504f",
+      "sourceSection": "Drug Facts: Warnings; single-ingredient foreign oral solution",
       "dose": null,
       "productKeys": [
         "family:guaiaphax-kharazmi-60",
@@ -933,14 +935,15 @@
       "scope": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست.",
       "warnings": [
         "محدودیت سنی مرجع بررسی شود.",
-        "در صورت حساسیت یا علائم شدید پوستی مصرف قطع و ارزیابی شود."
+        "در صورت حساسیت یا علائم شدید پوستی مصرف قطع و ارزیابی شود.",
+        "Medsafe نیوزیلند مصرف داروهای خوراکی سرفه و سرماخوردگی از جمله برم‌هگزین را به سن شش سال به بالا محدود می‌کند. EMA خطر کم اما مهم واکنش حساسیتی شدید و واکنش پوستی شدید را گزارش کرده است؛ بثورات پیشرونده نیازمند قطع و ارزیابی فوری است."
       ],
       "interactions": [
         "تداخلات نیازمند بررسی مستقل هستند."
       ],
       "administration": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود.",
-      "source": "https://www.medsafe.govt.nz/profs/datasheet/b/BisolvonTabSol.pdf",
-      "sourceSection": "Sections 4.1–4.2; formulation boundary",
+      "source": "https://www.medsafe.govt.nz/profs/PUArticles/June2016/CoughAndColdMedicinesInChildrenInappropriate.htm",
+      "sourceSection": "2016 safety reminder; EMA supplementary safety reference in batch 07",
       "dose": null,
       "productKeys": [
         "family:bromhexine-kharazmi-60",
@@ -964,14 +967,15 @@
       "warnings": [
         "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
         "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
-        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است."
+        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است.",
+        "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: guaifenesin + chlorpheniramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07",
       "dose": null,
       "productKeys": [
         "family:cofex-toliddaru-60"
@@ -991,14 +995,15 @@
       "warnings": [
         "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
         "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
-        "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود."
+        "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود.",
+        "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07",
       "dose": null,
       "productKeys": [
         "family:stadin-g-raha-200",
@@ -1020,14 +1025,15 @@
         "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
         "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
         "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود.",
-        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است."
+        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است.",
+        "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + chlorpheniramine + dextromethorphan + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07",
       "dose": null,
       "productKeys": [
         "family:stadin-dc-raha-200",
@@ -1050,14 +1056,16 @@
         "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
         "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
         "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود.",
-        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است."
+        "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است.",
+        "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + diphenhydramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست.",
+        "برچسب تک‌جزئی دیفن‌هیدرامین خوراکی آمریکا: برای خواباندن کودک یا همراه فرآورده دیگر حاوی دیفن‌هیدرامین حتی موضعی مصرف نشود؛ این برچسب مجوز یا دوز ترکیب Stadin D نیست."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07",
       "dose": null,
       "productKeys": [
         "family:stadin-d-raha-200"
@@ -1076,14 +1084,15 @@
       "scope": "غربالگری اولیه ایمنی بر مبنای هشدار عمومی FDA؛ برچسب اختصاصی ترکیب و اندیکاسیون ایرانی تایید نشده.",
       "warnings": [
         "FDA مصرف OTC سرماخوردگی زیر دو سال را توصیه نمی‌کند؛ برچسب‌های داوطلبانه آمریکا زیر چهار سال را منع می‌کنند. حد سنی ایران تایید نشده.",
-        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است."
+        "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
+        "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: dextromethorphan + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Giving Children Cough and Cold Medicines; general safety guidance only",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07",
       "dose": null,
       "productKeys": [
         "family:stadex-raha-200"
@@ -2029,14 +2038,15 @@
       "scope": "مرجع پیشنهادی EMA برای Hedera helix؛ گونه، نوع عصاره و نسبت استخراج محصولات ایرانی هنوز تایید نشده و کاربرد مرجع قابل تعمیم خودکار نیست.",
       "warnings": [
         "در مرجع EMA مصرف زیر دو سال منع شده است؛ این حد سنی مجوز مصرف محصول ایرانی نیست.",
-        "احتمال تهوع، استفراغ، اسهال و حساسیت؛ تنگی نفس یا تب نیازمند ارزیابی است."
+        "احتمال تهوع، استفراغ، اسهال و حساسیت؛ تنگی نفس یا تب نیازمند ارزیابی است.",
+        "EMA مصرف عشقه زیر دو سال را به علت خطر تشدید علائم تنفسی منع می‌کند. نوع عصاره، نسبت استخراج و مقدار ماده خشک فرآورده ایرانی باید بررسی شوند؛ دوز یک عصاره به عصاره دیگر منتقل نشود."
       ],
       "interactions": [
         "فهرست تداخلات اختصاصی نیازمند بررسی برچسب و منبع است."
       ],
       "administration": "تا تطبیق گونه گیاه، عصاره، غلظت و برچسب هیچ دوزی ارائه نشود.",
       "source": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "HMPC public summary; indications and risks",
       "dose": null,
       "productKeys": [
         "family:behestan-prospan-cherry-100",
