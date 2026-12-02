@@ -18,7 +18,8 @@ const candidates = new Set(candidateRegistry.schemaVersion === 1 && candidateReg
 const familyRegistry = JSON.parse(familyRaw) as typeof candidateRegistry & {representatives?: Record<string,{id:string;name:string}>};
 const familyCandidates = new Set(familyRegistry.schemaVersion === 1 && familyRegistry.status === 'visual_review_only' ? familyRegistry.candidates.map(e => e.category + '/' + e.id) : []);
 
-export function ApprovedPackagePhoto({category, productId, name, family = false}: {category: string; productId: string; name: string; family?: boolean}) {
+type MedicineIdentity = {active?: string | null; form?: string | null; strength?: string | null};
+export function ApprovedPackagePhoto({category, productId, name, family = false, identity}: {category: string; productId: string; name: string; family?: boolean; identity?: MedicineIdentity | null}) {
   const representative = family && category==='medicine' && familyRegistry.schemaVersion===1 && familyRegistry.status==='visual_review_only' ? familyRegistry.representatives?.[productId] : undefined;
   const key = category + '/' + (representative?.id ?? productId);
   const approvedPath = !family && approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined;
@@ -53,6 +54,23 @@ export function ApprovedPackagePhoto({category, productId, name, family = false}
       </AccessibleDialog>}
     </div>
   ) : (
-    <div className={frame + " bg-[#FBF9F4] px-1 text-center text-[10px] font-normal leading-4 text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]"}>تصویر تأیید نشده</div>
+    family && category === 'medicine' && identity && [identity.active,identity.form,identity.strength].every(v=>typeof v==='string' && v.trim().length>0) ? (
+      <figure className="m-0 w-full max-w-[220px] rounded-xl border border-[#DCE5DD] bg-[#FAF8F3] p-3 text-[#143F3B]" data-testid={'medicine-identity-'+productId}>
+        <div className="flex items-center gap-2">
+          <div aria-hidden="true" className="relative h-16 w-10 shrink-0 rounded border border-[#74978B] bg-white shadow-sm">
+            <div className="h-2 rounded-t bg-[#52876C]"/>
+            <div className="mx-1 mt-2 h-1 rounded bg-[#A6C4B8]"/>
+            <div className="mx-1 mt-1 h-1 rounded bg-[#DCE5DD]"/>
+            <div className="absolute inset-x-1 bottom-2 h-3 rounded-sm bg-[#DCE5DD]"/>
+          </div>
+          <div className="min-w-0 flex-1 text-sm leading-5">
+            <div className="font-bold break-words">{identity.active}</div>
+            <div className="text-xs">{identity.form}</div>
+            <bdi className="block font-bold tabular-nums">{identity.strength}</bdi>
+          </div>
+        </div>
+        <figcaption className="mt-2 border-t border-[#DCE5DD] pt-1 text-[10px] leading-5">نمای شماتیک · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز</figcaption>
+      </figure>
+    ) : <div className={frame + " bg-[#FBF9F4] px-1 text-center text-[10px] font-normal leading-4 text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]"}>تصویر تأیید نشده</div>
   );
 }
