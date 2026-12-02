@@ -2,6 +2,8 @@ package com.example
 import com.example.ui.screens.checkHistoricalRecall
 import com.example.ui.screens.normalizeRecallLot
 import com.example.ui.screens.recallResultLabel
+import com.example.ui.screens.validateRecallRegistry
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -30,5 +32,27 @@ class RecallReviewTest {
   for(bad in listOf("","1Y5155 0017","1Y51550017/","1Y51550017\u200f","x".repeat(65)))assertEquals("invalid",checkHistoricalRecall(data,key,bad))
   assertEquals("01A",normalizeRecallLot("01a"))
   assertTrue(recallResultLabel("not_listed").contains("مجوز عرضه"))
+ }
+
+ @Test fun malformedEvidenceNeverReturnsNotListed(){
+  assertTrue(validateRecallRegistry(registry()))
+  val corruptions:List<(JSONObject)->Unit> = listOf(
+   {it.put("notices",JSONArray())},
+   {it.getJSONArray("notices").getJSONObject(0).put("confirmedInMultipleReports",JSONArray())},
+   {val n=it.getJSONArray("notices").getJSONObject(0);n.put("additionalReported",JSONArray().put(n.getJSONArray("confirmedInMultipleReports").getString(0)))},
+   {val rows=it.getJSONArray("notices");rows.put(rows.getJSONObject(0))},
+   {it.getJSONArray("notices").getJSONObject(0).put("sources",JSONArray().put("http://example.org").put("https://example.org"))},
+   {it.getJSONArray("notices").getJSONObject(0).put("sources",JSONArray().put("https://example.org").put("https://example.org"))},
+   {it.getJSONArray("notices").getJSONObject(0).put("noticeDate","2026-02-30")},
+   {it.getJSONArray("notices").getJSONObject(0).put("noticeDate","2027-01-01")},
+   {it.getJSONArray("notices").getJSONObject(0).put("market","US")},
+   {it.getJSONArray("notices").getJSONObject(0).put("confirmedInMultipleReports",JSONArray().put(123))}
+  )
+  for(corrupt in corruptions){
+   val data=registry();corrupt(data)
+   assertFalse(validateRecallRegistry(data))
+   assertEquals("unavailable",checkHistoricalRecall(data,key,"1Y51550018"))
+   assertEquals("unavailable",checkHistoricalRecall(data,key,"1Y51550017"))
+  }
  }
 }
