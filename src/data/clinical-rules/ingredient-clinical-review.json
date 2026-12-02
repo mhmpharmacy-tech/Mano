@@ -573,6 +573,35 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "salbutamol-nebulizer",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "محلول استنشاقی نبولایزر"
+      ],
+      "className": "آگونیست کوتاه‌اثر بتا۲ (SABA)",
+      "scope": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است.",
+      "warnings": [
+        "حساسیت به اجزای فرآورده منع مصرف است.",
+        "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است.",
+        "افزایش نیاز به دارو یا کاهش اثر نیازمند ارزیابی تشدید آسم است.",
+        "اثرات قلبی عروقی و هیپوکالمی ممکن است رخ دهند."
+      ],
+      "interactions": [
+        "سایر داروهای سمپاتومیمتیک؛ خطر تجمع اثر قلبی عروقی نیازمند بررسی است."
+      ],
+      "administration": "فقط مسیر استنشاقی؛ غلظت، نیاز به رقیق‌سازی و سازگاری دستگاه از برچسب همان بسته بررسی شود. اختلاط با سایر محلول‌ها بدون شواهد سازگاری انجام نشود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ec88f64-66a2-4ca9-9913-c192fc33f88b",
+      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions",
+      "dose": null,
+      "productKeys": [
+        "family:salbutamol-ghazi-neb-2p5",
+        "family:astalin-rayan-neb-2p5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
