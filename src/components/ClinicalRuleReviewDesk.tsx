@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {G6pdReviewDesk} from './G6pdReviewDesk.tsx';
 import {CoughReviewDesk} from './CoughReviewDesk.tsx';
 import {NeonatalDropsReviewDesk} from './NeonatalDropsReviewDesk.tsx';
+import {SupplementCompareDesk} from './SupplementCompareDesk.tsx';
 import {clinicalReviewWorksheet, buildClinicalReviewWorksheetText} from '../domain/clinicalRuleReview.ts';
 
 export function ClinicalRuleReviewDesk() {
@@ -41,5 +42,6 @@ export function ClinicalRuleReviewDesk() {
     <G6pdReviewDesk />
     <CoughReviewDesk />
     <NeonatalDropsReviewDesk />
+    <SupplementCompareDesk />
   </section>;
 }
