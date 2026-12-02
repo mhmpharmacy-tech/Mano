@@ -351,6 +351,60 @@ data class TimelineTempPoint(
 )
 
 @Serializable
+data class RecordedLiquidLabel(
+  val provenance: String = "unknown",
+  val ingredient: String? = null,
+  val strengthMg: Double? = null,
+  val perMl: Double? = null,
+  val weightAtDoseKg: Double? = null,
+) {
+  fun toCloudMap(): Map<String, Any> =
+    if (provenance == "caregiver-reported" && ingredient != null && strengthMg != null && perMl != null)
+      mapOf("provenance" to provenance, "ingredient" to ingredient, "strengthMg" to strengthMg, "perMl" to perMl) + (weightAtDoseKg?.takeIf { it.isFinite() && it in 3.0..40.0 }?.let { mapOf("weightAtDoseKg" to it) } ?: emptyMap())
+    else mapOf("provenance" to "unknown")
+}
+
+fun parseReportedLiquidLabel(medication: String, strength: String, volume: String, confirmed: Boolean, weightAtDose: String = ""): RecordedLiquidLabel {
+  if (!confirmed || medication !in setOf("acetaminophen", "ibuprofen")) return RecordedLiquidLabel()
+  fun positive(raw: String): Double? {
+    val text = recordedMassText(raw)
+    if (!Regex("""\d+(?:\.\d+)?""").matches(text)) return null
+    return text.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0 && it <= 9007199254740991.0 }
+  }
+  val mg = positive(strength) ?: return RecordedLiquidLabel()
+  val ml = positive(volume) ?: return RecordedLiquidLabel()
+  if (!(mg / ml).isFinite()) return RecordedLiquidLabel()
+  return RecordedLiquidLabel("caregiver-reported", medication, mg, ml, positive(weightAtDose)?.takeIf { it in 3.0..40.0 })
+}
+
+fun recordedLiquidLabelFromCloud(raw: Map<String, Any>?): RecordedLiquidLabel? {
+  if (raw == null) return null
+  if (raw["provenance"] != "caregiver-reported") return RecordedLiquidLabel()
+  val ingredient = raw["ingredient"] as? String ?: return RecordedLiquidLabel()
+  val mg = (raw["strengthMg"] as? Number)?.toDouble() ?: return RecordedLiquidLabel()
+  val ml = (raw["perMl"] as? Number)?.toDouble() ?: return RecordedLiquidLabel()
+  if (!raw.keys.containsAll(setOf("provenance", "ingredient", "strengthMg", "perMl")) || !setOf("provenance", "ingredient", "strengthMg", "perMl", "weightAtDoseKg").containsAll(raw.keys) ||
+      ingredient !in setOf("acetaminophen", "ibuprofen") || !mg.isFinite() || !ml.isFinite() ||
+      mg <= 0 || ml <= 0 || mg > 9007199254740991.0 || ml > 9007199254740991.0 || !(mg / ml).isFinite()) return RecordedLiquidLabel()
+  return RecordedLiquidLabel("caregiver-reported", ingredient, mg, ml, (raw["weightAtDoseKg"] as? Number)?.toDouble()?.takeIf { it.isFinite() && it in 3.0..40.0 })
+}
+
+// Actual local administration date and time, not an inferred or clamped clock time.
+fun parseActualDoseTimeMs(raw: String, nowMs: Long = System.currentTimeMillis()): Long? {
+  val ascii = PersianNormalizer.toAsciiDigits(raw).trim()
+  if (!Regex("""\d{4}-\d{2}-\d{2} \d{2}:\d{2}""").matches(ascii)) return null
+  val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).apply { isLenient = false }
+  val date = runCatching { sdf.parse(ascii) }.getOrNull() ?: return null
+  return date.time.takeIf { it > 0 && it <= nowMs && sdf.format(date) == ascii }
+}
+
+fun isRecordedDoseAmountValid(raw: String): Boolean {
+  val match = Regex("""^(\d+(?:\.\d+)?)\s*(mg|ml|قطره|عدد)$""").matchEntire(recordedMassText(raw)) ?: return false
+  val amount = match.groupValues[1].toDoubleOrNull() ?: return false
+  return amount.isFinite() && amount > 0 && (match.groupValues[2] != "قطره" || amount % 1.0 == 0.0)
+}
+
+@Serializable
 data class TimelineDosePoint(
   val id: String,
   val medicationSlug: String,
@@ -362,9 +416,99 @@ data class TimelineDosePoint(
   val caregiverFa: String = "",
   val noteFa: String = "",
   val isSyncedCloud: Boolean = false,
+  val reportedLiquidLabel: RecordedLiquidLabel? = null,
 )
 
+// Documentation arithmetic only; never infer concentration or safety from the drug name.
+data class RecordedMassSummary(val knownMg: Double?, val knownCount: Int, val unknownCount: Int)
+
+private fun recordedMassText(raw: String): String = raw.map { ch ->
+  when (ch) {
+    in '۰'..'۹' -> ('0'.code + ch.code - '۰'.code).toChar()
+    in '٠'..'٩' -> ('0'.code + ch.code - '٠'.code).toChar()
+    '٫' -> '.'
+    else -> ch
+  }
+}.joinToString("").trim().lowercase(Locale.ROOT)
+
+fun recordedSingleIngredientMassMg(dose: TimelineDosePoint, family: String): Double? {
+  val slug = dose.medicationSlug.trim().lowercase(Locale.ROOT)
+  val name = recordedMassText(dose.medicationNameFa)
+  val identityMatches = when (family) {
+    "acetaminophen" -> slug in setOf("acetaminophen", "acetaminophen-pediatric") && Regex("^(?:(?:قطره|شربت|سوسپانسیون) )?استامینوفن(?: کودکان)?$").matches(name)
+    "ibuprofen" -> slug in setOf("ibuprofen", "ibuprofen-pediatric") && Regex("^(?:(?:قطره|شربت|سوسپانسیون) )?ایبوپروفن(?: کودکان)?$").matches(name)
+    else -> false
+  }
+  if (!identityMatches) return null
+  val amount = Regex("""^(\d+(?:\.\d+)?)\s*(mg|ml)$""").matchEntire(recordedMassText(dose.volumeMlText)) ?: return null
+  val value = amount.groupValues[1].toDoubleOrNull()?.takeIf { it.isFinite() && it > 0 } ?: return null
+  val evidence = dose.reportedLiquidLabel
+  if (evidence != null) {
+    val mg = evidence.strengthMg ?: return null
+    val ml = evidence.perMl ?: return null
+    if (evidence.provenance != "caregiver-reported" || evidence.ingredient != family ||
+      !mg.isFinite() || !ml.isFinite() || mg <= 0 || ml <= 0 ||
+      mg > 9007199254740991.0 || ml > 9007199254740991.0 || amount.groupValues[2] != "ml") return null
+    val raw = recordedMassText(dose.dosageFormFa)
+    val explicit = Regex("""^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$""").matchEntire(raw)
+    if (raw !in setOf("قطره", "شربت", "سوسپانسیون") &&
+      (explicit == null || explicit.groupValues[1].toDoubleOrNull() != mg || explicit.groupValues[2].ifEmpty { "1" }.toDoubleOrNull() != ml)) return null
+    return (value * mg / ml).takeIf { it.isFinite() && it > 0 }
+  }
+  if (amount.groupValues[2] == "mg") return value
+  val strength = Regex("""^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$""").matchEntire(recordedMassText(dose.dosageFormFa)) ?: return null
+  val numerator = strength.groupValues[1].toDoubleOrNull() ?: return null
+  val denominator = strength.groupValues[2].ifEmpty { "1" }.toDoubleOrNull() ?: return null
+  val mg = value * numerator / denominator
+  return mg.takeIf { numerator > 0 && denominator > 0 && it.isFinite() && it > 0 }
+}
+
+fun summarizeRecordedMass(doses: List<TimelineDosePoint>, family: String): RecordedMassSummary {
+  var count = 0
+  var total = 0.0
+  doses.forEach { dose ->
+    val mg = recordedSingleIngredientMassMg(dose, family)
+    if (mg != null && (total + mg).isFinite()) { total += mg; count++ }
+  }
+  return RecordedMassSummary(if (count > 0) total else null, count, doses.size - count)
+}
+
+fun formatRecordedMassFa(summary: RecordedMassSummary): String {
+  val amount = summary.knownMg?.let { "مجموع بخش قابل محاسبه ثبت‌ها: حدود " + String.format(Locale.ROOT, "%.6g", it) + " mg" } ?: "مقدار قابل محاسبه ثبت نشده"
+  return "$amount؛ ${summary.unknownCount} ثبت با مقدار نامعلوم؛ اطلاعات گزارش‌شده و ناقص، نه تأیید دوز یا کل مصرف واقعی."
+}
+
+// Descriptive arithmetic, never an assessment of a safe dose or complete exposure.
+data class RecordedWeightDose(val id: String, val timeLabelFa: String, val mgPerKg: Double, val weightKg: Double)
+data class RecordedWeightMassSummary(val perDose: List<RecordedWeightDose>, val unavailableCount: Int, val totalMgPerKg: Double?)
+fun summarizeRecordedWeightMass(doses: List<TimelineDosePoint>, family: String): RecordedWeightMassSummary {
+  val perDose = mutableListOf<RecordedWeightDose>()
+  var totalMg = 0.0
+  doses.forEach { dose ->
+    val label = dose.reportedLiquidLabel
+    val kg = label?.weightAtDoseKg
+    val mg = recordedSingleIngredientMassMg(dose, family)
+    if (label?.provenance == "caregiver-reported" && kg != null && kg.isFinite() && kg in 3.0..40.0 && mg != null) {
+      val ratio = mg / kg
+      if (ratio.isFinite() && ratio > 0) {
+        perDose.add(RecordedWeightDose(dose.id, dose.givenAtLabelFa, ratio, kg))
+        totalMg += mg
+      }
+    }
+  }
+  val common = perDose.firstOrNull()?.weightKg
+  val total = if (common != null && perDose.size == doses.size && perDose.all { it.weightKg == common }) (totalMg / common).takeIf { it.isFinite() && it > 0 } else null
+  return RecordedWeightMassSummary(perDose, doses.size - perDose.size, total)
+}
+fun formatRecordedWeightMassFa(s: RecordedWeightMassSummary): String {
+  val perDose = s.perDose.takeLast(4).joinToString("؛ ") { "${it.timeLabelFa}: حدود " + String.format(Locale.ROOT, "%.6g", it.mgPerKg) + " mg/kg" }
+  val total = s.totalMgPerKg?.let { "مجموع همین ثبت‌ها: حدود " + String.format(Locale.ROOT, "%.6g", it) + " mg/kg" } ?: "مجموع mg/kg نامعلوم (اطلاعات ناقص یا وزن‌ها متفاوت)"
+  return (if (perDose.isNotEmpty()) "$perDose؛ " else "") + "$total؛ ${s.unavailableCount} ثبت بدون محاسبه وزنی. محاسبه بر اساس وزن گزارش‌شده هر نوبت؛ نه کل مصرف واقعی یا تأیید ایمنی."
+}
+
 data class AntipyreticCooldownStatus(
+  val recordedWeightMass: RecordedWeightMassSummary = RecordedWeightMassSummary(emptyList(), 0, null),
+  val recordedMass: RecordedMassSummary = RecordedMassSummary(null, 0, 0),
   val medFamilyLabelFa: String,
   val medicationKey: String,
   val minIntervalHours: Int,
@@ -432,6 +576,7 @@ object FeverDoseTimelineEngine {
     localFeverLogs: List<TimelineTempPoint> = emptyList(),
     cloudDoseLogs: List<MedicationDoseLogCloud> = emptyList(),
     localDoseLogs: List<TimelineDosePoint> = emptyList(),
+    nowMs: Long = System.currentTimeMillis(),
   ): FeverDoseTimelineSnapshot {
     val mergedTemps = (
       cloudFeverLogs.map { c ->
@@ -457,6 +602,7 @@ object FeverDoseTimelineEngine {
           medicationNameFa = c.medicationNameFa,
           dosageFormFa = c.dosageFormFa,
           volumeMlText = c.volumeMlText,
+          reportedLiquidLabel = recordedLiquidLabelFromCloud(c.reportedLiquidLabel),
           timestampMs = ts,
           givenAtLabelFa = c.givenAtLabelFa.ifBlank { formatHourMinute(ts) },
           noteFa = c.noteFa,
@@ -465,12 +611,13 @@ object FeverDoseTimelineEngine {
       } + localDoseLogs
       ).distinctBy { it.id }.sortedBy { it.timestampMs }
 
-    val now = System.currentTimeMillis()
-    val cutoff24h = now - 24L * 3600L * 1000L
-    val temps24 = mergedTemps.filter { it.timestampMs >= cutoff24h }
-    val doses24 = mergedDoses.filter { it.timestampMs >= cutoff24h }
-    val peak24 = temps24.maxOfOrNull { it.tempCelsius } ?: mergedTemps.maxOfOrNull { it.tempCelsius }
-    val latest = mergedTemps.lastOrNull()?.tempCelsius
+    // Same bounded window as web; persisted logs remain untouched.
+    val cutoff24h = nowMs - 24L * 3600L * 1000L
+    val window = cutoff24h..(nowMs + 60_000L)
+    val temps24 = mergedTemps.filter { it.timestampMs in window }
+    val doses24 = mergedDoses.filter { it.timestampMs in window }
+    val peak24 = temps24.maxOfOrNull { it.tempCelsius }
+    val latest = temps24.lastOrNull()?.tempCelsius
     val acetCount = doses24.count {
       val n = PersianNormalizer.normalize("${it.medicationSlug} ${it.medicationNameFa}")
       n.contains("acetaminophen") || n.contains("استامینوفن")
@@ -481,8 +628,8 @@ object FeverDoseTimelineEngine {
     }
 
     return FeverDoseTimelineSnapshot(
-      tempPoints = mergedTemps,
-      dosePoints = mergedDoses,
+      tempPoints = temps24,
+      dosePoints = doses24,
       peakTemp24h = peak24,
       latestTempCelsius = latest,
       doseCount24h = doses24.size,
@@ -554,33 +701,35 @@ object FeverDoseTimelineEngine {
         medicationKey = medicationKey,
         minIntervalHours = minIntervalHours,
         maxDoses24h = maxDoses24h,
+        recordedMass = summarizeRecordedMass(doses24h, medicationKey),
+      recordedWeightMass = summarizeRecordedWeightMass(doses24h, medicationKey),
         dosesLast24h = 0,
         minutesRemaining = 0,
         nextSafeDoseTimeLabelFa = null,
         lastCaregiverFa = null,
         duplicateCaregiverWarningFa = null,
-        statusMessageFa = "در ۲۴ ساعت اخیر نوبتی ثبت نشده (حداقل فاصله ایمن: هر ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت).",
+        statusMessageFa = "در ۲۴ ساعت اخیر نوبتی ثبت نشده؛ نبود ثبت به معنی عدم مصرف نیست.",
       )
 
     val elapsedMin = ((nowMs - latest.timestampMs) / 60_000L).toInt().coerceAtLeast(0)
     val minReqMin = minIntervalHours * 60
     val remainingMin = (minReqMin - elapsedMin).coerceAtLeast(0)
     val nextSafeDoseTimeMs = latest.timestampMs + minReqMin * 60_000L
-    val nextSafeLabelFa = if (remainingMin > 0) formatHourMinute(nextSafeDoseTimeMs) else null
     val lastCaregiver = extractCaregiver(latest)
 
-    val prev = sortedDesc.getOrNull(1)
-    val hasShortOverlap = prev != null && (latest.timestampMs - prev.timestampMs) < minReqMin * 60_000L
+    val overlap = sortedDesc.zipWithNext().firstOrNull { (newer, older) -> newer.timestampMs - older.timestampMs < minReqMin * 60_000L }
+    val hasShortOverlap = overlap != null
+    val nextSafeLabelFa = if (!hasShortOverlap && doses24h.size < maxDoses24h && remainingMin > 0) formatHourMinute(nextSafeDoseTimeMs) else null
     val duplicateWarning =
       when {
         hasShortOverlap -> {
-          val gapMin = (((latest.timestampMs - prev!!.timestampMs) / 60_000L).toInt()).coerceAtLeast(0)
-          "هشدار دوز تکراری بین مراقبان: دو نوبت $medFamilyLabelFa با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت) ثبت شده است."
+          val gapMin = (((requireNotNull(overlap).let { it.first.timestampMs - it.second.timestampMs }) / 60_000L).toInt()).coerceAtLeast(0)
+          "هشدار دوز تکراری بین مراقبان: دو نوبت $medFamilyLabelFa با فاصله فقط ${formatDurationFa(gapMin)} (کمتر از ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعت) ثبت شده است؛ پیش از نوبت دیگر با پزشک یا داروساز هماهنگ کنید."
         }
-        remainingMin > 0 -> {
+        nextSafeLabelFa != null -> {
           val whoPart = if (lastCaregiver != null) " توسط «$lastCaregiver»" else ""
           val shownTime = latest.givenAtLabelFa.ifBlank { formatHourMinute(latest.timestampMs) }
-          "محافظت دوز تکراری بین مراقبان: آخرین نوبت $medFamilyLabelFa در ساعت $shownTime$whoPart ثبت شده؛ زودترین نوبت مجاز بعدی ساعت $nextSafeLabelFa است."
+          "محافظت دوز تکراری بین مراقبان: آخرین نوبت $medFamilyLabelFa در ساعت $shownTime$whoPart ثبت شده؛ پایان حداقل فاصله زمانی ساعت $nextSafeLabelFa است؛ مجوز مصرف نیست."
         }
         else -> null
       }
@@ -589,10 +738,11 @@ object FeverDoseTimelineEngine {
       when {
         doses24h.size >= maxDoses24h ->
           "سقف ۲۴ ساعته (${PersianNormalizer.toPersianDigits(doses24h.size.toString())} از ${PersianNormalizer.toPersianDigits(maxDoses24h.toString())}) پر شده است؛ پیش از دوز جدید با پزشک مشورت کنید."
+        hasShortOverlap -> "فاصله کوتاه میان ثبت‌ها؛ پیش از نوبت دیگر هماهنگ کنید."
         remainingMin > 0 ->
-          "${formatDurationFa(remainingMin)} تا ساعت $nextSafeLabelFa باقی مانده است."
+          "${formatDurationFa(remainingMin)} تا پایان حداقل فاصله زمانی باقی مانده؛ مجوز مصرف نیست."
         else ->
-          "فاصله ایمن ${PersianNormalizer.toPersianDigits(minIntervalHours.toString())} ساعته کامل شده (${PersianNormalizer.toPersianDigits(doses24h.size.toString())} از ${PersianNormalizer.toPersianDigits(maxDoses24h.toString())} نوبت)."
+          "حداقل فاصله زمانی سپری شده؛ ایمنی دوز بررسی نشده است."
       }
 
     return AntipyreticCooldownStatus(
@@ -600,6 +750,8 @@ object FeverDoseTimelineEngine {
       medicationKey = medicationKey,
       minIntervalHours = minIntervalHours,
       maxDoses24h = maxDoses24h,
+      recordedMass = summarizeRecordedMass(doses24h, medicationKey),
+      recordedWeightMass = summarizeRecordedWeightMass(doses24h, medicationKey),
       dosesLast24h = doses24h.size,
       minutesRemaining = remainingMin,
       nextSafeDoseTimeLabelFa = nextSafeLabelFa,

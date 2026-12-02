@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-02.cough.draft.1",
+  "mode": "REVIEW_ONLY",
+  "retrievedOn": "2026-12-02",
+  "sources": [
+    {
+      "id": "fda-otc",
+      "title": "FDA • OTC cough and cold medicines",
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "locator": "Pediatric OTC age and safety warnings"
+    },
+    {
+      "id": "nice",
+      "title": "NICE NG120",
+      "url": "https://www.nice.org.uk/guidance/ng120/chapter/Recommendations",
+      "locator": "1.2.1 self-care; acute cough"
+    },
+    {
+      "id": "nice-evidence",
+      "title": "NICE NG120 • evidence",
+      "url": "https://www.nice.org.uk/guidance/ng120/chapter/Summary-of-the-evidence",
+      "locator": "Self-care interventions"
+    },
+    {
+      "id": "ivy",
+      "title": "EMA HMPC • Hedera helix",
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "locator": "Ivy leaf public summary and monograph"
+    },
+    {
+      "id": "opioid",
+      "title": "FDA • Codeine information",
+      "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/codeine-information",
+      "locator": "2018 prescription opioid cough and cold medicines labeling"
+    },
+    {
+      "id": "honey",
+      "title": "CDC • Infant nutrition",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+      "locator": "Honey and infant botulism"
+    },
+    {
+      "id": "ema-muc",
+      "title": "EMA • Ambroxol and bromhexine",
+      "url": "https://www.ema.europa.eu/is/news/ambroxol-bromhexine-expectorants-safety-information-be-updated",
+      "locator": "Allergic reactions and severe skin reactions"
+    },
+    {
+      "id": "fda-faq",
+      "title": "FDA • Children's cough and cold FAQ",
+      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/frequently-asked-question-childrens-cough-and-cold-medicines",
+      "locator": "Antihistamine and decongestant warning"
+    },
+    {
+      "id": "dm-label",
+      "title": "DailyMed • example DM combination label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a283dc2e-7698-491a-86e1-ae9965d48dfa",
+      "locator": "Active ingredients, warnings and MAOI interaction"
+    }
+  ],
+  "entries": [
+    {
+      "ingredient": "dextromethorphan",
+      "fa": "دکسترومتورفان",
+      "group": "CHEMICAL",
+      "roleFa": "ضدسرفه",
+      "ageEvidenceFa": "در NICE، بررسی ضدسرفه‌های غیرکدئینی برای سرفه حاد از ۱۲ سالگی به بالا، فقط بدون سرفه پایدار یا ترشحات زیاد مطرح است؛ شواهد محدود و مجوز محصول مستقل است.",
+      "warningFa": "تداخل با MAOI و خطر هم‌پوشانی ترکیبات؛ نیاز به بازبینی داروهای هم‌زمان.",
+      "sourceIds": [
+        "nice",
+        "nice-evidence",
+        "dm-label",
+        "fda-otc"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "guaifenesin",
+      "fa": "گایافنزین",
+      "group": "CHEMICAL",
+      "roleFa": "خلط‌آور",
+      "ageEvidenceFa": "NICE احتمال فایده محدود را برای ۱۲ سال به بالا ذکر می‌کند؛ این سن توصیه عمومی برای همه فرآورده‌ها نیست.",
+      "warningFa": "غلظت، ترکیبات همراه و برچسب دقیق را بررسی کنید.",
+      "sourceIds": [
+        "nice",
+        "nice-evidence",
+        "fda-otc"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "codeine",
+      "fa": "کدئین",
+      "group": "CHEMICAL",
+      "roleFa": "ضدسرفه اپیوئیدی",
+      "ageEvidenceFa": "FDA برچسب داروهای نسخه‌ای سرفه و سرماخوردگی حاوی کدئین را به بزرگسالان ۱۸ سال به بالا محدود کرده است.",
+      "warningFa": "خطر سرکوب تنفس؛ این رجیستر هیچ توصیه مصرف برای کودک نمی‌دهد.",
+      "sourceIds": [
+        "opioid"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "hydrocodone",
+      "fa": "هیدروکودون",
+      "group": "CHEMICAL",
+      "roleFa": "ضدسرفه اپیوئیدی",
+      "ageEvidenceFa": "FDA داروهای نسخه‌ای سرفه و سرماخوردگی حاوی هیدروکودون را به ۱۸ سال به بالا محدود کرده است.",
+      "warningFa": "خطر سرکوب تنفس؛ هیچ توصیه مصرف برای کودک.",
+      "sourceIds": [
+        "opioid"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "diphenhydramine",
+      "fa": "دیفن هیدرامین",
+      "group": "CHEMICAL",
+      "roleFa": "آنتی‌هیستامین",
+      "ageEvidenceFa": "FDA فرآورده سرفه و سرماخوردگی حاوی آنتی‌هیستامین را زیر ۲ سال منع می‌کند؛ برچسب داوطلبانه OTC آمریکا عدم مصرف زیر ۴ سال است. این حکم مخصوص کاربرد سرفه/سرماخوردگی است.",
+      "warningFa": "خواب‌آلودگی و خطر مصرف تکراری؛ نه داروی خواباندن کودک.",
+      "sourceIds": [
+        "fda-faq",
+        "fda-otc",
+        "nice-evidence"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "pseudoephedrine",
+      "fa": "پسودوافدرین",
+      "group": "CHEMICAL",
+      "roleFa": "ضداحتقان",
+      "ageEvidenceFa": "FDA درباره فرآورده سرفه و سرماخوردگی حاوی ضداحتقان زیر ۲ سال هشدار می‌دهد؛ برچسب OTC آمریکا عدم مصرف زیر ۴ سال را ذکر می‌کند.",
+      "warningFa": "ترکیبات همراه و سابقه قلبی و داروهای هم‌زمان نیازمند بررسی است.",
+      "sourceIds": [
+        "fda-faq",
+        "fda-otc"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "ambroxol",
+      "fa": "آمبروکسول",
+      "group": "CHEMICAL",
+      "roleFa": "موکولیتیک / خلط‌آور",
+      "ageEvidenceFa": "سن و اندیکاسیون از برچسب همان فرآورده؛ EMA درباره خطر کم واکنش آلرژیک و واکنش شدید پوستی هشدار داده است.",
+      "warningFa": "بروز راش پیشرونده یا واکنش آلرژیک نیازمند توقف مصرف و ارزیابی پزشکی است.",
+      "sourceIds": [
+        "ema-muc"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "bromhexine",
+      "fa": "برم هگزین",
+      "group": "CHEMICAL",
+      "roleFa": "موکولیتیک / خلط‌آور",
+      "ageEvidenceFa": "سن و اندیکاسیون از برچسب همان فرآورده؛ EMA درباره خطر کم واکنش آلرژیک و واکنش شدید پوستی هشدار داده است.",
+      "warningFa": "بروز راش پیشرونده یا واکنش آلرژیک نیازمند توقف مصرف و ارزیابی پزشکی است.",
+      "sourceIds": [
+        "ema-muc"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "hedera helix",
+      "fa": "عصاره برگ عشقه",
+      "group": "HERBAL",
+      "roleFa": "خلط‌آور گیاهی",
+      "ageEvidenceFa": "EMA مصرف داروهای برگ عشقه را زیر ۲ سال به دلیل احتمال تشدید علائم تنفسی منع می‌کند؛ عصاره، غلظت و برچسب محصول باید تطبیق داده شود.",
+      "warningFa": "گیاهی بودن معادل بی‌خطر بودن نیست؛ مجوز سایر سنین از این متن استنباط نمی‌شود.",
+      "sourceIds": [
+        "ivy"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "pelargonium sidoides",
+      "fa": "پلارگونیوم سیدوئیدس",
+      "group": "HERBAL",
+      "roleFa": "فرآورده گیاهی",
+      "ageEvidenceFa": "NICE شواهد محدود فایده احتمالی در سرفه حاد برای ۱۲ سال به بالا را ذکر می‌کند؛ این توصیه مختص زمینه راهنماست.",
+      "warningFa": "نوع عصاره، ترکیبات همراه، شواهد و برچسب محصول نیازمند تطبیق‌اند.",
+      "sourceIds": [
+        "nice",
+        "nice-evidence"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "honey",
+      "fa": "عسل",
+      "group": "FOOD",
+      "roleFa": "تسکین علامتی",
+      "ageEvidenceFa": "CDC عسل را زیر ۱۲ ماه به دلیل بوتولیسم ممنوع می‌داند؛ NICE شواهد محدود فایده علامتی را برای افراد بالای یک سال ذکر می‌کند.",
+      "warningFa": "وجود عسل در فرآورده ترکیبی نیز باید بررسی شود؛ جایگزین ارزیابی تنفسی نیست.",
+      "sourceIds": [
+        "honey",
+        "nice",
+        "nice-evidence"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    }
+  ],
+  "reviewers": [],
+  "frozenEvidenceHash": null,
+  "limitationsFa": [
+    "این رجیستر فقط برای بازبینی علمی داروساز است؛ نه تجویز، تأیید سن مصرف یا انتخاب شربت برای کودک.",
+    "محدودیت‌های سنی به مرجع، اندیکاسیون و فرآورده وابسته‌اند؛ برچسب ایرانی و ترکیبات واقعی باید تطبیق داده شوند.",
+    "نام تجاری، ترکیب چندماده‌ای و ماده یافت‌نشده هرگز به‌صورت خودکار تأیید نمی‌شوند.",
+    "ارزیابی علائم خطر تنفسی و بیماری زمینه‌ای مستقل از این رجیستر است؛ مراجعه لازم را به تأخیر نیندازید."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "mode": "REVIEW_ONLY",
+  "revision": "2026-12-02.drops.draft.1",
+  "reviewers": [],
+  "sources": [
+    {
+      "id": "vitd",
+      "title": "CDC / AAP — Vitamin D and breastfeeding",
+      "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html"
+    },
+    {
+      "id": "vita",
+      "title": "NIH ODS — Vitamin A and carotenoids",
+      "url": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/"
+    },
+    {
+      "id": "iron",
+      "title": "NIH ODS — Iron",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+    },
+    {
+      "id": "pro",
+      "title": "FDA — Preterm infant probiotic warning",
+      "url": "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
+    },
+    {
+      "id": "sim",
+      "title": "DailyMed — example simethicone drops label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b0fde90-35ae-498e-99cc-d120f1a87182"
+    }
+  ],
+  "entries": [
+    {
+      "id": "d3",
+      "titleFa": "ویتامین D3",
+      "unitFa": "IU یا µg ویتامین D در هر mL یا قطره مشخص",
+      "reviewFa": "راهنمای CDC/AAP برای شیرخواران شیرمادرخوار و تغذیه مختلط، ۴۰۰ IU ویتامین D روزانه از روزهای نخست را مطرح می‌کند؛ برنامه محلی و دریافت شیرخشک باید بررسی شود. تعداد قطره یا mL صرفاً با غلظت و قطره‌چکان همان فرآورده مشخص می‌شود.",
+      "sourceIds": [
+        "vitd"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "id": "ad",
+      "titleFa": "ویتامین A+D",
+      "unitFa": "مقدار A و D به تفکیک؛ شکل ویتامین A و واحد RAE/IU",
+      "reviewFa": "مقدار و شکل ویتامین A و D جداگانه ثبت شود؛ تبدیل IU ویتامین A به RAE به شکل ماده وابسته است. دریافت سایر مکمل‌ها و غذا بررسی شود.",
+      "sourceIds": [
+        "vita",
+        "vitd"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "id": "iron",
+      "titleFa": "آهن",
+      "unitFa": "mg آهن المنتال در هر mL",
+      "reviewFa": "مقدار پیشگیری یا درمان باید جداگانه با سن، وزن، تغذیه، نارس‌بودن و دستور معتبر محلی تطبیق داده شود. معیار mg آهن المنتال است، نه وزن نمک آهن یا تعداد عمومی قطره. مصرف تصادفی بیش‌ازحد آهن می‌تواند مسمومیت شدید ایجاد کند؛ بطری دور از دسترس کودک باشد.",
+      "sourceIds": [
+        "iron"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "id": "probiotic",
+      "titleFa": "پروبیوتیک",
+      "unitFa": "نام کامل سویه و CFU در مقدار مصرف",
+      "reviewFa": "سویه کامل، CFU در مقدار مصرف، اندیکاسیون، سن و دستور همان فرآورده باید بررسی شود؛ تعداد عمومی قطره یا ساشه تعیین نمی‌شود. نوزاد نارس بدون نظر تیم تخصصی نباید پروبیوتیک دریافت کند؛ FDA درباره عفونت تهاجمی هشدار داده است.",
+      "sourceIds": [
+        "pro"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "id": "simethicone",
+      "titleFa": "سایمتیکون",
+      "unitFa": "mg در حجم مشخص mL",
+      "reviewFa": "نمونه برچسب خارجی ۲۰ mg در ۰٫۳ mL است؛ این فقط نمونه غلظت است، نه دوز یا غلظت تأییدشده محصول ایرانی. نوع قطره‌چکان و علت علائم بررسی شود.",
+      "sourceIds": [
+        "sim"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW"
+    }
+  ]
+}

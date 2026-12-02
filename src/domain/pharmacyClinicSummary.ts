@@ -1,6 +1,7 @@
+import { clinicalRuleReviewStatus } from './clinicalRuleReview.ts';
 import type { ChildProfile } from './models.ts';
 import type { FeverDoseTimelineSnapshot } from './feverDoseTimelineEngine.ts';
-import { evaluateHighFeverAlert, formatTempC } from './feverDoseTimelineEngine.ts';
+import { evaluateHighFeverAlert, formatTempC, formatRecordedMassFa, formatRecordedWeightMassFa } from './feverDoseTimelineEngine.ts';
 import { formatChildAgeLabelFa, resolveEffectiveChildAgeMonths } from './supplementAgeContext.ts';
 import { toPersianDigits } from './persianNormalizer.ts';
 
@@ -68,13 +69,17 @@ export function buildPharmacyClinicSummary({
 
   const nextSafeDoseLinesFa: string[] = [];
   for (const st of [timelineSnapshot.acetaminophenStatus, timelineSnapshot.ibuprofenStatus]) {
+    if (st.dosesLast24h > 0) {
+      nextSafeDoseLinesFa.push(`${st.medFamilyLabelFa}: ${formatRecordedMassFa(st.recordedMass)}`);
+      nextSafeDoseLinesFa.push(`${st.medFamilyLabelFa}: ${formatRecordedWeightMassFa(st.recordedWeightMass)}`);
+    }
     if (st.nextSafeDoseTimeLabelFa) {
       nextSafeDoseLinesFa.push(
-        `${st.medFamilyLabelFa}: زودترین نوبت مجاز بعدی ساعت ${toPersianDigits(st.nextSafeDoseTimeLabelFa)} (${toPersianDigits(st.dosesLast24h)} از ${toPersianDigits(st.maxDoses24h)} نوبت ۲۴س)`,
+        `${st.medFamilyLabelFa}: پایان حداقل فاصله زمانی ساعت ${toPersianDigits(st.nextSafeDoseTimeLabelFa)} (${toPersianDigits(st.dosesLast24h)} از ${toPersianDigits(st.maxDoses24h)} نوبت ۲۴س)`,
       );
     } else if (st.dosesLast24h > 0) {
       nextSafeDoseLinesFa.push(
-        `${st.medFamilyLabelFa}: ${toPersianDigits(st.dosesLast24h)} نوبت در ۲۴س (فاصله ${toPersianDigits(st.minIntervalHours)} ساعته کامل شده)`,
+        `${st.medFamilyLabelFa}: ${toPersianDigits(st.dosesLast24h)} نوبت در ۲۴س ؛ ${st.statusMessageFa}`,
       );
     }
   }
@@ -98,7 +103,7 @@ export function buildPharmacyClinicSummary({
   }
 
   if (nextSafeDoseLinesFa.length > 0) {
-    lines.push('زمان ایمن نوبت بعدی:');
+    lines.push('بررسی زمان ثبت‌ها؛ مجوز مصرف نیست:');
     nextSafeDoseLinesFa.forEach((row) => lines.push(`• ${row}`));
   }
 
@@ -106,6 +111,7 @@ export function buildPharmacyClinicSummary({
     lines.push(`هشدار بالینی فعال: ${redFlagNoticeFa}`);
   }
 
+  lines.push(clinicalRuleReviewStatus().noticeFa);
   lines.push('توضیح: خلاصه داده‌های ثبت‌شده توسط خانواده برای بررسی پزشک یا داروساز.');
 
   return {

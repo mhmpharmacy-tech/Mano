@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ClinicalRuleReviewDesk } from './ClinicalRuleReviewDesk.tsx';
 import { useOnline } from '../online/context.ts';
 import { onlineErrorMessage } from '../online/config.ts';
 import { buildOnlineTriageInput, ONLINE_FLOWS, OnlineIntakeError, onlineRedFlags, selectedOnlineFlow, type OnlineIntakeDraft } from '../online/intake.ts';
@@ -126,6 +127,7 @@ const PharmacistDesk: React.FC = () => {
       const rows = parseParentCases(await controller.call<unknown>('getPharmacyInbox', { pharmacyId, limit: 30 }, { clinical: true }), pharmacyId);
       if (isCurrent()) { setCases(rows); setSelected(''); setReply(''); setNote(''); setAttested(false); if (rows.length === 0) setNotice('در فهرست فعلی پرسشی وجود ندارد.'); }
     })}>دریافت درخواست‌های داروخانهٔ من</button>
+    <ClinicalRuleReviewDesk />
     <div className="space-y-3">{cases.map(item => <article key={item.caseId} className="space-y-3 rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
       <p className="font-bold">{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>
       {item.status === 'PENDING' && <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => updateCase(item, false))}>ثبت دریافت این پرسش</button>}

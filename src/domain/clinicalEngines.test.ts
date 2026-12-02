@@ -373,7 +373,7 @@ describe('FeverDoseTimelineEngine high-fever alerts', () => {
     assert.ok(alert.titleFa.includes('زیر ۳ ماه'));
   });
 
-  it('computes earliest next safe dose time and warns caregivers on short overlap', () => {
+  it('reports interval end only without overlapping doses', () => {
     const now = new Date(2026, 10, 27, 14, 0, 0).getTime();
     const acetOneHourAgo = now - 60 * 60_000;
     const ibuThreeHoursAgo = now - 3 * 60 * 60_000;
@@ -426,7 +426,20 @@ describe('FeverDoseTimelineEngine high-fever alerts', () => {
     assert.ok(snapshotActive.acetaminophenStatus.duplicateCaregiverWarningFa?.includes('17:00'));
 
     assert.equal(snapshotActive.ibuprofenStatus.minutesRemainingSafeInterval, 180);
-    assert.equal(snapshotActive.ibuprofenStatus.nextSafeDoseTimeLabelFa, '17:00');
+    assert.equal(snapshotActive.ibuprofenStatus.nextSafeDoseTimeLabelFa, null);
+    assert.equal(snapshotActive.ibuprofenStatus.severity, 'danger');
     assert.ok(snapshotActive.ibuprofenStatus.duplicateCaregiverWarningFa?.includes('کمتر از 6 ساعت'));
   });
+});
+
+it('legacy fever calculator rejects invalid weights rather than clamping them', () => {
+  for (const weight of [0, -1, 2.9, 40.1, NaN, Infinity, -Infinity]) {
+    const result = calculateFeverDose('OVER_6_MONTHS', LIQUID_FORMULATIONS.ACETAMINOPHEN_SYRUP_120_5, weight);
+    assert.equal(result.isBlocked, true);
+    assert.equal(result.recommendedMl, 0);
+    assert.equal(result.recommendedMg, 0);
+  }
+  const badAge = calculateFeverDose('INVALID' as Parameters<typeof calculateFeverDose>[0], LIQUID_FORMULATIONS.ACETAMINOPHEN_SYRUP_120_5, 10);
+  assert.equal(badAge.isBlocked, true);
+  assert.equal(badAge.recommendedMl, 0);
 });

@@ -1572,12 +1572,12 @@ fun ManoApp(
                   currentUser = currentUser,
                   doseLogsState = cloudDoseLogsState,
                   timelineSnapshot = timelineSnapshot,
-                  onAddDoseLog = { slug, nameFa, formFa, volumeMl, timeLabel, noteFa, onDone ->
+                  onAddDoseLog = { slug, nameFa, formFa, volumeMl, timeLabel, noteFa, label, onDone ->
                     val activeCloudVm = cloudVm
                     if (currentUser != null && activeCloudVm != null) {
-                      activeCloudVm.addDoseLog(slug, nameFa, formFa, volumeMl, timeLabel, noteFa, onDone)
+                      activeCloudVm.addDoseLog(slug, nameFa, formFa, volumeMl, timeLabel, noteFa, onDone, label)
                     } else {
-                      viewModel.addLocalDoseLog(slug, nameFa, formFa, volumeMl, timeLabel, noteFa)
+                      viewModel.addLocalDoseLog(slug, nameFa, formFa, volumeMl, timeLabel, noteFa, label)
                       onDone()
                     }
                   },

@@ -10,6 +10,7 @@ import { connectDatabase,verifyDatabase,verifyOperatorDatabase,transaction,setSe
 import { operate,sendFamilyInvite } from './operator.mjs';
 import { once } from 'node:events';
 import { workspace } from './records.mjs';
+import {testClinicalGovernance} from './clinical-governance-pilot.test.mjs';
 import { createLiaraReviewServer,readLiaraReviewConfig,trustedPeers } from './liara-host.mjs';
 
 const env=process.env;
@@ -393,4 +394,5 @@ try{
   await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
+  await testClinicalGovernance(admin,pool);
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}

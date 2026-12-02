@@ -45,6 +45,7 @@ android {
     }
 
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
 
     compileOptions {

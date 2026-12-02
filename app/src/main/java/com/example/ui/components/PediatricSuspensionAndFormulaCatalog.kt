@@ -18,7 +18,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -71,6 +71,13 @@ data class VerifiedInfantFormulaGroup(
 )
 
 object PediatricSuspensionAndFormulaCatalog {
+  val SUSPENSION_REFERENCE_LABELS: Map<String, List<String>> = mapOf(
+    "susp_amoxicillin" to listOf("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88e76bdd-39f2-48c4-91ca-609511afd382"),
+    "susp_co_amoxiclav" to listOf("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04a31a42-d79e-bbb4-e063-6394a90a63ee", "https://www.medicines.org.uk/emc/product/10038/smpc"),
+    "susp_azithromycin" to listOf("https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99e5bd22-a721-4e2e-a46c-d61a53c25c3d", "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=6cb41b00-0589-42d0-9e3e-230385768875"),
+    "susp_cefixime" to listOf("https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec"),
+  )
+
   val SUSPENSIONS: List<PediatricSuspensionGuide> =
     listOf(
       PediatricSuspensionGuide(
@@ -79,14 +86,14 @@ object PediatricSuspensionAndFormulaCatalog {
         genericNameEn = "Amoxicillin Oral Suspension",
         categoryFa = "آنتی‌بیوتیک سوسپانسیون (نیازمند نسخه)",
         requiresPrescription = true,
-        concentrationsFa = listOf("۱۲۵ mg در ۵ mL (استاندارد)", "۲۵۰ mg در ۵ mL (دوبرابر غلیظ‌تر)"),
+        concentrationsFa = listOf("۱۲۵ mg در ۵ mL (نمونه غلظت)", "۲۵۰ mg در ۵ mL (دوبرابر غلیظ‌تر)"),
         concentrationAlertFa =
-          "تفاوت حیاتی غلظت: شربت ۲۵۰ mg/5 mL دقیقاً دو برابر شربت ۱۲۵ mg/5 mL دارو دارد؛ اگر داروخانه غلظت دیگری داد، حجم mL را حتماً مجدد با داروساز تطبیق دهید.",
+          "نمونه‌های ۱۲۵ و ۲۵۰ mg/5 mL از نظر غلظت دو برابر تفاوت دارند؛ هر تغییر فرآورده یا غلظت باید با داروساز و نسخه تطبیق داده شود.",
         reconstitutionFa =
-          "ابتدا پودر داخل شیشه را با تکان دادن آزاد کنید؛ سپس آب جوشیده سردشده را در دو مرحله تا خط نشانه روی بطری بریزید و هر بار خوب تکان دهید تا یکنواخت شود.",
-        openedShelfLifeFa = "پس از حل‌کردن: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال (۲–۸°C)",
-        measurementGuidanceFa = "پیش از هر نوبت شیشه را ۱۰–۱۵ ثانیه تکان دهید و دقیق با سرنگ مدرج mL بکشید.",
-        criticalDonTsFa = "دوره تجویزی پزشک را نیمه‌کاره قطع نکنید و شربت باقی‌مانده بعد از ۱۴ روز را دور بریزید.",
+          "اگر داروخانه فرآورده را آماده نکرده است، فقط نوع و حجم حلال و مراحل بازسازی درج‌شده در بروشور همان بطری را رعایت کنید. حجم نهایی بطری برابر حجم آب افزودنی نیست. در صورت ابهام، قبل از آماده‌سازی با داروساز هماهنگ کنید.",
+        openedShelfLifeFa = "مدت و دمای نگهداری از برچسب همان فرآورده. نمونه برچسب آمریکایی DailyMed برای ۱۲۵ و ۲۵۰ mg/5 mL: دورریزی پس از ۱۴ روز؛ یخچال ترجیحی، نه الزامی. قابل تعمیم به برند ایرانی نیست.",
+        measurementGuidanceFa = "قبل از هر نوبت طبق بروشور خوب تکان دهید؛ مقدار تجویزی را با سرنگ مدرج خوراکی mL اندازه بگیرید. فاصله و طول دوره صرفاً مطابق نسخه.",
+        criticalDonTsFa = "تاریخ بازسازی و دورریزی را داروساز مشخص کند. دارو را طبق دوره تجویزی مصرف کنید؛ باقی‌مانده را برای بیماری دیگر نگه ندارید.",
         searchAliases = "آموکسی سیلین آموکسی‌سیلین ۱۲۵ ۲۵۰ سوسپانسیون آنتی بیوتیک فاراموکس",
       ),
       PediatricSuspensionGuide(
@@ -97,19 +104,19 @@ object PediatricSuspensionAndFormulaCatalog {
         requiresPrescription = true,
         concentrationsFa =
           listOf(
-            "۱۵۶ mg در ۵ mL (نسبت ۴:۱)",
-            "۲۲۸ mg در ۵ mL (نسبت ۷:۱ — هر ۱۲ ساعت)",
-            "۳۱۲ mg در ۵ mL (نسبت ۴:۱)",
-            "۴۵۷ mg در ۵ mL (نسبت ۷:۱ — هر ۱۲ ساعت)",
+            "۱۲۵ + ۳۱٫۲۵ mg در ۵ mL (آموکسی‌سیلین + کلاولانات)",
+            "۲۰۰ + ۲۸٫۵ mg در ۵ mL",
+            "۲۵۰ + ۶۲٫۵ mg در ۵ mL",
+            "۴۰۰ + ۵۷ mg در ۵ mL",
           ),
         concentrationAlertFa =
-          "چهار غلظت کاملاً متفاوت در بازار ایران! نسبت‌های ۱۵۶ و ۳۱۲ معمولاً هر ۸ ساعت ولی ۲۲۸ و ۴۵۷ معمولاً هر ۱۲ ساعت تجویز می‌شوند. جایگزینی خودسرانه بین این ۴ عدد باعث خطای شدید دوز کلاولانات می‌شود.",
+          "هر دو ماده مؤثره را جداگانه بر حسب mg/5 mL بررسی کنید؛ نسبت‌های ۴:۱ و حدود ۷:۱ معادل نیستند. از جمع دو ماده برای محاسبه دوز آموکسی‌سیلین یا تعیین فاصله مصرف استفاده نکنید.",
         reconstitutionFa =
-          "پودر را تکان دهید، با آب جوشیده سردشده در دو نوبت دقیق تا خط نشانه رقیق کنید و پیش از هر بار مصرف به خوبی تکان دهید.",
-        openedShelfLifeFa = "پس از حل‌کردن: حداکثر ۷ روز فقط در یخچال (۲–۸°C)",
-        measurementGuidanceFa = "همراه یا بلافاصله در شروع غذا با سرنگ mL داده شود تا دل‌درد و تهوع کمتر شود.",
+          "اگر داروخانه فرآورده را آماده نکرده است، فقط نوع و حجم حلال و مراحل بازسازی درج‌شده در بروشور همان بطری را رعایت کنید. حجم نهایی بطری برابر حجم آب افزودنی نیست. در صورت ابهام، قبل از آماده‌سازی با داروساز هماهنگ کنید.",
+        openedShelfLifeFa = "نگهداری پس از بازسازی طبق برچسب همان فرآورده؛ نمونه AUGMENTIN آمریکا: یخچال و دورریزی پس از ۱۰ روز؛ نمونه Augmentin Duo بریتانیا ۴۰۰/۵۷: یخچال و ۷ روز. این اعداد دستور عمومی برندهای ایران نیستند.",
+        measurementGuidanceFa = "در برچسب AUGMENTIN مصرف در ابتدای غذا توصیه شده است؛ برای فرآورده تجویزشده دستور همان برچسب و داروساز را رعایت کنید. قبل از مصرف خوب تکان دهید و با سرنگ خوراکی اندازه بگیرید.",
         criticalDonTsFa =
-          "اگر رنگ سوسپانسیون تیره یا قهوه‌ای شد یا بیش از ۷ روز از حل‌کردن گذشت، به هیچ وجه مصرف نکنید و دور بریزید.",
+          "تاریخ دورریزی و زنجیره دمایی را بررسی کنید؛ تغییر رنگ یا نگهداری نامطمئن نیازمند بررسی داروساز است. ظاهر طبیعی به تنهایی پایداری را ثابت نمی‌کند.",
         searchAliases = "کوآموکسی کلاو کواموکسی کلاو آگمنتین فارمنتین ۱۵۶ ۲۲۸ ۳۱۲ ۴۵۷",
       ),
       PediatricSuspensionGuide(
@@ -120,13 +127,13 @@ object PediatricSuspensionAndFormulaCatalog {
         requiresPrescription = true,
         concentrationsFa = listOf("۱۰۰ mg در ۵ mL", "۲۰۰ mg در ۵ mL (دوبرابر غلیظ‌تر)"),
         concentrationAlertFa =
-          "بسیار مهم: هر دو غلظت ۱۰۰ و ۲۰۰ در داروخانه‌های ایران موجود است! اشتباه گرفتن ۲۰۰ به جای ۱۰۰ دوز کودک را دو برابر می‌کند.",
+          "نمونه‌های ۱۰۰ و ۲۰۰ mg/5 mL دو برابر تفاوت غلظت دارند. نام ژنریک و حجم به تنهایی برای تطبیق نسخه کافی نیست.",
         reconstitutionFa =
-          "طبق بروشور کارخانه (با حلال داخل جعبه یا آب جوشیده سردشده تا خط نشانه) آماده و پیش از هر نوبت کامل تکان داده شود.",
-        openedShelfLifeFa = "پس از حل‌کردن: ۵ تا ۱۰ روز در دمای اتاق (طبق بروشور برند)",
-        measurementGuidanceFa = "معمولاً روزی ۱ نوبت در ساعت ثابت با سرنگ مدرج mL؛ غلظت روی جعبه چک شود.",
+          "اگر داروخانه فرآورده را آماده نکرده است، فقط نوع و حجم حلال و مراحل بازسازی درج‌شده در بروشور همان بطری را رعایت کنید. حجم نهایی بطری برابر حجم آب افزودنی نیست. در صورت ابهام، قبل از آماده‌سازی با داروساز هماهنگ کنید.",
+        openedShelfLifeFa = "دما و مهلت از برچسب همان فرآورده؛ نمونه‌های DailyMed: ۱۰ روز پس از بازسازی با محدوده ۵ تا ۳۰ یا ۵ تا ۲۵ درجه سانتی‌گراد، بسته به برچسب. حکم عمومی ممنوعیت یخچال یا دمای اتاق صادر نشود.",
+        measurementGuidanceFa = "قبل از هر نوبت طبق بروشور خوب تکان دهید؛ مقدار تجویزی را با سرنگ مدرج خوراکی mL اندازه بگیرید. فاصله و طول دوره صرفاً مطابق نسخه.",
         criticalDonTsFa =
-          "برخی برندهای آزیترومایسین نباید در یخچال نگهداری شوند (غلیظ یا تلخ می‌شوند)؛ حتماً دمای نگهداری روی همان جعبه را بخوانید.",
+          "تعداد روزهای پایداری پس از بازسازی برابر طول دوره تجویزی نیست. باقیمانده را برای درمان بعدی نگه ندارید.",
         searchAliases = "آزیترومایسین ازیترومایسین ۱۰۰ ۲۰۰ زیتروماکس سوسپانسیون",
       ),
       PediatricSuspensionGuide(
@@ -135,14 +142,14 @@ object PediatricSuspensionAndFormulaCatalog {
         genericNameEn = "Cefixime Oral Suspension",
         categoryFa = "آنتی‌بیوتیک سوسپانسیون (نیازمند نسخه)",
         requiresPrescription = true,
-        concentrationsFa = listOf("۱۰۰ mg در ۵ mL (استاندارد رایج ایران)"),
+        concentrationsFa = listOf("۱۰۰ mg در ۵ mL", "۲۰۰ mg در ۵ mL (نمونه برچسب مرجع)"),
         concentrationAlertFa =
-          "اگرچه اغلب برندها ۱۰۰ mg/5 mL هستند، همیشه عدد mg در ۵ mL و حجم کل بطری را با نسخه پزشک تطبیق دهید.",
+          "نمونه‌های ۱۰۰ و ۲۰۰ mg/5 mL در برچسب‌های مرجع متفاوت‌اند؛ موجودی و غلظت هر فرآورده ایرانی باید جداگانه تطبیق داده شود.",
         reconstitutionFa =
-          "پودر را با تکان دادن از دیواره جدا کنید، آب جوشیده سردشده را در دو مرحله تا خط نشانه اضافه و کامل حل کنید.",
-        openedShelfLifeFa = "پس از حل‌کردن: حداکثر ۱۴ روز در دمای اتاق یا یخچال (طبق بروشور)",
-        measurementGuidanceFa = "پیش از هر بار کشیدن با سرنگ mL، بطری را ۱۵–۲۰ ثانیه تکان دهید.",
-        criticalDonTsFa = "در صورت بروز اسهال شدید یا خون در مدفوع حین مصرف آنتی‌بیوتیک، فوری با پزشک تماس بگیرید.",
+          "اگر داروخانه فرآورده را آماده نکرده است، فقط نوع و حجم حلال و مراحل بازسازی درج‌شده در بروشور همان بطری را رعایت کنید. حجم نهایی بطری برابر حجم آب افزودنی نیست. در صورت ابهام، قبل از آماده‌سازی با داروساز هماهنگ کنید.",
+        openedShelfLifeFa = "در نمونه برچسب DailyMed برای سوسپانسیون ۱۰۰ و ۲۰۰ mg/5 mL: ۱۴ روز در دمای اتاق یا یخچال؛ دستور و تاریخ دورریزی فرآورده تحویلی باید تأیید شود.",
+        measurementGuidanceFa = "قبل از هر نوبت طبق بروشور خوب تکان دهید؛ مقدار تجویزی را با سرنگ مدرج خوراکی mL اندازه بگیرید. فاصله و طول دوره صرفاً مطابق نسخه.",
+        criticalDonTsFa = "در صورت اسهال شدید یا خون در مدفوع حین یا پس از درمان، ارزیابی پزشکی لازم است.",
         searchAliases = "سفیکسیم سفکسیم ۱۰۰ سوسپانسیون آنتی بیوتیک",
       ),
       PediatricSuspensionGuide(
@@ -161,7 +168,7 @@ object PediatricSuspensionAndFormulaCatalog {
         concentrationAlertFa =
           "قطره استامینوفن بیش از ۴ برابر شربت ۱۲۰ mg غلیظ‌تر است! هرگز حجم سرنگ قطره و شربت را یکی نگیرید.",
         reconstitutionFa = "آماده مصرف است؛ سوسپانسیون ایبوپروفن را پیش از هر نوبت ۲۰ ثانیه تکان دهید.",
-        openedShelfLifeFa = "پس از بازشدن: دمای اتاق زیر ۲۵–۳۰°C، تا زمان انقضا (درپوش ایمن بسته شود)",
+        openedShelfLifeFa = "شرایط نگهداری و مدت مصرف پس از بازشدن به فرآورده وابسته است؛ از تاریخ انقضای چاپ‌شده به تنهایی برای تعیین مهلت پس از بازشدن استفاده نکنید.",
         measurementGuidanceFa = "فقط با سرنگ مدرج mL بر اساس وزن فعلی کودک و فاصله زمانی ایمن.",
         criticalDonTsFa = "ایبوپروفن در نوزاد زیر ۶ ماه یا کودک دچار کم‌آبی/استفراغ بدون دستور پزشک ممنوع است.",
         searchAliases = "استامینوفن قطره شربت ۱۲۰ ۱۶۰ ایبوپروفن پروفن بروفن ۱۰۰ ۲۰۰",
@@ -181,7 +188,7 @@ object PediatricSuspensionAndFormulaCatalog {
         concentrationAlertFa =
           "قطره ستیریزین دقیقاً ۱۰ برابر شربت ستیریزین غلیظ‌تر است! اشتباه گرفتن ۱ mL قطره به جای ۱ mL شربت باعث خواب‌آلودگی شدید می‌شود.",
         reconstitutionFa = "آماده مصرف است؛ با سرنگ مدرج یا قطره‌چکان اختصاصی خود جعبه اندازه‌گیری شود.",
-        openedShelfLifeFa = "پس از بازشدن: دمای اتاق دور از نور؛ مصرف مطابق دستور پزشک",
+        openedShelfLifeFa = "شرایط نگهداری و مهلت پس از بازشدن مطابق برچسب دقیق همان فرآورده.",
         measurementGuidanceFa = "در کودک زیر ۲ سال، مصرف ضدحساسیت‌ها صرفاً باید با تجویز پزشک باشد.",
         criticalDonTsFa = "شربت‌های ضدحساسیت یا سرماخوردگی را خودسرانه برای خواباندن شیرخوار استفاده نکنید.",
         searchAliases = "ستیریزین ستیریزن قطره شربت کتوتیفن حساسیت آلرژی",
@@ -197,7 +204,7 @@ object PediatricSuspensionAndFormulaCatalog {
         clinicalRoleFa = "تنظیم‌شده نزدیک به شیر مادر برای نوزادانی که به هر دلیل از شیرخشک استفاده می‌کنند.",
         exampleBrandsFa = listOf("آپتامیل ۱", "نان اپتی‌پرو ۱", "ببلاک ۱", "بیومیل پلاس ۱", "سوپرامیل ۱", "گیگوز ۱"),
         requiresClinicianOrder = false,
-        preparationRuleFa = "معمولاً ۱ پیمانه هم‌سطح به ازای هر ۳۰ mL آب جوشیده خنک‌شده (~۴۰°C)؛ پیمانه فشرده نشود.",
+        preparationRuleFa = "نسبت آب و پودر و نوع پیمانه را از برچسب همان فرآورده بخوانید؛ دما به شرایط کودک و دستور معتبر آماده‌سازی بستگی دارد.",
         safetyNoteFa = "در ۶ ماه اول تغذیه انحصاری با شیر مادر یا شیرخشک استاندارد است؛ آب اضافه یا عسل ممنوع است.",
       ),
       VerifiedInfantFormulaGroup(
@@ -214,10 +221,10 @@ object PediatricSuspensionAndFormulaCatalog {
         id = "stage_3_12m_plus",
         titleFa = "شیرخشک پایه ۳ (رشد کودک بالای ۱ سال)",
         ageRangeFa = "۱۲ ماه به بالا",
-        clinicalRoleFa = "مکمل رشد کودکان نوپا در کنار غذای سفره؛ غنی‌شده با آهن، ویتامین D و روی.",
+        clinicalRoleFa = "رده تجاری محصولات کودکان نوپا؛ برای همه کودکان لازم نیست. نیاز تغذیه‌ای و ترکیب دقیق فرآورده باید بررسی شود.",
         exampleBrandsFa = listOf("آپتامیل ۳", "نان اپتی‌پرو ۳", "ببلاک ۳"),
         requiresClinicianOrder = false,
-        preparationRuleFa = "با آب جوشیده سردشده آماده و در لیوان یا شیشه تمیز داده شود.",
+        preparationRuleFa = "طبق دستور دقیق برچسب همان فرآورده، با آب سالم و ظرف تمیز آماده شود.",
         safetyNoteFa = "در صورت مصرف شیرخشک غنی‌شده، دریافت هم‌زمان قطره آهن و ویتامین‌ها را با پزشک جمع‌بندی کنید.",
       ),
       VerifiedInfantFormulaGroup(
@@ -227,27 +234,29 @@ object PediatricSuspensionAndFormulaCatalog {
         clinicalRoleFa = "فرمولاسیون غلیظ‌شده برای کاهش برگرداندن شیر (AR) یا پروتئین جزئی هیدرولیزشده/لاکتوز کمتر برای کولیک و نفخ (Comfort).",
         exampleBrandsFa = listOf("ببلاک AR (آنتی‌رفلاکس)", "ببلاک کامفورت"),
         requiresClinicianOrder = true,
-        preparationRuleFa = "نوع AR پس از تکان‌دادن چند دقیقه می‌ماند تا غلیظ شود و ممکن است به سرشیشه با سوراخ کمی بزرگ‌تر نیاز داشته باشد.",
+        preparationRuleFa = "زمان انتظار، روش مخلوط‌کردن و نوع سرشیشه فقط مطابق دستور همان فرآورده و نظر تیم درمان؛ سوراخ سرشیشه را خودسرانه تغییر ندهید.",
         safetyNoteFa = "انتخاب یا تعویض بین شیرخشک معمولی، AR و کامفورت باید با تشخیص پزشک کودک انجام شود.",
       ),
       VerifiedInfantFormulaGroup(
         id = "specialty_allergy_lf_soy",
         titleFa = "شیرخشک تخصصی حساسیت (HA/پپتی)، بدون لاکتوز (LF/AL110) و سویا",
         ageRangeFa = "فقط با تجویز پزشک اطفال",
-        clinicalRoleFa = "پروتئین هیدرولیزشده برای پیشگیری یا مدیریت حساسیت به پروتئین شیر گاو، بدون لاکتوز برای اسهال طولانی/عدم تحمل لاکتوز، یا پایه سویا.",
+        clinicalRoleFa = "فرمول‌های تخصصی با ترکیبات و کاربردهای متفاوت؛ HA، پپتی، LF و سویا معادل یکدیگر نیستند و انتخاب آن‌ها نیازمند ارزیابی پزشک است.",
         exampleBrandsFa = listOf("آپتامیل پپتی ۱ و ۲", "نان HA ۱", "نان AL 110", "ببلاک LF", "بیومیل سوی"),
         requiresClinicianOrder = true,
-        preparationRuleFa = "دمای آب و شست‌وشوی دقیق شیشه بسیار حیاتی است؛ قوطی بازشده حداکثر ۳–۴ هفته در جای خشک و خنک (نه یخچال) بماند.",
-        safetyNoteFa = "در حساسیت ثابت‌شده به شیر گاو، نان HA کافی نیست و نیاز به فرم کاملاً هیدرولیزشده (مثل پپتی) با نسخه پزشک است.",
+        preparationRuleFa = "دستور آماده‌سازی و مدت مصرف پس از بازشدن قوطی باید از برچسب همان فرآورده بررسی شود؛ برای فرمول‌های تخصصی با تیم درمان هماهنگ کنید.",
+        safetyNoteFa = "HA با هیدرولیز جزئی برای درمان حساسیت اثبات‌شده به پروتئین شیر گاو مناسب نیست؛ پزشک نوع فرمول درمانی را تعیین می‌کند.",
       ),
     )
 
   val UNIVERSAL_FORMULA_SAFETY_RULES_FA: List<String> =
     listOf(
-      "آب جوشیده را بگذارید تا حدود ۴۰ درجه (ولرم مایل به گرم) خنک شود؛ آب داغ ویتامین‌ها و پروبیوتیک شیرخشک را تخریب می‌کند.",
-      "پیمانه را سرپُر اما بدون فشرده‌کردن بردارید و فقط از پیمانه داخل همان قوطی استفاده کنید.",
-      "شیرخشک آماده‌شده در دمای اتاق حداکثر ۱ تا ۲ ساعت قابل مصرف است؛ باقی‌مانده تغذیه کودک را دوباره گرم نکنید و دور بریزید.",
-      "قوطی بازشده شیرخشک را در جای خشک و خنک (نه داخل یخچال به‌علت رطوبت) نگه دارید و حداکثر ظرف ۳ تا ۴ هفته مصرف کنید.",
+      "پودر شیرخشک استریل نیست. CDC برای اغلب شیرخواران رعایت دستور سازنده با آب سالم را توصیه می‌کند؛ WHO برای پودر شیرخشک دستور آماده‌سازی با آب حداقل ۷۰ درجه دارد. در نوزاد زیر ۲ ماه، نارس یا دارای ضعف ایمنی، احتیاط‌های ویژه CDC و نظر تیم درمان ضروری است. در صورت تعارض دستورها، از پزشک یا داروساز راهنمایی بگیرید.",
+      "ابتدا حجم دقیق آب را اندازه بگیرید، سپس پودر را با پیمانه همان قوطی و دقیقاً مطابق دستور برچسب (پیمانه هم‌سطح در صورت ذکر) اضافه کنید؛ پودر یا آب اضافه نکنید.",
+      "طبق CDC، شیرخشک آماده‌شده حداکثر تا ۲ ساعت پس از تهیه و ۱ ساعت پس از شروع تغذیه مصرف شود؛ اگر تغذیه شروع نشده و بلافاصله در یخچال گذاشته شود، حداکثر ۲۴ ساعت. باقی‌مانده شیشه پس از تغذیه دور ریخته شود؛ دستور سخت‌گیرانه‌تر فرآورده مقدم است.",
+      "قوطی پودر را در جای خشک و خنک با در بسته نگهداری کنید؛ مدت مصرف پس از بازشدن و شرایط دقیق نگهداری از برچسب همان محصول تعیین می‌شود. تاریخ بازشدن را ثبت کنید.",
+      "برای گروه‌های پرخطر، شیرخشک مایع آماده مصرف (RTF) در صورت مناسب‌بودن و دسترسی گزینه‌ای برای کاهش خطر آلودگی پودر است؛ فرمول تخصصی فقط با تیم درمان انتخاب شود.",
+      "دست‌ها و تجهیزات تغذیه را تمیز کنید؛ برای گروه‌های پرخطر ضدعفونی تجهیزات اهمیت ویژه دارد. پس از آماده‌سازی با آب داغ، پیش از تغذیه آن را تا دمای مناسب خنک کنید؛ از مایکروویو استفاده نکنید.",
     )
 
   fun recommendFormulaGroupId(ageMonths: Int?): String? =
@@ -314,7 +323,7 @@ fun PediatricSuspensionReferenceCard(modifier: Modifier = Modifier) {
             color = colors.ink,
           )
           Text(
-            text = "تفاوت غلظت برندهای ایران (مثلاً ۱۲۵ در برابر ۲۵۰) و زمان نگهداری پس از حل‌کردن",
+            text = "نمونه غلظت و برچسب مرجع؛ دستور فرآورده ایرانی باید جداگانه بررسی شود.",
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
           )
@@ -457,6 +466,9 @@ fun PediatricSuspensionReferenceCard(modifier: Modifier = Modifier) {
               style = MaterialTheme.typography.labelSmall,
               color = colors.muted,
             )
+            PediatricSuspensionAndFormulaCatalog.SUSPENSION_REFERENCE_LABELS[item.id].orEmpty().forEach { url ->
+              androidx.compose.foundation.text.selection.SelectionContainer { Text("برچسب مرجع خارجی؛ نه تأیید فرآورده ایران:\n$url", style = MaterialTheme.typography.labelSmall) }
+            }
           }
         }
       }
@@ -503,7 +515,7 @@ fun VerifiedInfantFormulaGuideCard(
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(
-            text = "دسته‌بندی تاییدشده شیرخشک‌های ایران (بر اساس سن و کاربرد)",
+            text = "راهنمای رده‌های شیرخشک (نمونه‌ها نیازمند تطبیق برچسب ایران)",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.ExtraBold,
             color = colors.ink,
@@ -529,9 +541,9 @@ fun VerifiedInfantFormulaGuideCard(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Icon(Icons.Rounded.Verified, contentDescription = null, tint = colors.cyan.accent, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.Info, contentDescription = null, tint = colors.cyan.accent, modifier = Modifier.size(16.dp))
             Text(
-              text = "رده سنی فعال $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)}): گروه متناظر در پایین برجسته شده است.",
+              text = "رده سنی فعال $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)}): رده سنی تجاری برجسته شده؛ این به معنی انتخاب مناسب یا نیاز به تغییر شیرخشک نیست.",
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.Bold,
               color = colors.cyan.accentInk,
@@ -600,7 +612,7 @@ fun VerifiedInfantFormulaGuideCard(
               }
             }
             Text(
-              text = "روش استاندارد: ${group.preparationRuleFa}",
+              text = "دستور نیازمند تطبیق: ${group.preparationRuleFa}",
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.SemiBold,
               color = colors.cyan.accentInk,
@@ -625,7 +637,7 @@ fun VerifiedInfantFormulaGuideCard(
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
           Text(
-            text = "۴ اصل ایمنی تهیه و نگهداری هر شیرخشک",
+            text = "اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.ExtraBold,
             color = colors.gold.accentInk,
@@ -637,6 +649,7 @@ fun VerifiedInfantFormulaGuideCard(
               color = colors.ink,
             )
           }
+          androidx.compose.foundation.text.selection.SelectionContainer { Text("منابع عمومی، نه تأیید برچسب ایران:\nCDC: https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html\nWHO: https://www.who.int/publications/i/item/9789241595414\nFDA: https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know", style = MaterialTheme.typography.labelSmall, color = colors.muted) }
         }
       }
     }

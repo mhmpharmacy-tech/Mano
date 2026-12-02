@@ -31,3 +31,32 @@ test('runtime rejects admin credentials, wrong databases, and SSL override in UR
     assert.throws(()=>databaseOptions({...e,MANO_STAGE_DATABASE_URL:u}));
   assert.throws(()=>databaseOptions({MANO_STAGE_DATABASE_URL:url}));
 });
+
+import {freezeCounselingEvidence,assessCounselingReview} from './care/clinical-evidence-review.mjs';
+test('clinical review packet is content-bound, independently reviewed and never grants release',()=>{
+ const ids=['administration','food','missed','interactions','adverse','urgent','storage','followup'];
+ const input={revision:'synthetic-v1',product:'synthetic package',identity:'synthetic identity',label:'synthetic label',sections:Object.fromEntries(ids.map(id=>[id,{status:'documented',note:'synthetic note',source:'synthetic source'}]))};
+ const snapshot=freezeCounselingEvidence(input);assert.ok(snapshot);assert.equal(snapshot.sha256.length,64);
+ assert.equal(freezeCounselingEvidence({...input,sections:Object.fromEntries(Object.entries(input.sections).reverse())}).sha256,snapshot.sha256);
+ assert.notEqual(freezeCounselingEvidence({...input,label:'changed'}).sha256,snapshot.sha256);
+ assert.equal(freezeCounselingEvidence({...input,approved:true}),null);
+ assert.equal(freezeCounselingEvidence({...input,sections:{...input.sections,food:{status:'not_applicable',note:'synthetic reason',source:''}}}),null);
+ const actor=n=>({accountId:'00000000-0000-0000-0000-00000000000'+n,role:'pharmacist',verified:true,active:true});
+ const nowMs=2000;
+ const review=n=>({actor:actor(n),sha256:snapshot.sha256,decision:'accept_for_further_review',reviewedAtMs:1000,reviewDueMs:3000,rationale:'synthetic independent review'});
+ const base={snapshot,author:actor(1),first:review(2),second:review(3),nowMs};
+ const cases=[
+ [base,'PACKET_COMPLETE_NOT_AUTHORIZED'],
+ [{...base,second:null},'PENDING_INDEPENDENT_REVIEW'],
+ [{...base,second:review(2)},'REVIEWER_NOT_INDEPENDENT'],
+ [{...base,first:review(1)},'REVIEWER_NOT_INDEPENDENT'],
+ [{...base,second:{...review(3),actor:{...actor(3),active:false}}},'INVALID_REVIEW'],
+ [{...base,second:{...review(3),sha256:'0'.repeat(64)}},'INVALID_REVIEW'],
+ [{...base,second:{...review(3),reviewedAtMs:3000,reviewDueMs:4000}},'INVALID_REVIEW'],
+ [{...base,second:{...review(3),decision:'reject'}},'REJECTED'],
+ [{...base,nowMs:3000},'REVIEW_EXPIRED'],
+ [{...base,snapshot:{...snapshot,evidence:{...snapshot.evidence,label:'changed'}}},'INVALID_EVIDENCE'],
+ [{...base,snapshot:freezeCounselingEvidence({...input,sections:{...input.sections,food:{status:'unknown',note:'',source:''}}})},'INCOMPLETE_EVIDENCE']
+ ];
+ for(const [packet,status] of cases)assert.deepEqual(assessCounselingReview(packet),{status,publicationAllowed:false,careCardTransferAllowed:false});
+});

@@ -154,7 +154,7 @@ export function isFormulationAllowedForAge(
 }
 
 export function inferAgeGroupFromMonths(ageMonths: number | null | undefined): FeverAgeGroupId | null {
-  if (ageMonths === null || ageMonths === undefined) return null;
+  if (ageMonths === null || ageMonths === undefined || !Number.isFinite(ageMonths) || ageMonths < 0 || ageMonths > 144) return null;
   if (ageMonths < 3) return 'UNDER_3_MONTHS';
   if (ageMonths < 6) return 'THREE_TO_SIX_MONTHS';
   return 'OVER_6_MONTHS';
@@ -295,7 +295,11 @@ export function calculateFeverDose(
   formulation: LiquidFormulation,
   weightKg: number,
 ): FeverDoseCalculationResult {
-  const ageGroup = FEVER_AGE_GROUPS.find((g) => g.id === ageGroupId) ?? FEVER_AGE_GROUPS[2];
+  const matchedAgeGroup = FEVER_AGE_GROUPS.find((g) => g.id === ageGroupId);
+  const ageGroup = matchedAgeGroup ?? FEVER_AGE_GROUPS[0];
+  if (!matchedAgeGroup) {
+    return { ageGroup, formulation, weightKg, isBlocked: true, blockReasonFa: 'رده سنی نامعتبر است؛ محاسبه انجام نمی‌شود.', recommendedMl: 0, minSafeMl: 0, maxSafeMl: 0, recommendedMg: 0, approxDropsCount: null, isSafetyCeilingApplied: false, reminderIntervalHours: 6, maxDosesPer24h: 5, clinicalSourceTagFa: 'نیازمند بررسی بالینی' };
+  }
 
   if (ageGroupId === 'UNDER_3_MONTHS') {
     return {
@@ -324,7 +328,7 @@ export function calculateFeverDose(
       weightKg,
       isBlocked: true,
       blockReasonFa:
-        'مصرف ایبوپروفن در کودکان زیر ۶ ماه مجاز نیست. لطفاً از قطره یا شربت استامینوفن استفاده کنید.',
+        'مصرف ایبوپروفن در کودکان زیر ۶ ماه بدون دستور پزشک در این ابزار محاسبه نمی‌شود. با پزشک یا داروساز هماهنگ کنید.',
       recommendedMl: 0,
       minSafeMl: 0,
       maxSafeMl: 0,
@@ -337,7 +341,7 @@ export function calculateFeverDose(
     };
   }
 
-  const safeWeight = Math.min(MAX_FEVER_WEIGHT_KG, Math.max(MIN_FEVER_WEIGHT_KG, weightKg));
+  const safeWeight = weightKg; // evaluateLiquidDose rejects invalid weights; never substitute a different weight.
   const evalResult = evaluateLiquidDose(
     formulation,
     ageGroup.representativeAgeMonths,
@@ -365,10 +369,8 @@ export function calculateFeverDose(
 
   const rawUncappedTargetMg = safeWeight * formulation.targetMgPerKg;
   const ceilingApplied = rawUncappedTargetMg >= formulation.maxSingleDoseMg - 0.1;
-  const approxDropsCount =
-    formulation.key === 'ACETAMINOPHEN_DROPS_100'
-      ? Math.round(evalResult.recommendedMl * 20)
-      : null;
+  // No universal drops/mL factor: exact product and measuring device are not known here.
+  const approxDropsCount = null;
   const isIbuprofen = formulation.key === 'IBUPROFEN_SYRUP_100_5';
 
   return {
@@ -404,17 +406,14 @@ export function buildCaregiverReportText(
   const mlFa = formatPersianDecimal(result.recommendedMl);
   const kgFa = formatPersianDecimal(result.weightKg);
   const mgFa = toPersianDigits(Math.round(result.recommendedMg));
-  const dropsLine =
-    result.approxDropsCount !== null
-      ? `\n• معادل تقریبی با قطره‌چکان استاندارد: ${toPersianDigits(result.approxDropsCount)} قطره`
-      : '';
+  const dropsLine = result.formulation.key === 'ACETAMINOPHEN_DROPS_100' ? '\n• تبدیل به تعداد قطره بدون اطلاعات قطره‌چکان همین فرآورده انجام نمی‌شود.' : '';
   return [
     `گزارش دوز تب‌بر «${childName}» (وب‌اپ مانو کید)`,
     `• دارو: ${result.formulation.titleFa}`,
     `• وزن کودک: ${kgFa} کیلوگرم (${result.ageGroup.labelFa})`,
-    `• مقدار داده‌شده با سرنگ مدرج: ${mlFa} سی‌سی (${mgFa} میلی‌گرم)${dropsLine}`,
+    `• مقدار محاسبه‌شده (نه ثبت مصرف واقعی): ${mlFa} سی‌سی (${mgFa} میلی‌گرم)${dropsLine}`,
     `• ساعت مصرف این نوبت: ${givenAtTimeLabelFa}`,
-    `• زمان ایمن نوبت بعدی (در صورت نیاز): حدود ساعت ${nextSafeTimeLabelFa}`,
+    `• پایان حداقل فاصله زمانی: حدود ساعت ${nextSafeTimeLabelFa}؛ مجوز مصرف نیست`,
     `• منبع دوزینگ: ${result.clinicalSourceTagFa}`,
   ].join('\n');
 }

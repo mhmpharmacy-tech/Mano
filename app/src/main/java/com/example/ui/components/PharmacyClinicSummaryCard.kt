@@ -37,6 +37,9 @@ import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.formatRecordedMassFa
+import com.example.domain.util.formatRecordedWeightMassFa
+import com.example.domain.util.CLINICAL_RULE_NOTICE_FA
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
@@ -109,15 +112,19 @@ object PharmacyClinicSummaryBuilder {
     val cooldowns = FeverDoseTimelineEngine.evaluateCooldownStatuses(timelineSnapshot, nowMs)
     val nextSafeLines = buildList {
       cooldowns.forEach { st ->
+        if (st.dosesLast24h > 0) {
+          add("${st.medFamilyLabelFa}: ${formatRecordedMassFa(st.recordedMass)}")
+          add("${st.medFamilyLabelFa}: ${formatRecordedWeightMassFa(st.recordedWeightMass)}")
+        }
         if (st.nextSafeDoseTimeLabelFa != null) {
           add(
-            "${st.medFamilyLabelFa}: زودترین نوبت مجاز بعدی ساعت ${st.nextSafeDoseTimeLabelFa} " +
+            "${st.medFamilyLabelFa}: پایان حداقل فاصله زمانی ساعت ${st.nextSafeDoseTimeLabelFa} " +
               "(${PersianNormalizer.toPersianDigits(st.dosesLast24h.toString())} از ${PersianNormalizer.toPersianDigits(st.maxDoses24h.toString())} نوبت ۲۴س)"
           )
         } else if (st.dosesLast24h > 0) {
           add(
             "${st.medFamilyLabelFa}: ${PersianNormalizer.toPersianDigits(st.dosesLast24h.toString())} نوبت در ۲۴س " +
-              "(فاصله ${PersianNormalizer.toPersianDigits(st.minIntervalHours.toString())} ساعته کامل شده)"
+              "؛ ${st.statusMessageFa}"
           )
         }
       }
@@ -139,12 +146,13 @@ object PharmacyClinicSummaryBuilder {
         add("نوبت‌های اخیر تب‌بر: موردی در ۲۴ ساعت اخیر ثبت نشده")
       }
       if (nextSafeLines.isNotEmpty()) {
-        add("زمان ایمن نوبت بعدی:")
+        add("بررسی زمان ثبت‌ها؛ مجوز مصرف نیست:")
         nextSafeLines.forEach { add("• $it") }
       }
       if (redFlag != null) {
         add("هشدار بالینی فعال: $redFlag")
       }
+      add(CLINICAL_RULE_NOTICE_FA)
       add("توضیح: خلاصه داده‌های ثبت‌شده توسط خانواده برای بررسی پزشک یا داروساز.")
     }
 

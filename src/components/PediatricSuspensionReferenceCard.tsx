@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Clock, FlaskConical, Search, ShieldAlert, X } from 'lucide-react';
-import { PEDIATRIC_SUSPENSION_GUIDES } from '../data/pediatricSuspensionsAndFormulas.ts';
+import { PEDIATRIC_SUSPENSION_GUIDES, SUSPENSION_REFERENCE_LABELS } from '../data/pediatricSuspensionsAndFormulas.ts';
 import { scoreMatch } from '../domain/persianNormalizer.ts';
 
 export const PediatricSuspensionReferenceCard: React.FC = () => {
@@ -35,7 +35,7 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
               مرجع سوسپانسیون‌های رایج اطفال و عمر یخچالی
             </h2>
             <p className="mt-0.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
-              تفاوت غلظت‌های موجود در داروخانه‌های ایران (مثلاً ۱۲۵ در برابر ۲۵۰) و زمان نگهداری پس از حل‌کردن
+              نمونه غلظت و برچسب مرجع؛ دستور فرآورده ایرانی باید جداگانه بررسی شود.
             </p>
           </div>
         </div>
@@ -121,6 +121,7 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
                 <strong className="font-bold">هشدار نگهداری: </strong>
                 {item.criticalDonTsFa}
               </p>
+              {(SUSPENSION_REFERENCE_LABELS[item.id] ?? []).map((url,index)=><p key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="underline">برچسب مرجع خارجی {index+1} (نه تأیید فرآورده ایران)</a></p>)}
             </div>
           </article>
         ))}

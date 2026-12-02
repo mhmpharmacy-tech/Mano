@@ -39,6 +39,9 @@ import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.TimelineDosePoint
+import com.example.domain.util.RecordedLiquidLabel
+import com.example.domain.util.parseActualDoseTimeMs
+import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.TimelineTempPoint
 import com.example.domain.util.TriageEngine
 import com.example.domain.util.VaccinationScheduleEngine
@@ -685,9 +688,14 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     volumeMl: String,
     timeLabel: String,
     noteFa: String,
+    reportedLiquidLabel: RecordedLiquidLabel = RecordedLiquidLabel(),
   ) {
+    val actualMs = parseActualDoseTimeMs(timeLabel)
+    if (actualMs == null || formFa.isBlank() || !isRecordedDoseAmountValid(volumeMl)) {
+      showToast("مقدار، شکل دارو و تاریخ و ساعت واقعی را وارد کنید.")
+      return
+    }
     viewModelScope.launch {
-      val nowMs = System.currentTimeMillis()
       prefs.saveLocalDoseLog(
         TimelineDosePoint(
           id = "dose_${UUID.randomUUID().toString().take(8)}",
@@ -695,8 +703,9 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
           medicationNameFa = nameFa,
           dosageFormFa = formFa,
           volumeMlText = volumeMl,
-          timestampMs = FeverDoseTimelineEngine.resolveDoseTimeMs(timeLabel, nowMs) ?: nowMs,
-          givenAtLabelFa = timeLabel.ifBlank { FeverDoseTimelineEngine.formatHourMinute(nowMs) },
+          timestampMs = actualMs,
+          reportedLiquidLabel = reportedLiquidLabel,
+          givenAtLabelFa = timeLabel,
           noteFa = noteFa,
         ),
       )

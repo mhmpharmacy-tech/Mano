@@ -217,7 +217,7 @@ fun CatalogIntakeReviewCard(
           }
           if (category != null && category.id == "infant_formula") {
             Text(
-              "تفکیک سنی و کاربرد بالینی شیرخشک (جهت بازبینی)",
+              "فیلتر تجاری بر اساس رده سنی و نوع؛ نه توصیه انتخاب شیرخشک",
               style = MaterialTheme.typography.labelLarge,
               fontWeight = FontWeight.Bold,
               color = MaterialTheme.colorScheme.primary,
@@ -234,7 +234,7 @@ fun CatalogIntakeReviewCard(
                 },
                 label = {
                   Text(
-                    "متناسب با سن $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)})",
+                    "فیلتر رده سنی $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)})",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                   )

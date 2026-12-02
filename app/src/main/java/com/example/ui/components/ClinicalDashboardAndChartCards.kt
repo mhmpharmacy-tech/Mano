@@ -60,6 +60,10 @@ import com.example.domain.model.SymptomFlow
 import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.formatRecordedMassFa
+import com.example.domain.util.formatRecordedWeightMassFa
+import com.example.domain.util.ClinicalRuleReview
+import androidx.compose.ui.platform.LocalContext
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
@@ -307,6 +311,8 @@ fun FeverDoseTimelineCard(
   onOpenVisitDraftStudio: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val context = LocalContext.current
+  val clinicalReview = remember(context) { ClinicalRuleReview.inspect(runCatching { context.assets.open("fever-rule-review.json").bufferedReader().use { it.readText() } }.getOrNull()) }
   val tempFocusRequester = remember { FocusRequester() }
   var tempText by remember { mutableStateOf("") }
   var selectedSite by remember { mutableStateOf("زیربغلی") }
@@ -354,7 +360,7 @@ fun FeverDoseTimelineCard(
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       cooldownStatuses.forEach { st ->
-        val isCoolingDown = st.minutesRemaining > 0 || st.dosesLast24h >= st.maxDoses24h
+        val isCoolingDown = st.minutesRemaining > 0 || st.dosesLast24h >= st.maxDoses24h || st.duplicateCaregiverWarningFa != null
         val cardAccent = if (isCoolingDown) dangerAccent else if (st.medicationKey == "acetaminophen") tealAccent else skyAccent
         Surface(
           color = manoCardSurface(),
@@ -388,25 +394,37 @@ fun FeverDoseTimelineCard(
               style = MaterialTheme.typography.bodySmall,
               color = if (isCoolingDown) dangerAccent else MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (st.dosesLast24h > 0) {
+              Text(formatRecordedMassFa(st.recordedMass), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              Text(formatRecordedWeightMassFa(st.recordedWeightMass), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (st.nextSafeDoseTimeLabelFa != null) {
               Text(
-                text = "زودترین نوبت مجاز بعدی: ساعت ${st.nextSafeDoseTimeLabelFa}",
+                text = "پایان حداقل فاصله زمانی: ساعت ${st.nextSafeDoseTimeLabelFa}؛ مجوز مصرف نیست",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.ExtraBold,
                 color = dangerAccent,
               )
             } else if (st.dosesLast24h > 0 && st.dosesLast24h < st.maxDoses24h) {
               Text(
-                text = "فاصله ایمن ${PersianNormalizer.toPersianDigits(st.minIntervalHours.toString())} ساعته کامل شده — مجاز در صورت نیاز",
+                text = if (isCoolingDown) "پیش از نوبت دیگر با پزشک یا داروساز هماهنگ کنید" else "فقط زمان بررسی شده؛ ایمنی دوز تأیید نشده",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = emeraldAccent,
+                color = if (isCoolingDown) dangerAccent else MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
           }
         }
       }
     }
+
+    Text(
+      text = "جدول فقط زمان و تعداد ثبت‌ها را بررسی می‌کند؛ مقدار کل، غلظت، وزن و تداخلات تأیید نشده‌اند.",
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+
+    Text(clinicalReview.noticeFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("clinical_rule_review_notice"))
 
     if (activeDuplicateWarnings.isNotEmpty()) {
       SeverityAlert(

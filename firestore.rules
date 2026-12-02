@@ -53,6 +53,19 @@ service cloud.firestore {
              data.consentGranted is bool && data.consentGranted == true;
     }
 
+    // This is caregiver transcription only, never clinical approval.
+    function isValidReportedLiquidLabel(label) {
+      return label is map &&
+        ((label.keys().hasOnly(['provenance']) && label.provenance == 'unknown') ||
+         (label.keys().hasAll(['provenance','ingredient','strengthMg','perMl']) &&
+          label.keys().hasOnly(['provenance','ingredient','strengthMg','perMl','weightAtDoseKg']) &&
+          label.provenance == 'caregiver-reported' &&
+          label.ingredient in ['acetaminophen','ibuprofen'] &&
+          label.strengthMg is number && label.strengthMg > 0 && label.strengthMg <= 9007199254740991 &&
+          label.perMl is number && label.perMl > 0 && label.perMl <= 9007199254740991 &&
+          (!('weightAtDoseKg' in label) || (label.weightAtDoseKg is number && label.weightAtDoseKg >= 3 && label.weightAtDoseKg <= 40))));
+    }
+
     function isValidDoseLog(data) {
       return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
              data.medicationSlug is string && data.medicationSlug.size() >= 1 && data.medicationSlug.size() <= 80 &&
@@ -61,6 +74,7 @@ service cloud.firestore {
              data.volumeMlText is string && data.volumeMlText.size() >= 1 && data.volumeMlText.size() <= 30 &&
              data.givenAtLabelFa is string && data.givenAtLabelFa.size() >= 1 && data.givenAtLabelFa.size() <= 60 &&
              data.noteFa is string && data.noteFa.size() <= 300 &&
+             (!('reportedLiquidLabel' in data) || isValidReportedLiquidLabel(data.reportedLiquidLabel)) &&
              (!('administeredAtMs' in data) ||
               (data.administeredAtMs is int && data.administeredAtMs > 0 && data.administeredAtMs <= 4102444800000));
     }
@@ -185,7 +199,7 @@ service cloud.firestore {
                        ]) &&
                        incoming().keys().hasOnly([
                          'userId', 'medicationSlug', 'medicationNameFa', 'dosageFormFa',
-                         'volumeMlText', 'givenAtLabelFa', 'noteFa', 'administeredAtMs', 'createdAt', 'updatedAt'
+                         'volumeMlText', 'givenAtLabelFa', 'noteFa', 'administeredAtMs', 'createdAt', 'updatedAt', 'reportedLiquidLabel'
                        ]) &&
                        incoming().createdAt is timestamp &&
                        incoming().createdAt <= request.time &&
@@ -202,7 +216,8 @@ service cloud.firestore {
                        incoming().updatedAt <= request.time &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
                          'dosageFormFa', 'volumeMlText', 'givenAtLabelFa', 'administeredAtMs', 'noteFa', 'updatedAt'
-                       ]);
+                       ]) &&
+                       (!('reportedLiquidLabel' in existing()) || !incoming().diff(existing()).affectedKeys().hasAny(['dosageFormFa', 'volumeMlText']));
 
       allow delete: if isOwner(userId) && isValidId(logId);
     }

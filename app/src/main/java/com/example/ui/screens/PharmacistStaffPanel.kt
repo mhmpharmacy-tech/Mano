@@ -389,6 +389,9 @@ fun PharmacistStaffPanelContent(
       }
     }
 
+    if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
+      ClinicalRuleReviewDeskNative()
+    }
     if (staffAccess.isVerifiedPharmacist) {
       if (inboxCases.isEmpty() && !isLoadingInbox) {
         SectionCard {
