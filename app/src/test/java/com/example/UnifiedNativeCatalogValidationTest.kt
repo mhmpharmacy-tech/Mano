@@ -6,9 +6,12 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import android.app.Application
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class UnifiedNativeCatalogValidationTest {
  private fun read(name:String):JSONObject {
   val file=listOf(File("../src/data/clinical-rules/$name.json"),File("src/data/clinical-rules/$name.json")).first{it.isFile}
