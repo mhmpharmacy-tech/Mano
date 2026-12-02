@@ -1,0 +1,74 @@
+name: MANO encrypted review APK delivery
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
+    paths:
+      - '.github/workflows/mano-encrypted-review-delivery.yml'
+permissions:
+  contents: read
+jobs:
+  encrypted-review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'qa/encrypted-review-apk-20261202'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '544f0517ed65d2cdc80e152e5ab3036aa53c43d8'
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+          cache-disabled: true
+      - name: Build synthetic review APK and encrypt local export
+        run: |
+          set -euo pipefail
+          umask 077
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          "$sdk/sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+          work="$(mktemp -d "$RUNNER_TEMP/mano-delivery.XXXXXXXX")"
+          trap 'rm -rf "$work"' EXIT
+          bash scripts/build-local-review-apk.sh "$work/export"
+          cat >"$work/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEOTCCAqGgAwIBAgIUOSr3S9va8qPXug2rLNqzZdRxE6YwDQYJKoZIhvcNAQEL
+          BQAwLDEqMCgGA1UEAwwhTUFOTyByZXZpZXcgQVBLIG9uZS10aW1lIHRyYW5zZmVy
+          MB4XDTI2MTIwMjA4NDc1NloXDTI2MTIxNjA4NDc1NlowLDEqMCgGA1UEAwwhTUFO
+          TyByZXZpZXcgQVBLIG9uZS10aW1lIHRyYW5zZmVyMIIBojANBgkqhkiG9w0BAQEF
+          AAOCAY8AMIIBigKCAYEAiS/XuSppL5ZxsDOH8xbzDpyk+N6ePrZP1IPrvUUvPIwo
+          eUlwd4qGVWfjyzxJP/7ITFPZN+V7mWLO7ey8LEDR6pQRQPuvkySnEvm9NOKFxD4V
+          NGJGx1hwmtlVf3HAB9WXxdOqQXtthP6XU7FmEkrcN50WSck8Rd9WACmw9ox61oLR
+          eNLAyGJ85RsSRTpHX5Q0uJ0WSswfPlKkdhzWXTUCq/fD9YqVTWbE3jEnTcRnZmKh
+          tLVZ4GGZAP10fcwwEygol7Jzehg6unn3/mgVst+ZpbHYXoYbO9gi3biq6RJmng9j
+          yFNwYWl+e6s/QjgNry6VzlO+tDv7gLcEDD0EavvRxgdWPYntzN18hs+aVaodxunS
+          q/iIe34NYQSf8Qtv7tzfFtiNk2WzqcWUuFdZygx80aFKXdjSgBHcPu2bZLjSfgai
+          Hz/W17O3BtBVPgoIfq15M1wzeQOS6jKK9JVyObUjCwvAN7q+uEOcKNktda4rn8lD
+          DxQiiB7UHceFF/LCt2u1AgMBAAGjUzBRMB0GA1UdDgQWBBRoCXr67nlp9AJSRTjU
+          9QN6rs5A/TAfBgNVHSMEGDAWgBRoCXr67nlp9AJSRTjU9QN6rs5A/TAPBgNVHRMB
+          Af8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBgQB1Wr4XjzbPwJ5pxISFj8jjFkiG
+          jGJ/7CarV2GO+EdjmPvYWH4u01Me6FsQQMjiYJPWtUDdJ9bx4s4Jy8/ZL7wxtIS3
+          kU4xBfgNHXvaF8MNPCcwduSEwCCgqC55qB5/a+lhMDOdhaNOX66/iXKy5uf90mvB
+          6aYo7SRUEhyQISpDiqh15/Eu46TQU1TwZxym7zH48PpnFZZnx9DR99iCerQ799ky
+          nqmUqPvtrq8gsG8SPZfiVto46Q3vp4niXvNrmSGcBf1SaZVVU8fBLvTiBTNXdFHP
+          c4GBr/5G3nJBt2aVpEXxoyAkSKRaNfVar72O+aRZe2Zv3L9Xs3zLf2bJp8XeT+HW
+          Hx4QHG6+vFR/5eG7pxhP6kwMjp21lRCOBv/fzvzSizdn2Gh/7PFLKqUtTpoe+POA
+          Rk56D1FSfxwl1C5tEfmEuym6Khuht0T3f9RmSZOwZsc+o1OqzKB7XfmoOQWbhxN5
+          IG9VhrGNFduHBUsrrifETyFG4v3uGiN2XLdroqo=
+          -----END CERTIFICATE-----
+          CERT
+          (cd "$work/export" && zip -q "$work/review.zip" MANO-Kid-Review.apk SHA256SUMS BUILD_INFO.txt)
+          mkdir -p "$RUNNER_TEMP/mano-encrypted"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$work/review.zip" -outform DER -out "$RUNNER_TEMP/mano-encrypted/MANO-Kid-Review.cms" -recip "$work/recipient.pem" -keyopt rsa_padding_mode:oaep -keyopt rsa_oaep_md:sha256
+          test -s "$RUNNER_TEMP/mano-encrypted/MANO-Kid-Review.cms"
+      - name: Upload only encrypted package
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-review-encrypted
+          path: ${{ runner.temp }}/mano-encrypted/MANO-Kid-Review.cms
+          if-no-files-found: error
+          retention-days: 7
