@@ -90,5 +90,23 @@ class CoverageTest(unittest.TestCase):
         self.assertFalse(module.is_placeholder_url("https://example.invalid/AttachmentApi/LoadAttachment?id=123"))
 
 
+    def test_group_coverage_never_counts_unverified_download_as_ready(self):
+        def group(n, candidates):
+            return dict(group=["individual",n], members=[n], candidates=candidates)
+        queue=[group("a",[]),group("b",["b"]),group("c",["c"]),
+               group("d",["d"]),group("e",["e"]),group("f",["f","g"])]
+        report=[dict(id="b",status="candidate_unreviewed"),
+                dict(id="c",status="not_acquired"),
+                dict(id="d",status="duplicate_needs_identity_review"),
+                dict(id="e",status="candidate_unreviewed"),
+                dict(id="f",status="not_acquired"),dict(id="g",status="candidate_unreviewed")]
+        result=module.build_group_coverage(queue,report,{"c":"url","d":"url","e":"url","f":"url"})
+        self.assertEqual(result["counts"],dict(total_groups=6,missing_reference=1,
+            needs_visual_screen=1,screened_not_acquired=2,duplicate_needs_identity_review=1,
+            ready_for_staging=1,approved=0))
+        self.assertEqual(result["items"][4]["candidate"],"e")
+        self.assertIsNone(result["items"][5]["candidate"])
+
+
 if __name__ == "__main__":
     unittest.main()
