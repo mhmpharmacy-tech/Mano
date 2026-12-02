@@ -53,4 +53,6 @@ fun ClinicalRuleReviewDeskNative() {
       }
     }
   }
+  G6pdReviewDeskNative()
+
 }

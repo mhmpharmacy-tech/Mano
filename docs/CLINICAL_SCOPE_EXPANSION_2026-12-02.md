@@ -30,3 +30,6 @@ P0: stabilize existing PR and tests, then G6PD, formula preparation, antibiotic/
 
 ## Current engineering blockers
 Previous head 71fe8b9 web static check failed TS6133 (unused React import in ClinicalRuleReviewDesk.tsx); fix removes only unused default import. Android recovery run 46828516081 passed build/unit test stages but failed my-child emulator screen check. Diagnostic artifact 15579311580 UI hierarchy shows system dialog "Pixel Launcher isn't responding", not a verified MANO application defect. Require a successful fresh run; preserve smoke test and do not certify Android on that evidence. No production deploy, rule activation, infrastructure or database changes.
+
+## CL-01 implementation checkpoint
+Added a shared, read-only G6PD review dataset (12 selected exact generic ingredients; CPIC 2023 Table 2 and sulfamethoxazole discussion), exact-name search in verified pharmacist workspaces, distinct risk and recommendation strength, and fail-closed invalid-manifest handling. Primaquine and aspirin are deferred because classification depends on regimen/dose. Unknown, partial names, brands and combinations are never mapped to a risk category automatically. Local labeling, phenotype, clinical review, full product reconciliation, family-facing module and actual clinical activation are pending. No treatment recommendation or patient information is recorded.

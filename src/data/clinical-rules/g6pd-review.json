@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-02.g6pd.draft.1",
+  "mode": "REVIEW_ONLY",
+  "source": {
+    "publisher": "CPIC",
+    "edition": "Clin Pharmacol Ther. 2023;113:973–985",
+    "doi": "10.1002/cpt.2735",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10281211/",
+    "locator": "Table 2; Tables 3–5; sulfamethoxazole section",
+    "retrievedOn": "2026-12-02"
+  },
+  "entries": [
+    {
+      "ingredient": "dapsone",
+      "fa": "داپسون",
+      "risk": "HIGH",
+      "strength": "STRONG",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "methylene blue",
+      "fa": "متیلن بلو",
+      "risk": "HIGH",
+      "strength": "MODERATE",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "pegloticase",
+      "fa": "پگلوتیکاز",
+      "risk": "HIGH",
+      "strength": "STRONG",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "rasburicase",
+      "fa": "راسبوریکاز",
+      "risk": "HIGH",
+      "strength": "STRONG",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "tafenoquine",
+      "fa": "تافنوکین",
+      "risk": "HIGH",
+      "strength": "STRONG",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "toluidine blue",
+      "fa": "تولوئیدین بلو",
+      "risk": "HIGH",
+      "strength": "MODERATE",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "nitrofurantoin",
+      "fa": "نیتروفورانتوئین",
+      "risk": "MEDIUM",
+      "strength": "OPTIONAL",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "chloramphenicol",
+      "fa": "کلرامفنیکل",
+      "risk": "LOW_TO_NO",
+      "strength": "MODERATE",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "chloroquine",
+      "fa": "کلروکین",
+      "risk": "LOW_TO_NO",
+      "strength": "MODERATE",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "ciprofloxacin",
+      "fa": "سیپروفلوکساسین",
+      "risk": "LOW_TO_NO",
+      "strength": "OPTIONAL",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "hydroxychloroquine",
+      "fa": "هیدروکسی کلروکین",
+      "risk": "LOW_TO_NO",
+      "strength": "MODERATE",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    },
+    {
+      "ingredient": "sulfamethoxazole",
+      "fa": "سولفامتوکسازول",
+      "risk": "LOW_TO_NO",
+      "strength": "OPTIONAL",
+      "status": "NEEDS_CLINICAL_REVIEW"
+    }
+  ],
+  "limitationsFa": [
+    "طبقه‌بندی منتخب CPIC برای خطر همولیز مرتبط با G6PD است، نه ارزیابی کامل ایمنی دارو در کودک.",
+    "ریسک کم تا ناچیز به معنی مجاز بودن مصرف نیست. عفونت، دوز، همولیز مزمن و شرایط فردی اهمیت دارند.",
+    "پریماکین و آسپرین به علت وابستگی طبقه‌بندی به رژیم یا دوز در این نسخه جست‌وجو نمی‌شوند.",
+    "نام تجاری، فرآورده ترکیبی، ترکیبات گیاهی و محصول نامشخص باید جداگانه تطبیق داده شوند.",
+    "برچسب ایران، اندیکاسیون اطفال و تأیید مستقل داروساز هنوز تکمیل نشده‌اند."
+  ],
+  "reviewers": [],
+  "frozenEvidenceHash": null
+}

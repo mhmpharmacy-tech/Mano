@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {G6pdReviewDesk} from './G6pdReviewDesk.tsx';
 import {clinicalReviewWorksheet, buildClinicalReviewWorksheetText} from '../domain/clinicalRuleReview.ts';
 
 export function ClinicalRuleReviewDesk() {
@@ -35,5 +36,6 @@ export function ClinicalRuleReviewDesk() {
         <p role="status">{notice}</p>
       </div>}
     </>}
+    <G6pdReviewDesk />
   </section>;
 }

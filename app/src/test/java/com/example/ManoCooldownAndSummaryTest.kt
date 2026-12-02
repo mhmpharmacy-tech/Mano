@@ -15,6 +15,7 @@ import com.example.domain.util.recordedLiquidLabelFromCloud
 import com.example.domain.util.summarizeRecordedMass
 import com.example.domain.util.summarizeRecordedWeightMass
 import com.example.domain.util.ClinicalRuleReview
+import com.example.domain.util.G6pdReview
 import com.example.domain.util.clinicalReviewWorksheet
 import com.example.domain.util.buildClinicalReviewWorksheetText
 import org.robolectric.RuntimeEnvironment
@@ -341,5 +342,18 @@ class ManoCooldownAndSummaryTest {
     }
     assertNull(buildClinicalReviewWorksheetText(raw,"missing"))
     assertNull(clinicalReviewWorksheet(raw.replace("REVIEW_ONLY","ACTIVE")))
+  }
+  @Test
+  fun g6pdReviewUsesExactIngredientsAndRemainsLocked() {
+    val raw=RuntimeEnvironment.getApplication().assets.open("g6pd-review.json").bufferedReader().use{it.readText()}
+    val d=G6pdReview.load(raw)
+    assertEquals(12,d?.entries?.size)
+    assertEquals("HIGH",G6pdReview.find(d,"dapsone")?.risk)
+    assertEquals("MEDIUM",G6pdReview.find(d,"نیتروفورانتوئین")?.risk)
+    assertEquals("LOW_TO_NO",G6pdReview.find(d,"sulfamethoxazole")?.risk)
+    assertEquals("OPTIONAL",G6pdReview.find(d,"sulfamethoxazole")?.strength)
+    listOf("","primaquine","aspirin","acetaminophen","co-trimoxazole","dapsone + other","داپ").forEach{assertNull(G6pdReview.find(d,it))}
+    assertNull(G6pdReview.load(raw.replace("REVIEW_ONLY","ACTIVE")))
+    assertNull(G6pdReview.load(raw.replace("NEEDS_CLINICAL_REVIEW","APPROVED")))
   }
 }
