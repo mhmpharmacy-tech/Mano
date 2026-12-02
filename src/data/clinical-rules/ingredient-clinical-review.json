@@ -1181,6 +1181,93 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "lactulose-syrup",
+      "active": "لاکتولوز",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ملین اسموتیک",
+      "scope": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران.",
+      "warnings": [
+        "نفخ، درد شکم و تهوع ممکن است رخ دهد.",
+        "عدم بهبود پس از دو تا سه روز نیازمند بازبینی است."
+      ],
+      "interactions": [
+        "مرجع آموزشی فهرست جامع تداخلات ندارد؛ بررسی مستقل لازم است."
+      ],
+      "administration": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود.",
+      "source": "https://www.medicinesforchildren.org.uk/medicines/lactulose-for-constipation/",
+      "sourceSection": "How much; administration; onset; side effects",
+      "dose": null,
+      "productKeys": [
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:lactulose-yarateb",
+        "family:lactulose-razak",
+        "family:lactulose-asa",
+        "family:lactulose-alborz",
+        "family:lactulose-ramo"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "metronidazole-suspension",
+      "active": "مترونیدازول",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "className": "ضدمیکروب نیتروایمیدازول",
+      "scope": "عفونت باکتریایی حساس طبق تجویز؛ اندیکاسیون و دوز اختصاصی نیازمند مرجع مستقل است.",
+      "warnings": [
+        "تهوع، درد شکم، اسهال و طعم فلزی ممکن است رخ دهند.",
+        "اسهال شدید یا خونی نیازمند ارزیابی است."
+      ],
+      "interactions": [
+        "مرجع آموزشی بر بررسی همه داروهای همزمان تاکید دارد؛ فهرست تداخلات اختصاصی هنوز تکمیل نشده."
+      ],
+      "administration": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود.",
+      "source": "https://www.medicinesforchildren.org.uk/medicines/metronidazole-for-bacterial-infections/",
+      "sourceSection": "Administration; side effects; other medicines",
+      "dose": null,
+      "productKeys": [
+        "family:metronidazole-emad",
+        "family:metronidazole-pakdaru",
+        "family:metromax-tehranchemie",
+        "family:metronidazole-alhavi"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "nystatin-oral-powder",
+      "active": "نیستاتین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "ضدقارچ پلی ان",
+      "scope": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی.",
+      "warnings": [
+        "تهوع، تحریک مخاط و بثورات ممکن است رخ دهند."
+      ],
+      "interactions": [
+        "فهرست جامع تداخلات نیازمند بررسی مستقل است."
+      ],
+      "administration": "بازسازی و پایداری پس از بازسازی فقط طبق برچسب بسته؛ پس از آماده سازی طبق دستور تکان داده شود، تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود.",
+      "source": "https://www.medicinesforchildren.org.uk/medicines/nystatin-for-candida-infections/",
+      "sourceSection": "Administration; side effects; liquid formulation only",
+      "dose": null,
+      "productKeys": [
+        "family:nystat-jaber",
+        "family:nystatin-emad"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
