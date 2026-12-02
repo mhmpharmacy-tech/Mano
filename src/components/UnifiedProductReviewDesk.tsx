@@ -1,5 +1,6 @@
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
+import {ingredientReviewFor} from '../domain/ingredientClinicalReview.ts';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
@@ -17,6 +18,18 @@ function RecallReview({productKey}:{productKey:string}){
  {notice?.sources.map((s,i)=><p key={s}><a className="underline text-xs" href={s} target="_blank" rel="noopener noreferrer">بازنشر اطلاعیه {i+1}</a></p>)}
  </section>;
 }
+function IngredientReference({p}:{p:UnifiedProduct}){
+ const r=ingredientReviewFor(p);if(!r)return null;
+ return <details className="space-y-2 border-t border-[#DCE5DD] py-3" data-testid="ingredient-reference-review">
+ <summary className="cursor-pointer font-bold">مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی</summary>
+ <p className="text-xs">مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.</p>
+ <p>{r.className}</p><p>{r.scope}</p>
+ <h5 className="font-bold">هشدارهای منتخب</h5><ul className="list-disc ps-5">{r.warnings.map(w=><li key={w}>{w}</li>)}</ul>
+ <h5 className="font-bold">تداخلات منتخب</h5><ul className="list-disc ps-5">{r.interactions.map(w=><li key={w}>{w}</li>)}</ul>
+ <p>{r.administration}</p><p className="text-xs">دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.</p>
+ <a className="underline text-xs" href={r.source} target="_blank" rel="noopener noreferrer">DailyMed — {r.sourceSection}</a>
+ </details>;
+}
 function ProductEvidence({p}:{p:UnifiedProduct}){
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
@@ -27,6 +40,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  {p.duplicateCandidates.length>0&&<p className="font-bold">نام/شناسه مشابه: {p.duplicateCandidates.join('، ')}؛ ادغام نشده</p>}
  <p className="text-xs">موجودی نامعلوم · بدون تأیید بالینی · بدون مجوز عکس</p>
  <RecallReview key={p.key} productKey={p.key}/>
+ <IngredientReference p={p}/>
  <CounselingReviewDesk key={p.key} productName={p.name}/>
  </div>;
 }
