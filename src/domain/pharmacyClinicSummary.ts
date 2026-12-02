@@ -1,6 +1,6 @@
 import type { ChildProfile } from './models.ts';
 import type { FeverDoseTimelineSnapshot } from './feverDoseTimelineEngine.ts';
-import { evaluateHighFeverAlert, formatTempC } from './feverDoseTimelineEngine.ts';
+import { evaluateHighFeverAlert, formatTempC, formatRecordedMassFa } from './feverDoseTimelineEngine.ts';
 import { formatChildAgeLabelFa, resolveEffectiveChildAgeMonths } from './supplementAgeContext.ts';
 import { toPersianDigits } from './persianNormalizer.ts';
 
@@ -68,6 +68,7 @@ export function buildPharmacyClinicSummary({
 
   const nextSafeDoseLinesFa: string[] = [];
   for (const st of [timelineSnapshot.acetaminophenStatus, timelineSnapshot.ibuprofenStatus]) {
+    if (st.dosesLast24h > 0) nextSafeDoseLinesFa.push(`${st.medFamilyLabelFa}: ${formatRecordedMassFa(st.recordedMass)}`);
     if (st.nextSafeDoseTimeLabelFa) {
       nextSafeDoseLinesFa.push(
         `${st.medFamilyLabelFa}: پایان حداقل فاصله زمانی ساعت ${toPersianDigits(st.nextSafeDoseTimeLabelFa)} (${toPersianDigits(st.dosesLast24h)} از ${toPersianDigits(st.maxDoses24h)} نوبت ۲۴س)`,

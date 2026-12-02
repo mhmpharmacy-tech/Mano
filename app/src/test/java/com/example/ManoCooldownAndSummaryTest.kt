@@ -6,6 +6,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.recordedSingleIngredientMassMg
+import com.example.domain.util.summarizeRecordedMass
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
@@ -260,5 +262,18 @@ class ManoCooldownAndSummaryTest {
     composeTestRule.onNodeWithTag("pharmacy_clinic_summary_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("pharmacy_clinic_redflag").assertIsDisplayed()
     composeTestRule.onNodeWithTag("pharmacy_clinic_copy_btn").assertIsDisplayed()
+  }
+  @Test
+  fun recordedMassRequiresExplicitIdentityAndStrength() {
+    val d = TimelineDosePoint(id = "d", medicationSlug = "acetaminophen", medicationNameFa = "استامینوفن کودکان", dosageFormFa = "شربت ۱۲۰mg/5mL", volumeMlText = "۲٫۵ mL")
+    assertEquals(60.0, recordedSingleIngredientMassMg(d, "acetaminophen") ?: -1.0, 0.000001)
+    assertNull(recordedSingleIngredientMassMg(d.copy(dosageFormFa = "شربت"), "acetaminophen"))
+    assertNull(recordedSingleIngredientMassMg(d.copy(volumeMlText = "۱۰ قطره"), "acetaminophen"))
+    assertNull(recordedSingleIngredientMassMg(d.copy(medicationSlug = "otc-cough-cold"), "acetaminophen"))
+    val partial = summarizeRecordedMass(listOf(d, d.copy(id = "b", volumeMlText = "۱۰ قطره")), "acetaminophen")
+    assertEquals(60.0, partial.knownMg ?: -1.0, 0.000001)
+    assertEquals(1, partial.knownCount)
+    assertEquals(1, partial.unknownCount)
+    assertNull(summarizeRecordedMass(emptyList(), "acetaminophen").knownMg)
   }
 }

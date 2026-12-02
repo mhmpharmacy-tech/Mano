@@ -37,6 +37,7 @@ import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.formatRecordedMassFa
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
@@ -109,6 +110,7 @@ object PharmacyClinicSummaryBuilder {
     val cooldowns = FeverDoseTimelineEngine.evaluateCooldownStatuses(timelineSnapshot, nowMs)
     val nextSafeLines = buildList {
       cooldowns.forEach { st ->
+        if (st.dosesLast24h > 0) add("${st.medFamilyLabelFa}: ${formatRecordedMassFa(st.recordedMass)}")
         if (st.nextSafeDoseTimeLabelFa != null) {
           add(
             "${st.medFamilyLabelFa}: پایان حداقل فاصله زمانی ساعت ${st.nextSafeDoseTimeLabelFa} " +

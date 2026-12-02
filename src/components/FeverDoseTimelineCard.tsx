@@ -4,6 +4,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import {
   buildDoctorTimelineReportFa,
   formatTempC,
+  formatRecordedMassFa,
   mergedChronologicalEvents,
 } from '../domain/feverDoseTimelineEngine.ts';
 import {
@@ -217,6 +218,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 </span>
                 <span className="min-w-0 break-words text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
               </div>
+
+              {st.dosesLast24h > 0 ? <p className="mt-2 break-words text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]" data-testid={`recorded-mass-${st.medicationKey}`}>{formatRecordedMassFa(st.recordedMass)}</p> : null}
 
               {st.nextSafeDoseTimeLabelFa ? (
                 <div

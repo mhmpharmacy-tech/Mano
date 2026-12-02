@@ -11,7 +11,53 @@ const HOUR_MS = 3_600_000;
 const WINDOW_24H_MS = 24 * HOUR_MS;
 export const HIGH_FEVER_ALERT_THRESHOLD_C = 39.0;
 
+// Documentation arithmetic only: never infer a strength from the brand, dose form, or usual dose.
+export interface RecordedMassSummary {
+  knownMg: number | null;
+  knownCount: number;
+  unknownCount: number;
+}
+
+function normalizeRecordedMassText(raw: string): string {
+  return toAsciiDigits(raw).replace(/٫/g, '.').trim().toLowerCase();
+}
+
+export function recordedSingleIngredientMassMg(dose: TimelineDosePoint, family: 'acetaminophen' | 'ibuprofen'): number | null {
+  const slug = dose.medicationSlug.trim().toLowerCase();
+  const name = normalizeRecordedMassText(dose.medicationNameFa);
+  // Restrict conversion to explicitly identified single-ingredient records.
+  const identityMatches = family === 'acetaminophen'
+    ? ['acetaminophen', 'acetaminophen-pediatric'].includes(slug) && /^(?:(?:قطره|شربت|سوسپانسیون) )?استامینوفن(?: کودکان)?$/.test(name)
+    : ['ibuprofen', 'ibuprofen-pediatric'].includes(slug) && /^(?:(?:قطره|شربت|سوسپانسیون) )?ایبوپروفن(?: کودکان)?$/.test(name);
+  if (!identityMatches) return null;
+  const amount = /^(\d+(?:\.\d+)?)\s*(mg|ml)$/.exec(normalizeRecordedMassText(dose.volumeMlText));
+  if (!amount) return null;
+  const value = Number(amount[1]);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  if (amount[2] === 'mg') return value;
+  const strength = /^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*\/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$/.exec(normalizeRecordedMassText(dose.dosageFormFa));
+  if (!strength) return null;
+  const numerator = Number(strength[1]), denominator = Number(strength[2] ?? '1');
+  const mg = value * numerator / denominator;
+  return numerator > 0 && denominator > 0 && Number.isFinite(mg) && mg > 0 ? mg : null;
+}
+
+export function summarizeRecordedMass(doses: TimelineDosePoint[], family: 'acetaminophen' | 'ibuprofen'): RecordedMassSummary {
+  let knownCount = 0, total = 0;
+  for (const dose of doses) {
+    const mg = recordedSingleIngredientMassMg(dose, family);
+    if (mg !== null && Number.isFinite(total + mg)) { total += mg; knownCount++; }
+  }
+  return { knownMg: knownCount > 0 ? total : null, knownCount, unknownCount: doses.length - knownCount };
+}
+
+export function formatRecordedMassFa(summary: RecordedMassSummary): string {
+  const amount = summary.knownMg === null ? 'مقدار قابل محاسبه ثبت نشده' : `مجموع بخش قابل محاسبه ثبت‌ها: حدود ${Number(summary.knownMg.toPrecision(6))} mg`;
+  return `${amount}؛ ${summary.unknownCount} ثبت با مقدار نامعلوم؛ اطلاعات گزارش‌شده و ناقص، نه تأیید دوز یا کل مصرف واقعی.`;
+}
+
 export interface AntipyreticIntervalStatus {
+  recordedMass: RecordedMassSummary;
   medFamilyLabelFa: string;
   medicationKey: 'acetaminophen' | 'ibuprofen';
   minIntervalHours: number;
@@ -121,11 +167,13 @@ function evaluateAntipyreticInterval(
   nowMs: number,
 ): AntipyreticIntervalStatus {
   const count = matchingDoses.length;
+  const recordedMass = summarizeRecordedMass(matchingDoses, medicationKey);
   const sortedDesc = [...matchingDoses].sort((a, b) => b.timestampMs - a.timestampMs);
   const latest = sortedDesc[0] ?? null;
 
   if (!latest) {
     return {
+      recordedMass,
       medFamilyLabelFa,
       medicationKey,
       minIntervalHours,
@@ -181,6 +229,7 @@ function evaluateAntipyreticInterval(
   }
 
   return {
+    recordedMass,
     medFamilyLabelFa,
     medicationKey,
     minIntervalHours,

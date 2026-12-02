@@ -364,7 +364,54 @@ data class TimelineDosePoint(
   val isSyncedCloud: Boolean = false,
 )
 
+// Documentation arithmetic only; never infer concentration or safety from the drug name.
+data class RecordedMassSummary(val knownMg: Double?, val knownCount: Int, val unknownCount: Int)
+
+private fun recordedMassText(raw: String): String = raw.map { ch ->
+  when (ch) {
+    in '۰'..'۹' -> ('0'.code + ch.code - '۰'.code).toChar()
+    in '٠'..'٩' -> ('0'.code + ch.code - '٠'.code).toChar()
+    '٫' -> '.'
+    else -> ch
+  }
+}.joinToString("").trim().lowercase(Locale.ROOT)
+
+fun recordedSingleIngredientMassMg(dose: TimelineDosePoint, family: String): Double? {
+  val slug = dose.medicationSlug.trim().lowercase(Locale.ROOT)
+  val name = recordedMassText(dose.medicationNameFa)
+  val identityMatches = when (family) {
+    "acetaminophen" -> slug in setOf("acetaminophen", "acetaminophen-pediatric") && Regex("^(?:(?:قطره|شربت|سوسپانسیون) )?استامینوفن(?: کودکان)?$").matches(name)
+    "ibuprofen" -> slug in setOf("ibuprofen", "ibuprofen-pediatric") && Regex("^(?:(?:قطره|شربت|سوسپانسیون) )?ایبوپروفن(?: کودکان)?$").matches(name)
+    else -> false
+  }
+  if (!identityMatches) return null
+  val amount = Regex("""^(\d+(?:\.\d+)?)\s*(mg|ml)$""").matchEntire(recordedMassText(dose.volumeMlText)) ?: return null
+  val value = amount.groupValues[1].toDoubleOrNull()?.takeIf { it.isFinite() && it > 0 } ?: return null
+  if (amount.groupValues[2] == "mg") return value
+  val strength = Regex("""^(?:(?:قطره|شربت|سوسپانسیون)\s+)?(\d+(?:\.\d+)?)\s*mg\s*/\s*(?:(\d+(?:\.\d+)?)\s*)?ml$""").matchEntire(recordedMassText(dose.dosageFormFa)) ?: return null
+  val numerator = strength.groupValues[1].toDoubleOrNull() ?: return null
+  val denominator = strength.groupValues[2].ifEmpty { "1" }.toDoubleOrNull() ?: return null
+  val mg = value * numerator / denominator
+  return mg.takeIf { numerator > 0 && denominator > 0 && it.isFinite() && it > 0 }
+}
+
+fun summarizeRecordedMass(doses: List<TimelineDosePoint>, family: String): RecordedMassSummary {
+  var count = 0
+  var total = 0.0
+  doses.forEach { dose ->
+    val mg = recordedSingleIngredientMassMg(dose, family)
+    if (mg != null && (total + mg).isFinite()) { total += mg; count++ }
+  }
+  return RecordedMassSummary(if (count > 0) total else null, count, doses.size - count)
+}
+
+fun formatRecordedMassFa(summary: RecordedMassSummary): String {
+  val amount = summary.knownMg?.let { "مجموع بخش قابل محاسبه ثبت‌ها: حدود " + String.format(Locale.ROOT, "%.6g", it) + " mg" } ?: "مقدار قابل محاسبه ثبت نشده"
+  return "$amount؛ ${summary.unknownCount} ثبت با مقدار نامعلوم؛ اطلاعات گزارش‌شده و ناقص، نه تأیید دوز یا کل مصرف واقعی."
+}
+
 data class AntipyreticCooldownStatus(
+  val recordedMass: RecordedMassSummary = RecordedMassSummary(null, 0, 0),
   val medFamilyLabelFa: String,
   val medicationKey: String,
   val minIntervalHours: Int,
@@ -554,6 +601,7 @@ object FeverDoseTimelineEngine {
         medicationKey = medicationKey,
         minIntervalHours = minIntervalHours,
         maxDoses24h = maxDoses24h,
+        recordedMass = summarizeRecordedMass(doses24h, medicationKey),
         dosesLast24h = 0,
         minutesRemaining = 0,
         nextSafeDoseTimeLabelFa = null,
@@ -601,6 +649,7 @@ object FeverDoseTimelineEngine {
       medicationKey = medicationKey,
       minIntervalHours = minIntervalHours,
       maxDoses24h = maxDoses24h,
+      recordedMass = summarizeRecordedMass(doses24h, medicationKey),
       dosesLast24h = doses24h.size,
       minutesRemaining = remainingMin,
       nextSafeDoseTimeLabelFa = nextSafeLabelFa,

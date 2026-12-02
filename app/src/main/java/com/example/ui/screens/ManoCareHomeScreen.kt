@@ -71,6 +71,7 @@ import com.example.R
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.PreviousCare
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.formatRecordedMassFa
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.components.OfflineEmergencyDialog
@@ -1180,7 +1181,7 @@ private fun FeverTimelineOverviewCard(
           latinSubtitle = if (status.medicationKey == "acetaminophen") "Acetaminophen" else "Ibuprofen",
           doses24h = status.dosesLast24h,
           maxDoses24h = status.maxDoses24h,
-          statusMessageFa = status.statusMessageFa,
+          statusMessageFa = status.statusMessageFa + if (status.dosesLast24h > 0) "\n${formatRecordedMassFa(status.recordedMass)}" else "",
           isDanger = status.dosesLast24h >= status.maxDoses24h || status.duplicateCaregiverWarningFa != null,
           isWaitActive = status.minutesRemaining > 0,
           family = if (status.medicationKey == "acetaminophen") colors.sage else colors.sky,

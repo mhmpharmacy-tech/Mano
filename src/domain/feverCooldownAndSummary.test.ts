@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildTimelineSnapshot } from './feverDoseTimelineEngine.ts';
+import { buildTimelineSnapshot, recordedSingleIngredientMassMg, summarizeRecordedMass } from './feverDoseTimelineEngine.ts';
 import { buildPharmacyClinicSummary } from './pharmacyClinicSummary.ts';
 
 test('reports minimum interval end without authorizing a dose and suppresses time on overlap', () => {
@@ -137,4 +137,14 @@ test('older overlapping records and count ceiling do not advertise a next dose t
   const elapsed = buildTimelineSnapshot([], [dose('a',5)], now).acetaminophenStatus;
   assert.equal(elapsed.severity,'info');
   assert.match(elapsed.statusMessageFa,/ایمنی دوز بررسی نشده/);
+});
+
+test('recorded mass converts only explicit single-ingredient mg or mL with unambiguous strength', () => {
+  const d = { id:'d', medicationSlug:'acetaminophen', medicationNameFa:'استامینوفن کودکان', dosageFormFa:'شربت ۱۲۰mg/5mL', volumeMlText:'۲٫۵ mL', timestampMs:1, givenAtLabelFa:'12:00', noteFa:'' };
+  assert.equal(recordedSingleIngredientMassMg(d,'acetaminophen'),60);
+  assert.equal(recordedSingleIngredientMassMg({...d,volumeMlText:'۲۵ mg'},'acetaminophen'),25);
+  for (const edit of [{dosageFormFa:'شربت'}, {dosageFormFa:'120mg/0mL'}, {dosageFormFa:'120mg/5mL + 10mg/5mL'}, {volumeMlText:'۱۰ قطره'}, {volumeMlText:'۱ عدد'}, {medicationSlug:'otc-cough-cold'}, {medicationNameFa:'استامینوفن و ایبوپروفن'}, {volumeMlText:'1e9 mL'}]) assert.equal(recordedSingleIngredientMassMg({...d,...edit},'acetaminophen'),null);
+  assert.deepEqual(summarizeRecordedMass([d,{...d,volumeMlText:'۱۰ قطره'}],'acetaminophen'),{knownMg:60,knownCount:1,unknownCount:1});
+  assert.deepEqual(summarizeRecordedMass([],'acetaminophen'),{knownMg:null,knownCount:0,unknownCount:0});
+  assert.deepEqual(summarizeRecordedMass([{...d,dosageFormFa:'نامشخص'}],'acetaminophen'),{knownMg:null,knownCount:0,unknownCount:1});
 });
