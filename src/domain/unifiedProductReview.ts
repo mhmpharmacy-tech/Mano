@@ -5,16 +5,17 @@ export type UnifiedProduct=typeof data.items[number];
 export const unifiedProductReview=data;
 export const normalizeProductSearch=(s:string)=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/[ـ\u200c\u200d]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
 export const sourceStatusLabels:Record<string,string>={pending:'منبع بررسی نشده',manufacturer_reference:'مرجع سازنده؛ اولیه',retail_reference:'مرجع فروشگاهی؛ اولیه',conflict:'تعارض منبع',market_reference:'مرجع بازار؛ اولیه'};
+const baseGroups:Record<string,string>={multivitamin:'supplement',iron:'supplement',zinc:'supplement',vitamin_ad:'supplement',probiotics:'supplement',omega3:'supplement',calcium_growth:'appetite_growth',sleep:'supplement',baby_care:'skin_care',infant_formula:'formula'};
 export function validateUnifiedProductReview(input:unknown=data):boolean{
  if(!input||typeof input!=='object')return false;
  const d=input as typeof data;
  if(d.schemaVersion!==1||d.mode!=='review_only'||d.sourceRevisions?.base!==base.revision||d.sourceRevisions?.family!==family.revision||!Array.isArray(d.items)||d.items.length!==base.products.length+family.products.length)return false;
  const keys=new Set<string>();
  for(const x of d.items){
-  if(!x||!['base','family'].includes(x.origin)||x.key!==x.origin+':'+x.id||keys.has(x.key)||!Object.hasOwn(data.groups,x.group)||!Object.hasOwn(sourceStatusLabels,x.sourceStatus)||x.identityStatus!=='needs_exact_irc_match'||x.irc!==null||x.gtin!==null||x.clinicalApproved!==false||x.labelVerified!==false||x.photoApproved!==false||x.stock!=='unknown'||!Array.isArray(x.sources)||!Array.isArray(x.ingredients)||!Array.isArray(x.duplicateCandidates))return false;
+  if(!x||typeof x.name!=='string'||typeof x.id!=='string'||typeof x.key!=='string'||!['base','family'].includes(x.origin)||x.key!==x.origin+':'+x.id||keys.has(x.key)||!Object.hasOwn(data.groups,x.group)||!Object.hasOwn(sourceStatusLabels,x.sourceStatus)||x.identityStatus!=='needs_exact_irc_match'||x.irc!==null||x.gtin!==null||x.clinicalApproved!==false||x.labelVerified!==false||x.photoApproved!==false||x.stock!=='unknown'||!Array.isArray(x.sources)||!Array.isArray(x.ingredients)||!Array.isArray(x.duplicateCandidates))return false;
   if(x.origin==='base'){
    const p=base.products.find(p=>p.id===x.id);
-   if(!p||x.reportedIdentity!==null||x.name!==p.nameFa||x.company!==p.manufacturer||x.pack!==p.pack||x.sourceCategory!==p.categoryId||x.sourceStatus!==p.status||x.photoReference!==p.photoReference||x.note!==p.note||JSON.stringify(x.sources)!==JSON.stringify(p.sources)||JSON.stringify(x.ingredients)!==JSON.stringify(p.ingredients))return false;
+   if(!p||!Object.hasOwn(baseGroups,p.categoryId)||x.group!==baseGroups[p.categoryId]||x.drugGroup!==null||x.reportedIdentity!==null||x.name!==p.nameFa||x.company!==p.manufacturer||x.pack!==p.pack||x.sourceCategory!==p.categoryId||x.sourceStatus!==p.status||x.photoReference!==p.photoReference||x.note!==p.note||JSON.stringify(x.sources)!==JSON.stringify(p.sources)||JSON.stringify(x.ingredients)!==JSON.stringify(p.ingredients))return false;
   }else{
    const p=family.products.find(p=>p.id===x.id);
    if(!p||JSON.stringify(x.reportedIdentity)!==JSON.stringify(p.reportedIdentity)||x.name!==p.name||x.company!==p.brand||x.pack!==null||x.ingredients.length!==0||x.sourceCategory!==p.category||x.group!==p.category||x.sourceStatus!=='market_reference'||x.drugGroup!==p.drugGroup||x.photoReference!==(p.photoReference?.page??null)||x.note!==(p.photoReference?.note??null)||JSON.stringify(x.sources)!==JSON.stringify([p.source]))return false;
