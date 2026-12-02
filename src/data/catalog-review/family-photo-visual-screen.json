@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "mode": "source_visual_screen_only",
+  "checkedOn": "2026-12-02",
+  "entries": [
+    {
+      "id": "cerelac-rice-milk",
+      "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/6month.png",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل قوطی سرلاک فرنی برنج؛ وزن دقیق از تصویر تأیید نشده."
+    },
+    {
+      "id": "pre-nan-400",
+      "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل قوطی PreNAN با وزن خالص ۴۰۰ گرم."
+    },
+    {
+      "id": "farabiotic-ramnoflor-drops-5",
+      "image": "https://api.sabads.com/api/v1/media/01KXWNHDY2WB1B1SHF0Q83PB19/variants/product_main",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه و بطری رامنوفلور قطره ۵ میلی‌لیتر."
+    },
+    {
+      "id": "bsk-kid3-15",
+      "image": "https://bsk.ir/wp-content/uploads/2025/10/kid3.png",
+      "status": "single_product_packshot_candidate",
+      "note": "نمای مستقل جعبه و بطری Kid3، 400 IU/mL، 15 mL."
+    }
+  ]
+}
