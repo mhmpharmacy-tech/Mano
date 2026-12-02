@@ -9,9 +9,12 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import android.app.Application
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class RecallReviewTest {
  private val key="family:alfamino-400-recall-review"
  private fun registry():JSONObject {
