@@ -245,6 +245,40 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "amoxicillin-clavulanate-oral-suspension",
+      "active": "آموکسی‌سیلین + کلاوولانات",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "className": "آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
+      "scope": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است.",
+      "warnings": [
+        "سابقه حساسیت شدید به بتالاکتام‌ها یا آسیب کبدی ناشی از همین ترکیب منع مصرف است.",
+        "واکنش پوستی شدید یا اسهال شدید پس از مصرف نیازمند ارزیابی است.",
+        "در مونونوکلئوز از مصرف اجتناب شود."
+      ],
+      "interactions": [
+        "پروبنسید؛ مصرف همزمان توصیه نمی‌شود.",
+        "ضدانعقاد خوراکی؛ احتمال تغییر INR.",
+        "آلوپورینول؛ افزایش احتمال راش."
+      ],
+      "administration": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db25500a-90ee-429f-991f-da511cec7882",
+      "sourceSection": "Contraindications; Warnings and Precautions; Drug Interactions; Dosage and Administration",
+      "dose": null,
+      "productKeys": [
+        "family:clavicillin-kowsar",
+        "family:clavonate-arad",
+        "family:coamoxiclav-jaber",
+        "family:coamoxiclav-tehranchemie-125",
+        "family:coamoxiclav-shafa-125",
+        "family:coamoxiclav-afachemi-125"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
