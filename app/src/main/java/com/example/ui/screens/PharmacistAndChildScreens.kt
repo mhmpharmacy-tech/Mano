@@ -820,6 +820,7 @@ fun MyChildScreen(
           withMascot = false,
         )
       }
+      item { LabRangeWorksheetNative() }
       item {
         SectionCard {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -341,6 +341,7 @@ fun NutritionAdvisorScreen(
       }
 
       // Compact Context & Growth Inputs Card
+      item { ComplementaryFoodGuideNative() }
       item {
         SectionCard(modifier = Modifier.testTag("nutrition_context_card")) {
           LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

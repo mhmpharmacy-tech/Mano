@@ -1,0 +1,85 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.ui.components.SectionCard
+import org.json.JSONObject
+
+fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confirmed:Boolean):String? {
+ if(!confirmed || unit.isBlank() || unit.length>40)return null
+ fun number(raw:String):Double? {
+  val v=raw.trim().map { ch -> when(ch){ in '۰'..'۹' -> ('0'.code+ch.code-'۰'.code).toChar(); in '٠'..'٩' -> ('0'.code+ch.code-'٠'.code).toChar(); '٫'->'.'; else->ch } }.joinToString("")
+  if(v.length>24||!Regex("""-?\d+(?:\.\d+)?""").matches(v))return null
+  return v.toDoubleOrNull()?.takeIf{it.isFinite()}
+ }
+ val v=number(value)?:return null;val l=number(low)?:return null;val h=number(high)?:return null
+ if(l>=h)return null
+ return when { v<l->"below";v>h->"above";else->"within" }
+}
+@Composable private fun familyRegistry():JSONObject?{
+ val context=LocalContext.current
+ return remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()?.takeIf{it.optInt("schemaVersion")==1&&it.optString("mode")=="review_only"}}
+}
+@Composable fun ComplementaryFoodGuideNative(){
+ var expanded by remember{mutableStateOf(false)}
+ val reg=familyRegistry()
+ SectionCard(modifier=Modifier.testTag("complementary_food_guide")){
+  TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("سرلاک و غذاهای کمکی",fontWeight=FontWeight.Bold)}
+  if(expanded){
+   val items=reg?.optJSONArray("foodGuide")
+   if(items==null)Text("راهنما در دسترس نیست؛ از منبع معتبر و متخصص استفاده کنید.")
+   else for(i in 0 until items.length())Text(items.getString(i),style=MaterialTheme.typography.bodySmall)
+   Text("مرجع: WHO 2023 — غذای کمکی؛ فهرست بازار ایران صرفاً برای بررسی داروساز است.",style=MaterialTheme.typography.bodySmall)
+  }
+ }
+}
+@Composable fun LabRangeWorksheetNative(){
+ var expanded by remember{mutableStateOf(false)}
+ var name by remember{mutableStateOf("")};var value by remember{mutableStateOf("")};var low by remember{mutableStateOf("")};var high by remember{mutableStateOf("")};var unit by remember{mutableStateOf("")}
+ var confirmed by remember{mutableStateOf(false)};var critical by remember{mutableStateOf(false)}
+ SectionCard(modifier=Modifier.testTag("child_lab_worksheet")){
+  TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("بررسی آزمایش کودک من — کاربرگ آموزشی",fontWeight=FontWeight.Bold)}
+  if(expanded){
+   Text("مقایسه عددی با محدوده چاپ‌شده همان آزمایشگاه، نه تشخیص. محدوده و واحد باید متناسب با سن و نمونه باشد. ذخیره یا ارسال نمی‌شود؛ نام کودک و شناسه بیمار وارد نکنید.",style=MaterialTheme.typography.bodySmall)
+   OutlinedTextField(name,{name=it.take(80);confirmed=false},label={Text("نام آزمایش")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(value,{value=it.take(40);confirmed=false},label={Text("نتیجه عددی")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(low,{low=it.take(40);confirmed=false},label={Text("حد پایین چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(high,{high=it.take(40);confirmed=false},label={Text("حد بالای چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   OutlinedTextField(unit,{unit=it.take(40);confirmed=false},label={Text("واحد مشترک نتیجه و محدوده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   Row{Checkbox(confirmed,{confirmed=it});Text("محدوده و واحد از همان گزارش و مناسب کودک هستند.")}
+   Row{Checkbox(critical,{critical=it;confirmed=false});Text("آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.")}
+   val result=if(name.isNotBlank()&&!critical)comparePrintedLabRange(value,low,high,unit,confirmed)else null
+   if(critical)Text("طبق دستور فوری آزمایشگاه عمل کنید و منتظر مانو نمانید.",color=MaterialTheme.colorScheme.error,fontWeight=FontWeight.Bold)
+   else if(result!=null)Text(when(result){"below"->"کمتر از حد پایین چاپ‌شده";"above"->"بیشتر از حد بالای چاپ‌شده";else->"در محدوده عددی چاپ‌شده"}+" — معادل سالم یا بیمار بودن نیست.")
+   else Text("تا تکمیل اطلاعات معتبر و تأیید شما، نتیجه عددی نمایش داده نمی‌شود.")
+   TextButton(onClick={name="";value="";low="";high="";unit="";confirmed=false;critical=false}){Text("پاک کردن کاربرگ")}
+   Text("مرجع: MedlinePlus — خواندن نتایج آزمایش",style=MaterialTheme.typography.bodySmall)
+  }
+ }
+}
+@Composable fun FamilyCareProductIntakeNative(){
+ var expanded by remember{mutableStateOf(false)}
+ val reg=familyRegistry()
+ SectionCard{
+  TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("فهرست تکمیلی فرآورده‌های ایران — صرفاً بازبینی",fontWeight=FontWeight.Bold)}
+  if(expanded){
+   Text("شواهد فروشگاهی/دایرکتوری؛ موجودی، IRC، بسته، دوز، سن و تصویر تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
+   val items=reg?.optJSONArray("products")
+   if(items==null)Text("فهرست در دسترس نیست.")
+   else for(i in 0 until items.length()){
+    val p=items.getJSONObject(i)
+    Text(p.getString("name"),fontWeight=FontWeight.Bold)
+    Text(p.getString("brand")+" — نیازمند تطبیق برچسب",style=MaterialTheme.typography.bodySmall)
+    SelectionContainer{Text(p.getString("source"),style=MaterialTheme.typography.bodySmall)}
+    HorizontalDivider()
+   }
+  }
+ }
+}

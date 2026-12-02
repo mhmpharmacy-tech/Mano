@@ -1,3 +1,4 @@
+import {ComplementaryFoodGuide} from '../components/FamilyCareIntake.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, ShieldAlert, Utensils, XCircle } from 'lucide-react';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
@@ -133,6 +134,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      <ComplementaryFoodGuide />
       <form
         onSubmit={handleGenerate}
         className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
