@@ -838,6 +838,95 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "dextromethorphan-syrup",
+      "active": "دکسترومتورفان هیدروبروماید",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "ضدسرفه مرکزی",
+      "scope": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی.",
+      "warnings": [
+        "سرفه مزمن یا همراه خلط زیاد نیازمند ارزیابی است.",
+        "مصرف بیش از حد نیازمند ارزیابی فوری است."
+      ],
+      "interactions": [
+        "همزمان با MAOI یا تا ۱۴ روز پس از قطع آن مصرف نشود."
+      ],
+      "administration": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
+      "sourceSection": "Drug Facts: Warnings; combination reference only",
+      "dose": null,
+      "productKeys": [
+        "family:dextromethorphan-exir-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-amin-60",
+        "family:dex-debet-alhavi-60",
+        "family:dex-debet-alhavi-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "guaifenesin-syrup",
+      "active": "گایافنزین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "خلط آور",
+      "scope": "کمک به رقیق شدن ترشحات؛ سن مجاز بسته ایرانی تایید نشده.",
+      "warnings": [
+        "سرفه مزمن یا خلط فراوان نیازمند ارزیابی است.",
+        "سرفه بیش از هفت روز یا همراه تب نیازمند ارزیابی است."
+      ],
+      "interactions": [
+        "تداخل اختصاصی در برچسب منتخب فهرست نشده؛ نبود تداخل اثبات نشده است."
+      ],
+      "administration": "غلظت و ابزار مدرج بررسی شود؛ از مصرف تکراری ترکیبات جلوگیری شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b79b476-1c99-3e65-e063-6294a90a4f0c",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-amin-60",
+        "family:guaifenesin-ramo-60",
+        "family:guaifenesin-shahrdaru-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "bromhexine-oral",
+      "active": "برم هگزین هیدروکلراید",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "className": "موکولیتیک",
+      "scope": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست.",
+      "warnings": [
+        "محدودیت سنی مرجع بررسی شود.",
+        "در صورت حساسیت یا علائم شدید پوستی مصرف قطع و ارزیابی شود."
+      ],
+      "interactions": [
+        "تداخلات نیازمند بررسی مستقل هستند."
+      ],
+      "administration": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود.",
+      "source": "https://www.medsafe.govt.nz/profs/datasheet/b/BisolvonTabSol.pdf",
+      "sourceSection": "Sections 4.1–4.2; formulation boundary",
+      "dose": null,
+      "productKeys": [
+        "family:bromhexine-kharazmi-60",
+        "family:bromhexine-kharazmi-120",
+        "family:bromhexine-ramo-60",
+        "family:mucolin-toliddaru-60",
+        "family:bromosil-daroupakhsh-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
