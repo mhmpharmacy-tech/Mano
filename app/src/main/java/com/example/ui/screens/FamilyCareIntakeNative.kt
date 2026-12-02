@@ -68,6 +68,8 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
  var expanded by remember{mutableStateOf(false)}
  var query by remember{mutableStateOf("")}
  var onlyMissing by remember{mutableStateOf(false)}
+ var group by remember{mutableStateOf("all")}
+ val groups=mapOf("all" to "همه", "analgesic" to "تب و درد", "antihistamine" to "آنتی‌هیستامین", "antibiotic" to "آنتی‌بیوتیک", "gastrointestinal" to "گوارش")
  val reg=familyRegistry()
  SectionCard{
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("فهرست تکمیلی فرآورده‌های ایران — صرفاً بازبینی",fontWeight=FontWeight.Bold)}
@@ -75,12 +77,13 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
    Text("شواهد فروشگاهی/دایرکتوری؛ موجودی، IRC، بسته، دوز، سن و تصویر تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
    OutlinedTextField(query,{query=it.take(100)},label={Text("جست‌وجوی نام یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
    Row{Checkbox(onlyMissing,{onlyMissing=it});Text("فقط محصولات بدون مرجع عکس")}
+   Column{groups.forEach{(key,label)->FilterChip(selected=group==key,onClick={group=key},label={Text(label)})}}
    val items=reg?.optJSONArray("products")
    if(items==null)Text("فهرست در دسترس نیست.")
    else for(i in 0 until items.length()){
     val p=items.getJSONObject(i)
     fun norm(s:String)=s.replace('ي','ی').replace('ك','ک').lowercase().trim()
-    if(!norm(p.getString("name")+" "+p.getString("brand")).contains(norm(query)) || (onlyMissing && p.optJSONObject("photoReference")!=null))continue
+    if((group!="all" && p.optString("drugGroup")!=group) || !norm(p.getString("name")+" "+p.getString("brand")).contains(norm(query)) || (onlyMissing && p.optJSONObject("photoReference")!=null))continue
     Text(p.getString("name"),fontWeight=FontWeight.Bold)
     Text(p.getString("brand")+" — نیازمند تطبیق برچسب",style=MaterialTheme.typography.bodySmall)
     SelectionContainer{Text(p.getString("source"),style=MaterialTheme.typography.bodySmall)}

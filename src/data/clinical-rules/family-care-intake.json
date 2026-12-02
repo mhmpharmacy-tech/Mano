@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.3",
+  "revision": "2026-12-02.4",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -26,7 +26,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-wheat-apple-milk",
@@ -40,7 +41,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-rice-milk",
@@ -59,7 +61,8 @@
         "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/6month.png",
         "type": "manufacturer",
         "note": "تصویر فرنی برنج؛ ترکیب و وزن دقیق هنوز نیازمند تطبیق"
-      }
+      },
+      "drugGroup": null
     },
     {
       "id": "cerelac-wheat-date-milk",
@@ -78,7 +81,8 @@
         "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/8month.png",
         "type": "manufacturer",
         "note": "تصویر گندم و تکه‌های خرما؛ وزن و شناسه دقیق هنوز نیازمند تطبیق"
-      }
+      },
+      "drugGroup": null
     },
     {
       "id": "tru-vital-rice-milk",
@@ -92,7 +96,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "trulac-wheat-milk",
@@ -106,7 +111,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "pelargin-kids",
@@ -125,7 +131,8 @@
         "image": "https://pharmindo.com/wp-content/uploads/2024/11/pelargin-kid-1.jpg",
         "type": "retailer",
         "note": "نمای جعبه و بطری ۱۲۰ میلی‌لیتر؛ نسخه برچسب نیازمند بررسی"
-      }
+      },
+      "drugGroup": null
     },
     {
       "id": "pediabest-cough",
@@ -144,7 +151,8 @@
         "image": "https://dr-shima.com/wp-content/uploads/2025/03/syrup-best-cough.webp",
         "type": "retailer",
         "note": "نمای بسته ۱۵۰ میلی‌لیتر؛ برچسب دقیق و حقوق بازنشر بررسی نشده"
-      }
+      },
+      "drugGroup": null
     },
     {
       "id": "tylofen-exir",
@@ -163,7 +171,8 @@
         "image": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4df0c414-b728-435a-b832-35854c5f06a7",
         "type": "regulatory_attachment_reference",
         "note": "لینک پیوست گالری بسته‌بندی در دامنه IRC؛ هنوز دریافت یا تطبیق تصویر نشده و اثبات IRC محصول نیست"
-      }
+      },
+      "drugGroup": "analgesic"
     },
     {
       "id": "minophen-minoo",
@@ -177,7 +186,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "volotil-kharazmi",
@@ -191,7 +201,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "acetaminophen-shafa",
@@ -205,7 +216,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "pediabest-iron",
@@ -219,7 +231,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "zingavish-artiman",
@@ -233,7 +246,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "tussiyan-kids-goldaru",
@@ -252,7 +266,8 @@
         "image": "https://api.sabads.com/api/v1/media/01M7831W8K0DANP1FP5NJBWVGK/variants/product_main/bb9d9ce95b2277095021adc532a77b90",
         "type": "retailer",
         "note": "لینک گالری اختصاصی توسیان اطفال ۶۰ میلی‌لیتر؛ فایل هنوز مشاهده و تطبیق نشده"
-      }
+      },
+      "drugGroup": null
     },
     {
       "id": "bronchotidi-toliddaru",
@@ -266,7 +281,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "pelargin-drops",
@@ -280,7 +296,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "asmavit-vitabiotics",
@@ -294,7 +311,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "bb-cold-goldaru",
@@ -308,7 +326,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "ivoramy-kids-ahura",
@@ -322,7 +341,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "pedi-cough-dineh",
@@ -341,7 +361,8 @@
         "image": "https://api.sabads.com/api/v1/media/01M1RY4XV5V7QJ6V0VEAMWAC4G/variants/product_main/8f263d41605c78519c3bc79cc3454616",
         "type": "retailer",
         "note": "لینک گالری اختصاصی پدی‌کاف ۶۰ میلی‌لیتر؛ فایل هنوز مشاهده و تطبیق نشده"
-      }
+      },
+      "drugGroup": null
     },
     {
       "id": "respovit-vitane",
@@ -355,7 +376,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-wheat-fruit-milk",
@@ -369,7 +391,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-wheat-honey-milk",
@@ -383,7 +406,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-wheat-banana-milk",
@@ -397,7 +421,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-multigrain-fruit",
@@ -411,7 +436,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-almond-puree",
@@ -425,7 +451,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "cerelac-nutribiscuit",
@@ -439,7 +466,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": null
     },
     {
       "id": "acetaminophen-soha",
@@ -453,7 +481,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "acetaminophen-emad",
@@ -467,7 +496,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "acetaminophen-kharazmi-susp",
@@ -481,7 +511,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "sasfen-pharmachemi",
@@ -495,7 +526,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "novafen-children-alhavi",
@@ -509,7 +541,8 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
     },
     {
       "id": "acetaminophen-hakim",
@@ -523,7 +556,498 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null
+      "photoReference": null,
+      "drugGroup": "analgesic"
+    },
+    {
+      "id": "adwikid-alhavi",
+      "category": "medicine",
+      "name": "ادوی کید — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-94u6",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic"
+    },
+    {
+      "id": "ibukim-hakim",
+      "category": "medicine",
+      "name": "ایبوکیم — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "حکیم",
+      "source": "https://pillix.ir/medicine/med-bbmc",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic"
+    },
+    {
+      "id": "ibuprofen-kharazmi",
+      "category": "medicine",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "خوارزمی",
+      "source": "https://pillix.ir/medicine/med-amd6",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic"
+    },
+    {
+      "id": "ibuprofen-daroupakhsh",
+      "category": "medicine",
+      "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "داروپخش",
+      "source": "https://pillix.ir/medicine/med-rvda",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic"
+    },
+    {
+      "id": "cetirizine-amin",
+      "category": "medicine",
+      "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "brand": "امین",
+      "source": "https://pillix.ir/medicine/med-wmoz",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://pillix.ir/medicine/med-wmoz",
+        "image": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=80e1729f-db2a-448a-afb5-19a8f82fd617",
+        "type": "regulatory_attachment_reference",
+        "note": "پیوست بخش بسته‌بندی صفحه دایرکتوری؛ دریافت و تطبیق دقیق تصویر انجام نشده؛ مجوز و موجودی جاری تأیید نشده است."
+      },
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "cetirizine-daroupakhsh",
+      "category": "medicine",
+      "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "brand": "داروپخش",
+      "source": "https://pillix.ir/medicine/med-uv2l",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "cetirizine-nixada",
+      "category": "medicine",
+      "name": "ستیریزین نیکسادا — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "brand": "نیک سامان دارو",
+      "source": "https://pillix.ir/medicine/med-i31r",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "ketotifen-alborz",
+      "category": "medicine",
+      "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "البرز دارو",
+      "source": "https://pillix.ir/medicine/med-p3e6",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "amiten-amin",
+      "category": "medicine",
+      "name": "آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "امین",
+      "source": "https://pillix.ir/medicine/med-hifx",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "ketotifen-kharazmi-60",
+      "category": "medicine",
+      "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "خوارزمی",
+      "source": "https://pillix.ir/medicine/med-gpmq",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "ketotifen-abidi",
+      "category": "medicine",
+      "name": "کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "دکتر عبیدی",
+      "source": "https://pillix.ir/medicine/med-ea9p",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "zadikid-alhavi",
+      "category": "medicine",
+      "name": "زادی کید — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-4thj",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "ketof-behestan",
+      "category": "medicine",
+      "name": "کتوف — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "بهستان دارو",
+      "source": "https://pillix.ir/medicine/med-ftk9",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antihistamine"
+    },
+    {
+      "id": "amoxicillin-kowsar",
+      "category": "medicine",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "کوثر",
+      "source": "https://pillix.ir/medicine/med-oo0p",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://pillix.ir/medicine/med-oo0p",
+        "image": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=64fda675-9bd1-44d2-9e30-46669f81f501",
+        "type": "regulatory_attachment_reference",
+        "note": "پیوست بخش بسته‌بندی صفحه دایرکتوری؛ دریافت و تطبیق دقیق تصویر انجام نشده؛ مجوز و موجودی جاری تأیید نشده است."
+      },
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "amoxicillin-farabi",
+      "category": "medicine",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "فارابی",
+      "source": "https://pillix.ir/medicine/med-mys7",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "amoxicillin-loghman",
+      "category": "medicine",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "لقمان",
+      "source": "https://pillix.ir/medicine/med-1qgb",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "amorax-dana",
+      "category": "medicine",
+      "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "دانا",
+      "source": "https://pillix.ir/medicine/med-xlhx",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "afamox-afachemi",
+      "category": "medicine",
+      "name": "آفاموکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "آفا شیمی",
+      "source": "https://pillix.ir/medicine/med-69x5",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "amoxil-jaber",
+      "category": "medicine",
+      "name": "آموکسیل — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "جابرابن حیان",
+      "source": "https://pillix.ir/medicine/med-i6sn",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "cefixime-tehranchemie",
+      "category": "medicine",
+      "name": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "brand": "تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-csf6",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "afaxim-afachemi",
+      "category": "medicine",
+      "name": "آفاکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "brand": "آفا شیمی",
+      "source": "https://pillix.ir/medicine/med-5auk",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "loprax-exir",
+      "category": "medicine",
+      "name": "لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "brand": "اکسیر",
+      "source": "https://pillix.ir/medicine/med-29kk",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "cefixigen-behestan",
+      "category": "medicine",
+      "name": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "بهستان فارمد",
+      "source": "https://pillix.ir/medicine/med-wxp4",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "clavicillin-kowsar",
+      "category": "medicine",
+      "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "کوثر",
+      "source": "https://pillix.ir/medicine/med-g30o",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "clavonate-arad",
+      "category": "medicine",
+      "name": "کلاوونات — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "سلامت سازان آراد دارو",
+      "source": "https://pillix.ir/medicine/med-f53m",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "coamoxiclav-jaber",
+      "category": "medicine",
+      "name": "کوآموکسی کلاو — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "brand": "جابرابن حیان",
+      "source": "https://pillix.ir/medicine/med-skpz",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "zimexir-exir",
+      "category": "medicine",
+      "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "brand": "اکسیر",
+      "source": "https://pillix.ir/medicine/med-0lic",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "azithromycin-toliddaru",
+      "category": "medicine",
+      "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "brand": "تولید دارو",
+      "source": "https://pillix.ir/medicine/med-bvdj",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "azithromycin-farabi",
+      "category": "medicine",
+      "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "brand": "فارابی",
+      "source": "https://pillix.ir/medicine/med-wjia",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "antibiotic"
+    },
+    {
+      "id": "ondansetron-exir",
+      "category": "medicine",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "اکسیر",
+      "source": "https://pillix.ir/medicine/med-1qy5",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "gastrointestinal"
+    },
+    {
+      "id": "ondansetron-asa",
+      "category": "medicine",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "آسا دارو طوس",
+      "source": "https://pillix.ir/medicine/med-0mij",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "gastrointestinal"
+    },
+    {
+      "id": "ondansetron-daroupakhsh",
+      "category": "medicine",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "brand": "داروپخش",
+      "source": "https://pillix.ir/medicine/med-ur14",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "gastrointestinal"
     }
   ]
 }
