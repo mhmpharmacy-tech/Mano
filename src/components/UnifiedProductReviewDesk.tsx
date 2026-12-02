@@ -36,7 +36,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  const facts=manufacturerEvidenceFor(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
- {p.origin==='base'&&<ApprovedPackagePhoto key={p.key} category={p.sourceCategory} productId={p.id} name={p.name}/>}
+ <ApprovedPackagePhoto key={p.key} category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'}/>
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
  {p.reportedIdentity && Object.entries({active:'مادهٔ مؤثره',form:'شکل فرآورده',strength:'قدرت یا غلظت',manufacturer:'تولیدکننده',authorizationHolder:'صاحب پروانه'} as const).map(([key,label])=><div key={key}><dt className="font-bold">{label}</dt><dd><bdi>{p.reportedIdentity?.[key as keyof NonNullable<UnifiedProduct['reportedIdentity']>]??missing}</bdi></dd></div>)}<dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">سن، دوز و برچسب</dt><dd>{missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
  {p.photoReference&&<p><a className="underline break-all" href={p.photoReference} target="_blank" rel="noopener noreferrer">مشاهده مرجع اولیه عکس (تأیید نشده)</a></p>}
