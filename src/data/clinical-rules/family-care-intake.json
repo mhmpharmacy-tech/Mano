@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.34",
+  "revision": "2026-12-02.35",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -2413,7 +2413,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_67153661/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-0-65-%D8%AF%D8%B1%D8%B5%D8%AF%C2%A0%D8%B1%D8%A7%DB%8C%D9%86%D9%88%D9%BE%C2%A0-%C2%A020-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "image": "https://dkstatics-public.digikala.com/digikala-products/585a82296837f6548677dc8e2e5fec99861cabc2_1708179268.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90",
+        "type": "retailer",
+        "note": "نمای مستقل جعبه روی زمینه سفید، راینوپ ۰٫۶۵ درصد سدیم کلراید، اسپری بینی ۲۰ میلی‌لیتر؛ مستقیم مشاهده شد. فایل محلی و مجوز بازنشر تأیید نشده‌اند."
+      },
       "drugGroup": "nasal",
       "reportedIdentity": {
         "active": "سدیم کلراید",
