@@ -1,5 +1,5 @@
 import React from 'react';
-import { Baby, Verified } from 'lucide-react';
+import { Baby, Info } from 'lucide-react';
 import {
   FORMULA_UNIVERSAL_SAFETY_RULES_FA,
   VERIFIED_INFANT_FORMULA_MATRIX,
@@ -30,7 +30,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           </span>
           <div>
             <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-              دسته‌بندی تاییدشده شیرخشک‌های ایران (بر اساس سن و کاربرد)
+              راهنمای رده‌های شیرخشک (نمونه‌ها نیازمند تطبیق برچسب ایران)
             </h2>
             <p className="mt-0.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
               تفکیک بالینی پایه‌های ۱ تا ۳ و شیرخشک‌های تخصصی AR، کامفورت و ضدحساسیت با اصول آماده‌سازی ایمن
@@ -44,9 +44,9 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           data-testid="formula-child-stage-highlight"
           className="flex items-center gap-2 rounded-[12px] border border-[#BCDCE9] bg-[#E1F1F7]/75 px-3.5 py-2 text-xs font-bold text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]"
         >
-          <Verified className="h-4 w-4 shrink-0" />
+          <Info className="h-4 w-4 shrink-0" />
           <span>
-            رده سنی فعال {childAliasFa?.trim() || 'کودک'} ({formatChildAgeLabelFa(childAgeMonths)}): گروه متناظر در پایین برجسته شده است.
+            رده سنی فعال {childAliasFa?.trim() || 'کودک'} ({formatChildAgeLabelFa(childAgeMonths)}): رده سنی تجاری برجسته شده؛ این به معنی انتخاب مناسب یا نیاز به تغییر شیرخشک نیست.
           </span>
         </div>
       ) : null}
@@ -97,7 +97,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
               </div>
 
               <p className="text-[11px] font-semibold leading-5 text-[#124C66] dark:text-[#75C9EE]">
-                روش استاندارد: {group.preparationRuleFa}
+                دستور نیازمند تطبیق: {group.preparationRuleFa}
               </p>
               <p className="text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">{group.safetyNoteFa}</p>
             </article>
@@ -106,12 +106,13 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
       </div>
 
       <div className="space-y-1.5 rounded-[14px] border border-[#EAD19E] bg-[#FBF1DC]/70 p-3.5 text-xs leading-6 text-[#122B2A] dark:border-[#5C4624] dark:bg-[#332714]/70 dark:text-[#F6F4EE]">
-        <div className="font-extrabold text-[#74450A] dark:text-[#F0C674]">۴ اصل ایمنی تهیه و نگهداری هر شیرخشک</div>
+        <div className="font-extrabold text-[#74450A] dark:text-[#F0C674]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
         <ul className="space-y-1 text-[11px]">
           {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (
             <li key={idx}>• {rule}</li>
           ))}
         </ul>
+        <p className="text-xs leading-6">منابع عمومی، نه تأیید برچسب ایران: <a href="https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html" target="_blank" rel="noopener noreferrer" className="underline">CDC</a> · <a href="https://www.who.int/publications/i/item/9789241595414" target="_blank" rel="noopener noreferrer" className="underline">WHO</a> · <a href="https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know" target="_blank" rel="noopener noreferrer" className="underline">FDA</a></p>
       </div>
     </section>
   );

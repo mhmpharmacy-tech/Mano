@@ -104,4 +104,18 @@ class ManoSuspensionsAndEmergencyTest {
     composeTestRule.onNodeWithTag("emergency_child_summary_box").assertIsDisplayed()
     composeTestRule.onNodeWithTag("emergency_protocol_emg_infant_fever_seizure").assertIsDisplayed()
   }
+  @Test
+  fun formulaPreparationUsesContextAndLabelNotUniversalScoopOrTemperature() {
+    val guidance = PediatricSuspensionAndFormulaCatalog.UNIVERSAL_FORMULA_SAFETY_RULES_FA.joinToString(" ")
+    assertTrue(guidance.contains("استریل نیست"))
+    assertTrue(guidance.contains("۷۰ درجه"))
+    assertTrue(guidance.contains("زیر ۲ ماه، نارس یا دارای ضعف ایمنی"))
+    assertTrue(guidance.contains("۲ ساعت پس از تهیه و ۱ ساعت پس از شروع تغذیه"))
+    assertTrue(guidance.contains("۲۴ ساعت"))
+    assertTrue(guidance.contains("ابتدا حجم دقیق آب"))
+    assertTrue(!guidance.contains("۴۰ درجه") && !guidance.contains("سرپُر"))
+    PediatricSuspensionAndFormulaCatalog.VERIFIED_FORMULA_GROUPS.forEach { g ->
+      assertTrue(!g.preparationRuleFa.contains("۴۰°C") && !g.preparationRuleFa.contains("هر ۳۰ mL"))
+    }
+  }
 }

@@ -18,7 +18,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Verified
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -197,7 +197,7 @@ object PediatricSuspensionAndFormulaCatalog {
         clinicalRoleFa = "تنظیم‌شده نزدیک به شیر مادر برای نوزادانی که به هر دلیل از شیرخشک استفاده می‌کنند.",
         exampleBrandsFa = listOf("آپتامیل ۱", "نان اپتی‌پرو ۱", "ببلاک ۱", "بیومیل پلاس ۱", "سوپرامیل ۱", "گیگوز ۱"),
         requiresClinicianOrder = false,
-        preparationRuleFa = "معمولاً ۱ پیمانه هم‌سطح به ازای هر ۳۰ mL آب جوشیده خنک‌شده (~۴۰°C)؛ پیمانه فشرده نشود.",
+        preparationRuleFa = "نسبت آب و پودر و نوع پیمانه را از برچسب همان فرآورده بخوانید؛ دما به شرایط کودک و دستور معتبر آماده‌سازی بستگی دارد.",
         safetyNoteFa = "در ۶ ماه اول تغذیه انحصاری با شیر مادر یا شیرخشک استاندارد است؛ آب اضافه یا عسل ممنوع است.",
       ),
       VerifiedInfantFormulaGroup(
@@ -214,10 +214,10 @@ object PediatricSuspensionAndFormulaCatalog {
         id = "stage_3_12m_plus",
         titleFa = "شیرخشک پایه ۳ (رشد کودک بالای ۱ سال)",
         ageRangeFa = "۱۲ ماه به بالا",
-        clinicalRoleFa = "مکمل رشد کودکان نوپا در کنار غذای سفره؛ غنی‌شده با آهن، ویتامین D و روی.",
+        clinicalRoleFa = "رده تجاری محصولات کودکان نوپا؛ برای همه کودکان لازم نیست. نیاز تغذیه‌ای و ترکیب دقیق فرآورده باید بررسی شود.",
         exampleBrandsFa = listOf("آپتامیل ۳", "نان اپتی‌پرو ۳", "ببلاک ۳"),
         requiresClinicianOrder = false,
-        preparationRuleFa = "با آب جوشیده سردشده آماده و در لیوان یا شیشه تمیز داده شود.",
+        preparationRuleFa = "طبق دستور دقیق برچسب همان فرآورده، با آب سالم و ظرف تمیز آماده شود.",
         safetyNoteFa = "در صورت مصرف شیرخشک غنی‌شده، دریافت هم‌زمان قطره آهن و ویتامین‌ها را با پزشک جمع‌بندی کنید.",
       ),
       VerifiedInfantFormulaGroup(
@@ -227,27 +227,29 @@ object PediatricSuspensionAndFormulaCatalog {
         clinicalRoleFa = "فرمولاسیون غلیظ‌شده برای کاهش برگرداندن شیر (AR) یا پروتئین جزئی هیدرولیزشده/لاکتوز کمتر برای کولیک و نفخ (Comfort).",
         exampleBrandsFa = listOf("ببلاک AR (آنتی‌رفلاکس)", "ببلاک کامفورت"),
         requiresClinicianOrder = true,
-        preparationRuleFa = "نوع AR پس از تکان‌دادن چند دقیقه می‌ماند تا غلیظ شود و ممکن است به سرشیشه با سوراخ کمی بزرگ‌تر نیاز داشته باشد.",
+        preparationRuleFa = "زمان انتظار، روش مخلوط‌کردن و نوع سرشیشه فقط مطابق دستور همان فرآورده و نظر تیم درمان؛ سوراخ سرشیشه را خودسرانه تغییر ندهید.",
         safetyNoteFa = "انتخاب یا تعویض بین شیرخشک معمولی، AR و کامفورت باید با تشخیص پزشک کودک انجام شود.",
       ),
       VerifiedInfantFormulaGroup(
         id = "specialty_allergy_lf_soy",
         titleFa = "شیرخشک تخصصی حساسیت (HA/پپتی)، بدون لاکتوز (LF/AL110) و سویا",
         ageRangeFa = "فقط با تجویز پزشک اطفال",
-        clinicalRoleFa = "پروتئین هیدرولیزشده برای پیشگیری یا مدیریت حساسیت به پروتئین شیر گاو، بدون لاکتوز برای اسهال طولانی/عدم تحمل لاکتوز، یا پایه سویا.",
+        clinicalRoleFa = "فرمول‌های تخصصی با ترکیبات و کاربردهای متفاوت؛ HA، پپتی، LF و سویا معادل یکدیگر نیستند و انتخاب آن‌ها نیازمند ارزیابی پزشک است.",
         exampleBrandsFa = listOf("آپتامیل پپتی ۱ و ۲", "نان HA ۱", "نان AL 110", "ببلاک LF", "بیومیل سوی"),
         requiresClinicianOrder = true,
-        preparationRuleFa = "دمای آب و شست‌وشوی دقیق شیشه بسیار حیاتی است؛ قوطی بازشده حداکثر ۳–۴ هفته در جای خشک و خنک (نه یخچال) بماند.",
-        safetyNoteFa = "در حساسیت ثابت‌شده به شیر گاو، نان HA کافی نیست و نیاز به فرم کاملاً هیدرولیزشده (مثل پپتی) با نسخه پزشک است.",
+        preparationRuleFa = "دستور آماده‌سازی و مدت مصرف پس از بازشدن قوطی باید از برچسب همان فرآورده بررسی شود؛ برای فرمول‌های تخصصی با تیم درمان هماهنگ کنید.",
+        safetyNoteFa = "HA با هیدرولیز جزئی برای درمان حساسیت اثبات‌شده به پروتئین شیر گاو مناسب نیست؛ پزشک نوع فرمول درمانی را تعیین می‌کند.",
       ),
     )
 
   val UNIVERSAL_FORMULA_SAFETY_RULES_FA: List<String> =
     listOf(
-      "آب جوشیده را بگذارید تا حدود ۴۰ درجه (ولرم مایل به گرم) خنک شود؛ آب داغ ویتامین‌ها و پروبیوتیک شیرخشک را تخریب می‌کند.",
-      "پیمانه را سرپُر اما بدون فشرده‌کردن بردارید و فقط از پیمانه داخل همان قوطی استفاده کنید.",
-      "شیرخشک آماده‌شده در دمای اتاق حداکثر ۱ تا ۲ ساعت قابل مصرف است؛ باقی‌مانده تغذیه کودک را دوباره گرم نکنید و دور بریزید.",
-      "قوطی بازشده شیرخشک را در جای خشک و خنک (نه داخل یخچال به‌علت رطوبت) نگه دارید و حداکثر ظرف ۳ تا ۴ هفته مصرف کنید.",
+      "پودر شیرخشک استریل نیست. CDC برای اغلب شیرخواران رعایت دستور سازنده با آب سالم را توصیه می‌کند؛ WHO برای پودر شیرخشک دستور آماده‌سازی با آب حداقل ۷۰ درجه دارد. در نوزاد زیر ۲ ماه، نارس یا دارای ضعف ایمنی، احتیاط‌های ویژه CDC و نظر تیم درمان ضروری است. در صورت تعارض دستورها، از پزشک یا داروساز راهنمایی بگیرید.",
+      "ابتدا حجم دقیق آب را اندازه بگیرید، سپس پودر را با پیمانه همان قوطی و دقیقاً مطابق دستور برچسب (پیمانه هم‌سطح در صورت ذکر) اضافه کنید؛ پودر یا آب اضافه نکنید.",
+      "طبق CDC، شیرخشک آماده‌شده حداکثر تا ۲ ساعت پس از تهیه و ۱ ساعت پس از شروع تغذیه مصرف شود؛ اگر تغذیه شروع نشده و بلافاصله در یخچال گذاشته شود، حداکثر ۲۴ ساعت. باقی‌مانده شیشه پس از تغذیه دور ریخته شود؛ دستور سخت‌گیرانه‌تر فرآورده مقدم است.",
+      "قوطی پودر را در جای خشک و خنک با در بسته نگهداری کنید؛ مدت مصرف پس از بازشدن و شرایط دقیق نگهداری از برچسب همان محصول تعیین می‌شود. تاریخ بازشدن را ثبت کنید.",
+      "برای گروه‌های پرخطر، شیرخشک مایع آماده مصرف (RTF) در صورت مناسب‌بودن و دسترسی گزینه‌ای برای کاهش خطر آلودگی پودر است؛ فرمول تخصصی فقط با تیم درمان انتخاب شود.",
+      "دست‌ها و تجهیزات تغذیه را تمیز کنید؛ برای گروه‌های پرخطر ضدعفونی تجهیزات اهمیت ویژه دارد. پس از آماده‌سازی با آب داغ، پیش از تغذیه آن را تا دمای مناسب خنک کنید؛ از مایکروویو استفاده نکنید.",
     )
 
   fun recommendFormulaGroupId(ageMonths: Int?): String? =
@@ -503,7 +505,7 @@ fun VerifiedInfantFormulaGuideCard(
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(
-            text = "دسته‌بندی تاییدشده شیرخشک‌های ایران (بر اساس سن و کاربرد)",
+            text = "راهنمای رده‌های شیرخشک (نمونه‌ها نیازمند تطبیق برچسب ایران)",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.ExtraBold,
             color = colors.ink,
@@ -529,9 +531,9 @@ fun VerifiedInfantFormulaGuideCard(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Icon(Icons.Rounded.Verified, contentDescription = null, tint = colors.cyan.accent, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.Info, contentDescription = null, tint = colors.cyan.accent, modifier = Modifier.size(16.dp))
             Text(
-              text = "رده سنی فعال $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)}): گروه متناظر در پایین برجسته شده است.",
+              text = "رده سنی فعال $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)}): رده سنی تجاری برجسته شده؛ این به معنی انتخاب مناسب یا نیاز به تغییر شیرخشک نیست.",
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.Bold,
               color = colors.cyan.accentInk,
@@ -600,7 +602,7 @@ fun VerifiedInfantFormulaGuideCard(
               }
             }
             Text(
-              text = "روش استاندارد: ${group.preparationRuleFa}",
+              text = "دستور نیازمند تطبیق: ${group.preparationRuleFa}",
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.SemiBold,
               color = colors.cyan.accentInk,
@@ -625,7 +627,7 @@ fun VerifiedInfantFormulaGuideCard(
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
           Text(
-            text = "۴ اصل ایمنی تهیه و نگهداری هر شیرخشک",
+            text = "اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.ExtraBold,
             color = colors.gold.accentInk,
@@ -637,6 +639,7 @@ fun VerifiedInfantFormulaGuideCard(
               color = colors.ink,
             )
           }
+          androidx.compose.foundation.text.selection.SelectionContainer { Text("منابع عمومی، نه تأیید برچسب ایران:\nCDC: https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html\nWHO: https://www.who.int/publications/i/item/9789241595414\nFDA: https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know", style = MaterialTheme.typography.labelSmall, color = colors.muted) }
         }
       }
     }

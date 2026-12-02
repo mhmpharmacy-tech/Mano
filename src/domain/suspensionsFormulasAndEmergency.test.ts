@@ -84,3 +84,15 @@ test('OFFLINE_EMERGENCY_PROTOCOLS provides 4 deterministic offline protocols and
   assert.ok(text.includes('آراد'));
   assert.ok(text.includes('۹٫۵') || text.includes('۹.۵') || text.includes('9.5'));
 });
+
+test('formula safety guidance distinguishes public-health recommendations from exact labels', () => {
+  const guidance = FORMULA_UNIVERSAL_SAFETY_RULES_FA.join(' ');
+  assert.doesNotMatch(guidance,/۴۰ درجه|سرپُر|۳ تا ۴ هفته/);
+  assert.match(guidance,/استریل نیست/);
+  assert.match(guidance,/۷۰ درجه/);
+  assert.match(guidance,/زیر ۲ ماه، نارس یا دارای ضعف ایمنی/);
+  assert.match(guidance,/۲ ساعت پس از تهیه و ۱ ساعت پس از شروع تغذیه/);
+  assert.match(guidance,/۲۴ ساعت/);
+  assert.match(guidance,/ابتدا حجم دقیق آب/);
+  for(const g of VERIFIED_INFANT_FORMULA_MATRIX) assert.doesNotMatch(g.preparationRuleFa,/۴۰°C|هر ۳۰ mL|۳–۴ هفته/);
+});

@@ -33,3 +33,10 @@ Previous head 71fe8b9 web static check failed TS6133 (unused React import in Cli
 
 ## CL-01 implementation checkpoint
 Added a shared, read-only G6PD review dataset (12 selected exact generic ingredients; CPIC 2023 Table 2 and sulfamethoxazole discussion), exact-name search in verified pharmacist workspaces, distinct risk and recommendation strength, and fail-closed invalid-manifest handling. Primaquine and aspirin are deferred because classification depends on regimen/dose. Unknown, partial names, brands and combinations are never mapped to a risk category automatically. Local labeling, phenotype, clinical review, full product reconciliation, family-facing module and actual clinical activation are pending. No treatment recommendation or patient information is recorded.
+
+## CL-02 implementation checkpoint: safety correction, 2026-12-02
+Removed blanket 40°C, heaped scoops, 30 mL/scoop and universal opened-can shelf life from existing web and native formula guide. Separate WHO and CDC public-health guidance; CDC identifies young, premature and immunocompromised infants needing extra precautions; RTF may reduce powdered-formula contamination risk. Clarify water first, exact product instructions, preparation/feeding/refrigeration time limits, discard leftovers, hygiene and no microwaving. Age-stage highlight/filter is commercial classification, not suitability. Specialty products require clinician assessment; do not infer equivalent allergy formulas or modify nipple openings. References (accessed 2026-12-02):
+- CDC: https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html
+- WHO: https://www.who.int/publications/i/item/9789241595414
+- FDA: https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know
+The exact Iranian product label, preparation ratio, manufacturer instructions, composition, stage suitability, full clinical sign-off and all other surfaces remain pending. The existing legacy identifier VERIFIED_* is retained only for compatibility, not evidence of review. No new product recommendation or production activation.
