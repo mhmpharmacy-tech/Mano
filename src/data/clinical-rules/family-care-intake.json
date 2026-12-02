@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.33",
+  "revision": "2026-12-02.34",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -8629,10 +8629,10 @@
       "stock": "unknown",
       "photoApproval": null,
       "photoReference": {
-        "page": "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/",
-        "image": "https://www.davacenter.com/wp-content/uploads/2020/07/%D8%A8%DB%8C%D8%A8%DB%8C-%DA%A9%D8%B1.jpg",
+        "page": "https://sabads.com/product/zist-takhmir-bbcare-drop-15ml/",
+        "image": "https://api.sabads.com/api/v1/media/01KXWJ28CE7W8XDR336DJHEC5C/variants/product_main",
         "type": "retailer",
-        "note": "نام BB Care، قطره خوراکی و 15 mL روی جعبه خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است. بازبینی مستقیم فایل در 2026-12-02 موفق نبود؛ این مرجع نیازمند دریافت و تطبیق مجدد است."
+        "note": "نام BB Care و 15 mL Oral Drops روی جعبه مشاهده شد؛ جایگزین مرجع قبلی نیازمند بازبینی. تصویر صفحه محصول در 2026-12-02 مشاهده شد؛ فایل محلی، برچسب کامل و مجوز بازنشر تأیید نشده‌اند."
       },
       "drugGroup": null,
       "reportedIdentity": {
@@ -9190,7 +9190,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://sabads.com/product/eurho-vital-argi-plus/",
+        "image": "https://api.sabads.com/api/v1/media/01KXWHW2SYSA1Q3F8GY67MAZS2/variants/product_main",
+        "type": "retailer",
+        "note": "نام EuRho Vital ArgiPlus و حجم 200 mL روی بسته مشاهده شد؛ فقط مرجع هویت و عکس است، بدون تأیید ادعاهای رشد یا دوز. تصویر صفحه محصول در 2026-12-02 مشاهده شد؛ فایل محلی، برچسب کامل و مجوز بازنشر تأیید نشده‌اند."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
