@@ -5,9 +5,12 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import android.app.Application
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class IngredientClinicalReviewTest {
  private fun load(name:String):JSONObject=JSONObject(listOf(File("../src/data/clinical-rules/$name"),File("src/data/clinical-rules/$name")).first{it.isFile}.readText())
  @Test fun allDeclaredLinksMatchExactActiveAndForm(){
