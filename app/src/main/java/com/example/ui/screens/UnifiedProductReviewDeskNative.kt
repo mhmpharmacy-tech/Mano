@@ -100,7 +100,12 @@ private fun comparableEvidence(first: JSONObject, second: JSONObject): Boolean {
  if (listOf("group","sourceCategory","drugGroup").any { first.opt(it) != second.opt(it) }) return false
  if (first.optString("group") != "medicine") return true
  val active = first.optJSONObject("reportedIdentity")?.opt("active") as? String
- return !active.isNullOrBlank() && active == second.optJSONObject("reportedIdentity")?.opt("active")
+ if (active.isNullOrBlank() || active != second.optJSONObject("reportedIdentity")?.opt("active")) return false
+ if (first.optString("drugGroup") == "respiratory") {
+  val form = first.optJSONObject("reportedIdentity")?.opt("form") as? String
+  if (form.isNullOrBlank() || form != second.optJSONObject("reportedIdentity")?.opt("form")) return false
+ }
+ return true
 }
 
 private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strength" to "قدرت یا غلظت", "form" to "شکل فرآورده", "manufacturer" to "تولیدکننده", "authorizationHolder" to "صاحب پروانه")
