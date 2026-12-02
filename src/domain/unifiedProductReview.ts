@@ -81,3 +81,20 @@ export function compareUnifiedProducts(keys:string[]):UnifiedProduct[]|null{
   (x.group!=='medicine'||(x.reportedIdentity?.active && x.reportedIdentity.active===y.reportedIdentity?.active))&&
   (x.group!=='medicine'||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
 }
+
+
+// Merge display roles for the same source without losing independent evidence.
+export function productEvidenceLinks(sources: readonly string[], photo?: string|null, manufacturer?: string|null) {
+ const links = new Map<string,{url:string;roles:string[]}>();
+ function add(url:string|null|undefined,role:string){
+  if(!url || !url.startsWith('https://'))return;
+  const key=url.trim().split('#')[0].replace(/\/+$/,'');
+  const existing=links.get(key);
+  if(existing){if(!existing.roles.includes(role))existing.roles.push(role);}
+  else links.set(key,{url,roles:[role]});
+ }
+ sources.forEach(s=>add(s,'مرجع محصول'));
+ add(photo,'مرجع عکس (تأیید نشده)');
+ add(manufacturer,'اطلاعات سازنده');
+ return [...links.values()];
+}
