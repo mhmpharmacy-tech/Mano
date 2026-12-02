@@ -602,6 +602,35 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "fluticasone-nasal",
+      "active": "فلوتیکازون پروپیونات",
+      "forms": [
+        "اسپری بینی"
+      ],
+      "className": "کورتیکواستروئید داخل بینی",
+      "scope": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است.",
+      "warnings": [
+        "حساسیت به اجزای فرآورده منع مصرف است.",
+        "خون‌دماغ، زخم مخاط و اختلال ترمیم ممکن است رخ دهد؛ پس از جراحی یا آسیب اخیر بینی تا ترمیم استفاده نشود.",
+        "رشد کودک و علائم چشمی در مصرف طولانی پایش شوند.",
+        "سرکوب آدرنال و تشدید عفونت ممکن است رخ دهد."
+      ],
+      "interactions": [
+        "مصرف همزمان مهارکننده‌های قوی CYP3A4 مانند ریتوناویر و کتوکونازول در مرجع توصیه نشده است."
+      ],
+      "administration": "فقط داخل بینی؛ آماده‌سازی پمپ و تکنیک مصرف طبق برچسب دستگاه واقعی بررسی شود.",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3830675d-b45e-fc97-1f73-674b1fc38c80",
+      "sourceSection": "Sections 1, 2, 4, 5, 7",
+      "dose": null,
+      "productKeys": [
+        "family:fluticomax-nasal-200",
+        "family:apo-fluticasone-osveh-nasal-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
