@@ -21,7 +21,7 @@ export const labRangeLabel={below:'کمتر از حد پایین چاپ‌شده
 // Source links are evidence pointers, not approval. Keep cross-source and duplicate
 // decisions explicit; a brand name is not a unique identifier.
 const marketText=(s:string)=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/[\u200c\u200d]/g,' ').toLowerCase().replace(/\s+/g,' ').trim();
-export const familyDrugGroups:Record<string,string>={analgesic:'تب و درد',antihistamine:'آنتی‌هیستامین',antibiotic:'آنتی‌بیوتیک',gastrointestinal:'گوارش',oral_antifungal:'ضدقارچ خوراکی',nasal:'فرآورده‌های بینی',respiratory:'فرآورده‌های تنفسی — صرفاً شناسایی',ophthalmic:'فرآورده‌های چشمی',otic:'فرآورده‌های گوشی',dermatologic:'داروهای موضعی پوست — صرفاً شناسایی'};
+export const familyDrugGroups:Record<string,string>={analgesic:'تب و درد',antihistamine:'آنتی‌هیستامین',antibiotic:'آنتی‌بیوتیک',gastrointestinal:'گوارش',oral_antifungal:'ضدقارچ خوراکی',nasal:'فرآورده‌های بینی',respiratory:'فرآورده‌های تنفسی — صرفاً شناسایی',ophthalmic:'فرآورده‌های چشمی',otic:'فرآورده‌های گوشی',dermatologic:'داروهای موضعی پوست — صرفاً شناسایی',antiparasitic:'ضدانگل — صرفاً شناسایی',antiviral:'ضدویروس — صرفاً شناسایی'};
 export function filterFamilyMarket(query:string,category:string,photo:string,drugGroup='all'){
  const q=marketText(query);
  return registry.products.filter(p=>(category==='all'||category===p.category)&&(drugGroup==='all'||drugGroup===p.drugGroup)&&(photo==='all'||(photo==='linked'&&p.photoReference!==null)||(photo==='missing'&&p.photoReference===null))&&(!q||marketText(p.name+' '+p.brand+' '+p.id).includes(q)));
