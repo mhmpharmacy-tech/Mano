@@ -68,6 +68,48 @@ def download(product, out):
 
 
 
+
+def photo_group_key(product):
+    identity = product.get("reportedIdentity") or {}
+    fields = tuple(identity.get(field) for field in ("active", "form", "strength"))
+    if product["category"] == "medicine" and all(isinstance(v, str) and v.strip() for v in fields):
+        return ("medicine", *fields)
+    return ("individual", product["id"])
+
+
+def build_photo_queue(registry, screened):
+    groups = {}
+    for p in registry["products"]:
+        groups.setdefault(photo_group_key(p), []).append(p)
+    queue = []
+    for key, members in groups.items():
+        references = [p for p in members if p.get("photoReference") is not None]
+        references.sort(key=lambda p: (screened.get(p["id"]) != p["photoReference"]["image"],
+                                       p["photoReference"]["type"] != "manufacturer", p["id"]))
+        queue.append(dict(group=list(key), members=[p["id"] for p in members],
+                          candidates=[p["id"] for p in references],
+                          status="reference_available" if references else "missing_reference"))
+    return queue
+
+
+def acquire_group(products, out, downloader=download):
+    """Try sources in priority order until one file succeeds; keep a row for every reference."""
+    report = []
+    winner = None
+    for p in products:
+        if winner is None:
+            row = downloader(p, out)
+            if row["status"] == "candidate_unreviewed":
+                winner = p["id"]
+        else:
+            ref = p["photoReference"]
+            row = dict(id=p["id"], page=ref["page"], image=ref["image"],
+                       status="shared_reference_not_downloaded", representative=winner,
+                       clinicalApproval=None, photoApproval=None, reusePermission="not_verified")
+        report.append(row)
+    return report
+
+
 def mark_duplicate_images(report):
     """Flag identical originals OR display derivatives; do not auto-assign a representative."""
     groups = {}
@@ -96,12 +138,12 @@ def build_coverage(registry, report):
         raise ValueError("acquisition report does not match source references")
     counts = dict(total_products=0, source_links=0, missing_reference=0,
                   not_acquired=0, candidate_unreviewed=0,
-                  duplicate_needs_identity_review=0, approved_images=0)
+                  duplicate_needs_identity_review=0, shared_reference_not_downloaded=0, approved_images=0)
     items = []
     for p in registry["products"]:
         row = rows_by_id.get(p["id"])
         state = row["status"] if row else "missing_reference"
-        if state not in ("missing_reference", "not_acquired", "candidate_unreviewed", "duplicate_needs_identity_review"):
+        if state not in ("missing_reference", "not_acquired", "candidate_unreviewed", "duplicate_needs_identity_review", "shared_reference_not_downloaded"):
             raise ValueError("unexpected acquisition status")
         counts["total_products"] += 1
         counts["source_links"] += int(row is not None)
@@ -110,12 +152,12 @@ def build_coverage(registry, report):
                     status=state, source=p["source"], photoApproval=None)
         if row:
             for key in ("page", "image", "displayFile", "sha256", "originalSha256",
-                        "errorType", "httpStatus", "sameImageAs"):
+                        "errorType", "httpStatus", "sameImageAs", "representative"):
                 if key in row:
                     item[key] = row[key]
         items.append(item)
     if counts["total_products"] != sum(counts[k] for k in
-            ("missing_reference", "not_acquired", "candidate_unreviewed", "duplicate_needs_identity_review")):
+            ("missing_reference", "not_acquired", "candidate_unreviewed", "duplicate_needs_identity_review", "shared_reference_not_downloaded")):
         raise ValueError("coverage totals do not reconcile")
     return dict(schemaVersion=1, mode="review_only", registryRevision=registry["revision"],
                 counts=counts, items=items)
@@ -128,7 +170,17 @@ def acquire(out):
     registry = json.loads((ROOT / "src/data/clinical-rules/family-care-intake.json").read_text())
     if registry["mode"] != "review_only":
         raise ValueError("unexpected registry mode")
-    products = [p for p in registry["products"] if p["photoReference"] is not None]
+    products = {p["id"]: p for p in registry["products"]}
+    screen = json.loads((ROOT / "src/data/catalog-review/family-photo-visual-screen.json").read_text())
+    if screen.get("schemaVersion") != 1 or screen.get("mode") != "source_visual_screen_only":
+        raise ValueError("invalid visual screening manifest")
+    screened = {}
+    for entry in screen["entries"]:
+        pid = entry["id"]
+        if pid in screened or entry["status"] != "single_product_packshot_candidate" or (products.get(pid, {}).get("photoReference") or {}).get("image") != entry["image"]:
+            raise ValueError("visual screening identity mismatch")
+        screened[pid] = entry["image"]
+    queue = build_photo_queue(registry, screened)
     ids = [p["id"] for p in registry["products"]]
     if len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-z0-9][a-z0-9-]*", pid) for pid in ids):
         raise ValueError("invalid or duplicate product IDs")
@@ -136,7 +188,9 @@ def acquire(out):
     (out / "originals").mkdir(mode=0o700)
     Image.MAX_IMAGE_PIXELS = 20_000_000
     with ThreadPoolExecutor(max_workers=4) as pool:
-        report = list(pool.map(lambda p: download(p, out), products))
+        batches = list(pool.map(lambda g: acquire_group([products[pid] for pid in g["candidates"]], out), queue))
+    report = [row for batch in batches for row in batch]
+    (out / "photo-queue.json").write_text(json.dumps(queue, ensure_ascii=False, indent=2), encoding="utf-8")
     mark_duplicate_images(report)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     coverage = build_coverage(registry, report)
