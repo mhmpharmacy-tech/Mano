@@ -157,7 +157,9 @@ jobs:
           report=json.loads((folder/"report.json").read_text())
           for row in report:
               assert row["clinicalApproval"] is None and row["photoApproval"] is None
-              if row["status"]=="candidate_unreviewed":
+              if row["status"] in {"candidate_unreviewed","duplicate_needs_identity_review"}:
+                  assert row["reusePermission"]=="not_verified" and row["retrievedAt"]
+                  assert hashlib.sha256((folder/row["originalFile"]).read_bytes()).hexdigest()==row["originalSha256"]
                   assert hashlib.sha256((folder/(row["id"]+".webp")).read_bytes()).hexdigest()==row["sha256"]
           print("Candidate files acquired:",sum(r["status"]=="candidate_unreviewed" for r in report),"/",len(report))
           PY

@@ -1,49 +1,102 @@
 #!/usr/bin/env python3
-"""Download exact listed image references into a PRIVATE local folder, never into runtime or Git."""
-import hashlib,io,json,sys
+"""Archive original product images and display derivatives for private identity review."""
+import hashlib
+import io
+import json
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-from urllib.request import Request,urlopen,HTTPRedirectHandler,build_opener
-from PIL import Image,ImageOps
-ROOT=Path(__file__).resolve().parents[2]
-ALLOWED={"api.sabads.com", "bsk.ir", "daroocheh.com", "daroomar.com", "daroomaroo.com", "digionlinepharmacy.com", "dr-shima.com", "firooz.com", "irc.fda.gov.ir", "khayyampharmacy.com", "multikade.ir", "pharmindo.com", "www.davacenter.com", "www.nestle.ir"}
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[2]
+ALLOWED = {"api.sabads.com", "bsk.ir", "daroocheh.com", "daroomar.com", "daroomaroo.com", "digionlinepharmacy.com", "dr-shima.com", "firooz.com", "irc.fda.gov.ir", "khayyampharmacy.com", "multikade.ir", "pharmindo.com", "www.davacenter.com", "www.nestle.ir"}
+EXTENSIONS = {"JPEG": "jpg", "PNG": "png", "WEBP": "webp"}
+MAX_BYTES = 8 * 1024 * 1024
+
+
 class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self,*args,**kwargs): return None
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def download(product, out):
+    reference = product["photoReference"]
+    row = dict(id=product["id"], page=reference["page"], image=reference["image"],
+               status="not_acquired", clinicalApproval=None, photoApproval=None,
+               reusePermission="not_verified")
+    try:
+        url = urlparse(reference["image"])
+        if url.scheme != "https" or url.hostname not in ALLOWED or url.username or url.password or url.port not in (None, 443):
+            raise ValueError("unapproved source")
+        request = Request(reference["image"], headers={"User-Agent": "MANO product evidence review/1.0"})
+        with build_opener(NoRedirect()).open(request, timeout=15) as response:
+            raw = response.read(MAX_BYTES + 1)
+        if not 32 < len(raw) <= MAX_BYTES:
+            raise ValueError("image size")
+        with Image.open(io.BytesIO(raw)) as image:
+            extension = EXTENSIONS.get(image.format)
+            if not extension or getattr(image, "n_frames", 1) != 1 or min(image.size) < 120 or image.width * image.height > 20_000_000:
+                raise ValueError("unsupported image")
+            display = ImageOps.exif_transpose(image).convert("RGBA")
+            # Trim fully transparent margins only. Printed white borders can carry label information.
+            bounds = display.getchannel("A").getbbox()
+            if bounds is None:
+                raise ValueError("blank image")
+            display = display.crop(bounds)
+            display.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+            buffer = io.BytesIO()
+            display.save(buffer, format="WEBP", quality=92, method=5)
+        normalized = buffer.getvalue()
+        original_path = Path("originals") / (product["id"] + "." + extension)
+        display_path = product["id"] + ".webp"
+        (out / original_path).write_bytes(raw)
+        (out / display_path).write_bytes(normalized)
+        row.update(status="candidate_unreviewed", retrievedAt=datetime.now(timezone.utc).isoformat(),
+                   originalFile=str(original_path), displayFile=display_path,
+                   originalSha256=hashlib.sha256(raw).hexdigest(),
+                   sha256=hashlib.sha256(normalized).hexdigest())
+    except (OSError, ValueError, Image.DecompressionBombError) as error:
+        row["errorType"] = type(error).__name__
+        if hasattr(error, "code"):
+            row["httpStatus"] = error.code
+    return row
+
+
 def acquire(out):
-    out=Path(out).expanduser().resolve()
-    if out==ROOT or ROOT in out.parents: raise ValueError("private output must be outside repository")
-    out.mkdir(mode=0o700,parents=True,exist_ok=False)
-    registry=json.loads((ROOT/"src/data/clinical-rules/family-care-intake.json").read_text())
-    assert registry["mode"]=="review_only"
-    report=[]; seen=set()
-    Image.MAX_IMAGE_PIXELS=20_000_000
-    for p in registry["products"]:
-        x=p["photoReference"]
-        if x is None: continue
-        row={"id":p["id"],"page":x["page"],"image":x["image"],"status":"not_acquired","clinicalApproval":None,"photoApproval":None}
-        try:
-            u=urlparse(x["image"])
-            if u.scheme!="https" or u.hostname not in ALLOWED or u.username or u.password or u.port not in (None,443): raise ValueError("unapproved source")
-            if not p["id"].isascii() or not all(v.isalnum() or v=="-" for v in p["id"]): raise ValueError("invalid id")
-            with build_opener(NoRedirect()).open(Request(x["image"],headers={"User-Agent":"MANO product evidence review/1.0"}),timeout=15) as response:
-                raw=response.read(8*1024*1024+1)
-            if not 32<len(raw)<=8*1024*1024: raise ValueError("image size")
-            original=hashlib.sha256(raw).hexdigest()
-            with Image.open(io.BytesIO(raw)) as im:
-                if im.format not in {"JPEG","PNG","WEBP"} or getattr(im,"n_frames",1)!=1: raise ValueError("unsupported image")
-                im=ImageOps.exif_transpose(im).convert("RGBA")
-                if min(im.size)<120: raise ValueError("image too small")
-                im.thumbnail((1200,1200))
-                buf=io.BytesIO();im.save(buf,format="WEBP",quality=88)
-            normalized=buf.getvalue(); digest=hashlib.sha256(normalized).hexdigest()
-            if digest in seen: raise ValueError("duplicate photo content")
-            seen.add(digest);(out/(p["id"]+".webp")).write_bytes(normalized)
-            row.update(status="candidate_unreviewed",originalSha256=original,sha256=digest)
-        except Exception as e: row["errorType"]=type(e).__name__
-        report.append(row)
-        print(p["id"],row["status"],row.get("errorType",""))
-    (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    print("Acquired",sum(x["status"]=="candidate_unreviewed" for x in report),"of",len(report),"references; all unapproved.")
-if __name__=="__main__":
-    if len(sys.argv)!=2: raise SystemExit("usage: acquire-family-packshots.py /private/new-folder")
+    out = Path(out).expanduser().resolve()
+    if out == ROOT or ROOT in out.parents:
+        raise ValueError("private output must be outside repository")
+    registry = json.loads((ROOT / "src/data/clinical-rules/family-care-intake.json").read_text())
+    if registry["mode"] != "review_only":
+        raise ValueError("unexpected registry mode")
+    products = [p for p in registry["products"] if p["photoReference"] is not None]
+    ids = [p["id"] for p in products]
+    if len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-z0-9][a-z0-9-]*", pid) for pid in ids):
+        raise ValueError("invalid or duplicate product IDs")
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    (out / "originals").mkdir(mode=0o700)
+    Image.MAX_IMAGE_PIXELS = 20_000_000
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        report = list(pool.map(lambda p: download(p, out), products))
+    by_hash = {}
+    for row in report:
+        if "sha256" in row:
+            by_hash.setdefault(row["sha256"], []).append(row)
+    for group in by_hash.values():
+        if len(group) > 1:
+            for row in group:
+                row.update(status="duplicate_needs_identity_review",
+                           sameImageAs=[other["id"] for other in group if other is not row])
+    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print("Acquired", sum("originalSha256" in r for r in report), "of", len(report), "references for private review.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: acquire-family-packshots.py /private/new-folder")
     acquire(sys.argv[1])
