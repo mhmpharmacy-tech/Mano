@@ -686,6 +686,63 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "salbutamol-syrup",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "آگونیست کوتاه اثر بتا۲ خوراکی",
+      "scope": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود.",
+      "warnings": [
+        "لرزش، بی‌قراری، تاکی‌کاردی و هیپوکالمی ممکن است رخ دهند.",
+        "حساسیت به اجزا منع مصرف است.",
+        "در بیماری قلبی و پرکاری تیروئید احتیاط شود."
+      ],
+      "interactions": [
+        "بتابلوکرها، MAOI/TCA و دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
+      ],
+      "administration": "غلظت واقعی و واحد میلی‌گرم بر میلی‌لیتر بررسی شود؛ از سرنگ مدرج خوراکی استفاده شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99a490cc-e41d-436b-9cf3-8facb7ac714f",
+      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions; Pediatric Use; Adverse Reactions",
+      "dose": null,
+      "productKeys": [
+        "family:salbutamol-daroupakhsh-120",
+        "family:salbutamol-kharazmi-120",
+        "family:salbudic-caspian-120",
+        "family:salbutamol-emad-120"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ipratropium-salbutamol-nebulizer",
+      "active": "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+      "forms": [
+        "محلول استنشاقی نبولایزر"
+      ],
+      "className": "SAMA + SABA",
+      "scope": "برچسب مرجع ترکیب ثابت برای COPD بزرگسالان است؛ ایمنی و اثربخشی زیر ۱۸ سال در این برچسب اثبات نشده است. کاربرد تخصصی ایپراتروپیوم کمکی در تشدید آسم کودک با تأیید ترکیب ثابت یکسان نیست.",
+      "warnings": [
+        "حساسیت به اجزا یا مشتقات آتروپین؛ برونکواسپاسم پارادوکسیک؛ تاکی‌کاردی و هیپوکالمی.",
+        "خطر تشدید گلوکوم زاویه بسته در تماس چشمی و احتباس ادرار."
+      ],
+      "interactions": [
+        "داروهای آنتی‌کولینرژیک و سمپاتومیمتیک دیگر، بتابلوکرها و دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
+      ],
+      "administration": "فقط استنشاق با دستگاه سازگار؛ از تماس محلول یا مه با چشم جلوگیری شود. مصرف کودک نیازمند دستور تخصصی است.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38f9a201-3954-4370-8e71-7ec2df88a1ff",
+      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions; Pediatric Use",
+      "dose": null,
+      "productKeys": [
+        "family:iprasal-sina-neb-2p5",
+        "family:combiprasal-pars-neb-2p5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
