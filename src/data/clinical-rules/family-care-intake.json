@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.37",
+  "revision": "2026-12-02.38",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -1437,7 +1437,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://darunet.com/drugs/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/",
+        "image": "https://darunet.com/wp-content/uploads/2024/09/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3-%D8%B4%D8%B1%D8%A8%D8%AA.jpg",
+        "type": "retailer",
+        "note": "تصویر مستقل جعبه و بطری LopraX 100 اکسیر؛ روی برچسب Cefixime 100 mg/5 mL پس از بازسازی و حجم 50 mL خوانا است. متن صفحه درباره قرص متعارض است و برای اطلاعات بالینی استفاده نمی‌شود. عکس نمونه قدیمی است؛ مجوز بازنشر و فایل محلی تأیید نشده‌اند."
+      },
       "drugGroup": "antibiotic",
       "reportedIdentity": {
         "active": "سفیکسیم",
@@ -10231,6 +10236,34 @@
         "active": "لاکتولوز",
         "form": "شربت خوراکی",
         "strength": "10 g/15 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "neotadine-abidi-120",
+      "category": "medicine",
+      "name": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "داروسازی عبیدی",
+      "source": "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": {
+        "page": "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+        "image": "https://darunet.com/wp-content/uploads/2024/07/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C.jpg",
+        "type": "retailer",
+        "note": "تصویر مستقل جعبه و بطری شربت نئوتادین عبیدی؛ دس لوراتادین 2.5 mg/5 mL و 120 mL از تصویر خوانا است. تصویر آموزشی انسان حذف شد. فایل محلی، مجوز بازنشر و برچسب کامل تأیید نشده‌اند."
+      },
+      "drugGroup": "antihistamine",
+      "reportedIdentity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
