@@ -2176,7 +2176,9 @@
       "scope": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود.",
       "warnings": [
         "مصرف بیش از حد ممکن است هیپرکلسمی و آسیب کلیوی ایجاد کند.",
-        "غلظت قطره‌ها قابل جایگزینی خودکار نیست."
+        "غلظت قطره‌ها قابل جایگزینی خودکار نیست.",
+        "مستند سازنده برای family:bsk-kid3-15: 400 IU/mL. Manufacturer page only; physical label pending. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+        "مستند سازنده برای family:bsk-kid3-fort-15: 400 IU/drop; 1200 IU/mL. Reported units require reconciliation against actual dropper and label; do not calculate doses. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
       ],
       "interactions": [
         "مصرف همزمان تیازیدها و مکمل‌های کلسیم نیازمند بررسی است."
@@ -3147,7 +3149,8 @@
       "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
       "warnings": [
         "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
-        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود.",
+        "مستند سازنده برای family:bsk-adzofer-30: per mL: vitamin A 1500 IU; D3 400 IU; liposomal iron 15 mg; zinc gluconate 5 mg. Elemental iron and zinc basis not confirmed; physical label pending. https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/"
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
