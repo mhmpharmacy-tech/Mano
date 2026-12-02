@@ -123,7 +123,8 @@
       "productKeys": [
         "family:cetirizine-amin",
         "family:cetirizine-daroupakhsh",
-        "family:cetirizine-nixada"
+        "family:cetirizine-nixada",
+        "family:cetirizine-abidi-60"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
@@ -179,7 +180,8 @@
       "dose": null,
       "productKeys": [
         "family:dezokid-alhavi-120",
-        "family:desloratadine-asa-60"
+        "family:desloratadine-asa-60",
+        "family:neotadine-abidi-120"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
@@ -1208,7 +1210,8 @@
         "family:lactulose-razak",
         "family:lactulose-asa",
         "family:lactulose-alborz",
-        "family:lactulose-ramo"
+        "family:lactulose-ramo",
+        "family:lactulose-kimazi-120"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
@@ -1263,7 +1266,8 @@
       "dose": null,
       "productKeys": [
         "family:nystat-jaber",
-        "family:nystatin-emad"
+        "family:nystatin-emad",
+        "family:nystatin-kimazi"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,

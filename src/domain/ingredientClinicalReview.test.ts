@@ -6,7 +6,7 @@ test('each registered link resolves exactly once to its matching review-only ref
  const pairs=data.items.map(p=>[p,ingredientReviewFor(p)] as const).filter(([,r])=>r!==null);
  const registered=ingredientReviewRegistry.profiles.flatMap(r=>r.productKeys.map(key=>[key,r.id].join('/'))).sort();
  assert.deepEqual(pairs.map(([p,r])=>[p.key,r?.id].join('/')).sort(),registered);
- assert.equal(registered.length,294);
+ assert.equal(registered.length,298);
  assert.equal(ingredientReviewRegistry.profiles.length,116);
  for(const [p,r] of pairs){assert.ok(r);assert.equal(p.reportedIdentity?.active,r.active);assert.ok(r.forms.some(f=>f===p.reportedIdentity?.form));assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);assert.ok(r.source.startsWith('https://'));assert.equal(r.status,'NEEDS_CLINICAL_REVIEW');}
 });
@@ -25,4 +25,22 @@ test('montelukast and famotidine draft references preserve important safety warn
  const f=get('family:famotidine-shayegan');assert.ok(f);assert.ok(f.warnings.some(w=>w.includes('QT')));assert.equal(f.dose,null);
  const c=get('family:cetirizine-amin');assert.ok(c);assert.ok(c.warnings.some(w=>w.includes('خواب‌آلودگی')));
  assert.equal(get('family:dezokid-alhavi-120')?.id,'desloratadine-oral');
+});
+
+
+test('new brands inherit only exact ingredient and form references; ambiguous identities remain unlinked',()=>{
+ const pairs={"lactulose-kimazi-120":"lactulose-syrup","neotadine-abidi-120":"desloratadine-oral","cetirizine-abidi-60":"cetirizine-oral","nystatin-kimazi":"nystatin-oral-powder"};
+ for(const [id,profile] of Object.entries(pairs)){
+  const p=data.items.find(p=>p.key==='family:'+id);
+  if(!p)throw new Error('Missing product: '+id);
+  const r=ingredientReviewFor(p);
+  assert.equal(r?.id,profile);
+  assert.equal(r?.dose,null);
+  assert.equal(r?.clinicalApproved,false);
+ }
+ for(const id of ['sinatears-sina-10','phenolglycerin-kimiagar-10','phenolglycerin-hannan-10']){
+  const p=data.items.find(p=>p.key==='family:'+id);
+  if(!p)throw new Error('Missing product: '+id);
+  assert.equal(ingredientReviewFor(p),null);
+ }
 });
