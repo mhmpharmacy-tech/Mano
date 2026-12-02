@@ -776,6 +776,68 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "ketotifen-ophthalmic",
+      "active": "کتوتیفن (به صورت فومارات)",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "className": "آنتی‌هیستامین چشمی H1",
+      "scope": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک.",
+      "warnings": [
+        "حساسیت به اجزا منع مصرف است.",
+        "درد چشم، تغییر بینایی، قرمزی یا تداوم خارش بیش از ۷۲ ساعت نیازمند ارزیابی است.",
+        "برای تحریک ناشی از لنز استفاده نشود."
+      ],
+      "interactions": [
+        "مرجع OTC تداخل دارویی اختصاصی فهرست نکرده است؛ نبود تداخل اثبات نشده است."
+      ],
+      "administration": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e7be193-63ec-474d-a596-e22fc8b1be0f",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:ketoftalmic-sina-5",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "fexofenadine-oral-suspension",
+      "active": "فکسوفنادین هیدروکلراید",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "className": "آنتی‌هیستامین H1 نسل دوم",
+      "scope": "رینیت آلرژیک؛ برچسب OTC منتخب از دو سالگی، زیر دو سال ارزیابی پزشک؛ سایر اندیکاسیون‌ها نیازمند مرجع مستقل.",
+      "warnings": [
+        "حساسیت به اجزا منع مصرف است.",
+        "بیماری کلیوی نیازمند بررسی دوز است.",
+        "واکنش حساسیتی نیازمند قطع و ارزیابی فوری است."
+      ],
+      "interactions": [
+        "همزمان با آنتی‌اسید آلومینیوم یا منیزیم مصرف نشود.",
+        "با آب‌میوه مصرف نشود."
+      ],
+      "administration": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود.",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30517ea8-0a97-4c8f-ad95-739a103784c5",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "dose": null,
+      "productKeys": [
+        "family:fexofenadine-shayegan-120",
+        "family:fexofenadine-kharazmi-120",
+        "family:fexofenadine-amin-120",
+        "family:kidofast-alhavi-120",
+        "family:allerband-darudarman-120",
+        "family:allegrax-omid-100"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
