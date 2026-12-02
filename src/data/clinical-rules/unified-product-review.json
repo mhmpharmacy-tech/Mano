@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-02.1",
+    "base": "2026-12-02.2",
     "family": "2026-12-02.8"
   },
   "groups": {
@@ -155,13 +155,23 @@
       "name": "قطره مولتی ویتامین بیبی جویس یوروویتال",
       "group": "supplement",
       "sourceCategory": "multivitamin",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "هگمتان داروی غرب",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین E",
+        "ویتامین K",
+        "ویتامین C",
+        "ویتامین‌های گروه B"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
+        "https://digionlinepharmacy.com/product/baby-juice/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "ترکیبات اولیه از صفحات عرضه‌کننده و داروخانه؛ تولیدکننده گزارش فروشگاه، صاحب پروانه حکیمان طب کار طبق فروشگاه. نسخه برچسب و مقدار هر ترکیب هنوز تأیید نشده.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -181,12 +191,25 @@
       "group": "supplement",
       "sourceCategory": "multivitamin",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "15 mL",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D3",
+        "ویتامین E",
+        "ویتامین C",
+        "ویتامین B1",
+        "ویتامین B2",
+        "ویتامین B6",
+        "ویتامین B12",
+        "نیکوتین‌آمید"
+      ],
+      "sources": [
+        "https://sabads.com/product/alhavi-vitokid/",
+        "https://www.davacenter.com/product/alhavi-vitokid-drop-15ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "دو صفحه داروخانه؛ برند الحاوی، تولیدکننده دقیق و IRC نیازمند تطبیق. فهرست اولیه ترکیبات؛ مقدار و واحد هر ترکیب از برچسب واقعی بررسی شود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -280,13 +303,17 @@
       "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
       "group": "supplement",
       "sourceCategory": "iron",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "بنیان سلامت کسری",
+      "pack": "30 mL",
+      "ingredients": [
+        "آهن لیپوزومال — 7 mg/mL"
+      ],
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/"
+      ],
+      "sourceStatus": "manufacturer_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "صفحه رسمی سازنده؛ قطره سوسپانسیون خوراکی، نوع معمولی نه فورت. غلظت گزارش منبع است؛ IRC و برچسب بسته واقعی بررسی نشده.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -331,12 +358,17 @@
       "group": "supplement",
       "sourceCategory": "iron",
       "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "pack": "30 mL",
+      "ingredients": [
+        "آهن پیروفسفات میکروکپسوله — 10 mg/mL"
+      ],
+      "sources": [
+        "https://hakimanteb.com/products/فرو-كيدز/",
+        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "منبع صاحب برند/عرضه‌کننده و فروشگاه؛ فرمول گزارش‌شده در متن اصلی صفحه. پاسخ‌های قدیمی صفحه به فرمول دیگری اشاره دارند؛ تطبیق نسخه برچسب ضروری است. تولیدکننده دقیق و IRC نامعلوم.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -380,13 +412,17 @@
       "name": "قطره آهن فروفورت کودکان عبیدی",
       "group": "supplement",
       "sourceCategory": "iron",
-      "company": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "sourceStatus": "pending",
+      "company": "داروسازی دکتر عبیدی",
+      "pack": "30 mL",
+      "ingredients": [
+        "آهن لیپوزومال — 15 mg/mL"
+      ],
+      "sources": [
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
+      ],
+      "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "بررسی نشده",
+      "note": "مشخصات گزارش‌شده داروخانه؛ تأیید سازنده، IRC و نسخه برچسب لازم است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
