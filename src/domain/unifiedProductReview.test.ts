@@ -30,7 +30,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":1,"missing_photo":444,"missing_pack":43,"missing_manufacturer":456,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":1,"missing_photo":443,"missing_pack":43,"missing_manufacturer":456,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -298,4 +298,15 @@ test('duplicate source links are merged without losing evidence roles or distinc
  const links=productEvidenceLinks([url,url,url+'?variant=forte'],url+'/',url);
  assert.deepEqual(links,[{url,roles:['مرجع محصول','مرجع عکس (تأیید نشده)','اطلاعات سازنده']},{url:url+'?variant=forte',roles:['مرجع محصول']}]);
  assert.deepEqual(productEvidenceLinks([],null,null),[]);
+});
+
+
+test('Rhinop packshot is evidence only for the nasal spray group',()=>{
+ const p=d.items.find(p=>p.key==='family:rhinop-spray-065');
+ assert.ok(p?.photoReference);
+ assert.equal(p.reportedIdentity?.active,'سدیم کلراید');
+ assert.equal(p.reportedIdentity?.form,'اسپری بینی');
+ assert.equal(p.reportedIdentity?.strength,'0.65%');
+ assert.equal(p.photoApproved,false);
+ assert.equal(p.clinicalApproved,false);
 });
