@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.12",
+  "revision": "2026-12-02.13",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -4009,7 +4009,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2025/12/Pedia-Best-Vitamin-D3-Drop-30-ml-600x600.jpg",
+        "type": "retailer",
+        "note": "جعبه و بطری 30 mL مشاهده شد؛ قدرت از متن فروشگاه، نه وجه قابل مشاهده بسته. تطبیق IRC و مجوز انتشار باقی است."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "ویتامین D3",
@@ -4032,7 +4037,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/vitabiotics-d3-drops-30ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/09/%D8%A7%D9%88%D9%84%D8%AA%D8%B1%D8%A7-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86.jpg",
+        "type": "retailer",
+        "note": "تصویر 30 mL و 1000 IU در 1 mL را نشان می‌دهد؛ قدرت ساختاریافته تا تطبیق برچسب نسخه ایران نامشخص."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "ویتامین D3",
@@ -4055,7 +4065,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+        "image": "https://bsk.ir/wp-content/uploads/2025/10/kid3.png",
+        "type": "manufacturer",
+        "note": "تصویر رسمی مشاهده شد: 400 IU/mL و 15 mL. تطبیق IRC، بسته واقعی و مجوز انتشار انجام نشده."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "ویتامین D3",
@@ -4078,7 +4093,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+        "image": "https://bsk.ir/wp-content/uploads/2025/10/kid3-fort.png",
+        "type": "manufacturer",
+        "note": "روی تصویر رسمی 12000 IU/mL و 15 mL دیده می‌شود؛ با 1200 IU/mL در متن سازنده تعارض دارد. مقدار بر حسب mL تأیید نشده؛ 400 IU/drop فقط گزارش منبع است. عدم تبدیل یا استفاده برای دوزینگ."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "ویتامین D3",
@@ -4147,7 +4167,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/09/%D8%B2%DB%8C%D8%AA%D9%88.jpg",
+        "type": "retailer",
+        "note": "نام ZitoKid و Multivitamin + Zinc روی جعبه مشاهده شد؛ حجم 15 mL از صفحه فروشگاه، در تصویر خوانا نیست. تطبیق بسته و حقوق نشر لازم."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "مولتی‌ویتامین + روی",
