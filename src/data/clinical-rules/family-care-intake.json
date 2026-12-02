@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-02.31",
+  "revision": "2026-12-02.32",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -8480,7 +8480,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/ramnoflor-drop-5-ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2022/10/%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1.jpg",
+        "type": "retailer",
+        "note": "نام رامنوفلور و قطره ۵ میلی‌لیتری روی بسته و بطری خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
@@ -8618,7 +8623,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/07/%D8%A8%DB%8C%D8%A8%DB%8C-%DA%A9%D8%B1.jpg",
+        "type": "retailer",
+        "note": "نام BB Care، قطره خوراکی و 15 mL روی جعبه خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
@@ -9078,7 +9088,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2021/02/%DA%A9%D9%88%D8%B1%D8%A7%D9%84-%D8%A7%D9%84-%D8%A7%D9%84-%D8%B3%DB%8C.jpg",
+        "type": "retailer",
+        "note": "نام Coral Citrate Liquid و 180 mL روی بطری خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
@@ -9216,7 +9231,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2021/07/Vitabiotics-Kidicare-Syrup-200-2-600x600.jpg",
+        "type": "retailer",
+        "note": "نام Kidicare Liquid، Meyer و 200 mL روی جعبه خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
@@ -9239,7 +9259,12 @@
       "clinicalApproval": null,
       "stock": "unknown",
       "photoApproval": null,
-      "photoReference": null,
+      "photoReference": {
+        "page": "https://www.davacenter.com/product/supplex-syrup-300ml/",
+        "image": "https://www.davacenter.com/wp-content/uploads/2020/09/Frame2-4-600x600.jpg",
+        "type": "retailer",
+        "note": "نام Supplex، With Iron و 300 mL روی بسته خوانا است. تصویر فروشگاهی مشاهده شد؛ برچسب کامل و اجازه بازنشر هنوز تأیید نشده است."
+      },
       "drugGroup": null,
       "reportedIdentity": {
         "active": "مولتی‌ویتامین و مواد معدنی؛ جدول کامل نیازمند تطبیق",
