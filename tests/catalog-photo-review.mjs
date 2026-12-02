@@ -154,6 +154,25 @@ try {
         assert.equal(paths[0],paths[1],'Identical drug group must use the same local image URL');
         console.log(name + ': representative medicine photo alias and explicit brand warning passed');
       }
+      // A schematic never becomes a photo or contains a guessed brand/pack.
+      const unifiedFallback = page.getByTestId('unified-product-review');
+      if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
+      const unifiedData = JSON.parse(await readFile('src/data/clinical-rules/unified-product-review.json','utf8'));
+      const fallbackProduct = unifiedData.items.find(p => p.origin === 'family' && p.sourceCategory === 'medicine' &&
+        !p.photoReference && !familyRegistry.representatives?.[p.id] &&
+        !familyRegistry.candidates.some(c => c.category === 'medicine' && c.id === p.id) &&
+        [p.reportedIdentity?.active,p.reportedIdentity?.form,p.reportedIdentity?.strength].every(v => typeof v === 'string' && v.trim()));
+      assert.ok(fallbackProduct, 'Missing-photo fixture required');
+      await unifiedFallback.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(fallbackProduct.id);
+      await unifiedFallback.getByRole('button',{name:fallbackProduct.name,exact:true}).click();
+      const schematic = unifiedFallback.getByTestId('medicine-identity-'+fallbackProduct.id);
+      await schematic.waitFor();
+      assert.match(await schematic.textContent(), /عکس واقعی نیست/);
+      for (const value of [fallbackProduct.reportedIdentity.active,fallbackProduct.reportedIdentity.form,fallbackProduct.reportedIdentity.strength]) {
+        assert.ok((await schematic.textContent()).includes(value));
+      }
+      assert.equal(await schematic.locator('img').count(),0);
+      assert.equal(await unifiedFallback.getByTestId('intake-photo-'+fallbackProduct.id).count(),0);
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
   }
