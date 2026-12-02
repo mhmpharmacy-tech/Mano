@@ -98,7 +98,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
           if (generatedForm != null) {
             Image(bitmap = generatedForm, contentDescription = null, modifier = Modifier.size(84.dp), contentScale = ContentScale.Fit)
           } else {
-            Surface(color = Color.White, shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color(0xFF74978B)), modifier = Modifier.size(40.dp,64.dp)) {}
+            Surface(color = Color.White, shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, manoBorderColor()), modifier = Modifier.size(40.dp,64.dp)) {}
           }
           Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(active, style = MaterialTheme.typography.titleSmall)

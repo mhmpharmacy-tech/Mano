@@ -60,3 +60,15 @@ test('priority pediatric safety references remain non-executable and preserve ne
   assert.equal(r.clinicalApproved,false);
  }
 });
+
+
+test('allergy and cough age limits remain indication specific and review only',()=>{
+ for(const [key,fragment] of [['family:cetirizine-amin','زیر ۶ ماه'],['family:dezokid-alhavi-120','رینیت فصلی'],['family:kidofast-alhavi-120','جدول OTC'],['family:dextromethorphan-exir-60','زیر ۴ سال']]){
+  const p=data.items.find(p=>p.key===key);
+  if(!p)throw new Error(key);
+  const r=ingredientReviewFor(p);
+  if(!r)throw new Error(key);
+  assert.ok(r.warnings.some(w=>w.includes(fragment)),key);
+  assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);
+ }
+});

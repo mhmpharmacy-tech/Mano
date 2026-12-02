@@ -6,19 +6,19 @@ import candidateRaw from '../data/catalog-review/photo-candidates.json?raw';
 import familyRaw from '../data/catalog-review/family-photo-candidates.json?raw';
 import atlasRaw from '../data/catalog-review/form-atlas.json?raw';
 const atlasUrl = (() => { try { return import.meta.glob<string>('../data/catalog-review/form-atlas.webp', { eager: true, query: '?url', import: 'default' })['../data/catalog-review/form-atlas.webp']; } catch { return undefined; } })();
-const atlas = JSON.parse(atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
+const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 const candidateFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 const familyFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/family-candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 type Entry = {category: string; id: string; sha256: string};
-const registry = JSON.parse(raw) as {schemaVersion: number; approved: Entry[]};
+const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
 const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e => e.category + '/' + e.id) : []);
 
-const candidateRegistry = JSON.parse(candidateRaw) as {schemaVersion: number; status: string; candidates: Entry[]};
+const candidateRegistry = (typeof candidateRaw === 'string' ? JSON.parse(candidateRaw) : candidateRaw) as {schemaVersion: number; status: string; candidates: Entry[]};
 const candidates = new Set(candidateRegistry.schemaVersion === 1 && candidateRegistry.status === 'visual_review_only' ? candidateRegistry.candidates.map(e => e.category + '/' + e.id) : []);
 
-const familyRegistry = JSON.parse(familyRaw) as typeof candidateRegistry & {representatives?: Record<string,{id:string;name:string}>};
+const familyRegistry = (typeof familyRaw === 'string' ? JSON.parse(familyRaw) : familyRaw) as typeof candidateRegistry & {representatives?: Record<string,{id:string;name:string}>};
 const familyCandidates = new Set(familyRegistry.schemaVersion === 1 && familyRegistry.status === 'visual_review_only' ? familyRegistry.candidates.map(e => e.category + '/' + e.id) : []);
 
 type MedicineIdentity = {active?: string | null; form?: string | null; strength?: string | null};

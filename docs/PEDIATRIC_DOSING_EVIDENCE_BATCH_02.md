@@ -1,0 +1,10 @@
+# Pediatric evidence batch 02 — antihistamines and cough (2026-12-03)
+
+Review only. Foreign label doses are source-specific, not approved Iranian product directions. No automatic treatment or volume conversion.
+
+- Cetirizine 1 mg/mL prescription US label: 6–11 months 2.5 mg once daily; 12–23 months 2.5 mg daily, maximum 5 mg/day divided every 12 h for perennial allergic rhinitis/chronic urticaria; 2–5 years chronic urticaria 2.5 mg daily, maximum 5 mg/day. No validated use under 6 months. Renal/hepatic impairment needs independent pediatric assessment. [DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39), Dosage and Administration, Pediatric Use.
+- Desloratadine 0.5 mg/mL prescription US label: 6–11 months 1 mg daily; 12 months–5 years 1.25 mg daily; 6–11 years 2.5 mg daily; ≥12 years 5 mg daily. Seasonal allergic rhinitis ≥2 years, perennial rhinitis/chronic idiopathic urticaria ≥6 months. No pediatric renal/hepatic dose recommendation due to inadequate data. [DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f), sections 1,2,4,8.
+- Fexofenadine suspension OTC US label (30 mg/5 mL): ages 2–11 years 30 mg every 12 h, max 60 mg/day; ≥12 years 60 mg every 12 h, max 120 mg/day. Under 2 years or kidney disease: physician assessment. Avoid fruit juice and concurrent aluminum/magnesium antacid. [DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30517ea8-0a97-4c8f-ad95-739a103784c5), Drug Facts. Not the prescription urticaria indication.
+- Dextromethorphan: no new dose authorized. FDA advises against OTC cough/cold medicines under age 2; US voluntary label restriction under age 4. Screen duplicate ingredients and MAOI interaction. [FDA](https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds). Product-specific pediatric dose and Iranian authorization remain unresolved.
+
+All four profiles remain NEEDS_CLINICAL_REVIEW, dose=null, clinicalApproved=false, labelVerified=false.

@@ -75,7 +75,20 @@ class IngredientClinicalReviewTest {
   val checks=mapOf("family:tylofen-exir" to "زیر دو سال","family:adwikid-alhavi" to "زیر شش ماه","family:metoclopramide-daroupakhsh-15" to "4 mg/mL","family:domperidone-sinapishgam-120" to "فئوکروموسیتوم")
   for((key,fragment) in checks){
    val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
-   assertTrue(r.getJSONArray("warnings").toString().contains(fragment))
+   val warnings = r.getJSONArray("warnings")
+   assertTrue("Missing warning for $key: $fragment", (0 until warnings.length()).any { warnings.getString(it).contains(fragment) })
+   assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
+  }
+ }
+ @Test fun allergyAndCoughAgeLimitsRemainReviewOnly(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=load("unified-product-review.json").getJSONArray("items")
+  val items=(0 until rows.length()).map{rows.getJSONObject(it)}
+  val checks=mapOf("family:cetirizine-amin" to "زیر ۶ ماه","family:dezokid-alhavi-120" to "رینیت فصلی","family:kidofast-alhavi-120" to "جدول OTC","family:dextromethorphan-exir-60" to "زیر ۴ سال")
+  for((key,fragment) in checks){
+   val r=ingredientReviewFor(registry,items.single{it.getString("key")==key})!!
+   val warnings=r.getJSONArray("warnings")
+   assertTrue(key,(0 until warnings.length()).any{warnings.getString(it).contains(fragment)})
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
   }
  }
