@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-02.9",
-    "family": "2026-12-02.26"
+    "family": "2026-12-02.27"
   },
   "groups": {
     "medicine": "دارو",
@@ -1694,7 +1694,9 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": [],
+      "duplicateCandidates": [
+        "family:kharazmi-calcicare-200"
+      ],
       "reportedIdentity": null
     },
     {
@@ -15476,7 +15478,9 @@
       "clinicalApproved": false,
       "photoApproved": false,
       "stock": "unknown",
-      "duplicateCandidates": [],
+      "duplicateCandidates": [
+        "base:kharazmi-calcicare"
+      ],
       "reportedIdentity": {
         "active": "کلسیم + منیزیم + زینک + ویتامین D3",
         "form": "سوسپانسیون خوراکی",
@@ -15754,6 +15758,312 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "id": "apovital-calcium-saft-150",
+      "origin": "family",
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "آپوویتال",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/calcium-saft-syrup-apovital/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "id": "coral-calcium-d-citrate-180",
+      "origin": "family",
+      "name": "کلسیم سیترات و ویتامین D کورال ال ال سی — 180 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "کورال ال ال سی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "180 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "id": "abian-liquo-up-250",
+      "origin": "family",
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "ابیان فارمد",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%DA%A9%D9%88-%D8%A2%D9%BE-%D8%A7%D8%A8%DB%8C%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-250-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "id": "vitamediq-tallfactor-240",
+      "origin": "family",
+      "name": "تالفکتور ویتامدیک — 240 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "ویتامدیک",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://ebneyamin.ir/Store/vitamediq-tallfactor-syrap-%DB%B2%DB%B4%DB%B0-ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "id": "buddy-baby-arginine-multi-200",
+      "origin": "family",
+      "name": "آرژینین پلاس مولتی ویتامین و مینرال بادی بیبی — 200 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "بادی بیبی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://ebneyamin.ir/Store/l-arginine-plus-multivitamin-minerals-buddy-baby-syrup/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "id": "eurhovital-argi-plus-200",
+      "origin": "family",
+      "name": "آرژی پلاس یوروویتال — 200 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "یوروویتال",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://ebneyamin.ir/Store/eurhovital-argi-plus-syrup-200-ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "id": "smartymax-arginine-lysine-150",
+      "origin": "family",
+      "name": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "اسمارتی مکس",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-%D9%84%DB%8C%D8%B2%DB%8C%D9%86-%D8%A7%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%DB%8C-%D9%85%DA%A9%D8%B3-150/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ال آرژینین + ال لیزین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "id": "meyer-kidicare-200",
+      "origin": "family",
+      "name": "کیدی کر مایر — 200 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "مایر",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:supplex-multivitamin-mineral-300",
+      "id": "supplex-multivitamin-mineral-300",
+      "origin": "family",
+      "name": "مولتی ویتامین و مینرال ساپلکس — 300 میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "ساپلکس",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://www.davacenter.com/product/supplex-syrup-300ml/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی؛ جدول کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
