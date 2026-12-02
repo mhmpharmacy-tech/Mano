@@ -29,7 +29,11 @@ class UnifiedNativeCatalogValidationTest {
    {it.getJSONArray("items").getJSONObject(0).put("labelVerified","false")},
    {it.getJSONArray("items").getJSONObject(0).put("name",JSONObject.NULL)},
    {val rows=it.getJSONArray("items");rows.put(1,rows.getJSONObject(0))},
-   {it.getJSONArray("items").getJSONObject(0).put("irc","fabricated")}
+   {it.getJSONArray("items").getJSONObject(0).put("irc","fabricated")},
+   {it.getJSONArray("items").getJSONObject(0).getJSONArray("sources").put("https://example.invalid")},
+   {it.getJSONArray("items").getJSONObject(0).put("photoReference","unrelated")},
+   {val rows=it.getJSONArray("items"); val drug=(0 until rows.length()).map(rows::getJSONObject).first{p->p.optString("group")=="medicine"}
+    drug.getJSONObject("reportedIdentity").put("strength","wrong unit")}
   )
   for(corrupt in corruptions){
    val bad=JSONObject(data.toString());corrupt(bad)

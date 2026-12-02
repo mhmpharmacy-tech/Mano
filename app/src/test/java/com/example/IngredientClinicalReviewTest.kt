@@ -10,17 +10,28 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 class IngredientClinicalReviewTest {
  private fun load(name:String):JSONObject=JSONObject(listOf(File("../src/data/clinical-rules/$name"),File("src/data/clinical-rules/$name")).first{it.isFile}.readText())
- @Test fun onlyMatchingSingleIngredientOralRowsReceiveReferenceDrafts(){
+ @Test fun allDeclaredLinksMatchExactActiveAndForm(){
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(31,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(294,items.count{ingredientReviewFor(registry,it)!=null})
+  val profiles=registry.getJSONArray("profiles")
+  for(i in 0 until profiles.length()){
+   val profile=profiles.getJSONObject(i)
+   val keys=profile.getJSONArray("productKeys")
+   for(j in 0 until keys.length()){
+    val row=items.single{it.getString("key")==keys.getString(j)}
+    assertEquals(profile.getString("id"),ingredientReviewFor(registry,row)?.getString("id"))
+   }
+  }
   val p=items.first{it.getString("key")=="family:tylofen-exir"}
   val r=ingredientReviewFor(registry,p)
   assertNotNull(r);assertTrue(r!!.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
   val altered=JSONObject(p.toString());altered.getJSONObject("reportedIdentity").put("form","شیاف")
   assertNull(ingredientReviewFor(registry,altered))
-  assertNull(ingredientReviewFor(registry,items.first{it.getString("key")=="family:stadin-g-raha-200"}))
+  val combo=items.first{it.getString("key")=="family:stadin-g-raha-200"}
+  assertEquals("acetaminophen-guaifenesin-phenylephrine",ingredientReviewFor(registry,combo)?.getString("id"))
+  assertNull(ingredientReviewFor(registry,JSONObject(combo.toString()).put("reportedIdentity",p.getJSONObject("reportedIdentity"))))
   assertNull(ingredientReviewFor(null,p))
  }
 

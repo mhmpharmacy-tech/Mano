@@ -27,7 +27,7 @@ function IngredientReference({p}:{p:UnifiedProduct}){
  <h5 className="font-bold">هشدارهای منتخب</h5><ul className="list-disc ps-5">{r.warnings.map(w=><li key={w}>{w}</li>)}</ul>
  <h5 className="font-bold">تداخلات منتخب</h5><ul className="list-disc ps-5">{r.interactions.map(w=><li key={w}>{w}</li>)}</ul>
  <p>{r.administration}</p><p className="text-xs">دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.</p>
- <a className="underline text-xs" href={r.source} target="_blank" rel="noopener noreferrer">DailyMed — {r.sourceSection}</a>
+ <a className="underline text-xs" href={r.source} target="_blank" rel="noopener noreferrer">مرجع علمی — {r.sourceSection}</a>
  </details>;
 }
 function ProductEvidence({p}:{p:UnifiedProduct}){

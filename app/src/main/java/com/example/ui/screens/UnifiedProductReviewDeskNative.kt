@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.SectionCard
+import org.json.JSONArray
 import org.json.JSONObject
 
 @Composable fun UnifiedProductReviewDeskNative(){
@@ -191,8 +192,17 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   }
   Text(r.optString("administration"))
   Text("دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
-  SelectionContainer{Text("DailyMed — "+r.optString("sourceSection")+"\n"+r.optString("source"),style=MaterialTheme.typography.bodySmall)}
+  SelectionContainer{Text("مرجع علمی — "+r.optString("sourceSection")+"\n"+r.optString("source"),style=MaterialTheme.typography.bodySmall)}
  }
+}
+
+private fun sameCatalogValue(left: Any?, right: Any?): Boolean = when {
+ left is JSONObject && right is JSONObject ->
+  left.length() == right.length() && left.keys().asSequence().all { right.has(it) && sameCatalogValue(left.opt(it), right.opt(it)) }
+ left is JSONArray && right is JSONArray ->
+  left.length() == right.length() && (0 until left.length()).all { sameCatalogValue(left.opt(it), right.opt(it)) }
+ left == null || right == null -> left === right
+ else -> left == right
 }
 
 internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family:JSONObject?):List<JSONObject>{
@@ -204,6 +214,14 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
  val a=data.optJSONArray("items")?:return emptyList()
  if(a.length()!=b.length()+f.length())return emptyList()
  val mapping=mapOf("multivitamin" to "supplement","iron" to "supplement","zinc" to "supplement","vitamin_ad" to "supplement","probiotics" to "supplement","omega3" to "supplement","calcium_growth" to "appetite_growth","sleep" to "supplement","baby_care" to "skin_care","infant_formula" to "formula")
+ val sourceRows = mutableMapOf<String, JSONObject>()
+ for ((origin, source) in listOf("base" to b, "family" to f)) {
+  for (i in 0 until source.length()) {
+   val row = source.optJSONObject(i) ?: return emptyList()
+   val id = row.opt("id") as? String ?: return emptyList()
+   if (sourceRows.put("$origin:$id", row) != null) return emptyList()
+  }
+ }
  val keys=mutableSetOf<String>()
  val rows=mutableListOf<JSONObject>()
  for(i in 0 until a.length()){
@@ -212,8 +230,19 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
   val origin=x.opt("origin") as? String?:return emptyList()
   val key=x.opt("key") as? String?:return emptyList()
   if(origin !in setOf("base","family")||key!="$origin:$id"||!keys.add(key)||x.opt("name") !is String||x.opt("identityStatus")!="needs_exact_irc_match"||listOf("irc","gtin").any{!x.has(it)||!x.isNull(it)}||listOf("labelVerified","clinicalApproved","photoApproved").any{x.opt(it)!=false}||x.opt("stock")!="unknown")return emptyList()
-  val source=if(origin=="base")b else f
-  val p=(0 until source.length()).mapNotNull{source.optJSONObject(it)}.singleOrNull{it.opt("id")==id}?:return emptyList()
+  val p = sourceRows[key] ?: return emptyList()
+  val photo = p.optJSONObject("photoReference")
+  val fields = if (origin == "base") mapOf(
+   "company" to p.opt("manufacturer"), "pack" to p.opt("pack"), "ingredients" to p.opt("ingredients"),
+   "sources" to p.opt("sources"), "sourceStatus" to p.opt("status"), "note" to p.opt("note"),
+   "photoReference" to p.opt("photoReference"), "reportedIdentity" to JSONObject.NULL
+  ) else mapOf(
+   "company" to p.opt("brand"), "pack" to JSONObject.NULL, "ingredients" to JSONArray(),
+   "sources" to JSONArray().put((p.opt("source") as? String ?: return emptyList())), "sourceStatus" to "market_reference",
+   "note" to (photo?.opt("note") ?: JSONObject.NULL), "photoReference" to (photo?.opt("page") ?: JSONObject.NULL),
+   "reportedIdentity" to p.opt("reportedIdentity")
+  )
+  if (fields.any { (field, expected) -> !x.has(field) || !sameCatalogValue(x.opt(field), expected) }) return emptyList()
   if(origin=="base"){
    val category=p.optString("categoryId")
    if(mapping[category]==null||x.opt("group")!=mapping[category]||x.opt("sourceCategory")!=category||!x.has("drugGroup")||!x.isNull("drugGroup")||x.opt("name")!=p.opt("nameFa"))return emptyList()
