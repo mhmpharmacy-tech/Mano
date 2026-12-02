@@ -5,6 +5,8 @@ on:
     branches: [main, fix/release-build-recovery-20261202]
     paths:
       - 'scripts/photo-review/stage-candidate-packshots.py'
+      - 'scripts/photo-review/acquire-family-packshots.py'
+      - 'src/data/clinical-rules/family-care-intake.json'
       - '.github/workflows/mano-package-photo-review.yml'
       - 'src/components/CatalogIntakeReview.tsx'
       - 'src/components/ApprovedPackagePhoto.tsx'
@@ -131,3 +133,32 @@ jobs:
           print("Android review APK contains the exact shared web/Android glyph JSON and all 97 candidate images.")
           PY
       # Intentionally no upload of binaries or photos, no repository writes, no deployment.
+
+  family-photo-acquisition:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/premium-family-care-20261202'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Acquire candidate images in ephemeral private folder
+        run: |
+          set -euo pipefail
+          python scripts/photo-review/acquire-family-packshots.py "$RUNNER_TEMP/mano-family-candidates"
+          python - <<'PY'
+          import json,os,hashlib
+          from pathlib import Path
+          folder=Path(os.environ["RUNNER_TEMP"])/"mano-family-candidates"
+          report=json.loads((folder/"report.json").read_text())
+          for row in report:
+              assert row["clinicalApproval"] is None and row["photoApproval"] is None
+              if row["status"]=="candidate_unreviewed":
+                  assert hashlib.sha256((folder/(row["id"]+".webp")).read_bytes()).hexdigest()==row["sha256"]
+          print("Candidate files acquired:",sum(r["status"]=="candidate_unreviewed" for r in report),"/",len(report))
+          PY
+      # No upload of image bytes, no repo writes or deployment.
