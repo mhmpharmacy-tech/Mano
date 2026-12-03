@@ -6,7 +6,7 @@
     "ownerAuthorization": "User authorizes clinical educational publication of content verified against UpToDate and Medscape with citations.",
     "scope": "Individual claims only; no product-level clinical approval, local label verification, executable dose, or deployment authorization.",
     "requirement": "Directly supported wording, exact source URL, source type and access date; incomplete or conflicting evidence remains pending. Indexed excerpts and linked abstracts must not be represented as full monographs.",
-    "releaseGate": "Separate web/Android integration, verification of displayed citations and exact-head CI required before publication."
+    "releaseGate": "Conditional owner authorization is not release approval. Direct claim-specific verification of both requested sources, clinical review, separate web/Android integration, displayed citations and exact-head CI required before publication."
   },
   "claims": [
     {
@@ -14,7 +14,7 @@
       "profileId": "montelukast-oral",
       "textFa": "در رینیت آلرژیک، مونته‌لوکاست برای مواردی در نظر گرفته می‌شود که درمان‌های جایگزین پاسخ کافی نداده‌اند یا قابل تحمل نیستند.",
       "status": "claim_supported_publication_authorized_by_owner",
-      "releaseStatus": "pending_integration_and_release_checks",
+      "releaseStatus": "not_authorized_for_release",
       "evidence": [
         {
           "publisher": "UpToDate",
@@ -38,14 +38,19 @@
           "published": "2020-03-04",
           "accessed": "2026-12-03"
         }
-      ]
+      ],
+      "releaseBlockers": [
+        "Direct claim-specific UpToDate confirmation not established; indexed excerpts are insufficient for final verification.",
+        "Verify relevant Medscape evidence and citations, obtain clinical review and exact-head CI before release."
+      ],
+      "ownerAuthorization": "conditional_on_verified_dual_source_evidence"
     },
     {
       "id": "montelukast-neuropsychiatric-boxed-warning",
       "profileId": "montelukast-oral",
       "textFa": "مونته‌لوکاست دارای هشدار جعبه‌ای FDA درباره عوارض جدی روانی و رفتاری، از جمله افکار یا رفتار خودکشی است. در صورت بروز تغییرات رفتاری یا خلقی جدید، مصرف را متوقف کرده و فوراً با پزشک تماس بگیرید.",
       "status": "claim_supported_publication_authorized_by_owner",
-      "releaseStatus": "pending_integration_and_release_checks",
+      "releaseStatus": "not_authorized_for_release",
       "evidence": [
         {
           "publisher": "UpToDate",
@@ -67,7 +72,12 @@
           "published": "2020-03-04",
           "accessed": "2026-12-03"
         }
-      ]
+      ],
+      "releaseBlockers": [
+        "Direct claim-specific UpToDate confirmation not established; indexed excerpts are insufficient for final verification.",
+        "Verify relevant Medscape evidence and citations, obtain clinical review and exact-head CI before release."
+      ],
+      "ownerAuthorization": "conditional_on_verified_dual_source_evidence"
     }
   ],
   "limitations": [
@@ -81,7 +91,8 @@
     "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
     "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
     "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
-    "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation."
+    "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
+    "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied."
   ],
   "pendingClaims": [
     {
