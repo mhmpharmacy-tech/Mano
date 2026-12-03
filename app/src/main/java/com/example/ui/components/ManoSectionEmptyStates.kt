@@ -15,14 +15,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircleOutline
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -215,43 +211,25 @@ fun ManoSectionEmptyStateCard(
       }
 
       if (primaryActionLabelFa != null && onPrimaryAction != null) {
-        Button(
+        ManoButton(
+          text = primaryActionLabelFa,
           onClick = onPrimaryAction,
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = accent,
-              contentColor = if (isDark) DarkSurface else PureWhite,
-            ),
-          shape = RoundedCornerShape(14.dp),
-          modifier =
-            Modifier.fillMaxWidth()
-              .minimumInteractiveComponentSize()
-              .testTag("empty_state_${domain.tagKey}_primary_btn"),
-        ) {
-          if (primaryActionIcon != null) {
-            Icon(primaryActionIcon, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-          }
-          Text(primaryActionLabelFa, fontWeight = FontWeight.Bold)
-        }
+          variant = ManoButtonVariant.Primary,
+          fullWidth = true,
+          leadingIcon = primaryActionIcon,
+          testTag = "empty_state_${domain.tagKey}_primary_btn",
+        )
       }
 
       if (secondaryActionLabelFa != null && onSecondaryAction != null) {
-        OutlinedButton(
+        ManoButton(
+          text = secondaryActionLabelFa,
           onClick = onSecondaryAction,
-          border = BorderStroke(1.dp, accent.copy(alpha = 0.45f)),
-          shape = RoundedCornerShape(14.dp),
-          modifier =
-            Modifier.fillMaxWidth()
-              .minimumInteractiveComponentSize()
-              .testTag("empty_state_${domain.tagKey}_secondary_btn"),
-        ) {
-          if (secondaryActionIcon != null) {
-            Icon(secondaryActionIcon, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-          }
-          Text(secondaryActionLabelFa, color = accent, fontWeight = FontWeight.SemiBold)
-        }
+          variant = ManoButtonVariant.Outlined,
+          fullWidth = true,
+          leadingIcon = secondaryActionIcon,
+          testTag = "empty_state_${domain.tagKey}_secondary_btn",
+        )
       }
     }
   }

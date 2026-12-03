@@ -75,7 +75,6 @@ import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -86,7 +85,6 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -112,7 +110,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -175,8 +172,11 @@ import com.example.ui.components.CatalogIconSpec
 import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.components.ManoAtmosphericBackdrop
 import com.example.ui.components.ManoBrandCrest
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoDeviceTiltProvider
+import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoIconMedallion
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoKidWordmark
 import com.example.ui.components.ManoOnboardingOverlay
 import com.example.ui.components.PediatricIconKind
@@ -207,6 +207,7 @@ import com.example.domain.model.PreviousCare
 import com.example.ui.navigation.GrowthRoute
 import com.example.ui.navigation.HomeRoute
 import com.example.ui.navigation.InfoRoute
+import com.example.ui.navigation.LabsRoute
 import com.example.ui.navigation.MedicineDetailRoute
 import com.example.ui.navigation.MedicinesRoute
 import com.example.ui.navigation.MyChildRoute
@@ -229,6 +230,7 @@ import com.example.ui.screens.FeverDoseCalculatorScreen
 import com.example.ui.screens.GrowthScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.InfoScreen
+import com.example.ui.screens.LabsScreen
 import com.example.ui.screens.MedicineDetailScreen
 import com.example.ui.screens.MedicinesScreen
 import com.example.ui.screens.MyChildScreen
@@ -470,6 +472,9 @@ fun ManoApp(
       localChildProfile
     }
   val offlineQuestions by viewModel.offlineQuestions.collectAsStateWithLifecycle(initialValue = emptyList())
+  val savedLabReviews by viewModel.savedLabReviews.collectAsStateWithLifecycle(initialValue = emptyList())
+  val savedCareFollowUps by viewModel.savedCareFollowUps.collectAsStateWithLifecycle(initialValue = emptyList())
+  val scheduledCareReminders by viewModel.scheduledCareReminders.collectAsStateWithLifecycle(initialValue = emptyList())
   val effectiveConsultations =
     if (currentUser != null) {
       val legacyList = (cloudConsultationsState as? CloudDataState.Success)?.data ?: emptyList()
@@ -822,7 +827,7 @@ fun ManoApp(
               color = ManoTheme.colors.elevated,
               shape = ManoTheme.shapes.chip,
               border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.40f)),
-              shadowElevation = 3.dp,
+              shadowElevation = 0.dp,
               modifier = Modifier.size(48.dp),
             ) {
               Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(4.dp)) {
@@ -841,6 +846,7 @@ fun ManoApp(
           val drawerLinks =
             listOf(
               DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
+              DrawerNavItem("بررسی ساختاریافته آزمایش کودک", Icons.AutoMirrored.Rounded.Assignment, LabsRoute, TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB, testTag = "drawer_labs_item"),
               DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.PLUM, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
               DrawerNavItem("داروهای کودک و سرنگ دوز", Icons.Rounded.MedicalServices, MedicinesRoute, TopicAccentRole.SKY, PediatricIconKind.MEDICINE, testTag = "drawer_medicines_item"),
               DrawerNavItem("مکمل‌ها و بهداشت کودک", Icons.Rounded.Spa, SupplementsHygieneRoute, TopicAccentRole.GOLD, PediatricIconKind.SUPPLEMENTS, testTag = "drawer_supplements_item"),
@@ -863,6 +869,7 @@ fun ManoApp(
             val isItemSelected =
               when (item.route) {
                 is CareCardsRoute -> currentDest?.hasRoute<CareCardsRoute>() == true
+                is LabsRoute -> currentDest?.hasRoute<LabsRoute>() == true
                 is TreatmentPlanRoute -> currentDest?.hasRoute<TreatmentPlanRoute>() == true
                 is MedicinesRoute -> currentDest?.hasRoute<MedicinesRoute>() == true
                 is SupplementsHygieneRoute -> currentDest?.hasRoute<SupplementsHygieneRoute>() == true
@@ -1020,26 +1027,12 @@ fun ManoApp(
                   ),
                 navigationIcon = {
                   if (!isHome) {
-                    IconButton(
+                    ManoIconButton(
+                      icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                      contentDescription = "بازگشت",
                       onClick = { navController.popBackStack() },
-                      modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_back"),
-                    ) {
-                      Surface(
-                        color = topChipBg,
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, topChipBorder),
-                        modifier = Modifier.size(38.dp),
-                      ) {
-                        Box(contentAlignment = Alignment.Center) {
-                          Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "بازگشت",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(19.dp),
-                          )
-                        }
-                      }
-                    }
+                      testTag = "topbar_back",
+                    )
                   }
                 },
                 title = {
@@ -1099,67 +1092,26 @@ fun ManoApp(
                     }
                   }
                   if (useNavigationRail) {
-                    IconButton(
+                    ManoIconButton(
+                      icon = Icons.Rounded.Search,
+                      contentDescription = "جست‌وجوی سراسری",
                       onClick = { showGlobalSearchSheet = true },
-                      modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_search"),
-                    ) {
-                      Surface(
-                        color = colors.elevated,
-                        shape = CircleShape,
-                        border = BorderStroke(1.dp, topChipBorder),
-                        modifier = Modifier.size(38.dp),
-                      ) {
-                        Box(contentAlignment = Alignment.Center) {
-                          Icon(
-                            Icons.Rounded.Search,
-                            contentDescription = "جست‌وجوی سراسری",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                          )
-                        }
-                      }
-                    }
-                    IconButton(
+                      testTag = "topbar_search",
+                    )
+                    ManoIconButton(
+                      icon = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                      contentDescription = if (isDark) "تغییر به حالت روز" else "تغییر به حالت شب",
                       onClick = { viewModel.toggleDayNightTheme(isDark) },
-                      modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_theme_toggle"),
-                    ) {
-                      Surface(
-                        color = colors.elevated,
-                        shape = CircleShape,
-                        border = BorderStroke(1.dp, topChipBorder),
-                        modifier = Modifier.size(38.dp),
-                      ) {
-                        Box(contentAlignment = Alignment.Center) {
-                          Icon(
-                            imageVector = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                            contentDescription = if (isDark) "تغییر به حالت روز" else "تغییر به حالت شب",
-                            tint = if (isDark) MinimalGoldDark else MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                          )
-                        }
-                      }
-                    }
+                      tint = if (isDark) MinimalGoldDark else MaterialTheme.colorScheme.primary,
+                      testTag = "topbar_theme_toggle",
+                    )
                   }
-                  IconButton(
+                  ManoIconButton(
+                    icon = Icons.Rounded.PersonOutline,
+                    contentDescription = "پروفایل فرزند من",
                     onClick = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("topbar_my_child"),
-                  ) {
-                    Surface(
-                      color = colors.elevated,
-                      shape = CircleShape,
-                      border = BorderStroke(1.dp, topChipBorder),
-                      modifier = Modifier.size(38.dp),
-                    ) {
-                      Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                          Icons.Rounded.PersonOutline,
-                          contentDescription = "پروفایل فرزند من",
-                          tint = MaterialTheme.colorScheme.primary,
-                          modifier = Modifier.size(19.dp),
-                        )
-                      }
-                    }
-                  }
+                    testTag = "topbar_my_child",
+                  )
                 },
               )
               HorizontalDivider(thickness = 0.75.dp, color = colors.border)
@@ -1188,20 +1140,13 @@ fun ManoApp(
                         color = colors.previewBanner.accentInk,
                         modifier = Modifier.weight(1f),
                       )
-                      IconButton(
+                      ManoIconButton(
+                        icon = Icons.Rounded.Close,
+                        contentDescription = "بستن پیام آموزشی",
                         onClick = { isPreviewBannerDismissed = true },
-                        modifier =
-                          Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("preview_notice_dismiss_btn"),
-                      ) {
-                        Icon(
-                          imageVector = Icons.Rounded.Close,
-                          contentDescription = "بستن پیام آموزشی",
-                          tint = colors.previewBanner.accentInk,
-                          modifier = Modifier.size(18.dp),
-                        )
-                      }
+                        tint = colors.previewBanner.accentInk,
+                        testTag = "preview_notice_dismiss_btn",
+                      )
                     }
                     HorizontalDivider(thickness = 0.75.dp, color = colors.previewBanner.border)
                   }
@@ -1307,6 +1252,26 @@ fun ManoApp(
               composable<CareCardsRoute> {
                 CareCardsScreen(
                   uid = currentUser?.uid,
+                  savedCareFollowUps = savedCareFollowUps,
+                  onSaveCareFollowUp = viewModel::saveCareFollowUpRecord,
+                  onDeleteCareFollowUp = viewModel::deleteCareFollowUpRecord,
+                  onSendFollowUpToPharmacistQueue = { record ->
+                    viewModel.saveCareFollowUpRecord(record)
+                    viewModel.submitFollowUpToOfflinePharmacistQueue(
+                      com.example.domain.model.ConsultationRequestDemo(
+                        id = "followup_q_${record.id}",
+                        category = com.example.domain.model.ConsultationCategory.SYMPTOMS,
+                        childAgeBand = effectiveChildProfile?.ageBand ?: com.example.domain.model.AgeBand.TODDLER_1_3Y,
+                        questionSummaryFa = record.handoffSummaryFa,
+                        hasUrgentFlag = record.actionLevel == "URGENT_ESCALATION",
+                        status = com.example.domain.model.ConsultationStatus.PENDING,
+                        createdAtLabelFa = record.createdAtLabelFa,
+                      ),
+                    )
+                  },
+                  scheduledCareReminders = scheduledCareReminders,
+                  onScheduleCareReminder = viewModel::scheduleCareReminder,
+                  onCancelCareReminder = viewModel::cancelCareReminder,
                   onAskPharmacist = { navController.navigate(AskPharmacistRoute()) { launchSingleTop = true } },
                   onShowFeedback = viewModel::showToast,
                 )
@@ -2070,6 +2035,8 @@ fun ManoApp(
                   },
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
+
+
                 )
               }
 
@@ -2178,6 +2145,20 @@ fun ManoApp(
                   onAskPharmacist = {
                     navController.navigate(AskPharmacistRoute("otc")) { launchSingleTop = true }
                   },
+                )
+              }
+
+              composable<LabsRoute> {
+                LabsScreen(
+                  childProfile = effectiveChildProfile,
+                  savedLabReviews = savedLabReviews,
+                  onSaveLabReview = viewModel::saveLabReviewRecord,
+                  onDeleteLabReview = viewModel::deleteLabReviewRecord,
+                  onNavigateAskPharmacist = {
+                    navController.navigate(AskPharmacistRoute("symptoms")) { launchSingleTop = true }
+                  },
+                  onShowFeedback = viewModel::showToast,
+                  onBack = { navController.popBackStack() },
                 )
               }
 
@@ -2396,32 +2377,30 @@ fun ManoApp(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Text("جست‌وجوی سریع مانو", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-              IconButton(
+              ManoIconButton(
+                icon = Icons.Rounded.Close,
+                contentDescription = "بستن جست‌وجو",
                 onClick = { showGlobalSearchSheet = false },
-                modifier = Modifier.minimumInteractiveComponentSize(),
-              ) {
-                Icon(Icons.Rounded.Close, contentDescription = "بستن جست‌وجو")
-              }
+                testTag = "global_search_close_btn",
+              )
             }
 
-            OutlinedTextField(
+            ManoInput(
               value = uiState.globalSearchQuery,
               onValueChange = viewModel::setGlobalSearchQuery,
-              label = { Text("جست‌وجو: تب نوزاد، ویتامین D، قطره آهن، بهداشت پوشک، سرفه...") },
-              leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+              label = "جست‌وجو: تب نوزاد، ویتامین D، قطره آهن، بهداشت پوشک، سرفه...",
+              leadingIcon = Icons.Rounded.Search,
               trailingIcon = {
                 if (uiState.globalSearchQuery.isNotEmpty()) {
-                  IconButton(
+                  ManoIconButton(
+                    icon = Icons.Rounded.Close,
+                    contentDescription = "پاک کردن عبارت جست‌وجو",
                     onClick = { viewModel.setGlobalSearchQuery("") },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Icon(Icons.Rounded.Close, contentDescription = "پاک کردن عبارت جست‌وجو")
-                  }
+                    testTag = "global_search_clear_btn",
+                  )
                 }
               },
-              singleLine = true,
-              shape = RoundedCornerShape(18.dp),
-              modifier = Modifier.fillMaxWidth().testTag("global_search_input"),
+              testTag = "global_search_input",
             )
 
             if (PersianNormalizer.isHighRiskQuery(uiState.globalSearchQuery)) {
@@ -2555,9 +2534,9 @@ private fun ManoFloatingBottomNavBar(
 
   Surface(
     color = colors.card,
-    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+    shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp),
     border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 4.dp,
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth(),
   ) {
     Row(

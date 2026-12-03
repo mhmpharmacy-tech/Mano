@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.util.validateBaseReportedIdentity
 import com.example.ui.components.SectionCard
 import com.example.ui.components.ApprovedPackagePhoto
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -497,4 +499,8 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
 
 
 /** Optional manufacturer-reported legacy identity, never a verified label. */
-internal fun baseReportedIdentityNative(p:JSONObject):Pair<Boolean,JSONObject?> = validateBaseReportedIdentity(p)
+internal fun baseReportedIdentityNative(p: JSONObject): Pair<Boolean, JSONObject?> = runCatching {
+ val row = Json.parseToJsonElement(p.toString()) as JsonObject
+ val (valid, identity) = validateBaseReportedIdentity(row)
+ valid to identity?.let { JSONObject(it.toString()) }
+}.getOrDefault(false to null)

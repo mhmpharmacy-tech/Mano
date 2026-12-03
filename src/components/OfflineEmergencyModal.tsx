@@ -61,12 +61,12 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
       fallbackFocusId="mano-main-content"
       onClose={onClose}
       closeOnBackdrop
-      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/80 p-3 backdrop-blur-sm sm:p-5"
-      panelClassName="max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-[24px] border-2 border-[#B84231] bg-[#FFFDFB] p-4 shadow-2xl outline-none dark:border-[#F49586] dark:bg-[#122226] sm:p-6"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/80 p-3 backdrop-blur-sm sm:p-5"
+      panelClassName="max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-[24px] border-2 border-[var(--mano-danger)] bg-[var(--mano-surface)] p-4 shadow-2xl outline-none sm:p-6"
     >
       <div data-testid="offline-emergency-modal" className="space-y-4">
         {/* Urgent Header */}
-        <div className="flex items-start justify-between gap-3 rounded-[18px] bg-[#B84231] p-4 text-white shadow-sm dark:bg-[#9E3526]">
+        <div className="flex items-start justify-between gap-3 rounded-[18px] bg-[var(--mano-danger-solid)] p-4 text-[var(--mano-on-danger)] shadow-sm">
           <div className="flex items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white/18 text-white">
               <AlertOctagon className="h-6 w-6" />
@@ -105,7 +105,7 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
           <a
             href="tel:115"
             data-testid="emergency-dial-115-btn"
-            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[16px] bg-[#B84231] px-4 py-3 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#9E3526]"
+            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[16px] bg-[var(--mano-danger-solid)] px-4 py-3 text-sm font-extrabold text-[var(--mano-on-danger)] shadow-sm transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
           >
             <PhoneCall className="h-5 w-5 shrink-0" />
             <span>تماس فوری با اورژانس ۱۱۵</span>
@@ -115,7 +115,7 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
             type="button"
             onClick={handleCopySummary}
             data-testid="emergency-copy-child-summary-btn"
-            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[16px] border border-[#0F5C58]/35 bg-[#E1F3F0] px-4 py-3 text-sm font-extrabold text-[#0F5C58] transition-colors hover:bg-[#D1ECE8] dark:border-[#66DFD1]/35 dark:bg-[#143232] dark:text-[#66DFD1]"
+            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[16px] border border-[var(--mano-primary)]/35 bg-[var(--mano-primary-soft)] px-4 py-3 text-sm font-extrabold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
           >
             {copied ? <Check className="h-5 w-5 shrink-0" /> : <Copy className="h-5 w-5 shrink-0" />}
             <span>{copied ? 'مشخصات کودک کپی شد!' : 'کپی مشخصات فوری کودک'}</span>
@@ -125,9 +125,9 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
         {/* Snapshot Box for Quick Reading to Paramedic */}
         <div
           data-testid="emergency-child-summary-box"
-          className="rounded-[16px] border border-[#E5E0D5] bg-[#FBF9F4] p-3.5 text-xs leading-6 text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+          className="rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
         >
-          <div className="mb-1 flex items-center gap-1.5 font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+          <div className="mb-1 flex items-center gap-1.5 font-extrabold text-[var(--mano-primary)]">
             <ShieldAlert className="h-4 w-4 shrink-0" />
             <span>خلاصه آماده برای خواندن پشت تلفن با ۱۱۵:</span>
           </div>
@@ -142,43 +142,43 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
               data-testid={`emergency-protocol-${protocol.id}`}
               className={`space-y-3 rounded-[18px] border p-4 ${
                 protocol.severity === 'critical'
-                  ? 'border-[#F2C9BE] bg-[#FCECE7]/65 dark:border-[#6B3934] dark:bg-[#3A201E]/55'
-                  : 'border-[#EAD19E] bg-[#FBF1DC]/65 dark:border-[#5C4624] dark:bg-[#332714]/55'
+                  ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/65'
+                  : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/65'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                  <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
                     {protocol.titleFa}
                   </h3>
-                  <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                  <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
                     {protocol.subtitleFa}
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center rounded-full bg-[#B84231] px-2.5 py-1 text-[11px] font-extrabold text-white">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--mano-danger-solid)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--mano-on-danger)]">
                   {protocol.badgeFa}
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div className="rounded-[14px] border border-[#C4E0C7] bg-white/95 p-3 dark:border-[#2B5C41] dark:bg-[#122226]">
-                  <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#266B45] dark:text-[#7ED4A3]">
+                <div className="rounded-[14px] border border-[var(--mano-success-border)] bg-[var(--mano-surface)]/95 p-3">
+                  <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-success)]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>اقدام فوری (انجام دهید)</span>
                   </div>
-                  <ul className="space-y-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+                  <ul className="space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]">
                     {protocol.immediateDoFa.map((step, idx) => (
                       <li key={idx}>• {step}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-[14px] border border-[#F2C9BE] bg-white/95 p-3 dark:border-[#6B3934] dark:bg-[#122226]">
-                  <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[#B84231] dark:text-[#F49586]">
+                <div className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)]/95 p-3">
+                  <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-danger)]">
                     <Ban className="h-4 w-4 shrink-0" />
                     <span>ممنوع (انجام ندهید)</span>
                   </div>
-                  <ul className="space-y-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+                  <ul className="space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]">
                     {protocol.neverDoFa.map((step, idx) => (
                       <li key={idx}>× {step}</li>
                     ))}

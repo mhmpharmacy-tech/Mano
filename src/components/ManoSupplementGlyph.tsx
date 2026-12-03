@@ -4,11 +4,11 @@ import raw from '../data/feature-glyphs/supplement-glyphs.json?raw';
 type ArtworkLayer = { d: string; colors: [string, string] };
 const spec = JSON.parse(raw) as { schemaVersion: number; viewBox: number; icons: Record<string, ArtworkLayer[]> };
 const tones: Record<string, string> = {
-  rec_vit_d3: 'bg-[#F7F2E8] dark:bg-[#302B20]',
-  rec_iron_drops: 'bg-[#FAEEEA] dark:bg-[#392726]',
-  rec_zinc_multi: 'bg-[#EAF3EB] dark:bg-[#20342E]',
-  rec_probiotic: 'bg-[#EAF3F4] dark:bg-[#20333B]',
-  rec_omega3: 'bg-[#F2EEF6] dark:bg-[#312A3B]',
+  rec_vit_d3: 'bg-[var(--mano-gold-soft)]',
+  rec_iron_drops: 'bg-[var(--mano-danger-soft)]',
+  rec_zinc_multi: 'bg-[var(--mano-success-soft)]',
+  rec_probiotic: 'bg-[var(--mano-info-soft)]',
+  rec_omega3: 'bg-[var(--mano-plum-soft)]',
 };
 export function hasManoSupplementGlyph(productId: string) {
   return Object.hasOwn(spec.icons, productId);

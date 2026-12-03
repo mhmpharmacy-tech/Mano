@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -118,11 +119,13 @@ fun ManoInput(
   readOnly: Boolean = false,
   singleLine: Boolean = true,
   forceLtrValue: Boolean = false,
+  visualTransformation: VisualTransformation = VisualTransformation.None,
   leadingIcon: ImageVector? = null,
   trailingIcon: (@Composable () -> Unit)? = null,
   keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
   keyboardActions: KeyboardActions = KeyboardActions.Default,
   testTag: String = "mano_input",
+  inputModifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
   val isError = !errorText.isNullOrBlank()
@@ -158,6 +161,7 @@ fun ManoInput(
       trailingIcon = trailingIcon,
       keyboardOptions = keyboardOptions,
       keyboardActions = keyboardActions,
+      visualTransformation = visualTransformation,
       shape = ManoComponentDefaults.ButtonShape,
       colors = OutlinedTextFieldDefaults.colors(
         focusedContainerColor = colors.card,
@@ -174,7 +178,7 @@ fun ManoInput(
         focusedTextColor = colors.ink,
         unfocusedTextColor = colors.ink,
       ),
-      modifier = Modifier
+      modifier = inputModifier
         .fillMaxWidth()
         .heightIn(min = 56.dp)
         .testTag(testTag),
@@ -352,6 +356,11 @@ fun ManoDialog(
   modifier: Modifier = Modifier,
   dismissLabel: String? = null,
   destructive: Boolean = false,
+  confirmEnabled: Boolean = true,
+  confirmLoading: Boolean = false,
+  dismissEnabled: Boolean = true,
+  confirmTestTag: String? = null,
+  dismissTestTag: String? = null,
   icon: ImageVector? = null,
   testTag: String = "mano_dialog",
   body: @Composable ColumnScope.() -> Unit,
@@ -390,7 +399,9 @@ fun ManoDialog(
         text = confirmLabel,
         onClick = onConfirm,
         variant = if (destructive) ManoButtonVariant.Destructive else ManoButtonVariant.Primary,
-        testTag = "${testTag}_confirm",
+        enabled = confirmEnabled,
+        loading = confirmLoading,
+        testTag = confirmTestTag ?: "${testTag}_confirm",
       )
     },
     dismissButton = dismissLabel?.let { label ->
@@ -399,7 +410,8 @@ fun ManoDialog(
           text = label,
           onClick = onDismissRequest,
           variant = ManoButtonVariant.Outlined,
-          testTag = "${testTag}_dismiss",
+          enabled = dismissEnabled,
+          testTag = dismissTestTag ?: "${testTag}_dismiss",
         )
       }
     },

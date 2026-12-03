@@ -48,6 +48,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
     TOPIC_OPTIONS.find((t) => t.id === initialTopic || t.labelFa === initialTopic)?.labelFa ?? TOPIC_OPTIONS[0].labelFa;
 
   const [tab, setTab] = useState<'form' | 'history'>('form');
+  const [queueFilter, setQueueFilter] = useState<'ALL' | 'URGENT' | 'PENDING' | 'REPLIED'>('ALL');
   const [topicFa, setTopicFa] = useState(initialLabel);
   const [weightKgText, setWeightKgText] = useState(childProfile.weightKgText);
   const [questionTextFa, setQuestionTextFa] = useState('');
@@ -92,19 +93,19 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
 
   return (
     <div className="space-y-6" data-testid="ask-pharmacist-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#EFEBF8]/80 via-transparent to-transparent p-4 dark:from-[#27213B]/70 dark:via-transparent dark:to-transparent">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-plum-soft)]/80 via-transparent to-transparent p-4 dark:from-[var(--mano-plum-soft)]/70 dark:via-transparent dark:to-transparent">
         <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
             ثبت پرسش مراقبتی و میز راهنمای داروساز
           </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs text-[var(--mano-muted)]">
             تنظیم یادداشت ساختارمند سوال دارویی برای مراجعه به داروخانه یا پزشک، به همراه پرونده‌های آموزشی نمونه
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -134,8 +135,8 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
             onClick={() => setTab(t.id as typeof tab)}
             className={`min-h-[44px] rounded-2xl border px-3 text-xs font-extrabold transition-colors ${
               tab === t.id
-                ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
-                : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]'
+                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
             }`}
           >
             {t.label}
@@ -144,18 +145,18 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       </div>
 
       {tab === 'form' ? (
-        <section className="space-y-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-          <div className="flex items-center gap-3 rounded-2xl bg-[#EFEBF8]/70 p-3.5 dark:bg-[#27213B]/65">
+        <section className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+          <div className="flex items-center gap-3 rounded-2xl bg-[var(--mano-plum-soft)]/70 p-3.5 dark:bg-[var(--mano-plum-soft)]/65">
             <img
               src="/assets/images/img_pharmacist_avatar.jpg"
               alt="راهنمای داروساز کودک"
-              className="h-12 w-12 shrink-0 rounded-2xl object-cover border border-[#E5E0D5] dark:border-[#4B3F6E]"
+              className="h-12 w-12 shrink-0 rounded-2xl object-cover border border-[var(--mano-border)] dark:border-[var(--mano-plum-border)]"
             />
             <div>
-              <div className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              <div className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 تنظیم برگه پرسش برای داروساز داروخانه
               </div>
-              <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+              <div className="text-xs text-[var(--mano-muted)]">
                 رده سنی پرونده: {ageBandLabel}
                 {childProfile.allergiesFa ? ` · آلرژی: ${childProfile.allergiesFa}` : ''}
               </div>
@@ -172,7 +173,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                   id="pharm-topic"
                   value={topicFa}
                   onChange={(e) => setTopicFa(e.target.value)}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
                 >
                   {TOPIC_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.labelFa}>
@@ -193,7 +194,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                   value={weightKgText}
                   onChange={(e) => setWeightKgText(e.target.value)}
                   placeholder="مثلاً ۱۱٫۵"
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
                 />
               </div>
             </div>
@@ -211,9 +212,9 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                       className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                         active
                           ? chip.urgent
-                            ? 'border-[#B84231] bg-[#FCECE7] text-[#B84231] dark:border-[#F49586] dark:bg-[#3A201E] dark:text-[#F49586]'
-                            : 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
-                          : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                            ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                            : 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                       }`}
                     >
                       {chip.label}
@@ -247,14 +248,14 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                 value={questionTextFa}
                 onChange={(e) => setQuestionTextFa(e.target.value)}
                 placeholder="مثلاً: روی شیشه استامینوفن نوشته ۱۲۰ میلی‌گرم در ۵ میلی‌لیتر؛ وزن کودک ۱۲ کیلوگرم است و تداخل با شربت سرفه را می‌خواهم بررسی کنم..."
-                className="mt-1 w-full rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+                className="mt-1 w-full rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={!questionTextFa.trim()}
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] disabled:opacity-50 dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
               <span>ذخیره پرسش در این دستگاه</span>
@@ -266,62 +267,122 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       {tab === 'history' ? (
         <div className="space-y-5">
           <section className="space-y-3">
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-              پرسش‌های ذخیره‌شده شما ({toPersianDigits(pharmacistConsultations.length)})
-            </h2>
-            {pharmacistConsultations.length === 0 ? (
-              <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-6 text-center text-xs text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]">
-                هنوز پرسشی روی این دستگاه ثبت نکرده‌اید.
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+                صف پرسش‌ها و پیگیری‌های ذخیره‌شده ({toPersianDigits(pharmacistConsultations.length)})
+              </h2>
+              <div className="flex flex-wrap gap-1.5" data-testid="pharmacist-queue-filters">
+                {(
+                  [
+                    { id: 'ALL', label: 'همه' },
+                    { id: 'URGENT', label: 'فوری / اولویت بالا' },
+                    { id: 'PENDING', label: 'در انتظار پاسخ' },
+                    { id: 'REPLIED', label: 'پاسخ‌داده‌شده' },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    data-testid={`queue-filter-${f.id}`}
+                    onClick={() => setQueueFilter(f.id)}
+                    className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+                      queueFilter === f.id
+                        ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]'
+                        : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
               </div>
-            ) : (
-              pharmacistConsultations.map((c) => (
+            </div>
+            {(() => {
+              const rank = (u: ConsultationUrgencyLevel) =>
+                u === 'EMERGENCY_BYPASS' ? 0 : u === 'NEEDS_PHYSICIAN_TODAY' ? 1 : 2;
+              const filteredQueue = [...pharmacistConsultations]
+                .filter((c) => {
+                  if (queueFilter === 'URGENT') {
+                    return c.urgencyLevel === 'EMERGENCY_BYPASS' || c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY';
+                  }
+                  if (queueFilter === 'PENDING') return !c.pharmacistReplyFa;
+                  if (queueFilter === 'REPLIED') return Boolean(c.pharmacistReplyFa);
+                  return true;
+                })
+                .sort((a, b) => rank(a.urgencyLevel) - rank(b.urgencyLevel));
+
+              if (filteredQueue.length === 0) {
+                return (
+                  <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-6 text-center text-xs text-[var(--mano-muted)]">
+                    موردی در این فیلتر یافت نشد.
+                  </div>
+                );
+              }
+              return filteredQueue.map((c) => (
                 <article
                   key={c.id}
-                  className="space-y-2.5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+                  data-testid={`queue-item-${c.id}`}
+                  className="space-y-2.5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold text-[#5B458B] dark:text-[#C4B3F0]">{c.topicFa}</span>
-                    <span className="text-[#476260] dark:text-[#A4BEB9]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-extrabold text-[var(--mano-plum)]">{c.topicFa}</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          c.urgencyLevel === 'EMERGENCY_BYPASS'
+                            ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                            : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
+                              ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                              : 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                        }`}
+                      >
+                        {c.urgencyLevel === 'EMERGENCY_BYPASS'
+                          ? 'فوری (اورژانس)'
+                          : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
+                            ? 'اولویت بالا'
+                            : 'روتین داروساز'}
+                      </span>
+                    </div>
+                    <span className="text-[var(--mano-muted)]">
                       {c.createdAtLabelFa} · {c.statusFa}
                     </span>
                   </div>
-                  <p className="text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{c.questionTextFa}</p>
-                  <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+                  <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--mano-ink)]">{c.questionTextFa}</p>
+                  <div className="text-xs text-[var(--mano-muted)]">
                     وزن: {c.weightKgText}
                     {c.symptomsSelectedFa.length > 0 ? ` · علائم: ${c.symptomsSelectedFa.join('، ')}` : ''}
                   </div>
                   {c.pharmacistReplyFa ? (
-                    <div className="rounded-2xl border border-[#C4E0C7] bg-[#E7F3E8] p-3 text-xs leading-6 text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]">
+                    <div className="rounded-2xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-3 text-xs leading-6 text-[var(--mano-success)]">
                       <strong>یادداشت پاسخ ({c.repliedAtLabelFa}): </strong>
                       {c.pharmacistReplyFa}
                     </div>
                   ) : null}
                 </article>
-              ))
-            )}
+              ));
+            })()}
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-              <Info className="h-4 w-4 text-[#945B10] dark:text-[#F0C674]" />
+            <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
+              <Info className="h-4 w-4 text-[var(--mano-gold)]" />
               <span>نمونه‌های آموزشی (داده‌های آزمایشی غیرواقعی)</span>
             </h2>
             {DEMO_PHARMACIST_CASES.map((demo) => (
               <article
                 key={demo.id}
-                className="space-y-2 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+                className="space-y-2 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <strong className="font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{demo.aliasFa}</strong>
-                  <span className="text-[#476260] dark:text-[#A4BEB9]">
+                  <strong className="font-extrabold text-[var(--mano-ink)]">{demo.aliasFa}</strong>
+                  <span className="text-[var(--mano-muted)]">
                     {demo.categoryFa} · {demo.statusFa}
                   </span>
                 </div>
-                <p className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">{demo.parentNoteFa}</p>
-                <div className="rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
+                <p className="text-xs leading-6 text-[var(--mano-muted)]">{demo.parentNoteFa}</p>
+                <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
                   {demo.suggestedReplyFa}
                 </div>
-                <div className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">
+                <div className="text-[11px] text-[var(--mano-muted)]">
                   پیگیری: {demo.followUpScheduleFa} · {demo.referenceTitle}
                 </div>
               </article>
@@ -333,17 +394,17 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       {/* Distinct Entry for Verified Pharmacists — Strictly Separated from Family UI */}
       <section
         data-testid="open-pharmacist-portal-banner"
-        className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#D5CBEA] bg-[#EFEBF8]/75 p-5 shadow-xs dark:border-[#4B3F6E] dark:bg-[#27213B]/65"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/75 p-5 shadow-xs dark:bg-[var(--mano-plum-soft)]/65"
       >
         <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#5B458B] text-white dark:bg-[#C4B3F0] dark:text-[#1D1631]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               داروساز یا مسئول فنی داروخانه هستید؟
             </h2>
-            <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+            <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
               محیط پاسخ‌گویی، چک‌لیست ایمنی داروسازان و ابزار داروخانه از بخش خانواده‌ها جدا شده و در پرتال اختصاصی داروسازان قرار دارد.
             </p>
           </div>
@@ -351,7 +412,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         <a
           href="/pharmacist/"
           data-testid="open-pharmacist-portal-cta"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#5B458B] px-4 text-xs font-bold text-white transition-colors hover:bg-[#493673] dark:bg-[#C4B3F0] dark:text-[#1D1631]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-plum)] px-4 text-xs font-bold text-[var(--mano-on-plum)] transition-opacity hover:opacity-90"
         >
           <span>ورود به پرتال اختصاصی داروسازان</span>
           <ExternalLink className="h-4 w-4" />

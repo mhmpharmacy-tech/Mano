@@ -48,12 +48,9 @@ import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -71,7 +68,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -109,7 +105,6 @@ import com.example.ui.theme.LightMint
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.TealGlow
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
@@ -161,7 +156,7 @@ fun ManoOrbitalHeroStage(
   val hasDualRings = outerList.isNotEmpty()
 
   val isDark = LocalManoDarkTheme.current
-  val heroShape = RoundedCornerShape(28.dp)
+  val heroShape = RoundedCornerShape(20.dp)
   val primaryGlow = MaterialTheme.colorScheme.primary
   val goldAccent = ManoTheme.colors.gold.accent
   val skyAccent = manoSemanticAccent(DeepTeal, DarkSky)
@@ -463,12 +458,6 @@ fun ManoOrbitalHeroStage(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 12.dp,
-          shape = heroShape,
-          ambientColor = if (isDark) animatedAccent.copy(alpha = 0.22f) else ShadowSlate.copy(alpha = 0.14f),
-          spotColor = if (isDark) animatedAccent.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-        )
         .testTag("home_hero_card"),
   ) {
     Column(
@@ -863,12 +852,6 @@ fun ManoOrbitalHeroStage(
               modifier =
                 Modifier
                   .size(mascotSize)
-                  .shadow(
-                    elevation = 18.dp,
-                    shape = CircleShape,
-                    ambientColor = com.example.ui.theme.SeaGreen.copy(alpha = 0.36f),
-                    spotColor = com.example.ui.theme.SkyCare.copy(alpha = 0.32f),
-                  )
                   .clip(CircleShape)
                   .background(
                     Brush.radialGradient(
@@ -1090,36 +1073,22 @@ fun ManoOrbitalHeroStage(
       // Active Crown Focus Preview Bar + Accessible Magnetic Step Controls
       Surface(
         color = elevatedSurface,
-        shape = RoundedCornerShape(20.dp),
+        shape = ManoComponentDefaults.CardShape,
         border = BorderStroke(1.dp, if (isDark) animatedAccent.copy(alpha = 0.42f) else borderColor),
-        modifier =
-          Modifier
-            .fillMaxWidth()
-            .shadow(4.dp, RoundedCornerShape(20.dp), ambientColor = ShadowSlate.copy(alpha = 0.10f)),
+        modifier = Modifier.fillMaxWidth(),
       ) {
         Row(
           modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          IconButton(
+          ManoIconButton(
+            icon = Icons.Rounded.ChevronRight,
+            contentDescription = "چرخش مدار به بخش قبلی",
             onClick = { stepActiveRingBy(-1) },
-            modifier =
-              Modifier
-                .minimumInteractiveComponentSize()
-                .semantics { contentDescription = "چرخش مدار به بخش قبلی" }
-                .testTag("orbital_rotate_prev"),
-          ) {
-            Surface(
-              color = animatedAccent.copy(alpha = 0.14f),
-              shape = CircleShape,
-              modifier = Modifier.size(36.dp),
-            ) {
-              Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = animatedAccent)
-              }
-            }
-          }
+            tint = animatedAccent,
+            testTag = "orbital_rotate_prev",
+          )
 
           AnimatedContent(
             targetState = activeTopic to activeRing,
@@ -1128,7 +1097,6 @@ fun ManoOrbitalHeroStage(
             modifier = Modifier.weight(1f).testTag("orbital_active_topic"),
           ) { (focused, ring) ->
             val focusedAccent = focused.accentRole.resolveAccentColor()
-            val focusedButtonText = if (isDark) DarkOnPrimary else PureWhite
             Row(
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1167,42 +1135,28 @@ fun ManoOrbitalHeroStage(
                   overflow = TextOverflow.Ellipsis,
                 )
               }
-              Button(
+              ManoButton(
+                text = "ورود",
                 onClick = {
                   userInteracted = true
                   onPersistSelection(ring, focused.id)
                   onSelectTopic(focused)
                 },
-                colors = ButtonDefaults.buttonColors(containerColor = focusedAccent, contentColor = focusedButtonText),
-                shape = RoundedCornerShape(14.dp),
+                variant = ManoButtonVariant.Primary,
+                trailingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("orbital_focus_cta"),
-              ) {
-                Text("ورود", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-                Spacer(Modifier.width(2.dp))
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
-              }
+                testTag = "orbital_focus_cta",
+              )
             }
           }
 
-          IconButton(
+          ManoIconButton(
+            icon = Icons.Rounded.ChevronLeft,
+            contentDescription = "چرخش مدار به بخش بعدی",
             onClick = { stepActiveRingBy(1) },
-            modifier =
-              Modifier
-                .minimumInteractiveComponentSize()
-                .semantics { contentDescription = "چرخش مدار به بخش بعدی" }
-                .testTag("orbital_rotate_next"),
-          ) {
-            Surface(
-              color = animatedAccent.copy(alpha = 0.14f),
-              shape = CircleShape,
-              modifier = Modifier.size(36.dp),
-            ) {
-              Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.ChevronLeft, contentDescription = null, tint = animatedAccent)
-              }
-            }
-          }
+            tint = animatedAccent,
+            testTag = "orbital_rotate_next",
+          )
         }
       }
 
@@ -1269,12 +1223,6 @@ private fun GalacticSatelliteNode(
           Modifier.then(
             if (isCrownLocked) {
               Modifier
-                .shadow(
-                  elevation = 4.dp,
-                  shape = RoundedCornerShape(18.dp),
-                  ambientColor = itemAccent.copy(alpha = 0.18f),
-                  spotColor = itemAccent.copy(alpha = 0.18f),
-                )
                 .border(
                   width = 1.4.dp,
                   brush = Brush.linearGradient(listOf(goldAccent.copy(alpha = 0.7f), itemAccent)),

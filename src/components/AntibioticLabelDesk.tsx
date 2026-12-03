@@ -4,8 +4,8 @@ export function AntibioticLabelDesk(){
  const [id,setId]=useState(''),[values,setValues]=useState<AntibioticLabelDraft>({}),[confirmed,setConfirmed]=useState(false),[notice,setNotice]=useState('');
  const drug=antibioticLabelRegistry.drugs.find(d=>d.id===id);
  const draft=buildAntibioticLabelDraft(id,values,confirmed);
- const cls='mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-white p-2 text-sm dark:border-[#264148] dark:bg-[#192F34]';
- return <section data-testid="antibiotic-label-desk" className="space-y-3 border-t border-[#E5E0D5] py-4 dark:border-[#264148]">
+ const cls='mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 text-sm dark:bg-[var(--mano-surface-soft)]';
+ return <section data-testid="antibiotic-label-desk" className="space-y-3 border-t border-[var(--mano-border)] py-4">
  <h3 className="font-display-fa text-base font-extrabold">تطبیق برچسب آنتی‌بیوتیک اطفال</h3>
  <p className="text-xs leading-6">فقط پیش‌نویس مستندات داروساز. حجم نهایی با حجم حلال افزودنی متفاوت است. هیچ عددی پیش‌فرض نیست؛ اطلاعات بیمار یا دستور نسخه شخصی وارد نکنید.</p>
  <details><summary className="min-h-[44px] cursor-pointer font-bold text-sm">باز کردن فرم فرآورده واقعی</summary>

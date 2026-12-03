@@ -101,9 +101,9 @@ fun IranianBrandComparatorCard(
 
   Surface(
     color = manoCardSurface(),
-    shape = RoundedCornerShape(20.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, primaryAccent.copy(alpha = 0.28f)),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("iranian_brand_comparator_card"),
   ) {
     Column(

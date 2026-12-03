@@ -129,22 +129,22 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
 
   return (
     <div className="space-y-6" data-testid="faq-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#FBF1DC] via-transparent to-transparent p-4 dark:from-[#332714]/70 dark:via-transparent dark:to-transparent">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-gold-soft)] via-transparent to-transparent p-4 dark:from-[var(--mano-gold-soft)]/70 dark:via-transparent dark:to-transparent">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF1DC] px-2.5 py-0.5 text-[11px] font-bold text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-gold-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
             دانشنامه بالینی مرور‌شده
           </span>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
             پرسش‌های متداول مراقبت از کودک و پاسخ مستند
           </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs text-[var(--mano-muted)]">
             {toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ بالینی مرور‌شده بر پایه منابع معتبر اطفال
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -152,28 +152,28 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
       </div>
 
       {/* Grounded Documented AI Q&A Card */}
-      <section className="overflow-hidden rounded-[20px] border border-[#E5E0D5] bg-white shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D5] bg-gradient-to-l from-[#E1F3F0]/80 to-[#F1F7F5]/60 px-5 py-4 dark:border-[#264148] dark:from-[#192F34] dark:to-[#122226]">
+      <section className="overflow-hidden rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)] bg-gradient-to-l from-[var(--mano-primary-soft)]/80 to-[var(--mano-surface-soft)]/60 px-5 py-4 dark:from-[var(--mano-surface-soft)] dark:to-[var(--mano-surface)]">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0F5C58] text-white shadow-xs dark:bg-[#4CC9B8] dark:text-[#0B1618]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--mano-primary)] text-[var(--mano-on-primary)] shadow-xs">
               <Sparkles className="h-5 w-5" />
             </span>
             <div>
-              <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 پاسخ‌گوی مستند بر پایه منابع مانو کید
               </h2>
-              <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+              <p className="text-xs text-[var(--mano-muted)]">
                 ابتدا نزدیک‌ترین پرسش‌های تاییدشده پایگاه دانش پیدا می‌شوند و پاسخ فقط بر اساس همان منابع تنظیم می‌شود.
               </p>
             </div>
           </div>
-          <span className="rounded-full border border-[#BCE2DC] bg-white/80 px-3 py-1 text-xs font-bold text-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#66DFD1]">
+          <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface-soft)]">
             رده سنی فعلی: {activeAgeLabel}
           </span>
         </div>
 
         <form onSubmit={handleDocumentedQaSubmit} className="space-y-3 p-5">
-          <label htmlFor="documented-qa-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+          <label htmlFor="documented-qa-input" className="block text-xs font-bold text-[var(--mano-ink)]">
             پرسش خود را بنویسید (مثال: برای تب ۳۹ درجه چه زمانی باید به پزشک مراجعه کرد؟)
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -183,12 +183,12 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               value={aiQuestion}
               onChange={(e) => setAiQuestion(e.target.value)}
               placeholder="سوال درباره تب، قطره آهن، واکسن، یبوست یا سرفه..."
-              className="min-h-[44px] flex-1 rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3.5 text-sm text-[#122B2A] placeholder:text-[#476260]/70 focus:border-[#0F5C58] focus:outline-none dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+              className="min-h-[44px] flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 text-sm text-[var(--mano-ink)] placeholder:text-[var(--mano-muted)]/70 focus:border-[var(--mano-primary)] focus:outline-none"
             />
             <button
               type="submit"
               disabled={aiLoading || !aiQuestion.trim()}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0F5C58] px-5 text-xs font-bold text-white transition-colors hover:bg-[#0B4643] disabled:opacity-50 dark:bg-[#4CC9B8] dark:text-[#0B1618] dark:hover:bg-[#66DFD1]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
               {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               <span>{aiLoading ? 'در حال جست‌وجو و تنظیم...' : 'دریافت پاسخ مستند'}</span>
@@ -197,7 +197,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               <button
                 type="button"
                 onClick={handleCancelQa}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#F2C9BE] bg-[#FCECE7] px-4 text-xs font-bold text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 text-xs font-bold text-[var(--mano-danger)]"
               >
                 <XCircle className="h-4 w-4" />
                 <span>لغو</span>
@@ -224,13 +224,13 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
           {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
 
           {aiResult ? (
-            <div className="space-y-3 rounded-2xl border border-[#C4E0C7] bg-[#E7F3E8] p-4 dark:border-[#2B5C41] dark:bg-[#173224]">
-              <h3 className="font-display-fa text-sm font-extrabold text-[#266B45] dark:text-[#7ED4A3]">خلاصه پاسخ مستند</h3>
-              <p className="text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{aiResult.directAnswerFa}</p>
+            <div className="space-y-3 rounded-2xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-4">
+              <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-success)]">خلاصه پاسخ مستند</h3>
+              <p className="text-sm leading-6 text-[var(--mano-ink)]">{aiResult.directAnswerFa}</p>
 
               {aiResult.actionableStepsFa.length > 0 ? (
                 <div>
-                  <div className="text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">گام‌های عملی ایمن:</div>
+                  <div className="text-xs font-bold text-[var(--mano-primary)]">گام‌های عملی ایمن:</div>
                   <ul className="mt-1 list-disc space-y-1 pr-5 text-xs leading-6">
                     {aiResult.actionableStepsFa.map((step, i) => (
                       <li key={i}>{step}</li>
@@ -241,7 +241,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
 
               {aiResult.whenToVisitPediatricianFa.length > 0 ? (
                 <div>
-                  <div className="text-xs font-bold text-[#B84231] dark:text-[#F49586]">
+                  <div className="text-xs font-bold text-[var(--mano-danger)]">
                     چه زمانی مراجعه به پزشک لازم است:
                   </div>
                   <ul className="mt-1 list-disc space-y-1 pr-5 text-xs leading-6">
@@ -253,35 +253,35 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               ) : null}
 
               {aiResult.citedSourcesFa.length > 0 ? (
-                <div className="border-t border-[#C4E0C7] pt-2 text-[11px] text-[#476260] dark:border-[#2B5C41] dark:text-[#A4BEB9]">
+                <div className="border-t border-[var(--mano-success-border)] pt-2 text-[11px] text-[var(--mano-muted)]">
                   منابع استنادی: {aiResult.citedSourcesFa.join(' • ')}
                 </div>
               ) : null}
 
-              <p className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">{aiResult.safetyDisclaimerFa}</p>
+              <p className="text-[11px] text-[var(--mano-muted)]">{aiResult.safetyDisclaimerFa}</p>
             </div>
           ) : null}
         </form>
       </section>
 
       {/* Search & Filters */}
-      <section className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+      <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[#476260] dark:text-[#A4BEB9]" />
+            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`جست‌وجو در ${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل...`}
-              className="min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] pr-9 pl-3 text-sm text-[#122B2A] focus:border-[#0F5C58] focus:outline-none dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+              className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] pr-9 pl-3 text-sm text-[var(--mano-ink)] focus:border-[var(--mano-primary)] focus:outline-none"
             />
           </div>
           <select
             value={selectedAgeBand}
             onChange={(e) => setSelectedAgeBand(e.target.value as AgeBandId | 'ALL')}
             aria-label="فیلتر رده سنی"
-            className="min-h-[44px] rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-xs font-bold text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+            className="min-h-[44px] rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-ink)]"
           >
             <option value="ALL">همه رده‌های سنی</option>
             {AGE_BANDS.map((band) => (
@@ -300,8 +300,8 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               onClick={() => setSelectedCategory(cat)}
               className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                 selectedCategory === cat
-                  ? 'border-[#945B10] bg-[#FBF1DC] text-[#74450A] dark:border-[#F0C674] dark:bg-[#332714] dark:text-[#F0C674]'
-                  : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] hover:border-[#BCE2DC] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                  ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                  : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary-border)]'
               }`}
             >
               {cat}
@@ -312,12 +312,12 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
 
       {/* Accordion FAQ List */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-[#476260] dark:text-[#A4BEB9]">
+        <div className="flex items-center justify-between text-xs text-[var(--mano-muted)]">
           <span>نتایج یافت‌شده: {toPersianDigits(filteredFaqs.length)} پرسش</span>
           <button
             type="button"
             onClick={() => navigate({ name: 'ask-pharmacist' })}
-            className="inline-flex items-center gap-1 font-bold text-[#0F5C58] hover:underline dark:text-[#66DFD1]"
+            className="inline-flex items-center gap-1 font-bold text-[var(--mano-primary)] hover:underline"
           >
             <Stethoscope className="h-3.5 w-3.5" />
             <span>طرح پرسش در بخش داروساز</span>
@@ -325,7 +325,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
         </div>
 
         {filteredFaqs.length === 0 ? (
-          <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-8 text-center text-sm text-[#476260] shadow-xs dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]">
+          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-8 text-center text-sm text-[var(--mano-muted)] shadow-xs">
             موردی با فیلترهای انتخابی پیدا نشد. عبارت جست‌وجو یا رده سنی را تغییر دهید.
           </div>
         ) : (
@@ -334,52 +334,52 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             return (
               <article
                 key={faq.id}
-                className="overflow-hidden rounded-[20px] border border-[#E5E0D5] bg-white shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+                className="overflow-hidden rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-xs"
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setExpandedId(isOpen ? null : faq.id)}
-                  className="flex min-h-[60px] w-full items-center justify-between gap-3 px-5 py-4 text-right transition-colors hover:bg-[#F1F7F5]/70 dark:hover:bg-[#192F34]/70"
+                  className="flex min-h-[60px] w-full items-center justify-between gap-3 px-5 py-4 text-right transition-colors hover:bg-[var(--mano-surface-soft)]/70"
                 >
                   <div className="flex items-start gap-3">
                     <span
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
                         faq.isHighRisk
-                          ? 'bg-[#FCECE7] text-[#B84231] dark:bg-[#3A201E] dark:text-[#F49586]'
-                          : 'bg-[#FBF1DC] text-[#945B10] dark:bg-[#332714] dark:text-[#F0C674]'
+                          ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                          : 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]'
                       }`}
                     >
                       <HelpCircle className="h-4 w-4" />
                     </span>
                     <div>
-                      <div className="text-[11px] font-semibold text-[#476260] dark:text-[#A4BEB9]">
+                      <div className="text-[11px] font-semibold text-[var(--mano-muted)]">
                         {faq.categoryFa} · {faq.ageRelevanceFa}
                       </div>
-                      <h3 className="font-display-fa mt-0.5 text-sm font-extrabold leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+                      <h3 className="font-display-fa mt-0.5 text-sm font-extrabold leading-6 text-[var(--mano-ink)]">
                         {faq.questionFa}
                       </h3>
                     </div>
                   </div>
                   {isOpen ? (
-                    <ChevronUp className="h-5 w-5 shrink-0 text-[#476260] dark:text-[#A4BEB9]" />
+                    <ChevronUp className="h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-[#476260] dark:text-[#A4BEB9]" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
                   )}
                 </button>
 
                 {isOpen ? (
-                  <div className="space-y-4 border-t border-[#E5E0D5] px-5 py-4 dark:border-[#264148]">
-                    <p className="text-sm font-semibold leading-6 text-[#0F5C58] dark:text-[#66DFD1]">
+                  <div className="space-y-4 border-t border-[var(--mano-border)] px-5 py-4">
+                    <p className="text-sm font-semibold leading-6 text-[var(--mano-primary)]">
                       {faq.shortAnswerFa}
                     </p>
-                    <p className="text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+                    <p className="text-xs leading-6 text-[var(--mano-ink)]">
                       {faq.clinicalDetailFa}
                     </p>
 
                     {faq.whatToDoFa.length > 0 ? (
-                      <div className="rounded-2xl border border-[#BCE2DC]/60 bg-[#F1F7F5] p-3.5 dark:border-[#264148] dark:bg-[#192F34]">
-                        <div className="text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+                      <div className="rounded-2xl border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface-soft)] p-3.5 dark:border-[var(--mano-border)]">
+                        <div className="text-xs font-extrabold text-[var(--mano-primary)]">
                           اقدامات عملی ایمن:
                         </div>
                         <ul className="mt-1.5 list-disc space-y-1 pr-5 text-xs leading-6">

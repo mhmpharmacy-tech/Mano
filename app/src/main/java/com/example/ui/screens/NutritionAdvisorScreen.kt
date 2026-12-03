@@ -39,21 +39,15 @@ import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import com.example.ui.components.ManoCircularProgressSize
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -84,9 +78,14 @@ import com.example.domain.util.NutritionPromptBuilder
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.FlowchartStepSpec
 import com.example.ui.components.ManoBannerFrame
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCompactScreenHeader
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoFlowchartStepperBar
+import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoIconMedallion
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoPoseAvatar
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.SectionCard
@@ -137,7 +136,7 @@ fun NutritionGrowthEntryCard(
   val mangoAccent = manoSemanticAccent(MangoCare, DarkGold)
   Surface(
     color = MaterialTheme.colorScheme.surface,
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, mangoAccent.copy(alpha = 0.45f)),
     modifier = modifier.fillMaxWidth().testTag("growth_nutrition_entry_card"),
   ) {
@@ -198,20 +197,14 @@ fun NutritionGrowthEntryCard(
         color = MaterialTheme.colorScheme.primary,
       )
 
-      val isDark = LocalManoDarkTheme.current
-      Button(
+      ManoButton(
+        text = "دریافت برنامه غذای سالم کودک",
         onClick = onOpenNutritionAdvisor,
-        colors =
-          ButtonDefaults.buttonColors(
-            containerColor = mangoAccent,
-            contentColor = if (isDark) DarkOnPrimary else PureWhite,
-          ),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("growth_open_nutrition_btn"),
-      ) {
-        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
-        Text("دریافت برنامه غذای سالم کودک")
-      }
+        variant = ManoButtonVariant.Primary,
+        fullWidth = true,
+        leadingIcon = Icons.Rounded.AutoAwesome,
+        testTag = "growth_open_nutrition_btn",
+      )
     }
   }
 }
@@ -320,14 +313,14 @@ fun NutritionAdvisorScreen(
           icon = Icons.Rounded.Restaurant,
           accentColor = mangoAccent,
           trailingAction = {
-            TextButton(
+            ManoButton(
+              text = "پروفایل",
               onClick = onOpenMyChildProfile,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("nutrition_open_profile_btn"),
-            ) {
-              Icon(Icons.Rounded.PersonOutline, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(3.dp))
-              Text("پروفایل", style = MaterialTheme.typography.labelSmall)
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = Icons.Rounded.PersonOutline,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+              testTag = "nutrition_open_profile_btn",
+            )
           },
         )
       }
@@ -359,31 +352,30 @@ fun NutritionAdvisorScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
-            OutlinedTextField(
+            ManoInput(
               value = ageDetailFa,
               onValueChange = { ageDetailFa = it },
-              label = { Text("سن دقیق") },
-              singleLine = true,
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.weight(1.1f).testTag("nutrition_age_detail_input"),
+              label = "سن دقیق",
+              modifier = Modifier.weight(1.1f),
+              testTag = "nutrition_age_detail_input",
             )
-            OutlinedTextField(
+            ManoInput(
               value = weightKgText,
               onValueChange = { weightKgText = it },
-              label = { Text("وزن kg") },
+              label = "وزن kg",
+              forceLtrValue = true,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-              singleLine = true,
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.weight(0.75f).testTag("nutrition_weight_input"),
+              modifier = Modifier.weight(0.75f),
+              testTag = "nutrition_weight_input",
             )
-            OutlinedTextField(
+            ManoInput(
               value = heightCmText,
               onValueChange = { heightCmText = it },
-              label = { Text("قد cm") },
+              label = "قد cm",
+              forceLtrValue = true,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-              singleLine = true,
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.weight(0.75f).testTag("nutrition_height_input"),
+              modifier = Modifier.weight(0.75f),
+              testTag = "nutrition_height_input",
             )
           }
 
@@ -404,21 +396,19 @@ fun NutritionAdvisorScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
-            OutlinedTextField(
+            ManoInput(
               value = allergiesFa,
               onValueChange = { allergiesFa = it },
-              label = { Text("حساسیت غذایی") },
-              singleLine = true,
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.weight(1f).testTag("nutrition_allergies_input"),
+              label = "حساسیت غذایی",
+              modifier = Modifier.weight(1f),
+              testTag = "nutrition_allergies_input",
             )
-            OutlinedTextField(
+            ManoInput(
               value = availableIngredientsFa,
               onValueChange = { availableIngredientsFa = it },
-              label = { Text("مواد در دسترس") },
-              singleLine = true,
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.weight(1f).testTag("nutrition_ingredients_input"),
+              label = "مواد در دسترس",
+              modifier = Modifier.weight(1f),
+              testTag = "nutrition_ingredients_input",
             )
           }
 
@@ -438,15 +428,16 @@ fun NutritionAdvisorScreen(
             )
           }
 
-          Button(
+          ManoButton(
+            text = "دریافت برنامه غذای سالم کودک",
             onClick = triggerGeneration,
+            variant = ManoButtonVariant.Primary,
             enabled = nutritionUiState !is NutritionUiState.Loading,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("generate_nutrition_plan_btn"),
-          ) {
-            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("دریافت برنامه غذای سالم کودک")
-          }
+            loading = nutritionUiState is NutritionUiState.Loading,
+            fullWidth = true,
+            leadingIcon = Icons.Rounded.AutoAwesome,
+            testTag = "generate_nutrition_plan_btn",
+          )
         }
       }
 
@@ -511,18 +502,20 @@ fun NutritionAdvisorScreen(
                 modifier = Modifier.weight(1f),
               )
               Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                IconButton(
+                ManoIconButton(
+                  icon = Icons.Rounded.ContentCopy,
+                  contentDescription = "کپی برنامه غذایی",
                   onClick = {
                     val shareable = NutritionPromptBuilder.formatShareableNutritionTextFa(plan)
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
                     clipboard?.setPrimaryClip(ClipData.newPlainText("برنامه غذای کودک مانو", shareable))
                     onFeedback("برنامه غذایی در حافظه کپی شد.")
                   },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("nutrition_copy_btn"),
-                ) {
-                  Icon(Icons.Rounded.ContentCopy, contentDescription = "کپی برنامه غذایی")
-                }
-                IconButton(
+                  testTag = "nutrition_copy_btn",
+                )
+                ManoIconButton(
+                  icon = Icons.Rounded.Share,
+                  contentDescription = "اشتراک‌گذاری برنامه غذایی",
                   onClick = {
                     val shareable = NutritionPromptBuilder.formatShareableNutritionTextFa(plan)
                     val sendIntent =
@@ -537,10 +530,8 @@ fun NutritionAdvisorScreen(
                       onFeedback("امکان باز کردن صفحه اشتراک‌گذاری وجود ندارد.")
                     }
                   },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("nutrition_share_btn"),
-                ) {
-                  Icon(Icons.Rounded.Share, contentDescription = "اشتراک‌گذاری برنامه غذایی")
-                }
+                  testTag = "nutrition_share_btn",
+                )
               }
             }
 
@@ -662,12 +653,13 @@ fun NutritionAdvisorScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                   )
                 }
-                IconButton(
+                ManoIconButton(
+                  icon = Icons.Rounded.DeleteOutline,
+                  contentDescription = "حذف برنامه غذایی",
                   onClick = { onDeleteSavedPlan(saved.id) },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("delete_nutrition_plan_${saved.id}"),
-                ) {
-                  Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف برنامه غذایی", tint = MaterialTheme.colorScheme.error)
-                }
+                  tint = MaterialTheme.colorScheme.error,
+                  testTag = "delete_nutrition_plan_${saved.id}",
+                )
               }
             }
           }
@@ -738,12 +730,13 @@ private fun MealSuggestionCard(
     }
 
     if (meal.prepStepsFa.isNotEmpty()) {
-      TextButton(
+      ManoButton(
+        text = if (expandedPrep) "بستن مراحل تهیه" else "مشاهده مراحل تهیه",
         onClick = { expandedPrep = !expandedPrep },
-        modifier = Modifier.minimumInteractiveComponentSize(),
-      ) {
-        Text(if (expandedPrep) "بستن مراحل تهیه" else "مشاهده مراحل تهیه")
-      }
+        variant = ManoButtonVariant.Tonal,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+        testTag = "nutrition_toggle_prep_btn_$index",
+      )
       AnimatedVisibility(visible = expandedPrep) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
           meal.prepStepsFa.forEachIndexed { stepIdx, step ->

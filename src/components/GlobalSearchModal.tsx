@@ -48,15 +48,15 @@ export const GlobalSearchModal: React.FC = () => {
       initialFocusRef={inputRef}
       onClose={() => setSearchOpen(false)}
       closeOnBackdrop
-      backdropClassName="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0B1618]/70 p-4 pt-8 backdrop-blur-sm sm:pt-12"
-      panelClassName="flex max-h-[calc(100dvh-4rem)] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[#E5E0D5] bg-[#FFFFFF] shadow-2xl outline-none dark:border-[#264148] dark:bg-[#122226]"
+      backdropClassName="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--mano-overlay)]/70 p-4 pt-8 backdrop-blur-sm sm:pt-12"
+      panelClassName="flex max-h-[calc(100dvh-4rem)] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-2xl outline-none"
     >
         <p id="mano-search-description" className="sr-only">جست‌وجو در مطالب آموزشی ذخیره‌شده این پیش‌نمایش. برای بستن، کلید Escape را بزنید.</p>
         <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
           {results ? `${totalHits.toLocaleString('fa-IR')} نتیجه برای ${query}` : 'برای جست‌وجو، یک عبارت وارد کنید.'}
         </p>
-        <div className="flex items-center gap-3 border-b border-[#E5E0D5] px-4 py-3 dark:border-[#264148]">
-          <Search className="h-5 w-5 shrink-0 text-[#0F5C58] dark:text-[#66DFD1]" />
+        <div className="flex items-center gap-3 border-b border-[var(--mano-border)] px-4 py-3">
+          <Search className="h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
           <input
             ref={inputRef}
             type="search"
@@ -64,13 +64,13 @@ export const GlobalSearchModal: React.FC = () => {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جست‌وجوی علامت، دارو (استامینوفن، ایبوپروفن)، سرفه، واکسن..."
             aria-label="عبارت جست‌وجو"
-            className="min-h-[44px] w-full rounded-lg bg-transparent text-sm text-[#122B2A] placeholder-[#476260] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F5C58] dark:text-[#F6F4EE] dark:placeholder-[#A4BEB9] dark:focus-visible:ring-[#66DFD1]"
+            className="min-h-[44px] w-full rounded-lg bg-transparent text-sm text-[var(--mano-ink)] placeholder-[var(--mano-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
           />
           <button
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="بستن جست‌وجو"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -79,7 +79,7 @@ export const GlobalSearchModal: React.FC = () => {
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
           {!results ? (
             <div className="space-y-3">
-              <p className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
+              <p className="text-xs font-semibold text-[var(--mano-muted)]">
                 پیشنهادهای جست‌وجو:
               </p>
               <div className="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ export const GlobalSearchModal: React.FC = () => {
                     key={chip}
                     type="button"
                     onClick={() => setQuery(chip)}
-                    className="min-h-[40px] rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-xs font-semibold text-[#122B2A] hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+                    className="min-h-[40px] rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-semibold text-[var(--mano-ink)] hover:border-[var(--mano-primary)]"
                   >
                     {chip}
                   </button>
@@ -96,14 +96,14 @@ export const GlobalSearchModal: React.FC = () => {
               </div>
             </div>
           ) : totalHits === 0 ? (
-            <div className="py-8 text-center text-sm text-[#476260] dark:text-[#A4BEB9]">
+            <div className="py-8 text-center text-sm text-[var(--mano-muted)]">
               نتیجه‌ای برای «{query}» پیدا نشد. عبارت ساده‌تری مثل «تب»، «شربت»، «سرفه» یا «پوشک» را امتحان کنید.
             </div>
           ) : (
             <div className="space-y-4">
               {results.symptomFlows.length > 0 ? (
                 <div>
-                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                     <Stethoscope className="h-4 w-4" />
                     <span>مسیرهای بررسی علائم</span>
                   </h3>
@@ -116,11 +116,11 @@ export const GlobalSearchModal: React.FC = () => {
                           setSearchOpen(false);
                           navigate({ name: 'symptoms', initialFlowId: item.id });
                         }}
-                        className="flex w-full items-center justify-between rounded-xl border border-[#E5E0D5] p-3 text-right hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                        className="flex w-full items-center justify-between rounded-xl border border-[var(--mano-border)] p-3 text-right hover:bg-[var(--mano-surface-soft)]"
                       >
                         <div>
-                          <div className="text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">{item.titleFa}</div>
-                          <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">{item.shortDescFa}</div>
+                          <div className="text-sm font-bold text-[var(--mano-ink)]">{item.titleFa}</div>
+                          <div className="text-xs text-[var(--mano-muted)]">{item.shortDescFa}</div>
                         </div>
                       </button>
                     ))}
@@ -130,7 +130,7 @@ export const GlobalSearchModal: React.FC = () => {
 
               {results.medications.length > 0 ? (
                 <div>
-                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                     <Pill className="h-4 w-4" />
                     <span>راهنمای داروها</span>
                   </h3>
@@ -143,11 +143,11 @@ export const GlobalSearchModal: React.FC = () => {
                           setSearchOpen(false);
                           navigate({ name: 'medicine-detail', slug: item.slug });
                         }}
-                        className="flex w-full items-center justify-between rounded-xl border border-[#E5E0D5] p-3 text-right hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                        className="flex w-full items-center justify-between rounded-xl border border-[var(--mano-border)] p-3 text-right hover:bg-[var(--mano-surface-soft)]"
                       >
                         <div>
-                          <div className="text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">{item.nameFa}</div>
-                          <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">{item.shortSummaryFa}</div>
+                          <div className="text-sm font-bold text-[var(--mano-ink)]">{item.nameFa}</div>
+                          <div className="text-xs text-[var(--mano-muted)]">{item.shortSummaryFa}</div>
                         </div>
                       </button>
                     ))}
@@ -157,7 +157,7 @@ export const GlobalSearchModal: React.FC = () => {
 
               {results.articles.length > 0 ? (
                 <div>
-                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                     <BookOpen className="h-4 w-4" />
                     <span>مقالات علمی</span>
                   </h3>
@@ -170,11 +170,11 @@ export const GlobalSearchModal: React.FC = () => {
                           setSearchOpen(false);
                           navigate({ name: 'topic-detail', slug: item.slug });
                         }}
-                        className="flex w-full items-center justify-between rounded-xl border border-[#E5E0D5] p-3 text-right hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                        className="flex w-full items-center justify-between rounded-xl border border-[var(--mano-border)] p-3 text-right hover:bg-[var(--mano-surface-soft)]"
                       >
                         <div>
-                          <div className="text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">{item.titleFa}</div>
-                          <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">{item.categoryFa}</div>
+                          <div className="text-sm font-bold text-[var(--mano-ink)]">{item.titleFa}</div>
+                          <div className="text-xs text-[var(--mano-muted)]">{item.categoryFa}</div>
                         </div>
                       </button>
                     ))}
@@ -184,7 +184,7 @@ export const GlobalSearchModal: React.FC = () => {
 
               {results.faqs.length > 0 ? (
                 <div>
-                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                     <HelpCircle className="h-4 w-4" />
                     <span>پرسش‌های متداول ({results.faqs.length})</span>
                   </h3>
@@ -197,9 +197,9 @@ export const GlobalSearchModal: React.FC = () => {
                           setSearchOpen(false);
                           navigate({ name: 'faq' });
                         }}
-                        className="w-full rounded-xl border border-[#E5E0D5] p-3 text-right hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                        className="w-full rounded-xl border border-[var(--mano-border)] p-3 text-right hover:bg-[var(--mano-surface-soft)]"
                       >
-                        <div className="text-sm font-semibold text-[#122B2A] dark:text-[#F6F4EE]">{item.questionFa}</div>
+                        <div className="text-sm font-semibold text-[var(--mano-ink)]">{item.questionFa}</div>
                       </button>
                     ))}
                   </div>
@@ -208,7 +208,7 @@ export const GlobalSearchModal: React.FC = () => {
 
               {results.supplements.length > 0 ? (
                 <div>
-                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                  <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                     <Sparkles className="h-4 w-4" />
                     <span>مکمل‌ها و بهداشت کودک</span>
                   </h3>
@@ -221,9 +221,9 @@ export const GlobalSearchModal: React.FC = () => {
                           setSearchOpen(false);
                           navigate({ name: 'supplements-hygiene', initialTab: item.tab });
                         }}
-                        className="w-full rounded-xl border border-[#E5E0D5] p-3 text-right hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                        className="w-full rounded-xl border border-[var(--mano-border)] p-3 text-right hover:bg-[var(--mano-surface-soft)]"
                       >
-                        <div className="text-sm font-semibold text-[#122B2A] dark:text-[#F6F4EE]">{item.titleFa}</div>
+                        <div className="text-sm font-semibold text-[var(--mano-ink)]">{item.titleFa}</div>
                       </button>
                     ))}
                   </div>

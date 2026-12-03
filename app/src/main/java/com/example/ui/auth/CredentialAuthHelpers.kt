@@ -16,13 +16,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.Logout
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +37,9 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.NoCredentialException
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.theme.DarkSage
 import com.example.ui.theme.SageCare
 import com.example.ui.theme.SuccessSurface
@@ -188,8 +188,8 @@ fun CloudSyncAuthCard(
           style = MaterialTheme.typography.labelMedium,
           color = sageAccent,
         )
-        OutlinedButton(
-          enabled = !isBusy,
+        ManoButton(
+          text = "خروج از حساب گوگل",
           onClick = {
             isBusy = true
             scope.launch {
@@ -203,15 +203,15 @@ fun CloudSyncAuthCard(
               onSignedOut()
             }
           },
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("cloud_sign_out_btn"),
-        ) {
-          Icon(Icons.Rounded.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-          Spacer(Modifier.width(6.dp))
-          Text("خروج از حساب گوگل")
-        }
-      } else {
-        Button(
+          variant = ManoButtonVariant.Outlined,
           enabled = !isBusy,
+          fullWidth = true,
+          leadingIcon = Icons.Rounded.Logout,
+          testTag = "cloud_sign_out_btn",
+        )
+      } else {
+        ManoButton(
+          text = if (isBusy) "در حال اتصال به گوگل..." else "ورود با حساب گوگل (Google Sign-In)",
           onClick = {
             isBusy = true
             scope.launch {
@@ -231,12 +231,13 @@ fun CloudSyncAuthCard(
               )
             }
           },
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("cloud_google_signin_btn"),
-        ) {
-          Icon(Icons.Rounded.AccountCircle, contentDescription = null, modifier = Modifier.size(18.dp))
-          Spacer(Modifier.width(6.dp))
-          Text(if (isBusy) "در حال اتصال به گوگل..." else "ورود با حساب گوگل (Google Sign-In)")
-        }
+          variant = ManoButtonVariant.Primary,
+          enabled = !isBusy,
+          loading = isBusy,
+          fullWidth = true,
+          leadingIcon = Icons.Rounded.AccountCircle,
+          testTag = "cloud_google_signin_btn",
+        )
       }
     }
   }

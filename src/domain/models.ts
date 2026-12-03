@@ -429,3 +429,32 @@ export interface GrowthMeasurementEntry {
   bandLabelFa: string;
   recordedAtLabelFa: string;
 }
+
+export interface SavedLabReviewRecord {
+  id: string;
+  panelId: string;
+  panelTitleFa: string;
+  urgency: string;
+  headlineFa: string;
+  childAliasFa: string;
+  labDateFa: string;
+  summaryTextFa: string;
+  activeRedFlagsFa: string[];
+  createdAtMs: number;
+  createdAtLabelFa: string;
+}
+
+export interface SavedCareFollowUpRecord {
+  id: string;
+  careCardTitleFa: string;
+  symptomTrend: string;
+  adherence: string;
+  actionLevel: string;
+  headlineFa: string;
+  adverseFlagsFa: string[];
+  parentNoteFa: string;
+  handoffSummaryFa: string;
+  sentToPharmacistQueue: boolean;
+  createdAtMs: number;
+  createdAtLabelFa: string;
+}

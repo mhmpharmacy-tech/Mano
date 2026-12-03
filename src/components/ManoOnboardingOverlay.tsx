@@ -55,18 +55,18 @@ export const ManoOnboardingOverlay: React.FC = () => {
       initialFocusRef={titleRef}
       fallbackFocusId="mano-main-content"
       onClose={completeOnboarding}
-      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/72 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-[22px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-2xl outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/72 p-4 backdrop-blur-sm"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-2xl outline-none sm:p-6"
     >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white pb-2 dark:bg-[#122226]">
-          <span aria-live="polite" className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-[var(--mano-surface)] pb-2">
+          <span aria-live="polite" className="text-xs font-semibold text-[var(--mano-muted)]">
             آشنایی اختیاری · گام {(step + 1).toLocaleString('fa-IR')} از {SLIDES.length.toLocaleString('fa-IR')}
           </span>
           <button
             type="button"
             onClick={completeOnboarding}
             data-testid="onboarding-skip-btn"
-            className="min-h-[44px] shrink-0 rounded-xl border border-[#E5E0D5] px-3 text-xs font-bold text-[#0F5C58] hover:bg-[#F1F7F5] dark:border-[#264148] dark:text-[#66DFD1] dark:hover:bg-[#192F34]"
+            className="min-h-[44px] shrink-0 rounded-xl border border-[var(--mano-border)] px-3 text-xs font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-surface-soft)]"
           >
             رد کردن
           </button>
@@ -82,15 +82,15 @@ export const ManoOnboardingOverlay: React.FC = () => {
             />
           </div>
 
-          <h2 ref={titleRef} tabIndex={-1} className="font-display-fa mt-4 text-xl font-bold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
+          <h2 ref={titleRef} tabIndex={-1} className="font-display-fa mt-4 text-xl font-bold text-[var(--mano-ink)] outline-none">
             {slide.titleFa}
           </h2>
-          <p id="mano-onboarding-description" className="mt-2 text-sm leading-6 text-[#476260] dark:text-[#A4BEB9]">{slide.subtitleFa}</p>
+          <p id="mano-onboarding-description" className="mt-2 text-sm leading-6 text-[var(--mano-muted)]">{slide.subtitleFa}</p>
 
-          <ul className="mt-4 w-full space-y-2 rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-4 text-right text-sm text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]">
+          <ul className="mt-4 w-full space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-4 text-right text-sm text-[var(--mano-ink)]">
             {slide.bulletsFa.map((b, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <Info aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[#0F5C58] dark:text-[#66DFD1]" />
+                <Info aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
                 <span>{b}</span>
               </li>
             ))}
@@ -104,8 +104,8 @@ export const ManoOnboardingOverlay: React.FC = () => {
                 key={i}
                 className={`h-2 rounded-full transition-all ${
                   i === step
-                    ? 'w-6 bg-[#0F5C58] dark:bg-[#66DFD1]'
-                    : 'w-2 bg-[#E5E0D5] dark:bg-[#264148]'
+                    ? 'w-6 bg-[var(--mano-primary)]'
+                    : 'w-2 bg-[var(--mano-border)]'
                 }`}
               />
             ))}
@@ -116,7 +116,7 @@ export const ManoOnboardingOverlay: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
-                className="min-h-[44px] rounded-xl border border-[#E5E0D5] px-4 text-sm font-semibold text-[#122B2A] hover:bg-[#F1F7F5] dark:border-[#264148] dark:text-[#F6F4EE] dark:hover:bg-[#192F34]"
+                className="min-h-[44px] rounded-xl border border-[var(--mano-border)] px-4 text-sm font-semibold text-[var(--mano-ink)] hover:bg-[var(--mano-surface-soft)]"
               >
                 قبلی
               </button>
@@ -127,7 +127,7 @@ export const ManoOnboardingOverlay: React.FC = () => {
                 type="button"
                 onClick={completeOnboarding}
                 data-testid="onboarding-finish-btn"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F5C58] px-5 text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
               >
                 <Check className="h-4 w-4" />
                 <span>ورود به برنامه</span>
@@ -137,7 +137,7 @@ export const ManoOnboardingOverlay: React.FC = () => {
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
                 data-testid="onboarding-next-btn"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F5C58] px-5 text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
               >
                 <span>ادامه</span>
                 <ArrowLeft className="h-4 w-4" />

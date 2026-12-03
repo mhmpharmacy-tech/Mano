@@ -49,7 +49,17 @@ jobs:
           cat >app/src/debug/google-services.json <<'JSON'
           {"project_info":{"project_number":"100000000001","project_id":"demo-mano-local","storage_bucket":"demo-mano-local.invalid"},"client":[{"client_info":{"mobilesdk_app_id":"1:100000000001:android:0000000000000000000000","android_client_info":{"package_name":"com.aistudio.manokids.rnkvpx"}},"api_key":[{"current_key":"synthetic-review-only"}]}],"configuration_version":"1"}
           JSON
-          gradle :app:assembleDebug :app:testDebugUnitTest --no-daemon --no-build-cache --no-configuration-cache --stacktrace
+          gradle_log="$(mktemp)"
+          trap 'rm -f "$gradle_log"' EXIT
+          for attempt in 1 2 3; do
+            if gradle :app:assembleDebug :app:testDebugUnitTest --no-daemon --no-build-cache --no-configuration-cache --stacktrace 2>&1 | tee "$gradle_log"; then
+              break
+            fi
+            if [ "$attempt" = 3 ] || ! grep -Fq 'Received status code 429' "$gradle_log"; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
           apk=$(find app/build/outputs/apk/debug -name '*.apk' -type f -print -quit)
           test -n "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"

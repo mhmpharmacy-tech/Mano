@@ -40,12 +40,10 @@ import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -80,6 +78,9 @@ import com.example.ui.components.PharmacyClinicSummaryCard
 import com.example.ui.components.SupplementsHygieneRecommendedCard
 import com.example.ui.components.CatalogCategoryIcon
 import com.example.ui.components.CatalogIconSpec
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoColorFamily
@@ -456,10 +457,10 @@ fun ManoCareHomeScreen(
       item {
         Surface(
           onClick = onCheckSymptoms,
-          shape = RoundedCornerShape(20.dp),
+          shape = ManoComponentDefaults.CardShape,
           color = colors.card,
           border = BorderStroke(1.dp, colors.coral.border),
-          shadowElevation = 1.dp,
+          shadowElevation = 0.dp,
           modifier =
             Modifier
               .fillMaxWidth()
@@ -517,24 +518,14 @@ fun ManoCareHomeScreen(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
               )
             }
-            Button(
+            ManoButton(
+              text = "راهنمای علائم خطر و تماس ۱۱۵",
               onClick = { showEmergencyDialog = true },
-              colors =
-                ButtonDefaults.buttonColors(
-                  containerColor = colors.coral.container,
-                  contentColor = colors.ink,
-                ),
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("emergency_crisis_btn"),
-            ) {
-              Icon(
-                imageVector = Icons.Rounded.HealthAndSafety,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-              )
-              Spacer(Modifier.width(6.dp))
-              Text("راهنمای علائم خطر و تماس ۱۱۵", fontWeight = FontWeight.Bold)
-            }
+              variant = ManoButtonVariant.Outlined,
+              fullWidth = true,
+              leadingIcon = Icons.Rounded.HealthAndSafety,
+              testTag = "emergency_crisis_btn",
+            )
           }
         }
       }
@@ -583,13 +574,13 @@ private fun BespokeIllustratedHeroBanner(
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val heroShape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 48.dp, bottomEnd = 24.dp)
+  val heroShape = ManoComponentDefaults.CardShape
 
   Surface(
     shape = heroShape,
     color = colors.heroDeepStart,
     border = BorderStroke(1.dp, colors.heroGlow.copy(alpha = if (isDark) 0.30f else 0.36f)),
-    shadowElevation = 4.dp,
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth().testTag("home_hero_card"),
   ) {
     Box(modifier = Modifier.fillMaxWidth().clip(heroShape)) {
@@ -810,31 +801,34 @@ private fun HeroPrimaryActionButton(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  Button(
+  Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(14.dp),
-    colors =
-      ButtonDefaults.buttonColors(
-        containerColor = colors.heroOnDark,
-        contentColor = colors.heroDeepStart,
-      ),
-    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 13.dp),
+    shape = ManoComponentDefaults.ButtonShape,
+    color = colors.heroOnDark,
+    contentColor = colors.heroDeepStart,
     modifier =
       modifier
+        .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
         .minimumInteractiveComponentSize()
         .testTag("home_menu_fever"),
   ) {
-    Icon(
-      imageVector = Icons.Rounded.HealthAndSafety,
-      contentDescription = null,
-      modifier = Modifier.size(20.dp),
-    )
-    Spacer(Modifier.width(8.dp))
-    Text(
-      text = "بررسی علائم کودک",
-      style = MaterialTheme.typography.titleSmall,
-      fontWeight = FontWeight.Bold,
-    )
+    Row(
+      modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.Center,
+    ) {
+      Icon(
+        imageVector = Icons.Rounded.HealthAndSafety,
+        contentDescription = null,
+        modifier = Modifier.size(20.dp),
+      )
+      Spacer(Modifier.width(8.dp))
+      Text(
+        text = "بررسی علائم کودک",
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+      )
+    }
   }
 }
 
@@ -844,32 +838,35 @@ private fun HeroSecondaryGlassButton(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  OutlinedButton(
+  Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.25.dp, colors.heroGlassBorder),
-    colors =
-      ButtonDefaults.outlinedButtonColors(
-        containerColor = colors.heroGlass,
-        contentColor = colors.heroOnDark,
-      ),
-    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 13.dp),
+    shape = ManoComponentDefaults.ButtonShape,
+    color = colors.heroGlass,
+    contentColor = colors.heroOnDark,
+    border = BorderStroke(1.dp, colors.heroGlassBorder),
     modifier =
       modifier
+        .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
         .minimumInteractiveComponentSize()
         .testTag("home_fever_dose_quick_card"),
   ) {
-    Icon(
-      imageVector = Icons.Rounded.Calculate,
-      contentDescription = null,
-      modifier = Modifier.size(20.dp),
-    )
-    Spacer(Modifier.width(8.dp))
-    Text(
-      text = "نمایش حجم تب‌بر",
-      style = MaterialTheme.typography.titleSmall,
-      fontWeight = FontWeight.Bold,
-    )
+    Row(
+      modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.Center,
+    ) {
+      Icon(
+        imageVector = Icons.Rounded.Calculate,
+        contentDescription = null,
+        modifier = Modifier.size(20.dp),
+      )
+      Spacer(Modifier.width(8.dp))
+      Text(
+        text = "نمایش حجم تب‌بر",
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+      )
+    }
   }
 }
 
@@ -1137,42 +1134,24 @@ private fun FeverTimelineOverviewCard(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
-        Button(
+        ManoButton(
+          text = "ثبت دما",
           onClick = onOpenTimeline,
-          shape = RoundedCornerShape(13.dp),
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = MaterialTheme.colorScheme.primary,
-              contentColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_timeline_add_temp_btn"),
-        ) {
-          Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(17.dp))
-          Spacer(Modifier.width(4.dp))
-          Text("ثبت دما", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-        }
-        OutlinedButton(
+          variant = ManoButtonVariant.Primary,
+          leadingIcon = Icons.Rounded.Add,
+          contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+          modifier = Modifier.weight(1f),
+          testTag = "home_timeline_add_temp_btn",
+        )
+        ManoButton(
+          text = "ثبت نوبت دارو",
           onClick = onOpenTimeline,
-          shape = RoundedCornerShape(13.dp),
-          border = BorderStroke(1.dp, colors.sky.border),
-          colors =
-            ButtonDefaults.outlinedButtonColors(
-              containerColor = colors.sky.container,
-              contentColor = colors.sky.accentInk,
-            ),
-          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("home_timeline_add_dose_btn"),
-        ) {
-          Icon(
-            Icons.Rounded.Medication,
-            contentDescription = null,
-            tint = colors.sky.accent,
-            modifier = Modifier.size(17.dp),
-          )
-          Spacer(Modifier.width(4.dp))
-          Text("ثبت نوبت دارو", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-        }
+          variant = ManoButtonVariant.Outlined,
+          leadingIcon = Icons.Rounded.Medication,
+          contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+          modifier = Modifier.weight(1f),
+          testTag = "home_timeline_add_dose_btn",
+        )
       }
 
       val cooldowns = FeverDoseTimelineEngine.evaluateCooldownStatuses(snapshot)

@@ -11,6 +11,7 @@
     "preflight:host": "node scripts/preflight-host.mjs",
     "preflight:liara": "node scripts/preflight-host.mjs --target=liara",
     "verify:liara": "node scripts/liara-verify.mjs",
+    "validate:assets": "node scripts/validate-asset-registry.mjs",
     "prebuild": "node scripts/prepare-mascot.mjs && node scripts/prepare-care-build.mjs prepare",
     "build": "vite build",
     "postbuild": "node scripts/prepare-care-build.mjs finish",

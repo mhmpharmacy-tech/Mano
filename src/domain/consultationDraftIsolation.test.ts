@@ -8,12 +8,12 @@ test('staff draft integration retains account, tenant, case and submission bound
  const native=read('app/src/main/java/com/example/ui/screens/PharmacistStaffPanel.kt');
  assert.ok(web.includes('operationInFlight.current || !isCurrent()'));
  assert.ok(web.includes('item.pharmacyId !== pharmacyId'));
- assert.ok(web.includes("selected !== item.caseId || !attested"));
+ assert.ok(web.includes("selected !== staffCaseDraftKey(item) || !attested"));
  assert.ok(web.includes('session.generation,session.user.uid,session.user.pharmacyId'));
  assert.ok(web.includes('<fieldset disabled={busy}'));
  assert.ok(native.includes('it.pharmacyId == staffAccess.pharmacyId'));
- assert.ok(native.includes('key(currentUser.uid, item.pharmacyId, item.caseId, item.status, item.questionSummaryFa)'));
- assert.ok(native.includes('if (canSubmitReply) { attested = false; onSubmitReview'));
+ assert.ok(native.includes('key(currentUser.uid, item)'));
+ assert.match(native, /if \(canSubmitReply\) \{\s+attested = false\s+onSubmitReview/);
  assert.ok(native.includes('inFlightCaseId != null || isLoadingInbox'));
 });
 

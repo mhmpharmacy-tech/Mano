@@ -4,11 +4,9 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -16,16 +14,12 @@ import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -190,15 +184,11 @@ fun MedicationChecklistStepCard(
             )
           }
         }
-        IconButton(
+        ManoIconButton(
+          icon = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+          contentDescription = if (expanded) "بستن توضیح" else "نمایش توضیح",
           onClick = onToggleExpanded,
-          modifier = Modifier.minimumInteractiveComponentSize(),
-        ) {
-          Icon(
-            imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-            contentDescription = if (expanded) "بستن توضیح" else "نمایش توضیح",
-          )
-        }
+        )
       }
 
       if (expanded) {
@@ -211,15 +201,21 @@ fun MedicationChecklistStepCard(
       }
 
       when (item.actionTargetKey) {
-        "syringe" -> TextButton(onClick = onOpenSyringeLab, modifier = Modifier.minimumInteractiveComponentSize()) {
-          Text("باز کردن تمرین سرنگ و غلظت")
-        }
-        "overlap" -> TextButton(onClick = onOpenOverlapChecker, modifier = Modifier.minimumInteractiveComponentSize()) {
-          Text("باز کردن بررسی تداخل داروها")
-        }
-        "logbook" -> TextButton(onClick = onOpenDoseLogbook, modifier = Modifier.minimumInteractiveComponentSize()) {
-          Text("ثبت در دفترچه خط زمانی")
-        }
+        "syringe" -> ManoButton(
+          text = "باز کردن تمرین سرنگ و غلظت",
+          onClick = onOpenSyringeLab,
+          variant = ManoButtonVariant.Outlined,
+        )
+        "overlap" -> ManoButton(
+          text = "باز کردن بررسی تداخل داروها",
+          onClick = onOpenOverlapChecker,
+          variant = ManoButtonVariant.Outlined,
+        )
+        "logbook" -> ManoButton(
+          text = "ثبت در دفترچه خط زمانی",
+          onClick = onOpenDoseLogbook,
+          variant = ManoButtonVariant.Outlined,
+        )
       }
     }
   }
@@ -239,36 +235,37 @@ fun MedicationChecklistActionsCard(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      Button(
+      ManoButton(
+        text = "ثبت نوبت در دفترچه",
         onClick = onOpenDoseLogbook,
-        modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-      ) {
-        Text("ثبت نوبت در دفترچه", maxLines = 1)
-      }
-      OutlinedButton(
+        variant = ManoButtonVariant.Primary,
+        modifier = Modifier.weight(1f),
+      )
+      ManoButton(
+        text = "محاسبه سرنگ",
         onClick = onOpenSyringeLab,
-        modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-      ) {
-        Text("محاسبه سرنگ", maxLines = 1)
-      }
+        variant = ManoButtonVariant.Outlined,
+        modifier = Modifier.weight(1f),
+      )
     }
     Row(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      TextButton(onClick = onOpenOverlapChecker, modifier = Modifier.minimumInteractiveComponentSize()) {
-        Text("بررسی تداخل")
-      }
+      ManoButton(
+        text = "بررسی تداخل",
+        onClick = onOpenOverlapChecker,
+        variant = ManoButtonVariant.Outlined,
+      )
       if (checkedIds.isNotEmpty()) {
-        TextButton(
+        ManoButton(
+          text = "پاک‌کردن تیک‌ها",
           onClick = onResetChecklist,
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("med_checklist_reset_btn"),
-        ) {
-          Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-          Spacer(Modifier.width(4.dp))
-          Text("پاک‌کردن تیک‌ها")
-        }
+          variant = ManoButtonVariant.Outlined,
+          leadingIcon = Icons.Rounded.Refresh,
+          testTag = "med_checklist_reset_btn",
+        )
       }
     }
   }

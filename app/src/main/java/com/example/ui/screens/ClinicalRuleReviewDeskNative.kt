@@ -23,6 +23,9 @@ import com.example.domain.util.PHARMACOTHERAPY_UNKNOWN_FA
 import com.example.domain.util.clinicalReviewWorksheet
 import com.example.domain.util.clinicalReviewGapsFa
 import com.example.domain.util.buildClinicalReviewWorksheetText
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoCard
 import com.example.ui.components.SectionCard
 
 @Composable
@@ -31,8 +34,7 @@ fun ClinicalRuleReviewDeskNative() {
   val raw = remember(context) { runCatching { context.assets.open("fever-rule-review.json").bufferedReader().use { it.readText() } }.getOrNull() }
   val desk = remember(raw) { clinicalReviewWorksheet(raw) }
   var selected by remember { mutableStateOf("") }
-  SectionCard(modifier = Modifier.testTag("clinical_rule_review_desk")) {
-    Text("میز بازبینی علمی قواعد", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+  ManoCard(title = "میز بازبینی علمی قواعد", testTag = "clinical_rule_review_desk") {
     if (desk == null) {
       Text("رجیستر معتبر نیست؛ بازبینی متوقف است.", color = MaterialTheme.colorScheme.error)
     } else {
@@ -40,7 +42,13 @@ fun ClinicalRuleReviewDeskNative() {
       Text("فقط آماده‌سازی مستندات؛ هیچ اطلاعات بیمار یا تأیید رسمی ثبت نمی‌شود.", style = MaterialTheme.typography.bodySmall)
       Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         desk.rules.forEach { rule ->
-          OutlinedButton(onClick = { selected = if (selected == rule.id) "" else rule.id }, modifier = Modifier.fillMaxWidth().testTag("clinical_review_${rule.id}")) { Text(rule.titleFa) }
+          ManoButton(
+            text = rule.titleFa,
+            onClick = { selected = if (selected == rule.id) "" else rule.id },
+            variant = if (selected == rule.id) ManoButtonVariant.Secondary else ManoButtonVariant.Outlined,
+            fullWidth = true,
+            testTag = "clinical_review_${rule.id}",
+          )
           if (selected == rule.id) {
             Text("اطلاعات لازم: " + rule.inputsFa.joinToString("، "), style = MaterialTheme.typography.bodySmall)
             Text("منابع پیشنهادی، نیازمند تطبیق نسخه", fontWeight = FontWeight.Bold)

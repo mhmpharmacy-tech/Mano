@@ -89,6 +89,7 @@
   --mano-primary-hover: #0B4643;
   --mano-on-primary: #FFFFFF;
   --mano-primary-soft: #E1F3F0;
+  --mano-primary-soft-hover: #D2ECE7;
   --mano-primary-border: #BCE2DC;
   --mano-banner-bg: #FBF1DC;
   --mano-banner-border: #EAD19E;
@@ -98,24 +99,43 @@
   --mano-hero-end: #1F4A68;
   --mano-hero-glow: #4CC9B8;
   --mano-hero-halo: #F2A679;
+  --mano-hero-muted: #E0F4F2;
+  --mano-family-hero-start: #F8F5ED;
+  --mano-family-hero-mid: #E5F0E7;
+  --mano-family-hero-end: #CFE8E2;
+  --mano-family-hero-ink: #143F3B;
+  --mano-family-hero-muted: #365D56;
   --mano-gold: #945B10;
   --mano-gold-ink: #74450A;
   --mano-gold-soft: #FBF1DC;
+  --mano-gold-soft-hover: #F6E6C6;
   --mano-gold-border: #EAD19E;
   --mano-danger: #B84231;
   --mano-danger-hover: #993527;
+  --mano-danger-solid: #B84231;
+  --mano-danger-solid-hover: #9E3526;
+  --mano-on-danger: #FFFFFF;
+  --mano-danger-ink: #7A1F17;
   --mano-danger-soft: #FCECE7;
+  --mano-danger-soft-hover: #F9DED6;
   --mano-danger-border: #F2C9BE;
   --mano-success: #266B45;
+  --mano-success-ink: #1D5436;
   --mano-success-soft: #E7F3E8;
+  --mano-success-soft-hover: #D8EBDA;
   --mano-success-border: #C4E0C7;
   --mano-info: #165E7D;
   --mano-info-ink: #124C66;
   --mano-info-soft: #E1F1F7;
+  --mano-info-soft-hover: #D1E8F2;
   --mano-info-border: #BCDCE9;
   --mano-plum: #5B458B;
+  --mano-on-plum: #FFFFFF;
   --mano-plum-ink: #483572;
+  --mano-plum-soft: #EFEBF8;
+  --mano-plum-soft-hover: #E4DCF4;
   --mano-plum-border: #D5CBEA;
+  --mano-overlay: #0B1618;
   --mano-radius-badge: 10px;
   --mano-radius-control: 14px;
   --mano-radius-card: 18px;
@@ -140,6 +160,7 @@
   --mano-primary-hover: #4CC9B8;
   --mano-on-primary: #0B1618;
   --mano-primary-soft: #143232;
+  --mano-primary-soft-hover: #193B3E;
   --mano-primary-border: #265553;
   --mano-banner-bg: #332714;
   --mano-banner-border: #5C4624;
@@ -149,24 +170,43 @@
   --mano-hero-end: #15324A;
   --mano-hero-glow: #4CC9B8;
   --mano-hero-halo: #F2A679;
+  --mano-hero-muted: #E0F4F2;
+  --mano-family-hero-start: var(--mano-hero-start);
+  --mano-family-hero-mid: var(--mano-hero-mid);
+  --mano-family-hero-end: var(--mano-hero-end);
+  --mano-family-hero-ink: #FFFFFF;
+  --mano-family-hero-muted: var(--mano-hero-muted);
   --mano-gold: #F0C674;
   --mano-gold-ink: #F8E3B8;
   --mano-gold-soft: #332714;
+  --mano-gold-soft-hover: #49371D;
   --mano-gold-border: #5C4624;
   --mano-danger: #F49586;
   --mano-danger-hover: #E87F6E;
+  --mano-danger-solid: #9E3526;
+  --mano-danger-solid-hover: #832A1D;
+  --mano-on-danger: #FFFFFF;
+  --mano-danger-ink: #FCECE7;
   --mano-danger-soft: #3A201E;
+  --mano-danger-soft-hover: #522A27;
   --mano-danger-border: #6B3934;
   --mano-success: #7ED4A3;
+  --mano-success-ink: #E7F3E8;
   --mano-success-soft: #173224;
+  --mano-success-soft-hover: #224734;
   --mano-success-border: #2B5C41;
   --mano-info: #75C9EE;
   --mano-info-ink: #D8F1FC;
   --mano-info-soft: #142E3D;
+  --mano-info-soft-hover: #1E4155;
   --mano-info-border: #28536B;
   --mano-plum: #C4B3F0;
+  --mano-on-plum: #1D1631;
   --mano-plum-ink: #ECE6FA;
+  --mano-plum-soft: #27213B;
+  --mano-plum-soft-hover: #312A3B;
   --mano-plum-border: #4B3F6E;
+  --mano-overlay: #0B1618;
 }
 
 @layer base {
@@ -251,15 +291,15 @@
 
 /* Official Pediatric Treatment Plan Paper Theme (Aligned with RxIvoryPaper / RxDarkSurface) */
 .rx-paper {
-  background-color: #FBF9F4;
-  color: #122B2A;
-  border-color: #E5E0D5;
+  background-color: var(--mano-bg);
+  color: var(--mano-ink);
+  border-color: var(--mano-border);
 }
 
 .dark .rx-paper {
-  background-color: #122226;
-  color: #F6F4EE;
-  border-color: #264148;
+  background-color: var(--mano-surface);
+  color: var(--mano-ink);
+  border-color: var(--mano-border);
 }
 
 .rx-gold-rule {

@@ -19,7 +19,12 @@ export class IndependentStageClient {
   private session: string | null = null;
   private generation = 0;
   private pending = new Set<AbortController>();
-  constructor(private readonly enabled: boolean, private readonly transport: StageTransport) {}
+  private readonly enabled: boolean;
+  private readonly transport: StageTransport;
+  constructor(enabled: boolean, transport: StageTransport) {
+    this.enabled = enabled;
+    this.transport = transport;
+  }
   clearSession() {
     this.generation++;
     this.session = null;

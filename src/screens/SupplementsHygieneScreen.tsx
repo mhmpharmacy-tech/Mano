@@ -109,15 +109,15 @@ export const SupplementsHygieneScreen: React.FC<{
 
   return (
     <div className="mano-flow-page space-y-7" data-testid="supplements-hygiene-screen">
-      <div className="relative overflow-hidden rounded-[24px_24px_48px_24px] bg-gradient-to-l from-[#E7F3E8]/75 via-transparent to-transparent p-5 dark:from-[#173224]/65">
+      <div className="relative overflow-hidden rounded-[24px_24px_48px_24px] bg-gradient-to-l from-[var(--mano-success-soft)]/75 via-transparent to-transparent p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-11 w-1 shrink-0 rounded-full bg-[#266B45] dark:bg-[#7ED4A3]" />
+            <span aria-hidden="true" className="h-11 w-1 shrink-0 rounded-full bg-[var(--mano-success)]" />
             <div>
-              <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
                 راهنمای آموزشی مکمل و بهداشت کودک
               </h1>
-              <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+              <p className="mt-1 text-xs text-[var(--mano-muted)]">
                 مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک
               </p>
             </div>
@@ -125,7 +125,7 @@ export const SupplementsHygieneScreen: React.FC<{
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>خانه</span>
@@ -136,10 +136,10 @@ export const SupplementsHygieneScreen: React.FC<{
       {/* Step 1: Tabs + Age Filter + Search */}
       <section className="mano-flow-section space-y-3.5 px-3 py-4 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-full bg-[#E1F3F0] px-2.5 py-1 text-[11px] font-extrabold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+          <span className="inline-flex items-center rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
             گام ۱ از ۳ · انتخاب بخش، سن کودک و جست‌وجو
           </span>
-          <span className="text-[11px] font-bold text-[#476260] dark:text-[#A4BEB9]">
+          <span className="text-[11px] font-bold text-[var(--mano-muted)]">
             {toPersianDigits(filteredGuides.length)} راهنمای منطبق
           </span>
         </div>
@@ -152,8 +152,8 @@ export const SupplementsHygieneScreen: React.FC<{
             onClick={() => setActiveTab('supplements')}
             className={`min-h-[48px] rounded-[14px] border text-xs font-extrabold transition-colors ${
               activeTab === 'supplements'
-                ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
-                : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
             }`}
           >
             مکمل‌های پایه کودک
@@ -165,8 +165,8 @@ export const SupplementsHygieneScreen: React.FC<{
             onClick={() => setActiveTab('hygiene')}
             className={`min-h-[48px] rounded-[14px] border text-xs font-extrabold transition-colors ${
               activeTab === 'hygiene'
-                ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
-                : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
             }`}
           >
             بهداشت، دهان، حمام و پوشک
@@ -189,8 +189,8 @@ export const SupplementsHygieneScreen: React.FC<{
                 onClick={() => setAgeFilter(f.id)}
                 className={`min-h-[40px] rounded-[14px] border px-3 text-xs font-bold ${
                   ageFilter === f.id
-                    ? 'border-[#266B45] bg-[#E7F3E8] text-[#266B45] dark:border-[#7ED4A3] dark:bg-[#173224] dark:text-[#7ED4A3]'
-                    : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                    ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                 }`}
               >
                 {f.label}
@@ -199,13 +199,13 @@ export const SupplementsHygieneScreen: React.FC<{
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 text-[#476260]" />
+            <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: سیدرال، پدی‌لاکت، فیروز، ایروکس، هیدرودرم..."
-              className="min-h-[44px] w-full rounded-[14px] border border-[#E5E0D5] bg-[#F1F7F5] pr-9 pl-3 text-xs dark:border-[#264148] dark:bg-[#192F34]"
+              className="min-h-[44px] w-full rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] pr-9 pl-3 text-xs"
             />
           </div>
         </div>
@@ -213,9 +213,9 @@ export const SupplementsHygieneScreen: React.FC<{
         {recommendedChildBracket ? (
           <div
             data-testid="supplements-child-age-banner"
-            className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#BCDCE9] bg-[#E1F1F7]/65 px-3 py-2 text-xs dark:border-[#28536B] dark:bg-[#142E3D]"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/65 px-3 py-2 text-xs"
           >
-            <div className="min-w-0 font-semibold text-[#124C66] dark:text-[#D8F1FC]">
+            <div className="min-w-0 font-semibold text-[var(--mano-info-ink)]">
               <span>پرونده فعال: </span>
               <strong className="font-extrabold">{childDisplayName}</strong>
               <span> · {childAgeLabelFa}</span>
@@ -229,8 +229,8 @@ export const SupplementsHygieneScreen: React.FC<{
               }
               className={`min-h-[38px] rounded-full border px-3 py-1 text-[11px] font-extrabold transition-colors ${
                 ageFilter === recommendedChildBracket
-                  ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
-                  : 'border-[#0F5C58]/35 bg-white text-[#0F5C58] hover:bg-[#E1F3F0] dark:border-[#66DFD1]/35 dark:bg-[#192F34] dark:text-[#66DFD1]'
+                  ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                  : 'border-[var(--mano-primary)]/35 bg-[var(--mano-surface)] text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]'
               }`}
             >
               {ageFilter === recommendedChildBracket
@@ -245,18 +245,18 @@ export const SupplementsHygieneScreen: React.FC<{
       <section className="space-y-3" aria-labelledby="supplements-step2-heading">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div>
-            <span className="inline-flex items-center rounded-full bg-[#FBF1DC] px-2.5 py-0.5 text-[11px] font-extrabold text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]">
+            <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)]">
               گام ۲ از ۳ · راهنمای ۴بخشی و فرم‌های داروخانه ایران
             </span>
-            <h2 id="supplements-step2-heading" className="font-display-fa mt-1 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            <h2 id="supplements-step2-heading" className="font-display-fa mt-1 text-sm font-extrabold text-[var(--mano-ink)]">
               روی هر مورد بزنید تا کاربرد، دوز، سقف ایمنی، تداخل و برندهای ایرانی باز شود
             </h2>
           </div>
         </div>
 
         {filteredGuides.length === 0 ? (
-          <div className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 text-center dark:border-[#264148] dark:bg-[#122226]">
-            <p className="text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+          <div className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 text-center">
+            <p className="text-sm font-bold text-[var(--mano-ink)]">
               موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
             </p>
             <button
@@ -265,7 +265,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 setAgeFilter('ALL');
                 setQuery('');
               }}
-              className="min-h-[44px] rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="min-h-[44px] rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)]"
             >
               پاک کردن فیلترها
             </button>
@@ -281,7 +281,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   onClick={() => setSelectedGuide(guide)}
                   data-testid={`supplement-guide-${guide.id}`}
                   aria-haspopup="dialog"
-                  className="group flex min-w-0 items-start justify-between gap-2.5 rounded-[18px] border-b border-[#E5E0D5]/80 px-2 py-4 text-right transition-colors hover:bg-[#E1F3F0]/50 dark:border-[#264148] dark:hover:bg-[#192F34]"
+                  className="group flex min-w-0 items-start justify-between gap-2.5 rounded-[18px] border-b border-[var(--mano-border)]/80 px-2 py-4 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/50 dark:hover:bg-[var(--mano-surface-soft)]"
                 >
                   {guide.photoPath ? (
                     <img
@@ -291,25 +291,25 @@ export const SupplementsHygieneScreen: React.FC<{
                     />
                   ) : null}
                   <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="text-[11px] font-bold text-[#266B45] dark:text-[#7ED4A3]">
+                    <div className="text-[11px] font-bold text-[var(--mano-success)]">
                       {guide.ageGroupFa} · {guide.sourceLabelFa}
                     </div>
-                    <h3 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{guide.titleFa}</h3>
-                    <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{guide.summaryFa}</p>
+                    <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
+                    <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                       {catalogCount > 0 ? (
-                        <span className="inline-block rounded-[8px] bg-[#E1F3F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                        <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
                           {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
                         </span>
                       ) : null}
                       {guide.shortHighlightFa ? (
-                        <span className="inline-block rounded-[8px] bg-[#FBF9F4] px-2 py-0.5 text-[11px] font-semibold text-[#476260] dark:bg-[#192F34]/80 dark:text-[#A4BEB9]">
+                        <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
                           {guide.shortHighlightFa}
                         </span>
                       ) : null}
                     </div>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F1F7F5] px-2.5 py-1 text-[11px] font-bold text-[#0F5C58] transition-colors group-hover:bg-[#E1F3F0] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
                     <span>جزئیات</span>
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </span>
@@ -323,7 +323,7 @@ export const SupplementsHygieneScreen: React.FC<{
       {/* Step 3: Interactive Iranian Brand Side-by-Side Comparator + Daily Routine */}
       <div className="space-y-3">
         <div className="px-1">
-          <span className="inline-flex items-center rounded-full bg-[#E7F3E8] px-2.5 py-0.5 text-[11px] font-extrabold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+          <span className="inline-flex items-center rounded-full bg-[var(--mano-success-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--mano-success)]">
             گام ۳ از ۳ · مقایسه کنارهم برندها و برنامه روزانه
           </span>
         </div>
@@ -345,14 +345,14 @@ export const SupplementsHygieneScreen: React.FC<{
       {/* Daily Routine Progress Card */}
       <section className="mano-flow-section flex flex-wrap items-center justify-between gap-4 px-3 py-4 sm:px-5">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#E7F3E8] text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[var(--mano-success-soft)] text-[var(--mano-success)]">
             <ListChecks className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               چک‌لیست روزانه مکمل و بهداشت کودک
             </h2>
-            <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+            <p className="text-xs text-[var(--mano-muted)]">
               انجام‌شده: {toPersianDigits(completedCount)} از {toPersianDigits(DAILY_HYGIENE_CHECKLIST.length)} مورد روزانه
             </p>
           </div>
@@ -364,14 +364,14 @@ export const SupplementsHygieneScreen: React.FC<{
             onClick={() => setChecklistModalOpen(true)}
             data-testid="supplements-open-checklist-btn"
             aria-haspopup="dialog"
-            className="min-h-[48px] rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+            className="min-h-[48px] rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
           >
             تیک زدن برنامه امروز
           </button>
           <button
             type="button"
             onClick={() => navigate({ name: 'ask-pharmacist', initialTopic: activeTab === 'supplements' ? 'supplement' : 'skin' })}
-            className="min-h-[48px] rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-4 text-xs font-bold text-[#122B2A] hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+            className="min-h-[48px] rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-4 text-xs font-bold text-[var(--mano-ink)] hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
           >
             پرسش از داروساز
           </button>
@@ -391,15 +391,15 @@ export const SupplementsHygieneScreen: React.FC<{
           fallbackFocusId="mano-main-content"
           onClose={() => setSelectedGuide(null)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl space-y-3.5 overflow-y-auto overscroll-contain rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-xl outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/70 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl space-y-3.5 overflow-y-auto overscroll-contain rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xl outline-none sm:p-6"
         >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1 break-words">
-                <span className="text-xs font-bold text-[#266B45] dark:text-[#7ED4A3]">
+                <span className="text-xs font-bold text-[var(--mano-success)]">
                   {selectedGuide.categoryFa} · {selectedGuide.ageGroupFa}
                 </span>
-                <h2 ref={guideTitleRef} tabIndex={-1} className="font-display-fa mt-1 text-lg font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
+                <h2 ref={guideTitleRef} tabIndex={-1} className="font-display-fa mt-1 text-lg font-extrabold text-[var(--mano-ink)] outline-none">
                   {selectedGuide.titleFa}
                 </h2>
               </div>
@@ -407,7 +407,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 type="button"
                 onClick={() => setSelectedGuide(null)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -422,12 +422,12 @@ export const SupplementsHygieneScreen: React.FC<{
             ) : null}
 
             {selectedGuide.indicationFa ? (
-              <div className="rounded-[14px] border border-[#E5E0D5] bg-[#F1F7F5] p-3.5 dark:border-[#264148] dark:bg-[#192F34]">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+              <div className="rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-primary)]">
                   <Info className="h-4 w-4 shrink-0" />
                   <span>{selectedGuide.indicationTitleFa ?? 'کاربرد مکمل'}</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+                <p className="mt-1.5 text-xs leading-6 text-[var(--mano-ink)]">
                   {selectedGuide.indicationFa}
                 </p>
               </div>
@@ -442,43 +442,43 @@ export const SupplementsHygieneScreen: React.FC<{
             ) : null}
 
             {selectedGuide.recommendedDosageFa ? (
-              <div className="rounded-[14px] border border-[#BCDCE9] bg-[#E1F1F7]/75 p-3.5 dark:border-[#28536B] dark:bg-[#142E3D]">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
+              <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/75 p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-info)]">
                   <Clock className="h-4 w-4 shrink-0" />
                   <span>دوز مرجع پیشنهادی</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#D8F1FC]">
+                <p className="mt-1.5 text-xs leading-6 text-[var(--mano-ink)] dark:text-[var(--mano-info-ink)]">
                   {selectedGuide.recommendedDosageFa}
                 </p>
               </div>
             ) : null}
 
             {selectedGuide.maxDoseFa ? (
-              <div className="rounded-[14px] border border-[#EAD19E] bg-[#FBF1DC] p-3.5 dark:border-[#5C4624] dark:bg-[#332714]">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#74450A] dark:text-[#F0C674]">
+              <div className="rounded-[14px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-gold-ink)]">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>{selectedGuide.maxDoseTitleFa ?? 'دوز ماکسیمم مجاز روزانه'}</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-6 text-[#74450A] dark:text-[#F8E3B8]">
+                <p className="mt-1.5 text-xs leading-6 text-[var(--mano-gold-ink)]">
                   {selectedGuide.maxDoseFa}
                 </p>
               </div>
             ) : null}
 
             {selectedGuide.commonInteractionsFa ? (
-              <div className="rounded-[14px] border border-[#F2C9BE] bg-[#FCECE7] p-3.5 dark:border-[#6B3934] dark:bg-[#3A201E]">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#B84231] dark:text-[#F49586]">
+              <div className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3.5">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-danger)]">
                   <ShieldAlert className="h-4 w-4 shrink-0" />
                   <span>{selectedGuide.commonInteractionsTitleFa ?? 'تداخل رایج دارویی و غذایی'}</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-6 text-[#8E2B1E] dark:text-[#FCECE7]">
+                <p className="mt-1.5 text-xs leading-6 text-[var(--mano-danger-ink)]">
                   {selectedGuide.commonInteractionsFa}
                 </p>
               </div>
             ) : null}
 
-            <div className="rounded-[14px] bg-[#F1F7F5] p-4 dark:bg-[#192F34]">
-              <h3 className="text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+            <div className="rounded-[14px] bg-[var(--mano-surface-soft)] p-4">
+              <h3 className="text-xs font-extrabold text-[var(--mano-primary)]">
                 {selectedGuide.howToUseTitleFa}
               </h3>
               <ul className="mt-2 list-disc space-y-1.5 pr-5 text-xs leading-6">
@@ -494,8 +494,8 @@ export const SupplementsHygieneScreen: React.FC<{
               bullets={[...selectedGuide.safetyChecksFa, ...selectedGuide.avoidOrCautionFa]}
             />
 
-            <div className="flex items-start gap-2 rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] p-3.5 text-xs leading-6 dark:border-[#264148] dark:bg-[#192F34]">
-              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#945B10] dark:text-[#F0C674]" />
+            <div className="flex items-start gap-2 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs leading-6 dark:bg-[var(--mano-surface-soft)]">
+              <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-gold)]" />
               <div>
                 <strong className="font-bold">یادداشت آموزشی: </strong>
                 {selectedGuide.pharmacistNoteFa}
@@ -513,7 +513,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   initialTopic: selectedGuide.tab === 'supplements' ? 'supplement' : 'skin',
                 });
               }}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
               <Stethoscope className="h-4 w-4" />
               <span>نوشتن پرسش درباره این موضوع</span>
@@ -530,18 +530,18 @@ export const SupplementsHygieneScreen: React.FC<{
           fallbackFocusId="mano-main-content"
           onClose={() => setChecklistModalOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-xl outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/70 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xl outline-none sm:p-6"
         >
             <div className="flex items-center justify-between gap-2">
-              <h3 ref={checklistTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-extrabold text-[#122B2A] outline-none dark:text-[#F6F4EE]">
+              <h3 ref={checklistTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-extrabold text-[var(--mano-ink)] outline-none">
                 روتین روزانه مکمل و بهداشت
               </h3>
               <button
                 type="button"
                 onClick={() => setChecklistModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[#476260]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[var(--mano-muted)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -555,15 +555,15 @@ export const SupplementsHygieneScreen: React.FC<{
                     key={item.id}
                     className={`flex cursor-pointer items-center gap-3 rounded-[14px] border p-3 text-xs font-bold ${
                       checked
-                        ? 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]'
-                        : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]'
+                        ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                        : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-ink)]'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleHygieneItem(item.id)}
-                      className="h-5 w-5 accent-[#0F5C58]"
+                      className="h-5 w-5 accent-[var(--mano-primary)]"
                     />
                     <CheckCircle2 className={`h-4 w-4 ${checked ? 'opacity-100' : 'opacity-30'}`} />
                     <span>{item.labelFa}</span>
@@ -575,7 +575,7 @@ export const SupplementsHygieneScreen: React.FC<{
             <button
               type="button"
               onClick={() => setChecklistModalOpen(false)}
-              className="min-h-[48px] w-full rounded-[14px] bg-[#0F5C58] text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="min-h-[48px] w-full rounded-[14px] bg-[var(--mano-primary)] text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
               تایید و بستن
             </button>

@@ -39,16 +39,10 @@ import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -76,9 +70,14 @@ import com.example.domain.util.PersianNormalizer
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ClinicalBulletList
 import com.example.ui.components.FlowchartDownConnector
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCompactScreenHeader
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoFlowDetailBottomSheet
 import com.example.ui.components.ManoFlowchartIconTile
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.BuildConfig
 import com.example.ui.components.CatalogIntakeReviewCard
 import com.example.ui.components.IranianBrandComparatorCard
@@ -628,24 +627,23 @@ fun SupplementsHygieneScreen(
       // 3. Compact Search + Age Filter Strip
       item {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-          OutlinedTextField(
+          ManoInput(
             value = searchQuery,
             onValueChange = { searchQuery = it },
-            placeholder = { Text("جست‌وجو: پدی‌لاکت، سیدرال، فیروز، ایروکس، هیدرودرم...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
+            label = "جست‌وجو در مکمل و بهداشت",
+            placeholder = "جست‌وجو: پدی‌لاکت، سیدرال، فیروز، ایروکس، هیدرودرم...",
+            leadingIcon = Icons.Rounded.Search,
             trailingIcon = {
               if (searchQuery.isNotEmpty()) {
-                IconButton(
+                ManoIconButton(
+                  icon = Icons.Rounded.Close,
+                  contentDescription = "پاک کردن جست‌وجو",
                   onClick = { searchQuery = "" },
-                  modifier = Modifier.minimumInteractiveComponentSize(),
-                ) {
-                  Icon(Icons.Rounded.Close, contentDescription = "پاک کردن جست‌وجو", modifier = Modifier.size(18.dp))
-                }
+                )
               }
             },
             singleLine = true,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.fillMaxWidth().testTag("supplements_hygiene_search_input"),
+            testTag = "supplements_hygiene_search_input",
           )
 
           Row(
@@ -859,24 +857,24 @@ fun SupplementsHygieneScreen(
           modifier = Modifier.fillMaxWidth(),
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          OutlinedButton(
+          ManoButton(
+            text = "پوست و پوشک",
             onClick = onNavigateSkinCare,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("supplements_open_skin_btn"),
-          ) {
-            Icon(Icons.Rounded.Spa, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(5.dp))
-            Text("پوست و پوشک", maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
-          OutlinedButton(
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Spa,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+            modifier = Modifier.weight(1f),
+            testTag = "supplements_open_skin_btn",
+          )
+          ManoButton(
+            text = "تغذیه کودک",
             onClick = onNavigateNutrition,
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("supplements_open_nutrition_btn"),
-          ) {
-            Icon(Icons.Rounded.Restaurant, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(5.dp))
-            Text("تغذیه کودک", maxLines = 1, overflow = TextOverflow.Ellipsis)
-          }
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Restaurant,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+            modifier = Modifier.weight(1f),
+            testTag = "supplements_open_nutrition_btn",
+          )
         }
       }
     }
@@ -1066,19 +1064,16 @@ fun SupplementsHygieneScreen(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
 
-      Button(
+      ManoButton(
+        text = "سوال از داروساز درباره این مورد",
         onClick = {
           val cat = if (guide.tab == CareGuideTab.SUPPLEMENTS) "supplement" else "skin"
           selectedGuide = null
           onNavigateAskPharmacist(cat)
         },
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-      ) {
-        Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
-        Text("سوال از داروساز درباره این مورد")
-      }
+        leadingIcon = Icons.Rounded.LocalPharmacy,
+        fullWidth = true,
+      )
     }
   }
 
@@ -1114,15 +1109,15 @@ fun SupplementsHygieneScreen(
           )
         }
       }
-      OutlinedButton(
+      ManoButton(
+        text = "پرسش از داروساز درباره برنامه روزانه مکمل",
         onClick = {
           showChecklistSheet = false
           onNavigateAskPharmacist("supplement")
         },
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-      ) {
-        Text("پرسش از داروساز درباره برنامه روزانه مکمل")
-      }
+        variant = ManoButtonVariant.Secondary,
+        fullWidth = true,
+      )
     }
   }
 }
@@ -1138,9 +1133,9 @@ private fun CommonlyUsedSupplementsSection(
 
   Surface(
     color = manoCardSurface(),
-    shape = RoundedCornerShape(20.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, manoBorderColor()),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("popular_supplements_section"),
   ) {
     Column(
@@ -1273,33 +1268,14 @@ private fun CommonlyUsedSupplementsSection(
             )
           }
 
-          FilledTonalButton(
+          ManoButton(
+            text = "اطلاعات بیشتر",
             onClick = { onMoreInfoClick(supplement) },
-            shape = RoundedCornerShape(12.dp),
-            colors =
-              ButtonDefaults.filledTonalButtonColors(
-                containerColor = accent.copy(alpha = 0.14f),
-                contentColor = accent,
-              ),
-            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-            modifier =
-              Modifier
-                .minimumInteractiveComponentSize()
-                .testTag("popular_supplement_more_btn_${supplement.id}"),
-          ) {
-            Icon(
-              imageVector = Icons.Rounded.Info,
-              contentDescription = null,
-              modifier = Modifier.size(15.dp),
-            )
-            Spacer(Modifier.width(4.dp))
-            Text(
-              text = "اطلاعات بیشتر",
-              style = MaterialTheme.typography.labelMedium,
-              fontWeight = FontWeight.Bold,
-              maxLines = 1,
-            )
-          }
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Info,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+            testTag = "popular_supplement_more_btn_${supplement.id}",
+          )
         }
 
         if (index < supplements.lastIndex) {

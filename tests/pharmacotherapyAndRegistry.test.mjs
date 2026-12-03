@@ -1,0 +1,243 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateCentralAssetRegistry } from '../scripts/validate-asset-registry.mjs';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+
+const PRIORITY_30_DRUGS = [
+  'acetaminophen',
+  'ibuprofen',
+  'cetirizine',
+  'ketotifen',
+  'diphenhydramine',
+  'ondansetron',
+  'oseltamivir',
+  'famotidine',
+  'nystatin',
+  'metronidazole',
+  'dicyclomine',
+  'hyoscine-butylbromide',
+  // Wave 2 pediatric priority additions
+  'amoxicillin',
+  'amoxicillin-clavulanate',
+  'azithromycin',
+  'cefixime',
+  'salbutamol-inhaled',
+  'prednisolone-oral',
+  'peg-3350',
+  'clotrimazole-topical',
+  // Wave 3 pediatric priority additions
+  'cephalexin',
+  'budesonide-inhaled',
+  'fluticasone-propionate-inhaled',
+  'montelukast',
+  'desloratadine',
+  'loratadine',
+  'mupirocin-topical',
+  'hydrocortisone-topical',
+  'zinc-sulfate-oral',
+  'ors-low-osmolarity',
+];
+
+const REQUIRED_FIELDS = [
+  'id',
+  'genericName',
+  'genericNameFa',
+  'brandNameContextFa',
+  'pharmacologicClass',
+  'mechanismOfAction',
+  'indication',
+  'pediatricDosing',
+  'weightBasedDosing',
+  'maximumSingleDose',
+  'maximumDailyDose',
+  'frequency',
+  'duration',
+  'minimumAge',
+  'contraindications',
+  'precautions',
+  'renalAdjustment',
+  'hepaticAdjustment',
+  'drugInteractions',
+  'adverseEffects',
+  'monitoring',
+  'administration',
+  'storage',
+  'counseling',
+  'offLabelStatus',
+  'evidenceRevision',
+];
+
+test('pediatric-pharmacotherapy-kb.json covers all 30 priority drugs with all 26 required fields and strict REVIEW_ONLY gating', () => {
+  const raw = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'clinical-rules', 'pediatric-pharmacotherapy-kb.json'), 'utf8'),
+  );
+  assert.equal(raw.schemaVersion, 1);
+  assert.equal(raw.revision, '2026-12-03.pharmacotherapy.draft.3');
+  assert.equal(raw.mode, 'REVIEW_ONLY');
+  assert.equal(raw.publishToFamilyAllowed, false);
+  assert.deepEqual(raw.reviewers, []);
+  assert.equal(raw.frozenEvidenceHash, null);
+  assert.equal(raw.entries.length, 30);
+
+  const ids = raw.entries.map((e) => e.id);
+  assert.deepEqual([...ids].sort(), [...PRIORITY_30_DRUGS].sort());
+
+  for (const entry of raw.entries) {
+    assert.equal(entry.clinicalReviewStatus, 'NEEDS_CLINICAL_REVIEW');
+    for (const field of REQUIRED_FIELDS) {
+      assert.ok(typeof entry[field] === 'string' && entry[field].trim().length > 0, `${entry.id} missing ${field}`);
+    }
+    assert.ok(entry.evidenceSource.url.startsWith('https://'), `${entry.id} invalid source URL`);
+    assert.doesNotMatch(entry.evidenceSource.publisher, /uptodate|lexicomp|harriet\s+lane/i, 'Must not claim paywalled sources');
+  }
+
+  // Critical pediatric medication safety assertions (Waves 1, 2 & 3)
+  const dicyclomine = raw.entries.find((e) => e.id === 'dicyclomine');
+  assert.match(dicyclomine.contraindications, /زیر ۶ ماه/);
+  const ibuprofen = raw.entries.find((e) => e.id === 'ibuprofen');
+  assert.match(ibuprofen.contraindications, /زیر ۶ ماه/);
+  const diphenhydramine = raw.entries.find((e) => e.id === 'diphenhydramine');
+  assert.match(diphenhydramine.minimumAge, /زیر ۶ سال/);
+  const azithromycin = raw.entries.find((e) => e.id === 'azithromycin');
+  assert.match(azithromycin.drugInteractions, /QT/i);
+  const amoxClav = raw.entries.find((e) => e.id === 'amoxicillin-clavulanate');
+  assert.match(amoxClav.weightBasedDosing, /آموکسی‌سیلین/);
+  const montelukast = raw.entries.find((e) => e.id === 'montelukast');
+  assert.match(montelukast.precautions, /Boxed Warning|روان‌پزشکی|خلقی/);
+  const ors = raw.entries.find((e) => e.id === 'ors-low-osmolarity');
+  assert.match(ors.administration, /ساشه.*آب/);
+  const budesonide = raw.entries.find((e) => e.id === 'budesonide-inhaled');
+  assert.match(budesonide.counseling, /شستشوی دهان|دهان/);
+});
+
+test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, privacy, and zero-XSS invariants', () => {
+  const expectedFiles = [
+    'src/domain/pediatricLabReview.ts',
+    'src/screens/LabsScreen.tsx',
+    'src/domain/productDisambiguation.ts',
+    'src/domain/careFollowUp.ts',
+    'src/components/CareFollowUpCard.tsx',
+    'src/domain/printExport.ts',
+    'independent-backend/care/history-records.sql',
+    'app/src/main/java/com/example/domain/util/PediatricLabReview.kt',
+    'app/src/main/java/com/example/ui/screens/LabsScreen.kt',
+    'app/src/main/java/com/example/domain/util/ProductDisambiguation.kt',
+    'app/src/main/java/com/example/domain/util/CareFollowUp.kt',
+    'app/src/main/java/com/example/ui/components/CareFollowUpCard.kt',
+    'app/src/main/java/com/example/notifications/CareReminderScheduler.kt',
+    'public/assets/images/ic_brand_labs.png',
+  ];
+  for (const rel of expectedFiles) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Expected milestone file missing: ${rel}`);
+  }
+
+  const labTs = fs.readFileSync(path.join(ROOT, 'src', 'domain', 'pediatricLabReview.ts'), 'utf8');
+  assert.match(labTs, /REQUIRES_LAB_RANGE/);
+  assert.match(labTs, /URGENT_PHYSICIAN_OR_115/);
+  assert.match(labTs, /PEDIATRIC_LAB_NON_DIAGNOSTIC_DISCLAIMER_FA/);
+
+  const kbTs = fs.readFileSync(path.join(ROOT, 'src', 'domain', 'pharmacotherapyKb.ts'), 'utf8');
+  assert.match(kbTs, /DUPLICATE_AMOXICILLIN/);
+  assert.match(kbTs, /QT_PROLONGATION_PAIR/);
+  assert.match(kbTs, /STEROID_NSAID_GI_RISK/);
+  assert.match(kbTs, /DUAL_INHALED_CORTICOSTEROID/);
+  assert.match(kbTs, /DUPLICATE_NONSEDATING_ANTIHISTAMINE/);
+  assert.match(kbTs, /MONTELUKAST_NEUROPSYCHIATRIC_COUNSELING/);
+  assert.match(kbTs, /computePharmacotherapyEntryFingerprint/);
+  assert.match(kbTs, /isClinicalSignOffCurrent/);
+  assert.match(kbTs, /REGIMEN_CHECK_DISCLAIMER_FA/);
+
+  // Print exporter must be DOM-only (zero innerHTML / document.write XSS vectors)
+  const printTs = fs.readFileSync(path.join(ROOT, 'src', 'domain', 'printExport.ts'), 'utf8');
+  assert.match(printTs, /createElement/);
+  assert.match(printTs, /textContent/);
+  assert.doesNotMatch(printTs, /\.innerHTML\b|\.outerHTML\b|document\.write\s*\(/i);
+
+  // Independent PostgreSQL history migration must enforce RLS + least privilege
+  const sql = fs.readFileSync(path.join(ROOT, 'independent-backend', 'care', 'history-records.sql'), 'utf8');
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS lab_records/i);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS followup_records/i);
+  assert.match(sql, /ENABLE ROW LEVEL SECURITY/i);
+  assert.match(sql, /FORCE ROW LEVEL SECURITY/i);
+  assert.match(sql, /mano_care_app/);
+
+  const recordsMjs = fs.readFileSync(path.join(ROOT, 'independent-backend', 'care', 'records.mjs'), 'utf8');
+  assert.match(recordsMjs, /addLabRecord/);
+  assert.match(recordsMjs, /addFollowupRecord/);
+  const hostMjs = fs.readFileSync(path.join(ROOT, 'independent-backend', 'care', 'host.mjs'), 'utf8');
+  assert.match(hostMjs, /'\/labs'/);
+  assert.match(hostMjs, /'\/followups'/);
+
+  // Android CareReminderScheduler must use WorkManager + lock-screen privacy (no SCHEDULE_EXACT_ALARM)
+  const reminderKt = fs.readFileSync(
+    path.join(ROOT, 'app', 'src', 'main', 'java', 'com', 'example', 'notifications', 'CareReminderScheduler.kt'),
+    'utf8',
+  );
+  assert.match(reminderKt, /VISIBILITY_PRIVATE/);
+  assert.match(reminderKt, /setPublicVersion/);
+  assert.match(reminderKt, /WorkManager/);
+  assert.doesNotMatch(reminderKt, /SCHEDULE_EXACT_ALARM|AlarmManager/);
+});
+
+test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
+  const report = validateCentralAssetRegistry({ rootDir: ROOT });
+  assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
+  assert.equal(report.verifiedCount, 7);
+  assert.equal(report.pendingCount, 3);
+
+  // Verify Bebelac 3 & Supramil 2 remain blocked from erroneous reconstructions
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalog-review', 'central-asset-registry.json'), 'utf8'),
+  );
+  for (const formulaId of ['bebelac-3', 'supramil-2']) {
+    const rec = registry.assets.find((a) => a.productId === formulaId);
+    assert.ok(rec, `Missing formula record ${formulaId}`);
+    assert.equal(rec.displayAllowed, false);
+    assert.notEqual(rec.imageOrigin, 'controlled_reconstruction');
+  }
+});
+
+test('validateCentralAssetRegistry rejects hotlinks, equivalence claims, and formula reconstructions', () => {
+  const tmpDir = fs.mkdtempSync(path.join(ROOT, '.tmp-reg-test-'));
+  try {
+    const badPath = path.join(tmpDir, 'bad-registry.json');
+    fs.writeFileSync(
+      badPath,
+      JSON.stringify({
+        schemaVersion: 1,
+        assets: [
+          {
+            productId: 'bad-formula',
+            category: 'infant_formula',
+            webPath: 'https://retailer.example/pic.jpg',
+            androidAssetPath: null,
+            sha256: 'a'.repeat(64),
+            imageOrigin: 'controlled_reconstruction',
+            confidenceTier: 'controlled_reconstruction',
+            sourceReference: 'bad',
+            representativeMapping: {
+              isRepresentative: true,
+              sharedWithProductIds: ['other'],
+              therapeuticEquivalenceClaim: true,
+              bioequivalenceClaim: true,
+            },
+            displayAllowed: true,
+          },
+        ],
+      }),
+    );
+    const badReport = validateCentralAssetRegistry({ rootDir: ROOT, registryPath: badPath });
+    assert.equal(badReport.ok, false);
+    assert.ok(badReport.errors.some((e) => e.includes('hotlink')));
+    assert.ok(badReport.errors.some((e) => e.includes('therapeuticEquivalenceClaim')));
+    assert.ok(badReport.errors.some((e) => e.includes('infant_formula')));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

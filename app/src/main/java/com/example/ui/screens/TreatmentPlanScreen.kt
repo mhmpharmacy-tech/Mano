@@ -44,14 +44,10 @@ import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.WaterDrop
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -78,6 +74,10 @@ import com.example.domain.model.PediatricTreatmentPlan
 import com.example.domain.model.TreatmentDosageForm
 import com.example.domain.model.TreatmentMedicationItem
 import com.example.domain.model.TreatmentPlanFormatter
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoIconButton
 import com.example.ui.components.TreatmentHeaderEditorSheet
 import com.example.ui.components.TreatmentMedicationEditorSheet
 import com.example.ui.theme.DangerCrimson
@@ -141,9 +141,9 @@ fun TreatmentPlanScreen(
       // Unified Luxury Pediatric Treatment Plan Card Container
       Surface(
           color = cardShellBg,
-          shape = RoundedCornerShape(28.dp),
-          border = BorderStroke(1.6.dp, cardShellBorder),
-          shadowElevation = if (isDark) 4.dp else 8.dp,
+          shape = ManoComponentDefaults.CardShape,
+          border = BorderStroke(1.2.dp, cardShellBorder),
+          shadowElevation = 0.dp,
           modifier = Modifier.fillMaxWidth().testTag("treatment_plan_card"),
         ) {
           Column(modifier = Modifier.fillMaxWidth()) {
@@ -183,17 +183,13 @@ fun TreatmentPlanScreen(
                   )
                 }
 
-                IconButton(
+                ManoIconButton(
+                  icon = Icons.Rounded.Edit,
+                  contentDescription = "ویرایش مشخصات داروخانه و نسخه",
                   onClick = { showHeaderEditor = true },
-                  modifier = Modifier.minimumInteractiveComponentSize().testTag("rx_edit_header_btn"),
-                ) {
-                  Icon(
-                    imageVector = Icons.Rounded.Edit,
-                    contentDescription = "ویرایش مشخصات داروخانه و نسخه",
-                    tint = headerAccent,
-                    modifier = Modifier.size(18.dp),
-                  )
-                }
+                  tint = headerAccent,
+                  testTag = "rx_edit_header_btn",
+                )
               }
 
               // Pharmacist Verification Pill + Prescription Validity
@@ -475,20 +471,14 @@ fun TreatmentPlanScreen(
               }
 
               // Add Medication Button
-              OutlinedButton(
+              ManoButton(
+                text = "افزودن داروی جدید به نسخه",
                 onClick = { showAddMedicationSheet = true },
-                shape = ManoTheme.shapes.innerSurface,
-                border = BorderStroke(1.4.dp, sageAccent.copy(alpha = 0.45f)),
-                colors =
-                  ButtonDefaults.outlinedButtonColors(
-                    contentColor = sageAccent,
-                  ),
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("rx_add_medication_btn"),
-              ) {
-                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("افزودن داروی جدید به نسخه", fontWeight = FontWeight.Bold)
-              }
+                variant = ManoButtonVariant.Outlined,
+                fullWidth = true,
+                leadingIcon = Icons.Rounded.Add,
+                testTag = "rx_add_medication_btn",
+              )
 
               // 4. Unified Storage Instruction Box
               Surface(
@@ -551,65 +541,39 @@ fun TreatmentPlanScreen(
               }
 
               // 6. Parent Action Footer (Smart Reminders + Ask Pharmacist + Share for Caregiver)
-              Button(
+              ManoButton(
+                text =
+                  if (plan.smartRemindersEnabled) "یادآور هوشمند فعال است (برای لغو لمس کنید)"
+                  else "تنظیم یادآور هوشمند برای همه داروها",
                 onClick = { onToggleSmartReminders(!plan.smartRemindersEnabled) },
-                colors =
-                  ButtonDefaults.buttonColors(
-                    containerColor = if (plan.smartRemindersEnabled) ManoIdentityPalette.MutedSageAccent else MaterialTheme.colorScheme.primary,
-                    contentColor = if (plan.smartRemindersEnabled) ManoIdentityPalette.PureWhite else MaterialTheme.colorScheme.onPrimary,
-                  ),
-                shape = ManoTheme.shapes.innerSurface,
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("rx_smart_reminder_btn"),
-              ) {
-                Icon(
-                  imageVector = if (plan.smartRemindersEnabled) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone,
-                  contentDescription = null,
-                  modifier = Modifier.size(19.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                  text =
-                    if (plan.smartRemindersEnabled) "یادآور هوشمند فعال است (برای لغو لمس کنید)"
-                    else "تنظیم یادآور هوشمند برای همه داروها",
-                  style = MaterialTheme.typography.labelLarge,
-                  fontWeight = FontWeight.Bold,
-                )
-              }
+                variant = if (plan.smartRemindersEnabled) ManoButtonVariant.Secondary else ManoButtonVariant.Primary,
+                fullWidth = true,
+                leadingIcon = if (plan.smartRemindersEnabled) Icons.Rounded.NotificationsActive else Icons.Rounded.NotificationsNone,
+                testTag = "rx_smart_reminder_btn",
+              )
 
               Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
               ) {
-                OutlinedButton(
+                ManoButton(
+                  text = "پرسش از داروساز",
                   onClick = onAskPharmacist,
-                  shape = ManoTheme.shapes.chip,
-                  border = BorderStroke(1.4.dp, sageAccent.copy(alpha = 0.42f)),
-                  colors =
-                    ButtonDefaults.outlinedButtonColors(
-                      containerColor = itemCardBg,
-                      contentColor = primaryText,
-                    ),
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("rx_ask_pharmacist_btn"),
-                ) {
-                  Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(17.dp))
-                  Spacer(Modifier.width(6.dp))
-                  Text("پرسش از داروساز", fontWeight = FontWeight.Bold, maxLines = 1)
-                }
-                OutlinedButton(
+                  variant = ManoButtonVariant.Outlined,
+                  leadingIcon = Icons.Rounded.LocalPharmacy,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "rx_ask_pharmacist_btn",
+                )
+                ManoButton(
+                  text = "ارسال برای مراقب",
                   onClick = onShareForCaregiver,
-                  shape = ManoTheme.shapes.chip,
-                  border = BorderStroke(1.4.dp, sageAccent.copy(alpha = 0.42f)),
-                  colors =
-                    ButtonDefaults.outlinedButtonColors(
-                      containerColor = itemCardBg,
-                      contentColor = sageAccent,
-                    ),
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("rx_share_caregiver_btn"),
-                ) {
-                  Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(17.dp))
-                  Spacer(Modifier.width(6.dp))
-                  Text("ارسال برای مراقب", fontWeight = FontWeight.Bold, maxLines = 1)
-                }
+                  variant = ManoButtonVariant.Outlined,
+                  leadingIcon = Icons.Rounded.Share,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "rx_share_caregiver_btn",
+                )
               }
             }
           }
@@ -706,8 +670,8 @@ private fun TreatmentMedicationCard(
   Surface(
     color = cardBg,
     shape = ManoTheme.shapes.compactCard,
-    border = BorderStroke(1.2.dp, cardBorder),
-    shadowElevation = if (isDark) 1.dp else 2.dp,
+    border = BorderStroke(1.dp, cardBorder),
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth().testTag("rx_med_card_${item.id}"),
   ) {
     Column(
@@ -785,29 +749,21 @@ private fun TreatmentMedicationCard(
               maxLines = 2,
               modifier = Modifier.weight(1f),
             )
-            Row {
-              IconButton(
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+              ManoIconButton(
+                icon = Icons.Rounded.Edit,
+                contentDescription = "ویرایش ${item.nameWithStrengthFa}",
                 onClick = onEdit,
-                modifier = Modifier.size(48.dp).testTag("rx_edit_med_${item.id}"),
-              ) {
-                Icon(
-                  imageVector = Icons.Rounded.Edit,
-                  contentDescription = "ویرایش ${item.nameWithStrengthFa}",
-                  tint = mutedText,
-                  modifier = Modifier.size(18.dp),
-                )
-              }
-              IconButton(
+                tint = mutedText,
+                testTag = "rx_edit_med_${item.id}",
+              )
+              ManoIconButton(
+                icon = Icons.Rounded.DeleteOutline,
+                contentDescription = "حذف ${item.nameWithStrengthFa}",
                 onClick = onDelete,
-                modifier = Modifier.size(48.dp).testTag("rx_delete_med_${item.id}"),
-              ) {
-                Icon(
-                  imageVector = Icons.Rounded.DeleteOutline,
-                  contentDescription = "حذف ${item.nameWithStrengthFa}",
-                  tint = if (isDark) DarkCoral else DangerCrimson,
-                  modifier = Modifier.size(18.dp),
-                )
-              }
+                tint = if (isDark) DarkCoral else DangerCrimson,
+                testTag = "rx_delete_med_${item.id}",
+              )
             }
           }
 

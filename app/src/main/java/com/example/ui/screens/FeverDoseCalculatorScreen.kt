@@ -29,16 +29,10 @@ import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,7 +56,11 @@ import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.components.AlertSeverity
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoInput
 import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.VisualSyringeCanvas
@@ -138,11 +136,13 @@ fun FeverDoseCalculatorScreen(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-          TextButton(onClick = onBack, modifier = Modifier.minimumInteractiveComponentSize()) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "بازگشت", modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text("بازگشت")
-          }
+          ManoButton(
+            text = "بازگشت",
+            onClick = onBack,
+            variant = ManoButtonVariant.Outlined,
+            leadingIcon = Icons.AutoMirrored.Rounded.ArrowBack,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+          )
           Text(
             text = "محاسبه‌گر آموزشی دوز تب‌بر",
             style = MaterialTheme.typography.titleMedium,
@@ -191,41 +191,47 @@ fun FeverDoseCalculatorScreen(
           )
 
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedTextField(
+            ManoInput(
               value = ageMonthsText,
               onValueChange = { ageMonthsText = it },
-              label = { Text("سن کودک (ماه)") },
+              label = "سن کودک (ماه)",
               singleLine = true,
+              forceLtrValue = true,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-              modifier = Modifier.weight(1f).testTag("dose_calc_age_input"),
+              modifier = Modifier.weight(1f),
+              testTag = "dose_calc_age_input",
             )
-            OutlinedTextField(
+            ManoInput(
               value = weightKgText,
               onValueChange = { weightKgText = it },
-              label = { Text("وزن (کیلوگرم)") },
+              label = "وزن (کیلوگرم)",
               singleLine = true,
+              forceLtrValue = true,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-              modifier = Modifier.weight(1f).testTag("dose_calc_weight_input"),
+              modifier = Modifier.weight(1f),
+              testTag = "dose_calc_weight_input",
             )
           }
 
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(
+            ManoButton(
+              text = "اسکن برچسب بطری",
               onClick = onOpenSyrupScanner,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("dose_calc_open_scanner_btn"),
-            ) {
-              Icon(Icons.Rounded.QrCodeScanner, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("اسکن برچسب بطری", maxLines = 1)
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.QrCodeScanner,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "dose_calc_open_scanner_btn",
+            )
+            ManoButton(
+              text = "سوال از داروساز",
               onClick = onTalkToPharmacist,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("dose_calc_ask_pharmacist_btn"),
-            ) {
-              Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("سوال از داروساز", maxLines = 1)
-            }
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.LocalPharmacy,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "dose_calc_ask_pharmacist_btn",
+            )
           }
         }
       }
@@ -262,18 +268,33 @@ fun FeverDoseCalculatorScreen(
               modifier = Modifier.testTag("dose_calc_syringe_canvas"),
             )
 
-            OutlinedTextField(
+            ManoInput(
               value = doseNoteText,
               onValueChange = { doseNoteText = it },
-              label = { Text("توضیح نوبت (اختیاری)") },
+              label = "توضیح نوبت (اختیاری)",
               singleLine = true,
-              modifier = Modifier.fillMaxWidth(),
             )
 
             Text("حجم آموزشی به معنی مصرف انجام‌شده نیست. فقط مقدار واقعاً داده‌شده و زمان واقعی را ثبت کنید؛ غلظت این مسیر تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(value = actualDoseAmount, onValueChange = { actualDoseAmount = it }, label = { Text("مقدار واقعی با واحد") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("dose_calc_actual_amount"))
-            OutlinedTextField(value = actualDoseTime, onValueChange = { actualDoseTime = it }, label = { Text("تاریخ و ساعت واقعی") }, placeholder = { Text("2026-12-02 08:30") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("dose_calc_actual_time"))
-            Button(
+            ManoInput(
+              value = actualDoseAmount,
+              onValueChange = { actualDoseAmount = it },
+              label = "مقدار واقعی با واحد",
+              singleLine = true,
+              forceLtrValue = true,
+              testTag = "dose_calc_actual_amount",
+            )
+            ManoInput(
+              value = actualDoseTime,
+              onValueChange = { actualDoseTime = it },
+              label = "تاریخ و ساعت واقعی",
+              placeholder = "2026-12-02 08:30",
+              singleLine = true,
+              forceLtrValue = true,
+              testTag = "dose_calc_actual_time",
+            )
+            ManoButton(
+              text = "ثبت این نوبت در خط زمانی ۲۴ ساعته",
               enabled = isRecordedDoseAmountValid(actualDoseAmount) && parseActualDoseTimeMs(actualDoseTime) != null,
               onClick = {
                 val volText = actualDoseAmount.trim()
@@ -292,10 +313,9 @@ fun FeverDoseCalculatorScreen(
                   onFeedback("مقدار گزارش‌شده در خط زمانی ثبت شد؛ غلظت تأیید نشده است.")
                 }
               },
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("dose_calc_log_dose_btn"),
-            ) {
-              Text("ثبت این نوبت در خط زمانی ۲۴ ساعته")
-            }
+              fullWidth = true,
+              testTag = "dose_calc_log_dose_btn",
+            )
           }
         }
       }
@@ -303,7 +323,7 @@ fun FeverDoseCalculatorScreen(
       item {
         Surface(
           color = manoCardSurface(),
-          shape = RoundedCornerShape(16.dp),
+          shape = ManoComponentDefaults.CardShape,
           border = BorderStroke(1.dp, manoBorderColor()),
           modifier = Modifier.fillMaxWidth(),
         ) {
@@ -314,14 +334,13 @@ fun FeverDoseCalculatorScreen(
                   " (استامینوفن: ${PersianNormalizer.toPersianDigits(timelineSnapshot.acetaminophenCount24h.toString())} • ایبوپروفن: ${PersianNormalizer.toPersianDigits(timelineSnapshot.ibuprofenCount24h.toString())})",
               style = MaterialTheme.typography.bodySmall,
             )
-            TextButton(
+            ManoButton(
+              text = "فعال‌سازی اعلان‌های ایمنی تب و دارو",
               onClick = onRequestNotificationPermission,
-              modifier = Modifier.minimumInteractiveComponentSize(),
-            ) {
-              Icon(Icons.Rounded.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("فعال‌سازی اعلان‌های ایمنی تب و دارو")
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = Icons.Rounded.NotificationsActive,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+            )
           }
         }
       }

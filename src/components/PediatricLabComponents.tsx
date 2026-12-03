@@ -20,12 +20,12 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
   const result = evaluateLiquidDose(formulation, ageMonths, weightKg);
 
   return (
-    <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-      <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-        <SlidersHorizontal className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+    <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+      <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
+        <SlidersHorizontal className="h-4 w-4 text-[var(--mano-primary)]" />
         <span>آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات</span>
       </div>
-      <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+      <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
         تفاوت چشمگیر حجم در قطره غلیظ و شربت‌ها را روی سرنگ مدرج مقایسه کنید.
       </p>
 
@@ -40,8 +40,8 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
             }}
             className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
               f.key === formulation.key
-                ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
-                : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
             }`}
           >
             {f.shortLabelFa}
@@ -50,10 +50,10 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl bg-[#F1F7F5] p-3.5 dark:bg-[#192F34]">
+        <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3.5">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>سن تمرینی:</span>
-            <span className="tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">{formatAgeFa(ageMonths)}</span>
+            <span className="tabular-nums text-[var(--mano-primary)]">{formatAgeFa(ageMonths)}</span>
           </div>
           <input
             type="range"
@@ -66,14 +66,14 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
               setAgeMonths(Number(e.target.value));
               setConfirmedLabel(false);
             }}
-            className="mt-2 w-full accent-[#0F5C58]"
+            className="mt-2 w-full accent-[var(--mano-primary)]"
           />
         </div>
 
-        <div className="rounded-2xl bg-[#F1F7F5] p-3.5 dark:bg-[#192F34]">
+        <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3.5">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>وزن تمرینی:</span>
-            <span className="tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">{formatKg(weightKg)}</span>
+            <span className="tabular-nums text-[var(--mano-primary)]">{formatKg(weightKg)}</span>
           </div>
           <input
             type="range"
@@ -86,17 +86,17 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
               setWeightKg(Number(e.target.value));
               setConfirmedLabel(false);
             }}
-            className="mt-2 w-full accent-[#0F5C58]"
+            className="mt-2 w-full accent-[var(--mano-primary)]"
           />
         </div>
       </div>
 
-      <label className="mt-4 flex items-center gap-2.5 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3 text-xs font-semibold text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]">
+      <label className="mt-4 flex items-center gap-2.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 text-xs font-semibold text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]">
         <input
           type="checkbox"
           checked={confirmedLabel}
           onChange={(e) => setConfirmedLabel(e.target.checked)}
-          className="h-5 w-5 accent-[#0F5C58]"
+          className="h-5 w-5 accent-[var(--mano-primary)]"
         />
         <span>
           تأیید می‌کنم غلظت بطری ({formulation.concentrationLabelFa}) را با برچسب واقعی مطابقت داده‌ام تا عدد تمرینی سرنگ نمایش داده شود.
@@ -125,25 +125,25 @@ export const InteractiveThermometerLabCard: React.FC = () => {
   const isHighFever = temp >= 39.0;
 
   return (
-    <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-      <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-        <Thermometer className="h-4 w-4 text-[#945B10] dark:text-[#F0C674]" />
+    <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+      <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
+        <Thermometer className="h-4 w-4 text-[var(--mano-gold)]" />
         <span>آزمایشگاه خوانش دماسنج و آستانه سن</span>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F1F7F5] p-3.5 dark:bg-[#192F34]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--mano-surface-soft)] p-3.5">
         <div>
-          <span className="text-xs text-[#476260] dark:text-[#A4BEB9]">دمای شبیه‌سازی‌شده:</span>
-          <div className="font-display-fa tabular-nums text-2xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <span className="text-xs text-[var(--mano-muted)]">دمای شبیه‌سازی‌شده:</span>
+          <div className="font-display-fa tabular-nums text-2xl font-extrabold text-[var(--mano-ink)]">
             {toPersianDigits(temp.toFixed(1))}°C
           </div>
         </div>
-        <label className="flex items-center gap-2 text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+        <label className="flex items-center gap-2 text-xs font-bold text-[var(--mano-ink)]">
           <input
             type="checkbox"
             checked={under3Months}
             onChange={(e) => setUnder3Months(e.target.checked)}
-            className="h-5 w-5 accent-[#B84231]"
+            className="h-5 w-5 accent-[var(--mano-danger)]"
           />
           <span>شیرخوار زیر ۳ ماه</span>
         </label>
@@ -157,7 +157,7 @@ export const InteractiveThermometerLabCard: React.FC = () => {
         value={temp}
         aria-label="دمای تمرینی"
         onChange={(e) => setTemp(Number(e.target.value))}
-        className="mt-3 w-full accent-[#945B10]"
+        className="mt-3 w-full accent-[var(--mano-gold)]"
       />
 
       <div className="mt-3">

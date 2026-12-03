@@ -20,6 +20,7 @@ const SkinScreen = React.lazy(() => import('./screens/SkinScreen.tsx').then((mod
 const DevicesScreen = React.lazy(() => import('./screens/DevicesScreen.tsx').then((module) => ({ default: module.DevicesScreen })));
 const AskPharmacistScreen = React.lazy(() => import('./screens/AskPharmacistScreen.tsx').then((module) => ({ default: module.AskPharmacistScreen })));
 const CareCardsScreen = React.lazy(() => import('./screens/CareCardsScreen.tsx').then((module) => ({ default: module.CareCardsScreen })));
+const LabsScreen = React.lazy(() => import('./screens/LabsScreen.tsx').then((module) => ({ default: module.LabsScreen })));
 const MyChildScreen = React.lazy(() => import('./screens/MyChildScreen.tsx').then((module) => ({ default: module.MyChildScreen })));
 
 const RouteView: React.FC = () => {
@@ -78,6 +79,8 @@ const RouteView: React.FC = () => {
       );
     case 'care-cards':
       return <CareCardsScreen />;
+    case 'labs':
+      return <LabsScreen />;
     case 'my-child':
       return <MyChildScreen />;
   }

@@ -138,24 +138,24 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   const ibuStatus = timelineSnapshot.ibuprofenStatus;
 
   const trackMeta = [
-    { status: acetStatus, latinName: 'Acetaminophen', barClass: 'bg-[#0F5C58] dark:bg-[#66DFD1]', countClass: 'text-[#0F5C58] dark:text-[#66DFD1]' },
-    { status: ibuStatus, latinName: 'Ibuprofen', barClass: 'bg-[#165E7D] dark:bg-[#75C9EE]', countClass: 'text-[#165E7D] dark:text-[#75C9EE]' },
+    { status: acetStatus, latinName: 'Acetaminophen', barClass: 'bg-[var(--mano-primary)]', countClass: 'text-[var(--mano-primary)]' },
+    { status: ibuStatus, latinName: 'Ibuprofen', barClass: 'bg-[var(--mano-info)]', countClass: 'text-[var(--mano-info)]' },
   ];
 
   const fieldClass =
-    'mt-1.5 min-h-[46px] w-full rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-3.5 text-sm text-[#122B2A] transition-colors focus:border-[#0F5C58] focus:bg-white dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE] dark:focus:border-[#66DFD1]';
+    'mt-1.5 min-h-[46px] w-full rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3.5 text-sm text-[var(--mano-ink)] transition-colors focus:border-[var(--mano-primary)] focus:bg-[var(--mano-surface)] dark:bg-[var(--mano-surface-soft)]';
 
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className={compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "min-w-0 rounded-[22px] border border-[#E5E0D5] bg-[#FFFFFF] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"}
+      className={compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "min-w-0 rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"}
     >
       <div className="space-y-3">
         <div>
-          <h2 className="font-display-fa text-base font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h2 className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
             خط زمانی ۲۴ ساعته تب و داروها
           </h2>
-          <p className="mt-0.5 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-0.5 text-xs leading-5 text-[var(--mano-muted)]">
             ثبت ساعت دقیق دما و نوبت تب‌بر برای پیشگیری از تداخل و تکرار زودتر از موعد
           </p>
         </div>
@@ -165,7 +165,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             type="button"
             onClick={openTemperatureForm}
             data-testid="timeline-add-temp-btn"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-[#0F5C58] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
           >
             <Plus className="h-4 w-4" />
             <span>ثبت دما</span>
@@ -175,9 +175,9 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             type="button"
             onClick={openDoseForm}
             data-testid="timeline-add-dose-btn"
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[#BCDCE9] bg-[#E1F1F7] px-3.5 text-xs font-bold text-[#124C66] transition-colors hover:border-[#165E7D] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[12px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3.5 text-xs font-bold text-[var(--mano-info-ink)] transition-colors hover:border-[var(--mano-info)] dark:text-[var(--mano-info)]"
           >
-            <Pill className="h-4 w-4 text-[#165E7D] dark:text-[#75C9EE]" />
+            <Pill className="h-4 w-4 text-[var(--mano-info)]" />
             <span>ثبت نوبت دارو</span>
           </button>
 
@@ -185,7 +185,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             <button
               type="button"
               onClick={handleCopySummary}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border border-[#E5E0D5] px-3 text-xs font-semibold text-[#476260] hover:border-[#0F5C58] hover:text-[#0F5C58] dark:border-[#264148] dark:text-[#A4BEB9]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] px-3 text-xs font-semibold text-[var(--mano-muted)] hover:border-[var(--mano-primary)] hover:text-[var(--mano-primary)]"
             >
               <Copy className="h-4 w-4" />
               <span>کپی گزارش پزشک</span>
@@ -198,24 +198,24 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       <div className={`mt-4 grid grid-cols-1 gap-2.5 ${compact ? '' : 'md:grid-cols-2'}`}>
         {trackMeta.map(({ status: st, latinName, barClass, countClass }) => {
           const pct = st.maxDoses24h > 0 ? Math.min(100, Math.round((st.dosesLast24h / st.maxDoses24h) * 100)) : 0;
-          const activeBarClass = st.severity === 'danger' ? 'bg-[#B84231] dark:bg-[#F49586]' : barClass;
+          const activeBarClass = st.severity === 'danger' ? 'bg-[var(--mano-danger)]' : barClass;
           return (
             <div
               key={st.medicationKey}
               className={`rounded-[16px] border p-3 text-xs leading-5 ${
                 st.severity === 'danger'
-                  ? 'border-[#F2C9BE] bg-[#FCECE7] text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#FCECE7]'
+                  ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)]'
                   : st.severity === 'success'
-                    ? 'border-[#C4E0C7] bg-[#E7F3E8] text-[#122B2A] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#E7F3E8]'
-                    : 'border-[#E5E0D5] bg-[#FBF9F4] text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]'
+                    ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-ink)] dark:text-[var(--mano-success-ink)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-extrabold">{st.medFamilyLabelFa}</span>
-                <span className="text-[11px] font-semibold text-[#476260] dark:text-[#A4BEB9]">{latinName}</span>
+                <span className="text-[11px] font-semibold text-[var(--mano-muted)]">{latinName}</span>
               </div>
 
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E1F3F0] dark:bg-[#122226]">
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface)]">
                 <div
                   className={`h-full rounded-full transition-all ${activeBarClass}`}
                   style={{ width: `${pct}%` }}
@@ -223,19 +223,19 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               </div>
 
               <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
-                <span className={`font-bold tabular-nums ${st.severity === 'danger' ? 'text-[#B84231] dark:text-[#F49586]' : countClass}`}>
+                <span className={`font-bold tabular-nums ${st.severity === 'danger' ? 'text-[var(--mano-danger)]' : countClass}`}>
                   {toPersianDigits(st.dosesLast24h)} از {toPersianDigits(st.maxDoses24h)} نوبت (۲۴س)
                 </span>
-                <span className="min-w-0 break-words text-[#476260] dark:text-[#A4BEB9]">{st.statusMessageFa}</span>
+                <span className="min-w-0 break-words text-[var(--mano-muted)]">{st.statusMessageFa}</span>
               </div>
 
-              {st.dosesLast24h > 0 ? <p className="mt-2 break-words text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]" data-testid={`recorded-mass-${st.medicationKey}`}>{formatRecordedMassFa(st.recordedMass)}</p> : null}
-              {st.dosesLast24h > 0 ? <p className="mt-1 break-words text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]" data-testid={`recorded-weight-mass-${st.medicationKey}`}>{formatRecordedWeightMassFa(st.recordedWeightMass)}</p> : null}
+              {st.dosesLast24h > 0 ? <p className="mt-2 break-words text-[11px] leading-5 text-[var(--mano-muted)]" data-testid={`recorded-mass-${st.medicationKey}`}>{formatRecordedMassFa(st.recordedMass)}</p> : null}
+              {st.dosesLast24h > 0 ? <p className="mt-1 break-words text-[11px] leading-5 text-[var(--mano-muted)]" data-testid={`recorded-weight-mass-${st.medicationKey}`}>{formatRecordedWeightMassFa(st.recordedWeightMass)}</p> : null}
 
               {st.nextSafeDoseTimeLabelFa ? (
                 <div
                   data-testid={`next-safe-dose-${st.medicationKey}`}
-                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[#F2C9BE] bg-white/85 px-2.5 py-1.5 text-[11px] font-extrabold text-[#B84231] dark:border-[#6B3934] dark:bg-[#122226] dark:text-[#F49586]"
+                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)]/85 px-2.5 py-1.5 text-[11px] font-extrabold text-[var(--mano-danger)]"
                 >
                   <span>پایان حداقل فاصله زمانی (نه مجوز مصرف):</span>
                   <span className="tabular-nums">ساعت {toPersianDigits(st.nextSafeDoseTimeLabelFa)}</span>
@@ -243,7 +243,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               ) : st.dosesLast24h > 0 ? (
                 <div
                   data-testid={`next-safe-dose-${st.medicationKey}`}
-                  className="mt-2 flex flex-wrap items-center gap-2 rounded-[10px] border border-[#E5E0D5] bg-white/75 px-2.5 py-1 text-[11px] font-bold text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]"
+                  className="mt-2 flex flex-wrap items-center gap-2 rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/75 px-2.5 py-1 text-[11px] font-bold text-[var(--mano-muted)]"
                 >
                   <span>{st.severity === 'danger' ? 'پیش از نوبت دیگر هماهنگ کنید' : 'فقط فاصله زمانی بررسی شده؛ ایمنی دوز تأیید نشده'}</span>
                 </div>
@@ -257,32 +257,32 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
         <div
           data-testid="duplicate-caregiver-guard"
           role="status"
-          className="mt-3 space-y-1 rounded-[14px] border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs font-bold leading-5 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]"
+          className="mt-3 space-y-1 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs font-bold leading-5 text-[var(--mano-danger)]"
         >
           {acetStatus.duplicateCaregiverWarningFa ? <p>{acetStatus.duplicateCaregiverWarningFa}</p> : null}
           {ibuStatus.duplicateCaregiverWarningFa ? <p>{ibuStatus.duplicateCaregiverWarningFa}</p> : null}
         </div>
       ) : null}
 
-      <p className="mt-3 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">این جدول فقط زمان و تعداد نوبت‌های ثبت‌شده را بررسی می‌کند؛ مقدار کل، غلظت، وزن و تداخلات تأیید نشده‌اند. نبود ثبت به معنی عدم مصرف نیست.</p>
+      <p className="mt-3 text-xs leading-6 text-[var(--mano-muted)]">این جدول فقط زمان و تعداد نوبت‌های ثبت‌شده را بررسی می‌کند؛ مقدار کل، غلظت، وزن و تداخلات تأیید نشده‌اند. نبود ثبت به معنی عدم مصرف نیست.</p>
 
-      <p data-testid="clinical-rule-review-notice" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">{clinicalRuleReviewStatus().noticeFa}</p>
+      <p data-testid="clinical-rule-review-notice" className="text-xs leading-6 text-[var(--mano-muted)]">{clinicalRuleReviewStatus().noticeFa}</p>
       {/* Chronological Event Feed */}
       <div className="mt-4">
         {displayEvents.length === 0 ? (
-          <div className="rounded-[14px] border border-dashed border-[#E5E0D5] bg-[#FBF9F4]/80 p-4 text-center text-xs leading-5 text-[#476260] dark:border-[#264148] dark:bg-[#192F34]/50 dark:text-[#A4BEB9]">
+          <div className="rounded-[14px] border border-dashed border-[var(--mano-border)] bg-[var(--mano-bg)]/80 p-4 text-center text-xs leading-5 text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/50">
             هنوز دما یا دارویی در ۲۴ ساعت گذشته ثبت نشده است. با دکمه‌های بالا اولین نوبت را ثبت کنید.
           </div>
         ) : (
-          <ul className="divide-y divide-[#E5E0D5] dark:divide-[#264148]">
+          <ul className="divide-y divide-[var(--mano-border)]">
             {displayEvents.map((ev) => (
               <li key={ev.key} className="flex items-center justify-between gap-3 py-3 text-sm">
                 <div className="flex items-center gap-3">
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                       ev.kind === 'temp'
-                        ? 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]'
-                        : 'border-[#BCE2DC] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]'
+                        ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                        : 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                     }`}
                   >
                     {ev.kind === 'temp' ? (
@@ -294,10 +294,10 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   <div>
                     {ev.kind === 'temp' ? (
                       <>
-                        <div className="font-bold tabular-nums text-[#122B2A] dark:text-[#F6F4EE]">
+                        <div className="font-bold tabular-nums text-[var(--mano-ink)]">
                           {formatTempC(ev.temp.tempCelsius)} · {ev.temp.siteFa}
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
+                        <div className="flex items-center gap-1.5 text-xs text-[var(--mano-muted)]">
                           <Clock className="h-3 w-3" />
                           <span className="tabular-nums">{ev.temp.timeLabelFa}</span>
                           <span>·</span>
@@ -307,13 +307,13 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                       </>
                     ) : (
                       <>
-                        <div className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+                        <div className="font-bold text-[var(--mano-ink)]">
                           {ev.dose.medicationNameFa} ·{' '}
-                          <span className="tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">
+                          <span className="tabular-nums text-[var(--mano-primary)]">
                             {ev.dose.volumeMlText}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
+                        <div className="flex items-center gap-1.5 text-xs text-[var(--mano-muted)]">
                           <Clock className="h-3 w-3" />
                           <span className="tabular-nums">{ev.dose.givenAtLabelFa}</span>
                           <span>·</span>
@@ -332,7 +332,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                     ev.kind === 'temp' ? deleteTempLog(ev.temp.id) : deleteDoseLog(ev.dose.id)
                   }
                   aria-label="حذف ثبت"
-                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#476260] hover:bg-[#FCECE7] hover:text-[#B84231] dark:text-[#A4BEB9] dark:hover:bg-[#3A201E] dark:hover:text-[#F49586]"
+                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[var(--mano-muted)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -356,25 +356,25 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           initialFocusRef={tempTitleRef}
           fallbackFocusId="mano-main-content"
           onClose={() => setTempModalOpen(false)}
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/72 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[20px] border border-[#E5E0D5] bg-white p-5 outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/72 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 outline-none sm:p-6"
         >
           <form onSubmit={handleSaveTemp} className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 ref={tempTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-bold text-[#122B2A] outline-none dark:text-[#F6F4EE]">ثبت دمای جدید</h3>
+              <h3 ref={tempTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-bold text-[var(--mano-ink)] outline-none">ثبت دمای جدید</h3>
               <button
                 type="button"
                 onClick={() => setTempModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            {tempError ? <p role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs leading-6 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">{tempError}</p> : null}
+            {tempError ? <p role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs leading-6 text-[var(--mano-danger)]">{tempError}</p> : null}
 
             <div>
-              <label htmlFor="timeline-temp-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              <label htmlFor="timeline-temp-input" className="block text-xs font-bold text-[var(--mano-ink)]">
                 عدد دماسنج (°C)
               </label>
               <input
@@ -390,7 +390,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-temp-site-select" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              <label htmlFor="timeline-temp-site-select" className="block text-xs font-bold text-[var(--mano-ink)]">
                 روش و محل اندازه‌گیری
               </label>
               <select
@@ -406,7 +406,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-temp-time-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">زمان واقعی اندازه‌گیری</label>
+              <label htmlFor="timeline-temp-time-input" className="block text-xs font-bold text-[var(--mano-ink)]">زمان واقعی اندازه‌گیری</label>
               <input
                 id="timeline-temp-time-input"
                 data-testid="timeline-temp-time-input"
@@ -419,7 +419,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <p className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              <p className="block text-xs font-bold text-[var(--mano-ink)]">
                 ثبت‌کننده و یادداشت (اختیاری)
               </p>
               <div className="mt-1.5 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
@@ -429,7 +429,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   value={tempCaregiver}
                   onChange={(e) => setTempCaregiver(e.target.value)}
                   placeholder="مادر / پدر"
-                  className="min-h-[46px] rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-3.5 text-sm text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+                  className="min-h-[46px] rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3.5 text-sm text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
                 />
                 <input
                   type="text"
@@ -437,7 +437,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                   value={tempNote}
                   onChange={(e) => setTempNote(e.target.value)}
                   placeholder="حال عمومی..."
-                  className="min-h-[46px] rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] px-3.5 text-sm text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+                  className="min-h-[46px] rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3.5 text-sm text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
                 />
               </div>
             </div>
@@ -446,7 +446,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               type="submit"
               data-testid="timeline-temp-save-btn"
               disabled={!validTemperature}
-              className="min-h-[48px] w-full rounded-[14px] bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] disabled:opacity-50 dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+              className="min-h-[48px] w-full rounded-[14px] bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
               ذخیره دما در جدول ۲۴ ساعته
             </button>
@@ -463,26 +463,26 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
           initialFocusRef={doseTitleRef}
           fallbackFocusId="mano-main-content"
           onClose={() => setDoseModalOpen(false)}
-          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/72 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[20px] border border-[#E5E0D5] bg-white p-5 outline-none dark:border-[#264148] dark:bg-[#122226] sm:p-6"
+          backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/72 p-4 backdrop-blur-sm"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 outline-none sm:p-6"
         >
           <form onSubmit={handleSaveDose} className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 ref={doseTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-bold text-[#122B2A] outline-none dark:text-[#F6F4EE]">ثبت مصرف واقعی دارو</h3>
+              <h3 ref={doseTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-bold text-[var(--mano-ink)] outline-none">ثبت مصرف واقعی دارو</h3>
               <button
                 type="button"
                 onClick={() => setDoseModalOpen(false)}
                 aria-label="بستن"
-                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#476260] hover:bg-[#F1F7F5] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
+                className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <p id="mano-dose-entry-description" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">
+            <p id="mano-dose-entry-description" className="text-xs leading-6 text-[var(--mano-muted)]">
               فقط مقداری را ثبت کنید که واقعاً مصرف شده است. این فرم پیشنهاد یا تأیید دوز نیست؛ مقدار، غلظت و زمان را از مصرف واقعی ثبت کنید.
             </p>
-            {doseError ? <p role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs leading-6 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">{doseError}</p> : null}
+            {doseError ? <p role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs leading-6 text-[var(--mano-danger)]">{doseError}</p> : null}
 
             <div className="grid grid-cols-2 gap-2">
               <button
@@ -495,8 +495,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 }}
                 className={`min-h-[46px] rounded-[14px] border text-xs font-bold transition-colors ${
                   doseMedSlug === 'acetaminophen'
-                    ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#143232] dark:text-[#66DFD1]'
-                    : 'border-[#E5E0D5] text-[#476260] dark:border-[#264148] dark:text-[#A4BEB9]'
+                    ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                    : 'border-[var(--mano-border)] text-[var(--mano-muted)]'
                 }`}
               >
                 خانواده استامینوفن
@@ -511,8 +511,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 }}
                 className={`min-h-[46px] rounded-[14px] border text-xs font-bold transition-colors ${
                   doseMedSlug === 'ibuprofen'
-                    ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
-                    : 'border-[#E5E0D5] text-[#476260] dark:border-[#264148] dark:text-[#A4BEB9]'
+                    ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                    : 'border-[var(--mano-border)] text-[var(--mano-muted)]'
                 }`}
               >
                 خانواده ایبوپروفن
@@ -520,7 +520,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-form-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">شکل و غلظت واقعی روی برچسب دارو</label>
+              <label htmlFor="timeline-dose-form-input" className="block text-xs font-bold text-[var(--mano-ink)]">شکل و غلظت واقعی روی برچسب دارو</label>
               <input
                 id="timeline-dose-form-input"
                 data-testid="timeline-dose-form-input"
@@ -533,7 +533,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-amount-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+              <label htmlFor="timeline-dose-amount-input" className="block text-xs font-bold text-[var(--mano-ink)]">
                 حجم یا مقدار مصرف‌شده
               </label>
               <input
@@ -549,7 +549,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-unit-select" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">واحد مقدار مصرف‌شده</label>
+              <label htmlFor="timeline-dose-unit-select" className="block text-xs font-bold text-[var(--mano-ink)]">واحد مقدار مصرف‌شده</label>
               <select
                 id="timeline-dose-unit-select"
                 data-testid="timeline-dose-unit-select"
@@ -563,9 +563,9 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             {doseUnit === 'mL' && doseMedSlug !== '' ? (
-              <fieldset className="space-y-2 border-t border-[#E5E0D5] pt-3 dark:border-[#264148]">
+              <fieldset className="space-y-2 border-t border-[var(--mano-border)] pt-3">
                 <legend className="font-bold text-xs">غلظت ثبت‌شده روی برچسب (اختیاری)</legend>
-                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">اگر مطمئن نیستید، این قسمت را خالی بگذارید. ثبت مصرف حفظ می‌شود اما مقدار میلی‌گرم نامعلوم خواهد بود. برای محاسبه، شکل دارو را دقیقاً «قطره»، «شربت» یا «سوسپانسیون» وارد کنید؛ در صورت نوشتن غلظت در متن، باید با اعداد زیر یکسان باشد.</p>
+                <p className="text-xs leading-5 text-[var(--mano-muted)]">اگر مطمئن نیستید، این قسمت را خالی بگذارید. ثبت مصرف حفظ می‌شود اما مقدار میلی‌گرم نامعلوم خواهد بود. برای محاسبه، شکل دارو را دقیقاً «قطره»، «شربت» یا «سوسپانسیون» وارد کنید؛ در صورت نوشتن غلظت در متن، باید با اعداد زیر یکسان باشد.</p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <label className="text-xs font-bold">مقدار ماده مؤثره (mg)
                     <input data-testid="timeline-label-mg" inputMode="decimal" value={labelMg} onChange={e => { setLabelMg(e.target.value); setLabelConfirmed(false); }} className={fieldClass} />
@@ -581,13 +581,13 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 <label className="block text-xs font-bold">وزن اندازه‌گیری‌شده مربوط به همین نوبت (kg، اختیاری)
                   <input data-testid="timeline-weight-at-dose" inputMode="decimal" value={weightAtDose} onChange={e => setWeightAtDose(e.target.value)} className={fieldClass} />
                 </label>
-                <p className="text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">وزن فعلی پرونده به گذشته تعمیم داده نمی‌شود. فقط وزن اندازه‌گیری‌شده مرتبط با این نوبت را وارد کنید؛ محدوده محاسباتی ابزار ۳ تا ۴۰ کیلوگرم است. وزن خارج از محدوده برای محاسبه وزنی استفاده نمی‌شود.</p>
-                {labelConfirmed && !parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed }) ? <p role="status" className="text-xs font-bold text-[#B84231] dark:text-[#F49586]">اطلاعات غلظت ناقص یا نامعتبر است؛ مقدار قابل محاسبه نیست.</p> : null}
+                <p className="text-xs leading-5 text-[var(--mano-muted)]">وزن فعلی پرونده به گذشته تعمیم داده نمی‌شود. فقط وزن اندازه‌گیری‌شده مرتبط با این نوبت را وارد کنید؛ محدوده محاسباتی ابزار ۳ تا ۴۰ کیلوگرم است. وزن خارج از محدوده برای محاسبه وزنی استفاده نمی‌شود.</p>
+                {labelConfirmed && !parseReportedLiquidLabel({ medication: doseMedSlug, strengthMg: labelMg, perMl: labelMl, confirmed: labelConfirmed }) ? <p role="status" className="text-xs font-bold text-[var(--mano-danger)]">اطلاعات غلظت ناقص یا نامعتبر است؛ مقدار قابل محاسبه نیست.</p> : null}
               </fieldset>
             ) : null}
 
             <div>
-              <label htmlFor="timeline-dose-time-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">زمان واقعی مصرف دارو</label>
+              <label htmlFor="timeline-dose-time-input" className="block text-xs font-bold text-[var(--mano-ink)]">زمان واقعی مصرف دارو</label>
               <input
                 id="timeline-dose-time-input"
                 data-testid="timeline-dose-time-input"
@@ -600,7 +600,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-caregiver-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">ثبت‌کننده / مراقب (برای جلوگیری از دوز تکراری)</label>
+              <label htmlFor="timeline-dose-caregiver-input" className="block text-xs font-bold text-[var(--mano-ink)]">ثبت‌کننده / مراقب (برای جلوگیری از دوز تکراری)</label>
               <input
                 id="timeline-dose-caregiver-input"
                 type="text"
@@ -612,7 +612,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             </div>
 
             <div>
-              <label htmlFor="timeline-dose-note-input" className="block text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">یادداشت (اختیاری)</label>
+              <label htmlFor="timeline-dose-note-input" className="block text-xs font-bold text-[var(--mano-ink)]">یادداشت (اختیاری)</label>
               <input
                 id="timeline-dose-note-input"
                 type="text"
@@ -625,7 +625,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
 
             {((doseMedSlug === 'acetaminophen' && acetStatus.duplicateCaregiverWarningFa) ||
               (doseMedSlug === 'ibuprofen' && ibuStatus.duplicateCaregiverWarningFa)) ? (
-              <div className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-xs font-bold leading-5 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
+              <div className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs font-bold leading-5 text-[var(--mano-danger)]">
                 {doseMedSlug === 'acetaminophen'
                   ? acetStatus.duplicateCaregiverWarningFa
                   : ibuStatus.duplicateCaregiverWarningFa}
@@ -636,7 +636,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               type="submit"
               data-testid="timeline-dose-save-btn"
               disabled={!validDose}
-              className="min-h-[48px] w-full rounded-[14px] bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] disabled:opacity-50 dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+              className="min-h-[48px] w-full rounded-[14px] bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
               ثبت نوبت در جدول ایمنی
             </button>

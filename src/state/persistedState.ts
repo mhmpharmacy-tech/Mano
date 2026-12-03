@@ -1,4 +1,5 @@
-import type { CareCardEntry, ChildProfile, GrowthMeasurementEntry, NutritionPlan, PharmacistConsultation, SavedSyrupScan, SavedVisitDraft, TimelineDosePoint, TimelineTempPoint, VaccineRecord, VaccineReminderSettings } from '../domain/models.ts';
+import type { CareCardEntry, ChildProfile, GrowthMeasurementEntry, NutritionPlan, PharmacistConsultation, SavedCareFollowUpRecord, SavedLabReviewRecord, SavedSyrupScan, SavedVisitDraft, TimelineDosePoint, TimelineTempPoint, VaccineRecord, VaccineReminderSettings } from '../domain/models.ts';
+import type { ClinicalSignOffRecord } from '../domain/pharmacotherapyKb.ts';
 import { createDefaultTreatmentPlan, normalizePlanForToday, type PediatricTreatmentPlan } from '../domain/treatmentPlan.ts';
 import { currentStorageEpoch, LEGACY_EPOCH, readLocalSnapshot, type LocalStoragePort } from './localPersistence.ts';
 
@@ -33,6 +34,9 @@ export interface PersistedState {
   savedSyrupScans: SavedSyrupScan[];
   pharmacistConsultations: PharmacistConsultation[];
   careCards: CareCardEntry[];
+  savedLabReviews: SavedLabReviewRecord[];
+  savedCareFollowUps: SavedCareFollowUpRecord[];
+  clinicalSignOffs: ClinicalSignOffRecord[];
 }
 
 function defaultChildProfile(): ChildProfile {
@@ -76,6 +80,9 @@ export function createInitialPersistedState(storageEpoch = LEGACY_EPOCH): Persis
     savedSyrupScans: [],
     pharmacistConsultations: [],
     careCards: [],
+    savedLabReviews: [],
+    savedCareFollowUps: [],
+    clinicalSignOffs: [],
   };
 }
 
@@ -151,6 +158,9 @@ const persistedShape = shape({
   savedSyrupScans: list(shape({ id: 'string', detectedDrugNameFa: 'string', ingredientKey: 'string', dosageForm: 'string', mgAmount: 'number', perMlAmount: 'number', matchedFormulationIdRaw: 'string', confidence: 'string', safetyNoteFa: 'string', parentVerified: 'boolean', createdAtMs: 'number', createdAtLabelFa: 'string' })),
   pharmacistConsultations: list(shape({ id: 'string', createdAtMs: 'number', createdAtLabelFa: 'string', childAgeBand: 'string', weightKgText: 'string', topicFa: 'string', questionTextFa: 'string', symptomsSelectedFa: stringList, urgencyLevel: 'string', statusFa: 'string', pharmacistReplyFa: optional('string'), repliedAtLabelFa: optional('string') })),
   careCards: list(shape({ id: 'string', titleFa: 'string', subtitleFa: 'string', cardType: 'string', badgeFa: 'string', summaryLinesFa: stringList, footerNoteFa: 'string', createdAtLabelFa: 'string', shareUrl: optional('string') })),
+  savedLabReviews: optional(list(shape({ id: 'string', panelId: 'string', panelTitleFa: 'string', urgency: 'string', headlineFa: 'string', childAliasFa: 'string', labDateFa: 'string', summaryTextFa: 'string', activeRedFlagsFa: stringList, createdAtMs: 'number', createdAtLabelFa: 'string' }))),
+  savedCareFollowUps: optional(list(shape({ id: 'string', careCardTitleFa: 'string', symptomTrend: 'string', adherence: 'string', actionLevel: 'string', headlineFa: 'string', adverseFlagsFa: stringList, parentNoteFa: 'string', handoffSummaryFa: 'string', sentToPharmacistQueue: 'boolean', createdAtMs: 'number', createdAtLabelFa: 'string' }))),
+  clinicalSignOffs: optional(list(shape({ id: 'string', drugId: 'string', kbRevision: 'string', contentFingerprint: 'string', reviewerNameFa: 'string', reviewerRoleFa: 'string', reviewerLicenseId: 'string', decision: 'string', reviewNoteFa: 'string', signedAtIso: 'string', signedAtLabelFa: 'string' }))),
 });
 
 export function loadPersistedState(options: {

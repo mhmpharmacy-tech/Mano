@@ -288,7 +288,7 @@ fun ManoSquadCharacterCard(
   val accent = member.accentColor(isDark)
   val textAccent = member.textAccentColor(isDark)
   val tintSurface = member.tintedSurfaceColor(isDark)
-  val cardShape = RoundedCornerShape(24.dp)
+  val cardShape = RoundedCornerShape(20.dp)
   val cardContainer = com.example.ui.theme.manoCardSurface()
   val borderColor = accent.copy(alpha = if (isDark) 0.40f else 0.28f)
 

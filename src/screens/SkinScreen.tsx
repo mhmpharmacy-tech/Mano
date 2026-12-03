@@ -81,22 +81,22 @@ export const SkinScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="skin-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#FCECE7] via-transparent to-transparent p-4 dark:from-[#3A201E]/70 dark:via-transparent dark:to-transparent">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-danger-soft)] via-transparent to-transparent p-4 dark:from-[var(--mano-danger-soft)]/70 dark:via-transparent dark:to-transparent">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#FCECE7] px-2.5 py-0.5 text-[11px] font-bold text-[#8E2B1E] dark:bg-[#3A201E] dark:text-[#F49586]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-danger-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
             راهنمای تصویری پوست کودک
           </span>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
             مشکلات پوستی رایج، تست لیوان و مراقبت پوشک
           </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs text-[var(--mano-muted)]">
             آموزش تصویری اگزما، کهیر، عرق‌سوز، آزمون لیوان شیشه‌ای، سوختگی پوشک و مقایسه کرم‌های محافظ بازار ایران
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -104,13 +104,13 @@ export const SkinScreen: React.FC = () => {
       </div>
 
       {/* Quick Triage CTAs */}
-      <section className="grid grid-cols-1 items-center gap-5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226] md:grid-cols-3">
+      <section className="grid grid-cols-1 items-center gap-5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs md:grid-cols-3">
         <div className="space-y-3 md:col-span-2">
-          <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[#B84231] dark:text-[#F49586]">
+          <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-danger)]">
             <Baby className="h-5 w-5" />
             <span>چهار اصل طلایی مراقبت از سد محافظتی پوست نوزاد و کودک</span>
           </h2>
-          <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+          <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[var(--mano-ink)]">
             <li>پیش از هر مراقبت خانگی برای بثورات همراه تب، آزمون لیوان شیشه‌ای و نشانه‌های تنفسی را بررسی کنید.</li>
             <li>در ۳ دقیقه پس از حمام کوتاه با آب ولرم، پوست را با کرم امولینت بدون عطر مرطوب کنید.</li>
             <li>در ناحیه پوشک، لایه محافظ زینک اکساید بدون اسانس بزنید و از دستمال عطردار یا پودر تالک پرهیز کنید.</li>
@@ -121,7 +121,7 @@ export const SkinScreen: React.FC = () => {
               type="button"
               data-testid="skin-triage-rash-btn"
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'skin_rash' })}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#B84231] px-4 text-xs font-bold text-white transition-colors hover:bg-[#993527]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-danger-solid)] px-4 text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
             >
               <AlertTriangle className="h-4 w-4" />
               <span>ارزیابی علائم بثورات پوستی</span>
@@ -130,7 +130,7 @@ export const SkinScreen: React.FC = () => {
               type="button"
               data-testid="skin-triage-diaper-btn"
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'diaper_rash' })}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white transition-colors hover:bg-[#0B4643] dark:bg-[#4CC9B8] dark:text-[#0B1618]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
             >
               <Stethoscope className="h-4 w-4" />
               <span>بررسی سوختگی پوشک</span>
@@ -142,7 +142,7 @@ export const SkinScreen: React.FC = () => {
           <img
             src="/assets/images/img_guide_skin_glass_test.jpg"
             alt="آزمون لیوان شیشه‌ای برای بررسی بثورات پوستی کودک"
-            className="aspect-[4/3] w-full max-w-[260px] rounded-[20px] border border-[#F2C9BE] object-cover shadow-xs dark:border-[#6B3934]"
+            className="aspect-[4/3] w-full max-w-[260px] rounded-[20px] border border-[var(--mano-danger-border)] object-cover shadow-xs"
           />
         </div>
       </section>
@@ -150,7 +150,7 @@ export const SkinScreen: React.FC = () => {
       {/* Parent-Friendly Visual Guide Grid */}
       <section className="space-y-3" data-testid="skin-visual-atlas">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
             اطلس تصویری مشکلات پوستی رایج کودکان (آموزشی، غیرتشخیصی)
           </h2>
         </div>
@@ -160,35 +160,35 @@ export const SkinScreen: React.FC = () => {
             <article
               key={item.id}
               data-testid={`skin-guide-card-${item.id}`}
-              className="flex flex-col overflow-hidden rounded-[20px] border border-[#E5E0D5] bg-white shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+              className="flex flex-col overflow-hidden rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-xs"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F7F5] dark:bg-[#192F34]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--mano-surface-soft)]">
                 <img
                   src={item.imagePath}
                   alt={item.imageAltFa}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute right-3 top-3 rounded-full bg-[#122B2A]/85 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                <span className="absolute right-3 top-3 rounded-full bg-[var(--mano-overlay)]/85 px-3 py-1 text-[11px] font-bold text-[var(--mano-on-danger)] backdrop-blur-xs">
                   {item.badgeFa}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between space-y-3 p-4">
                 <div className="space-y-2.5">
-                  <h3 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                  <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                     {item.titleFa}
                   </h3>
-                  <ul className="list-disc space-y-1 pr-4 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                  <ul className="list-disc space-y-1 pr-4 text-xs leading-5 text-[var(--mano-muted)]">
                     {item.keySignsFa.map((sign, idx) => (
                       <li key={idx}>{sign}</li>
                     ))}
                   </ul>
-                  <div className="rounded-xl bg-[#F1F7F5] p-3 text-xs leading-5 text-[#122B2A] dark:bg-[#192F34] dark:text-[#F6F4EE]">
-                    <span className="font-bold text-[#0F5C58] dark:text-[#66DFD1]">مراقبت حمایتی: </span>
+                  <div className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-5 text-[var(--mano-ink)]">
+                    <span className="font-bold text-[var(--mano-primary)]">مراقبت حمایتی: </span>
                     {item.homeCareFa}
                   </div>
-                  <div className="rounded-xl border border-[#F2C9BE]/70 bg-[#FCECE7]/70 p-3 text-xs leading-5 text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E]/60 dark:text-[#F49586]">
+                  <div className="rounded-xl border border-[var(--mano-danger-border)]/70 bg-[var(--mano-danger-soft)]/70 p-3 text-xs leading-5 text-[var(--mano-danger-ink)] dark:border-[var(--mano-danger-border)] dark:bg-[var(--mano-danger-soft)]/60 dark:text-[var(--mano-danger)]">
                     <span className="font-bold">زمان مراجعه پزشکی: </span>
                     {item.whenToSeeDoctorFa}
                   </div>
@@ -197,7 +197,7 @@ export const SkinScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'symptoms', initialFlowId: item.symptomFlowId })}
-                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#BCE2DC] bg-[#E1F3F0]/60 px-3 text-xs font-bold text-[#0F5C58] transition-colors hover:bg-[#E1F3F0] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]"
+                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/60 px-3 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-primary-soft)]"
                 >
                   <Stethoscope className="h-4 w-4" />
                   <span>بررسی نشانه‌های خطر مرتبط</span>
@@ -219,16 +219,16 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'topical-zinc-vs-steroid-cream' })}
-          className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#B84231] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#F49586]"
+          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--mano-danger)]"
         >
-          <div className="flex items-center gap-2 text-xs font-bold text-[#B84231] dark:text-[#F49586]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-danger)]">
             <ShieldCheck className="h-4 w-4" />
             <span>راهنمای دارویی</span>
           </div>
-          <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
             زینک اکساید در برابر پماد کورتونی
           </h3>
-          <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
             سد فیزیکی ایمن ناحیه پوشک و هشدار مصرف خودسرانه کورتون
           </p>
         </button>
@@ -236,16 +236,16 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'cetirizine-antihistamine-pediatric' })}
-          className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
+          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--mano-primary)]"
         >
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
             <Pill className="h-4 w-4" />
             <span>راهنمای دارویی</span>
           </div>
-          <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
             شربت سیتیریزین در کهیر و خارش
           </h3>
-          <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
             محدودیت سنی و تاکید بر تمایز کهیر ساده از واکنش حساسیتی اورژانسی
           </p>
         </button>
@@ -253,16 +253,16 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'supplements-hygiene' })}
-          className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
+          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--mano-primary)]"
         >
-          <div className="flex items-center gap-2 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+          <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
             <Sparkles className="h-4 w-4" />
             <span>کاتالوگ محصولات ایران</span>
           </div>
-          <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
             مقایسه کرم‌ها و شوینده‌های کودک ایران
           </h3>
-          <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
             بررسی ترکیبات زینک، پانتنول، سرامید و ضدآفتاب مینرال برندهای ایرانی
           </p>
         </button>
