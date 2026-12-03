@@ -87,16 +87,21 @@ import org.json.JSONObject
    if(items.isEmpty())Text("رجیستر در دسترس یا معتبر نیست.")
    else {
     Text("${items.size} رکورد منبع؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
-    OutlinedTextField(query,{query=it.take(100);page=0;chosen=emptyList();detail=""},label={Text("جست‌وجوی نام، ترکیب، غلظت یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-    Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;chosen=emptyList();detail="";menu=false})}}}
-    Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;chosen=emptyList();detail="";statusMenu=false})}}}
-    Box{OutlinedButton(onClick={photoMenu=true}){Text("مرجع عکس: "+(photoStates[photo]?:"همه"))};DropdownMenu(expanded=photoMenu,onDismissRequest={photoMenu=false}){photoStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={photo=key;page=0;chosen=emptyList();detail="";photoMenu=false})}}}
-    Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;chosen=emptyList();detail="";gapMenu=false})}}}
+    OutlinedTextField(query,{query=it.take(100);page=0;detail=""},label={Text("جست‌وجوی نام، ترکیب، غلظت یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+    Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;detail="";menu=false})}}}
+    Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;detail="";statusMenu=false})}}}
+    Box{OutlinedButton(onClick={photoMenu=true}){Text("مرجع عکس: "+(photoStates[photo]?:"همه"))};DropdownMenu(expanded=photoMenu,onDismissRequest={photoMenu=false}){photoStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={photo=key;page=0;detail="";photoMenu=false})}}}
+    Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;detail="";gapMenu=false})}}}
     Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
     if(gap in setOf("clinical_unlinked","linked_missing_strength")&&clinicalGaps==null)Text("رجیستر علمی در دسترس یا معتبر نیست؛ صف علمی قابل محاسبه نیست.")
     else if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
+    if(chosen.isNotEmpty()){
+     Text("انتخاب فعلی: "+chosen.mapNotNull{k->items.find{it.optString("key")==k}?.optString("name")}.joinToString(" / "),style=MaterialTheme.typography.bodySmall)
+     TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}
+    }
     if (chosen.size == 2) {
+     NativeIngredientOverlap(chosen.mapNotNull{k->items.find{it.optString("key")==k}})
      val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
       NativeEvidenceComparison(pair, states)
@@ -106,7 +111,7 @@ import org.json.JSONObject
      val key=p.getString("key")
      TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.getString("name"),fontWeight=FontWeight.Bold)}
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
-     Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای مقایسه مستندات")}
+     Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
       UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"))
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
@@ -137,6 +142,38 @@ internal fun nativeClinicalReviewGaps(items:List<JSONObject>,registry:JSONObject
   else if((p.optJSONObject("reportedIdentity")?.opt("strength") as? String).isNullOrBlank())missing.add(key)
  }
  return mapOf("clinical_unlinked" to unlinked,"linked_missing_strength" to missing)
+}
+
+@Composable private fun NativeIngredientOverlap(pair:List<JSONObject>){
+ if(pair.size!=2||pair[0].optString("key")==pair[1].optString("key")||pair.any{it.optString("group") !in setOf("medicine","supplement","cough")})return
+ val context=LocalContext.current
+ val registry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-overlap-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ if(registry==null||registry.opt("schemaVersion")!=1||registry.opt("mode")!="selected_product_overlap_review_only"){
+  Text("رجیستر هم‌پوشانی در دسترس یا معتبر نیست.");return
+ }
+ val labels=registry.optJSONObject("labels")?:return
+ val rows=registry.optJSONArray("rows")?:return
+ val all=(0 until rows.length()).mapNotNull{rows.optJSONObject(it)}
+ val records=pair.map{p->all.filter{it.optString("productKey")==p.optString("key")}}
+ if(records.any{it.size>1}){Text("رجیستر هم‌پوشانی معتبر نیست.");return}
+ val sets=mutableListOf<Set<String>>()
+ for(list in records){
+  val row=list.singleOrNull()
+  if(row==null){sets.add(emptySet());continue}
+  val m=row.optJSONArray("markers")
+  if(m==null||row.opt("clinicalApproved")!=false||row.opt("labelVerified")!=false||!row.has("dose")||!row.isNull("dose")){
+   Text("رجیستر هم‌پوشانی معتبر نیست.");return
+  }
+  val values=(0 until m.length()).map{m.optString(it)}.toSet()
+  if(values.any{!labels.has(it)}){Text("رجیستر هم‌پوشانی معتبر نیست.");return}
+  sets.add(values)
+ }
+ val shared=sets[0].intersect(sets[1]).sorted()
+ Text("بازبینی محدود مواد مشترک",fontWeight=FontWeight.Bold,modifier=Modifier.testTag("ingredient_overlap_review"))
+ Text(pair.joinToString(" / "){it.optString("name")},style=MaterialTheme.typography.bodySmall)
+ if(shared.isNotEmpty())Text("ماده مشترک گزارش‌شده: "+shared.joinToString("، "){labels.optString(it)}+"؛ ترکیبات و مصرف هم‌زمان بررسی شود.",fontWeight=FontWeight.Bold)
+ else Text("در داده محدود موجود، هم‌پوشانی شناسایی نشد؛ این نتیجه به معنای نبود ماده مشترک یا ایمن بودن مصرف هم‌زمان نیست.")
+ Text("فقط ۱۱ نشانگر منتخب از هویت گزارش‌شده و بسته تصویری؛ مقادیر و برچسب تأیید نشده‌اند. همه داروها، مکمل‌ها و منابع غذایی بررسی نشده‌اند. نه بررسی کامل تداخل و نه محاسبه دوز تجمعی.",style=MaterialTheme.typography.bodySmall)
 }
 
 private fun comparableEvidence(first: JSONObject, second: JSONObject): Boolean {
