@@ -20,7 +20,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(306,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(308,items.count{ingredientReviewFor(registry,it)!=null})
   val profiles=registry.getJSONArray("profiles")
   for(i in 0 until profiles.length()){
    val profile=profiles.getJSONObject(i)
@@ -261,5 +261,22 @@ class IngredientClinicalReviewTest {
   assertTrue(validatedNativeProductRows(catalog,base,family).isEmpty())
   p.getJSONObject("reportedIdentity").put("strength","99 mg/mL")
   assertTrue(validatedNativeProductRows(catalog,load("iran-product-evidence.json"),family).isEmpty())
+ }
+
+ @Test fun ironForteAndMultiRemainDistinctReviewOnly(){
+  val catalog=load("unified-product-review.json")
+  val rows=validatedNativeProductRows(catalog,load("iran-product-evidence.json"),load("family-care-intake.json"))
+  assertEquals(520,rows.size)
+  val registry=load("ingredient-clinical-review.json")
+  val forte=rows.single{it.getString("key")=="base:kimiakala-lipiferr-forte"}
+  val multi=rows.single{it.getString("key")=="family:liposofer-multi"}
+  assertEquals("supplement-iron-2",ingredientReviewFor(registry,forte)?.getString("id"))
+  assertEquals("supplement-iron-multivitamin-drops-review",ingredientReviewFor(registry,multi)?.getString("id"))
+  for(p in listOf(forte,multi)){
+   assertTrue(p.getJSONObject("reportedIdentity").isNull("strength"))
+   assertTrue(ingredientReviewFor(registry,p)!!.isNull("dose"))
+   assertFalse(p.getBoolean("clinicalApproved"))
+  }
+  assertNull(ingredientReviewFor(registry,JSONObject(multi.toString()).put("reportedIdentity",forte.getJSONObject("reportedIdentity"))))
  }
 }

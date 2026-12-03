@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-03.40",
+  "revision": "2026-12-03.41",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -3423,8 +3423,8 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
-        "form": "قطره",
+        "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+        "form": "قطره خوراکی",
         "strength": null,
         "pack": null,
         "manufacturer": null,

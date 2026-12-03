@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.4",
+  "revision": "2026-12-03.5",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -382,7 +382,20 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+          "form": "قطره خوراکی",
+          "strength": null,
+          "pack": null,
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "abidi-ferro-fort-children",

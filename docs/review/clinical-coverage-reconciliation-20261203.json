@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 122,
-    "linked": 306,
-    "pending": 78
+    "profiles": 123,
+    "linked": 308,
+    "pending": 76
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -289,43 +289,6 @@
         "reportedPack": null,
         "reportedComposition": "Microencapsulated ferric pyrophosphate; 10 mg/mL reported in page responses",
         "note": "Older comments describe other versions and different after-opening durations. Confirm current physical label, elemental basis and storage instructions; not a resolved source conflict.",
-        "accessed": "2026-12-03",
-        "status": "REPORTED_NOT_VERIFIED",
-        "clinicalReferences": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
-          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
-        ],
-        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
-        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
-      }
-    },
-    {
-      "productKey": "base:kimiakala-lipiferr-forte",
-      "group": "supplement",
-      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "آهن نانولیپوزومال"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
-        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-forte/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Kimia Kala Razi",
-        "url": "https://kimiakalarazi.com/en/lipiferr-forte-nano-liposomal-iron-oral-drops/",
-        "reportedForm": "oral drops",
-        "reportedPack": null,
-        "reportedComposition": "15 mg elemental iron as liposomal ferric pyrophosphate, folic acid 80 mcg, B12 1 mcg; manufacturer describes 1 mL serving but composition table heading does not explicitly state per-mL basis",
-        "note": "Do not substitute regular Lipiferr; confirm concentration denominator and package. No conversion to drops or automated dose.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
         "clinicalReferences": [
@@ -1664,50 +1627,6 @@
       "dose": null
     },
     {
-      "productKey": "family:liposofer-multi",
-      "group": "supplement",
-      "name": "قطره لیپوزوفر مولتی",
-      "reportedIdentity": {
-        "active": null,
-        "form": "قطره",
-        "strength": null,
-        "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [],
-      "sourceStatus": "market_reference",
-      "sourceUrls": [
-        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": {
-        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
-        "note": "Manufacturer confirms drops as distinct from syrup; full composition and elemental iron basis require reconciliation with source intake."
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "BSK",
-        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
-        "reportedForm": "oral drops",
-        "reportedPack": "30 mL (Persian manufacturer page)",
-        "reportedComposition": "Per mL: liposomal iron 10 mg; A 1500 units; D 400 units; E 3 units; folic acid 80 mcg; B12 2 mcg; B1 0.5 mg; B2 0.5 mg; B3 4 mg; B6 0.4 mg",
-        "note": "Separate from syrup (20 mg iron per 5 mL). Confirm units, elemental basis, vitamin forms and package. Review cumulative micronutrient exposure.",
-        "accessed": "2026-12-03",
-        "status": "REPORTED_NOT_VERIFIED",
-        "clinicalReferences": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
-          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
-        ],
-        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
-        "integrationBlocker": "Reconcile reported identity in upstream family-care intake and generated unified catalog atomically; update exact-match tests and review registry."
-      }
-    },
-    {
       "productKey": "family:aras-co-night-60",
       "group": "cough",
       "name": "شربت کو نایت ارس — 60 میلی‌لیتر",
@@ -1783,10 +1702,11 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:bsk-liposofer"
+      "base:kimiakala-lipiferr-forte",
+      "family:liposofer-multi"
     ],
-    "newLinked": 1,
-    "reason": "Exact source-backed reported identity; review only."
+    "newLinked": 2,
+    "reason": "Source-supported ingredient and form; existing keys preserved."
   },
   "completedIdentityLinks": [
     {
@@ -1837,6 +1757,100 @@
       "linkedProfileId": "supplement-iron-3",
       "completionDate": "2026-12-03",
       "note": "Manufacturer-reported identity linked via source-backed legacy schema; numeric strength deliberately null pending physical label and elemental basis. No dosing or approval."
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "group": "supplement",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [
+        "آهن نانولیپوزومال"
+      ],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-forte/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_REVIEW_ONLY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Kimia Kala Razi",
+        "url": "https://kimiakalarazi.com/en/lipiferr-forte-nano-liposomal-iron-oral-drops/",
+        "reportedForm": "oral drops",
+        "reportedPack": null,
+        "reportedComposition": "15 mg elemental iron as liposomal ferric pyrophosphate, folic acid 80 mcg, B12 1 mcg; manufacturer describes 1 mL serving but composition table heading does not explicitly state per-mL basis",
+        "note": "Do not substitute regular Lipiferr; confirm concentration denominator and package. No conversion to drops or automated dose.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
+      },
+      "linkedProfileId": "supplement-iron-2",
+      "completionDate": "2026-12-03",
+      "note": "Manufacturer-reported composition only. Numeric strength, physical label and clinical release remain unverified."
+    },
+    {
+      "productKey": "family:liposofer-multi",
+      "group": "supplement",
+      "name": "قطره لیپوزوفر مولتی",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_REVIEW_ONLY",
+      "additionalEvidence": {
+        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+        "note": "Manufacturer confirms drops as distinct from syrup; full composition and elemental iron basis require reconciliation with source intake."
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "BSK",
+        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+        "reportedForm": "oral drops",
+        "reportedPack": "30 mL (Persian manufacturer page)",
+        "reportedComposition": "Per mL: liposomal iron 10 mg; A 1500 units; D 400 units; E 3 units; folic acid 80 mcg; B12 2 mcg; B1 0.5 mg; B2 0.5 mg; B3 4 mg; B6 0.4 mg",
+        "note": "Separate from syrup (20 mg iron per 5 mL). Confirm units, elemental basis, vitamin forms and package. Review cumulative micronutrient exposure.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "Reconcile reported identity in upstream family-care intake and generated unified catalog atomically; update exact-match tests and review registry."
+      },
+      "linkedProfileId": "supplement-iron-multivitamin-drops-review",
+      "completionDate": "2026-12-03",
+      "note": "Manufacturer-reported composition only. Numeric strength, physical label and clinical release remain unverified."
     }
   ]
 }

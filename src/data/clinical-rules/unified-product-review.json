@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.4",
-    "family": "2026-12-03.40"
+    "base": "2026-12-03.5",
+    "family": "2026-12-03.41"
   },
   "groups": {
     "medicine": "دارو",
@@ -479,7 +479,14 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "base:abidi-ferro-fort-children",
@@ -7677,8 +7684,8 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
-        "form": "قطره",
+        "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+        "form": "قطره خوراکی",
         "strength": null,
         "pack": null,
         "manufacturer": null,

@@ -2205,10 +2205,11 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841; distinct Forte manufacturer report, not verified concentration: https://kimiakalarazi.com/en/lipiferr-forte-nano-liposomal-iron-oral-drops/",
       "dose": null,
       "productKeys": [
-        "family:kimazi-lipiferr-drops-30"
+        "family:kimazi-lipiferr-drops-30",
+        "base:kimiakala-lipiferr-forte"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
@@ -3738,6 +3739,40 @@
       "dose": null,
       "productKeys": [
         "family:bsk-dear-bear-d3-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-iron-multivitamin-drops-review",
+      "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "آهن لیپوزومال همراه مولتی‌ویتامین",
+      "scope": "پیشگیری از کمبود مواد مغذی با درمان کم‌خونی متفاوت است؛ این پروفایل فقط برای بازبینی ترکیب گزارش‌شده است.",
+      "warnings": [
+        "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
+        "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند.",
+        "به دلیل وجود آهن و ویتامین‌های A و D، دریافت تجمعی از شیرخشک، غذای غنی‌شده و مکمل‌های دیگر بررسی شود. شکل شیمیایی ویتامین A و واحد هر ترکیب از برچسب همان بسته تأیید شود.",
+        "قطره و شربت لیپوزوفر مولتی ترکیب و مبنای حجمی متفاوت دارند؛ تبدیل خودکار حجم یا تعداد قطره مجاز نیست."
+      ],
+      "interactions": [
+        "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
+        "برخی برچسب‌های لووتیروکسین فاصله حداقل چهار ساعت از آهن را توصیه می‌کنند؛ دستور دقیق داروی همزمان بررسی شود."
+      ],
+      "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "sourceSection": "NIH ODS iron: https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/; vitamin A: https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/; vitamin D: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; pediatric iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; manufacturer reported drops: https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+      "dose": null,
+      "productKeys": [
+        "family:liposofer-multi"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
