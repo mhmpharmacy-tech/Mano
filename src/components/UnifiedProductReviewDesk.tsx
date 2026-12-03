@@ -1,3 +1,4 @@
+import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
 import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
 import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
@@ -39,6 +40,33 @@ function IngredientReference({p}:{p:UnifiedProduct}){
  </section>
  </details>;
 }
+const compositionScopeLabels:Record<string,string>={
+ source_reported_not_verified:'گزارش منبع؛ برچسب تأیید نشده',
+ pictured_carton_transcription:'رونویسی بسته تصویری؛ صرفاً همان نمونه',
+ historical_study_not_current_label:'مطالعه تاریخی؛ نه برچسب فعلی',
+ foreign_market_not_local_label:'فرمول بازار خارجی؛ نه برچسب ایران'
+};
+function QuantitativeEvidenceReview({productKey}:{productKey:string}){
+ const valid=quantitativeEvidence.schemaVersion===1&&quantitativeEvidence.mode==='quantitative_evidence_display_review_only';
+ if(!valid)return <p role="status">رجیستر کمی معتبر نیست؛ نمایش متوقف شد.</p>;
+ const records=quantitativeEvidence.rows.filter(r=>r.productKey===productKey);
+ if(!records.length)return null;
+ const safe=records.every(r=>r.clinicalApproved===false&&r.labelVerified===false&&r.eligibleForDoseCalculation===false&&r.dose===null&&Object.hasOwn(compositionScopeLabels,r.scope)&&r.entries.length>0&&/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/|$)/i.test(r.sourceUrl));
+ if(!safe)return <p role="status">شواهد کمی این فرآورده معتبر نیست؛ نمایش متوقف شد.</p>;
+ return <details className="space-y-3 border-t border-[#DCE5DD] py-3" data-testid="quantitative-evidence-review">
+ <summary className="cursor-pointer font-bold">ترکیبات کمی گزارش‌شده — بازبینی داروساز ({records.length})</summary>
+ <p className="text-xs font-bold">فقط بازبینی منابع؛ نه دوز، نه غلظت تأییدشده و نه مبنای جایگزینی. مقادیر منابع جداگانه‌اند؛ مبنای نامشخص یا متعارض را تبدیل نکنید.</p>
+ {records.map((r,i)=><section key={r.id} className="space-y-2 border-t py-2" data-testid="quantitative-source">
+ <h5 className="font-bold text-sm">منبع {i+1} · {compositionScopeLabels[r.scope]}</h5>
+ <table className="w-full table-fixed text-start text-xs leading-6">
+ <thead><tr>{['ترکیب (نام منبع)','مقدار گزارش‌شده','مبنای مقدار'].map(label=><th key={label} scope="col" className="p-1 text-start">{label}</th>)}</tr></thead>
+ <tbody>{r.entries.map((e,j)=><tr key={j} className="border-b border-[#C7D6CF] dark:border-[#476260]"><th scope="row" className="p-1 break-words text-start"><bdi>{e.component}</bdi></th><td className="p-1 break-words"><bdi>{e.valueText}</bdi>{e.detail&&<p dir="ltr" className="break-all text-xs">Label form: {e.detail}</p>}</td><td className="p-1 break-words"><bdi>{e.basisText}</bdi></td></tr>)}</tbody>
+ </table>
+ {r.notes.map((note,j)=><p key={j} dir="auto" className="text-xs break-words">{note}</p>)}
+ <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline break-all text-xs" dir="ltr">{r.sourceUrl}</a>
+ </section>)}
+ </details>;
+}
 function ProductEvidence({p}:{p:UnifiedProduct}){
  const facts=manufacturerEvidenceFor(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
@@ -58,6 +86,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  <p>{facts.note}</p><p className="text-xs">تاریخ بررسی سازنده: {facts.checkedOn}</p>
  </section>}
  <RecallReview key={p.key} productKey={p.key}/>
+ <QuantitativeEvidenceReview productKey={p.key}/>
  <IngredientReference p={p}/>
  <CounselingReviewDesk key={p.key} productName={p.name}/>
  </div>;
