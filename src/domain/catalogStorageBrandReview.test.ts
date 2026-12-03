@@ -83,3 +83,18 @@ test('Faramox BD secondary evidence remains specific to its exact product',()=>{
  assert.match(p.discard,/تأیید بروشور اصلی/);
  assert.equal(productStorageEvidence('family:amoxicillin-farabi'),undefined);
 });
+
+test('probiotic drops and sachets have independent storage evidence',()=>{
+ const ram=productStorageEvidence('family:farabiotic-ramnoflor-drops-5');
+ assert.ok(ram);
+ assert.match(ram.before,/۲ تا ۸.*یک هفته.*۲۵/);
+ assert.match(ram.discard,/یک ماه/);
+ assert.equal(productStorageEvidence('family:farabiotic-ramnoflor-sachet-10'),undefined);
+ const drops=productStorageEvidence('base:gmp-prokid-drops');
+ const sachet=productStorageEvidence('base:gmp-prokid-sachet');
+ assert.ok(drops&&sachet);
+ assert.match(drops.discard,/سه ماه/);
+ assert.match(sachet.discard,/مشخص نشده/);
+ assert.match(productStorageEvidence('base:parsilact-kidiflora')?.after??'',/بلافاصله/);
+ assert.match(productStorageEvidence('base:takgene-biokid')?.after??'',/مشخص نشده/);
+});
