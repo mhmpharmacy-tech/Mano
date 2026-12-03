@@ -472,6 +472,34 @@
           "sources": [
             "https://digionlinepharmacy.com/product/sideral-gocce/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://darunet.com/product/قطره-آهن-سیدرال-گوچه-30-میلی-لیتر/",
+              "access": "direct readable retailer text",
+              "reportedIronMgPerMlAfterPreparation": 7,
+              "reportedFormulation": "sucrosomial ferric pyrophosphate",
+              "reportedPackMl": 30,
+              "reportedSachetApproxG": 2,
+              "reportedManufacturer": "Kimia Salamat Iranian"
+            },
+            {
+              "url": "https://drugkade.com/product/قطره-آهن-سیدرال-گوچه/",
+              "access": "direct readable retailer description",
+              "reportedPackMl": 30,
+              "reportedBottlePlusSachet": true,
+              "reportedManufacturer": "Kimia Salamat Iranian"
+            }
+          ],
+          "note": "Local evidence explicitly specifies post-preparation concentration. Approximate sachet mass does not verify exact INT. presentation or final elemental basis, preparation, storage or drop calibration. No imported regimen."
         }
       }
     },
@@ -700,6 +728,34 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://digitandorost.com/product/شربت-فروسیس-لیپوزومال-ویواکیدز/",
+              "access": "readable retailer composition table",
+              "basisMl": 10,
+              "reportedElementalIronMg": 15,
+              "reportedFormulation": "micronised liposomal ferric pyrophosphate",
+              "reportedVitaminB12Mcg": 0.5,
+              "reportedVitaminB12Form": "cyanocobalamin",
+              "reportedFolicAcidMcg": 150
+            },
+            {
+              "url": "https://darunet.com/product/فروسیس-لیپوزومال-لیکوئید-ویواکیدز/",
+              "access": "readable retailer description",
+              "reportedManufacturer": "Pourateb",
+              "reportedFormulation": "liposomal iron plus B12 and folic acid"
+            }
+          ],
+          "note": "New retailer table specifies elemental basis and 10 mL denominator; reported composition only, not a dosing instruction or verified label. Do not copy ordinary liquid ferrous fumarate or sachet formulations."
         }
       }
     },
@@ -4109,6 +4165,40 @@
           "sources": [
             "https://hivaj.com/product/pediabest-iron-drops/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://www.kiansalamat.com/قطره-آهن-پدیابست/",
+              "access": "direct readable local brand page",
+              "reportedFormulation": "liposomal iron",
+              "reportedStrengthMgPerMl": null
+            },
+            {
+              "url": "https://www.davacenter.com/product/pedia-best-iron-drop-30-ml/",
+              "access": "direct readable retailer text",
+              "reportedIronMgPerMl": 7,
+              "reportedFormulation": "liposomal iron",
+              "reportedPackMl": 30
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/pedia-best-iron-drop-30-ml/",
+              "access": "direct readable retailer text; internally contradictory",
+              "headingReportedIronMgPerMl": 7,
+              "headingFormulation": "liposomal iron",
+              "bodyReportedElementalIronMgPerMl": 25,
+              "bodyReportedSalt": "ferrous gluconate",
+              "bodyReportedManufacturer": "Vistagen Pharmed"
+            }
+          ],
+          "note": "Official local brand confirms liposomal formulation, but not concentration in readable text. Retailer heading conflicts with its body; no strength promoted, do not infer 25 mg/mL or substitute Forte. No age or regimen adopted."
         }
       }
     },
