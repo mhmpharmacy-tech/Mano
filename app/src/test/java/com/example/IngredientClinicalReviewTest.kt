@@ -1,4 +1,5 @@
 package com.example
+import com.example.ui.screens.nativeClinicalReviewGaps
 import com.example.ui.screens.ingredientReviewFor
 import com.example.ui.screens.ingredientSourceLinks
 import com.example.ui.screens.baseReportedIdentityNative
@@ -294,5 +295,26 @@ class IngredientClinicalReviewTest {
   assertEquals("supplement-reuteri-unidentified-strain-sachet",ingredientReviewFor(registry,p("base:parsilact-kidiflora"))?.getString("id"))
   assertEquals("pelargonium-honey-syrup-review",ingredientReviewFor(registry,p("family:pelargin-kids"))?.getString("id"))
   assertNull(ingredientReviewFor(registry,p("family:pelargin-drops")))
+ }
+
+ @Test fun nativeClinicalGapFiltersSeparateMissingStrengthAndMissingReference(){
+  val registry=load("ingredient-clinical-review.json")
+  val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
+  assertEquals(520,rows.size)
+  val gaps=nativeClinicalReviewGaps(rows,registry)!!
+  val unlinked=gaps.getValue("clinical_unlinked")
+  val missing=gaps.getValue("linked_missing_strength")
+  assertEquals(57,unlinked.size)
+  assertEquals(69,missing.size)
+  assertTrue(unlinked.intersect(missing).isEmpty())
+  assertEquals(63,rows.count{it.getString("key") in missing && it.getString("group")=="supplement"})
+  assertEquals(6,rows.count{it.getString("key") in missing && it.getString("group")=="cough"})
+  assertEquals(0,rows.count{it.getString("key") in missing && it.getString("group")=="medicine"})
+  assertTrue(rows.filter{it.getString("key") in unlinked}.all{ingredientReviewFor(registry,it)==null})
+  assertTrue(rows.filter{it.getString("key") in missing}.all{ingredientReviewFor(registry,it)!=null && (it.optJSONObject("reportedIdentity")?.opt("strength") as? String).isNullOrBlank()})
+  assertTrue(rows.filter{it.getString("key") in unlinked || it.getString("key") in missing}.all{!it.getBoolean("clinicalApproved")&&!it.getBoolean("labelVerified")})
+  assertNull(nativeClinicalReviewGaps(rows,null))
+  assertNull(nativeClinicalReviewGaps(rows,JSONObject()))
+  assertNull(nativeClinicalReviewGaps(rows,JSONObject(registry.toString()).put("profiles",org.json.JSONArray())))
  }
 }
