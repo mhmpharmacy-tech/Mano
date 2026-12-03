@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-03.45",
+  "revision": "2026-12-03.46",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -3395,8 +3395,8 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
-        "form": "قطره",
+        "active": "آهن + روی + ویتامین A + ویتامین D",
+        "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
