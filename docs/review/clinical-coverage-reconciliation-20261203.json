@@ -1059,7 +1059,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/",
+        "additionalUrls": [
+          "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/"
+        ],
+        "reportedComposition": "Multiple Lactobacillus and Bifidobacterium species, S. thermophilus and FOS reported. Exact strain IDs and viable CFU per strain not verified.",
+        "note": "Do not infer LGG or DSM 17938 from species names; storage excursion duration requires current label.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:zisttakhmir-kidilact-zinc",
@@ -1081,7 +1098,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://digitandorost.com/product/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/",
+        "additionalUrls": [
+          "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+        ],
+        "reportedComposition": "Probiotic blend plus zinc; retailer narrative says seven strains but ingredient list contains ten species names. Elemental zinc amount not established.",
+        "note": "Do not infer number of strains, viable counts, elemental zinc or equivalence to therapeutic zinc for diarrhea.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:zisttakhmir-kidiguard",
@@ -1102,7 +1136,27 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://digionlinepharmacy.com/product/kidi-guard/",
+        "additionalUrls": [
+          "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/"
+        ],
+        "reportedComposition": "S. salivarius K12 plus sorbitol reported; current formulation and viable count not confirmed.",
+        "note": "2026 randomized double-blind trial randomized 428 children, 368 with primary outcome data; AOM rate ratio 0.84 (95% CI 0.57–1.24), no significant reduction in AOM, respiratory infections or antibiotic prescribing. 2023 RCT (827 children) also negative for primary AOM prevention. Not proof against every indication; no routine ENT infection prevention claim.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+          "https://pubmed.ncbi.nlm.nih.gov/42693329/",
+          "https://pubmed.ncbi.nlm.nih.gov/37917062/",
+          "https://pubmed.ncbi.nlm.nih.gov/30616011/"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:biogaia-drops",
@@ -1160,7 +1214,21 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://ebneyamin.ir/Store/takgene-pharma-bio-lact-drop-15-ml/",
+        "reportedComposition": "L. reuteri in oil drops; strain identifier not established.",
+        "note": "Do not infer DSM 17938 or transfer breastfed-infant colic trial dosing to this product.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:takgene-biokid",
@@ -1178,7 +1246,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://digitandorost.com/product/ساشه-بایوکید-تک-ژن/",
+        "additionalUrls": [
+          "https://www.davacenter.com/product/takgene-bio-kid-no-15/"
+        ],
+        "reportedComposition": "B. animalis subsp. lactis; retailer table leaves amount unspecified.",
+        "note": "No assumption of BB-12 or NEC prevention; high-risk preterm infants require specialist assessment.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:gmp-prokid-drops",
@@ -1198,7 +1283,21 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+        "reportedComposition": "L. reuteri in 15 mL oral drops; retail serving information does not verify strain identity.",
+        "note": "Do not transfer DSM 17938 evidence; distinguish drops from sachets.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:gmp-prokid-sachet",
@@ -1254,7 +1353,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Ardeypharm official German brand; Iranian retail reference",
+        "url": "https://www.ardeypharm.de/produkte-und-anwendungsgebiete/darmgesundheit/yomogi/",
+        "additionalUrls": [
+          "https://digionlinepharmacy.com/product/yomogi/",
+          "https://info-patient.de/yomogi-191327/zusammenfassende-informationen"
+        ],
+        "reportedComposition": "German Yomogi S. cerevisiae HANSEN CBS 5926 (S. boulardii); Iranian retail 250 mg capsule, strain and current local manufacturer/importer label not established.",
+        "note": "Do not equate CBS 5926 with other marketed strains. Confirm Iranian label and viable count denominator; avoid use in critically ill, immunocompromised or central venous catheter patients per product-specific safety assessment. Antifungal interactions and lactose excipient require review.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Current local manufacturer label, exact strain identity, viable CFU and relevant formulation required; international or retailer reports are insufficient for local clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+      }
     },
     {
       "productKey": "base:eurhovital-omega3-plus",
@@ -2141,14 +2258,16 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:pharmanutra-sideral-gocce",
-      "base:abidi-ferro-fort-children",
-      "base:intrapharm-fefol-kids",
-      "base:freshmorning-lipoferrous",
-      "base:vivakids-ferosis-liposomal"
+      "base:zisttakhmir-kidilact",
+      "base:zisttakhmir-kidilact-zinc",
+      "base:zisttakhmir-kidiguard",
+      "base:takgene-biolact",
+      "base:takgene-biokid",
+      "base:gmp-prokid-drops",
+      "base:yomogi-capsule"
     ],
     "newLinked": 0,
-    "reason": "Product-specific trial and brand evidence added; exact local variants/quantitative labels or manufacturer provenance remain unresolved."
+    "reason": "Seven probiotic identity evidence records; exact local labels and strain/CFU confirmation outstanding."
   },
   "completedIdentityLinks": [
     {
