@@ -115,3 +115,16 @@ test('Farabiotic manufacturer storage limits stay form specific',()=>{
   assert.match(p.discard,/۳۰ دقیقه/);
  }
 });
+
+test('Arta formulation conflict blocks transfer of preparation and storage instructions',()=>{
+ const a=productStorageEvidence('family:arta-baby-synbiotic-30');
+ assert.ok(a);
+ assert.match(a.before,/تعارض هویت.*نامعلوم/);
+ assert.match(a.after,/تعارض فرمولاسیون/);
+ assert.match(a.discard,/نامعلوم/);
+ const protect=productStorageEvidence('base:gmp-protect-pouya');
+ assert.ok(protect);
+ assert.match(protect.discard,/مشخص نشده/);
+ assert.notEqual(protect.discard,productStorageEvidence('base:gmp-prokid-drops')?.discard);
+ assert.match(productStorageEvidence('base:yomogi-capsule')?.after??'',/مشخص نشده/);
+});
