@@ -89,7 +89,7 @@ fun PharmacistStaffPanelContent(
   onOpenCareCards: () -> Unit = {},
 ) {
   val context = LocalContext.current
-  var statusFilter by rememberSaveable { mutableStateOf<ConsultationStatus?>(null) }
+  var statusFilter by rememberSaveable(currentUser?.uid, staffAccess.pharmacyId) { mutableStateOf<ConsultationStatus?>(null) }
   val isDark = LocalManoDarkTheme.current
   val connectAccent = if (isDark) DarkPlum else PlumCare
   val sageAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
@@ -279,9 +279,10 @@ fun PharmacistStaffPanelContent(
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           modifier = Modifier.testTag("staff_metrics_scope_notice"),
         )
-        val pendingCount = inboxCases.count { it.status == ConsultationStatus.PENDING }
-        val receivedCount = inboxCases.count { it.status == ConsultationStatus.RECEIVED }
-        val reviewedCount = inboxCases.count { it.status == ConsultationStatus.REVIEWED }
+        val scopedCases = inboxCases.filter { it.pharmacyId == staffAccess.pharmacyId }
+        val pendingCount = scopedCases.count { it.status == ConsultationStatus.PENDING }
+        val receivedCount = scopedCases.count { it.status == ConsultationStatus.RECEIVED }
+        val reviewedCount = scopedCases.count { it.status == ConsultationStatus.REVIEWED }
         FlowRow(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
           verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -390,7 +391,9 @@ fun PharmacistStaffPanelContent(
     }
 
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
-      ClinicalRuleReviewDeskNative()
+      androidx.compose.runtime.key(currentUser.uid, staffAccess.pharmacyId) {
+        ClinicalRuleReviewDeskNative()
+      }
     }
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
       val visibleCases = inboxCases.filter { it.pharmacyId == staffAccess.pharmacyId }
@@ -405,7 +408,7 @@ fun PharmacistStaffPanelContent(
         }
       } else {
         visibleCases.forEach { item ->
-          androidx.compose.runtime.key(currentUser.uid, item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) {
+          androidx.compose.runtime.key(currentUser.uid, item) {
           StaffInboxCaseCard(
             item = item,
             isBusy = inFlightCaseId != null || isLoadingInbox,
@@ -437,9 +440,11 @@ private fun StaffInboxCaseCard(
   onSubmitReview: (internalNote: String?, parentReply: String, pharmacistAttestation: Boolean) -> Unit,
   onOpenCareCards: () -> Unit = {},
 ) {
-  var internalNoteInput by remember(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { mutableStateOf("") }
-  var parentReplyInput by remember(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { mutableStateOf("") }
-  var attested by remember(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { mutableStateOf(false) }
+  var internalNoteInput by remember(item) { mutableStateOf("") }
+  var parentReplyInput by remember(item) { mutableStateOf("") }
+  var attested by remember(item) { mutableStateOf(false) }
+  // The worksheet is removed while busy; any previous confirmation is no longer current.
+  androidx.compose.runtime.LaunchedEffect(isBusy) { if (isBusy) attested = false }
 
   SectionCard(modifier = Modifier.testTag("staff_case_card_${item.caseId}")) {
     Row(
