@@ -27,6 +27,12 @@ try {
     const browser = await engine.launch({ headless: true });
     try {
       const page = await browser.newPage({ acceptDownloads: true, viewport: { width: 375, height: 812 }, locale: 'fa-IR', reducedMotion: 'reduce' });
+      const duplicateKeys = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' && message.text().includes('two children with the same key')) {
+          duplicateKeys.push(message.text());
+        }
+      });
       await page.addInitScript(() => {
         if (!sessionStorage.getItem('__mano_photo_review_seeded')) {
           const staleKey = 'probiotics/zisttakhmir-kidilact-zinc/' + '0'.repeat(64);
@@ -185,6 +191,7 @@ try {
       }
       assert.equal(await schematic.locator('img').count(),0);
       assert.equal(await unifiedFallback.getByTestId('intake-photo-'+fallbackProduct.id).count(),0);
+      assert.deepEqual(duplicateKeys, [], 'Product evidence views must have unique sibling keys');
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
   }
