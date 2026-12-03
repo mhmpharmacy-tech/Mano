@@ -1,6 +1,13 @@
 package com.example
 import com.example.domain.util.IranProductEvidence
 import com.example.domain.util.buildProductCounselingWorksheet
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
@@ -46,17 +53,23 @@ class IranProductEvidenceTest{
   val raw=listOf(File("../src/data/clinical-rules/iran-product-evidence.json"),File("src/data/clinical-rules/iran-product-evidence.json")).first{it.isFile}.readText()
   val d=requireNotNull(IranProductEvidence.read(raw))
   assertNotNull(d.products.single{it.id=="bsk-liposofer"}.reportedIdentityEvidence)
-  fun altered(change:(org.json.JSONObject,org.json.JSONObject)->Unit):String {
-   val root=org.json.JSONObject(raw)
-   val rows=root.getJSONArray("products")
-   val row=(0 until rows.length()).map{rows.getJSONObject(it)}.single{it.getString("id")=="bsk-liposofer"}
-   change(row,row.getJSONObject("reportedIdentityEvidence"))
-   return root.toString()
+  val root = Json.parseToJsonElement(raw).jsonObject
+  fun altered(change: (JsonObject) -> JsonObject): String {
+   val rows = root.getValue("products").jsonArray.map { value ->
+    if (value.jsonObject["id"] == JsonPrimitive("bsk-liposofer")) change(value.jsonObject) else value
+   }
+   return JsonObject(root + ("products" to JsonArray(rows))).toString()
   }
-  assertNull(IranProductEvidence.read(altered{_,e->e.put("source","https://example.org/other")}))
-  assertNull(IranProductEvidence.read(altered{_,e->e.put("status","APPROVED")}))
-  assertNull(IranProductEvidence.read(altered{_,e->e.getJSONObject("identity").put("dose",1)}))
-  assertNull(IranProductEvidence.read(altered{row,_->row.put("reportedIdentityEvidence",org.json.JSONObject.NULL)}))
-  assertNull(IranProductEvidence.read(altered{row,_->row.put("status","retail_reference")}))
+  fun alteredEvidence(change: (JsonObject) -> JsonObject) = altered { row ->
+   JsonObject(row + ("reportedIdentityEvidence" to change(row.getValue("reportedIdentityEvidence").jsonObject)))
+  }
+  assertNull(IranProductEvidence.read(alteredEvidence { JsonObject(it + ("source" to JsonPrimitive("https://example.org/other"))) }))
+  assertNull(IranProductEvidence.read(alteredEvidence { JsonObject(it + ("status" to JsonPrimitive("APPROVED"))) }))
+  assertNull(IranProductEvidence.read(alteredEvidence {
+   val identity = JsonObject(it.getValue("identity").jsonObject + ("dose" to JsonPrimitive(1)))
+   JsonObject(it + ("identity" to identity))
+  }))
+  assertNull(IranProductEvidence.read(altered { JsonObject(it + ("reportedIdentityEvidence" to JsonNull)) }))
+  assertNull(IranProductEvidence.read(altered { JsonObject(it + ("status" to JsonPrimitive("retail_reference"))) }))
  }
 }
