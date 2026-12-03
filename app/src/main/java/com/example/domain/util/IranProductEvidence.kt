@@ -3,7 +3,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 val iranEvidenceStatus = mapOf("pending" to "بررسی نشده","manufacturer_reference" to "مرجع سازنده؛ اولیه","retail_reference" to "مرجع فروشگاهی؛ اولیه","conflict" to "تعارض اطلاعات")
-@Serializable data class IranEvidenceProduct(val id:String,val nameFa:String,val categoryId:String,val status:String,val manufacturer:String?,val manufacturerSku:String?,val pack:String?,val ingredients:List<String>,val sources:List<String>,val photoStatus:String,val photoReference:String?,val note:String,val irc:String?,val gtin:String?,val clinicalApproval:String?,val photoRights:String,val stock:String)
+@Serializable data class IranEvidenceProduct(val id:String,val nameFa:String,val categoryId:String,val status:String,val manufacturer:String?,val manufacturerSku:String?,val pack:String?,val ingredients:List<String>,val sources:List<String>,val photoStatus:String,val photoReference:String?,val note:String,val irc:String?,val gtin:String?,val clinicalApproval:String?,val photoRights:String,val stock:String,val reviewGroup:String? = null)
 @Serializable data class IranEvidenceLedger(val schemaVersion:Int,val revision:String,val mode:String,val retrievedOn:String,val products:List<IranEvidenceProduct>)
 object IranProductEvidence {
  private fun link(s:String)=Regex("^https://[^\\s/]+.*$").matches(s)
@@ -14,6 +14,8 @@ object IranProductEvidence {
   require(d.products.all{p->
    p.id.isNotBlank()&&p.nameFa.isNotBlank()&&p.categoryId.isNotBlank()&&p.status in iranEvidenceStatus&&p.note.isNotBlank()&&
    listOf(p.manufacturer,p.manufacturerSku,p.pack).all{it==null||it.isNotBlank()}&&p.ingredients.all{it.isNotBlank()}&&p.sources.all(::link)&&
+   (p.reviewGroup == null || (p.categoryId == "calcium_growth" && p.reviewGroup == "supplement") ||
+    (p.categoryId == "infant_formula" && p.reviewGroup == "special_formula")) &&
    p.irc==null&&p.gtin==null&&p.clinicalApproval==null&&p.photoRights=="not_cleared"&&p.stock=="unknown"&&
    (if(p.status=="pending")p.sources.isEmpty() else p.sources.isNotEmpty())&&
    (if(p.photoStatus=="not_matched")p.photoReference==null else p.photoStatus=="front_match_candidate"&&p.photoReference?.let(::link)==true)

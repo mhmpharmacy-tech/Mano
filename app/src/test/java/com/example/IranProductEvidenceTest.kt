@@ -10,6 +10,10 @@ class IranProductEvidenceTest{
   val file=listOf(File("../src/data/clinical-rules/iran-product-evidence.json"),File("src/data/clinical-rules/iran-product-evidence.json")).first{it.isFile}
   val raw=file.readText()
   val d=requireNotNull(IranProductEvidence.read(raw))
+  assertEquals("special_formula",d.products.single{it.id=="aptamil-pepti-1"}.reviewGroup)
+  assertEquals("supplement",d.products.single{it.id=="vitabiotics-osteocare"}.reviewGroup)
+  assertNull(IranProductEvidence.read(raw.replace("\"special_formula\"","\"supplement\"")))
+  assertNull(IranProductEvidence.read(raw.replace("\"reviewGroup\"","\"unexpectedGroup\"")))
   assertEquals(97,d.products.size)
   assertEquals(1,d.products.count{it.status=="pending"})
   assertEquals(96,IranProductEvidence.filter(d,"","RESEARCHED").size)
