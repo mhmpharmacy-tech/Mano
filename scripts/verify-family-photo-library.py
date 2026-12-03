@@ -34,6 +34,11 @@ def verify(data=DATA, catalog_path=CATALOG):
             value = identity.get(field)
             if not isinstance(value, str) or not value.strip() or value != reported.get(field):
                 raise ValueError('Packaging identity missing or inconsistent: ' + field)
+        if e.get('imageOrigin') != 'real_photograph':
+            raise ValueError('Verified photo must declare real photograph origin')
+        image_source = urlparse(e.get('sourceImageUrl', ''))
+        if image_source.scheme != 'https' or not image_source.hostname or image_source.username or image_source.password:
+            raise ValueError('Missing source image provenance')
         evidence = e['identityReview']
         url = urlparse(evidence.get('sourceUrl', ''))
         if url.scheme != 'https' or not url.netloc or url.username or url.password or not evidence.get('reviewedBy', '').strip() or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', evidence.get('reviewedOn', '')) or evidence.get('status') != 'verified':

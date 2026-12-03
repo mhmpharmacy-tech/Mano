@@ -25,6 +25,7 @@ class LibraryTest(unittest.TestCase):
             image.parent.mkdir(parents=True)
             image.write_bytes(data)
             entry = dict(category='medicine', id='first', sha256=hashlib.sha256(data).hexdigest(), packagingIdentity=ident,
+                         imageOrigin='real_photograph', sourceImageUrl='https://example.org/photo.webp',
                          identityReview=dict(status='verified', sourceUrl='https://example.org/label', reviewedBy='reviewer', reviewedOn='2026-12-03'), reusePermission='verified')
             lib = dict(schemaVersion=1, entries=[entry], representatives={p['id']:dict(id='first', name='First') for p in products[:2]})
             path = root / 'family-photo-library.json'
@@ -40,6 +41,11 @@ class LibraryTest(unittest.TestCase):
             entry['packagingIdentity'] = {**ident, 'pack':'200 ml'}; write()
             with self.assertRaises(ValueError): m.verify(root, catalog)
             entry['packagingIdentity'] = ident; write()
+            entry['imageOrigin'] = 'generated'; write()
+            with self.assertRaises(ValueError): m.verify(root, catalog)
+            entry['imageOrigin'] = 'real_photograph'; entry['sourceImageUrl'] = ''; write()
+            with self.assertRaises(ValueError): m.verify(root, catalog)
+            entry['sourceImageUrl'] = 'https://example.org/photo.webp'; write()
             (image.parent/'unexpected.webp').write_bytes(data)
             with self.assertRaises(ValueError): m.verify(root, catalog)
 
