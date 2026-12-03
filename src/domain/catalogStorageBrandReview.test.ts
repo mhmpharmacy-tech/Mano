@@ -1,4 +1,5 @@
 import test from 'node:test';
+import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as data} from './unifiedProductReview.ts';
 import {reportedBrandGroup,productStorageEvidence} from './catalogStorageBrandReview.ts';
@@ -12,8 +13,32 @@ test('representative stable across a reported group, strengths and forms remain 
  assert.ok(group.every(r=>!r.labelVerified&&!r.clinicalApproved));
 });
 test('storage only applies to the exact product, unknown remains unknown',()=>{
- assert.match(productStorageEvidence('base:zisttakhmir-pedilact')?.after??'',/۲ ماه/);
- assert.match(productStorageEvidence('base:zisttakhmir-kidilact')?.after??'',/مشخص نیست/);
+ assert.match(productStorageEvidence('base:zisttakhmir-pedilact')?.discard??'',/دو ماه/);
+ assert.match(productStorageEvidence('base:zisttakhmir-kidilact')?.after??'',/مشخص نشده/);
  assert.equal(productStorageEvidence('family:clavicillin-kowsar'),undefined);
  assert.equal(productStorageEvidence('base:biogaia-drops'),undefined);
+});
+
+test('every registry group remains stable and disjoint',()=>{
+ const seen=new Set<string>();
+ for(const g of registry.brandGroups){
+  assert.equal(g.keys[0],g.representativeKey);
+  for(const key of g.keys){
+   assert.ok(!seen.has(key));seen.add(key);
+   const row=data.items.find(p=>p.key===key);
+   assert.ok(row);
+   assert.deepEqual(reportedBrandGroup(row).map(p=>p.key),g.keys);
+  }
+ }
+ assert.equal(seen.size,206);
+});
+test('all five storage records reference actual catalog keys and remain distinct',()=>{
+ assert.equal(registry.storage.length,5);
+ for(const row of registry.storage){
+  assert.ok(data.items.some(p=>p.key===row.key));
+  assert.deepEqual(productStorageEvidence(row.key),row);
+ }
+ assert.match(productStorageEvidence('base:zisttakhmir-kidiguard')?.before??'',/۲۵/);
+ assert.match(productStorageEvidence('base:zisttakhmir-kidilact-zinc')?.after??'',/بلافاصله/);
+ assert.equal(productStorageEvidence('unknown'),undefined);
 });
