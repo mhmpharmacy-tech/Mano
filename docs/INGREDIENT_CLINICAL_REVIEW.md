@@ -2,9 +2,9 @@
 
 ## Iranian product identities under review
 
-On 2026-12-03 the 61 products originally awaiting structured identities were reconciled in the [product queue](review/clinical-coverage-reconciliation-20261203.json). Four now have brand-reported qualitative identities in the shared catalog. ZinkPlus Juice, Omega-3 Plus and OsteoJuice await their Iranian quantitative labels. Both Fefol Kids drop strengths share a 15 mL presentation; the existing catalog entry does not identify which one it represents. No strength was assigned.
+Seven of the original 61 products now have structured identities in the shared catalog. Three are the photographed Iranian Sanostol syrups (plain, with Iron Plus, and Plus Zinc). Each has a separate [carton transcription](review/iran-cartons-20261203) with its photographed 155 mL pack, nutrient quantities per 5 mL, company roles and photo fingerprints. The plain pack resolves the retail size conflict for that presentation. Its panel does not list calcium. Older market reports are retained as history. No administration regimen has been added.
 
-The other 57 have source-attributed Iranian-market worksheets (partial components, form and package). For plain Sanostol the retail listings report 155 mL, 200 g and 200 mL, so its catalog pack is unset. The remaining 56 still require structured catalog identity. All 68 unlinked items remain in the review queue. No worksheet creates a profile match, dose or publication authorization.
+ZinkPlus Juice, Omega-3 Plus and OsteoJuice await their local quantitative labels. Fefol Kids drops have two strengths in the same 15 mL presentation; the current entry does not distinguish them. The remaining 54 members of the original cohort have source-attributed market worksheets. All 68 unlinked items remain in the [product queue](review/clinical-coverage-reconciliation-20261203.json) for the relevant next review.
 
 ## Current inventory and scope
 

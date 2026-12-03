@@ -42,7 +42,7 @@ test('coverage reconciliation queue exactly matches unlinked supplement and coug
   assert.equal(p.sourceStatus,row.sourceStatus,p.productKey);
   assert.deepEqual(p.sourceUrls,row.sources,p.productKey);
   assert.deepEqual(p.duplicateCandidates,row.duplicateCandidates,p.productKey);
-  assert.ok(['NEEDS_STRUCTURED_IDENTITY','SOURCE_CONFLICT','NEEDS_FORMULATION_RECONCILIATION','REPORTED_IDENTITY_PENDING_LOCAL_LABEL'].includes(p.status),p.productKey);
+  assert.ok(['NEEDS_STRUCTURED_IDENTITY','SOURCE_CONFLICT','NEEDS_FORMULATION_RECONCILIATION','REPORTED_IDENTITY_PENDING_LOCAL_LABEL','CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW'].includes(p.status),p.productKey);
   if (p.status === 'REPORTED_IDENTITY_PENDING_LOCAL_LABEL') {
    assert.equal(row.sourceStatus, 'manufacturer_reference', p.productKey);
    assert.ok(row.reportedIdentity?.active && row.reportedIdentity.form, p.productKey);
@@ -114,10 +114,49 @@ test('Iranian market worksheet retains source attribution and disputed identity 
   }
   assert.ok(draft.sources.length && draft.sources.every(s => new URL(s).protocol === 'https:'));
  }
- assert.equal(drafts.get('base:multi-sanostol')?.reportedPack, null);
  assert.equal(drafts.get('family:bb-cold-goldaru')?.reportedPack, null);
  assert.deepEqual(drafts.get('family:pediabest-cough')?.reportedComponents, []);
  const fefol = unifiedProductReview.items.find(p => p.key === 'base:intrapharm-fefol-kids');
  assert.equal(fefol?.reportedIdentity?.strength, null);
  assert.equal(fefol?.reportedIdentity?.pack, '15 mL');
+});
+
+test('Sanostol carton variants retain distinct nutrient panels per 5 mL', () => {
+ const variants = [
+  {id: 'multi-sanostol', d3: 800, b12: 5, mineral: null},
+  {id: 'sanostol-plus-iron', d3: 400, b12: 5, mineral: {name: 'iron', value: 10, salt: 86.4}},
+  {id: 'sanostol-plus-zinc', d3: 400, b12: 0.5, mineral: {name: 'zinc', value: 5, salt: 35}},
+ ];
+ for (const {id, d3, b12, mineral} of variants) {
+  const panel = JSON.parse(readFileSync(new URL(`../../docs/review/iran-cartons-20261203/${id}.json`, import.meta.url), 'utf8')) as {
+   productKey: string; compositionBasis: {value: number; unit: string};
+   composition: Array<{nutrient: string; amount: number; unit: string; labelForm?: {amount?: number}}>;
+  };
+  assert.equal(panel.productKey, 'base:' + id);
+  assert.deepEqual(panel.compositionBasis, {value: 5, unit: 'mL'});
+  const product = unifiedProductReview.items.find(p => p.key === panel.productKey);
+  assert.ok(product?.reportedIdentity);
+  assert.equal(product.pack, '155 mL');
+  assert.equal(product.reportedIdentity.pack, product.pack);
+  assert.equal(product.ingredients.length, panel.composition.length);
+  assert.equal(product.clinicalApproved, false);
+  assert.equal(product.labelVerified, false);
+  assert.equal(ingredientReviewFor(product), null);
+  const nutrient = (key: string) => panel.composition.find(row => row.nutrient === key);
+  assert.equal(nutrient('D3')?.amount, d3);
+  assert.equal(nutrient('D3')?.unit, 'IU');
+  assert.equal(nutrient('B12')?.amount, b12);
+  assert.equal(nutrient('B12')?.unit, 'mcg');
+  assert.deepEqual(panel.composition.filter(row => row.nutrient === 'calcium').map(row => row.amount),
+   id === 'sanostol-plus-iron' ? [5, 2.3] : []);
+  assert.deepEqual(panel.composition.filter(row => ['iron', 'zinc'].includes(row.nutrient)).map(row => row.nutrient),
+   mineral ? [mineral.name] : []);
+  if (mineral) {
+   assert.equal(nutrient(mineral.name)?.amount, mineral.value);
+   assert.equal(nutrient(mineral.name)?.unit, 'mg');
+   assert.equal(nutrient(mineral.name)?.labelForm?.amount, mineral.salt);
+  }
+  assert.deepEqual(product.ingredients.map(value => value.split(' — ')[1]),
+   panel.composition.map(row => `${row.amount} ${row.unit} / 5 mL`));
+ }
 });

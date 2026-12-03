@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.9",
+  "revision": "2026-12-03.10",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -8,82 +8,150 @@
       "id": "multi-sanostol",
       "nameFa": "شربت مولتی سانستول (ساده)",
       "categoryId": "multivitamin",
-      "status": "conflict",
-      "manufacturer": null,
+      "status": "manufacturer_reference",
+      "manufacturer": "شرکت داروسازی روژین",
       "manufacturerSku": null,
-      "pack": null,
+      "pack": "155 mL",
       "ingredients": [
-        "ویتامین A",
-        "ویتامین C",
-        "ویتامین E",
-        "ویتامین D3",
-        "ویتامین‌های گروه B",
-        "کلسیم گلوکونات",
-        "کلسیم فسفولاکتات"
+        "ویتامین A — 1200 IU / 5 mL",
+        "ویتامین C — 100 mg / 5 mL",
+        "ویتامین E — 14 IU / 5 mL",
+        "ویتامین D3 — 800 IU / 5 mL",
+        "ویتامین B1 — 0.8 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "نیاسین — 5 mg / 5 mL",
+        "ویتامین B5 — 2 mg / 5 mL",
+        "ویتامین B6 — 0.4 mg / 5 mL",
+        "فولیک اسید — 150 mcg / 5 mL",
+        "ویتامین B12 — 5 mcg / 5 mL"
       ],
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
         "https://darunex.com/product/sunstol-simple-syrup/",
         "https://digionlinepharmacy.com/product/multi-sanostol/",
         "https://www.davacenter.com/product/rougine-syrup-200ml/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "نسخه ساده؛ دارونکس ۱۵۵ میلی‌لیتر، دیجی‌فارماسی ۲۰۰ گرم و دواسنتر ۲۰۰ میلی‌لیتر نوشته‌اند. اندازه بسته و مقدار ترکیبات به تطبیق برچسب ایران نیاز دارد. نسخه‌های آهن‌دار، زینک‌دار و بدون قند جدا هستند.",
+      "note": "رونویسی جدول جعبه ایرانی ۱۵۵ میلی‌لیتری؛ مقادیر به ازای ۵ میلی‌لیتر شربت هستند. اعداد ۲۰۰ گرم و ۲۰۰ میلی‌لیتر در فهرست‌های فروشگاهی به این بسته تعمیم داده نمی‌شوند. در جدول همین بسته کلسیم درج نشده است.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "مولتی‌ویتامین",
+          "form": "شربت خوراکی",
+          "strength": null,
+          "pack": "155 mL",
+          "manufacturer": "شرکت داروسازی روژین",
+          "authorizationHolder": "شرکت داروسازی روژین"
+        }
+      }
     },
     {
       "id": "sanostol-plus-iron",
       "nameFa": "شربت مولتی ویتامین سانستول پلاس آهن",
       "categoryId": "multivitamin",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "155 mL",
       "ingredients": [
-        "مولتی‌ویتامین",
-        "آهن"
+        "ویتامین A — 1200 IU / 5 mL",
+        "ویتامین C — 50 mg / 5 mL",
+        "ویتامین E — 9 IU / 5 mL",
+        "ویتامین D3 — 400 IU / 5 mL",
+        "ویتامین B1 — 0.8 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "نیاسین — 5 mg / 5 mL",
+        "ویتامین B5 — 2 mg / 5 mL",
+        "ویتامین B6 — 0.4 mg / 5 mL",
+        "کلسیم (از گلوکونات) — 5 mg / 5 mL",
+        "کلسیم (از فسفولاکتات) — 2.3 mg / 5 mL",
+        "فولیک اسید — 150 mcg / 5 mL",
+        "ویتامین B12 — 5 mcg / 5 mL",
+        "آهن — 10 mg / 5 mL"
       ],
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
         "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
         "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "نوع آهن‌دار؛ مقدار آهن المنتال و سایر اجزا تأیید نشده. IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "رونویسی جدول جعبه ایرانی ۱۵۵ میلی‌لیتری؛ مقادیر به ازای ۵ میلی‌لیتر شربت هستند. آهن و دو ردیف کلسیم با مقدار نمک‌هایشان جدا ثبت شده‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "مولتی‌ویتامین + کلسیم + آهن",
+          "form": "شربت خوراکی",
+          "strength": "آهن 10 mg / 5 mL",
+          "pack": "155 mL",
+          "manufacturer": null,
+          "authorizationHolder": "Rougine Pharmed Co."
+        }
+      }
     },
     {
       "id": "sanostol-plus-zinc",
       "nameFa": "شربت مولتی ویتامین سانستول پلاس زینک",
       "categoryId": "multivitamin",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "155 mL",
       "ingredients": [
-        "مولتی‌ویتامین",
-        "روی"
+        "ویتامین A — 1000 IU / 5 mL",
+        "ویتامین C — 50 mg / 5 mL",
+        "ویتامین E — 1.5 IU / 5 mL",
+        "ویتامین D3 — 400 IU / 5 mL",
+        "ویتامین B1 — 0.8 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "نیاسین — 5 mg / 5 mL",
+        "ویتامین B5 — 2 mg / 5 mL",
+        "ویتامین B6 — 0.4 mg / 5 mL",
+        "فولیک اسید — 150 mcg / 5 mL",
+        "ویتامین B12 — 0.5 mcg / 5 mL",
+        "روی — 5 mg / 5 mL"
       ],
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
         "https://sabads.com/product/sanostol-multi-vitamin-plus-zinc-syrup-155ml/",
         "https://ebneyamin.ir/Store/multi-sanostol-plus-zinc-syrup-155-ml/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "نوع روی‌دار؛ مقدار روی المنتال تأیید نشده. IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "رونویسی جدول جعبه ایرانی ۱۵۵ میلی‌لیتری؛ مقادیر به ازای ۵ میلی‌لیتر شربت هستند. در هر ۵ میلی‌لیتر، ۵ میلی‌گرم روی و ۳۵ میلی‌گرم زینک گلوکونات برچسب‌خوانی شد.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "مولتی‌ویتامین + روی",
+          "form": "شربت خوراکی",
+          "strength": "روی 5 mg / 5 mL",
+          "pack": "155 mL",
+          "manufacturer": null,
+          "authorizationHolder": "شرکت روژین فارمد"
+        }
+      }
     },
     {
       "id": "vivakids-multivitamin-liquid",
