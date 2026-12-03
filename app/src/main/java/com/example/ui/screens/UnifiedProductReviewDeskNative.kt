@@ -304,7 +304,7 @@ internal fun nativeReportedBrandGroup(p:JSONObject,rows:List<JSONObject>,registr
  val identity=p.optJSONObject("reportedIdentity")?:return emptyList()
  val fields=listOf("active","strength","form")
  if(fields.any{(identity.opt(it) as? String).isNullOrBlank()})return emptyList()
- val special=Regex("فورت|پلاس|گات|forte|plus|\\\\bgut\\\\b|retard|آهسته|extended",RegexOption.IGNORE_CASE)
+ val special=Regex("""فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended""",RegexOption.IGNORE_CASE)
  val members=keys.map{key->rows.find{it.optString("key")==key}?:return emptyList()}
  if(members.any{q->val i=q.optJSONObject("reportedIdentity");q.optString("group")!="medicine"||q.optString("sourceCategory")!="medicine"||q.optString("sourceStatus")=="conflict"||(q.opt("company") as? String).isNullOrBlank()||special.containsMatchIn(q.optString("name"))||i==null||fields.any{i.opt(it)!=identity.opt(it)}})return emptyList()
  return if(members.map{it.optString("company")}.distinct().size>1)members else emptyList()
