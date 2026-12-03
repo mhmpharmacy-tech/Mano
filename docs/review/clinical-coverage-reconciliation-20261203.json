@@ -5,247 +5,12 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 130,
-    "linked": 316,
-    "pending": 68
+    "profiles": 136,
+    "linked": 322,
+    "pending": 62
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
-    {
-      "productKey": "base:multi-sanostol",
-      "group": "supplement",
-      "name": "شربت مولتی سانستول (ساده)",
-      "reportedIdentity": {
-        "active": "مولتی‌ویتامین",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "155 mL",
-        "manufacturer": "شرکت داروسازی روژین",
-        "authorizationHolder": "شرکت داروسازی روژین"
-      },
-      "reportedIngredients": [
-        "ویتامین A — 1200 IU / 5 mL",
-        "ویتامین C — 100 mg / 5 mL",
-        "ویتامین E — 14 IU / 5 mL",
-        "ویتامین D3 — 800 IU / 5 mL",
-        "ویتامین B1 — 0.8 mg / 5 mL",
-        "ویتامین B2 — 0.8 mg / 5 mL",
-        "نیاسین — 5 mg / 5 mL",
-        "ویتامین B5 — 2 mg / 5 mL",
-        "ویتامین B6 — 0.4 mg / 5 mL",
-        "فولیک اسید — 150 mcg / 5 mL",
-        "ویتامین B12 — 5 mcg / 5 mL"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
-        "https://darunex.com/product/sunstol-simple-syrup/",
-        "https://digionlinepharmacy.com/product/multi-sanostol/",
-        "https://www.davacenter.com/product/rougine-syrup-200ml/"
-      ],
-      "duplicateCandidates": [],
-      "status": "CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "status": "CARTON_TRANSCRIBED",
-        "url": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
-        "accessed": "2026-12-03",
-        "reportedPack": "155 mL",
-        "reportedForm": "oral syrup",
-        "note": "Carton-specific transcription of the Iranian presentation; the composition denominator is 5 mL.",
-        "integrationBlocker": "Review profile linkage and clinical evidence separately from carton identity.",
-        "priorMarketReview": {
-          "publisher": "DR. KADE (German variant); Iranian retail reports",
-          "url": "https://www.sanostol.de/produkte/multi-sanostol-sirup/",
-          "additionalUrls": [
-            "https://digionlinepharmacy.com/product/multi-sanostol/",
-            "https://www.davacenter.com/product/rougine-syrup-200ml/",
-            "https://www.sanostol.de/produkte/sanostol-multi-vitamine/"
-          ],
-          "reportedComposition": "Iranian retailers report vitamins A, D, C, E, B and calcium. German medicinal syrup lists calcium gluconate and calcium phospholactate as excipients, not established supplemental elemental calcium; the German food supplement is also a distinct product.",
-          "reportedPack": "Iranian retail listings: Darunex 155 mL, Digi Online Pharmacy 200 g, Dava Center 200 mL. The German 300 g pack does not resolve the Iranian presentation.",
-          "note": "Do not equate German medicine, German food supplement and Iranian product. No mass-volume conversion without density or current local label.",
-          "integrationBlocker": "Exact Iranian formulation and package denominator unresolved; local manufacturer evidence required.",
-          "accessed": "2026-12-03",
-          "status": "REPORTED_NOT_VERIFIED",
-          "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
-          "iranMarketDraft": {
-            "reportedComponents": [
-              "ویتامین A",
-              "ویتامین C",
-              "ویتامین D",
-              "ویتامین E",
-              "ویتامین‌های گروه B"
-            ],
-            "reportedForm": "شربت خوراکی",
-            "reportedPack": null,
-            "sources": [
-              "https://darunex.com/product/sunstol-simple-syrup/",
-              "https://digionlinepharmacy.com/product/multi-sanostol/",
-              "https://www.davacenter.com/product/rougine-syrup-200ml/"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "productKey": "base:sanostol-plus-iron",
-      "group": "supplement",
-      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
-      "reportedIdentity": {
-        "active": "مولتی‌ویتامین + کلسیم + آهن",
-        "form": "شربت خوراکی",
-        "strength": "آهن 10 mg / 5 mL",
-        "pack": "155 mL",
-        "manufacturer": null,
-        "authorizationHolder": "Rougine Pharmed Co."
-      },
-      "reportedIngredients": [
-        "ویتامین A — 1200 IU / 5 mL",
-        "ویتامین C — 50 mg / 5 mL",
-        "ویتامین E — 9 IU / 5 mL",
-        "ویتامین D3 — 400 IU / 5 mL",
-        "ویتامین B1 — 0.8 mg / 5 mL",
-        "ویتامین B2 — 0.8 mg / 5 mL",
-        "نیاسین — 5 mg / 5 mL",
-        "ویتامین B5 — 2 mg / 5 mL",
-        "ویتامین B6 — 0.4 mg / 5 mL",
-        "کلسیم (از گلوکونات) — 5 mg / 5 mL",
-        "کلسیم (از فسفولاکتات) — 2.3 mg / 5 mL",
-        "فولیک اسید — 150 mcg / 5 mL",
-        "ویتامین B12 — 5 mcg / 5 mL",
-        "آهن — 10 mg / 5 mL"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
-        "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
-        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
-      ],
-      "duplicateCandidates": [],
-      "status": "CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "status": "CARTON_TRANSCRIBED",
-        "url": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
-        "accessed": "2026-12-03",
-        "reportedPack": "155 mL",
-        "reportedForm": "oral syrup",
-        "note": "Carton-specific transcription of the Iranian presentation; the composition denominator is 5 mL.",
-        "integrationBlocker": "Review profile linkage and clinical evidence separately from carton identity.",
-        "priorMarketReview": {
-          "publisher": "DR. KADE (German variant); Iranian retail reports",
-          "url": "https://www.sanostol.de/produkte/sanostol-plus-eisen/",
-          "additionalUrls": [
-            "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/",
-            "https://fardamarket.com/product/1005960/multivitamin-plus-iron-syrup-155-ml-sunstol"
-          ],
-          "reportedComposition": "German supplement reports 3.3 mg iron per 10 mL and nine vitamins, age 6+. Iranian 155 mL product is reported as local manufacture; retail table has an inappropriate capsule denominator.",
-          "reportedPack": "German 230/460 mL; Iranian retail 155 mL.",
-          "note": "No transfer of German age or iron quantity to Iranian product. Resolve elemental iron, serving basis and vitamin A/D overlap; keep overdose precautions.",
-          "integrationBlocker": "Local manufacturer label and denominator required; no dose.",
-          "accessed": "2026-12-03",
-          "status": "REPORTED_NOT_VERIFIED",
-          "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
-          "iranMarketDraft": {
-            "reportedComponents": [
-              "مولتی‌ویتامین",
-              "آهن"
-            ],
-            "reportedForm": "شربت خوراکی",
-            "reportedPack": {
-              "value": 155,
-              "unit": "mL"
-            },
-            "sources": [
-              "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "productKey": "base:sanostol-plus-zinc",
-      "group": "supplement",
-      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
-      "reportedIdentity": {
-        "active": "مولتی‌ویتامین + روی",
-        "form": "شربت خوراکی",
-        "strength": "روی 5 mg / 5 mL",
-        "pack": "155 mL",
-        "manufacturer": null,
-        "authorizationHolder": "شرکت روژین فارمد"
-      },
-      "reportedIngredients": [
-        "ویتامین A — 1000 IU / 5 mL",
-        "ویتامین C — 50 mg / 5 mL",
-        "ویتامین E — 1.5 IU / 5 mL",
-        "ویتامین D3 — 400 IU / 5 mL",
-        "ویتامین B1 — 0.8 mg / 5 mL",
-        "ویتامین B2 — 0.8 mg / 5 mL",
-        "نیاسین — 5 mg / 5 mL",
-        "ویتامین B5 — 2 mg / 5 mL",
-        "ویتامین B6 — 0.4 mg / 5 mL",
-        "فولیک اسید — 150 mcg / 5 mL",
-        "ویتامین B12 — 0.5 mcg / 5 mL",
-        "روی — 5 mg / 5 mL"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
-        "https://sabads.com/product/sanostol-multi-vitamin-plus-zinc-syrup-155ml/",
-        "https://ebneyamin.ir/Store/multi-sanostol-plus-zinc-syrup-155-ml/"
-      ],
-      "duplicateCandidates": [],
-      "status": "CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "status": "CARTON_TRANSCRIBED",
-        "url": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
-        "accessed": "2026-12-03",
-        "reportedPack": "155 mL",
-        "reportedForm": "oral syrup",
-        "note": "Carton-specific transcription of the Iranian presentation; the composition denominator is 5 mL.",
-        "integrationBlocker": "Review profile linkage and clinical evidence separately from carton identity.",
-        "priorMarketReview": {
-          "publisher": "Iranian retail reports",
-          "url": "https://digitandorost.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84/",
-          "additionalUrls": [
-            "https://www.davacenter.com/product/sanostol-syrup-155ml/"
-          ],
-          "reportedComposition": "Multivitamin plus zinc gluconate reported; elemental zinc basis and serving denominator not verified.",
-          "reportedPack": "155 mL reported.",
-          "note": "Retail source equates a teaspoon to 50 mL, an erroneous volume instruction. Do not import its administration instructions or silently normalize to an assumed product dose.",
-          "integrationBlocker": "Obtain current local label and measuring device information; resolve serving and elemental zinc basis.",
-          "accessed": "2026-12-03",
-          "status": "REPORTED_NOT_VERIFIED",
-          "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
-          "iranMarketDraft": {
-            "reportedComponents": [
-              "مولتی‌ویتامین",
-              "روی"
-            ],
-            "reportedForm": "شربت خوراکی",
-            "reportedPack": {
-              "value": 155,
-              "unit": "mL"
-            },
-            "sources": [
-              "https://digitandorost.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84/"
-            ]
-          }
-        }
-      }
-    },
     {
       "productKey": "base:eurhovital-kinder-multivitamin",
       "group": "supplement",
@@ -876,54 +641,6 @@
             "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
           ]
         }
-      }
-    },
-    {
-      "productKey": "base:eurhovital-zinc-plus",
-      "group": "supplement",
-      "name": "شربت زینک پلاس یوروویتال",
-      "reportedIdentity": {
-        "active": "روی + ویتامین C + ویتامین‌های گروه B",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [
-        "روی",
-        "ویتامین C",
-        "ویتامین‌های گروه B"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
-        "https://hakimanteb.com/products/شربت-زینک-پلاس/",
-        "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
-      ],
-      "duplicateCandidates": [],
-      "status": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Hakiman Teb (Iranian brand supplier)",
-        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3/",
-        "reportedComposition": "Zinc, B vitamins, vitamin C; full quantitative label and elemental zinc not established.",
-        "note": "Supplier is not confirmed manufacturer; no universal antibiotic spacing or height/appetite claim copied.",
-        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "clinicalReferences": [
-          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
-          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
-          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
-        ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
-        "additionalUrls": [
-          "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/"
-        ]
       }
     },
     {
@@ -2149,56 +1866,6 @@
       }
     },
     {
-      "productKey": "base:eurhovital-omega3-plus",
-      "group": "supplement",
-      "name": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
-      "reportedIdentity": {
-        "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [
-        "EPA",
-        "DHA",
-        "ویتامین A",
-        "ویتامین D",
-        "ویتامین E"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
-        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
-        "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
-      ],
-      "duplicateCandidates": [],
-      "status": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Hakiman Teb brand supplier",
-        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
-        "additionalUrls": [
-          "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/"
-        ],
-        "reportedComposition": "Fish oil, EPA and DHA; catalog additionally reports A/D/E. Exact full local quantitative table not confirmed.",
-        "note": "Distinguish total oil from EPA+DHA and check vitamins, fish allergens and cumulative exposure.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
-        "clinicalReferences": [
-          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
-          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
-        ],
-        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
-        "directDualSourceVerification": "not established"
-      }
-    },
-    {
       "productKey": "base:eurhovital-omega3-zinc-kids",
       "group": "supplement",
       "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
@@ -2477,55 +2144,6 @@
             "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
           ]
         }
-      }
-    },
-    {
-      "productKey": "base:eurhovital-osteo-juice",
-      "group": "supplement",
-      "name": "شربت استئو جویس یوروویتال",
-      "reportedIdentity": {
-        "active": "کلسیم + منیزیم + روی + ویتامین D",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [
-        "کلسیم",
-        "منیزیم",
-        "روی",
-        "ویتامین D"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
-        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
-        "https://genesabz.com/product/14916/eurovital-osteojuice"
-      ],
-      "duplicateCandidates": [],
-      "status": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Hakiman Teb brand supplier",
-        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
-        "additionalUrls": [
-          "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/"
-        ],
-        "reportedComposition": "Calcium, magnesium, zinc, vitamin D; retail reports carbonate, hydroxide and gluconate salts.",
-        "note": "Local manufacturer and elemental basis/serving need confirmation; do not infer increased final height.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
-        "clinicalReferences": [
-          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
-          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
-        ],
-        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
-        "directDualSourceVerification": "not established"
       }
     },
     {
@@ -3613,23 +3231,15 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:vivakids-zinc-plus",
-      "base:alhavi-neo-zinc",
-      "base:hihealth-zinc-sulfate-drops",
-      "base:pediabest-ad-drops",
-      "base:hihealth-camvit-ad",
-      "base:hegmatan-ad-drops",
-      "base:kharazmi-adsol",
-      "family:zingavish-artiman",
-      "family:bronchotidi-toliddaru",
-      "family:asmavit-vitabiotics",
-      "family:respovit-vitane",
-      "family:zadiron-30",
-      "family:artiman-thyme-120",
-      "family:dineh-avipact-120"
+      "base:multi-sanostol",
+      "base:sanostol-plus-iron",
+      "base:sanostol-plus-zinc",
+      "base:eurhovital-zinc-plus",
+      "base:eurhovital-omega3-plus",
+      "base:eurhovital-osteo-juice"
     ],
-    "newLinked": 0,
-    "reason": "Final 14 pending identity-evidence annotations; all outstanding rows documented, not clinically validated."
+    "newLinked": 6,
+    "reason": "Exact reported identity linked for review only; no local label or executable dose approval."
   },
   "completedIdentityLinks": [
     {
@@ -3864,6 +3474,218 @@
       "profileId": "supplement-pediabest-multivitamin-syrup-review",
       "status": "REPORTED_NOT_VERIFIED",
       "source": "https://www.pediabest.com/multivitamin/"
+    },
+    {
+      "productKey": "base:multi-sanostol",
+      "profileId": "sanostol-multivitamin-carton-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
+      "priorQueueStatus": "CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW",
+      "identityEvidenceReview": {
+        "status": "CARTON_TRANSCRIBED",
+        "url": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
+        "accessed": "2026-12-03",
+        "reportedPack": "155 mL",
+        "reportedForm": "oral syrup",
+        "note": "Carton-specific transcription of the Iranian presentation; the composition denominator is 5 mL.",
+        "integrationBlocker": "Review profile linkage and clinical evidence separately from carton identity.",
+        "priorMarketReview": {
+          "publisher": "DR. KADE (German variant); Iranian retail reports",
+          "url": "https://www.sanostol.de/produkte/multi-sanostol-sirup/",
+          "additionalUrls": [
+            "https://digionlinepharmacy.com/product/multi-sanostol/",
+            "https://www.davacenter.com/product/rougine-syrup-200ml/",
+            "https://www.sanostol.de/produkte/sanostol-multi-vitamine/"
+          ],
+          "reportedComposition": "Iranian retailers report vitamins A, D, C, E, B and calcium. German medicinal syrup lists calcium gluconate and calcium phospholactate as excipients, not established supplemental elemental calcium; the German food supplement is also a distinct product.",
+          "reportedPack": "Iranian retail listings: Darunex 155 mL, Digi Online Pharmacy 200 g, Dava Center 200 mL. The German 300 g pack does not resolve the Iranian presentation.",
+          "note": "Do not equate German medicine, German food supplement and Iranian product. No mass-volume conversion without density or current local label.",
+          "integrationBlocker": "Exact Iranian formulation and package denominator unresolved; local manufacturer evidence required.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
+          "iranMarketDraft": {
+            "reportedComponents": [
+              "ویتامین A",
+              "ویتامین C",
+              "ویتامین D",
+              "ویتامین E",
+              "ویتامین‌های گروه B"
+            ],
+            "reportedForm": "شربت خوراکی",
+            "reportedPack": null,
+            "sources": [
+              "https://darunex.com/product/sunstol-simple-syrup/",
+              "https://digionlinepharmacy.com/product/multi-sanostol/",
+              "https://www.davacenter.com/product/rougine-syrup-200ml/"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "profileId": "sanostol-iron-carton-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+      "priorQueueStatus": "CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW",
+      "identityEvidenceReview": {
+        "status": "CARTON_TRANSCRIBED",
+        "url": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+        "accessed": "2026-12-03",
+        "reportedPack": "155 mL",
+        "reportedForm": "oral syrup",
+        "note": "Carton-specific transcription of the Iranian presentation; the composition denominator is 5 mL.",
+        "integrationBlocker": "Review profile linkage and clinical evidence separately from carton identity.",
+        "priorMarketReview": {
+          "publisher": "DR. KADE (German variant); Iranian retail reports",
+          "url": "https://www.sanostol.de/produkte/sanostol-plus-eisen/",
+          "additionalUrls": [
+            "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/",
+            "https://fardamarket.com/product/1005960/multivitamin-plus-iron-syrup-155-ml-sunstol"
+          ],
+          "reportedComposition": "German supplement reports 3.3 mg iron per 10 mL and nine vitamins, age 6+. Iranian 155 mL product is reported as local manufacture; retail table has an inappropriate capsule denominator.",
+          "reportedPack": "German 230/460 mL; Iranian retail 155 mL.",
+          "note": "No transfer of German age or iron quantity to Iranian product. Resolve elemental iron, serving basis and vitamin A/D overlap; keep overdose precautions.",
+          "integrationBlocker": "Local manufacturer label and denominator required; no dose.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
+          "iranMarketDraft": {
+            "reportedComponents": [
+              "مولتی‌ویتامین",
+              "آهن"
+            ],
+            "reportedForm": "شربت خوراکی",
+            "reportedPack": {
+              "value": 155,
+              "unit": "mL"
+            },
+            "sources": [
+              "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "productKey": "base:sanostol-plus-zinc",
+      "profileId": "sanostol-zinc-carton-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
+      "priorQueueStatus": "CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW",
+      "identityEvidenceReview": {
+        "status": "CARTON_TRANSCRIBED",
+        "url": "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
+        "accessed": "2026-12-03",
+        "reportedPack": "155 mL",
+        "reportedForm": "oral syrup",
+        "note": "Carton-specific transcription of the Iranian presentation; the composition denominator is 5 mL.",
+        "integrationBlocker": "Review profile linkage and clinical evidence separately from carton identity.",
+        "priorMarketReview": {
+          "publisher": "Iranian retail reports",
+          "url": "https://digitandorost.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84/",
+          "additionalUrls": [
+            "https://www.davacenter.com/product/sanostol-syrup-155ml/"
+          ],
+          "reportedComposition": "Multivitamin plus zinc gluconate reported; elemental zinc basis and serving denominator not verified.",
+          "reportedPack": "155 mL reported.",
+          "note": "Retail source equates a teaspoon to 50 mL, an erroneous volume instruction. Do not import its administration instructions or silently normalize to an assumed product dose.",
+          "integrationBlocker": "Obtain current local label and measuring device information; resolve serving and elemental zinc basis.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
+          "iranMarketDraft": {
+            "reportedComponents": [
+              "مولتی‌ویتامین",
+              "روی"
+            ],
+            "reportedForm": "شربت خوراکی",
+            "reportedPack": {
+              "value": 155,
+              "unit": "mL"
+            },
+            "sources": [
+              "https://digitandorost.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84/"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "profileId": "eurhovital-zinc-plus-oral-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
+      "priorQueueStatus": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb (Iranian brand supplier)",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3/",
+        "reportedComposition": "Zinc, B vitamins, vitamin C; full quantitative label and elemental zinc not established.",
+        "note": "Supplier is not confirmed manufacturer; no universal antibiotic spacing or height/appetite claim copied.",
+        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "additionalUrls": [
+          "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/"
+        ]
+      }
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "profileId": "eurhovital-omega3-plus-oral-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+      "priorQueueStatus": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb brand supplier",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+        "additionalUrls": [
+          "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/"
+        ],
+        "reportedComposition": "Fish oil, EPA and DHA; catalog additionally reports A/D/E. Exact full local quantitative table not confirmed.",
+        "note": "Distinguish total oil from EPA+DHA and check vitamins, fish allergens and cumulative exposure.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+        ],
+        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
+        "directDualSourceVerification": "not established"
+      }
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "profileId": "eurhovital-osteo-juice-oral-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+      "priorQueueStatus": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb brand supplier",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
+        "additionalUrls": [
+          "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/"
+        ],
+        "reportedComposition": "Calcium, magnesium, zinc, vitamin D; retail reports carbonate, hydroxide and gluconate salts.",
+        "note": "Local manufacturer and elemental basis/serving need confirmation; do not infer increased final height.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
+        "directDualSourceVerification": "not established"
+      }
     }
   ],
   "iranMarketDraftScope": "Review worksheet only. Components are partial qualitative reports attributed to the listed Iranian-market references or the cited Iranian product study. They are not a complete label. An empty list or null means unresolved. Package quantity is not a strength, serving or dose. These drafts do not feed the runtime catalog or establish product equivalence."
