@@ -261,7 +261,24 @@
       },
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "BSK",
+        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+        "reportedForm": "oral suspension drops",
+        "reportedPack": "30 mL",
+        "reportedComposition": "Liposomal iron 7 mg per mL",
+        "note": "Manufacturer explicitly distinguishes regular drops from Forte. Confirm elemental basis and physical label; do not inherit promotional claims of no interactions or no adverse effects.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
+      }
     },
     {
       "productKey": "base:pharmanutra-sideral-gocce",
@@ -303,7 +320,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb",
+        "url": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+        "reportedForm": "oral drops",
+        "reportedPack": null,
+        "reportedComposition": "Microencapsulated ferric pyrophosphate; 10 mg/mL reported in page responses",
+        "note": "Older comments describe other versions and different after-opening durations. Confirm current physical label, elemental basis and storage instructions; not a resolved source conflict.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
+      }
     },
     {
       "productKey": "base:kimiakala-lipiferr-forte",
@@ -323,7 +357,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Kimia Kala Razi",
+        "url": "https://kimiakalarazi.com/en/lipiferr-forte-nano-liposomal-iron-oral-drops/",
+        "reportedForm": "oral drops",
+        "reportedPack": null,
+        "reportedComposition": "15 mg elemental iron as liposomal ferric pyrophosphate, folic acid 80 mcg, B12 1 mcg; manufacturer describes 1 mL serving but composition table heading does not explicitly state per-mL basis",
+        "note": "Do not substitute regular Lipiferr; confirm concentration denominator and package. No conversion to drops or automated dose.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
+      }
     },
     {
       "productKey": "base:abidi-ferro-fort-children",
@@ -1676,7 +1727,24 @@
       },
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "BSK",
+        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+        "reportedForm": "oral drops",
+        "reportedPack": "30 mL (Persian manufacturer page)",
+        "reportedComposition": "Per mL: liposomal iron 10 mg; A 1500 units; D 400 units; E 3 units; folic acid 80 mcg; B12 2 mcg; B1 0.5 mg; B2 0.5 mg; B3 4 mg; B6 0.4 mg",
+        "note": "Separate from syrup (20 mg iron per 5 mL). Confirm units, elemental basis, vitamin forms and package. Review cumulative micronutrient exposure.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "Reconcile reported identity in upstream family-care intake and generated unified catalog atomically; update exact-match tests and review registry."
+      }
     },
     {
       "productKey": "family:aras-co-night-60",
@@ -1750,5 +1818,16 @@
       "labelVerified": false,
       "dose": null
     }
-  ]
+  ],
+  "lastEvidenceBatch": {
+    "date": "2026-12-03",
+    "reviewedProductKeys": [
+      "base:bsk-liposofer",
+      "family:liposofer-multi",
+      "base:kimiakala-lipiferr-forte",
+      "base:eurhovital-ferrokids"
+    ],
+    "newLinked": 0,
+    "reason": "Preserve existing catalog validator and source lineage. Evidence is non-executable."
+  }
 }
