@@ -4126,6 +4126,60 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "dose": null,
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "id": "biogaia-protectis-dsm17938-review",
+      "active": "Limosilactobacillus reuteri DSM 17938",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "پروبیوتیک تک سویه؛ بازبینی علمی",
+      "scope": "هویت گزارش‌شده نسخه معمولی؛ شواهد کولیک وابسته به سویه و جمعیت مطالعه است. توصیه عمومی برای همه شیرخواران یا همه اختلالات گوارشی تأیید نشده.",
+      "warnings": [
+        "نسخه معمولی و نسخه حاوی ویتامین D جدا هستند؛ CFU و وسیله قطره‌چکان و شرایط نگهداری بسته ایران باید تأیید شود.",
+        "شواهد DSM 17938 برای کولیک شیرخوار شیرمادرخوار محدود و وابسته به شرایط مطالعه است؛ به سایر سویه‌ها یا شیرخشک‌خواران تعمیم داده نشود.",
+        "در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی بدون ارزیابی تخصصی استفاده نشود؛ پروبیوتیک جایگزین جبران مایعات یا ارزیابی علائم خطر نیست."
+      ],
+      "interactions": [
+        "مصرف همزمان آنتی‌بیوتیک و سایر فرآورده‌ها مطابق برچسب و ارزیابی داروساز بررسی شود."
+      ],
+      "administration": "برچسب فیزیکی و شرایط نگهداری تأیید شود؛ دوز اجرایی ارائه نشود.",
+      "source": "https://doi.org/10.1097/MPG.0000000000003633",
+      "sourceSection": "ESPGHAN 2023; official brand identity: https://www.biogaia.com/products/protectis-baby-drops; Canada composition: https://ca.biogaia.com/products/protectis-baby-drops; separate D variant: https://www.biogaia.com/products/protectis-baby-drops-vitamin-d; UpToDate linked abstracts (not full topic): https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60; FDA preterm safety: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+      "productKeys": [
+        "base:biogaia-drops"
+      ]
+    },
+    {
+      "dose": null,
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "id": "zadiron-iron-zinc-ad-review",
+      "active": "آهن + روی + ویتامین A + ویتامین D",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ترکیبی آهن، روی و ویتامین",
+      "scope": "هویت گزارش‌شده برند؛ پیشگیری تغذیه‌ای از درمان کمبود آهن یا روی جدا است. هیچ مقدار اجرایی تأیید نشده.",
+      "warnings": [
+        "جدول رسمی برند ترکیبات اصلی را مشخص می‌کند اما مقادیر با واحد روشن در متن صفحه قابل استخراج نیست. جدول فروشگاهی D را هم‌زمان 600 IU و 10 mcg نوشته است؛ 10 mcg برابر 400 IU است. هیچ مقدار انتخاب نشود.",
+        "آهن و روی عنصری، شکل شیمیایی ویتامین A، مقدار D و مجموع دریافت از سایر مکمل‌ها بررسی شوند.",
+        "در بلع اتفاقی آهن، ارزیابی فوری مسمومیت ضروری است؛ منتظر علامت نمانید."
+      ],
+      "interactions": [
+        "تداخل جذب آهن و روی با بعضی داروها مانند لووتیروکسین و آنتی‌بیوتیک‌های مشخص نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "برچسب جاری ایران، واحد اندازه‌گیری و ترکیب کامل تأیید شود؛ هیچ دوز اجرایی ارائه نشود.",
+      "source": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+      "sourceSection": "Official brand reported identity: https://www.eurho-vital.com/produkte/eurho-vital-zadiron/; retail discrepancy: https://digionlinepharmacy.com/product/zadiron/; RCH iron poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; NIH ODS vitamin D: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "productKeys": [
+        "family:zadiron-30"
+      ]
     }
   ]
 }
