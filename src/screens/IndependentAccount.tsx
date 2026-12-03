@@ -1,7 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ClipboardCheck,
+  FlaskConical,
+  Printer,
+  ShieldAlert,
+  Stethoscope,
+  TrendingUp,
+} from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 
@@ -13,20 +24,78 @@ type Row = {
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[] };
+type LabRecord = {
+  id: string; childId: string; alias: string;
+  panelId: 'cbc' | 'crp' | 'urine' | 'electrolytes' | 'bilirubin' | 'thyroid' | 'other';
+  panelLabel: string; summaryText: string; urgency: 'routine' | 'physician_review' | 'urgent_115';
+  measuredDate: string; createdAt: string;
+};
+type FollowupRecord = {
+  id: string; childId: string; alias: string; caseId: string | null;
+  symptomTrend: 'improving' | 'unchanged' | 'worsening';
+  adherence: 'as_directed' | 'missed_or_partial' | 'refused_or_vomited' | 'not_started';
+  actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
+  noteText: string; createdAt: string;
+};
+type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
-const button = 'min-h-11 rounded-xl border border-[#0F5C58] bg-[#E1F3F0] px-3.5 text-sm font-bold text-[#0F5C58] transition-colors hover:bg-[#BCE2DC]/60 dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]';
+const surfaceDescriptions: Record<CareSurface, string> = {
+  profile: 'مدیریت لقب کودک، کلید عبور و ارتباط مستقیم پرونده در محیط مستقل آزمایشی',
+  desk: 'ثبت درخواست غیرفوری، بررسی ایمنی غلظت داروساز و پیگیری پاسخ',
+  cards: 'مرور کارت‌های مراقبت صادرشده، خلاصه آزمایش‌ها و پیگیری ساختارمند منزل',
+};
+const button = 'inline-flex items-center justify-center gap-1.5 min-h-11 rounded-xl border border-[#0F5C58] bg-[#E1F3F0] px-3.5 text-sm font-bold text-[#0F5C58] transition-colors hover:bg-[#BCE2DC]/60 dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]';
 const section = 'space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]';
 const inputStyle = 'mt-1 block w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-2.5 text-sm text-[#122B2A] focus:border-[#0F5C58] focus:outline-none dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]';
-const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی' };
+const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی', panelLabel: 'عنوان آزمایش یا پنل', measuredDate: 'تاریخ انجام آزمایش', summaryText: 'خلاصه مقادیر و مشاهده والد', noteText: 'یادداشت پیگیری در منزل' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
+const labPanelLabels: Record<LabRecord['panelId'], string> = { cbc: 'CBC / خون‌شناسی', crp: 'CRP / التهاب', urine: 'آزمایش و کشت ادرار', electrolytes: 'الکترولیت‌ها', bilirubin: 'بیلی‌روبین نوزاد', thyroid: 'تیروئید (TSH/T4)', other: 'سایر آزمایش‌ها' };
+const labUrgencyLabels: Record<LabRecord['urgency'], string> = { routine: 'مرور عادی در ویزیت بعدی', physician_review: 'نیازمند بررسی پزشک', urgent_115: 'علائم هشدار / اورژانس ۱۱۵' };
+const trendLabels: Record<FollowupRecord['symptomTrend'], string> = { improving: 'رو به بهبود', unchanged: 'بدون تغییر', worsening: 'بدتر شدن علائم' };
+const adherenceLabels: Record<FollowupRecord['adherence'], string> = { as_directed: 'طبق دستور مصرف شده', missed_or_partial: 'نوبت فراموش‌شده یا ناقص', refused_or_vomited: 'امتناع یا استفراغ پس از مصرف', not_started: 'هنوز شروع نشده' };
+const actionLabels: Record<FollowupRecord['actionLevel'], string> = { continue_home_monitoring: 'ادامه پایش در منزل', pharmacist_review: 'مشورت با داروساز', physician_today: 'ویزیت پزشک امروز', emergency_115: 'مراجعه فوری / ۱۱۵' };
 const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' });
 
-function Field({ name, max }: { name: keyof typeof labels; max: number }) {
-  const multiline = name === 'instructions' || name === 'question' || name === 'text' || name === 'reason';
+function getLabUrgencyBadgeClass(urgency: LabRecord['urgency']): string {
+  switch (urgency) {
+    case 'urgent_115':
+      return 'border-[#F2C9BE] bg-[#FCECE7] text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]';
+    case 'physician_review':
+      return 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+    default:
+      return 'border-[#BCE2DC] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]';
+  }
+}
+
+function getTrendBadgeClass(trend: FollowupRecord['symptomTrend']): string {
+  switch (trend) {
+    case 'worsening':
+      return 'border-[#F2C9BE] bg-[#FCECE7] text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]';
+    case 'unchanged':
+      return 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+    default:
+      return 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]';
+  }
+}
+
+function getActionBadgeClass(action: FollowupRecord['actionLevel']): string {
+  switch (action) {
+    case 'emergency_115':
+      return 'border-[#F2C9BE] bg-[#FCECE7] text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]';
+    case 'physician_today':
+      return 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+    case 'pharmacist_review':
+      return 'border-[#D5CBEA] bg-[#EFEBF8] text-[#5B458B] dark:border-[#4B3F6E] dark:bg-[#27213B] dark:text-[#C4B3F0]';
+    default:
+      return 'border-[#BCDCE9] bg-[#E1F1F7] text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]';
+  }
+}
+
+function Field({ name, max, placeholder }: { name: keyof typeof labels; max: number; placeholder?: string }) {
+  const multiline = name === 'instructions' || name === 'question' || name === 'text' || name === 'reason' || name === 'summaryText' || name === 'noteText';
   return <label className="block text-sm">{labels[name]}
-    {multiline ? <textarea name={name} required maxLength={max} className={inputStyle} /> :
-      <input name={name} required maxLength={max} type={name === 'ageMonths' ? 'number' : 'text'}
+    {multiline ? <textarea name={name} required maxLength={max} placeholder={placeholder} className={inputStyle} /> :
+      <input name={name} required maxLength={max} placeholder={placeholder} type={name === 'ageMonths' ? 'number' : 'text'}
         min={name === 'ageMonths' ? 0 : undefined} max={name === 'ageMonths' ? 215 : undefined} className={inputStyle} />}
   </label>;
 }
@@ -37,6 +106,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showLabForm, setShowLabForm] = useState(false);
+  const [showFollowupForm, setShowFollowupForm] = useState(false);
   const active = useRef(true);
   const current = useRef('');
   const revision = useRef(0);
@@ -179,7 +250,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource']) delete body[k];
     }
-    if (path === 'children' || path === 'cases' || (path.endsWith('/message') || path.endsWith('/replacement'))) {
+    if (path === 'followups') {
+      body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
+    }
+    if (path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
       if (attempt?.signature !== signature) {
@@ -193,6 +267,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       if (!active.current || current.current !== context) return;
       form.reset();
       attempts.current.delete(form);
+      if (path === 'labs') setShowLabForm(false);
+      if (path === 'followups') setShowFollowupForm(false);
       setNotice('ثبت شد.');
       try { await refresh(); }
       catch {
@@ -202,20 +278,31 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   const family = user?.role === 'family';
-  return <section className={'no-print ' + section} aria-label={titles[surface]} data-testid={'private-care-' + surface}>
-    <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">{titles[surface]}</h2>
-    <p className="rounded-xl border border-[#EAD19E] bg-[#FBF1DC] px-3 py-2 text-xs font-semibold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]" role="note">پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</p>
-    {notice && <p role="status" className="rounded-xl border border-[#BCDCE9] bg-[#E1F1F7] px-3 py-2 text-xs font-bold text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]">{notice}</p>}
+  const labs = data?.labs ?? [];
+  const followups = data?.followups ?? [];
+  return <section className="space-y-4" aria-label={titles[surface]} data-testid={'private-care-' + surface}>
+    <ManoPageHeader
+      titleFa={titles[surface]}
+      descriptionFa={surfaceDescriptions[surface]}
+      accentTone={surface === 'cards' ? 'emerald' : 'lavender'}
+      eyebrowFa="MANO Care • حساب مستقل مراقبت"
+      onBackHome={() => navigate({ name: 'home' })}
+      withMascot={false}
+      className="no-print"
+    />
+    <div className={section}>
+    <p className="no-print flex items-start gap-2 rounded-xl border border-[#EAD19E] bg-[#FBF1DC] px-3 py-2 text-xs font-semibold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</span></p>
+    {notice && <p role="status" className="no-print rounded-xl border border-[#BCDCE9] bg-[#E1F1F7] px-3 py-2 text-xs font-bold text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
-        <button type="button" className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
-        <form onSubmit={register}>
+        <button type="button" className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+        <form onSubmit={register} className="no-print">
           <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className="m-2 border bg-transparent" /></label>
           <button className={button}>ثبت کلید عبور</button>
         </form>
       </> : <>
         <p>{user.label} · {family ? 'خانواده' : 'داروساز تأییدشده'}</p>
-        <div className="flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap gap-2">
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
         </div>
@@ -223,13 +310,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
         {surface === 'profile' && family && data && <>
           {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
-          <form className={section} onSubmit={e => send(e, 'children')}>
+          <form className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <Field name="alias" max={80} /><Field name="ageMonths" max={3} />
             <button className={button}>ثبت کودک در حساب</button>
           </form>
         </>}
-        {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}
-        {surface !== 'cards' && <button className={button} onClick={() => navigate({ name: 'care-cards' })}>مشاهده کارت‌ها و پیگیری</button>}
+        <div className="no-print flex flex-wrap gap-2">
+          {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}
+          {surface !== 'cards' && <button className={button} onClick={() => navigate({ name: 'care-cards' })}>مشاهده کارت‌ها و پیگیری</button>}
+        </div>
         {surface === 'desk' && family && data && (data.children.length === 0 ?
           <button className={button} onClick={() => navigate({ name: 'my-child' })}>ثبت کودک برای درخواست مراقبت</button> :
           data.pharmacies.length === 0 ? <p>در حال حاضر داروخانه‌ای برای پذیرش درخواست در دسترس نیست.</p> :
@@ -300,7 +389,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
               <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
             </form>}
-            {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={button} onClick={() => {
+            {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={'no-print ' + button} onClick={() => {
               if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟')) void run(async () => {
                 await api('cases/' + c.id + '/withdraw', { confirmed: true });
                 await refresh();
@@ -308,7 +397,174 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             }}>لغو دسترسی داروخانه</button>}
           </article>)}
         </>}
+        {data && (
+          <section className={'rx-paper ' + section} data-testid="private-care-labs-followups" aria-label="خلاصه آزمایش‌ها و پیگیری منزل">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-display-fa flex items-center gap-1.5 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                    <FlaskConical className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+                    <span>خلاصه آزمایش‌ها و پیگیری ساختارمند منزل</span>
+                  </h3>
+                  <span className="rounded-full border border-[#BCE2DC] bg-[#E1F3F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0F5C58] tabular-nums dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]">
+                    {labs.length.toLocaleString('fa-IR')} آزمایش
+                  </span>
+                  <span className="rounded-full border border-[#D5CBEA] bg-[#EFEBF8] px-2.5 py-0.5 text-[11px] font-bold text-[#5B458B] tabular-nums dark:border-[#4B3F6E] dark:bg-[#27213B] dark:text-[#C4B3F0]">
+                    {followups.length.toLocaleString('fa-IR')} پیگیری
+                  </span>
+                </div>
+                <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+                  سازمان‌دهی خلاصه‌های آزمایش و روند مراقبت خانگی؛ جایگزین تفسیر پزشک، آزمایشگاه یا اورژانس ۱۱۵ نیست.
+                </p>
+              </div>
+              <div className="no-print flex flex-wrap gap-2">
+                {family && data.children.length > 0 && (
+                  <>
+                    <button type="button" className={button} data-testid="private-lab-toggle-btn" onClick={() => setShowLabForm((v) => !v)}>
+                      <FlaskConical className="h-4 w-4" />
+                      <span>{showLabForm ? 'بستن فرم آزمایش' : 'ثبت خلاصه آزمایش'}</span>
+                    </button>
+                    <button type="button" className={button} data-testid="private-followup-toggle-btn" onClick={() => setShowFollowupForm((v) => !v)}>
+                      <ClipboardCheck className="h-4 w-4" />
+                      <span>{showFollowupForm ? 'بستن فرم پیگیری' : 'ثبت پیگیری منزل'}</span>
+                    </button>
+                  </>
+                )}
+                <button type="button" className={button} data-testid="private-print-summary-btn" onClick={() => window.print()}>
+                  <Printer className="h-4 w-4" />
+                  <span>چاپ خلاصه مراقبت و آزمایش</span>
+                </button>
+              </div>
+            </div>
+
+            {family && data.children.length > 0 && showLabForm && (
+              <form className={'no-print ' + section} data-testid="private-lab-form" onSubmit={(e) => send(e, 'labs')}>
+                <h4 className="text-xs font-extrabold">ثبت خلاصه جدید آزمایش کودک</h4>
+                <label className="block text-sm">کودک
+                  <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
+                    <option value="">انتخاب کودک</option>
+                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+                  </select>
+                </label>
+                <label className="block text-sm">گروه آزمایش
+                  <select required name="panelId" defaultValue="cbc" className={inputStyle}>
+                    {Object.entries(labPanelLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </label>
+                <Field name="panelLabel" max={120} placeholder="مثلاً آزمایش خون و التهاب" />
+                <Field name="measuredDate" max={40} placeholder="مثلاً ۱۴۰۴/۰۱/۱۵" />
+                <label className="block text-sm">سطح پیگیری گزارش‌شده توسط پزشک/آزمایشگاه
+                  <select required name="urgency" defaultValue="routine" className={inputStyle}>
+                    {Object.entries(labUrgencyLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </label>
+                <Field name="summaryText" max={1200} placeholder="مقادیر روی برگه را دقیقاً نقل کنید؛ سیستم تشخیص نمی‌دهد." />
+                <button className={button}>ذخیره خلاصه آزمایش</button>
+              </form>
+            )}
+
+            {family && data.children.length > 0 && showFollowupForm && (
+              <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(e) => send(e, 'followups')}>
+                <h4 className="text-xs font-extrabold">ثبت پیگیری ساختارمند وضعیت در منزل</h4>
+                <label className="block text-sm">کودک
+                  <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
+                    <option value="">انتخاب کودک</option>
+                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+                  </select>
+                </label>
+                <label className="block text-sm">ارتباط با پرونده داروخانه (اختیاری)
+                  <select name="caseId" defaultValue="" className={inputStyle}>
+                    <option value="">بدون اتصال به پرونده خاص</option>
+                    {data.cases.map((cs) => <option key={cs.id} value={cs.id}>{cs.alias} · {cs.pharmacy}</option>)}
+                  </select>
+                </label>
+                <label className="block text-sm">روند علائم
+                  <select required name="symptomTrend" defaultValue="improving" className={inputStyle}>
+                    {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </label>
+                <label className="block text-sm">وضعیت مصرف دستور فعلی
+                  <select required name="adherence" defaultValue="as_directed" className={inputStyle}>
+                    {Object.entries(adherenceLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </label>
+                <label className="block text-sm">اقدام بعدی والد
+                  <select required name="actionLevel" defaultValue="continue_home_monitoring" className={inputStyle}>
+                    {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </label>
+                <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
+                <button className={button}>ثبت پیگیری منزل</button>
+              </form>
+            )}
+
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="space-y-2 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3 dark:border-[#264148] dark:bg-[#192F34]/60">
+                <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
+                  <FlaskConical className="h-3.5 w-3.5 text-[#0F5C58] dark:text-[#66DFD1]" />
+                  <span>سوابق آزمایش ({labs.length.toLocaleString('fa-IR')})</span>
+                </h4>
+                {labs.length === 0 ? (
+                  <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">هنوز خلاصه آزمایشی ثبت نشده است.</p>
+                ) : labs.map((lab) => (
+                  <article key={lab.id} className="space-y-1.5 rounded-xl border border-[#E5E0D5] bg-white p-2.5 text-xs dark:border-[#264148] dark:bg-[#122226]">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
+                      <span>{lab.alias} · {lab.panelLabel}</span>
+                      <span className="rounded-full bg-[#F1F7F5] px-2 py-0.5 text-[11px] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">{labPanelLabels[lab.panelId]}</span>
+                    </div>
+                    <p className="leading-5">{lab.summaryText}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                      <span className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">تاریخ برگه: {lab.measuredDate}</span>
+                      <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getLabUrgencyBadgeClass(lab.urgency)}`}>
+                        {lab.urgency === 'urgent_115' ? (
+                          <AlertTriangle className="h-3 w-3" />
+                        ) : lab.urgency === 'physician_review' ? (
+                          <Stethoscope className="h-3 w-3" />
+                        ) : (
+                          <CheckCircle2 className="h-3 w-3" />
+                        )}
+                        <span>{labUrgencyLabels[lab.urgency]}</span>
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="space-y-2 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3 dark:border-[#264148] dark:bg-[#192F34]/60">
+                <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
+                  <ClipboardCheck className="h-3.5 w-3.5 text-[#5B458B] dark:text-[#C4B3F0]" />
+                  <span>پیگیری‌های منزل ({followups.length.toLocaleString('fa-IR')})</span>
+                </h4>
+                {followups.length === 0 ? (
+                  <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">هنوز پیگیری ساختارمندی ثبت نشده است.</p>
+                ) : followups.map((item) => (
+                  <article key={item.id} className="space-y-1.5 rounded-xl border border-[#E5E0D5] bg-white p-2.5 text-xs dark:border-[#264148] dark:bg-[#122226]">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
+                      <span>{item.alias}</span>
+                      <div className="flex flex-wrap items-center gap-1">
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getTrendBadgeClass(item.symptomTrend)}`}>
+                          <TrendingUp className="h-3 w-3" />
+                          <span>{trendLabels[item.symptomTrend]}</span>
+                        </span>
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getActionBadgeClass(item.actionLevel)}`}>
+                          {item.actionLevel === 'emergency_115' && <AlertTriangle className="h-3 w-3" />}
+                          <span>{actionLabels[item.actionLevel]}</span>
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-[#476260] dark:text-[#A4BEB9]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
+                    <p className="leading-5">{item.noteText}</p>
+                    <time className="block text-[11px] text-[#476260] dark:text-[#A4BEB9]" dateTime={item.createdAt}>
+                      {dateFormat.format(new Date(item.createdAt))}
+                    </time>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </>}
     </fieldset>
+    </div>
   </section>;
 }

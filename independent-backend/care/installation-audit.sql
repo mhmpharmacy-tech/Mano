@@ -2,15 +2,18 @@
 -- Only names of checks and booleans are returned; no clinical rows are queried.
 WITH expected_tables(name) AS (
   VALUES ('pharmacies'),('accounts'),('invitations'),('credentials'),('challenges'),('sessions'),
-    ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements')
+    ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
+    ('lab_records'),('followup_records')
 ), expected_rls(name) AS (
-  VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements')
+  VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
+    ('lab_records'),('followup_records')
 ), required_table_grants(rel,priv) AS (
   VALUES ('eligible_accounts','SELECT'),('pharmacies','SELECT'),('credentials','SELECT'),
     ('invitations','SELECT'),('challenges','SELECT'),('challenges','INSERT'),
     ('challenges','DELETE'),('invitations','DELETE'),('credentials','INSERT'),
     ('children','SELECT'),('cases','SELECT'),('cards','SELECT'),('messages','SELECT'),
-    ('card_recalls','SELECT'),('recall_receipts','SELECT'),('case_replacements','SELECT')
+    ('card_recalls','SELECT'),('recall_receipts','SELECT'),('case_replacements','SELECT'),
+    ('lab_records','SELECT'),('followup_records','SELECT')
 ), required_columns(rel,col,priv) AS (
   VALUES ('credentials','counter','UPDATE'),('sessions','digest','INSERT'),('sessions','account_id','INSERT'),
     ('children','id','INSERT'),('children','family_id','INSERT'),('children','alias','INSERT'),('children','age_months','INSERT'),
@@ -21,7 +24,13 @@ WITH expected_tables(name) AS (
     ('messages','id','INSERT'),('messages','case_id','INSERT'),('messages','author_id','INSERT'),('messages','author_role','INSERT'),
     ('messages','body','INSERT'),('card_recalls','case_id','INSERT'),('card_recalls','author_id','INSERT'),('card_recalls','reason','INSERT'),
     ('recall_receipts','case_id','INSERT'),('recall_receipts','family_id','INSERT'),
-    ('case_replacements','previous_case_id','INSERT'),('case_replacements','next_case_id','INSERT')
+    ('case_replacements','previous_case_id','INSERT'),('case_replacements','next_case_id','INSERT'),
+    ('lab_records','id','INSERT'),('lab_records','child_id','INSERT'),('lab_records','family_id','INSERT'),
+    ('lab_records','panel_id','INSERT'),('lab_records','panel_label','INSERT'),('lab_records','summary_text','INSERT'),
+    ('lab_records','urgency','INSERT'),('lab_records','measured_date','INSERT'),
+    ('followup_records','id','INSERT'),('followup_records','child_id','INSERT'),('followup_records','family_id','INSERT'),
+    ('followup_records','case_id','INSERT'),('followup_records','symptom_trend','INSERT'),('followup_records','adherence','INSERT'),
+    ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT')
 ), actual_tables AS (
   SELECT c.relname::text AS name,c.relrowsecurity,c.relowner
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -34,9 +43,9 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '02_limited_role',EXISTS(SELECT 1 FROM runtime_role
     WHERE NOT(rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
     AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=runtime_role.oid))
-  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=13
+  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=15
     AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
-  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=7
+  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=9
     AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
   UNION ALL SELECT '05_nonruntime_table_owners',NOT EXISTS(SELECT 1 FROM actual_tables t JOIN runtime_role r ON r.oid=t.relowner)
   UNION ALL SELECT '06_schema_usage',has_schema_privilege('mano_care_app','mano_care','USAGE')

@@ -5,6 +5,8 @@ import com.example.ui.components.PrivateCareReviewScreen
 import com.example.BuildConfig
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,8 +38,11 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -68,12 +73,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.ManoHapticIntensity
@@ -89,14 +97,21 @@ import com.example.domain.model.ProfileSyncErrorKind
 import com.example.domain.model.ProfileSyncStatus
 import com.example.domain.model.PublicPharmacyOption
 import com.example.domain.model.ReviewStatus
+import com.example.domain.model.SavedSyrupScan
 import com.example.domain.model.SourceReference
 import com.example.domain.model.StaffAccessStatus
 import com.example.domain.model.StaffConsultationCase
 import com.example.domain.util.AssetLinksCheckSeverity
 import com.example.domain.util.AssetLinksDomainReport
 import com.example.domain.util.AssetLinksVerifier
+import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.ManoBackupSummary
 import com.example.domain.util.ManoDomainLinks
+import com.example.domain.util.ManoLocalBackupEngine
+import com.example.domain.util.ManoLocalBackupSnapshot
 import com.example.domain.util.PersianNormalizer
+import com.example.domain.util.TimelineDosePoint
+import com.example.domain.util.TimelineTempPoint
 import com.example.domain.util.VaccinationScheduleEngine
 import com.example.ui.components.ManoCarePageIntro
 import com.example.ui.components.AlertSeverity
@@ -132,7 +147,11 @@ import com.example.ui.util.ManoHaptics
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.viewmodel.AskPharmacistState
 import com.google.firebase.auth.FirebaseUser
+import java.io.ByteArrayOutputStream
+import java.nio.charset.StandardCharsets
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -738,6 +757,29 @@ fun MyChildScreen(
   onOpenVaccinesSchedule: () -> Unit = {},
   onOpenTreatmentPlan: () -> Unit = {},
   treatmentPlanMedCount: Int = 0,
+  savedVisitDraftsCount: Int = 0,
+  scansAndLogsCount: Int = 0,
+  followUpsCount: Int = 0,
+  activeRemindersCount: Int = 0,
+  onOpenVisitDrafts: () -> Unit = {},
+  onOpenSyrupScanner: () -> Unit = {},
+  onOpenAskPharmacistFollowUp: () -> Unit = {},
+  onOpenCareCards: () -> Unit = {},
+  recentFeverLogs: List<TimelineTempPoint> = emptyList(),
+  recentDoseLogs: List<TimelineDosePoint> = emptyList(),
+  childHeightCmText: String = "",
+  recentSyrupScans: List<SavedSyrupScan> = emptyList(),
+  onOpenFeverCalculator: () -> Unit = {},
+  onOpenGrowthTracker: () -> Unit = {},
+  onBuildEncryptedBackup: suspend (String) -> Result<String> = {
+    Result.failure(IllegalStateException("سرویس پشتیبان‌گیری در دسترس نیست."))
+  },
+  onInspectEncryptedBackup: suspend (String, String) -> Result<Pair<ManoLocalBackupSnapshot, ManoBackupSummary>> = { _, _ ->
+    Result.failure(IllegalStateException("سرویس بازخوانی پشتیبان در دسترس نیست."))
+  },
+  onApplyRestoredBackup: suspend (ManoLocalBackupSnapshot) -> Result<Unit> = {
+    Result.failure(IllegalStateException("سرویس بازیابی پشتیبان در دسترس نیست."))
+  },
   pendingCloudSync: Boolean = false,
   isSyncingOfflineQueue: Boolean = false,
   onRetryCloudSync: () -> Unit = {},
@@ -747,6 +789,8 @@ fun MyChildScreen(
     PrivateCareReviewScreen(PrivateCareDestination.PROFILE)
     return
   }
+  val context = LocalContext.current
+  val backupScope = rememberCoroutineScope()
   var alias by remember(profile) { mutableStateOf(profile?.aliasFa ?: "") }
   var birthOrAge by remember(profile) { mutableStateOf(profile?.birthDateOrAgeFa ?: "") }
   var ageBand by remember(profile) { mutableStateOf(profile?.ageBand ?: AgeBand.TODDLER_1_3Y) }
@@ -758,6 +802,105 @@ fun MyChildScreen(
   var weightErrorFa by remember(profile) { mutableStateOf<String?>(null) }
   var showProfileDeleteConfirmation by remember { mutableStateOf(false) }
   var showLocalEraseConfirmation by remember { mutableStateOf(false) }
+  var showArchiveDetails by remember { mutableStateOf(false) }
+
+  // Encrypted local backup dialog & SAF state (passphrase never persisted)
+  var backupDialogMode by remember { mutableStateOf<String?>(null) } // "export" | "import" | null
+  var backupPassphrase by remember { mutableStateOf("") }
+  var backupPassphraseConfirm by remember { mutableStateOf("") }
+  var pendingExportPayload by remember { mutableStateOf<String?>(null) }
+  var importedFileRawJson by remember { mutableStateOf<String?>(null) }
+  var importedCandidate by remember { mutableStateOf<Pair<ManoLocalBackupSnapshot, ManoBackupSummary>?>(null) }
+  var backupReplaceConfirmed by remember { mutableStateOf(false) }
+  var backupBusy by remember { mutableStateOf(false) }
+  var backupErrorFa by remember { mutableStateOf<String?>(null) }
+  var backupStatusFa by remember { mutableStateOf<String?>(null) }
+
+  fun resetBackupDialogState(keepStatus: Boolean = true) {
+    backupDialogMode = null
+    backupPassphrase = ""
+    backupPassphraseConfirm = ""
+    pendingExportPayload = null
+    importedFileRawJson = null
+    importedCandidate = null
+    backupReplaceConfirmed = false
+    backupBusy = false
+    backupErrorFa = null
+    if (!keepStatus) backupStatusFa = null
+  }
+
+  val createBackupDocLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+      val payload = pendingExportPayload
+      pendingExportPayload = null
+      if (uri == null || payload == null) {
+        backupBusy = false
+        backupErrorFa = "ذخیره فایل پشتیبان لغو شد."
+        return@rememberLauncherForActivityResult
+      }
+      backupScope.launch {
+        val writeRes =
+          withContext(Dispatchers.IO) {
+            runCatching {
+              context.contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(payload.toByteArray(StandardCharsets.UTF_8))
+                out.flush()
+              } ?: error("امکان نوشتن در مسیر انتخاب‌شده نیست.")
+            }
+          }
+        backupBusy = false
+        writeRes
+          .onSuccess {
+            resetBackupDialogState(keepStatus = true)
+            backupStatusFa = "فایل پشتیبان رمزدار با موفقیت ذخیره شد. رمز عبور را در جای امن نگه دارید."
+          }
+          .onFailure { err ->
+            backupErrorFa = err.localizedMessage ?: "خطا در ذخیره فایل پشتیبان."
+          }
+      }
+    }
+
+  val openBackupDocLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+      if (uri == null) return@rememberLauncherForActivityResult
+      backupScope.launch {
+        backupBusy = true
+        backupErrorFa = null
+        val readRes =
+          withContext(Dispatchers.IO) {
+            runCatching {
+              val stream = context.contentResolver.openInputStream(uri) ?: error("دسترسی به فایل ممکن نیست.")
+              stream.use { input ->
+                val out = ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0
+                while (true) {
+                  val n = input.read(buf)
+                  if (n == -1) break
+                  total += n
+                  require(total <= ManoLocalBackupEngine.MAX_BACKUP_FILE_BYTES) {
+                    "حجم فایل پشتیبان از حد مجاز (۴ مگابایت) بیشتر است."
+                  }
+                  out.write(buf, 0, n)
+                }
+                String(out.toByteArray(), StandardCharsets.UTF_8)
+              }
+            }
+          }
+        backupBusy = false
+        readRes
+          .onSuccess { raw ->
+            importedFileRawJson = raw
+            importedCandidate = null
+            backupReplaceConfirmed = false
+            backupPassphrase = ""
+            backupDialogMode = "import"
+          }
+          .onFailure { err ->
+            backupErrorFa = err.localizedMessage ?: "خواندن فایل پشتیبان ممکن نشد."
+          }
+      }
+    }
   val parsedBirthEpochMs =
     remember(birthOrAge) { VaccinationScheduleEngine.parseFlexibleDateToEpochMs(birthOrAge) }
 
@@ -785,6 +928,195 @@ fun MyChildScreen(
       },
     )
   }
+  if (backupDialogMode != null) {
+    AlertDialog(
+      onDismissRequest = { if (!backupBusy) resetBackupDialogState() },
+      modifier = Modifier.testTag("android_backup_dialog"),
+      title = {
+        Text(
+          if (backupDialogMode == "export") "ساخت فایل پشتیبان رمزدار" else "بازخوانی و بازیابی پشتیبان رمزدار",
+        )
+      },
+      text = {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          if (backupDialogMode == "export") {
+            Text(
+              text = "اطلاعات دستگاه با AES-256-GCM رمزگذاری می‌شود. رمز عبور ذخیره یا بازیابی نمی‌شود؛ آن را در مکان امن یادداشت کنید.",
+              style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedTextField(
+              value = backupPassphrase,
+              onValueChange = { backupPassphrase = it; backupErrorFa = null },
+              label = { Text("رمز عبور پشتیبان (حداقل ۱۲ نویسه)") },
+              visualTransformation = PasswordVisualTransformation(),
+              keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+              singleLine = true,
+              modifier = Modifier.fillMaxWidth().testTag("android_backup_passphrase_input"),
+            )
+            OutlinedTextField(
+              value = backupPassphraseConfirm,
+              onValueChange = { backupPassphraseConfirm = it; backupErrorFa = null },
+              label = { Text("تکرار رمز عبور") },
+              visualTransformation = PasswordVisualTransformation(),
+              keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+              singleLine = true,
+              modifier = Modifier.fillMaxWidth().testTag("android_backup_passphrase_confirm_input"),
+            )
+          } else {
+            val candidate = importedCandidate
+            if (candidate == null) {
+              Text(
+                text = "فایل انتخاب شد. برای مشاهده خلاصه و بررسی صحت فایل، رمز عبور پشتیبان را وارد کنید.",
+                style = MaterialTheme.typography.bodySmall,
+              )
+              OutlinedTextField(
+                value = backupPassphrase,
+                onValueChange = { backupPassphrase = it; backupErrorFa = null },
+                label = { Text("رمز عبور پشتیبان") },
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("android_backup_import_passphrase_input"),
+              )
+            } else {
+              val summary = candidate.second
+              Surface(
+                color = manoTintedSurface(AquaSurface, DarkSky, lightAlpha = 0.7f, darkAlpha = 0.2f),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, manoBorderColor()),
+                modifier = Modifier.fillMaxWidth().testTag("android_backup_review"),
+              ) {
+                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                  Text("پیش‌نمایش فایل رمزگشایی‌شده", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                  Text("• نام مستعار کودک: ${summary.childAliasFa}", style = MaterialTheme.typography.bodySmall)
+                  Text(
+                    "• سوابق: ${PersianNormalizer.toPersianDigits(summary.feverCount.toString())} تب، ${PersianNormalizer.toPersianDigits(summary.doseCount.toString())} دارو، ${PersianNormalizer.toPersianDigits(summary.syrupScanCount.toString())} اسکن بطری، ${PersianNormalizer.toPersianDigits(summary.visitDraftCount.toString())} پیش‌نویس ویزیت",
+                    style = MaterialTheme.typography.bodySmall,
+                  )
+                  Text(
+                    "• واکسن: ${PersianNormalizer.toPersianDigits(summary.vaccineRecordCount.toString())} مورد • برنامه درمانی: ${PersianNormalizer.toPersianDigits(summary.treatmentMedCount.toString())} قلم",
+                    style = MaterialTheme.typography.bodySmall,
+                  )
+                  Text(
+                    text = "تضمین ایمنی: هنگام بازیابی، یادآورهای خودکار و نشانه‌های تأیید داروساز/صف غیرفعال می‌شوند و نیاز به تطبیق مجدد دارند.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = manoSemanticAccent(CautionAmber, DarkGold),
+                  )
+                }
+              }
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().clickable { backupReplaceConfirmed = !backupReplaceConfirmed },
+              ) {
+                Checkbox(
+                  checked = backupReplaceConfirmed,
+                  onCheckedChange = { backupReplaceConfirmed = it },
+                  modifier = Modifier.testTag("android_backup_confirm_checkbox"),
+                )
+                Text(
+                  text = "می‌دانم اطلاعات محلی فعلی دستگاه با محتوای این فایل جایگزین می‌شود.",
+                  style = MaterialTheme.typography.bodySmall,
+                )
+              }
+            }
+          }
+          if (backupErrorFa != null) {
+            Text(
+              text = backupErrorFa!!,
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.error,
+            )
+          }
+        }
+      },
+      confirmButton = {
+        if (backupDialogMode == "export") {
+          TextButton(
+            enabled = !backupBusy,
+            onClick = {
+              val valid = ManoLocalBackupEngine.validatePassphrase(backupPassphrase)
+              if (valid.isFailure) {
+                backupErrorFa = valid.exceptionOrNull()?.message
+                return@TextButton
+              }
+              if (backupPassphrase != backupPassphraseConfirm) {
+                backupErrorFa = "رمز عبور و تکرار آن یکسان نیستند."
+                return@TextButton
+              }
+              backupScope.launch {
+                backupBusy = true
+                backupErrorFa = null
+                onBuildEncryptedBackup(backupPassphrase)
+                  .onSuccess { encrypted ->
+                    pendingExportPayload = encrypted
+                    createBackupDocLauncher.launch("mano-kid-backup.json")
+                  }
+                  .onFailure { err ->
+                    backupBusy = false
+                    backupErrorFa = err.localizedMessage ?: "ساخت پشتیبان رمزدار انجام نشد."
+                  }
+              }
+            },
+            modifier = Modifier.testTag("android_backup_dialog_export_confirm_btn"),
+          ) {
+            Text(if (backupBusy) "در حال رمزگذاری..." else "ادامه و انتخاب محل ذخیره")
+          }
+        } else if (importedCandidate == null) {
+          TextButton(
+            enabled = !backupBusy && !importedFileRawJson.isNullOrBlank(),
+            onClick = {
+              val raw = importedFileRawJson ?: return@TextButton
+              backupScope.launch {
+                backupBusy = true
+                backupErrorFa = null
+                onInspectEncryptedBackup(raw, backupPassphrase)
+                  .onSuccess { pair ->
+                    importedCandidate = pair
+                    backupBusy = false
+                  }
+                  .onFailure { err ->
+                    backupBusy = false
+                    backupErrorFa = err.localizedMessage ?: "رمز درست نیست یا فایل معتبر نیست."
+                  }
+              }
+            },
+            modifier = Modifier.testTag("android_backup_inspect_btn"),
+          ) {
+            Text(if (backupBusy) "در حال رمزگشایی..." else "رمزگشایی و پیش‌نمایش")
+          }
+        } else {
+          TextButton(
+            enabled = !backupBusy && backupReplaceConfirmed,
+            onClick = {
+              val prepared = importedCandidate?.first ?: return@TextButton
+              backupScope.launch {
+                backupBusy = true
+                backupErrorFa = null
+                onApplyRestoredBackup(prepared)
+                  .onSuccess {
+                    resetBackupDialogState(keepStatus = true)
+                    backupStatusFa = "بازیابی اطلاعات محلی انجام شد؛ یادآورها و وضعیت‌های بالینی برای ایمنی غیرفعال ماندند."
+                  }
+                  .onFailure { err ->
+                    backupBusy = false
+                    backupErrorFa = err.localizedMessage ?: "بازیابی پشتیبان انجام نشد."
+                  }
+              }
+            },
+            modifier = Modifier.testTag("android_backup_restore_btn"),
+          ) {
+            Text("تایید و جایگزینی اطلاعات دستگاه")
+          }
+        }
+      },
+      dismissButton = {
+        TextButton(enabled = !backupBusy, onClick = { resetBackupDialogState() }) {
+          Text("انصراف")
+        }
+      },
+    )
+  }
+
   if (showLocalEraseConfirmation) {
     AlertDialog(
       onDismissRequest = { showLocalEraseConfirmation = false },
@@ -998,6 +1330,213 @@ fun MyChildScreen(
       }
 
       item {
+        SectionCard(modifier = Modifier.testTag("child_archive_summary_card")) {
+          val totalArchiveItems = savedVisitDraftsCount + scansAndLogsCount + followUpsCount
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = "خلاصه آرشیو پرونده و دسترسی سریع",
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.ExtraBold,
+            )
+            Surface(
+              color = manoTintedSurface(AquaSurface, DarkSky, lightAlpha = 0.85f, darkAlpha = 0.22f),
+              shape = RoundedCornerShape(50),
+              border = BorderStroke(1.dp, manoBorderColor()),
+            ) {
+              Text(
+                text = "${PersianNormalizer.toPersianDigits(totalArchiveItems.toString())} سابقه",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+              )
+            }
+          }
+          Text(
+            text = "مرور یکپارچه پیش‌نویس‌های ویزیت، اسکن بطری و پایش‌ها، پیگیری داروساز و یادآورهای فعال همین نشست.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+
+          Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            ArchiveCounterTile(
+              labelFa = "پیش‌نویس ویزیت",
+              count = savedVisitDraftsCount,
+              accentColor = MaterialTheme.colorScheme.primary,
+              modifier = Modifier.weight(1f).testTag("child_archive_count_drafts"),
+            )
+            ArchiveCounterTile(
+              labelFa = "اسکن و پایش‌ها",
+              count = scansAndLogsCount,
+              accentColor = manoSemanticAccent(SageCare, DarkSage),
+              modifier = Modifier.weight(1f).testTag("child_archive_count_scans"),
+            )
+          }
+          Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            ArchiveCounterTile(
+              labelFa = "پیگیری و مشاوره",
+              count = followUpsCount,
+              accentColor = manoSemanticAccent(CautionAmber, DarkGold),
+              modifier = Modifier.weight(1f).testTag("child_archive_count_followups"),
+            )
+            ArchiveCounterTile(
+              labelFa = "یادآورهای فعال",
+              count = activeRemindersCount,
+              accentColor = MaterialTheme.colorScheme.secondary,
+              modifier = Modifier.weight(1f).testTag("child_archive_count_reminders"),
+            )
+          }
+
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            OutlinedButton(
+              onClick = { showArchiveDetails = !showArchiveDetails },
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_toggle_details_btn"),
+            ) {
+              Icon(
+                imageVector = if (showArchiveDetails) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+              )
+              Spacer(Modifier.width(4.dp))
+              Text(if (showArchiveDetails) "بستن خلاصه ثبت‌ها" else "نمایش خلاصه ثبت‌ها")
+            }
+            OutlinedButton(
+              onClick = onOpenVisitDrafts,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_drafts_btn"),
+            ) {
+              Text("پیش‌نویس ویزیت")
+            }
+            OutlinedButton(
+              onClick = onOpenFeverCalculator,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_fever_btn"),
+            ) {
+              Text("تب و دوز")
+            }
+            OutlinedButton(
+              onClick = onOpenGrowthTracker,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_growth_btn"),
+            ) {
+              Text("پایش رشد")
+            }
+            OutlinedButton(
+              onClick = onOpenSyrupScanner,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_scanner_btn"),
+            ) {
+              Text("اسکنر بطری")
+            }
+            OutlinedButton(
+              onClick = onOpenAskPharmacistFollowUp,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_followup_btn"),
+            ) {
+              Text("پیگیری و داروساز")
+            }
+            OutlinedButton(
+              onClick = onOpenVaccinesSchedule,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_reminders_btn"),
+            ) {
+              Text("یادآور واکسن")
+            }
+            OutlinedButton(
+              onClick = onOpenCareCards,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_cards_btn"),
+            ) {
+              Text("کارت‌های مراقبت")
+            }
+          }
+
+          if (showArchiveDetails) {
+            Surface(
+              color = manoCardSurface(),
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(1.dp, manoBorderColor()),
+              modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("child_archive_details_drawer"),
+            ) {
+              Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                Text(
+                  text = "خلاصه ثبت‌های اخیر روی این نشست",
+                  style = MaterialTheme.typography.titleSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.primary,
+                )
+                HorizontalDivider(color = manoBorderColor())
+
+                Text(
+                  text = "ثبت‌های تب (${PersianNormalizer.toPersianDigits(recentFeverLogs.size.toString())})",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                )
+                if (recentFeverLogs.isEmpty()) {
+                  Text("هنوز دمایی ثبت نشده است.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                  recentFeverLogs.takeLast(3).reversed().forEach { tp ->
+                    Text(
+                      text = "• ${FeverDoseTimelineEngine.formatTempC(tp.tempCelsius)} (${tp.siteFa}) • ساعت ${tp.timeLabelFa}",
+                      style = MaterialTheme.typography.bodySmall,
+                    )
+                  }
+                }
+
+                Text(
+                  text = "نوبت‌های دارو (${PersianNormalizer.toPersianDigits(recentDoseLogs.size.toString())})",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                )
+                if (recentDoseLogs.isEmpty()) {
+                  Text("هنوز نوبت دارویی ثبت نشده است.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                  recentDoseLogs.takeLast(3).reversed().forEach { dl ->
+                    Text(
+                      text = "• ${dl.medicationNameFa} (${PersianNormalizer.toPersianDigits(dl.volumeMlText)}) • ${dl.givenAtLabelFa}",
+                      style = MaterialTheme.typography.bodySmall,
+                    )
+                  }
+                }
+
+                Text(
+                  text = "رشد و اندازه‌گیری کودک",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                )
+                val weightText = profile?.weightKgText?.takeIf { it.isNotBlank() }?.let { "${PersianNormalizer.toPersianDigits(it)} کیلوگرم" } ?: "ثبت نشده"
+                val heightText = childHeightCmText.takeIf { it.isNotBlank() }?.let { "${PersianNormalizer.toPersianDigits(it)} سانتی‌متر" } ?: "ثبت نشده"
+                Text(
+                  text = "وزن فعلی: $weightText • قد فعلی: $heightText",
+                  style = MaterialTheme.typography.bodySmall,
+                )
+
+                Text(
+                  text = "اسکن بطری‌های شربت (${PersianNormalizer.toPersianDigits(recentSyrupScans.size.toString())})",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                )
+                if (recentSyrupScans.isEmpty()) {
+                  Text("هنوز برچسب بطری ذخیره نشده است.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                  recentSyrupScans.takeLast(3).reversed().forEach { scan ->
+                    Text(
+                      text = "• ${scan.drugNameFa} (${scan.concentrationDisplayFa})",
+                      style = MaterialTheme.typography.bodySmall,
+                    )
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      item {
         SectionCard {
           OutlinedTextField(
             value = alias,
@@ -1148,6 +1687,51 @@ fun MyChildScreen(
         }
       }
       item {
+        SectionCard(modifier = Modifier.testTag("android_local_backup_card")) {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Rounded.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text("پشتیبان رمزدار و بازیابی روی دستگاه", style = MaterialTheme.typography.titleMedium)
+          }
+          Text(
+            text = "تمام سوابق محلی کودک با رمز دلخواه شما (حداقل ۱۲ نویسه) و استاندارد PBKDF2 + AES-256-GCM رمزگذاری می‌شوند. پس از بازیابی، یادآورها و نشانه‌های تأیید داروساز برای ایمنی غیرفعال می‌مانند.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+          if (backupStatusFa != null) {
+            SeverityAlert(
+              severity = AlertSeverity.SUCCESS,
+              title = "وضعیت پشتیبان محلی",
+              body = backupStatusFa!!,
+            )
+          }
+          Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(
+              onClick = {
+                backupStatusFa = null
+                backupErrorFa = null
+                backupPassphrase = ""
+                backupPassphraseConfirm = ""
+                backupDialogMode = "export"
+              },
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("android_backup_export_btn"),
+            ) {
+              Text("ساخت پشتیبان رمزدار")
+            }
+            OutlinedButton(
+              onClick = {
+                backupStatusFa = null
+                backupErrorFa = null
+                openBackupDocLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+              },
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("android_backup_import_btn"),
+            ) {
+              Text("بازیابی از فایل")
+            }
+          }
+        }
+      }
+
+      item {
         SectionCard {
           Text("حریم خصوصی و پاک‌سازی دستگاه", style = MaterialTheme.typography.titleMedium)
           Text(
@@ -1160,6 +1744,39 @@ fun MyChildScreen(
           ) { Text("پاک‌سازی داده‌های آفلاین مانو و ویجت") }
         }
       }
+    }
+  }
+}
+
+@Composable
+private fun ArchiveCounterTile(
+  labelFa: String,
+  count: Int,
+  accentColor: Color,
+  modifier: Modifier = Modifier,
+) {
+  val isEmpty = count <= 0
+  Surface(
+    color = if (isEmpty) manoCardSurface() else accentColor.copy(alpha = 0.08f),
+    shape = RoundedCornerShape(14.dp),
+    border = BorderStroke(1.dp, if (isEmpty) manoBorderColor() else accentColor.copy(alpha = 0.35f)),
+    modifier = modifier.semantics(mergeDescendants = true) {},
+  ) {
+    Column(
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+      Text(
+        text = labelFa,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+      Text(
+        text = PersianNormalizer.toPersianDigits(count.coerceAtLeast(0).toString()),
+        style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
+        fontWeight = FontWeight.ExtraBold,
+        color = if (isEmpty) MaterialTheme.colorScheme.onSurfaceVariant else accentColor,
+      )
     }
   }
 }

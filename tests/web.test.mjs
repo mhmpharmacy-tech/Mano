@@ -102,3 +102,46 @@ test('seven proposed product additions remain separate from clinical catalog unt
   assert.equal(pending.find(r=>r.id==='candidate_multi_avifer').category,'multivitamin-iron-zinc');
   assert.ok(pending.every(r=>r.publicCatalogEnabled===false && r.status==='clinical-review-required'));
 });
+
+test('preview entry avoids innerHTML and dangerous DOM string sinks', () => {
+  assert.doesNotMatch(previewCode, /\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write\(/);
+  assert.match(previewCode, /createElementNS/);
+  assert.match(previewCode, /textContent/);
+});
+
+test('my child profile exposes unified archive summary card, drill-down drawer, and quick navigation actions', async () => {
+  const myChild = await readFile(new URL('../src/screens/MyChildScreen.tsx', import.meta.url), 'utf8');
+  assert.match(myChild, /data-testid="child-archive-summary-card"/);
+  assert.match(myChild, /data-testid="archive-count-drafts"/);
+  assert.match(myChild, /data-testid="archive-count-scans"/);
+  assert.match(myChild, /data-testid="archive-count-followups"/);
+  assert.match(myChild, /data-testid="archive-count-reminders"/);
+  assert.match(myChild, /data-testid="archive-toggle-details-btn"/);
+  assert.match(myChild, /data-testid="archive-details-drawer"/);
+  assert.match(myChild, /data-testid="archive-quick-drafts-btn"/);
+  assert.match(myChild, /data-testid="archive-quick-fever-btn"/);
+  assert.match(myChild, /data-testid="archive-quick-growth-btn"/);
+  assert.match(myChild, /data-testid="archive-quick-scanner-btn"/);
+  assert.match(myChild, /data-testid="archive-quick-followup-btn"/);
+  assert.match(myChild, /data-testid="archive-quick-reminders-btn"/);
+});
+
+test('private care account uses ManoPageHeader, semantic badges, lab summaries, and printable view', async () => {
+  const account = await readFile(new URL('../src/screens/IndependentAccount.tsx', import.meta.url), 'utf8');
+  assert.match(account, /<ManoPageHeader\b/);
+  assert.match(account, /getLabUrgencyBadgeClass/);
+  assert.match(account, /getTrendBadgeClass/);
+  assert.match(account, /getActionBadgeClass/);
+  assert.match(account, /data-testid="private-care-labs-followups"/);
+  assert.match(account, /send\(e,\s*'labs'\)/);
+  assert.match(account, /send\(e,\s*'followups'\)/);
+  assert.match(account, /window\.print\(\)/);
+});
+
+test('unapproved product photos render branded dosage-form emblem cards instead of plain gray text', async () => {
+  const photo = await readFile(new URL('../src/components/VerifiedProductPhoto.tsx', import.meta.url), 'utf8');
+  assert.match(photo, /getDosageVisualStyle/);
+  assert.match(photo, /variant\.brandMakerFa/);
+  assert.match(photo, /data-testid="product-photo-unavailable"/);
+  assert.match(photo, /data-testid="product-photo-approved"/);
+});
