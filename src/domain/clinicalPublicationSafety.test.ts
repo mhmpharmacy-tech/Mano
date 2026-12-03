@@ -64,3 +64,66 @@ test('source-verified educational claims have explicit evidence and do not enabl
   assert.equal(c.releaseStatus,'not_authorized_for_release',c.id);
  }
 });
+
+
+test('clinical evidence ledger and pending identity queue reconcile against live catalog',()=>{
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/review/profile-evidence-acceptance-20261203.json',import.meta.url),'utf8'));
+ const queue=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8'));
+ const profiles=ingredientReviewRegistry.profiles;
+ const items=unifiedProductReview.items;
+ const byKey=new Map(items.map(p=>[p.key,p]));
+ const byId=new Map(profiles.map(p=>[p.id,p]));
+ const links=new Set<string>();
+ const evidenceIds=new Set<string>();
+ assert.equal(byKey.size,items.length);
+ assert.equal(byId.size,profiles.length);
+ assert.equal(ledger.mode,'reference_supported_core_safety_review_only');
+ for(const p of profiles){
+  for(const key of p.productKeys){
+   assert.ok(!links.has(key),'Duplicate clinical mapping: '+key);
+   links.add(key);
+   const item=byKey.get(key);
+   assert.ok(item,'Missing catalog product: '+key);
+   assert.ok(['medicine','cough','supplement'].includes(item.group),key);
+   assert.equal(item.reportedIdentity?.active,p.active,key);
+   assert.ok(p.forms.some(form=>form===item.reportedIdentity?.form),key);
+   assert.equal(item.clinicalApproved,false,key);
+   assert.equal(item.labelVerified,false,key);
+  }
+ }
+ for(const entry of ledger.entries){
+  const p=byId.get(entry.profileId);
+  assert.ok(p,entry.profileId);
+  assert.ok(!evidenceIds.has(entry.profileId),entry.profileId);
+  evidenceIds.add(entry.profileId);
+  assert.equal(entry.active,p.active,entry.profileId);
+  assert.deepEqual([...entry.productKeys].sort(),[...p.productKeys].sort(),entry.profileId);
+  assert.equal(entry.status,'CORE_SAFETY_EVIDENCE_ACCEPTED',entry.profileId);
+  assert.equal(entry.clinicalApproved,false,entry.profileId);
+  assert.equal(entry.labelVerified,false,entry.profileId);
+  assert.equal(entry.independentClinicalReview,false,entry.profileId);
+  assert.equal(entry.dose,null,entry.profileId);
+  assert.ok(entry.verifiedScope.length>0&&entry.remaining.length>0,entry.profileId);
+  assert.ok(entry.references.length>0,entry.profileId);
+  for(const ref of entry.references){
+   assert.ok(ref.publisher&&ref.section&&ref.access,entry.profileId);
+   assert.ok(ingredientSourceLinks(ref.url,'').includes(ref.url),entry.profileId);
+  }
+ }
+ assert.equal(ledger.totalProfiles,profiles.length);
+ assert.equal(ledger.coreSafetyReviewed,evidenceIds.size);
+ assert.equal(ledger.coreSafetyPending,profiles.length-evidenceIds.size);
+ assert.equal(ledger.linkedProductsInReviewedProfiles,new Set(ledger.entries.flatMap((e:{productKeys:string[]})=>e.productKeys)).size);
+ const pending=items.filter(p=>['medicine','cough','supplement'].includes(p.group)&&!links.has(p.key)).map(p=>p.key).sort();
+ const queued=queue.items.map((p:{productKey:string})=>p.productKey).sort();
+ assert.deepEqual(queued,pending);
+ for(const p of queue.items){
+  assert.equal(p.clinicalApproved,false,p.productKey);
+  assert.equal(p.labelVerified,false,p.productKey);
+  assert.equal(p.dose,null,p.productKey);
+ }
+ assert.equal(queue.counts.catalog,items.length);
+ assert.equal(queue.counts.profiles,profiles.length);
+ assert.equal(queue.counts.linked,links.size);
+ assert.equal(queue.counts.pending,pending.length);
+});
