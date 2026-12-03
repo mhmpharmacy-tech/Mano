@@ -90,6 +90,18 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
       }
     }.getOrDefault(false)
   }
+  val reconstructed = remember(context, category, imageProductId, family, photo?.second) {
+    if (photo?.second != true) false else runCatching {
+      val filename = if (family) "family-photo-candidates.json" else "photo-candidates.json"
+      val registry = context.assets.open(filename).bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      val entries = registry.getJSONArray("candidates")
+      (0 until entries.length()).any { index ->
+        val entry = entries.getJSONObject(index)
+        entry.optString("category") == category && entry.optString("id") == imageProductId &&
+          entry.optString("imageOrigin") == "reference_reconstruction"
+      }
+    }.getOrDefault(false)
+  }
   val bitmap = photo?.first
   val active = identity?.opt("active") as? String
   val form = identity?.opt("form") as? String
@@ -142,7 +154,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
   }
     if (photo != null) {
-      val status = if (photo.second) { if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else if (processed) { if (representative != null) "عکس پردازش‌شده نماینده · تأییدشده" else "عکس پردازش‌شده · تأییدشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
+      val status = if (photo.second) { if (reconstructed) "بازسازی تصویری · عکس واقعی نیست · تأیید نشده" else if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else if (processed) { if (representative != null) "عکس پردازش‌شده نماینده · تأییدشده" else "عکس پردازش‌شده · تأییدشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
       Text(status, style = MaterialTheme.typography.labelSmall,
         textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
     }
@@ -159,6 +171,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
         Column(modifier = Modifier.padding(14.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(imageName, style = MaterialTheme.typography.titleSmall)
           if (representative != null) Text("عکس نماینده است؛ برند و حجم بسته ممکن است با محصول انتخاب‌شده تفاوت داشته باشد.", style = MaterialTheme.typography.bodySmall)
+          if (reconstructed) Text("این تصویر بازسازی شده و برای خواندن اطلاعات برچسب معتبر نیست.", style = MaterialTheme.typography.bodySmall)
           Text("مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست.", style = MaterialTheme.typography.bodySmall)
           if (full != null) {
             OutlinedButton(onClick = { zoomed = !zoomed }) { Text(if (zoomed) "نمایش متناسب با صفحه" else "بزرگ‌نمایی جزئیات") }
