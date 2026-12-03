@@ -297,7 +297,7 @@
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
         "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
-        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
+        "integrationBlocker": "Legacy identity schema now supports same-row manufacturer references; this row remains retail_reference with version uncertainty, so it is ineligible until exact manufacturer evidence and current formula are reconciled."
       }
     },
     {
@@ -815,7 +815,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "BioGaia",
+        "url": "https://uk.biogaia.com/collections/probiotics-for-babies/products/protectis-baby-drops",
+        "reportedForm": "oral drops",
+        "reportedPack": "5 mL",
+        "reportedComposition": "Limosilactobacillus reuteri DSM 17938; standard formulation, not the added vitamin D version.",
+        "note": "Manufacturer page distinguishes the standard and D3 products. Existing local retail and official package references support candidate identification. Confirm actual Iranian pack, viable CFU and storage before clinical approval.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "integrationBlocker": "Manufacturer identity available; update legacy source provenance, catalog projection, profile linkage and cross-platform coverage tests together. Do not infer the vitamin D variant or automated dose.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication."
+      }
     },
     {
       "productKey": "base:takgene-biolact",
@@ -1068,7 +1084,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Vitabiotics",
+        "url": "https://www.vitabiotics.com/products/osteocare-liquid",
+        "reportedForm": "oral liquid",
+        "reportedPack": "200 mL",
+        "reportedComposition": "Calcium carbonate, magnesium hydroxide, zinc gluconate and vitamin D3 in the international manufacturer formula.",
+        "note": "Iranian-market record reportedly locally manufactured. International manufacturer data does not establish Iranian formulation, exact dosage form or concentration. Preserve distinction from tablets and chewables.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "integrationBlocker": "Verify current Iranian manufacturer's label; do not promote source status or copy international quantities until market-specific formulation is reconciled.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication."
+      }
     },
     {
       "productKey": "base:eurhovital-osteo-juice",
@@ -1668,12 +1702,11 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:parsilact-kidiflora",
-      "family:pelargin-kids",
-      "family:pelargin-drops"
+      "base:biogaia-drops",
+      "base:vitabiotics-osteocare"
     ],
-    "newLinked": 2,
-    "reason": "Species-only and retail-reported composition review; infant drops held."
+    "newLinked": 0,
+    "reason": "Direct international manufacturer evidence recorded; local formulation and source-provenance review remain separate. Native legacy-reader compatibility fix committed."
   },
   "completedIdentityLinks": [
     {
