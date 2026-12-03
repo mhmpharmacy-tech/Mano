@@ -533,7 +533,8 @@
       "discard": "نگهداری مخلوط آماده برای مصرف بعدی در منبع توصیه نشده است.",
       "sources": [
         "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/",
-        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/"
+        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D8%B9%D8%AF%D8%AF%DB%8C/"
       ]
     },
     {
@@ -574,7 +575,8 @@
       "discard": "تا سه ماه پس از بازشدن طبق راهنمای سازنده برای Baby Drops؛ برچسب بسته ایرانی باید تطبیق داده شود.",
       "sources": [
         "https://www.biogaia.com/products/protectis-baby-drops",
-        "https://www.biogaia.com/pages/faq"
+        "https://www.biogaia.com/pages/faq",
+        "https://professionals.biogaia.com/pages/products"
       ]
     },
     {
@@ -604,6 +606,54 @@
       "sources": [
         "https://www.yadbegir.com/new/?p=71747",
         "https://pillix.ir/medicine/med-98oj"
+      ]
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "before": "طبق سایت سازنده، کمتر از ۲۵ درجه سانتی‌گراد، دور از رطوبت و نور مستقیم.",
+      "after": "طبق راهنمای سازنده، پس از مخلوط کردن با غذای غیر داغ یا مایع، بلافاصله مصرف شود.",
+      "discard": "برای مخلوط آماده، سازنده مصرف بلافاصله را ذکر کرده است؛ مهلت نگهداری اضافه تأیید نشده.",
+      "sources": [
+        "https://www.parsilact.com/product/kidiflora/",
+        "https://www.parsilact.com/products/persilife/kidi-flora/"
+      ]
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "before": "طبق دو منبع داروخانه‌ای برای قطره پروکید پویا ۱۵ میلی‌لیتری، خشک و دور از نور، کمتر از ۲۵ درجه؛ برچسب اصلی لازم است.",
+      "after": "پس از بازشدن در یخچال طبق منابع داروخانه‌ای؛ محدوده عددی دمای یخچال در منابع مذکور مشخص نشده.",
+      "discard": "تا سه ماه پس از بازشدن در صورت نگهداری در یخچال طبق منابع داروخانه‌ای؛ تأیید بروشور اصلی باقی است.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/"
+      ]
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "before": "بروشور فارسی و انگلیسی ۵ میلی‌لیتری و صفحه سازنده: یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته خارج از یخچال در دمای زیر ۲۵ درجه.",
+      "after": "پس از بازشدن، همان شرایط نگهداری عمومی بروشور؛ درب ظرف بلافاصله بسته شود. مهلت نگهداری مخلوط با غذا مشخص نشده.",
+      "discard": "طبق بروشور رسمی، حداکثر یک ماه پس از بازشدن بطری؛ تاریخ انقضای زودتر رعایت شود.",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ramnoflor/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf"
+      ]
+    },
+    {
+      "key": "base:takgene-biokid",
+      "before": "طبق منبع داروخانه‌ای ساشه بایوکید تک ژن فارما، جای خشک و خنک دور از نور مستقیم؛ دمای عددی و الزام یخچال مشخص نشده.",
+      "after": "مدت و دمای نگهداری پس از مخلوط کردن در منبع مشخص نشده است.",
+      "discard": "مهلت پس از مخلوط کردن نامعلوم؛ بروشور اصلی بررسی شود.",
+      "sources": [
+        "https://baladdaroo.com/product/takgene-pharma-biokid-sachet/"
+      ]
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "before": "طبق منبع داروخانه‌ای ساشه پروکید ۱۰ عددی، محل خشک و خنک؛ محدوده عددی مشخص نشده.",
+      "after": "شرایط نگهداری مخلوط آماده در منبع مشخص نشده؛ دستور قطره به ساشه تعمیم داده نشود.",
+      "discard": "مهلت مخلوط آماده مشخص نشده؛ بروشور اصلی بررسی شود.",
+      "sources": [
+        "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/"
       ]
     }
   ]
