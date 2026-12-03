@@ -184,3 +184,27 @@ test('Fefol Kids flavors share a catalog record while strength stays presentatio
  assert.ok(fourteen.flavorsFa.includes('پرتقال') && seven.flavorsFa.includes('پرتقال'));
  assert.ok(rows[0].note?.includes('۷ میلی‌گرم در هر ۱ میلی‌لیتر'));
 });
+
+
+test('supplementary source reviews cannot authorize local labels, clinical mapping or doses',()=>{
+ type SupplementaryReview={status:unknown;verifiedLocalLabel:unknown;eligibleForClinicalMapping:unknown;clinicalApproved:unknown;labelVerified:unknown;dose:unknown};
+ const q=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8')) as {
+  items:Array<{productKey:string;identityEvidenceReview?:Record<string,unknown>}>;
+ };
+ let count=0;
+ for(const product of q.items){
+  for(const [key,value] of Object.entries(product.identityEvidenceReview??{})){
+   if(!key.startsWith('supplementarySourceReview'))continue;
+   count++;
+   assert.ok(value&&typeof value==='object',product.productKey);
+   const review=value as SupplementaryReview;
+   assert.equal(review.status,'REPORTED_NOT_VERIFIED',product.productKey);
+   assert.equal(review.verifiedLocalLabel,false,product.productKey);
+   assert.equal(review.eligibleForClinicalMapping,false,product.productKey);
+   assert.equal(review.clinicalApproved,false,product.productKey);
+   assert.equal(review.labelVerified,false,product.productKey);
+   assert.equal(review.dose,null,product.productKey);
+  }
+ }
+ assert.ok(count>=41,'Existing supplementary reviews must remain covered');
+});
