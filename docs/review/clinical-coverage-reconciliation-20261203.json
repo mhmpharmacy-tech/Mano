@@ -1501,6 +1501,52 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "historicalStudyReview": {
+          "scope": "Historical research formulation only; not a current Iranian label or recommendation",
+          "currentLocalStrainVerified": false,
+          "currentLocalCFUVerified": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "reviewedOn": "2026-12-03",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5141660/",
+              "type": "directly read full-text randomized dental study, 2016; intervention in 2015",
+              "section": "The probiotic and placebo drop",
+              "reportedOrganisms": [
+                {
+                  "name": "Lactobacillus rhamnosus",
+                  "reportedATCC": "15820",
+                  "reportedCFUPerMl": 10000000000
+                },
+                {
+                  "name": "Lactobacillus reuteri",
+                  "reportedATCC": "55730",
+                  "reportedCFUPerMl": 2000000000
+                },
+                {
+                  "name": "Bifidobacterium longum subsp. infantis",
+                  "reportedATCC": "15697",
+                  "reportedCFUPerMl": 1500000000
+                }
+              ],
+              "reportedPrebiotic": "FOS"
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11404903/",
+              "type": "indexed excerpt only; full-text access blocked",
+              "reportedComposition": "Three named organisms and aggregate CFU with different denominator reported; not directly validated"
+            }
+          ],
+          "note": "The paper reports ATCC identifiers for a historical study product. These are author-reported, not independently authenticated strain deposit records; never substitute DSM 17938 or LGG or infer current CFU. Dental surrogate outcomes do not establish clinical efficacy for gastrointestinal indications.",
+          "guideline": {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35900172/",
+            "access": "directly read abstract",
+            "scope": "ESPGHAN 2023 synbiotics position paper could not recommend for or against evaluated combinations across reviewed pediatric GI indications; this is not a claim that all products are ineffective."
+          }
         }
       }
     },
@@ -1590,6 +1636,47 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "historicalStudyReview": {
+          "scope": "Historical research formulation only; not a current Iranian label or recommendation",
+          "currentLocalStrainVerified": false,
+          "currentLocalCFUVerified": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "reviewedOn": "2026-12-03",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8111801/",
+              "type": "directly read full-text randomized functional abdominal pain study; intervention 2018–2019",
+              "section": "Methods",
+              "reportedOrganismCount": 7,
+              "reportedPrebiotic": "FOS"
+            },
+            {
+              "url": "https://link.springer.com/article/10.1186/s13063-024-08514-x",
+              "type": "directly read 2024 trial protocol; not outcome evidence",
+              "section": "Kidilact complementary features, dosage, and intervention duration",
+              "reportedOrganismCount": 10,
+              "reportedPrebiotic": "FOS",
+              "reportedCFU": 1000000000,
+              "cfuDenominator": null
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171894/",
+              "type": "indexed excerpt only; full-text access blocked",
+              "reportedOrganismCount": 10,
+              "reportedCFUPerSachet": 1000000000,
+              "reportedTaxonomicDiscrepancy": "paracasei vs casei in protocol; do not reconcile without source confirmation"
+            }
+          ],
+          "note": "Seven versus ten organism names in historical papers; may reflect formulation differences or reporting differences. The protocol is not proof of efficacy or current composition. Do not copy trial dosing or storage into local label.",
+          "guideline": {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35900172/",
+            "access": "directly read abstract",
+            "scope": "ESPGHAN 2023 synbiotics position paper could not recommend for or against evaluated combinations across reviewed pediatric GI indications; this is not a claim that all products are ineffective."
+          }
         }
       }
     },
