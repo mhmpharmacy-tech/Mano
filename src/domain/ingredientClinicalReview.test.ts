@@ -6,8 +6,8 @@ test('each registered link resolves exactly once to its matching review-only ref
  const pairs=data.items.map(p=>[p,ingredientReviewFor(p)] as const).filter(([,r])=>r!==null);
  const registered=ingredientReviewRegistry.profiles.flatMap(r=>r.productKeys.map(key=>[key,r.id].join('/'))).sort();
  assert.deepEqual(pairs.map(([p,r])=>[p.key,r?.id].join('/')).sort(),registered);
- assert.equal(registered.length,310);
- assert.equal(ingredientReviewRegistry.profiles.length,125);
+ assert.equal(registered.length,312);
+ assert.equal(ingredientReviewRegistry.profiles.length,127);
  for(const [p,r] of pairs){assert.ok(r);assert.equal(p.reportedIdentity?.active,r.active);assert.ok(r.forms.some(f=>f===p.reportedIdentity?.form));assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);assert.ok(r.source.startsWith('https://'));assert.equal(r.status,'NEEDS_CLINICAL_REVIEW');}
 });
 test('combined cold medicines and altered identity do not inherit a single ingredient draft',()=>{
@@ -232,4 +232,9 @@ test('species-only probiotic and honey syrup remain non-executable; infant drops
  const probiotic=data.items.find(p=>p.key==='base:parsilact-kidiflora');const syrup=data.items.find(p=>p.key==='family:pelargin-kids');const drops=data.items.find(p=>p.key==='family:pelargin-drops');assert.ok(probiotic&&syrup&&drops);
  assert.equal(ingredientReviewFor(probiotic)?.id,'supplement-reuteri-unidentified-strain-sachet');assert.equal(ingredientReviewFor(syrup)?.id,'pelargonium-honey-syrup-review');assert.equal(ingredientReviewFor(drops),null);
  for(const p of [probiotic,syrup]){assert.equal(p.reportedIdentity?.strength,null);assert.equal(ingredientReviewFor(p)?.dose,null);assert.equal(p.clinicalApproved,false);}
+});
+
+test('herbal cough review retains ingredient and age boundaries',()=>{
+ for(const [key,id] of [['family:pedi-cough-dineh','thyme-ivy-marshmallow-syrup-review'],['family:ivoramy-kids-ahura','ivy-dry-extract-reported-syrup-review']]){const p=data.items.find(x=>x.key===key);assert.ok(p);const r=ingredientReviewFor(p);assert.equal(r?.id,id);assert.equal(r?.dose,null);assert.equal(r?.clinicalApproved,false);assert.ok(r?.warnings.some(w=>w.includes('زیر دو سال')));}
+ for(const key of ['family:tussiyan-kids-goldaru','family:bb-cold-goldaru']){const p=data.items.find(x=>x.key===key);assert.ok(p);assert.equal(ingredientReviewFor(p),null);}
 });
