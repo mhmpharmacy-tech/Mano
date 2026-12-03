@@ -92,7 +92,8 @@
     "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
     "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
     "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
-    "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied."
+    "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied.",
+    "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization."
   ],
   "pendingClaims": [
     {
@@ -923,6 +924,109 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
+    },
+    {
+      "id": "sleep-behavioral-first-line",
+      "textFa": "در بی‌خوابی کودکان، اصلاح عادات خواب و مداخلات رفتاری در اولویت است؛ ملاتونین نباید جایگزین ارزیابی علت بی‌خوابی یا روتین خواب شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Pharmacotherapy for insomnia in children and adolescents",
+          "url": "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "type": "indexed excerpt; direct page unreadable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
+    },
+    {
+      "id": "melatonin-safe-storage-pediatric",
+      "textFa": "ملاتونین را مانند سایر داروها و مکمل‌ها دور از دید و دسترس کودک نگهداری کنید. در بلع اتفاقی بیش از مقدار تجویزشده با مرکز مسمومیت یا خدمات درمانی تماس بگیرید؛ در اختلال تنفس، تشنج یا کاهش هوشیاری فوراً کمک اورژانسی بگیرید.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "title": "Emergency Department Visits for Unsupervised Pediatric Melatonin Ingestion — United States, 2019–2022",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+          "type": "surveillance report March 7 2024",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
+    },
+    {
+      "id": "melatonin-formulation-label-uncertainty",
+      "textFa": "مقدار ملاتونین و نوع فرآورده باید از برچسب معتبر همان محصول بررسی شود؛ شواهد مغایرت محتویات پاستیل‌های آمریکا به غلظت قطره‌های ایرانی قابل تعمیم کمی نیست.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "title": "Majority of Melatonin Gummies in the US Inaccurately Labeled",
+          "url": "https://www.medscape.com/viewarticle/991215",
+          "type": "indexed news excerpt; direct page inaccessible",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "title": "Emergency Department Visits for Unsupervised Pediatric Melatonin Ingestion — United States, 2019–2022",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+          "type": "surveillance report March 7 2024",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
+    },
+    {
+      "id": "herbal-sleep-age-evidence-boundary",
+      "textFa": "شواهد مصرف سنتی گل ساعتی و بادرنجبویه برای خواب در مونوگراف‌های EMA به فرآورده‌های مشخص و افراد بالای ۱۲ سال محدود است؛ از این شواهد نمی‌توان ایمنی یا اثربخشی شربت ترکیبی در خردسالان را نتیجه گرفت.",
+      "evidence": [
+        {
+          "publisher": "EMA",
+          "title": "Passiflorae herba",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "EMA",
+          "title": "Melissae folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/melissae-folium",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
     }
   ]
 }
