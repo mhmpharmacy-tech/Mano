@@ -42,3 +42,11 @@ test('all five storage records reference actual catalog keys and remain distinct
  assert.match(productStorageEvidence('base:zisttakhmir-kidilact-zinc')?.after??'',/بلافاصله/);
  assert.equal(productStorageEvidence('unknown'),undefined);
 });
+
+test('supplements and all other non-medicine products always keep their own identity and photo',()=>{
+ const other=data.items.filter(p=>p.group!=='medicine');
+ assert.ok(other.some(p=>p.group==='supplement'));
+ for(const row of other)assert.deepEqual(reportedBrandGroup(row),[]);
+ const groupedKeys=new Set(registry.brandGroups.flatMap(g=>g.keys));
+ for(const row of other)assert.ok(!groupedKeys.has(row.key),row.key);
+});
