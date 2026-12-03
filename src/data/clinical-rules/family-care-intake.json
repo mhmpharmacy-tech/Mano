@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-03.44",
+  "revision": "2026-12-03.45",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -9665,7 +9665,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": "آویشن؛ ترکیبات کامل و مقدار نیازمند برچسب",
+        "active": "آویشن + گل ختمی + بابونه آلمانی + عسل؛ مقادیر و مشخصات عصاره نیازمند تطبیق",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "60 میلی‌لیتر",
