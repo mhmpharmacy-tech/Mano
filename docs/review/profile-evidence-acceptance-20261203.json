@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 59,
-  "coreSafetyPending": 79,
-  "linkedProductsInReviewedProfiles": 210,
+  "coreSafetyReviewed": 70,
+  "coreSafetyPending": 68,
+  "linkedProductsInReviewedProfiles": 240,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -2049,6 +2049,362 @@
       ],
       "verifiedScope": [
         "US combination cream indicated for selected inflammatory dermatophytoses from age 17; avoid in younger patients, diaper dermatitis and occlusion. Pediatric adrenal suppression documented. CDC advises against steroid self-treatment of suspected ringworm."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "hydrocortisone-skin",
+      "active": "هیدروکورتیزون استات",
+      "productKeys": [
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15",
+        "family:hydrocortisone-jaber-oint-15",
+        "family:hydrocortisone-irandarou-oint-15",
+        "family:hydrocortisone-kharazmi-oint-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NHS",
+          "url": "https://www.nhs.uk/medicines/hydrocortisone-for-skin/",
+          "section": "Things to avoid; who can use; side effects",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+          "section": "Treatment: general care, barrier, selected hydrocortisone use",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "General UK hydrocortisone advice: professional direction below age 10 or beyond seven days; skin atrophy, sensitive sites and occlusion precautions. RCH supports barrier-first irritant diaper care. Neither source verifies Iranian acetate formulations."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "betamethasone-valerate-skin",
+      "active": "بتامتازون والرات",
+      "productKeys": [
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betazone-caspian-oint-15",
+        "family:betamethasone-behsa-oint-15",
+        "family:betamethasone-behsa-cream-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "UK SmPC",
+          "url": "https://www.medicines.org.uk/emc/product/929/smpc",
+          "section": "4.2–4.4",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "UK Betnovate cream only: contraindication below age one; pediatric short course and no occlusion; increased systemic absorption in children and HPA suppression risk."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "mometasone-skin",
+      "active": "مومتازون فوروآت",
+      "productKeys": [
+        "family:mometasone-irandarou-cream-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad47cceb-e471-48d6-85d6-e4a3f10e2ac6",
+          "section": "Sections 1, 2, 5.1, 8.4; January 2026 revision",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US 0.1% cream: age at least two; avoid diaper area, face, groin and axillae; diagnostic reassessment if no improvement after two weeks; HPA suppression risk. Pediatric safety beyond three weeks not established."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "desonide-skin",
+      "active": "دزوناید",
+      "productKeys": [
+        "family:janonide-desonide-oint-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d4d19d4-e47b-407e-9df4-fed5f3db91b9",
+          "section": "Precautions; Pediatric Use; Adverse Reactions",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US selected 0.05% ointment: pediatric safety and efficacy not established; systemic corticosteroid effects including HPA suppression, growth effects and occlusion risk. Do not extrapolate gel or foam label."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "triamcinolone-skin",
+      "active": "تریامسینولون استوناید",
+      "productKeys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33793dfe-1214-4e0f-904c-771711ecb125",
+          "section": "Precautions; Pediatric Use; Information for Patients",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US ointment: pediatric systemic toxicity, HPA suppression, growth impairment and intracranial hypertension warnings; minimize exposure and avoid unapproved occlusion. No inferred minimum age."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "clotrimazole-skin",
+      "active": "کلوتریمازول",
+      "productKeys": [
+        "family:clotrimazole-tehranchemie-cream-15",
+        "family:clotrimazole-parsdaru-cream-15",
+        "family:clotrimazole-pakdaru-sol-20"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "section": "Treatment types; things to avoid; October 2026 review",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "CDC supports topical clotrimazole for selected skin dermatophytoses, oral therapy for scalp ringworm and avoiding steroid self-treatment. Formulation-specific frequency and local labeling remain unverified."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ketoconazole-skin",
+      "active": "کتوکونازول",
+      "productKeys": [
+        "family:ketoconazole-daroupakhsh-cream-30",
+        "family:ketoconazole-behvazan-shampoo-100",
+        "family:ketoconazole-daroupakhsh-lotion-20"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NHS",
+          "url": "https://www.nhs.uk/medicines/ketoconazole-cream-and-shampoo/",
+          "section": "Who can and cannot use; indications",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "section": "Treatment types; things to avoid",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "NHS specifies shampoo from age 12; cream and lotion cannot inherit that age restriction. CDC distinguishes scalp ringworm requiring oral treatment from superficial skin ringworm; avoid steroid self-treatment."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "mupirocin-skin",
+      "active": "موپیروسین",
+      "productKeys": [
+        "family:afirocin-oint-15",
+        "family:mupirocin-daroupakhsh-oint-15",
+        "family:mupirocin-najo-oint-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c9cd7fc-b72e-406e-b9aa-0f1bc035b832",
+          "section": "5.6–5.7, 8.4; April 2024 revision",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US 2% skin ointment impetigo evidence from age two months; PEG absorption on damaged skin and renal risk; cutaneous formulation not interchangeable with nasal products. NICE eczema-specific guidance not directly retrieved today."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "fusidic-acid-skin",
+      "active": "فوزیدیک اسید",
+      "productKeys": [
+        "family:fusidin-behestan-cream-15",
+        "family:fusicid-tehranchemie-cream-15",
+        "family:fusirem-irandarou-cream-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "UK SmPC",
+          "url": "https://www.medicines.org.uk/emc/product/5510/smpc",
+          "section": "4.1, 4.3–4.5; June 2026 revision",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "UK 20 mg/g cream for susceptible bacterial skin infections; repeated or prolonged exposure increases resistance and sensitization risk. NICE-specific impetigo selection and course not directly verified in this batch."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "zinc-oxide-skin",
+      "active": "زینک اکساید",
+      "productKeys": [
+        "family:zinc-irandarou-oint-30",
+        "family:zinc-sobhan-oint-30",
+        "family:behzinc-behvazan-oint-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+          "section": "Treatment; prevention; consultation",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "RCH supports zinc-containing barrier preparations with each diaper change, gentle cleansing and retaining clean existing barrier. Nonresponding rash needs assessment; barrier is not antimicrobial therapy."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "clotrimazole-hydrocortisone-skin",
+      "active": "کلوتریمازول + هیدروکورتیزون استات",
+      "productKeys": [
+        "family:clotrimazole-hydrocortisone-tolid-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "UK SmPC",
+          "url": "https://www.medicines.org.uk/emc/product/6970/smpc",
+          "section": "4.1–4.4",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "section": "Things to avoid",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "UK Canesten HC acetate cream: maximum seven days, no large-area use or occlusion including nappies; avoid broken skin and untreated bacterial or viral disease. SmPC includes Candida-associated diaper rash as indication but explicitly warns against occlusion; no automated diaper-use recommendation. CDC cautions against steroids for suspected ringworm."
       ],
       "remaining": [
         "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
