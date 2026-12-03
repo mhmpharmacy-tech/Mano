@@ -16,7 +16,8 @@
         "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن.",
         "بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند.",
         "در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است.",
-        "طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است."
+        "طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است.",
+        "در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود."
       ],
       "interactions": [
         "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری.",
@@ -24,7 +25,7 @@
       ],
       "administration": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
-      "sourceSection": "Drug Facts: Uses, Warnings, Directions",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions; Direct core safety review 2026-12-03: AAP, Table notes: children under 2, first 12 weeks, liquid concentration and measuring device: https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx; DailyMed, Drug Facts: liver warning, allergy, duplicate ingredients, warfarin, overdose: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
       "dose": null,
       "productKeys": [
         "family:tylofen-exir",
@@ -61,7 +62,7 @@
       ],
       "administration": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
-      "sourceSection": "Drug Facts: Warnings, Directions",
+      "sourceSection": "Drug Facts: Warnings, Directions; Direct core safety review 2026-12-03: AAP, Table notes: age under 6 months: https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx; DailyMed, Drug Facts: contraindications, fluid loss, renal disease, gastrointestinal bleeding, diuretics: https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
       "dose": null,
       "productKeys": [
         "family:adwikid-alhavi",
@@ -85,7 +86,8 @@
         "در سندرم مادرزادی QT طولانی از مصرف اجتناب شود؛ اختلال الکترولیت، آریتمی و نارسایی قلبی نیازمند بررسی هستند.",
         "خطر سندرم سروتونین، به‌ویژه همراه داروهای سروتونرژیک.",
         "راهنمای CPS برای گاستروانتریت حاد در اورژانس: از ۶ ماهگی، کم‌آبی خفیف تا متوسط یا شکست ORS، یک نوبت؛ در اسهال متوسط تا شدید غالب، مصرف روتین توصیه نمی‌شود. رژیم خارج بیمارستان یا تکرار خودکار دوز از این مرجع استنباط نشود.",
-        "طبق برچسب رسمی آمریکا، در اختلالات الکترولیتی مانند هیپوکالمی یا هیپومنیزیمی، نارسایی قلبی، برادی‌آریتمی یا مصرف هم‌زمان داروهای طولانی‌کننده QT، پایش ECG توصیه می‌شود."
+        "طبق برچسب رسمی آمریکا، در اختلالات الکترولیتی مانند هیپوکالمی یا هیپومنیزیمی، نارسایی قلبی، برادی‌آریتمی یا مصرف هم‌زمان داروهای طولانی‌کننده QT، پایش ECG توصیه می‌شود.",
+        "طبق برچسب محلول خوراکی آمریکا، اندانسترون ممکن است علائم انسداد یا ایلئوس پیشرونده را در بیماران پس از جراحی شکم یا شیمی‌درمانی پنهان کند؛ اتساع شکم یا شک به انسداد نیازمند ارزیابی است."
       ],
       "interactions": [
         "مصرف هم‌زمان آپومورفین منع مصرف دارد.",
@@ -93,7 +95,7 @@
       ],
       "administration": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
-      "sourceSection": "Contraindications; Warnings and Precautions; Drug Interactions",
+      "sourceSection": "Contraindications; Warnings and Precautions; Drug Interactions; Direct core safety review 2026-12-03: Canadian Paediatric Society, Recommendations: selected emergency-department gastroenteritis cases: https://cps.ca/en/documents/position/oral-ondansetron; DailyMed, Sections 4, 5.1–5.5: contraindications, QT, serotonin syndrome, ischemia, masking ileus: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
       "dose": null,
       "productKeys": [
         "family:ondansetron-exir",
@@ -238,7 +240,8 @@
         "Boxed Warning: خطر تغییر رفتار، خلق، خواب و افکار یا رفتار خودکشی؛ بروز علائم جدید مستلزم قطع دارو و تماس فوری با پزشک است.",
         "برای حمله حاد آسم کاربرد نجات‌بخش ندارد و جایگزین ناگهانی کورتیکواستروئید نیست.",
         "وجود آسپارتام و فنیل‌آلانین در قرص جویدنی باید از برچسب همان محصول بررسی شود.",
-        "در برچسب Singulair آمریکا حداقل سن برحسب اندیکاسیون متفاوت است: آسم ۱۲ ماه، رینیت فصلی ۲ سال، رینیت دائمی ۶ ماه و برونکواسپاسم ناشی از ورزش ۶ سال. گرانول و قرص جویدنی قابل جایگزینی خودکار نیستند؛ هشدار روان‌پزشکی و محدودیت مصرف برای رینیت حفظ شود."
+        "در برچسب Singulair آمریکا حداقل سن برحسب اندیکاسیون متفاوت است: آسم ۱۲ ماه، رینیت فصلی ۲ سال، رینیت دائمی ۶ ماه و برونکواسپاسم ناشی از ورزش ۶ سال. گرانول و قرص جویدنی قابل جایگزینی خودکار نیستند؛ هشدار روان‌پزشکی و محدودیت مصرف برای رینیت حفظ شود.",
+        "عوارض روانی و رفتاری ممکن است بدون سابقه بیماری روان‌پزشکی و گاهی پس از قطع دارو نیز رخ دهند؛ پیگیری علائم اهمیت دارد."
       ],
       "interactions": [
         "القاکننده‌های قوی آنزیمی مانند فنوباربیتال و ریفامپین؛ نیازمند پایش بالینی.",
@@ -246,7 +249,7 @@
       ],
       "administration": "دستور باز کردن ساشه، مخلوط‌کردن و نحوه مصرف قرص جویدنی به برچسب محصول وابسته است.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
-      "sourceSection": "Boxed Warning; Sections 1, 2, 5, 8.4",
+      "sourceSection": "Boxed Warning; Sections 1, 2, 5, 8.4; Direct core safety review 2026-12-03: FDA, March 4 2020: Boxed Warning, restricted allergic rhinitis use, caregiver counseling: https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
       "dose": null,
       "productKeys": [
         "family:loterix-kimazi-4-gran",
@@ -1150,14 +1153,15 @@
       "warnings": [
         "خطر QT طولانی و آریتمی بطنی؛ اختلال الکترولیت، بیماری قلبی و اختلال متوسط یا شدید کبدی بررسی شوند.",
         "هشدار جدید MHRA در ژوئیه ۲۰۲۶: فئوکروموسیتوم قطعی یا مشکوک منع مصرف است؛ خطر افزایش شدید فشار خون.",
-        "طبق SmPC سوسپانسیون بریتانیا، QTc طولانی شناخته‌شده، اختلال قابل‌توجه الکترولیت، بیماری قلبی زمینه‌ای مانند نارسایی احتقانی و اختلال متوسط یا شدید کبدی از موارد منع مصرف هستند؛ درمان معمولاً بیش از یک هفته ادامه نمی‌یابد. تطبیق برچسب ایران الزامی است."
+        "طبق SmPC سوسپانسیون بریتانیا، QTc طولانی شناخته‌شده، اختلال قابل‌توجه الکترولیت، بیماری قلبی زمینه‌ای مانند نارسایی احتقانی و اختلال متوسط یا شدید کبدی از موارد منع مصرف هستند؛ درمان معمولاً بیش از یک هفته ادامه نمی‌یابد. تطبیق برچسب ایران الزامی است.",
+        "در مطالعه کنترل‌شده ذکرشده در گزارش MHRA ۲۰۱۹، دومپریدون همراه جبران خوراکی مایعات برای کاهش استفراغ ناشی از گاستروانتریت در کودکان برتری معنی‌داری نسبت به دارونما نشان نداد."
       ],
       "interactions": [
         "همزمانی داروهای طولانی کننده QT و مهارکننده قوی CYP3A4 منع مصرف دارد."
       ],
       "administration": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند.",
       "source": "https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension",
-      "sourceSection": "MHRA Drug Safety Update July 2026; pediatric restrictions and additional contraindication. Also MHRA 2019 pediatric efficacy review.; UK suspension SmPC sections 4.2–4.5: https://www.medicines.org.uk/emc/product/3188/smpc",
+      "sourceSection": "MHRA Drug Safety Update July 2026; pediatric restrictions and additional contraindication. Also MHRA 2019 pediatric efficacy review.; UK suspension SmPC sections 4.2–4.5: https://www.medicines.org.uk/emc/product/3188/smpc; Direct core safety review 2026-12-03: MHRA, December 2019: age AND weight eligibility, contraindications, pediatric trial and duration: https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents; MHRA, 21 July 2026: confirmed or suspected phaeochromocytoma: https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension; EMA, 2014 cardiac safety assessment, historical EU authorization: https://www.ema.europa.eu/en/medicines/human/referrals/domperidone-containing-medicines",
       "dose": null,
       "productKeys": [
         "family:domperidone-sinapishgam-120",
@@ -1189,7 +1193,7 @@
       ],
       "administration": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است.",
       "source": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
-      "sourceSection": "Information to healthcare professionals; supplementary US Reglan tablet label, February 2026, sections 4, 5, 7, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de55c133-eb08-4a35-91a2-5dc093027397",
+      "sourceSection": "Information to healthcare professionals; supplementary US Reglan tablet label, February 2026, sections 4, 5, 7, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de55c133-eb08-4a35-91a2-5dc093027397; Direct core safety review 2026-12-03: EMA, Information to healthcare professionals: pediatric indications, 5-day maximum duration, withdrawal of oral liquids >1 mg/mL: https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
       "dose": null,
       "productKeys": [
         "family:metoclopramide-daroupakhsh-15",
