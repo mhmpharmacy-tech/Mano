@@ -7,7 +7,7 @@ import {ingredientReviewRegistry,ingredientReviewFor} from './ingredientClinical
 test('coverage reconciliation queue exactly matches unlinked supplement and cough products',()=>{
  const q=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8')) as {
   mode:string;counts:{catalog:number;profiles:number;linked:number;pending:number};
-  items:Array<{productKey:string;group:string;name:string;reportedIdentity:unknown;reportedIngredients:string[];sourceStatus:string;sourceUrls:string[];duplicateCandidates:string[];status:string;clinicalApproved:boolean;labelVerified:boolean;dose:unknown}>;
+  items:Array<{productKey:string;group:string;name:string;reportedIdentity:unknown;reportedIngredients:string[];sourceStatus:string;sourceUrls:string[];duplicateCandidates:string[];status:string;clinicalApproved:boolean;labelVerified:boolean;dose:unknown;identityEvidenceReview?:{status?:string;note?:string;clinicalReferences?:string[];integrationBlocker?:string}}>;
   completedIdentityLinks:Array<{productKey:string;profileId?:string;linkedProfileId?:string}>;
  };
  assert.equal(q.mode,'coverage_reconciliation_review_only');
@@ -57,4 +57,32 @@ test('coverage reconciliation queue exactly matches unlinked supplement and coug
   assert.equal(profiles.find(p=>p.productKeys.includes(row.productKey))?.id,profileId,row.productKey);
   assert.ok(!q.items.some(p=>p.productKey===row.productKey),row.productKey);
  }
+});
+
+test('pediatric sleep products remain evidence-reviewed, non-executable and unlinked',()=>{
+ const q=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8')) as {
+  items:Array<{productKey:string;group:string;status:string;clinicalApproved:boolean;labelVerified:boolean;dose:unknown;identityEvidenceReview?:{status?:string;note?:string;clinicalReferences?:string[];integrationBlocker?:string}}>;
+ };
+ const expected:Record<string,string>={
+  'base:pediabest-sleep':'SOURCE_CONFLICT',
+  'base:arsham-baby-sleep':'NEEDS_FORMULATION_RECONCILIATION',
+  'base:kharazmi-meldox':'NEEDS_STRUCTURED_IDENTITY',
+  'base:amivital-melatonin-25':'NEEDS_STRUCTURED_IDENTITY',
+  'base:vitaviva-melatonight':'NEEDS_STRUCTURED_IDENTITY',
+  'family:aras-co-night-60':'NEEDS_FORMULATION_RECONCILIATION'
+ };
+ for(const [key,status] of Object.entries(expected)){
+  const row=q.items.find(x=>x.productKey===key);
+  assert.ok(row,key);
+  assert.equal(row.status,status,key);
+  assert.equal(row.clinicalApproved,false,key);
+  assert.equal(row.labelVerified,false,key);
+  assert.equal(row.dose,null,key);
+  assert.equal(row.identityEvidenceReview?.status,'REPORTED_NOT_VERIFIED',key);
+  assert.ok((row.identityEvidenceReview?.clinicalReferences?.length??0)>=4,key);
+  assert.ok(row.identityEvidenceReview?.integrationBlocker,key);
+ }
+ const coNight=q.items.find(x=>x.productKey==='family:aras-co-night-60');
+ assert.equal(coNight?.group,'cough');
+ assert.ok(coNight?.identityEvidenceReview?.note?.includes('not a melatonin sleep product'));
 });
