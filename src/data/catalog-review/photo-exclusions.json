@@ -30,6 +30,15 @@
       "id": "supramil-2",
       "reason": "An unrelated blue graphic is visible outside the product packaging.",
       "status": "replace_photo"
+    },
+    {
+      "sha256": "fb421fe6aebaf534bd130656a7a8c5d3fb8970939934664fafb3747fcc626879",
+      "category": "multivitamin",
+      "id": "meyer-mim-drops",
+      "reason": "The photo shows MIM drops with iron, while the catalog names the unconfirmed product MIM Orange drops. Exact identity requires reconciliation before reuse.",
+      "status": "replace_photo",
+      "replacementReference": "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+      "replacementNote": "Retail reference suggests MIM drops with iron; confirm the target record and current Iranian package before replacing or renaming."
     }
   ]
 }
