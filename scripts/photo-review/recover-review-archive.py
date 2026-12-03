@@ -20,6 +20,34 @@ PREFIX = 'src/data/catalog-review/'
 SAFE = re.compile(r'^[a-z0-9][a-z0-9_-]*$')
 
 
+def reconstruction_reference(record, evidence):
+    """Return the private source path; reject unlabeled or malformed reconstructions."""
+    plain = {'category', 'id', 'sha256'}
+    if set(record) == plain:
+        if evidence.get('imageOrigin') is not None:
+            raise ValueError('Reconstruction provenance missing from registry')
+        return None
+    required = plain | {'imageOrigin', 'referenceSha256', 'referenceUrl', 'visualReview'}
+    if set(record) != required or record.get('imageOrigin') != 'reference_reconstruction' or record.get('visualReview') != 'candidate_only':
+        raise ValueError('Invalid reconstruction candidate provenance')
+    ref_hash = record['referenceSha256']
+    if not isinstance(ref_hash, str) or not re.fullmatch(r'[0-9a-f]{64}', ref_hash) or ref_hash == record['sha256']:
+        raise ValueError('Invalid reconstruction reference checksum')
+    source = urlparse(record['referenceUrl'])
+    if source.scheme != 'https' or not source.hostname or source.username or source.password or record['referenceUrl'] != evidence.get('source'):
+        raise ValueError('Invalid reconstruction reference URL')
+    if any(evidence.get(field) != record[field] for field in required):
+        raise ValueError('Reconstruction audit does not match registry')
+    if any(evidence.get(field) is not False for field in ('photoApproved', 'clinicalApproved', 'productionDisplayAllowed')):
+        raise ValueError('Reconstruction cannot grant approval')
+    return f"references/{record['category']}/{record['id']}.webp"
+
+
+def verify_reference_bytes(data, digest):
+    if not 20 < len(data) <= 1024 * 1024 or data[:4] != b'RIFF' or data[8:12] != b'WEBP' or hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError('Reconstruction reference bytes do not match audit')
+
+
 def recover(archive, output, catalog=CATALOG):
     output = Path(output).resolve()
     if output == ROOT or ROOT in output.parents or output.exists():
@@ -68,6 +96,14 @@ def recover(archive, output, catalog=CATALOG):
                 raise ValueError('Invalid, changed or duplicate image')
             hashes.add(digest)
             recovered.append((relative, image))
+            ref_path = reconstruction_reference(item, evidence)
+            if ref_path:
+                info = z.getinfo(ref_path)
+                if not 20 < info.file_size <= 1024 * 1024:
+                    raise ValueError('Invalid reference size')
+                ref_bytes = z.read(info)
+                verify_reference_bytes(ref_bytes, item['referenceSha256'])
+                recovered.append((ref_path, ref_bytes))
         if keys != set(audit_by_key):
             raise ValueError('Audit and candidate lists differ')
     exclusions = json.loads((ROOT / 'src/data/catalog-review/photo-exclusions.json').read_text(encoding='utf8'))
@@ -133,9 +169,12 @@ def stage_candidates(source, destination, evidence_path, allow_subset=False):
         digest = hashlib.sha256(data).hexdigest()
         if not 20 < len(data) <= 1024 * 1024 or data[:4] != b'RIFF' or data[8:12] != b'WEBP' or digest != item['sha256']:
             raise ValueError('Invalid candidate bytes')
+        ref_path = reconstruction_reference(record, item)
+        if ref_path:
+            verify_reference_bytes((source / ref_path).read_bytes(), record['referenceSha256'])
         product = products.get(key)
         reason = None
-        if digest in blocked_hashes:
+        if digest in blocked_hashes or (ref_path and record['referenceSha256'] in blocked_hashes):
             reason = 'marked for replacement'
         elif (not product or product.get('photoStatus') != 'front_match_candidate'
                 or product.get('photoReference') != item['source']):
