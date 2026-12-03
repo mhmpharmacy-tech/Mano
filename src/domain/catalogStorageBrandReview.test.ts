@@ -33,8 +33,9 @@ test('every registry group remains stable and disjoint',()=>{
  }
  assert.equal(seen.size,206);
 });
-test('all eight storage records reference actual catalog keys and remain distinct',()=>{
- assert.equal(registry.storage.length,8);
+test('storage records reference actual catalog keys and remain distinct',()=>{
+ assert.ok(registry.storage.length>=9);
+ assert.equal(new Set(registry.storage.map(r=>r.key)).size,registry.storage.length);
  for(const row of registry.storage){
   assert.ok(data.items.some(p=>p.key===row.key));
   assert.deepEqual(productStorageEvidence(row.key),row);
@@ -60,4 +61,15 @@ test('partial manufacturer storage statement must not infer the constituted susp
  assert.match(p.discard,/مشخص نشده/);
  assert.equal(productStorageEvidence('family:nystat-jaber'),undefined);
  assert.equal(productStorageEvidence('family:nystatin-emad'),undefined);
+});
+
+test('Loprax export label stays product-specific and preserves separate temperature limits',()=>{
+ const p=productStorageEvidence('family:loprax-exir');
+ assert.ok(p);
+ assert.match(p.before,/اوکراین/);
+ assert.match(p.discard,/۷ روز.*۱۴ روز/);
+ assert.match(p.discard,/تأیید مستقل/);
+ assert.equal(productStorageEvidence('family:cefixime-tehranchemie'),undefined);
+ assert.equal(productStorageEvidence('family:afaxim-afachemi'),undefined);
+ assert.equal(productStorageEvidence('family:cefixigen-behestan'),undefined);
 });
