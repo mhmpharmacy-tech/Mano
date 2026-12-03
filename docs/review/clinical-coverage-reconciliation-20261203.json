@@ -657,7 +657,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://darunex.com/product/vivakids-zinc-plus-syrup/",
+        "additionalUrls": [
+          "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
+        ],
+        "reportedComposition": "Retail 200 mL syrup with zinc, B vitamins, choline; other listing adds vitamin C.",
+        "note": "Full formula, elemental zinc and serving basis unconfirmed; cumulative zinc, copper status and interactions require review. No height or appetite treatment claim.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:alhavi-neo-zinc",
@@ -676,7 +692,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://digionlinepharmacy.com/product/neo-zinc/",
+        "additionalUrls": [
+          "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%B2%DB%8C%D9%86%DA%A9-%D8%A7%D9%84%D8%AD%D8%A7%D9%88%DB%8C-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+        ],
+        "reportedComposition": "Retail reports 5 mg zinc as gluconate per 5 mL, 120 mL; another explicitly says elemental zinc.",
+        "note": "Verify elemental basis, local label, storage after opening. Do not copy diarrhea treatment regimen or extrapolate to other zinc salts.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:alborzdarou-zinc-sulfate",
@@ -840,7 +872,21 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "additionalUrls": [],
+        "reportedComposition": "30 mL oral drops listed as zinc sulfate; no verified quantitative table.",
+        "note": "Hydrate, elemental zinc per mL and dropper calibration unresolved. No conversion from syrup.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:alhavi-adokid",
@@ -932,7 +978,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/",
+        "additionalUrls": [],
+        "reportedComposition": "Retail listing of A+D oral drops, 30 mL; exact amounts and vitamin chemical forms not established.",
+        "note": "Distinct from multivitamin and iron products; no IU/drop or dose inferred.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:hihealth-camvit-ad",
@@ -953,7 +1014,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://darunex.com/product/30-ml-drops-of-health-kamvits/",
+        "additionalUrls": [
+          "https://digitandorost.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D8%A7%D9%85%D9%88%DB%8C%D8%AA-%E2%80%8C%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB/"
+        ],
+        "reportedComposition": "Indexed retailer table lists A 1500 IU, D 400 IU; oil carrier reported. Direct page inaccessible in this review; serving denominator not confirmed.",
+        "note": "Distinguish Camvit from Camvit Plus iron/zinc. Verify units, vitamin A form, serving and storage.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:hegmatan-ad-drops",
@@ -973,7 +1051,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-30-%D9%85%DB%8C%D9%84%DB%8C/",
+        "additionalUrls": [
+          "https://limoeepharmacy.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%DB%8C%D9%88%D8%B1%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%84/"
+        ],
+        "reportedComposition": "Retail 30 mL A+D drops; quantitative label not retrieved.",
+        "note": "Possible manufacturer overlap with Eurovital A+D is not proof of duplicate identity. Confirm exact brand, authorization holder and label before merging records.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:kharazmi-adsol",
@@ -994,7 +1089,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "additionalUrls": [
+          "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%DB%8C-%D8%AD%D8%AC%D9%85-%DB%B1%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C-2/"
+        ],
+        "reportedComposition": "Existing 30 mL retail reference; separately indexed 15 mL variant. A and D reported.",
+        "note": "Do not import 15 mL product concentration or reported 25 drops/mL calibration into 30 mL record. Current label and dropper required.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:zisttakhmir-pedilact",
@@ -2160,7 +2272,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://mer30daru.com/product/29308/salamat-gostar-artiman-zingavish-syrup-120ml/",
+        "additionalUrls": [
+          "https://darumika.com/product/%D8%B2%DB%8C%D9%86%DA%AF%D8%A7%D9%88%DB%8C%D8%B4-zingavish/"
+        ],
+        "reportedComposition": "Retail reports honey, thyme, ginger, marshmallow, ivy and C; separate report phenolics expressed as thymol 0.85 mg, denominator unclear.",
+        "note": "Verify species/extract and formula; honey excludes infants under 12 months; if ivy present, EMA's ivy monograph contraindicates under age two, but do not infer product-specific age from monograph. No cough disease treatment claims.",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+          "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:tussiyan-kids-goldaru",
@@ -2218,7 +2348,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+        "additionalUrls": [
+          "https://darumika.com/product/%D8%A8%D8%B1%D9%88%D9%86%DA%A9%D9%88%D8%AA%DB%8C%D8%AF%DB%8C-broncho-t-d/"
+        ],
+        "reportedComposition": "120 mL herbal syrup reported as Zataria multiflora.",
+        "note": "EMA Thymus vulgaris/zygis monograph is not a Zataria monograph. Verify extract ratio and marker; suspected pertussis, breathing distress or worsening symptoms require medical assessment, not herbal substitution.",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:pelargin-drops",
@@ -2273,7 +2419,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://darunex.com/product/vitabiotics-asmavit-syrup/",
+        "additionalUrls": [],
+        "reportedComposition": "Retail 200 mL multivitamins, minerals including iron and zinc, lysine and citrus bioflavonoids; vitamin D 1000 IU reported without verified serving basis.",
+        "note": "Not an asthma controller or rescue medicine; verify composition, actual form and serving. Avoid cumulative A/D, iron and zinc exposure.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "https://ginasthma.org/2026-gina-strategy-report/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:bb-cold-goldaru",
@@ -2331,7 +2494,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://darunex.com/product/respovit-vitan-syrup/",
+        "additionalUrls": [],
+        "reportedComposition": "Retail 200 mL syrup, vitamins/minerals, ivy leaf and citrus bioflavonoids reported.",
+        "note": "Confirm ivy species/extract, full nutrient composition and age; not substitute for asthma therapy. No extrapolation of single-ingredient ivy evidence to combination.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "https://ginasthma.org/2026-gina-strategy-report/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:zadiron-30",
@@ -2355,7 +2534,27 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://digionlinepharmacy.com/product/zadiron/",
+        "additionalUrls": [
+          "https://asamdaroo.com/product/eurho-vital-zadiron-oral-drops-30-ml/"
+        ],
+        "reportedComposition": "Retail per mL table reports A 1500 IU/450 mcg, D 600 IU/10 mcg (inconsistent), zinc 5 mg, iron 15 mg; iron pyrophosphate and zinc gluconate mentioned.",
+        "note": "10 mcg vitamin D equals 400 IU, not 600. Do not select either quantity. Confirm elemental iron/zinc, vitamin A chemical form, actual label and manufacturer/authorization holder. Accidental iron ingestion warrants urgent individualized toxicology assessment.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:aras-co-night-60",
@@ -2423,7 +2622,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://baladdaroo.com/product/salamat-gostar-artiman-avishan-syrup/",
+        "additionalUrls": [
+          "https://www.davacenter.com/product/avishan-s-g-artiman-syrup-avishanhoney-120ml/"
+        ],
+        "reportedComposition": "Retail Zataria multiflora syrup; another listing with honey in product URL. Whether same variant contains honey is unresolved.",
+        "note": "Confirm exact variant, species, extract, honey and age; if honey present exclude under 12 months. EMA Thymus species evidence not transferable.",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+          "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:dineh-avipact-120",
@@ -2447,27 +2663,45 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D9%88%DB%8C-%D9%BE%DA%A9%D8%AA-%D8%AF%DB%8C%D9%86%D9%87-120-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "additionalUrls": [
+          "https://darunex.com/product/dina-packet-avi-syrup/"
+        ],
+        "reportedComposition": "Retail liquid extract of flowering thyme tops; species, extraction ratio and alcohol content unresolved.",
+        "note": "Distinguish Avi Pect from Pedi Cough; verify local formula and age; no extrapolation to pertussis, COVID-19 or asthma treatment.",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     }
   ],
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:gmp-prokid-sachet",
-      "base:gmp-protect-pouya",
-      "base:eurhovital-omega3-plus",
-      "base:eurhovital-omega3-zinc-kids",
-      "base:sanostol-omega3",
-      "base:pediabest-omega3",
-      "base:eternivit-omega3",
-      "base:eurhovital-osteo-juice",
-      "base:kharazmi-calcicare",
-      "base:vitalogic-osteo-wellchild",
-      "base:osteo-quinone-syrup",
-      "base:gmp-prokid-drops"
+      "base:vivakids-zinc-plus",
+      "base:alhavi-neo-zinc",
+      "base:hihealth-zinc-sulfate-drops",
+      "base:pediabest-ad-drops",
+      "base:hihealth-camvit-ad",
+      "base:hegmatan-ad-drops",
+      "base:kharazmi-adsol",
+      "family:zingavish-artiman",
+      "family:bronchotidi-toliddaru",
+      "family:asmavit-vitabiotics",
+      "family:respovit-vitane",
+      "family:zadiron-30",
+      "family:artiman-thyme-120",
+      "family:dineh-avipact-120"
     ],
     "newLinked": 0,
-    "reason": "Eleven identity evidence annotations and historical lot-specific safety signal; no product approval or quantitative dose."
+    "reason": "Final 14 pending identity-evidence annotations; all outstanding rows documented, not clinically validated."
   },
   "completedIdentityLinks": [
     {
