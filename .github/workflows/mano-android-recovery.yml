@@ -57,6 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/test-family-photo-library.py
+          python3 scripts/test-android-clinical-assets.py
           python3 scripts/verify-family-photo-library.py
           python3 scripts/prepare-android-review.py
           gradle :app:assembleInternalReview -PmanoCareOrigin=https://care-review.invalid --no-daemon --no-build-cache --no-configuration-cache --stacktrace
@@ -64,6 +65,7 @@ jobs:
           test -n "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
           python3 scripts/verify-android-shared-assets.py "$apk"
+          python3 scripts/verify-android-clinical-assets.py "$apk"
       # No APK upload to the public repository, deployment or production credentials. Emulator only.
       - name: Open the child record, care cards and pharmacist screens on Android
         run: |
