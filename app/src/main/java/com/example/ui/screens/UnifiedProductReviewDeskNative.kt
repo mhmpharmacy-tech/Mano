@@ -34,6 +34,8 @@ import org.json.JSONObject
  val base=remember(context){runCatching{JSONObject(context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val family=remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val items=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+ val clinicalRegistry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val clinicalGaps=remember(items,clinicalRegistry){nativeClinicalReviewGaps(items,clinicalRegistry)}
 
  val manufacturerFacts = remember(family,items) {
   val sources = family?.optJSONArray("products")
@@ -52,7 +54,7 @@ import org.json.JSONObject
  fun norm(s:String)=java.text.Normalizer.normalize(s,java.text.Normalizer.Form.NFKC).replace('ي','ی').replace('ى','ی').replace('ك','ک').map{ch->when(ch){in '۰'..'۹'->('0'.code+ch.code-'۰'.code).toChar();in '٠'..'٩'->('0'.code+ch.code-'٠'.code).toChar();'\u200c','\u200d','ـ'->' ';else->ch}}.joinToString("").lowercase(java.util.Locale.ROOT).replace(Regex("\\s+")," ").trim()
  val terms=norm(query).split(' ').filter{it.isNotBlank()}
  val photoStates=linkedMapOf("all" to "همه", "linked" to "مرجع ثبت‌شده", "missing" to "بدون مرجع ثبت‌شده")
- val gapStates=linkedMapOf("all" to "همه","missing_source" to "بدون مرجع محصول","missing_photo" to "بدون مرجع عکس","missing_pack" to "مقدار بسته نامشخص","missing_manufacturer" to "تولیدکننده صریحاً ثبت نشده","medicine_identity" to "مشخصات دارویی ناقص","duplicate" to "نام یا شناسه مشابه")
+ val gapStates=linkedMapOf("all" to "همه","missing_source" to "بدون مرجع محصول","missing_photo" to "بدون مرجع عکس","missing_pack" to "مقدار بسته نامشخص","missing_manufacturer" to "تولیدکننده صریحاً ثبت نشده","medicine_identity" to "مشخصات دارویی ناقص","clinical_unlinked" to "فاقد اتصال علمی ماده مؤثره","linked_missing_strength" to "دارای مرجع علمی؛ غلظت ثبت نشده","duplicate" to "نام یا شناسه مشابه")
  fun present(v:Any?)=v is String && v.isNotBlank()
  fun matchesGap(p:JSONObject):Boolean{
   val identity=p.optJSONObject("reportedIdentity")
@@ -63,6 +65,7 @@ import org.json.JSONObject
    "missing_pack"->!present(identity?.opt("pack"))&&!present(p.opt("pack"))
    "missing_manufacturer"->!present(identity?.opt("manufacturer"))
    "medicine_identity"->p.optString("group")=="medicine"&&listOf("active","strength","form").any{!present(identity?.opt(it))}
+   "clinical_unlinked","linked_missing_strength"->clinicalGaps?.get(gap)?.contains(p.optString("key"))==true
    "duplicate"->(p.optJSONArray("duplicateCandidates")?.length()?:0)>0
    else->false
   }
@@ -91,7 +94,8 @@ import org.json.JSONObject
     Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;chosen=emptyList();detail="";gapMenu=false})}}}
     Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
-    if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
+    if(gap in setOf("clinical_unlinked","linked_missing_strength")&&clinicalGaps==null)Text("رجیستر علمی در دسترس یا معتبر نیست؛ صف علمی قابل محاسبه نیست.")
+    else if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
     if (chosen.size == 2) {
      val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
@@ -118,6 +122,22 @@ import org.json.JSONObject
   }
  }
 }
+/** Missing registry must not be interpreted as every product lacking a reference. */
+internal fun nativeClinicalReviewGaps(items:List<JSONObject>,registry:JSONObject?):Map<String,Set<String>>? {
+ if(registry==null||registry.opt("schemaVersion")!=1||registry.opt("mode")!="ingredient_reference_review_only")return null
+ val profiles=registry.optJSONArray("profiles")?:return null
+ if(profiles.length()==0)return null
+ val eligible=items.filter{it.optString("group") in setOf("medicine","supplement","cough")}
+ val unlinked=mutableSetOf<String>()
+ val missing=mutableSetOf<String>()
+ for(p in eligible){
+  val key=p.getString("key")
+  if(ingredientReviewFor(registry,p)==null)unlinked.add(key)
+  else if((p.optJSONObject("reportedIdentity")?.opt("strength") as? String).isNullOrBlank())missing.add(key)
+ }
+ return mapOf("clinical_unlinked" to unlinked,"linked_missing_strength" to missing)
+}
+
 private fun comparableEvidence(first: JSONObject, second: JSONObject): Boolean {
  if (listOf("group","sourceCategory","drugGroup").any { first.opt(it) != second.opt(it) }) return false
  if (first.optString("group") in setOf("formula", "special_formula", "special_nutrition")) return false
