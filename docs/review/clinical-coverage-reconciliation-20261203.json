@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 127,
-    "linked": 312,
-    "pending": 72
+    "profiles": 128,
+    "linked": 313,
+    "pending": 71
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -166,7 +166,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb (Iranian brand supplier)",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%DB%8C%D9%86%D8%AF%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-new-kinder-multivitaminsaft/",
+        "reportedComposition": "Multivitamin plus zinc; pre-existing vitamin K source conflict remains.",
+        "note": "Do not resolve conflict by assuming either formula; no quantitative dosing.",
+        "integrationBlocker": "Current label and version needed.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:eurhovital-baby-juice",
@@ -191,7 +206,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb (Iranian brand supplier)",
+        "url": "https://hakimanteb.com/products/%D8%A8%DB%8C%D8%A8%DB%8C-%D8%AC%D9%88%DB%8C%D8%B3/",
+        "reportedComposition": "Supplier reports multivitamin 30 mL, A 1500 IU and D 400 IU; exact composition table not readable.",
+        "note": "Check vitamin K and A form, serving basis and cumulative A/D; not equivalent to A+D only.",
+        "integrationBlocker": "Full local composition and manufacturer label.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:alhavi-vitokid",
@@ -446,7 +476,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb (Iranian brand supplier)",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3/",
+        "reportedComposition": "Zinc, B vitamins, vitamin C; full quantitative label and elemental zinc not established.",
+        "note": "Supplier is not confirmed manufacturer; no universal antibiotic spacing or height/appetite claim copied.",
+        "integrationBlocker": "Exact local label, elemental zinc and manufacturer.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:vivakids-zinc-plus",
@@ -507,7 +552,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://asamdaroo.com/product/alborzdarou-zinc-sulfate-120-ml/",
+        "reportedComposition": "Retailer reports zinc sulfate heptahydrate 22 mg/5 mL equivalent to 5 mg elemental zinc/5 mL.",
+        "note": "Salt mass and elemental zinc are different; hydrate and label must be confirmed. No conversion or dose applied.",
+        "integrationBlocker": "Manufacturer label and hydrate confirmation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:razak-zinc-sulfate-5",
@@ -527,7 +587,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://ebneyamin.ir/Store/razak-zinc-sulfate-5mg-120-ml/",
+        "reportedComposition": "Reported zinc 5 mg/5 mL, 120 mL; elemental basis requires physical label.",
+        "note": "Keep separate from 10 mg version.",
+        "integrationBlocker": "Manufacturer source not accessible.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:razak-zinc-sulfate-10",
@@ -547,7 +622,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
+        "reportedComposition": "Title and identifier refer to 10 mg/5 mL but Persian page heading is inconsistent.",
+        "note": "Do not infer elemental zinc or replace 5 mg version.",
+        "integrationBlocker": "Current label and quantitative basis.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:abyan-liqo-zinc",
@@ -663,7 +753,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb (Iranian brand supplier)",
+        "url": "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "reportedComposition": "A and D drops; supplier reports 30 mL orange flavor. Quantitative product table not readable.",
+        "note": "Do not infer composition from general infant guidance or convert IU/mL to IU/drop.",
+        "integrationBlocker": "Manufacturer and physical label verification.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:vivakids-ad-drops",
@@ -760,26 +865,6 @@
       "sourceUrls": [
         "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
         "https://daroomaroo.com/product/%D8%A2%D8%AF-%D9%88%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
-    },
-    {
-      "productKey": "base:dayonix-kidssi-ad",
-      "group": "supplement",
-      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "ویتامین A",
-        "ویتامین D"
-      ],
-      "sourceStatus": "retail_reference",
-      "sourceUrls": [
-        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/"
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
@@ -1777,12 +1862,17 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:multi-sanostol",
-      "base:sanostol-plus-iron",
-      "base:sanostol-plus-zinc"
+      "base:dayonix-kidssi-ad",
+      "base:eurhovital-zinc-plus",
+      "base:eurhovital-ad-drops",
+      "base:eurhovital-baby-juice",
+      "base:eurhovital-kinder-multivitamin",
+      "base:alborzdarou-zinc-sulfate",
+      "base:razak-zinc-sulfate-5",
+      "base:razak-zinc-sulfate-10"
     ],
-    "newLinked": 0,
-    "reason": "German versus Iranian formulation/package and unsafe retail administration discrepancies; retain review-only status."
+    "newLinked": 1,
+    "reason": "Brand composition and local reported identity reconciled for Kidssi AD; remaining products have unresolved supplier/label or salt-elemental basis."
   },
   "completedIdentityLinks": [
     {
@@ -1993,6 +2083,12 @@
       "profileId": "ivy-dry-extract-reported-syrup-review",
       "status": "REPORTED_NOT_VERIFIED",
       "source": "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "profileId": "supplement-vitamin-ad-drops-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/"
     }
   ]
 }
