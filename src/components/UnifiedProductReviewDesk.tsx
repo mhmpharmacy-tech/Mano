@@ -1,3 +1,4 @@
+import quantitativeComparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
 import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
 import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
@@ -91,6 +92,37 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  <CounselingReviewDesk key={p.key} productName={p.name}/>
  </div>;
 }
+function QuantitativeComparison({pair}:{pair:UnifiedProduct[]}){
+ const valid=quantitativeComparison.schemaVersion===1&&quantitativeComparison.mode==='exact_reported_quantity_comparison_review_only'&&quantitativeEvidence.schemaVersion===1&&quantitativeEvidence.mode==='quantitative_evidence_display_review_only';
+ if(!valid||pair.length!==2)return null;
+ const matches=quantitativeComparison.pairs.filter(p=>(p.leftKey===pair[0].key&&p.rightKey===pair[1].key)||(p.leftKey===pair[1].key&&p.rightKey===pair[0].key));
+ const safe=(r:typeof quantitativeEvidence.rows[number])=>r.clinicalApproved===false&&r.labelVerified===false&&r.eligibleForDoseCalculation===false&&r.dose===null&&['source_reported_not_verified','pictured_carton_transcription'].includes(r.scope)&&/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/|$)/i.test(r.sourceUrl);
+ const unit=(v:string)=>v.match(/^\d+(?:\.\d+)? (mg|mcg|IU|mcg RE|mg NE|mg alpha-TE)$/)?.[1];
+ const sections=matches.flatMap(m=>{
+  const l=quantitativeEvidence.rows.find(r=>r.id===m.leftId&&r.productKey===m.leftKey);
+  const r=quantitativeEvidence.rows.find(r=>r.id===m.rightId&&r.productKey===m.rightKey);
+  if(!l||!r||!safe(l)||!safe(r)||l.scope!==r.scope)return [];
+  const reverse=l.productKey!==pair[0].key;
+  const entries=m.matches.flatMap(x=>{
+   const a=l.entries[x.leftEntry],b=r.entries[x.rightEntry];
+   if(!a||!b||a.component!==b.component||!quantitativeComparison.allowedComponents.includes(a.component)||a.detail!==null||b.detail!==null||!/^\d+(?:\.\d+)? mL$/.test(a.basisText)||a.basisText!==b.basisText||!unit(a.valueText)||unit(a.valueText)!==unit(b.valueText))return [];
+   return [{name:a.componentFa,term:a.component,basis:a.basisText,values:reverse?[b.valueText,a.valueText]:[a.valueText,b.valueText]}];
+  });
+  return entries.length?[{id:l.id+'-'+r.id,entries,sources:reverse?[r,l]:[l,r]}]:[];
+ });
+ const hasEvidence=pair.some(p=>quantitativeEvidence.rows.some(r=>r.productKey===p.key));
+ if(!hasEvidence)return null;
+ return <section className="space-y-2 border-t py-2" aria-label="مقایسه کمی منابع" data-testid="quantitative-comparison-review">
+ <h5 className="font-bold">مقایسه مقادیر گزارش‌شده</h5>
+ <p className="text-xs">فقط نام ثبت‌شده، واحد و حجم مبنای یکسان. شکل شیمیایی و برچسب ممکن است متفاوت باشد؛ این جدول معادل بودن، دوز، برتری یا جایگزینی را نشان نمی‌دهد. مقادیر محاسبه یا تبدیل نشده‌اند.</p>
+ {!sections.length&&<p className="text-xs">جفت داده کمی قابل کنارهم‌گذاری با معیارهای فعلی وجود ندارد؛ جدول منابع هر محصول را جداگانه بررسی کنید.</p>}
+ {sections.map((s,i)=><details key={s.id} className="border-t py-2"><summary className="cursor-pointer">جفت منبع {i+1} · {compositionScopeLabels[s.sources[0].scope]}</summary>
+ <table className="w-full table-fixed text-start text-xs leading-6"><thead><tr><th scope="col">ترکیب و مبنا</th>{pair.map(p=><th key={p.key} scope="col" className="break-words">{p.name}</th>)}</tr></thead>
+ <tbody>{s.entries.map((e,j)=><tr key={j} className="border-b"><th scope="row" className="text-start break-words">{e.name}<p dir="ltr">{e.term} · {e.basis}</p></th>{e.values.map((v,k)=><td key={k} className="break-words"><bdi>{v}</bdi></td>)}</tr>)}</tbody></table>
+ {s.sources.map((r,j)=><div key={r.id} className="text-xs"><p>{pair[j].name}</p><a className="underline break-all" href={r.sourceUrl} target="_blank" rel="noopener noreferrer" dir="ltr">{r.sourceUrl}</a>{r.notes.map((n,k)=><p key={k} dir="auto">{n}</p>)}</div>)}
+ </details>)}
+ </section>;
+}
 function EvidenceComparison({pair}:{pair:UnifiedProduct[]}) {
  const rows: [string, (p:UnifiedProduct)=>string|null|undefined][] = [
   ['مادهٔ مؤثره', p=>p.reportedIdentity?.active],
@@ -114,6 +146,7 @@ function EvidenceComparison({pair}:{pair:UnifiedProduct[]}) {
    </tr>)}</tbody>
   </table>
   <p className="text-xs leading-6">تطبیق هویت و برچسب هر دو بسته در انتظار بررسی داروساز است. IRC و GTIN اختیاری‌اند. این مقایسه مبنای جایگزینی دارو یا شیرخشک نیست.</p>
+ <QuantitativeComparison pair={pair}/>
  </section>;
 }
 export function UnifiedProductReviewDesk(){
