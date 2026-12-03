@@ -1,0 +1,20 @@
+import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
+import {unifiedProductReview,type UnifiedProduct} from './unifiedProductReview.ts';
+const special=/فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended/i;
+export function reportedBrandGroup(p:UnifiedProduct, rows:readonly UnifiedProduct[]=unifiedProductReview.items):UnifiedProduct[]{
+ if(registry.schemaVersion!==1||registry.mode!=='review_only')return [];
+ const group=registry.brandGroups.find(g=>g.keys.includes(p.key));
+ if(!group||group.keys[0]!==group.representativeKey||new Set(group.keys).size!==group.keys.length)return [];
+ const i=p.reportedIdentity;
+ if(!i?.active||!i.form||!i.strength)return [];
+ const members=group.keys.map(key=>rows.find(row=>row.key===key));
+ if(!members.every((q):q is UnifiedProduct=>!!q&&q.group==='medicine'&&q.sourceCategory==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company&&!special.test(q.name)&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.form===i.form&&q.reportedIdentity?.strength===i.strength))return [];
+ return new Set(members.map(q=>q.company)).size>1?members:[];
+}
+export function productStorageEvidence(key:string){
+ if(registry.schemaVersion!==1||registry.mode!=='review_only')return undefined;
+ const matches=registry.storage.filter(r=>r.key===key);
+ if(matches.length!==1)return undefined;
+ const r=matches[0];
+ return r.before&&r.after&&r.discard&&r.sources.length&&r.sources.every(s=>s.startsWith('https://'))?r:undefined;
+}
