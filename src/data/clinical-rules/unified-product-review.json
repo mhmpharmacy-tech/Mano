@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.11",
-    "family": "2026-12-03.45"
+    "base": "2026-12-03.12",
+    "family": "2026-12-03.46"
   },
   "groups": {
     "medicine": "دارو",
@@ -1328,15 +1328,18 @@
       "sourceCategory": "probiotics",
       "company": null,
       "pack": "5 mL",
-      "ingredients": [],
+      "ingredients": [
+        "Limosilactobacillus reuteri DSM 17938"
+      ],
       "sources": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
         "https://nidomarket.com/product/biogaia-protectis-drops/",
         "https://uk.biogaia.com/pages/compare-our-products",
-        "https://www.biogaia.com/products/protectis-baby-drops"
+        "https://ca.biogaia.com/products/protectis-baby-drops"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "manufacturer_reference",
       "photoReference": "https://www.biogaia.com/cdn/shop/files/Protectis5mLB_7-251.png?v=1759773248",
-      "note": "فهرست فروشنده ایرانی و عکس رسمی سازنده هر دو بسته Protectis Baby با حجم ۵ میلی‌لیتر را نشان می‌دهند. مرجع عکس برای همین مدل ثبت شد. نسخه حاوی ویتامین D بسته جداگانه دارد. مجوز واردات، موجودی و برچسب بسته عرضه‌شده هنوز بررسی نشده‌اند.",
+      "note": "فهرست فروشنده ایرانی و عکس رسمی سازنده هر دو بسته Protectis Baby با حجم ۵ میلی‌لیتر را نشان می‌دهند. مرجع عکس برای همین مدل ثبت شد. نسخه حاوی ویتامین D بسته جداگانه دارد. مجوز واردات، موجودی و برچسب بسته عرضه‌شده هنوز بررسی نشده‌اند. صفحه رسمی برند، سویه DSM 17938 را برای نسخه معمولی و جدا از D3 گزارش می‌کند. برچسب فیزیکی ایران، CFU و شرایط نگهداری همان بسته هنوز تأیید نشده‌اند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1346,7 +1349,14 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri DSM 17938",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "5 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "base:takgene-biolact",
@@ -7766,8 +7776,8 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
-        "form": "قطره",
+        "active": "آهن + روی + ویتامین A + ویتامین D",
+        "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
