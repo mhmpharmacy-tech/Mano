@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 125,
-    "linked": 310,
-    "pending": 74
+    "profiles": 127,
+    "linked": 312,
+    "pending": 72
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -1401,7 +1401,17 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "url": "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D9%88%D8%B3%DB%8C%D8%A7%D9%86-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-60-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA/",
+        "reportedComposition": "Thyme liquid extract; botanical species, extract ratio and solvent unconfirmed",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        ],
+        "integrationBlocker": "Species and formulation reconciliation required.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:bronchotidi-toliddaru",
@@ -1504,55 +1514,17 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
-    },
-    {
-      "productKey": "family:ivoramy-kids-ahura",
-      "group": "cough",
-      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
-      "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
-        "strength": null,
-        "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [],
-      "sourceStatus": "market_reference",
-      "sourceUrls": [
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
-    },
-    {
-      "productKey": "family:pedi-cough-dineh",
-      "group": "cough",
-      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
-      "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
-        "strength": null,
-        "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [],
-      "sourceStatus": "market_reference",
-      "sourceUrls": [
-        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "url": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_60057574/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-%C2%A028-%DA%AF%D8%B1%D9%85/",
+        "reportedComposition": "Eucalyptus and thyme oils; reported cineole, menthol, thymol; 28 g retail listing vs 30 g catalog",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/eucalypti-aetheroleum"
+        ],
+        "integrationBlocker": "Package mismatch and uncertain age limits. Do not copy retailer infant-use claim; reconcile current label and EMA revised monograph before any recommendation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:respovit-vitane",
@@ -1702,11 +1674,13 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:biogaia-drops",
-      "base:vitabiotics-osteocare"
+      "family:pedi-cough-dineh",
+      "family:ivoramy-kids-ahura",
+      "family:tussiyan-kids-goldaru",
+      "family:bb-cold-goldaru"
     ],
-    "newLinked": 0,
-    "reason": "Direct international manufacturer evidence recorded; local formulation and source-provenance review remain separate. Native legacy-reader compatibility fix committed."
+    "newLinked": 2,
+    "reason": "Two retail-reported identities matched to review-only profiles; thyme and topical essential-oil candidates held for formulation reconciliation."
   },
   "completedIdentityLinks": [
     {
@@ -1905,6 +1879,18 @@
       "linkedProfileId": "pelargonium-honey-syrup-review",
       "completionDate": "2026-12-03",
       "note": "Two retail references report root extract and honey; full label and extract identity not verified. No executable dose."
+    },
+    {
+      "productKey": "family:pedi-cough-dineh",
+      "profileId": "thyme-ivy-marshmallow-syrup-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%B1%D9%81%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%AF%DB%8C-%DA%A9%D8%A7%D9%81-%D8%AF%DB%8C%D9%86%D9%87-60-%D9%85%DB%8C%D9%84/"
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "profileId": "ivy-dry-extract-reported-syrup-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
     }
   ]
 }
