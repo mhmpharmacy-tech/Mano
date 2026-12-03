@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 129,
-    "linked": 315,
-    "pending": 69
+    "profiles": 130,
+    "linked": 316,
+    "pending": 68
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -1536,7 +1536,27 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "PediaBest international brand; Iranian retailers",
+        "url": "https://www.pediabest.com/cough/",
+        "additionalUrls": [
+          "https://ebneyamin.ir/Store/pedia-best-cough-syrup-150-ml/",
+          "https://baladdaroo.com/product/pedia-best-cough/",
+          "https://limoeepharmacy.com/product/pediabest-cough/"
+        ],
+        "reportedComposition": "Brand confirms syrup but does not provide readable ingredient table. Iranian reports differ between ivy/honey/vitamin C/zinc and thyme/marshmallow/licorice.",
+        "reportedPack": "150 mL (international and local reports)",
+        "note": "Brand heading +2 years, description from one year, some local listings +3 years; also flavor differs. Do not select any minimum age or dosing without exact label; honey is contraindicated below 12 months if present.",
+        "integrationBlocker": "Botanical species, extract, ingredients, local age and variant unresolved. Distinct from Pedi Cough Dineh.",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        ],
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "family:pediabest-iron",
@@ -1560,7 +1580,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "PediaBest international brand",
+        "url": "https://www.pediabest.com/iron/",
+        "reportedComposition": "Iron dietary supplement; chemical form, elemental iron concentration and local formula not given in readable text.",
+        "reportedForm": "oral drops",
+        "reportedPack": "30 mL (international brand)",
+        "note": "Separate ordinary Iron from Iron Forte and multi iron/zinc. International age and volume instructions do not establish local indication or elemental dose.",
+        "integrationBlocker": "Exact Iranian formulation, elemental concentration, variant and package not reconciled.",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
+        ],
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "family:zingavish-artiman",
@@ -1758,46 +1794,6 @@
       "dose": null
     },
     {
-      "productKey": "family:pediabest-multivitamin",
-      "group": "supplement",
-      "name": "شربت مولتی ویتامین پدیابست ۱۵۰ میلی‌لیتر",
-      "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
-        "strength": null,
-        "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [],
-      "sourceStatus": "market_reference",
-      "sourceUrls": [
-        "https://sabads.com/product/pedia-best-multivitamin/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Iranian pharmacy reference",
-        "url": "https://digionlinepharmacy.com/product/pedia-best-multivitamin/",
-        "additionalUrls": [
-          "https://sabads.com/product/pedia-best-multivitamin/"
-        ],
-        "reportedComposition": "Retail per-5 mL table lists A, D3, E, C and B vitamins but no iron or zinc; narrative claims zinc and prevention of iron deficiency.",
-        "note": "No claim of iron deficiency prevention or substitution for zinc-plus-multi. Verify local formulation, age and ingredient units.",
-        "integrationBlocker": "Conflicting table and narrative; no direct manufacturer table retrieved.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "clinicalReferences": [
-          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
-        ],
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
-      }
-    },
-    {
       "productKey": "family:zadiron-30",
       "group": "supplement",
       "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
@@ -1897,16 +1893,12 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:vivakids-multivitamin-liquid",
-      "base:vivakids-ad-drops",
-      "base:alhavi-vitokid",
-      "base:meyer-mim-drops",
-      "base:meyer-mim-syrup",
-      "base:sandrous-multivitamin-zinc",
-      "family:pediabest-multivitamin"
+      "family:pediabest-multivitamin",
+      "family:pediabest-iron",
+      "family:pediabest-cough"
     ],
-    "newLinked": 2,
-    "reason": "Two brand-reported identities matched; five products remain unlinked because local label or formulation unresolved."
+    "newLinked": 1,
+    "reason": "Exact market product and international brand matched at broad multivitamin class level only. Iron and cough require formulation reconciliation."
   },
   "completedIdentityLinks": [
     {
@@ -2135,6 +2127,12 @@
       "profileId": "supplement-vitamin-ad-drops-review",
       "status": "REPORTED_NOT_VERIFIED",
       "source": "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin",
+      "profileId": "supplement-pediabest-multivitamin-syrup-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://www.pediabest.com/multivitamin/"
     }
   ]
 }
