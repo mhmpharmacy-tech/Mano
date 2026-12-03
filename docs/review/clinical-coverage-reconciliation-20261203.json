@@ -1422,11 +1422,35 @@
         "https://shafacenter.com/product/syrup-pdyabst-aslyp-volume-150-ml/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "SOURCE_CONFLICT",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "PediaBest international brand page + Iranian retail listing",
+        "url": "https://www.pediabest.com/sleep/",
+        "additionalUrls": [
+          "https://www.davacenter.com/product/pedia-best-sleep-syrup-150-ml/",
+          "https://ebneyamin.ir/Store/pedia-best-sleep-syrup-%DB%B1%DB%B5%DB%B0-ml/"
+        ],
+        "reportedComposition": "Iranian retailer reports melatonin, Melissa officinalis, Passiflora, B1, B6 and zinc. Official brand page confirms 150 mL, strawberry, age +2 and directions but provides no readable active ingredient table.",
+        "reportedPack": "150 mL",
+        "note": "Material discrepancy: official brand page shows +2 years and 2.5 mL/5 kg (max 15 mL/day); Iranian retailer reports >3 years and fixed 5/10 mL instructions. These instructions must not be reconciled by guessing or transferred between international and local lots. Official page does not disclose the quantitative melatonin or botanical content. Retailer ingredient list is not label verification.",
+        "integrationBlocker": "Exact Iranian label, melatonin mg/mL, botanical species/extract ratios, B vitamins/zinc quantities, current age restriction and serving directions are unresolved.",
+        "clinicalReferences": [
+          "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "https://www.medscape.com/viewarticle/991215",
+          "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-melissa-officinalis-l-folium_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos"
+        ],
+        "clinicalNote": "Melatonin only under individualized pediatric assessment; behavior and sleep routine first. EMA passionflower use is restricted to >12 years; lemon balm under 12 not established. No child-facing recommendation or dose.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:arsham-baby-sleep",
@@ -1448,11 +1472,34 @@
         "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A2%D8%B1%D8%B4%D8%A7%D9%85-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-120-%D9%85%DB%8C%D9%84-%D9%84%DB%8C/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy retail references",
+        "url": "https://digionlinepharmacy.com/product/baby-sleep/",
+        "additionalUrls": [
+          "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A2%D8%B1%D8%B4%D8%A7%D9%85-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-120-%D9%85%DB%8C%D9%84-%D9%84%DB%8C/"
+        ],
+        "reportedComposition": "Retailer-reported passionflower, chamomile, lemon balm, B1, B6, phosphorus and magnesium; quantities, botanical species/extract ratios and extraction solvents not confirmed.",
+        "reportedPack": "120 mL",
+        "note": "No manufacturer formula or current physical label found. Do not infer pediatric hypnotic efficacy from traditional use of individual plants. EMA monographs are preparation- and age-specific and do not validate this combination.",
+        "integrationBlocker": "Manufacturer, full quantitative composition, extract standardization, age limits and actual label required.",
+        "clinicalReferences": [
+          "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "https://www.medscape.com/viewarticle/991215",
+          "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-melissa-officinalis-l-folium_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos"
+        ],
+        "clinicalNote": "EMA: passionflower traditional use only >12 years; lemon balm use under 12 not established; chamomile pediatric use varies by preparation and indication. No dose or age extrapolation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:kharazmi-meldox",
@@ -1473,7 +1520,31 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail listings (manufacturer identity reported, no manufacturer label retrieved)",
+        "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%DB%8C%D9%86-%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-b6-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85/",
+        "additionalUrls": [
+          "https://asamdaroo.com/product/kharazmi-melatonin-and-vitamin-b6-oral-drops-30-ml/",
+          "https://sabads.com/product/kharazmi-melatonin-vitamin-b6/"
+        ],
+        "reportedComposition": "Retail sources report melatonin 2.3 mg and pyridoxine HCl 4.8 mg, with denominator inconsistently described as per 1 mL versus per daily serving.",
+        "reportedPack": "30 mL",
+        "note": "Do not store 2.3 mg/mL as verified strength: the available tables do not consistently establish the denominator. One retailer reports per-1-mL values; another labels a daily-serving table. Pediatric age statements are retail text, not manufacturer labeling. No dose, age or duration is imported.",
+        "integrationBlocker": "Current manufacturer label and exact unit denominator for both actives required; verify ethanol/excipients and pediatric status.",
+        "clinicalReferences": [
+          "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "https://www.medscape.com/viewarticle/991215",
+          "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-melissa-officinalis-l-folium_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos"
+        ],
+        "clinicalNote": "No product-specific pediatric indication or dose authorized. AAP/UpToDate favor behavioral interventions first and individualized clinician-supervised use only.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:amivital-melatonin-25",
@@ -1492,7 +1563,27 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail product page",
+        "url": "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/",
+        "reportedComposition": "One retail page reports melatonin 2.5 mg/mL; this is a reported concentration, not an administration dose.",
+        "reportedPack": "30 mL per retailer",
+        "note": "Retailer reports age bands and a 14-day self-use warning; neither is treated as an approved pediatric label. Keep the 2.5 mg/mL SKU separate from the distinct AmiVital 1 mg/mL listing. Product page's claims of efficacy are not clinical approval.",
+        "integrationBlocker": "Manufacturer label, exact strength and unit, excipients, local age restrictions and label version required.",
+        "clinicalReferences": [
+          "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "https://www.medscape.com/viewarticle/991215",
+          "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-melissa-officinalis-l-folium_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos"
+        ],
+        "clinicalNote": "No recommendation or dose. Confirm concentration on the actual pack and prescribe only after clinician assessment.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "base:vitaviva-melatonight",
@@ -1512,7 +1603,30 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail product page",
+        "url": "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+        "additionalUrls": [
+          "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%88%DB%8C%D9%88%D8%A7-melatonight-vitaviva-drop/"
+        ],
+        "reportedComposition": "Retailer reports melatonin 1 mg/mL; not verified against manufacturer label.",
+        "reportedPack": "30 mL",
+        "note": "Retailer lists age-specific instructions, 14-day review threshold and cautions with anticoagulants/anticonvulsants; none is adopted as a verified pediatric label. 'No dependence' marketing is not treated as an established clinical conclusion.",
+        "integrationBlocker": "Manufacturer and actual pack label, quantitative strength and age restrictions required.",
+        "clinicalReferences": [
+          "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "https://www.medscape.com/viewarticle/991215",
+          "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-melissa-officinalis-l-folium_en.pdf",
+          "https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos"
+        ],
+        "clinicalNote": "No dose or pediatric use recommendation; retain under pharmacist/physician review only.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:pediabest-cough",
@@ -1839,7 +1953,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy retail reference",
+        "url": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+        "reportedComposition": "Catalog reports thyme only, but the complete quantitative formulation is not available.",
+        "reportedPack": "60 mL",
+        "note": "Despite the 'Co-Night' name, this is currently classified as a cough/thyme product, not a melatonin sleep product. Do not reclassify based on name or merge with sleep supplements. Full thyme species/extract and other actives need label reconciliation.",
+        "integrationBlocker": "Complete ingredient panel, plant species/extract ratio, age and exact label required.",
+        "clinicalReferences": [
+          "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+          "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "https://www.medscape.com/viewarticle/991215"
+        ],
+        "clinicalNote": "No sedative or sleep indication inferred from product name; no dose.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03"
+      }
     },
     {
       "productKey": "family:artiman-thyme-120",
@@ -1893,12 +2025,15 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "family:pediabest-multivitamin",
-      "family:pediabest-iron",
-      "family:pediabest-cough"
+      "base:pediabest-sleep",
+      "base:arsham-baby-sleep",
+      "base:kharazmi-meldox",
+      "base:amivital-melatonin-25",
+      "base:vitaviva-melatonight",
+      "family:aras-co-night-60"
     ],
-    "newLinked": 1,
-    "reason": "Exact market product and international brand matched at broad multivitamin class level only. Iron and cough require formulation reconciliation."
+    "newLinked": 0,
+    "reason": "Pediatric sleep-product evidence review. Official and retail directions/formulations conflict; retain all as non-executable review-only items. No clinical approval, identity promotion or dose."
   },
   "completedIdentityLinks": [
     {
