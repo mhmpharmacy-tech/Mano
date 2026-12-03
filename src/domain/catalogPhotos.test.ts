@@ -42,6 +42,33 @@ test('approved package photos are exact local shared assets and their namespace 
   assert.deepEqual(actual.sort(),[...files].sort());
 });
 
+// A reconstruction is a visual aid, not a photograph or verified label.
+function checkCandidateFields(entry: Record<string, unknown>) {
+  if (entry.imageOrigin === undefined) {
+    assert.deepEqual(Object.keys(entry).sort(), ['category','id','sha256']);
+    return;
+  }
+  assert.equal(entry.imageOrigin, 'reference_reconstruction');
+  assert.deepEqual(Object.keys(entry).sort(), ['category','id','imageOrigin','referenceSha256','referenceUrl','sha256','visualReview']);
+  assert.equal(typeof entry.referenceSha256,'string');
+  assert.match(entry.referenceSha256 as string,/^[a-f0-9]{64}$/);
+  assert.notEqual(entry.referenceSha256, entry.sha256);
+  assert.equal(typeof entry.referenceUrl,'string');
+  const url = new URL(entry.referenceUrl as string);
+  assert.equal(url.protocol,'https:');
+  assert.ok(url.hostname && !url.username && !url.password);
+  assert.equal(entry.visualReview,'candidate_only');
+}
+
+test('reconstructed candidate metadata never grants photographic or clinical approval', () => {
+  const entry={category:'medicine',id:'example',sha256:'a'.repeat(64),imageOrigin:'reference_reconstruction',referenceSha256:'b'.repeat(64),referenceUrl:'https://example.org/photo',visualReview:'candidate_only'};
+  checkCandidateFields(entry);
+  assert.throws(()=>checkCandidateFields({...entry,visualReview:'approved'}));
+  assert.throws(()=>checkCandidateFields({...entry,imageOrigin:'real_photograph'}));
+  assert.throws(()=>checkCandidateFields({...entry,referenceUrl:'http://example.org/photo'}));
+  assert.throws(()=>checkCandidateFields({...entry,referenceSha256:entry.sha256}));
+});
+
 test('visual candidate assets stay separate from approved photos and match catalog identities', () => {
   const dir = fileURLToPath(new URL('../data/catalog-review/', import.meta.url));
   const catalog = JSON.parse(readFileSync(join(dir,'pediatric-products.json'),'utf8'));
@@ -55,7 +82,7 @@ test('visual candidate assets stay separate from approved photos and match catal
   const hashes = new Set<string>(approved.approved.map((e:{sha256:string})=>e.sha256));
   const paths = new Set<string>();
   for (const entry of registry.candidates) {
-    assert.deepEqual(Object.keys(entry).sort(), ['category','id','sha256']);
+    checkCandidateFields(entry);
     const key = entry.category+'/'+entry.id;
     assert.ok(ids.has(key) && !approvedIds.has(key));
     assert.match(entry.sha256,/^[a-f0-9]{64}$/);
@@ -105,7 +132,7 @@ test('family review photos match exact source product identities and never overl
   const hashes = new Set<string>([...legacy.candidates,...approvals.approved].map((p:{sha256:string})=>p.sha256));
   const paths = new Set<string>();
   for (const entry of registry.candidates) {
-    assert.deepEqual(Object.keys(entry).sort(), ['category','id','sha256']);
+    checkCandidateFields(entry);
     const key = entry.category+'/'+entry.id;
     assert.ok(ids.has(key));
     assert.match(entry.sha256,/^[a-f0-9]{64}$/);
