@@ -1556,14 +1556,15 @@
       "warnings": [
         "سابقه اختلالات خونی و حساسیت بررسی شود؛ درد شدید یا کاهش دید ارجاع فوری.",
         "بازبینی MHRA در ۲۰۲۱ محدودیت ناشی از بافر بورات در قطره کلرامفنیکل را برای صفر تا دو سال برطرف کرد، در صورت اندیکاسیون و تجویز مناسب. این نتیجه مجوز خوددرمانی یا تأیید همه برندهای ایرانی نیست؛ نوزاد مبتلا به ترشح یا قرمزی چشم نیازمند ارزیابی فوری است.",
-        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود."
+        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
+        "بازبینی MHRA مربوط به مواجهه با بور از رژیم معمول کوتاه‌مدت در اندیکاسیون مجاز است؛ درمان طولانی یا مصرف خودسرانه از این بازبینی استنباط نشود."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "نوک قطره چکان با چشم تماس نداشته باشد.",
       "source": "https://www.gov.uk/drug-safety-update/chloramphenicol-eye-drops-containing-borax-or-boric-acid-buffers-use-in-children-younger-than-2-years",
-      "sourceSection": "MHRA July 2021 safety update, benefit-risk conclusion; AAO 2024 conjunctivitis PPP: https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+      "sourceSection": "MHRA July 2021 safety update, benefit-risk conclusion; AAO 2024 conjunctivitis PPP: https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; Direct core safety review 2026-12-03: MHRA, 7 July 2021; advice to healthcare professionals and benefit-risk conclusion: https://www.gov.uk/drug-safety-update/chloramphenicol-eye-drops-containing-borax-or-boric-acid-buffers-use-in-children-younger-than-2-years; RCH Melbourne, Key points and management of acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
       "dose": null,
       "productKeys": [
         "family:clobiotic-sina-5",
@@ -1585,14 +1586,15 @@
       "warnings": [
         "حساسیت به کینولون ها؛ درد شدید یا کاهش دید ارجاع فوری.",
         "در برچسب آمریکایی پماد چشمی سیلوکسان، ایمنی و اثربخشی زیر دو سال ثابت نشده است. رژیم قطره و پماد و نیز زخم قرنیه و کونژکتیویت جداگانه‌اند؛ نوزاد با ترشح یا قرمزی چشم نیازمند ارزیابی فوری است.",
-        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود."
+        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
+        "در کودک دارای لنز تماسی و قرمزی همراه درد، احتمال کراتیت عفونی باید بررسی شود؛ درمان خودسرانه با قطره آنتی‌بیوتیک جایگزین معاینه نیست."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "دستور قطره و پماد جداگانه بررسی شود؛ لنز در عفونت استفاده نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09ca5374-2a16-4a95-91b3-70591d78254e",
-      "sourceSection": "Pediatric Use; Dosage and Administration; ointment only; solution label in batch 06; AAO 2024 conjunctivitis PPP: https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+      "sourceSection": "Pediatric Use; Dosage and Administration; ointment only; solution label in batch 06; AAO 2024 conjunctivitis PPP: https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; Direct core safety review 2026-12-03: DailyMed, CILOXAN ophthalmic ointment 0.3%; pediatric use: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09ca5374-2a16-4a95-91b3-70591d78254e; RCH Melbourne, Key points and management of acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
       "dose": null,
       "productKeys": [
         "family:ciplex-sina-5",
@@ -1615,14 +1617,15 @@
       "warnings": [
         "برای قرمزی ناشی از لنز استفاده نشود؛ درد یا کاهش دید نیازمند ارزیابی است.",
         "برچسب آمریکا برای اولوپاتادین 0.1% از دو سالگی رژیم دوبار در روز دارد؛ این تعداد دفعات به غلظت‌های 0.2% یا 0.7% تعمیم داده نشود. زیر دو سال نیازمند نظر پزشک است.",
-        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود."
+        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
+        "در برچسب منتخب اولوپاتادین ۰٫۱٪ آمریکا فاصله حداقل پنج دقیقه با سایر فرآورده‌های چشمی توصیه شده است؛ برچسب محصول ایرانی جداگانه بررسی شود."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "غلظت و وجود نگهدارنده و فاصله مصرف با لنز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea97d3d8-dc96-4c40-91e7-f076c588bf12",
-      "sourceSection": "Drug Facts: Directions, 0.1% only; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+      "sourceSection": "Drug Facts: Directions, 0.1% only; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; Direct core safety review 2026-12-03: DailyMed, Drug Facts, directions: age 2+, 0.1%, spacing: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea97d3d8-dc96-4c40-91e7-f076c588bf12; RCH Melbourne, Key points and management of acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
       "dose": null,
       "productKeys": [
         "family:olantin-sina-5"
@@ -1642,14 +1645,15 @@
       "warnings": [
         "تاری گذرا ممکن است رخ دهد؛ درد یا کاهش دید پایدار ارجاع شود.",
         "در SmPC ژل تک‌دوز کربومر بریتانیا، شواهد اطفال بر تجربه بالینی متکی است و داده کارآزمایی وجود ندارد؛ ژل بعد از سایر فرآورده‌های چشمی با فاصله حداقل پنج دقیقه مصرف می‌شود. دستور تک‌دوز به تیوب ایرانی تعمیم داده نشود.",
-        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود."
+        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
+        "ژل تک‌دوز مرجع باید بلافاصله پس از باز کردن مصرف و باقیمانده دور ریخته شود؛ این دستور به تیوب چندبارمصرف تعمیم داده نشود."
       ],
       "interactions": [
         "فهرست جامع تداخلات و فاصله مصرف با سایر داروهای چشمی نیازمند بررسی مستقل است."
       ],
       "administration": "دستور فاصله با سایر قطره ها و لنز طبق برچسب بررسی شود.",
       "source": "https://www.medicines.org.uk/emc/product/2311/smpc",
-      "sourceSection": "UK Viscotears SDU sections 4.2–4.5; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+      "sourceSection": "UK Viscotears SDU sections 4.2–4.5; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; Direct core safety review 2026-12-03: emc, Viscotears SDU SmPC sections 4.2–4.5: https://www.medicines.org.uk/emc/product/2311/smpc; RCH Melbourne, Key points and management of acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
       "dose": null,
       "productKeys": [
         "family:carbomer-sina-gel-10"
@@ -1669,14 +1673,15 @@
       "warnings": [
         "در سوراخ بودن پرده صماخ مصرف نشود؛ خطر اتوتوکسیسیته و حساسیت تماسی.",
         "در برچسب سوسپانسیون گوشی نئومایسین + پلی‌میکسین B + هیدروکورتیزون آمریکا خطر آسیب دائمی شنوایی ذکر شده است؛ پارگی پرده صماخ منع مصرف و حداکثر مدت درمان ۱۰ روز است. شکل و برچسب ایرانی جداگانه بررسی شوند.",
-        "در اوتیت خارجی با پارگی قطعی یا مشکوک پرده صماخ یا لوله تهویه، پزشک باید فرآورده غیراتوتوکسیک متناسب با اندیکاسیون انتخاب کند. در عدم پاسخ اولیه طی ۴۸ تا ۷۲ ساعت، تشخیص و درمان بازبینی شوند؛ در بدتر شدن علائم ارزیابی زودتر لازم است."
+        "در اوتیت خارجی با پارگی قطعی یا مشکوک پرده صماخ یا لوله تهویه، پزشک باید فرآورده غیراتوتوکسیک متناسب با اندیکاسیون انتخاب کند. در عدم پاسخ اولیه طی ۴۸ تا ۷۲ ساعت، تشخیص و درمان بازبینی شوند؛ در بدتر شدن علائم ارزیابی زودتر لازم است.",
+        "افزایش خطر سمیت شنوایی با طولانی‌شدن درمان و نیاز به نظارت بالینی طبق برچسب مرجع ثبت شود؛ بروز حساسیت یا تحریک قابل توجه مستلزم قطع و بازبینی است."
       ],
       "interactions": [
         "بررسی مستقل تداخلات لازم است."
       ],
       "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f17fae0-c6ea-452e-b84f-066caf2a95fc",
-      "sourceSection": "Warnings; US otic suspension only; AAO-HNSF AOE guideline: https://pubmed.ncbi.nlm.nih.gov/24491310/; UpToDate linked guideline abstract: https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2; AAFP review: https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
+      "sourceSection": "Warnings; US otic suspension only; AAO-HNSF AOE guideline: https://pubmed.ncbi.nlm.nih.gov/24491310/; UpToDate linked guideline abstract: https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2; AAFP review: https://www.aafp.org/afp/2023/0200/acute-otitis-externa; Direct core safety review 2026-12-03: DailyMed, Warnings: permanent hearing loss and perforated membrane: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f17fae0-c6ea-452e-b84f-066caf2a95fc; AAFP, Follow-up and referral: https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
       "dose": null,
       "productKeys": [
         "family:mixacort-sina-5"
@@ -1696,14 +1701,15 @@
       "warnings": [
         "سلامت پرده صماخ و محدودیت سنی بررسی شود؛ احتمال سوزش موضعی.",
         "برچسب محلول گوشی هیدروکورتیزون ۱٪ و استیک اسید ۲٪ آمریکا، ایمنی و اثربخشی زیر سه سال را تثبیت‌شده نمی‌داند؛ پارگی پرده صماخ منع مصرف است. غلظت و مجوز ایران مستقل بررسی شوند.",
-        "در اوتیت خارجی با پارگی قطعی یا مشکوک پرده صماخ یا لوله تهویه، پزشک باید فرآورده غیراتوتوکسیک متناسب با اندیکاسیون انتخاب کند. در عدم پاسخ اولیه طی ۴۸ تا ۷۲ ساعت، تشخیص و درمان بازبینی شوند؛ در بدتر شدن علائم ارزیابی زودتر لازم است."
+        "در اوتیت خارجی با پارگی قطعی یا مشکوک پرده صماخ یا لوله تهویه، پزشک باید فرآورده غیراتوتوکسیک متناسب با اندیکاسیون انتخاب کند. در عدم پاسخ اولیه طی ۴۸ تا ۷۲ ساعت، تشخیص و درمان بازبینی شوند؛ در بدتر شدن علائم ارزیابی زودتر لازم است.",
+        "در عفونت هرپس سیمپلکس، واکسینیا یا واریسلا طبق برچسب محلول منتخب آمریکا مصرف منع شده است؛ سوزش گذرا ممکن است رخ دهد ولی تحریک پایدار نیازمند بازبینی است."
       ],
       "interactions": [
         "بررسی مستقل تداخلات لازم است."
       ],
       "administration": "فقط مصرف گوشی؛ این فرآورده محلول است، نه سوسپانسیون. دستور بسته، وضعیت پرده صماخ و سن بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9a3597c-2c9d-46cc-818b-8bb3aa5c4f32",
-      "sourceSection": "Contraindications; pediatric use; US 1%/2% solution; AAO-HNSF AOE guideline: https://pubmed.ncbi.nlm.nih.gov/24491310/; UpToDate linked guideline abstract: https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2; AAFP review: https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
+      "sourceSection": "Contraindications; pediatric use; US 1%/2% solution; AAO-HNSF AOE guideline: https://pubmed.ncbi.nlm.nih.gov/24491310/; UpToDate linked guideline abstract: https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2; AAFP review: https://www.aafp.org/afp/2023/0200/acute-otitis-externa; Direct core safety review 2026-12-03: DailyMed, Contraindications, warnings and pediatric use: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9a3597c-2c9d-46cc-818b-8bb3aa5c4f32; AAFP, Follow-up and referral: https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
       "dose": null,
       "productKeys": [
         "family:otisept-sina-10"
@@ -1723,14 +1729,15 @@
       "warnings": [
         "حساسیت به کینولون و عفونت قارچی یا ویروسی بررسی شود.",
         "مرجع آمریکا برای سوسپانسیون گوشی 0.3%/0.1% از شش ماهگی در اوتیت خارجی یا اوتیت میانی حاد همراه لوله تهویه است. مسیر گوشی فقط؛ برای چشم یا هر درد گوش استفاده خودکار نشود.",
-        "در اوتیت خارجی با پارگی قطعی یا مشکوک پرده صماخ یا لوله تهویه، پزشک باید فرآورده غیراتوتوکسیک متناسب با اندیکاسیون انتخاب کند. در عدم پاسخ اولیه طی ۴۸ تا ۷۲ ساعت، تشخیص و درمان بازبینی شوند؛ در بدتر شدن علائم ارزیابی زودتر لازم است."
+        "در اوتیت خارجی با پارگی قطعی یا مشکوک پرده صماخ یا لوله تهویه، پزشک باید فرآورده غیراتوتوکسیک متناسب با اندیکاسیون انتخاب کند. در عدم پاسخ اولیه طی ۴۸ تا ۷۲ ساعت، تشخیص و درمان بازبینی شوند؛ در بدتر شدن علائم ارزیابی زودتر لازم است.",
+        "ترشح گوش که پس از دوره کامل درمان ادامه یابد یا دست‌کم دو بار طی شش ماه رخ دهد، طبق برچسب مرجع نیازمند بررسی علت زمینه‌ای مانند کلستئاتوم یا جسم خارجی است."
       ],
       "interactions": [
         "بررسی مستقل تداخلات لازم است."
       ],
       "administration": "فقط مصرف گوشی؛ دستور بسته، وضعیت پرده صماخ و سن بررسی شود؛ سوسپانسیون طبق برچسب تکان داده شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89fef4d2-7078-47f1-96bf-aca50b135a97",
-      "sourceSection": "Indications and Usage; Dosage and Administration; AAO-HNSF AOE guideline: https://pubmed.ncbi.nlm.nih.gov/24491310/; UpToDate linked guideline abstract: https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2; AAFP review: https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
+      "sourceSection": "Indications and Usage; Dosage and Administration; AAO-HNSF AOE guideline: https://pubmed.ncbi.nlm.nih.gov/24491310/; UpToDate linked guideline abstract: https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2; AAFP review: https://www.aafp.org/afp/2023/0200/acute-otitis-externa; Direct core safety review 2026-12-03: DailyMed, Sections 1, 2.1, 4, 5.2–5.3, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89fef4d2-7078-47f1-96bf-aca50b135a97; AAFP, Follow-up and referral: https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
       "dose": null,
       "productKeys": [
         "family:ciprosonate-sina-otic"
@@ -2160,14 +2167,16 @@
         "درد شدید یا کاهش دید نیازمند ارزیابی فوری است.",
         "برچسب سوسپانسیون چشمی ۰٫۳٪/۰٫۱٪ آمریکا، ایمنی و اثربخشی زیر دو سال را تثبیت‌شده نمی‌داند. خطر افزایش فشار داخل چشم و تأخیر ترمیم وجود دارد؛ برای قرمزی چشم بدون تشخیص تخصصی توصیه نشود.",
         "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
-        "مصرف بی‌رویه کورتیکواستروئید موضعی چشم ممکن است عفونت آدنوویروسی را طولانی و عفونت HSV را تشدید کند؛ فقط با تشخیص و پیگیری چشم‌پزشک."
+        "مصرف بی‌رویه کورتیکواستروئید موضعی چشم ممکن است عفونت آدنوویروسی را طولانی و عفونت HSV را تشدید کند؛ فقط با تشخیص و پیگیری چشم‌پزشک.",
+        "در مصرف طولانی کورتیکواستروئید چشمی، پایش فشار داخل چشم لازم است؛ در بیماری همراه نازک‌شدن قرنیه یا صلبیه خطر سوراخ‌شدگی مطرح است.",
+        "در حساسیت به آمینوگلیکوزید موضعی مصرف قطع و ارزیابی شود؛ حساسیت متقاطع ممکن است رخ دهد."
       ],
       "interactions": [
         "تداخلات و سایر داروهای چشمی نیازمند بررسی اختصاصی."
       ],
       "administration": "سوسپانسیون طبق برچسب تکان داده شود؛ نوک قطره چکان با چشم تماس نداشته باشد؛ سن و مدت درمان طبق مجوز بررسی شود.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=33de419e-a89b-47e5-952b-87e837f5d531",
-      "sourceSection": "US 0.3%/0.1% ophthalmic suspension; pediatric use and warnings; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; AAO conjunctivitis PPP: https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+      "sourceSection": "US 0.3%/0.1% ophthalmic suspension; pediatric use and warnings; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; AAO conjunctivitis PPP: https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023; Direct core safety review 2026-12-03: DailyMed, Contraindications, warnings, precautions: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=33de419e-a89b-47e5-952b-87e837f5d531; RCH Melbourne, Key points and management of acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
       "dose": null,
       "productKeys": [
         "family:combistil-sinapishgam-5",
@@ -3648,14 +3657,15 @@
         "درد چشم، تغییر دید، قرمزی یا تحریک مداوم نیازمند ارزیابی است.",
         "در صورت بدتر شدن یا تداوم علائم بیش از ۷۲ ساعت، ارزیابی پزشکی لازم است.",
         "برچسب روان‌کننده چشمی پلی‌وینیل الکل ۱٫۴٪ آمریکا در صورت درد، تغییر دید یا تداوم علائم بیش از ۷۲ ساعت ارزیابی پزشکی را توصیه می‌کند؛ از آن سن مجاز یا دوز اختصاصی کودک ایرانی استنباط نشود.",
-        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود."
+        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
+        "در بلع اتفاقی فرآورده، فوراً از مرکز مسمومیت یا خدمات درمانی راهنمایی گرفته شود."
       ],
       "interactions": [
         "اطلاعات تداخل اختصاصی و فاصله مصرف با سایر فرآورده‌های چشمی در برچسب ایرانی بررسی شود."
       ],
       "administration": "نوک قطره‌چکان با سطوح تماس نداشته باشد و پس از مصرف درپوش بسته شود. وضعیت لنز، نگهدارنده و سن کودک نیازمند تطبیق برچسب است.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f18b61da-4033-341a-e053-2a95a90a8ebf",
-      "sourceSection": "Drug Facts; 1.4% ophthalmic lubricant; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+      "sourceSection": "Drug Facts; 1.4% ophthalmic lubricant; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; Direct core safety review 2026-12-03: DailyMed, Drug Facts: warnings, contamination, stop-use criteria: https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f18b61da-4033-341a-e053-2a95a90a8ebf; RCH Melbourne, Key points and management of acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
       "productKeys": [
         "family:sinatears-sina-10"
       ],
@@ -3684,7 +3694,7 @@
       ],
       "administration": "فقط مسیر گوشی ثبت شده است. مقدار مصرف، مدت، روش و صلاحیت مصرف کودک تا تطبیق برچسب و ارزیابی پرده گوش تعیین نشود.",
       "source": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599816678832",
-      "sourceSection": "AAO-HNSF executive summary 2017; general cerumen management; AAO-HNSF cerumen guideline scope: https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/cerumen-impaction/",
+      "sourceSection": "AAO-HNSF executive summary 2017; general cerumen management; AAO-HNSF cerumen guideline scope: https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/cerumen-impaction/; Direct core safety review 2026-12-03: AAO-HNS via Guideline Central, Cerumen impaction pocket guideline, shared decision grid, table 5: https://eguideline.guidelinecentral.com/i/765510-cerumen-impaction-pocket-guideline/9",
       "productKeys": [
         "family:phenolglycerin-kimiagar-10",
         "family:phenolglycerin-hannan-10"
