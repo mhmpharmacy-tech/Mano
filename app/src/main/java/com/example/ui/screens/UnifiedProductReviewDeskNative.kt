@@ -111,6 +111,7 @@ import org.json.JSONObject
       UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"))
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
       HistoricalRecallPanel(key)
+      QuantitativeEvidenceNative(key)
       IngredientReferenceNative(p)
       CounselingReviewDeskNative(productName = p.getString("name"))
      }
@@ -235,6 +236,61 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  val notice=notices?.let{a->(0 until a.length()).mapNotNull{a.optJSONObject(it)}.firstOrNull{it.optString("productKey")==productKey}}
  val sources=notice?.optJSONArray("sources")
  if(sources!=null)SelectionContainer{Column{for(i in 0 until sources.length())Text(sources.optString(i),style=MaterialTheme.typography.bodySmall)}}
+}
+
+private val quantitativeScopeLabels=mapOf(
+ "source_reported_not_verified" to "گزارش منبع؛ برچسب تأیید نشده",
+ "pictured_carton_transcription" to "رونویسی بسته تصویری؛ صرفاً همان نمونه",
+ "historical_study_not_current_label" to "مطالعه تاریخی؛ نه برچسب فعلی",
+ "foreign_market_not_local_label" to "فرمول بازار خارجی؛ نه برچسب ایران"
+)
+internal fun quantitativeEvidenceRows(data:JSONObject?,productKey:String):List<JSONObject>?{
+ if(data==null||data.opt("schemaVersion")!=1||data.opt("mode")!="quantitative_evidence_display_review_only")return null
+ val rows=data.optJSONArray("rows")?:return null
+ val result=mutableListOf<JSONObject>()
+ for(i in 0 until rows.length()){
+  val row=rows.optJSONObject(i)?:return null
+  if(row.optString("productKey")!=productKey)continue
+  if(row.opt("clinicalApproved")!=false||row.opt("labelVerified")!=false||row.opt("eligibleForDoseCalculation")!=false||!row.has("dose")||!row.isNull("dose")||row.optString("scope") !in quantitativeScopeLabels)return null
+  val uri=runCatching{java.net.URI(row.optString("sourceUrl"))}.getOrNull()
+  if(uri?.scheme!="https"||uri.host.isNullOrBlank()||uri.userInfo!=null)return null
+  val entries=row.optJSONArray("entries")?:return null
+  if(entries.length()==0)return null
+  for(j in 0 until entries.length()){
+   val e=entries.optJSONObject(j)?:return null
+   if(listOf("component","valueText","basisText").any{(e.opt(it) as? String).isNullOrBlank()})return null
+  }
+  result.add(row)
+ }
+ return result
+}
+@Composable private fun QuantitativeEvidenceNative(productKey:String){
+ val context=LocalContext.current
+ val data=remember(context){runCatching{JSONObject(context.assets.open("quantitative-evidence-display.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val rows=remember(data,productKey){quantitativeEvidenceRows(data,productKey)}
+ if(rows==null){Text("رجیستر کمی در دسترس یا معتبر نیست؛ نمایش متوقف شد.",style=MaterialTheme.typography.bodySmall);return}
+ if(rows.isEmpty())return
+ var expanded by remember(productKey){mutableStateOf(false)}
+ TextButton(onClick={expanded=!expanded},modifier=Modifier.testTag("quantitative_evidence_review")){Text("ترکیبات کمی گزارش‌شده — بازبینی داروساز ("+rows.size+")",fontWeight=FontWeight.Bold)}
+ if(expanded){
+  Text("فقط بازبینی منابع؛ نه دوز، نه غلظت تأییدشده و نه مبنای جایگزینی. مقادیر منابع جداگانه‌اند؛ مبنای نامشخص یا متعارض را تبدیل نکنید.",fontWeight=FontWeight.Bold,style=MaterialTheme.typography.bodySmall)
+  val handler=LocalUriHandler.current
+  var linkError by remember(productKey){mutableStateOf(false)}
+  rows.forEachIndexed{index,row->
+   HorizontalDivider()
+   Text("منبع "+(index+1)+" · "+quantitativeScopeLabels[row.optString("scope")],fontWeight=FontWeight.Bold)
+   val entries=row.getJSONArray("entries")
+   for(i in 0 until entries.length()){
+    val e=entries.getJSONObject(i)
+    Text(e.getString("component")+" · "+e.getString("valueText")+" · "+e.getString("basisText"),style=MaterialTheme.typography.bodySmall)
+    (e.opt("detail") as? String)?.let{Text("Label form: "+it,style=MaterialTheme.typography.bodySmall)}
+   }
+   row.optJSONArray("notes")?.let{a->for(i in 0 until a.length())Text(a.optString(i),style=MaterialTheme.typography.bodySmall)}
+   val url=row.getString("sourceUrl")
+   TextButton(onClick={linkError=runCatching{handler.openUri(url)}.isFailure}){Text(url,style=MaterialTheme.typography.bodySmall)}
+  }
+  if(linkError)Text("باز کردن منبع ممکن نبود.",style=MaterialTheme.typography.bodySmall)
+ }
 }
 
 @Composable private fun IngredientReferenceNative(p:JSONObject){
