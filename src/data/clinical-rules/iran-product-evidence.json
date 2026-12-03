@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.7",
+  "revision": "2026-12-03.8",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -87,7 +87,7 @@
       "id": "vivakids-multivitamin-liquid",
       "nameFa": "لیکوئید مولتی ویتامین ویواکیدز",
       "categoryId": "multivitamin",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": "ایران داروک",
       "manufacturerSku": null,
       "pack": "200 mL",
@@ -97,18 +97,32 @@
         "عصاره دانه انگور"
       ],
       "sources": [
+        "https://vitapharmed.ch/en-gb/node/6661",
         "https://digionlinepharmacy.com/product/multivitamin-liquid/",
         "https://darunex.com/product/vivakids-multivitamin-syrup/",
         "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "تولیدکننده گزارش دیجی فارماسی؛ فاریاب دارو دارنده پروانه گزارش منابع؛ مقدار و نسخه برچسب نامشخص. IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "تولیدکننده گزارش دیجی فارماسی؛ فاریاب دارو دارنده پروانه گزارش منابع؛ مقدار و نسخه برچسب نامشخص. IRC، برچسب، موجودی و تأیید بالینی نامشخص. جدول رسمی برند سوئیسی برای 10 mL شامل عصاره انگور، ویتامین‌های A/B/C/D/E/K و منیزیم، سلنیوم، ید، روی و کروم است. فهرست رسمی صرفاً مرجع نسخه بین‌المللی است؛ مقدار و نسخه برچسب ایرانی هنوز نیازمند تطبیق است.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://vitapharmed.ch/en-gb/node/6661",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "مولتی‌ویتامین + مواد معدنی + عصاره انگور",
+          "form": "شربت خوراکی",
+          "strength": null,
+          "pack": "200 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "eurhovital-kinder-multivitamin",
@@ -743,7 +757,7 @@
       "id": "vivakids-ad-drops",
       "nameFa": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
       "categoryId": "vitamin_ad",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "30 mL",
@@ -752,17 +766,31 @@
         "ویتامین D — 400 IU/mL"
       ],
       "sources": [
+        "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0",
         "https://sabads.com/product/viva-kids-vitamin-a-d/",
         "https://mer30daru.com/product-category/nutrition-supplements/vitamins/vitamin-a/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "غلظت به گزارش داروخانه؛ تولیدکننده دقیق و نسخه برچسب بررسی نشده. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "غلظت به گزارش داروخانه؛ تولیدکننده دقیق و نسخه برچسب بررسی نشده. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص. مرجع رسمی برند بین‌المللی رتینول و کوله‌کلسیفرول را با 1500 IU و 400 IU در هر mL گزارش کرده است. غلظت، شکل شیمیایی و دستور مصرف برچسب ایرانی هنوز تأیید نشده‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "ویتامین A + ویتامین D3",
+          "form": "قطره خوراکی",
+          "strength": null,
+          "pack": "30 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "pediabest-ad-drops",
