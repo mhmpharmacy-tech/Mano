@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-03.8",
-    "family": "2026-12-03.44"
+    "family": "2026-12-03.45"
   },
   "groups": {
     "medicine": "دارو",
@@ -16659,7 +16659,7 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": "آویشن؛ ترکیبات کامل و مقدار نیازمند برچسب",
+        "active": "آویشن + گل ختمی + بابونه آلمانی + عسل؛ مقادیر و مشخصات عصاره نیازمند تطبیق",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "60 میلی‌لیتر",
