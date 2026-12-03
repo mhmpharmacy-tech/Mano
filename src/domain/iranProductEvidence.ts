@@ -20,6 +20,7 @@ export function readProductEvidence(input:unknown=ledger):typeof ledger|null {
   if(p.clinicalApproval!==null||p.irc!==null||p.gtin!==null||p.photoRights!=='not_cleared'||p.stock!=='unknown')return null;
   if(p.status==='pending'&&p.sources.length!==0)return null;
   if(p.status!=='pending'&&p.sources.length===0)return null;
+  if(p.reviewGroup!==undefined&&(p.categoryId!=='calcium_growth'||p.reviewGroup!=='supplement'))return null;
   if(p.photoStatus==='not_matched'&&p.photoReference!==null)return null;
   if(p.photoStatus!=='not_matched'&&(p.photoStatus!=='front_match_candidate'||!link(p.photoReference)))return null;
   ids.add(p.id);

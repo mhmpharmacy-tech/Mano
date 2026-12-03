@@ -4,9 +4,9 @@ import ledger from '../data/clinical-rules/iran-product-evidence.json';
 import {readProductEvidence,filterProductEvidence,buildProductCounselingWorksheet} from './iranProductEvidence.ts';
 test('review-only ledger retains unknowns and conflict',()=>{
  const d=readProductEvidence();assert.ok(d);assert.equal(d.products.length,97);
- assert.equal(filterProductEvidence(d.products,'','RESEARCHED').length,96);
+ assert.equal(filterProductEvidence(d.products,'','RESEARCHED').length,97);
  assert.equal(filterProductEvidence(d.products,'irox-nappy-cream-20','conflict').length,1);
- assert.equal(filterProductEvidence(d.products,'','pending').length,1);
+ assert.equal(filterProductEvidence(d.products,'','pending').length,0);
 });
 test('rejects promoted or malformed evidence',()=>{
  assert.equal(readProductEvidence({...ledger,mode:'published'}),null);

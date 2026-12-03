@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-02.9",
+  "revision": "2026-12-03.1",
   "mode": "review_only",
-  "retrievedOn": "2026-12-02",
+  "retrievedOn": "2026-12-03",
   "products": [
     {
       "id": "multi-sanostol",
@@ -199,17 +199,24 @@
     },
     {
       "id": "meyer-mim-drops",
-      "nameFa": "قطره مولتی ویتامین میم اورنج میر",
+      "nameFa": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
       "categoryId": "multivitamin",
-      "status": "pending",
+      "status": "retail_reference",
       "manufacturer": null,
       "manufacturerSku": null,
-      "pack": null,
-      "ingredients": [],
-      "sources": [],
-      "photoStatus": "not_matched",
-      "photoReference": null,
-      "note": "منبع کافی برای نسخه مستقل قطره میم اورنج پیدا نشد؛ MIM Orange liquid و MIM Z drops هویت یکسان محسوب نمی‌شوند. نیازمند عکس بسته یا IRC.",
+      "pack": "30 mL",
+      "ingredients": [
+        "ویتامین‌ها",
+        "مواد معدنی",
+        "آهن"
+      ],
+      "sources": [
+        "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+        "https://digionlinepharmacy.com/product/mim-drops/"
+      ],
+      "photoStatus": "front_match_candidate",
+      "photoReference": "https://mer30daru.com/wp-content/uploads/2021/04/Mer30daru-meyer-vitabiotics-mim-drops.jpg",
+      "note": "روی نمای جعبه MIM Drops، مولتی‌ویتامین، آهن، مواد معدنی و حجم ۳۰ میلی‌لیتر درج شده است. پرتقال طعم قطره است. شربت میم اورنج و قطره MIM-Z رکوردهای جداگانه‌اند. تصویر منبع دارای نشان فروشگاه است و برای مشاهده برچسب ثبت شده است. مدل بسته جاری در ایران، مقدار ترکیبات و محل ساخت نیازمند تطبیق‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
@@ -292,23 +299,24 @@
     },
     {
       "id": "pharmanutra-sideral-gocce",
-      "nameFa": "قطره آهن سیدرال گوچه فارمانوترا",
+      "nameFa": "قطره آهن سیدرال گوچه فارمانوترا (۳۰ میلی‌لیتر همراه ساشه)",
       "categoryId": "iron",
       "status": "retail_reference",
-      "manufacturer": null,
+      "manufacturer": "کیمیا سلامت ایرانیان",
       "manufacturerSku": null,
-      "pack": "30 mL",
+      "pack": "بطری ۳۰ میلی‌لیتر + ساشه ۱٫۹ گرم",
       "ingredients": [
         "آهن سوکروزومیال"
       ],
       "sources": [
         "https://digionlinepharmacy.com/product/sideral-gocce/",
         "https://hivaj.com/product/kimia-salamat-sideral-gocce-iron-drop-30-ml/",
-        "https://drugkade.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D8%B3%DB%8C%D8%AF%D8%B1%D8%A7%D9%84-%DA%AF%D9%88%DA%86%D9%87/"
+        "https://drugkade.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D8%B3%DB%8C%D8%AF%D8%B1%D8%A7%D9%84-%DA%AF%D9%88%DA%86%D9%87/",
+        "https://www.pharmanutra.it/en/products/"
       ],
-      "photoStatus": "not_matched",
-      "photoReference": null,
-      "note": "پروانه ساخت کیمیا سلامت ایرانیان در منابع؛ تطبیق بسته بطری/ساشه، تولیدکننده و مقدار آهن ضروری. IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "photoStatus": "front_match_candidate",
+      "photoReference": "https://hivaj.com/wp-content/uploads/2026/11/Kimia-Salamat-Sideral-GocceIron-drop-30-ml.webp",
+      "note": "صفحه داروخانه ایرانی سازنده محلی و بسته بطری همراه ساشه را گزارش می‌کند. روی جلوی جعبه SiderAL Gocce INT.، بطری ۳۰ میلی‌لیتر و ساشه ۱٫۹ گرم دیده می‌شود. عنوان INT. با همین عکس بازار ایران سازگار است. مقدار آهن و برچسب پشت بسته همچنان نیازمند بررسی‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
@@ -967,11 +975,12 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://nidomarket.com/product/biogaia-protectis-drops/"
+        "https://nidomarket.com/product/biogaia-protectis-drops/",
+        "https://uk.biogaia.com/pages/compare-our-products"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "فروشگاه ایرانی نسخه Protectis 5 mL با L. reuteri DSM 17938 را گزارش می‌کند؛ رکورد اولیه BioGaia فاقد تعیین نوع و وجود یا عدم وجود D است؛ ترکیب و بسته در سطح رکورد نامشخص. مجوز واردات تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "یک فروشگاه ایرانی Protectis را معرفی می‌کند. سازنده نسخه معمولی و نسخه حاوی ویتامین D را جداگانه فهرست کرده است. تا مشخص شدن نوع و حجم بسته متعلق به این رکورد، عکس محصول ثبت نشده است.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
@@ -1298,7 +1307,8 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reviewGroup": "supplement"
     },
     {
       "id": "eurhovital-osteo-juice",
@@ -1325,7 +1335,8 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reviewGroup": "supplement"
     },
     {
       "id": "kharazmi-calcicare",
@@ -1352,7 +1363,8 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reviewGroup": "supplement"
     },
     {
       "id": "vitalogic-osteo-wellchild",
@@ -1379,7 +1391,8 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reviewGroup": "supplement"
     },
     {
       "id": "osteo-quinone-syrup",
@@ -1404,7 +1417,8 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reviewGroup": "supplement"
     },
     {
       "id": "healthaid-argitall",
