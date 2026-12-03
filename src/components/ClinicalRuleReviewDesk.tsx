@@ -1,3 +1,4 @@
+import {pharmacotherapyKbData, searchPharmacotherapyKb, buildPharmacotherapyReviewSheetText, PHARMACOTHERAPY_UNKNOWN_FA} from '../domain/pharmacotherapyKb.ts';
 import {UnifiedProductReviewDesk} from './UnifiedProductReviewDesk.tsx';
 import {FamilyCareProductIntake} from './FamilyCareIntake.tsx';
 import {IranProductEvidenceDesk} from './IranProductEvidenceDesk.tsx';
@@ -53,5 +54,37 @@ export function ClinicalRuleReviewDesk() {
     <UnifiedProductReviewDesk />
     <IranProductEvidenceDesk />
     <FamilyCareProductIntake />
+    <PharmacotherapyReferenceReview />
+  </section>;
+}
+
+function PharmacotherapyReferenceReview(){
+  const data=pharmacotherapyKbData();
+  const [query,setQuery]=useState('');
+  const [selectedId,setSelectedId]=useState('');
+  if(!data)return <p role="alert">بانک فارماکوتراپی معتبر نیست؛ بازبینی متوقف شد.</p>;
+  const entries=searchPharmacotherapyKb(query,data);
+  const selected=entries.find(e=>e.id===selectedId);
+  const sheet=selected?buildPharmacotherapyReviewSheetText(selected.id,data):null;
+  return <section className="space-y-3 border-t border-[#E5E0D5] py-4 dark:border-[#264148]" aria-label="بازبینی فارماکوتراپی اطفال" data-testid="pharmacotherapy-reference-review">
+    <h4 className="font-bold">بانک فارماکوتراپی اطفال — پیش‌نویس تخصصی</h4>
+    <p className="text-xs font-bold">فقط بازبینی داروساز؛ تأیید بالینی مستقل نشده است. نه دستور درمان، نه محاسبه دوز بیمار و نه انتشار برای خانواده.</p>
+    <p className="text-xs">نسخه <bdi>{data.revision}</bdi> · {data.entries.length} رکورد در انتظار بازبینی</p>
+    {data.limitationsFa.map((note,i)=><p key={i} className="text-xs">{note}</p>)}
+    <label className="block text-xs font-bold">جستجوی ژنریک یا دسته دارویی
+      <input value={query} onChange={e=>{setQuery(e.target.value);setSelectedId('');}} className="mt-1 min-h-[44px] w-full rounded-lg border border-[#E5E0D5] bg-transparent p-2" />
+    </label>
+    {!entries.length?<p role="status">{PHARMACOTHERAPY_UNKNOWN_FA}</p>:<label className="block text-xs font-bold">انتخاب پرونده علمی
+      <select value={selected?.id??''} onChange={e=>setSelectedId(e.target.value)} className="mt-1 min-h-[44px] w-full rounded-lg border border-[#E5E0D5] bg-transparent p-2">
+        <option value="">انتخاب کنید</option>{entries.map(e=><option key={e.id} value={e.id}>{e.genericNameFa} — {e.genericName}</option>)}
+      </select>
+    </label>}
+    {selected&&sheet&&<article className="space-y-2" data-testid="pharmacotherapy-draft-sheet">
+      <p className="text-xs font-bold">نیازمند بازبینی بالینی — انتشار غیرمجاز</p>
+      <pre className="whitespace-pre-wrap break-words font-sans text-xs leading-6" dir="rtl">{sheet}</pre>
+      <p className="text-xs">ارجاع ثبت‌شده در پیش‌نویس؛ اعتبارسنجی مستقل نشده است.</p>
+      <a href={selected.evidenceSource.url} target="_blank" rel="noopener noreferrer" className="break-all text-xs underline" dir="ltr">{selected.evidenceSource.publisher} — {selected.evidenceSource.section}</a>
+    </article>}
+    <p className="text-xs">ثبت امضا، خروجی برای خانواده و بررسی اجرایی نسخه در این مرحله فعال نیست.</p>
   </section>;
 }
