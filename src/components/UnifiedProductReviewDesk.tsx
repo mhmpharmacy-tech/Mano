@@ -2,7 +2,7 @@ import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
 import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
-import {ingredientReviewFor} from '../domain/ingredientClinicalReview.ts';
+import {ingredientReviewFor,ingredientSourceLinks} from '../domain/ingredientClinicalReview.ts';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
@@ -29,7 +29,11 @@ function IngredientReference({p}:{p:UnifiedProduct}){
  <h5 className="font-bold">هشدارهای منتخب</h5><ul className="list-disc ps-5">{r.warnings.map(w=><li key={w}>{w}</li>)}</ul>
  <h5 className="font-bold">تداخلات منتخب</h5><ul className="list-disc ps-5">{r.interactions.map(w=><li key={w}>{w}</li>)}</ul>
  <p>{r.administration}</p><p className="text-xs">دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.</p>
- <a className="underline text-xs" href={r.source} target="_blank" rel="noopener noreferrer">مرجع علمی — {r.sourceSection}</a>
+ <section aria-label="منابع علمی برای بازبینی" className="space-y-1" data-testid="ingredient-source-links">
+ <h5 className="font-bold">منابع علمی — در انتظار تأیید نهایی</h5>
+ {ingredientSourceLinks(r.source,r.sourceSection).map((url,i)=><p key={url}><a className="underline break-all text-xs" href={url} target="_blank" rel="noopener noreferrer" dir="ltr">{i+1}. {new URL(url).hostname} — {url}</a></p>)}
+ <details className="text-xs"><summary className="cursor-pointer">جزئیات و بخش‌های منابع</summary><p dir="auto" className="break-words">{r.sourceSection}</p></details>
+ </section>
  </details>;
 }
 function ProductEvidence({p}:{p:UnifiedProduct}){
