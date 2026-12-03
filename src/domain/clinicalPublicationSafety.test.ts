@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ingredientReviewRegistry,ingredientSourceLinks} from './ingredientClinicalReview.ts';
+import {unifiedProductReview} from './unifiedProductReview.ts';
+
+test('reference links are independent, deduplicated and HTTPS only',()=>{
+ const primary='https://example.org/primary';
+ assert.deepEqual(ingredientSourceLinks(primary,'Section; '+primary+'; https://example.org/article?q=a%2Cb#page=2; (https://example.org/other).'),[primary,'https://example.org/article?q=a%2Cb#page=2','https://example.org/other']);
+ assert.deepEqual(ingredientSourceLinks('javascript:alert(1)','http://example.org/insecure https://user:secret@example.org/unsafe'),[]);
+ for(const p of ingredientReviewRegistry.profiles){
+  const links=ingredientSourceLinks(p.source,p.sourceSection);
+  assert.ok(links.includes(p.source),p.id);
+  assert.equal(links.length,new Set(links).size,p.id);
+ }
+});
+
+test('publication candidates cannot be mistaken for a clinical release',()=>{
+ const review=JSON.parse(readFileSync(new URL('../../docs/review/clinical-publication-authorizations-20261203.json',import.meta.url),'utf8')) as {
+  mode:string;
+  claims:Array<{id:string;profileId:string|null;status:string;releaseStatus:string;evidence:Array<{publisher:string;url:string;type:string;accessed:string}>}>;
+  pendingClaims:Array<{id:string;profileId:string|null;status:string;releaseStatus:string;evidence:Array<{publisher:string;url:string;type:string;accessed:string}>}>;
+ };
+ assert.equal(review.mode,'claim_level_editorial_authorization_review_only');
+ const claims=[...review.claims,...review.pendingClaims];
+ const profiles=ingredientReviewRegistry.profiles;
+ const ids=new Set(profiles.map(p=>p.id));
+ assert.equal(ids.size,profiles.length);
+ assert.equal(new Set(claims.map(c=>c.id)).size,claims.length);
+ for(const c of claims){
+  assert.ok(c.profileId===null||ids.has(c.profileId),c.id);
+  assert.equal(c.releaseStatus,'not_authorized_for_release',c.id);
+  assert.ok(c.evidence.length>0,c.id);
+  for(const e of c.evidence){
+   assert.ok(e.publisher&&e.type&&e.accessed,c.id);
+   assert.ok(ingredientSourceLinks(e.url,'').includes(e.url),c.id);
+  }
+ }
+ for(const p of profiles){
+  assert.equal(p.clinicalApproved,false,p.id);
+  assert.equal(p.labelVerified,false,p.id);
+  assert.equal(p.dose,null,p.id);
+ }
+ for(const p of unifiedProductReview.items){
+  assert.notEqual(p.clinicalApproved,true,p.key);
+  assert.notEqual(p.labelVerified,true,p.key);
+ }
+});
