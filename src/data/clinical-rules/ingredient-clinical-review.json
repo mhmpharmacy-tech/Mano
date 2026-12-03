@@ -201,7 +201,7 @@
         "پودر تهیه سوسپانسیون خوراکی"
       ],
       "className": "آنتاگونیست گیرنده H2؛ کاهش ترشح اسید معده",
-      "scope": "بیماری‌های مرتبط با اسید؛ هر نوع استفراغ یا رفلاکس فیزیولوژیک شیرخوار اندیکاسیون خودکار نیست.",
+      "scope": "بیماری‌های مرتبط با اسید؛ هر نوع استفراغ یا رفلاکس فیزیولوژیک شیرخوار اندیکاسیون خودکار نیست. طبق راهنمای NASPGHAN/ESPGHAN، مهارکننده اسید برای گریه یا بی‌قراری و برگشت قابل‌مشاهده شیر در شیرخوار سالم توصیه نمی‌شود. در ازوفاژیت فرسایشی ناشی از رفلاکس، H2RA در صورت عدم دسترسی یا منع مصرف PPI مطرح است.",
       "warnings": [
         "در اختلال کلیوی متوسط و شدید خطر عوارض CNS و طولانی شدن QT گزارش شده است.",
         "دوز کودک با اختلال کلیوی نیازمند بررسی اختصاصی است؛ جدول بزرگسال تعمیم داده نشود.",
@@ -213,7 +213,7 @@
       ],
       "administration": "مقدار آب بازسازی، غلظت نهایی، پایداری و شرایط نگهداری فقط از برچسب همان فرآورده تعیین شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
-      "sourceSection": "Indications; Pediatric dosage table; Renal impairment; July 2026 US label",
+      "sourceSection": "Indications; Pediatric dosage table; Renal impairment; July 2026 US label; NASPGHAN/ESPGHAN 2018 recommendations 5.2–5.5: https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/",
       "dose": null,
       "productKeys": [
         "family:famotidine-shayegan"
@@ -1118,14 +1118,15 @@
       "scope": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود.",
       "warnings": [
         "خطر QT طولانی و آریتمی بطنی؛ اختلال الکترولیت، بیماری قلبی و اختلال متوسط یا شدید کبدی بررسی شوند.",
-        "هشدار جدید MHRA در ژوئیه ۲۰۲۶: فئوکروموسیتوم قطعی یا مشکوک منع مصرف است؛ خطر افزایش شدید فشار خون."
+        "هشدار جدید MHRA در ژوئیه ۲۰۲۶: فئوکروموسیتوم قطعی یا مشکوک منع مصرف است؛ خطر افزایش شدید فشار خون.",
+        "طبق SmPC سوسپانسیون بریتانیا، QTc طولانی شناخته‌شده، اختلال قابل‌توجه الکترولیت، بیماری قلبی زمینه‌ای مانند نارسایی احتقانی و اختلال متوسط یا شدید کبدی از موارد منع مصرف هستند؛ درمان معمولاً بیش از یک هفته ادامه نمی‌یابد. تطبیق برچسب ایران الزامی است."
       ],
       "interactions": [
         "همزمانی داروهای طولانی کننده QT و مهارکننده قوی CYP3A4 منع مصرف دارد."
       ],
       "administration": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند.",
       "source": "https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension",
-      "sourceSection": "MHRA Drug Safety Update July 2026; pediatric restrictions and additional contraindication. Also MHRA 2019 pediatric efficacy review.",
+      "sourceSection": "MHRA Drug Safety Update July 2026; pediatric restrictions and additional contraindication. Also MHRA 2019 pediatric efficacy review.; UK suspension SmPC sections 4.2–4.5: https://www.medicines.org.uk/emc/product/3188/smpc",
       "dose": null,
       "productKeys": [
         "family:domperidone-sinapishgam-120",
@@ -1147,15 +1148,17 @@
       "scope": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست.",
       "warnings": [
         "دیستونی حاد و EPS حتی پس از یک دوز ممکن است رخ دهند.",
-        "غلظت بالاتر از ۱ میلی گرم در میلی لیتر در بررسی EMA با خطر اوردوز همراه بوده و از بازار اروپا حذف شده است.",
-        "فرمول خوراکی بالاتر از 1 mg/mL در بازبینی EMA به علت خطر خطای دوز از بازار اروپا حذف شد؛ قطره 4 mg/mL نباید از جدول حجمی رقیق‌تر یا شمارش فرضی قطره دوز بگیرد."
+        "فرمول خوراکی بالاتر از 1 mg/mL در بازبینی EMA به علت خطر خطای دوز از بازار اروپا حذف شد؛ قطره 4 mg/mL نباید از جدول حجمی رقیق‌تر یا شمارش فرضی قطره دوز بگیرد.",
+        "در دیستونی یا حرکات غیرارادی دارو قطع و ارزیابی فوری انجام شود. برچسب قرص Reglan آمریکا (فوریه ۲۰۲۶) مصرف اطفال را به علت خطر عوارض حرکتی و متهموگلوبینمی نوزادان توصیه نمی‌کند؛ این برچسب مجوز قطره ایرانی نیست.",
+        "سابقه دیستونی ناشی از متوکلوپرامید یا دیسکینزی دیررس، صرع، فئوکروموسیتوم و شرایطی که تحریک حرکات گوارشی خطرناک است، از جمله انسداد، خونریزی یا سوراخ‌شدگی گوارشی، نیازمند کنترل منع مصرف هستند."
       ],
       "interactions": [
-        "تداخلات نیازمند بررسی اختصاصی پیش از مصرف هستند."
+        "داروهای آنتی‌سایکوتیک: خطر افزایشی EPS، دیسکینزی دیررس و سندرم نورولپتیک بدخیم؛ از مصرف هم‌زمان اجتناب شود.",
+        "مهارکننده‌های قوی CYP2D6 مانند فلوکستین، پاروکستین و بوپروپیون و داروهای تضعیف‌کننده CNS نیازمند بررسی اختصاصی هستند؛ دوز بزرگسال به کودک تعمیم داده نشود."
       ],
       "administration": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است.",
       "source": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
-      "sourceSection": "Information to healthcare professionals",
+      "sourceSection": "Information to healthcare professionals; supplementary US Reglan tablet label, February 2026, sections 4, 5, 7, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de55c133-eb08-4a35-91a2-5dc093027397",
       "dose": null,
       "productKeys": [
         "family:metoclopramide-daroupakhsh-15",
