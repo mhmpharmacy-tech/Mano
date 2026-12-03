@@ -211,15 +211,18 @@
       "warnings": [
         "در اختلال کلیوی متوسط و شدید خطر عوارض CNS و طولانی شدن QT گزارش شده است.",
         "دوز کودک با اختلال کلیوی نیازمند بررسی اختصاصی است؛ جدول بزرگسال تعمیم داده نشود.",
-        "برچسب آمریکا برای GERD در زیر ۳ ماه و ۳ تا کمتر از ۱۲ ماه فاصله مصرف متفاوت دارد. دوز ایمن و مؤثر در کودکان مبتلا به اختلال کلیوی تثبیت نشده است؛ جدول بزرگسالان استفاده نشود."
+        "برچسب آمریکا برای GERD در زیر ۳ ماه و ۳ تا کمتر از ۱۲ ماه فاصله مصرف متفاوت دارد. دوز ایمن و مؤثر در کودکان مبتلا به اختلال کلیوی تثبیت نشده است؛ جدول بزرگسالان استفاده نشود.",
+        "در اختلال کلیوی متوسط یا شدید، گیجی، تشنج، تپش قلب یا سنکوپ جدید نیازمند ارزیابی فوری است.",
+        "درمان طولانی با مهارکننده اسید باید به صورت دوره‌ای از نظر ضرورت ادامه بازبینی شود؛ عدم پاسخ به درمان مطلوب رفلاکس نیازمند بررسی علل دیگر است."
       ],
       "interactions": [
         "داروهای وابسته به pH معده برای جذب؛ احتمال افت جذب.",
-        "تیزانیدین؛ افزایش احتمالی غلظت و خطر افت فشار یا خواب‌آلودگی."
+        "تیزانیدین؛ افزایش احتمالی غلظت و خطر افت فشار یا خواب‌آلودگی.",
+        "طبق برچسب آمریکا، تا حد امکان از مصرف همزمان تیزانیدین اجتناب شود؛ در صورت ضرورت مصرف، افت فشار، برادی‌کاردی و خواب‌آلودگی شدید پایش شوند."
       ],
       "administration": "مقدار آب بازسازی، غلظت نهایی، پایداری و شرایط نگهداری فقط از برچسب همان فرآورده تعیین شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
-      "sourceSection": "Indications; Pediatric dosage table; Renal impairment; July 2026 US label; NASPGHAN/ESPGHAN 2018 recommendations 5.2–5.5: https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/",
+      "sourceSection": "Indications; Pediatric dosage table; Renal impairment; July 2026 US label; NASPGHAN/ESPGHAN 2018 recommendations 5.2–5.5: https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/; Direct core safety review 2026-12-03: DailyMed, July 2026 label, sections 2.3, 5.1, 7.1–7.2, 8.4–8.6, 17: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18; NASPGHAN/ESPGHAN, 2018 guideline, recommendations 5.2–5.9: https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/",
       "dose": null,
       "productKeys": [
         "family:famotidine-shayegan"
@@ -1249,14 +1252,15 @@
       "warnings": [
         "در مصرف بیش از حد ارزیابی پزشکی لازم است.",
         "برچسب منتخب آمریکا برای 20 mg/0.3 mL و علائم گاز، حداکثر ۱۲ نوبت در روز را ذکر می‌کند؛ حجم و ابزار آن به قطره‌های با غلظت متفاوت ایران منتقل نشود. وجود گاز یا گریه شیرخوار به تنهایی تشخیص کولیک نیست.",
-        "در کارآزمایی تصادفی کنترل‌شده با دارونما که در منابع UpToDate فهرست شده، سایمتیکون برای کولیک شیرخوار برتری نشان نداد. درمان علامتی گاز را معادل درمان کولیک ندانید."
+        "در کارآزمایی تصادفی کنترل‌شده با دارونما که در منابع UpToDate فهرست شده، سایمتیکون برای کولیک شیرخوار برتری نشان نداد. درمان علامتی گاز را معادل درمان کولیک ندانید.",
+        "مرور کاکرین ۲۰۱۶ بر محدودیت کیفیت مطالعات کولیک تأکید دارد؛ عدم اثبات سود سایمتیکون برای کولیک به معنی اثبات بی‌اثری آن برای همه علائم گاز نیست."
       ],
       "interactions": [
         "مرجع منتخب تداخل اختصاصی ذکر نکرده؛ بررسی مستقل لازم است."
       ],
       "administration": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b0fde90-35ae-498e-99cc-d120f1a87182",
-      "sourceSection": "Drug Facts, active ingredient, directions; UpToDate linked trial abstract: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/64%2C84%2C85",
+      "sourceSection": "Drug Facts, active ingredient, directions; UpToDate linked trial abstract: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/64%2C84%2C85; Direct core safety review 2026-12-03: Cochrane, 2016 systematic review, results and evidence quality: https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
       "dose": null,
       "productKeys": [
         "family:simethicone-amin",
@@ -1281,14 +1285,16 @@
       "warnings": [
         "مصرف بیش از حد باعث کرامپ، اسهال و دهیدراتاسیون می‌شود.",
         "مرجع آموزشی بریتانیا پیکوسولفات را بخشی از برنامه درمان یبوست پس از ملین اسمزی توصیف می‌کند. شروع اثر حدود ۶ تا ۱۲ ساعت است؛ ضعف عضلانی، تپش قلب و نشانه‌های کم‌آبی نیازمند ارزیابی هستند. دوز قطره ایرانی از محلول 5 mg/5 mL استنباط نشود.",
-        "در یبوست همراه با علائم هشدار مانند اتساع شکم همراه استفراغ یا شروع علائم از بدو تولد، ارزیابی علت زمینه‌ای مقدم بر خوددرمانی با ملین است."
+        "در یبوست همراه با علائم هشدار مانند اتساع شکم همراه استفراغ یا شروع علائم از بدو تولد، ارزیابی علت زمینه‌ای مقدم بر خوددرمانی با ملین است.",
+        "یبوست در شیرخوار کمتر از شش هفته، تأخیر دفع مکونیوم، رشد ناکافی یا استفراغ پایدار نیازمند ارزیابی علت زمینه‌ای است.",
+        "در ضعف عضلانی، کرامپ یا تپش قلب پس از مصرف، ارزیابی فوری اختلال مایعات و الکترولیت‌ها لازم است؛ فرآورده ترکیبی پاکسازی روده با قطره ملین تک‌جزئی یکسان نیست."
       ],
       "interactions": [
         "نیازمند بررسی مستقل."
       ],
       "administration": "شروع اثر معمولاً ۶ تا ۱۲ ساعت؛ غلظت و ابزار مدرج بسته بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/",
-      "sourceSection": "Why important; timing; adverse effects; older educational leaflet, review date February 2017; NICE CG99: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations; NICE CG99 red flags: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "sourceSection": "Why important; timing; adverse effects; older educational leaflet, review date February 2017; NICE CG99: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations; NICE CG99 red flags: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations; Direct core safety review 2026-12-03: Medicines for Children, Pediatric leaflet, onset, overdose, side effects, osmotic laxative first: https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/; RCH Melbourne, Red flags and medication selection: https://www.rch.org.au/clinicalguide/guideline_index/Constipation/",
       "dose": null,
       "productKeys": [
         "family:picolaxin-behsa-15",
@@ -1310,14 +1316,16 @@
         "نفخ، درد شکم و تهوع ممکن است رخ دهد.",
         "عدم بهبود پس از دو تا سه روز نیازمند بازبینی است.",
         "اثر ملین فوری نیست؛ در صورت عدم بهبود پس از ۲ تا ۳ روز با پزشک مشورت شود. افزایش دوز خودکار در سامانه مجاز نیست.",
-        "در یبوست همراه با علائم هشدار مانند اتساع شکم همراه استفراغ یا شروع علائم از بدو تولد، ارزیابی علت زمینه‌ای مقدم بر خوددرمانی با ملین است."
+        "در یبوست همراه با علائم هشدار مانند اتساع شکم همراه استفراغ یا شروع علائم از بدو تولد، ارزیابی علت زمینه‌ای مقدم بر خوددرمانی با ملین است.",
+        "یبوست در شیرخوار کمتر از شش هفته، تأخیر دفع مکونیوم، رشد ناکافی یا استفراغ پایدار نیازمند ارزیابی علت زمینه‌ای است.",
+        "قطع زودهنگام ملین نگهدارنده می‌تواند به عود یبوست منجر شود؛ مدت درمان و کاهش تدریجی آن با نظر درمانگر تعیین شود."
       ],
       "interactions": [
         "مرجع آموزشی فهرست جامع تداخلات ندارد؛ بررسی مستقل لازم است."
       ],
       "administration": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/lactulose-for-constipation/",
-      "sourceSection": "How much; administration; onset; side effects; ESPGHAN/NASPGHAN 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/; NICE CG99 red flags: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "sourceSection": "How much; administration; onset; side effects; ESPGHAN/NASPGHAN 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/; NICE CG99 red flags: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations; Direct core safety review 2026-12-03: Medicines for Children, Pediatric leaflet, onset, reassessment after 2–3 days: https://www.medicinesforchildren.org.uk/medicines/lactulose-for-constipation/; RCH Melbourne, Red flags and medication selection: https://www.rch.org.au/clinicalguide/guideline_index/Constipation/",
       "dose": null,
       "productKeys": [
         "family:lactulose-exir",
@@ -1381,14 +1389,15 @@
       "scope": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی. برچسب سوسپانسیون خوراکی آمریکا درمان کاندیدیاز حفره دهان را ذکر می‌کند؛ برای قارچ سیستمیک مناسب نیست. این برچسب دستور بازسازی پودر ایرانی محسوب نمی‌شود.",
       "warnings": [
         "تهوع، تحریک مخاط و بثورات ممکن است رخ دهند.",
-        "دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود."
+        "دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود.",
+        "سوسپانسیون خوراکی نیستاتین برای عفونت قارچی سیستمیک مناسب نیست؛ در حساسیت یا تحریک قابل توجه، مصرف متوقف و ارزیابی شود."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
       "administration": "بازسازی و پایداری پس از بازسازی فقط طبق برچسب بسته؛ پس از آماده سازی طبق دستور تکان داده شود، تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/nystatin-for-candida-infections/",
-      "sourceSection": "Administration; side effects; liquid formulation only; US oral suspension indications: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
+      "sourceSection": "Administration; side effects; liquid formulation only; US oral suspension indications: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15; Direct core safety review 2026-12-03: Medicines for Children, Liquid suspension administration and completing prescribed course: https://www.medicinesforchildren.org.uk/medicines/nystatin-for-candida-infections/; DailyMed, Oral suspension, precautions: systemic mycoses and sensitization: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
       "dose": null,
       "productKeys": [
         "family:nystat-jaber",
@@ -1484,14 +1493,15 @@
         "در کودک خردسال خطر خفگی و محدودیت سنی بررسی شود.",
         "مصرف همزمان مترونیدازول به دلیل خطر واکنش شدید پوستی اجتناب شود.",
         "در انتروبیاز طبق CDC تکرار درمان پس از دو هفته برای کرم‌های تازه خارج‌شده از تخم ضروری است؛ در کودک زیر دو سال ارزیابی سود و زیان لازم است. رژیم سایر انگل‌ها متفاوت است.",
-        "در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند."
+        "در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند.",
+        "برچسب EMVERM آمریکا مصرف از دو سالگی را پوشش می‌دهد؛ در شیرخوار زیر یک سال تشنج گزارش شده است. در درمان طولانی یا دوز بالاتر از رژیم معمول خطر نوتروپنی و آگرانولوسیتوز نیازمند پایش CBC است."
       ],
       "interactions": [
         "مترونیدازول: اجتناب از مصرف همزمان؛ سایر تداخلات نیازمند بررسی."
       ],
       "administration": "توانایی جویدن و دستور برچسب بررسی شود.",
       "source": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
-      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only; CDC pinworm treatment and prevention: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; https://www.cdc.gov/pinworm/prevention/index.html",
+      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only; CDC pinworm treatment and prevention: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; https://www.cdc.gov/pinworm/prevention/index.html; Direct core safety review 2026-12-03: CDC, Feb 20 2024, treatment and recovery, age and pregnancy precautions: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; DailyMed, EMVERM label sections 1, 5.1–5.3, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
       "dose": null,
       "productKeys": [
         "family:mebendazole-mehr-100",
@@ -1514,14 +1524,17 @@
       "warnings": [
         "در دوره طولانی پایش CBC و کبد لازم است؛ بارداری در نوجوان بررسی شود.",
         "رژیم انتروبیاز با رژیم عفونت بافتی یکسان نیست؛ CDC برای انتروبیاز مصرف ناشتا و تکرار پس از دو هفته را ذکر می‌کند. در کودک زیر دو سال سود و زیان بررسی شود؛ رژیم برنامه‌های جمعیتی به درمان فردی تعمیم داده نشود.",
-        "در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند."
+        "در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند.",
+        "در درمان نوروسیستی‌سرکوز یا هیداتید، رژیم با غذا و پایش اختصاصی CBC و آنزیم‌های کبدی مطرح است؛ این رژیم برای انتروبیاز تعمیم داده نشود.",
+        "در نوروسیستی‌سرکوز، خطر واکنش التهابی مغزی و آسیب شبکیه نیازمند ارزیابی تخصصی است؛ درمان خودسرانه مجاز نیست."
       ],
       "interactions": [
-        "فهرست جامع تداخلات نیازمند بررسی مستقل است."
+        "فهرست جامع تداخلات نیازمند بررسی مستقل است.",
+        "دگزامتازون، پرازیکوانتل و سایمتیدین می‌توانند مواجهه با متابولیت فعال آلبندازول را تغییر دهند؛ در درمان عفونت بافتی تداخلات با تیم درمان بررسی شوند."
       ],
       "administration": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است.",
       "source": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
-      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only; CDC pinworm treatment and prevention: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; https://www.cdc.gov/pinworm/prevention/index.html",
+      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only; CDC pinworm treatment and prevention: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; https://www.cdc.gov/pinworm/prevention/index.html; Direct core safety review 2026-12-03: CDC, Feb 20 2024, treatment and recovery, age and pregnancy precautions: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; DailyMed, ALBENZA tablets and chewable tablets, sections 2, 4, 5, 7: https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=62a3f663-9e76-47f6-b089-54e4db01f697&type=display",
       "dose": null,
       "productKeys": [
         "family:albendazole-cipla-400",
