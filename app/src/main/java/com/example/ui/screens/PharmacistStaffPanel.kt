@@ -80,12 +80,10 @@ fun PharmacistStaffPanelContent(
   onShowFeedback: (String) -> Unit = {},
   pharmacyDisplayNameFa: String? = null,
   onOpenCareCards: () -> Unit = {},
-  clinicalSignOffs: List<com.example.domain.util.ClinicalSignOffRecord> = emptyList(),
-  onSaveClinicalSignOff: (com.example.domain.util.ClinicalSignOffRecord) -> Unit = {},
 ) {
   val context = LocalContext.current
-  var statusFilter by rememberSaveable { mutableStateOf<ConsultationStatus?>(null) }
-  var priorityFilter by rememberSaveable { mutableStateOf("ALL") }
+  var statusFilter by rememberSaveable(currentUser?.uid, staffAccess.pharmacyId) { mutableStateOf<ConsultationStatus?>(null) }
+  var priorityFilter by rememberSaveable(currentUser?.uid, staffAccess.pharmacyId) { mutableStateOf("ALL") }
   val isDark = LocalManoDarkTheme.current
   val connectAccent = if (isDark) DarkPlum else PlumCare
   val sageAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
@@ -284,9 +282,10 @@ fun PharmacistStaffPanelContent(
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           modifier = Modifier.testTag("staff_metrics_scope_notice"),
         )
-        val pendingCount = inboxCases.count { it.status == ConsultationStatus.PENDING }
-        val receivedCount = inboxCases.count { it.status == ConsultationStatus.RECEIVED }
-        val reviewedCount = inboxCases.count { it.status == ConsultationStatus.REVIEWED }
+        val scopedCases = inboxCases.filter { it.pharmacyId == staffAccess.pharmacyId }
+        val pendingCount = scopedCases.count { it.status == ConsultationStatus.PENDING }
+        val receivedCount = scopedCases.count { it.status == ConsultationStatus.RECEIVED }
+        val reviewedCount = scopedCases.count { it.status == ConsultationStatus.REVIEWED }
         FlowRow(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
           verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -386,19 +385,18 @@ fun PharmacistStaffPanelContent(
     }
 
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
-      ClinicalRuleReviewDeskNative(
-        clinicalSignOffs = clinicalSignOffs,
-        onSaveClinicalSignOff = onSaveClinicalSignOff,
-        onShowFeedback = onShowFeedback,
-      )
+      androidx.compose.runtime.key(currentUser.uid, staffAccess.pharmacyId) {
+        ClinicalRuleReviewDeskNative()
+      }
     }
-    if (staffAccess.isVerifiedPharmacist) {
+    if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
+      val visibleCases = inboxCases.filter { it.pharmacyId == staffAccess.pharmacyId }
       val isCaseUrgent: (StaffConsultationCase) -> Boolean = { c ->
         val txt = "${c.questionSummaryFa} ${c.symptomFlowId}"
         txt.contains("فوری") || txt.contains("اورژانس") || txt.contains("هشدار") || txt.contains("بدتر") || txt.contains("URGENT")
       }
       val prioritizedCases =
-        inboxCases
+        visibleCases
           .filter { item ->
             when (priorityFilter) {
               "URGENT" -> isCaseUrgent(item)
@@ -424,8 +422,8 @@ fun PharmacistStaffPanelContent(
         modifier = Modifier.fillMaxWidth().testTag("staff_priority_filter_row"),
       ) {
         listOf(
-          "ALL" to "همه اولویت‌ها (${inboxCases.size})",
-          "URGENT" to "فوری / اولویت بالا (${inboxCases.count(isCaseUrgent)})",
+          "ALL" to "همه اولویت‌ها (${visibleCases.size})",
+          "URGENT" to "فوری / اولویت بالا (${visibleCases.count(isCaseUrgent)})",
           "FOLLOWUP" to "پیگیری خانواده",
           "OPEN" to "باز / در انتظار پاسخ",
         ).forEach { (key, label) ->
@@ -449,9 +447,10 @@ fun PharmacistStaffPanelContent(
         }
       } else {
         prioritizedCases.forEach { item ->
-          StaffInboxCaseCard(
+          androidx.compose.runtime.key(currentUser.uid, item) {
+            StaffInboxCaseCard(
             item = item,
-            isBusy = inFlightCaseId == item.caseId,
+            isBusy = inFlightCaseId != null || isLoadingInbox,
             connectAccent = connectAccent,
             sageAccent = sageAccent,
             isDark = isDark,
@@ -461,6 +460,7 @@ fun PharmacistStaffPanelContent(
             },
             onOpenCareCards = onOpenCareCards,
           )
+          }
         }
       }
     }
@@ -479,9 +479,10 @@ private fun StaffInboxCaseCard(
   onSubmitReview: (internalNote: String?, parentReply: String, pharmacistAttestation: Boolean) -> Unit,
   onOpenCareCards: () -> Unit = {},
 ) {
-  var internalNoteInput by remember(item.caseId, item.status) { mutableStateOf("") }
-  var parentReplyInput by remember(item.caseId, item.status) { mutableStateOf("") }
-  var attested by remember(item.caseId, item.status) { mutableStateOf(false) }
+  var internalNoteInput by remember(item) { mutableStateOf("") }
+  var parentReplyInput by remember(item) { mutableStateOf("") }
+  // The worksheet is removed while busy; synchronously discard confirmation on either transition.
+  var attested by remember(item, isBusy) { mutableStateOf(false) }
 
   SectionCard(modifier = Modifier.testTag("staff_case_card_${item.caseId}")) {
     Row(
@@ -540,7 +541,8 @@ private fun StaffInboxCaseCard(
       ConsultationStatus.PENDING -> {
         ManoInput(
           value = internalNoteInput,
-          onValueChange = { internalNoteInput = it },
+          onValueChange = { internalNoteInput = it.take(1000); attested = false },
+          enabled = !isBusy,
           label = "یادداشت داخلی پذیرش (اختیاری — محرمانه برای کادر داروخانه)",
           singleLine = false,
           testTag = "staff_internal_note_${item.caseId}",
@@ -556,9 +558,11 @@ private fun StaffInboxCaseCard(
       }
 
       ConsultationStatus.RECEIVED -> {
+        if (!isBusy) androidx.compose.runtime.key(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { LabRangeWorksheetNative(onEdit = { attested = false }) }
         ManoInput(
           value = internalNoteInput,
-          onValueChange = { internalNoteInput = it },
+          onValueChange = { internalNoteInput = it.take(1000); attested = false },
+          enabled = !isBusy,
           label = "یادداشت داخلی کادر درمان (اختیاری — به والد نمایش داده نمی‌شود)",
           singleLine = false,
           testTag = "staff_internal_note_${item.caseId}",
@@ -583,16 +587,19 @@ private fun StaffInboxCaseCard(
               label = chipLabel,
               selected = parentReplyInput.contains(snippetFa),
               onClick = {
+                if (isBusy) return@SymptomChip
+                attested = false
                 parentReplyInput =
                   if (parentReplyInput.isBlank()) snippetFa
-                  else "${parentReplyInput.trim()} $snippetFa"
+                  else "${parentReplyInput.trim()} $snippetFa".take(2000)
               },
             )
           }
         }
         ManoInput(
           value = parentReplyInput,
-          onValueChange = { parentReplyInput = it },
+          onValueChange = { parentReplyInput = it.take(2000); attested = false },
+          enabled = !isBusy,
           label = "پاسخ علمی غیرتشخیصی برای والد (حداقل ۱۰ کاراکتر)",
           singleLine = false,
           testTag = "staff_parent_reply_${item.caseId}",
@@ -604,6 +611,7 @@ private fun StaffInboxCaseCard(
           Checkbox(
             checked = attested,
             onCheckedChange = { attested = it },
+            enabled = !isBusy,
             modifier = Modifier.testTag("staff_attest_checkbox_${item.caseId}"),
           )
           Text(
@@ -613,10 +621,15 @@ private fun StaffInboxCaseCard(
           )
         }
         val canSubmitReply =
-          attested && parentReplyInput.trim().length >= ConsultationPayloadMapper.MIN_PARENT_REPLY_LENGTH
+          !isBusy && attested && parentReplyInput.trim().length in ConsultationPayloadMapper.MIN_PARENT_REPLY_LENGTH..2000 && internalNoteInput.trim().length <= 1000
         ManoButton(
           text = "ثبت پاسخ نهایی و قفل کردن پرونده",
-          onClick = { onSubmitReview(internalNoteInput, parentReplyInput, attested) },
+          onClick = {
+            if (canSubmitReply) {
+              attested = false
+              onSubmitReview(internalNoteInput, parentReplyInput, true)
+            }
+          },
           enabled = canSubmitReply,
           loading = isBusy,
           fullWidth = true,

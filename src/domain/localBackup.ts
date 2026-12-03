@@ -312,6 +312,7 @@ const treatmentPlan = object<PediatricTreatmentPlan>({
   smartRemindersEnabled: bool,
   lastCheckoffDayKey: dayKey,
   medications: records(medication, 250),
+  clinicalReviewSignatureSha256: optional(nullable(text(64, 64))),
   // Archive entries may contain several edited revisions of the same legacy ID.
   legacyUnreviewedMedications: optional(list(medication, 500)),
 });
@@ -487,6 +488,7 @@ export function prepareLocalBackupForRestore(input: unknown, nowMs = Date.now())
   result.savedSyrupScans = result.savedSyrupScans.map((entry) => ({ ...entry, parentVerified: false }));
   result.vaccineReminders.enabled = false;
   result.treatmentPlan.smartRemindersEnabled = false;
+  result.treatmentPlan.clinicalReviewSignatureSha256 = null;
   return result;
 }
 

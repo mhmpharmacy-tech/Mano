@@ -279,23 +279,43 @@ object PharmacotherapyKb {
   }
 
   fun computeEntryFingerprint(entry: PharmacotherapyEntry): String {
-    val canonical =
-      listOf(
-        entry.id,
-        entry.genericName,
-        entry.genericNameFa,
-        entry.pediatricDosing,
-        entry.weightBasedDosing,
-        entry.maximumSingleDose,
-        entry.maximumDailyDose,
-        entry.minimumAge,
-        entry.contraindications,
-        entry.drugInteractions,
-        entry.counseling,
-        entry.evidenceSource.publisher,
-        entry.evidenceSource.url,
-        entry.evidenceRevision,
-      ).joinToString("|")
+    // Same UTF-8 byte-length framing and order as the web implementation.
+    val fields = listOf(
+      entry.id,
+      entry.genericName,
+      entry.genericNameFa,
+      entry.brandNameContextFa,
+      entry.pharmacologicClass,
+      entry.mechanismOfAction,
+      entry.indication,
+      entry.pediatricDosing,
+      entry.weightBasedDosing,
+      entry.maximumSingleDose,
+      entry.maximumDailyDose,
+      entry.frequency,
+      entry.duration,
+      entry.minimumAge,
+      entry.contraindications,
+      entry.precautions,
+      entry.renalAdjustment,
+      entry.hepaticAdjustment,
+      entry.drugInteractions,
+      entry.adverseEffects,
+      entry.monitoring,
+      entry.administration,
+      entry.storage,
+      entry.counseling,
+      entry.offLabelStatus,
+      entry.evidenceSource.publisher,
+      entry.evidenceSource.url,
+      entry.evidenceSource.section,
+      entry.evidenceSource.retrievedOn,
+      entry.evidenceRevision,
+      entry.clinicalReviewStatus,
+    )
+    val canonical = "mano-pharmacotherapy-v2:" + fields.joinToString("") { value ->
+      value.toByteArray(Charsets.UTF_8).size.toString() + ":" + value
+    }
     val digest = MessageDigest.getInstance("SHA-256").digest(canonical.toByteArray(Charsets.UTF_8))
     return digest.joinToString("") { "%02x".format(it) }
   }

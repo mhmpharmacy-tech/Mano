@@ -1,3 +1,5 @@
+import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
+import { UnifiedProductReviewDesk } from '../components/UnifiedProductReviewDesk.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
 import {
@@ -20,7 +22,7 @@ type Account = { role: 'family' | 'pharmacist'; label: string; context: string }
 type Child = { id: string; alias: string; ageMonths: number };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
-  id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
+  id: string; childId: string; alias: string; ageMonths: number; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
@@ -100,6 +102,72 @@ function Field({ name, max, placeholder }: { name: keyof typeof labels; max: num
   </label>;
 }
 
+function FollowupRecordForm({ children, cases, onSubmit }: {
+  children: Child[];
+  cases: Row[];
+  onSubmit: React.FormEventHandler<HTMLFormElement>;
+}) {
+  const [childId, setChildId] = useState(children.length === 1 ? children[0].id : '');
+  const [caseId, setCaseId] = useState('');
+  const selectedChild = children.find((child) => child.id === childId);
+  const shareableCases = selectedChild ? cases.filter((row) => row.childId === childId && !row.withdrawn) : [];
+  const selectedCase = shareableCases.find((row) => row.id === caseId);
+  const unavailableCase = Boolean(caseId && !selectedCase);
+
+  return <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(event) => {
+    if (!selectedChild || unavailableCase) {
+      event.preventDefault();
+      return;
+    }
+    onSubmit(event);
+  }}>
+    <h4 className="text-xs font-extrabold">ثبت پیگیری منزل</h4>
+    <label className="block text-sm">کودک
+      <select required name="childId" value={selectedChild?.id ?? ''} className={inputStyle} onChange={(event) => {
+        setChildId(event.target.value);
+        setCaseId('');
+      }}>
+        <option value="">انتخاب کودک</option>
+        {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+      </select>
+    </label>
+    {children.length > 1 && <p className="text-xs text-[var(--mano-muted)]">تغییر کودک، پیش‌نویس این فرم را پاک می‌کند.</p>}
+    <fieldset key={childId} disabled={!selectedChild} className="space-y-3">
+      <label className="block text-sm">اشتراک این پیگیری با داروخانهٔ پرونده (اختیاری)
+        <select name="caseId" value={caseId} className={inputStyle} onChange={(event) => setCaseId(event.target.value)}>
+          <option value="">خصوصی در حساب خانواده</option>
+          {unavailableCase && <option value={caseId} disabled>پروندهٔ انتخاب‌شده در دسترس نیست</option>}
+          {shareableCases.map((row) => <option key={row.id} value={row.id}>
+            {row.pharmacy} · {dateFormat.format(new Date(row.sharedAt))}
+          </option>)}
+        </select>
+      </label>
+      {selectedCase && <p className="break-words text-xs text-[var(--mano-muted)]">پرسش پروندهٔ انتخاب‌شده: {selectedCase.question}</p>}
+      {unavailableCase && <p role="status" className="text-xs text-[var(--mano-danger-ink)]">دسترسی به پروندهٔ انتخاب‌شده برقرار نیست. مقصد دیگری انتخاب کنید.</p>}
+      <label className="block text-sm">روند علائم
+        <select required name="symptomTrend" defaultValue="" className={inputStyle}>
+          <option value="">انتخاب کنید</option>
+          {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm">وضعیت مصرف دستور فعلی
+        <select required name="adherence" defaultValue="" className={inputStyle}>
+          <option value="">انتخاب کنید</option>
+          {Object.entries(adherenceLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm">اقدام بعدی والد
+        <select required name="actionLevel" defaultValue="" className={inputStyle}>
+          <option value="">انتخاب کنید</option>
+          {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
+      <button className={button} disabled={unavailableCase}>ثبت پیگیری منزل</button>
+    </fieldset>
+  </form>;
+}
+
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate } = useMano();
   const [user, setUser] = useState<Account | null>(null);
@@ -120,6 +188,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     current.current = '';
     setUser(null);
     setData(null);
+    setShowLabForm(false);
+    setShowFollowupForm(false);
   }
 
   async function api<T>(path: string, body?: object, context = current.current, signal?: AbortSignal): Promise<T> {
@@ -165,7 +235,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     const version = ++revision.current;
     const account = await api<Account>('session');
     if (!active.current || document.visibilityState === 'hidden' || version !== revision.current) return;
-    if (current.current !== account.context) setData(null);
+    if (current.current !== account.context) {
+      setData(null);
+      setShowLabForm(false);
+      setShowFollowupForm(false);
+    }
     current.current = account.context;
     setUser(account);
     await refresh();
@@ -306,9 +380,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
         </div>
+        {surface === 'desk' && !family && data && <UnifiedProductReviewDesk />}
         {surface === 'desk' && !family && data && <PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
         {surface === 'profile' && family && data && <>
+          <LabRangeWorksheet key={user.context} />
+          <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت فقط لقب آزمایشی و سن هنگام ثبت را وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
           <form className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <Field name="alias" max={80} /><Field name="ageMonths" max={3} />
@@ -326,6 +403,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
             <Field name="question" max={600} />
+            <p className="text-xs leading-6">فقط پرسش و اطلاعات آزمایشی وارد کنید؛ لغو دسترسی در آینده سوابق ثبت‌شده را حذف نمی‌کند.</p>
             <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
             <button className={button}>ارسال درخواست مراقبت</button>
           </form>
@@ -389,32 +467,32 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
               <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
             </form>}
-            {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={'no-print ' + button} onClick={() => {
-              if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟')) void run(async () => {
+            {c.withdrawn ? <><p>دسترسی داروخانه لغو شده است.</p><p className="text-xs">سوابق ثبت‌شده حذف نشده‌اند.</p></> : family && <button className={'no-print ' + button} onClick={() => {
+              if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟ این اقدام سوابق ثبت‌شده را حذف نمی‌کند و به معنی قطع درمان نیست.')) void run(async () => {
                 await api('cases/' + c.id + '/withdraw', { confirmed: true });
                 await refresh();
               });
             }}>لغو دسترسی داروخانه</button>}
           </article>)}
         </>}
-        {data && (
-          <section className={'rx-paper ' + section} data-testid="private-care-labs-followups" aria-label="خلاصه آزمایش‌ها و پیگیری منزل">
+        {data && (family ? surface === 'cards' : surface === 'desk') && (
+          <section className={'rx-paper ' + section} data-testid="private-care-labs-followups" aria-label={family ? 'خلاصه آزمایش‌ها و پیگیری منزل' : 'پیگیری‌های به‌اشتراک‌گذاشته‌شده'}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-display-fa flex items-center gap-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
                     <FlaskConical className="h-4 w-4 text-[var(--mano-primary)]" />
-                    <span>خلاصه آزمایش‌ها و پیگیری ساختارمند منزل</span>
+                    <span>{family ? 'خلاصه آزمایش‌ها و پیگیری منزل' : 'پیگیری‌های به‌اشتراک‌گذاشته‌شده'}</span>
                   </h3>
-                  <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] tabular-nums">
+                  {family && <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] tabular-nums">
                     {labs.length.toLocaleString('fa-IR')} آزمایش
-                  </span>
+                  </span>}
                   <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-plum)] tabular-nums">
                     {followups.length.toLocaleString('fa-IR')} پیگیری
                   </span>
                 </div>
                 <p className="text-xs text-[var(--mano-muted)]">
-                  سازمان‌دهی خلاصه‌های آزمایش و روند مراقبت خانگی؛ جایگزین تفسیر پزشک، آزمایشگاه یا اورژانس ۱۱۵ نیست.
+                  {family ? 'خلاصهٔ آزمایش در حساب شما می‌ماند. پیگیری را می‌توانید با داروخانهٔ پرونده به اشتراک بگذارید.' : 'پیگیری‌هایی که خانواده به پروندهٔ فعال این داروخانه پیوند داده است.'}
                 </p>
               </div>
               <div className="no-print flex flex-wrap gap-2">
@@ -432,7 +510,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 )}
                 <button type="button" className={button} data-testid="private-print-summary-btn" onClick={() => window.print()}>
                   <Printer className="h-4 w-4" />
-                  <span>چاپ خلاصه مراقبت و آزمایش</span>
+                  <span>{family ? 'چاپ خلاصه مراقبت و آزمایش' : 'چاپ خلاصه پیگیری'}</span>
                 </button>
               </div>
             </div>
@@ -440,6 +518,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {family && data.children.length > 0 && showLabForm && (
               <form className={'no-print ' + section} data-testid="private-lab-form" onSubmit={(e) => send(e, 'labs')}>
                 <h4 className="text-xs font-extrabold">ثبت خلاصه جدید آزمایش کودک</h4>
+                <p className="text-xs text-[var(--mano-muted)]">خلاصه در حساب خانواده می‌ماند. فقط دادهٔ آزمایشی وارد کنید.</p>
                 <label className="block text-sm">کودک
                   <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
                     <option value="">انتخاب کودک</option>
@@ -454,7 +533,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <Field name="panelLabel" max={120} placeholder="مثلاً آزمایش خون و التهاب" />
                 <Field name="measuredDate" max={40} placeholder="مثلاً ۱۴۰۴/۰۱/۱۵" />
                 <label className="block text-sm">سطح پیگیری گزارش‌شده توسط پزشک/آزمایشگاه
-                  <select required name="urgency" defaultValue="routine" className={inputStyle}>
+                  <select required name="urgency" defaultValue="" className={inputStyle}>
+                    <option value="">انتخاب کنید</option>
                     {Object.entries(labUrgencyLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                 </label>
@@ -463,43 +543,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </form>
             )}
 
-            {family && data.children.length > 0 && showFollowupForm && (
-              <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(e) => send(e, 'followups')}>
-                <h4 className="text-xs font-extrabold">ثبت پیگیری ساختارمند وضعیت در منزل</h4>
-                <label className="block text-sm">کودک
-                  <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
-                    <option value="">انتخاب کودک</option>
-                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">ارتباط با پرونده داروخانه (اختیاری)
-                  <select name="caseId" defaultValue="" className={inputStyle}>
-                    <option value="">بدون اتصال به پرونده خاص</option>
-                    {data.cases.map((cs) => <option key={cs.id} value={cs.id}>{cs.alias} · {cs.pharmacy}</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">روند علائم
-                  <select required name="symptomTrend" defaultValue="improving" className={inputStyle}>
-                    {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">وضعیت مصرف دستور فعلی
-                  <select required name="adherence" defaultValue="as_directed" className={inputStyle}>
-                    {Object.entries(adherenceLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">اقدام بعدی والد
-                  <select required name="actionLevel" defaultValue="continue_home_monitoring" className={inputStyle}>
-                    {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
-                </label>
-                <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
-                <button className={button}>ثبت پیگیری منزل</button>
-              </form>
-            )}
+            {family && data.children.length > 0 && showFollowupForm &&
+              <FollowupRecordForm children={data.children} cases={data.cases} onSubmit={(e) => send(e, 'followups')} />}
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
+            <div className={family ? "grid gap-3 md:grid-cols-2" : "grid gap-3"}>
+              {family && <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
                   <FlaskConical className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
                   <span>سوابق آزمایش ({labs.length.toLocaleString('fa-IR')})</span>
@@ -528,7 +576,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                   </article>
                 ))}
-              </div>
+              </div>}
 
               <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold">

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "blocked": [
+    {
+      "sha256": "b26bdf5a2a0fbfb31d69f22748d520e68859ae047f58e8d6ffb0693e03a4825a",
+      "category": "probiotics",
+      "id": "biogaia-drops",
+      "reason": "A person's hand is visible; the image is not an isolated product photo.",
+      "status": "replace_photo",
+      "replacementReference": "https://www.biogaia.com/products/protectis-baby-drops",
+      "replacementNote": "The official front reference shows Protectis Baby 5 mL as pictured by the Iranian retailer. The old hand-held photo remains excluded."
+    },
+    {
+      "sha256": "e0470bdc785abbf8747ac299b1043188cb0917ae0c158f67fc79da7189e25b14",
+      "category": "infant_formula",
+      "id": "aptamil-pepti-1",
+      "reason": "The archived can is too small to inspect and reads SYNEO, which is not visible on the front of the Iranian Pepti 1 Allergy Care reference.",
+      "status": "replace_photo",
+      "replacementReference": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/",
+      "replacementNote": "Use the Iranian Pepti 1 Allergy Care image for label review. The archived photo reads SYNEO and must stay excluded."
+    },
+    {
+      "sha256": "903ddd2f9df64013b3415b6e4052caefa5ec6b2caa49fef1c079908c92858df8",
+      "category": "infant_formula",
+      "id": "bebelac-3",
+      "reason": "An unrelated pharmacy logo is visible above the package; only the product should be shown.",
+      "status": "replace_photo",
+      "replacementReference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-3-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1-%D8%B3%D8%A7%D9%84%DA%AF%DB%8C-%D8%A8/",
+      "replacementNote": "A clean front reference was visually checked against the Iranian listing. The prior hash remains excluded."
+    },
+    {
+      "sha256": "e77fa09cafdbe60a90d9ae4f0d6351cc2abad15a3a044569fa9d2ddb479dc4c0",
+      "category": "infant_formula",
+      "id": "supramil-2",
+      "reason": "An unrelated blue graphic is visible outside the product packaging.",
+      "status": "replace_photo",
+      "replacementReference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7-%D8%A7%D8%B2-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87-%DB%B4/",
+      "replacementNote": "A clean front reference was visually checked against the Iranian listing. The prior hash remains excluded."
+    },
+    {
+      "sha256": "fb421fe6aebaf534bd130656a7a8c5d3fb8970939934664fafb3747fcc626879",
+      "category": "multivitamin",
+      "id": "meyer-mim-drops",
+      "reason": "The archived image has a retailer watermark across the front of the package. The corrected record now identifies the product as MIM Drops with iron.",
+      "status": "replace_photo",
+      "replacementReference": "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+      "replacementNote": "The front label matches MIM Drops 30 mL. Use this link for review while obtaining a clean photo of the current Iranian pack."
+    }
+  ]
+}

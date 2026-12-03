@@ -499,7 +499,7 @@ fun ManoCareHomeScreen(
                   color = colors.ink,
                 )
                 Text(
-                  text = "مرزهای اورژانسی و تصمیم ایمن در خانه",
+                  text = "راهنمای تصمیم ایمن در خانه",
                   style = MaterialTheme.typography.labelMedium,
                   color = colors.muted,
                 )
@@ -519,9 +519,9 @@ fun ManoCareHomeScreen(
               )
             }
             ManoButton(
-              text = "حالت بحران آفلاین و تماس فوری ۱۱۵",
+              text = "راهنمای علائم خطر و تماس ۱۱۵",
               onClick = { showEmergencyDialog = true },
-              variant = ManoButtonVariant.Destructive,
+              variant = ManoButtonVariant.Outlined,
               fullWidth = true,
               leadingIcon = Icons.Rounded.HealthAndSafety,
               testTag = "emergency_crisis_btn",

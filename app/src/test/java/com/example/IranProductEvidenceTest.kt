@@ -1,6 +1,13 @@
 package com.example
 import com.example.domain.util.IranProductEvidence
 import com.example.domain.util.buildProductCounselingWorksheet
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
@@ -10,10 +17,22 @@ class IranProductEvidenceTest{
   val file=listOf(File("../src/data/clinical-rules/iran-product-evidence.json"),File("src/data/clinical-rules/iran-product-evidence.json")).first{it.isFile}
   val raw=file.readText()
   val d=requireNotNull(IranProductEvidence.read(raw))
+  assertEquals("special_formula",d.products.single{it.id=="aptamil-pepti-1"}.reviewGroup)
+  assertEquals("supplement",d.products.single{it.id=="vitabiotics-osteocare"}.reviewGroup)
+  assertNull(IranProductEvidence.read(raw.replace("\"special_formula\"","\"supplement\"")))
+  assertNull(IranProductEvidence.read(raw.replace("\"reviewGroup\"","\"unexpectedGroup\"")))
   assertEquals(97,d.products.size)
-  assertEquals(93,d.products.count{it.status=="pending"})
-  assertEquals(4,IranProductEvidence.filter(d,"","RESEARCHED").size)
+  assertEquals(0,d.products.count{it.status=="pending"})
+  assertEquals(6,d.products.count{it.status=="conflict"})
+  assertEquals(72,d.products.count{it.status=="retail_reference"})
+  assertEquals(19,d.products.count{it.status=="manufacturer_reference"})
+  assertEquals(97,IranProductEvidence.filter(d,"","RESEARCHED").size)
+  assertEquals(0,IranProductEvidence.filter(d,"","pending").size)
+  assertEquals(6,IranProductEvidence.filter(d,"","conflict").size)
   assertEquals(1,IranProductEvidence.filter(d,"irox-nappy-cream-20","conflict").size)
+  assertEquals("conflict",d.products.single{it.id=="eurhovital-ferrokids"}.status)
+  assertEquals("manufacturer_reference",d.products.single{it.id=="vitalogic-osteo-wellchild"}.status)
+  assertNotNull(d.products.single{it.id=="vitalogic-osteo-wellchild"}.reportedIdentityEvidence)
   assertNull(IranProductEvidence.read(raw.replace("review_only","published")))
   assertNull(IranProductEvidence.read(raw.replace("not_cleared","cleared")))
   assertNull(IranProductEvidence.read(raw.replace("unknown","available")))
@@ -28,5 +47,29 @@ class IranProductEvidenceTest{
   }
   assertNull(buildProductCounselingWorksheet(raw,"missing"))
   assertNull(buildProductCounselingWorksheet(raw.replace("review_only","published"),d.products.first().id))
+ }
+
+ @Test fun legacyEvidenceReaderAcceptsReportedIdentityButRejectsTampering(){
+  val raw=listOf(File("../src/data/clinical-rules/iran-product-evidence.json"),File("src/data/clinical-rules/iran-product-evidence.json")).first{it.isFile}.readText()
+  val d=requireNotNull(IranProductEvidence.read(raw))
+  assertNotNull(d.products.single{it.id=="bsk-liposofer"}.reportedIdentityEvidence)
+  val root = Json.parseToJsonElement(raw).jsonObject
+  fun altered(change: (JsonObject) -> JsonObject): String {
+   val rows = root.getValue("products").jsonArray.map { value ->
+    if (value.jsonObject["id"] == JsonPrimitive("bsk-liposofer")) change(value.jsonObject) else value
+   }
+   return JsonObject(root + ("products" to JsonArray(rows))).toString()
+  }
+  fun alteredEvidence(change: (JsonObject) -> JsonObject) = altered { row ->
+   JsonObject(row + ("reportedIdentityEvidence" to change(row.getValue("reportedIdentityEvidence").jsonObject)))
+  }
+  assertNull(IranProductEvidence.read(alteredEvidence { JsonObject(it + ("source" to JsonPrimitive("https://example.org/other"))) }))
+  assertNull(IranProductEvidence.read(alteredEvidence { JsonObject(it + ("status" to JsonPrimitive("APPROVED"))) }))
+  assertNull(IranProductEvidence.read(alteredEvidence {
+   val identity = JsonObject(it.getValue("identity").jsonObject + ("dose" to JsonPrimitive(1)))
+   JsonObject(it + ("identity" to identity))
+  }))
+  assertNull(IranProductEvidence.read(altered { JsonObject(it + ("reportedIdentityEvidence" to JsonNull)) }))
+  assertNull(IranProductEvidence.read(altered { JsonObject(it + ("status" to JsonPrimitive("retail_reference"))) }))
  }
 }

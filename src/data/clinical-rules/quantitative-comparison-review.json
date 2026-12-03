@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "mode": "exact_reported_quantity_comparison_review_only",
+  "generatedFromCommit": "fe9036b3894f8f21ed32caeae889a419a9a539a7",
+  "policy": "Only exact original nutrient names in the conservative allowlist, scalar quantities in the same recorded units and liquid-volume basis, matching evidence scope and catalog category. Unknown chemical forms and local labels are not established. No conversion, arithmetic, efficacy ranking, equivalence, substitution, or dose recommendation. Foreign-market, historical, ambiguous, marker and CFU observations excluded. Distinct sources remain distinct.",
+  "allowedComponents": [
+    "a",
+    "b1",
+    "b2",
+    "b3",
+    "b5",
+    "b6",
+    "b12",
+    "c",
+    "d",
+    "d3",
+    "e",
+    "k",
+    "A",
+    "B1",
+    "B2",
+    "B5",
+    "B6",
+    "B12",
+    "C",
+    "D3",
+    "E",
+    "vitaminA",
+    "vitaminB12",
+    "vitaminB6",
+    "vitaminC",
+    "vitaminD",
+    "vitaminD3",
+    "vitaminE",
+    "vitaminK1",
+    "vitaminK2_7",
+    "vitamin A",
+    "vitamin B12",
+    "vitamin D",
+    "vitamin D3",
+    "biotin",
+    "folic acid",
+    "folicAcid",
+    "niacin",
+    "nicotinamide",
+    "thiamin",
+    "pyridoxine",
+    "elemental iron",
+    "elemental zinc",
+    "epa",
+    "dha"
+  ],
+  "pairs": [
+    {
+      "leftId": "panel:1",
+      "rightId": "panel:8",
+      "leftKey": "base:eurhovital-kinder-multivitamin",
+      "rightKey": "base:sandrous-multivitamin-zinc",
+      "matches": [
+        {
+          "leftEntry": 0,
+          "rightEntry": 5
+        },
+        {
+          "leftEntry": 5,
+          "rightEntry": 3
+        },
+        {
+          "leftEntry": 6,
+          "rightEntry": 4
+        },
+        {
+          "leftEntry": 7,
+          "rightEntry": 7
+        },
+        {
+          "leftEntry": 9,
+          "rightEntry": 6
+        }
+      ]
+    },
+    {
+      "leftId": "panel:9",
+      "rightId": "panel:11",
+      "leftKey": "base:vivakids-zinc-plus",
+      "rightKey": "base:abyan-liqo-zinc",
+      "matches": [
+        {
+          "leftEntry": 2,
+          "rightEntry": 4
+        },
+        {
+          "leftEntry": 3,
+          "rightEntry": 5
+        },
+        {
+          "leftEntry": 4,
+          "rightEntry": 6
+        },
+        {
+          "leftEntry": 5,
+          "rightEntry": 7
+        },
+        {
+          "leftEntry": 6,
+          "rightEntry": 8
+        },
+        {
+          "leftEntry": 7,
+          "rightEntry": 9
+        },
+        {
+          "leftEntry": 8,
+          "rightEntry": 10
+        },
+        {
+          "leftEntry": 9,
+          "rightEntry": 11
+        },
+        {
+          "leftEntry": 10,
+          "rightEntry": 12
+        }
+      ]
+    },
+    {
+      "leftId": "panel:9",
+      "rightId": "panel:12",
+      "leftKey": "base:vivakids-zinc-plus",
+      "rightKey": "base:abyan-liqo-zinc",
+      "matches": [
+        {
+          "leftEntry": 2,
+          "rightEntry": 4
+        },
+        {
+          "leftEntry": 3,
+          "rightEntry": 5
+        },
+        {
+          "leftEntry": 4,
+          "rightEntry": 6
+        },
+        {
+          "leftEntry": 5,
+          "rightEntry": 7
+        },
+        {
+          "leftEntry": 6,
+          "rightEntry": 8
+        },
+        {
+          "leftEntry": 7,
+          "rightEntry": 9
+        },
+        {
+          "leftEntry": 8,
+          "rightEntry": 10
+        },
+        {
+          "leftEntry": 9,
+          "rightEntry": 11
+        },
+        {
+          "leftEntry": 10,
+          "rightEntry": 12
+        }
+      ]
+    },
+    {
+      "leftId": "panel:13",
+      "rightId": "panel:16",
+      "leftKey": "base:eurhovital-omega3-zinc-kids",
+      "rightKey": "base:eternivit-omega3",
+      "matches": [
+        {
+          "leftEntry": 1,
+          "rightEntry": 1
+        },
+        {
+          "leftEntry": 2,
+          "rightEntry": 2
+        }
+      ]
+    },
+    {
+      "leftId": "panel:13",
+      "rightId": "panel:17",
+      "leftKey": "base:eurhovital-omega3-zinc-kids",
+      "rightKey": "base:eternivit-omega3",
+      "matches": [
+        {
+          "leftEntry": 1,
+          "rightEntry": 1
+        },
+        {
+          "leftEntry": 2,
+          "rightEntry": 2
+        }
+      ]
+    },
+    {
+      "leftId": "panel:14",
+      "rightId": "panel:16",
+      "leftKey": "base:eurhovital-omega3-zinc-kids",
+      "rightKey": "base:eternivit-omega3",
+      "matches": [
+        {
+          "leftEntry": 1,
+          "rightEntry": 1
+        },
+        {
+          "leftEntry": 2,
+          "rightEntry": 2
+        }
+      ]
+    },
+    {
+      "leftId": "panel:14",
+      "rightId": "panel:17",
+      "leftKey": "base:eurhovital-omega3-zinc-kids",
+      "rightKey": "base:eternivit-omega3",
+      "matches": [
+        {
+          "leftEntry": 1,
+          "rightEntry": 1
+        },
+        {
+          "leftEntry": 2,
+          "rightEntry": 2
+        }
+      ]
+    },
+    {
+      "leftId": "panel:18",
+      "rightId": "panel:32",
+      "leftKey": "base:vitabiotics-osteocare",
+      "rightKey": "base:vitalogic-osteo-wellchild",
+      "matches": [
+        {
+          "leftEntry": 3,
+          "rightEntry": 3
+        },
+        {
+          "leftEntry": 4,
+          "rightEntry": 4
+        }
+      ]
+    },
+    {
+      "leftId": "panel:19",
+      "rightId": "panel:32",
+      "leftKey": "base:vitabiotics-osteocare",
+      "rightKey": "base:vitalogic-osteo-wellchild",
+      "matches": [
+        {
+          "leftEntry": 3,
+          "rightEntry": 3
+        },
+        {
+          "leftEntry": 4,
+          "rightEntry": 4
+        }
+      ]
+    },
+    {
+      "leftId": "panel:28",
+      "rightId": "panel:29",
+      "leftKey": "base:multi-sanostol",
+      "rightKey": "base:sanostol-plus-iron",
+      "matches": [
+        {
+          "leftEntry": 9,
+          "rightEntry": 11
+        }
+      ]
+    },
+    {
+      "leftId": "panel:28",
+      "rightId": "panel:30",
+      "leftKey": "base:multi-sanostol",
+      "rightKey": "base:sanostol-plus-zinc",
+      "matches": [
+        {
+          "leftEntry": 9,
+          "rightEntry": 9
+        }
+      ]
+    },
+    {
+      "leftId": "panel:29",
+      "rightId": "panel:30",
+      "leftKey": "base:sanostol-plus-iron",
+      "rightKey": "base:sanostol-plus-zinc",
+      "matches": [
+        {
+          "leftEntry": 11,
+          "rightEntry": 9
+        }
+      ]
+    },
+    {
+      "leftId": "observation:8",
+      "rightId": "observation:10",
+      "leftKey": "base:eurhovital-ad-drops",
+      "rightKey": "base:pediabest-ad-drops",
+      "matches": [
+        {
+          "leftEntry": 0,
+          "rightEntry": 0
+        },
+        {
+          "leftEntry": 1,
+          "rightEntry": 1
+        }
+      ]
+    },
+    {
+      "leftId": "observation:9",
+      "rightId": "observation:10",
+      "leftKey": "base:eurhovital-ad-drops",
+      "rightKey": "base:pediabest-ad-drops",
+      "matches": [
+        {
+          "leftEntry": 0,
+          "rightEntry": 0
+        }
+      ]
+    }
+  ]
+}

@@ -164,15 +164,15 @@ export const LabsScreen: React.FC = () => {
 
   const urgencySeverity =
     reviewResult.urgency === 'URGENT_PHYSICIAN_OR_115'
-      ? 'urgent'
+      ? 'danger'
       : reviewResult.urgency === 'PHYSICIAN_REVIEW_RECOMMENDED' || reviewResult.urgency === 'NEEDS_REFERENCE_RANGE'
         ? 'caution'
-        : 'safe';
+        : 'success';
 
   return (
     <div className="space-y-6" data-testid="labs-screen">
       <ManoPageHeader
-        accentTone="lagoon"
+        accentTone="emerald"
         eyebrowFa="MANO Labs · بررسی ساختاریافته آزمایش کودک"
         titleFa="سازمان‌دهی و مرور ساختاریافته آزمایش‌های کودک"
         descriptionFa="ثبت دقیق مقادیر و بازه مرجع چاپ‌شده آزمایشگاه برای آماده‌سازی خلاصه شفاف جهت بررسی پزشک اطفال و داروساز — بدون تشخیص خودکار"

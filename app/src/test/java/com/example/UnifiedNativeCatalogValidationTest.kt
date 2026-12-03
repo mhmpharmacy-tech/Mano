@@ -1,0 +1,46 @@
+package com.example
+
+import com.example.ui.screens.validatedNativeProductRows
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import android.app.Application
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
+class UnifiedNativeCatalogValidationTest {
+ private fun read(name:String):JSONObject {
+  val file=listOf(File("../src/data/clinical-rules/$name.json"),File("src/data/clinical-rules/$name.json")).first{it.isFile}
+  return JSONObject(file.readText())
+ }
+ @Test fun rejectsCatalogTamperingAndMissingSources(){
+  val base=read("iran-product-evidence")
+  val family=read("family-care-intake")
+  val data=read("unified-product-review")
+  val expected=base.getJSONArray("products").length()+family.getJSONArray("products").length()
+  assertEquals(expected,validatedNativeProductRows(data,base,family).size)
+  assertTrue(validatedNativeProductRows(data,null,family).isEmpty())
+  assertTrue(validatedNativeProductRows(data,base,null).isEmpty())
+  val corruptions:List<(JSONObject)->Unit> = listOf(
+   {it.getJSONObject("sourceRevisions").put("family","wrong")},
+   {val rows=it.getJSONArray("items");val formula=(0 until rows.length()).map{n->rows.getJSONObject(n)}.first{p->p.optString("origin")=="base"&&p.optString("group")=="formula"};formula.put("group","supplement")},
+   {it.getJSONArray("items").getJSONObject(0).put("clinicalApproved",true)},
+   {it.getJSONArray("items").getJSONObject(0).put("labelVerified","false")},
+   {it.getJSONArray("items").getJSONObject(0).put("name",JSONObject.NULL)},
+   {val rows=it.getJSONArray("items");rows.put(1,rows.getJSONObject(0))},
+   {it.getJSONArray("items").getJSONObject(0).put("irc","fabricated")},
+   {it.getJSONArray("items").getJSONObject(0).getJSONArray("sources").put("https://example.invalid")},
+   {it.getJSONArray("items").getJSONObject(0).put("photoReference","unrelated")},
+   {val rows=it.getJSONArray("items"); val drug=(0 until rows.length()).map(rows::getJSONObject).first{p->p.optString("group")=="medicine"}
+    drug.getJSONObject("reportedIdentity").put("strength","wrong unit")}
+  )
+  for(corrupt in corruptions){
+   val bad=JSONObject(data.toString());corrupt(bad)
+   assertTrue(validatedNativeProductRows(bad,base,family).isEmpty())
+  }
+ }
+}

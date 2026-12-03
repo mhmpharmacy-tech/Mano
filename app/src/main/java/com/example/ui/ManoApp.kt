@@ -475,7 +475,6 @@ fun ManoApp(
   val savedLabReviews by viewModel.savedLabReviews.collectAsStateWithLifecycle(initialValue = emptyList())
   val savedCareFollowUps by viewModel.savedCareFollowUps.collectAsStateWithLifecycle(initialValue = emptyList())
   val scheduledCareReminders by viewModel.scheduledCareReminders.collectAsStateWithLifecycle(initialValue = emptyList())
-  val clinicalSignOffs by viewModel.clinicalSignOffs.collectAsStateWithLifecycle(initialValue = emptyList())
   val effectiveConsultations =
     if (currentUser != null) {
       val legacyList = (cloudConsultationsState as? CloudDataState.Success)?.data ?: emptyList()
@@ -2036,8 +2035,8 @@ fun ManoApp(
                   },
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
-                  clinicalSignOffs = clinicalSignOffs,
-                  onSaveClinicalSignOff = viewModel::saveClinicalSignOff,
+
+
                 )
               }
 

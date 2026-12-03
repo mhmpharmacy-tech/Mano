@@ -625,4 +625,3 @@ object ClinicalReportPdfHelper {
       VisitDraftPdfHelper.shareCachedPdf(context, cached, titleFa)
     }
 }
-

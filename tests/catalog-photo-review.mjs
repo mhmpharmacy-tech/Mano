@@ -6,6 +6,8 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 const origin = 'http://127.0.0.1:4173';
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' });
+const fixtureOrigin = 'http://127.0.0.1:4174';
+const fixtureServer = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '4174', '--strictPort'], { stdio: 'inherit', env: { ...process.env, VITE_MANO_CATALOG_REVIEW: 'true' } });
 try {
   let ready = false;
   for (let i = 0; i < 80; i++) {
@@ -14,10 +16,23 @@ try {
     await sleep(250);
   }
   assert.ok(ready, 'Review preview must start');
+  let fixtureReady = false;
+  for (let i = 0; i < 80; i++) {
+    if (fixtureServer.exitCode !== null) throw new Error('Fixture server exited');
+    try { if ((await fetch(fixtureOrigin + '/tests/fixtures/photo-review.html')).ok) { fixtureReady = true; break; } } catch { /* starting */ }
+    await sleep(250);
+  }
+  assert.ok(fixtureReady, 'Synthetic fixture server must start');
   for (const [name, engine] of [['chromium', chromium], ['firefox', firefox]]) {
     const browser = await engine.launch({ headless: true });
     try {
       const page = await browser.newPage({ acceptDownloads: true, viewport: { width: 375, height: 812 }, locale: 'fa-IR', reducedMotion: 'reduce' });
+      const duplicateKeys = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' && message.text().includes('two children with the same key')) {
+          duplicateKeys.push(message.text());
+        }
+      });
       await page.addInitScript(() => {
         if (!sessionStorage.getItem('__mano_photo_review_seeded')) {
           const staleKey = 'probiotics/zisttakhmir-kidilact-zinc/' + '0'.repeat(64);
@@ -43,16 +58,16 @@ try {
       await row.waitFor();
       assert.equal(await items.count(), 1);
       assert.match(await catalog.getByTestId('photo-review-status-' + id).textContent(), /هنوز بررسی نشده/, 'A decision for a different image checksum must not carry over');
-      assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۰ از ۹۷|0 از 97/);
+      assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۰ از ۱|0 از 1/);
       await catalog.getByTestId('intake-category-iron').click();
       assert.equal(await search.inputValue(), id, 'Changing categories preserves query');
       assert.equal(await items.count(), 0);
       await catalog.getByTestId('intake-category-all').click();
       await row.waitFor();
-      assert.equal(await row.getByText('در حال بازبینی', { exact: true }).count(), 1);
+      assert.equal(await row.getByText('تصویر پیشنهادی · تأیید نشده', { exact: true }).count(), 1);
       const thumbnail = row.getByTestId('intake-photo-' + id);
       await thumbnail.click();
-      const dialog = page.locator('#mano-packshot-' + id);
+      const dialog = page.getByRole('dialog', { name: /تصویر پیشنهادی برای بازبینی/ });
       await dialog.waitFor();
       assert.equal(await dialog.getAttribute('role'), 'dialog');
       const image = dialog.locator('img');
@@ -75,7 +90,7 @@ try {
       assert.equal(await matchButton.isEnabled(), true);
       await matchButton.click();
       assert.match(await catalog.getByTestId('photo-review-status-' + id).textContent(), /تطبیق ظاهری ثبت شده/);
-      assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۱ از ۹۷|1 از 97/);
+      assert.match(await catalog.getByTestId('photo-review-reviewed-count').textContent(), /۱ از ۱|1 از 1/);
       const registry = JSON.parse(await readFile('src/data/catalog-review/photo-candidates.json', 'utf8'));
       const currentCandidate = registry.candidates.find(item => item.id === id);
       assert.ok(currentCandidate, 'The searched product must have a staged image candidate');
@@ -98,7 +113,7 @@ try {
       const report = JSON.parse(await readFile(await download.path(), 'utf8'));
       const candidateRegistry = JSON.parse(await readFile('src/data/catalog-review/photo-candidates.json', 'utf8'));
       const approvalManifest = JSON.parse(await readFile('src/data/catalog-review/photo-approvals.json', 'utf8'));
-      assert.equal(candidateRegistry.candidates.length, 97);
+      assert.equal(candidateRegistry.candidates.length, 1, 'Only the synthetic CI fixture is staged');
       assert.deepEqual(approvalManifest.approved, [], 'A visual-review draft must not alter production photo approvals');
       assert.equal(report.status, 'visual_review_draft_only');
       assert.equal(report.approvedForProduction, false);
@@ -113,7 +128,71 @@ try {
       await reloadedCatalog.getByTestId('intake-reset').click();
       assert.equal(await search.inputValue(), '');
       assert.equal(await items.count(), 20);
+      await page.goto(fixtureOrigin + '/tests/fixtures/photo-review.html');
+      const familyRegistry = JSON.parse(await readFile('src/data/catalog-review/family-photo-candidates.json','utf8'));
+      const byRepresentative = new Map();
+      for (const [id, rep] of Object.entries(familyRegistry.representatives ?? {})) {
+        if (!byRepresentative.has(rep.id)) byRepresentative.set(rep.id, []);
+        byRepresentative.get(rep.id).push(id);
+      }
+      const shared = [...byRepresentative.entries()].find(([, ids]) => ids.length > 1);
+      if (familyRegistry.candidates.length > 0) {
+        assert.ok(shared, 'At least one actual shared medicine photo is needed to validate representative rendering');
+        const unified = page.getByTestId('unified-product-review');
+        await unified.locator('summary').click();
+        const search = unified.getByPlaceholder('نام، ترکیب، غلظت، شرکت');
+        const [representative, ids] = shared;
+        const other = ids.find(id => id !== representative);
+        const data = JSON.parse(await readFile('src/data/clinical-rules/unified-product-review.json','utf8'));
+        const paths = [];
+        for (const id of [representative, other]) {
+          const product = data.items.find(p => p.key === 'family:'+id);
+          assert.ok(product);
+          await search.fill(id);
+          await unified.getByRole('button', {name:product.name, exact:true}).click();
+          const detail = unified.getByTestId('unified-detail-family:'+id);
+          const thumbnail = detail.getByTestId('intake-photo-'+id);
+          await thumbnail.waitFor();
+          assert.equal(await detail.getByText('عکس نماینده · تأیید نشده',{exact:true}).count(),1);
+          const path = await thumbnail.locator('img').evaluate(async el => {
+            await el.decode();
+            return el.src;
+          });
+          assert.equal(new URL(path).origin,fixtureOrigin);
+          paths.push(path);
+          await thumbnail.click();
+          const modal = page.getByRole('dialog',{name:/تصویر نماینده برای بازبینی/});
+          await modal.waitFor();
+          assert.match(await modal.textContent(),/برند و حجم بسته ممکن است/);
+          await page.keyboard.press('Escape');
+          await modal.waitFor({state:'hidden'});
+        }
+        assert.equal(paths[0],paths[1],'Identical drug group must use the same local image URL');
+        console.log(name + ': representative medicine photo alias and explicit brand warning passed');
+      }
+      // A schematic never becomes a photo or contains a guessed brand/pack.
+      const unifiedFallback = page.getByTestId('unified-product-review');
+      if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
+      const unifiedData = JSON.parse(await readFile('src/data/clinical-rules/unified-product-review.json','utf8'));
+      const fallbackProduct = unifiedData.items.find(p => p.origin === 'family' && p.sourceCategory === 'medicine' &&
+        !p.photoReference && !familyRegistry.representatives?.[p.id] &&
+        !familyRegistry.candidates.some(c => c.category === 'medicine' && c.id === p.id) &&
+        [p.reportedIdentity?.active,p.reportedIdentity?.form,p.reportedIdentity?.strength].every(v => typeof v === 'string' && v.trim()));
+      assert.ok(fallbackProduct, 'Missing-photo fixture required');
+      await unifiedFallback.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(fallbackProduct.id);
+      await unifiedFallback.getByRole('button',{name:fallbackProduct.name,exact:true}).click();
+      const schematic = unifiedFallback.getByTestId('medicine-identity-'+fallbackProduct.id);
+      await schematic.waitFor();
+      assert.match(await schematic.textContent(), /عکس واقعی نیست/);
+      assert.match(await schematic.textContent(), /تصویر بازسازی‌شده/);
+      assert.equal(await schematic.getByTestId('generated-form-atlas').count(),1);
+      for (const value of [fallbackProduct.reportedIdentity.active,fallbackProduct.reportedIdentity.form,fallbackProduct.reportedIdentity.strength]) {
+        assert.ok((await schematic.textContent()).includes(value));
+      }
+      assert.equal(await schematic.locator('img').count(),0);
+      assert.equal(await unifiedFallback.getByTestId('intake-photo-'+fallbackProduct.id).count(),0);
+      assert.deepEqual(duplicateKeys, [], 'Product evidence views must have unique sibling keys');
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
   }
-} finally { server.kill(); }
+} finally { server.kill(); fixtureServer.kill(); }

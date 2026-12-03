@@ -117,10 +117,10 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
 
   const severity =
     evaluation.actionLevel === 'URGENT_ESCALATION'
-      ? 'urgent'
+      ? 'danger'
       : evaluation.actionLevel === 'PHARMACIST_REVIEW'
         ? 'caution'
-        : 'safe';
+        : 'success';
 
   return (
     <section

@@ -125,110 +125,57 @@ export async function updateCase(client, actor, caseId, action, body) {
     WHERE id=$1 AND case_id=$2 AND author_id=$3 AND author_role=$4 AND body=$5`, values);
 }
 
-const LAB_PANELS = new Set(['cbc', 'urinalysis', 'inflammation', 'iron_vitd', 'neonatal_bilirubin_tsh']);
-const LAB_URGENCIES = new Set(['URGENT_PHYSICIAN_OR_115', 'PHYSICIAN_REVIEW_RECOMMENDED', 'NEEDS_REFERENCE_RANGE', 'DISCUSS_WITH_CLINICIAN']);
-const SYMPTOM_TRENDS = new Set(['IMPROVING', 'UNCHANGED', 'WORSENING']);
-const ADHERENCE_STATES = new Set(['TAKEN_AS_DIRECTED', 'REFUSAL_OR_MISSED', 'STOPPED_EARLY']);
-const FOLLOWUP_LEVELS = new Set(['URGENT_ESCALATION', 'PHARMACIST_REVIEW', 'CONTINUE_HOME_MONITORING']);
+const LAB_PANELS = new Set(['cbc', 'crp', 'urine', 'electrolytes', 'bilirubin', 'thyroid', 'other']);
+const LAB_URGENCIES = new Set(['routine', 'physician_review', 'urgent_115']);
+const SYMPTOM_TRENDS = new Set(['improving', 'unchanged', 'worsening']);
+const ADHERENCE_STATES = new Set(['as_directed', 'missed_or_partial', 'refused_or_vomited', 'not_started']);
+const FOLLOWUP_LEVELS = new Set(['continue_home_monitoring', 'pharmacist_review', 'physician_today', 'emergency_115']);
 
-function optionalTextField(value, max) {
-  requireValue(typeof value === 'string' && value.length <= max && !value.includes('\0'));
-  return value.trim();
-}
-
-function stringArrayField(value, maxItems, maxItemLen) {
-  requireValue(Array.isArray(value) && value.length <= maxItems);
-  return value.map((item) => textField(item, maxItemLen));
-}
-
-export async function addLabReview(client, actor, body) {
+export async function addLabRecord(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
-  fields(body, ['id', 'childId', 'panelId', 'urgency', 'headlineFa', 'labDateFa', 'summaryTextFa', 'redFlags']);
+  fields(body, ['id', 'childId', 'panelId', 'panelLabel', 'summaryText', 'urgency', 'measuredDate']);
   requireValue(LAB_PANELS.has(body.panelId) && LAB_URGENCIES.has(body.urgency));
-  const values = [
-    idField(body.id),
-    idField(body.childId),
-    actor.id,
-    body.panelId,
-    body.urgency,
-    textField(body.headlineFa, 300),
-    optionalTextField(body.labDateFa, 64),
-    textField(body.summaryTextFa, 4000),
-    JSON.stringify(stringArrayField(body.redFlags, 10, 200)),
-  ];
-  const inserted = await client.query(
-    `INSERT INTO mano_care.child_lab_reviews
-      (id, child_id, family_id, panel_id, urgency, headline_fa, lab_date_fa, summary_text_fa, red_flags)
-     SELECT $1, c.id, c.family_id, $4, $5, $6, $7, $8, $9::jsonb
-     FROM mano_care.children c
-     WHERE c.id = $2 AND c.family_id = $3
-     ON CONFLICT (id) DO NOTHING`,
-    values,
-  );
-  await matchesRetry(
-    client,
-    inserted,
-    `SELECT 1 FROM mano_care.child_lab_reviews
-     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND panel_id=$4 AND urgency=$5
-       AND headline_fa=$6 AND lab_date_fa=$7 AND summary_text_fa=$8 AND red_flags=$9::jsonb`,
-    values,
-  );
+  const values = [idField(body.id), idField(body.childId), actor.id, body.panelId,
+    textField(body.panelLabel, 120), textField(body.summaryText, 1200), body.urgency, textField(body.measuredDate, 40)];
+  const inserted = await client.query(`INSERT INTO mano_care.lab_records
+    (id, child_id, family_id, panel_id, panel_label, summary_text, urgency, measured_date)
+    SELECT $1, c.id, c.family_id, $4, $5, $6, $7, $8 FROM mano_care.children c
+    WHERE c.id=$2 AND c.family_id=$3 ON CONFLICT(id) DO NOTHING`, values);
+  await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.lab_records
+    WHERE id=$1 AND child_id=$2 AND family_id=$3 AND panel_id=$4 AND panel_label=$5
+      AND summary_text=$6 AND urgency=$7 AND measured_date=$8`, values);
 }
 
-export async function addCareFollowUp(client, actor, body) {
+export async function addFollowupRecord(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
-  fields(body, ['id', 'childId', 'caseId', 'careCardTitleFa', 'symptomTrend', 'adherence', 'actionLevel', 'adverseFlags', 'parentNoteFa', 'handoffSummaryFa']);
-  requireValue(
-    SYMPTOM_TRENDS.has(body.symptomTrend) &&
-      ADHERENCE_STATES.has(body.adherence) &&
-      FOLLOWUP_LEVELS.has(body.actionLevel),
-  );
+  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText']);
+  requireValue(SYMPTOM_TRENDS.has(body.symptomTrend) && ADHERENCE_STATES.has(body.adherence) && FOLLOWUP_LEVELS.has(body.actionLevel));
+  const childId = idField(body.childId);
   const caseId = body.caseId === null ? null : idField(body.caseId);
+  const values = [idField(body.id), childId, actor.id, caseId, body.symptomTrend, body.adherence,
+    body.actionLevel, textField(body.noteText, 1000)];
   if (caseId) {
-    const owned = await client.query(
-      'SELECT 1 FROM mano_care.cases WHERE id=$1 AND child_id=$2 AND family_id=$3 AND withdrawn_at IS NULL',
-      [caseId, idField(body.childId), actor.id],
-    );
-    requireValue(owned.rowCount === 1, 404, 'NOT_FOUND');
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))', [caseId]);
   }
-  const values = [
-    idField(body.id),
-    idField(body.childId),
-    actor.id,
-    caseId,
-    textField(body.careCardTitleFa, 300),
-    body.symptomTrend,
-    body.adherence,
-    body.actionLevel,
-    JSON.stringify(stringArrayField(body.adverseFlags, 10, 200)),
-    optionalTextField(body.parentNoteFa, 1200),
-    textField(body.handoffSummaryFa, 4000),
-  ];
-  const inserted = await client.query(
-    `INSERT INTO mano_care.care_follow_ups
-      (id, child_id, family_id, case_id, care_card_title_fa, symptom_trend, adherence, action_level, adverse_flags, parent_note_fa, handoff_summary_fa)
-     SELECT $1, c.id, c.family_id, $4, $5, $6, $7, $8, $9::jsonb, $10, $11
-     FROM mano_care.children c
-     WHERE c.id = $2 AND c.family_id = $3
-     ON CONFLICT (id) DO NOTHING`,
-    values,
-  );
-  await matchesRetry(
-    client,
-    inserted,
-    `SELECT 1 FROM mano_care.care_follow_ups
-     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND case_id IS NOT DISTINCT FROM $4
-       AND care_card_title_fa=$5 AND symptom_trend=$6 AND adherence=$7 AND action_level=$8
-       AND adverse_flags=$9::jsonb AND parent_note_fa=$10 AND handoff_summary_fa=$11`,
-    values,
-  );
+  const inserted = await client.query(`INSERT INTO mano_care.followup_records
+    (id, child_id, family_id, case_id, symptom_trend, adherence, action_level, note_text)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8 FROM mano_care.children c
+    WHERE c.id=$2 AND c.family_id=$3 AND ($4::uuid IS NULL OR EXISTS (
+      SELECT 1 FROM mano_care.cases linked WHERE linked.id=$4 AND linked.child_id=c.id
+        AND linked.family_id=c.family_id AND linked.withdrawn_at IS NULL
+    )) ON CONFLICT(id) DO NOTHING`, values);
+  await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.followup_records
+    WHERE id=$1 AND child_id=$2 AND family_id=$3 AND case_id IS NOT DISTINCT FROM $4
+      AND symptom_trend=$5 AND adherence=$6 AND action_level=$7 AND note_text=$8`, values);
 }
 
 export async function workspace(client, actor) {
+  // Explicit application-level tenant scope in addition to PostgreSQL RLS.
+  requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
   const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
-  const { rows: cases } = await client.query(`SELECT c.id, p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
+  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
@@ -244,23 +191,22 @@ export async function workspace(client, actor) {
     LEFT JOIN mano_care.recall_receipts rr ON rr.case_id=c.id
     LEFT JOIN mano_care.case_replacements incoming ON incoming.next_case_id=c.id
     LEFT JOIN mano_care.case_replacements outgoing ON outgoing.previous_case_id=c.id
-    ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`);
-  const { rows: [tables] } = await client.query(
-    `SELECT to_regclass('mano_care.child_lab_reviews') IS NOT NULL AS labs,
-            to_regclass('mano_care.care_follow_ups') IS NOT NULL AS followups`,
-  );
-  const labReviews = tables?.labs
-    ? (await client.query(`SELECT id, child_id AS "childId", panel_id AS "panelId", urgency,
-        headline_fa AS "headlineFa", lab_date_fa AS "labDateFa", summary_text_fa AS "summaryTextFa",
-        red_flags AS "redFlags", recorded_at AS "recordedAt"
-        FROM mano_care.child_lab_reviews ORDER BY recorded_at DESC, id DESC LIMIT 40`)).rows
-    : [];
-  const followUps = tables?.followups
-    ? (await client.query(`SELECT id, child_id AS "childId", case_id AS "caseId",
-        care_card_title_fa AS "careCardTitleFa", symptom_trend AS "symptomTrend", adherence,
-        action_level AS "actionLevel", adverse_flags AS "adverseFlags", parent_note_fa AS "parentNoteFa",
-        handoff_summary_fa AS "handoffSummaryFa", recorded_at AS "recordedAt"
-        FROM mano_care.care_follow_ups ORDER BY recorded_at DESC, id DESC LIMIT 40`)).rows
-    : [];
-  return { children, pharmacies, cases, labReviews, followUps };
+    WHERE ($1::text='family' AND c.family_id=$2::uuid)
+       OR ($1::text='pharmacist' AND c.pharmacy_id=$3::uuid AND c.withdrawn_at IS NULL)
+    ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`,
+    [actor.role,actor.id,actor.pharmacy_id??null]);
+  const labs = actor.role === 'family' ? (await client.query(`SELECT r.id, r.child_id AS "childId", c.alias,
+    r.panel_id AS "panelId", r.panel_label AS "panelLabel", r.summary_text AS "summaryText", r.urgency,
+    r.measured_date AS "measuredDate", r.created_at AS "createdAt"
+    FROM mano_care.lab_records r JOIN mano_care.children c ON (c.id,c.family_id)=(r.child_id,r.family_id)
+    WHERE r.family_id=$1 ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.id])).rows : [];
+  const followups = (await client.query(`SELECT r.id, r.child_id AS "childId", c.alias, r.case_id AS "caseId",
+    r.symptom_trend AS "symptomTrend", r.adherence, r.action_level AS "actionLevel", r.note_text AS "noteText",
+    r.created_at AS "createdAt"
+    FROM mano_care.followup_records r JOIN mano_care.children c ON (c.id,c.family_id)=(r.child_id,r.family_id)
+    LEFT JOIN mano_care.cases linked ON linked.id=r.case_id AND (linked.child_id,linked.family_id)=(r.child_id,r.family_id)
+    WHERE ($1::text='family' AND r.family_id=$2::uuid)
+       OR ($1::text='pharmacist' AND linked.pharmacy_id=$3::uuid AND linked.withdrawn_at IS NULL)
+    ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.role,actor.id,actor.pharmacy_id??null])).rows;
+  return { children, pharmacies, cases, labs, followups };
 }

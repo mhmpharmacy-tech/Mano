@@ -354,11 +354,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   setEmergencyOpen(true);
                 }}
                 data-testid="drawer-emergency-btn"
-                className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-[16px] bg-[var(--mano-danger-solid)] px-4 py-2.5 text-xs font-extrabold text-[var(--mano-on-danger)] shadow-xs transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
+                className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-[16px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 py-2.5 text-xs font-bold text-[var(--mano-danger-ink)] transition-colors hover:bg-[var(--mano-danger-soft-hover)]"
               >
                 <span className="flex items-center gap-2">
                   <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span>راهنمای فوری بحران آفلاین و تماس ۱۱۵</span>
+                  <span>راهنمای علائم خطر و تماس ۱۱۵</span>
                 </span>
               </button>
 

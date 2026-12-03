@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "mode": "lab_parameter_index_review_only",
+  "sourceCommit": "1196176d2f2c38641c31f1778b2a7ababef9c77d",
+  "sourcePath": "src/domain/pediatricLabReview.ts",
+  "sourceBlob": "8ad5fe23bdb267ba64dc455b4130c2211b449655",
+  "policy": "Names and unit examples only from main's lab panel definitions. No reference intervals or numeric clinical thresholds, no unit conversion, diagnosis, triage inference or patient data persistence. Urine and neonatal panels are identification-only in this preset index; numeric results require separate clinician assessment. Printed-range arithmetic uses existing strict comparator and explicit user confirmation.",
+  "panels": [
+    {
+      "id": "cbc",
+      "titleFa": "شمارش کامل خون (CBC)",
+      "parameters": [
+        {
+          "id": "hb",
+          "labelFa": "هموگلوبین (Hb)",
+          "codeEn": "Hb",
+          "reportedUnitExamples": [
+            "g/dL"
+          ]
+        },
+        {
+          "id": "wbc",
+          "labelFa": "گلبول سفید (WBC)",
+          "codeEn": "WBC",
+          "reportedUnitExamples": [
+            "10^3/µL",
+            "/µL"
+          ]
+        },
+        {
+          "id": "plt",
+          "labelFa": "پلاکت (PLT)",
+          "codeEn": "PLT",
+          "reportedUnitExamples": [
+            "10^3/µL",
+            "/µL"
+          ]
+        },
+        {
+          "id": "mcv",
+          "labelFa": "حجم متوسط گلبول (MCV)",
+          "codeEn": "MCV",
+          "reportedUnitExamples": [
+            "fL"
+          ]
+        }
+      ],
+      "arithmeticAllowed": true
+    },
+    {
+      "id": "urinalysis",
+      "titleFa": "آزمایش و کشت ادرار (U/A & U/C)",
+      "parameters": [
+        {
+          "id": "ua_wbc",
+          "labelFa": "گلبول سفید ادرار (WBC/HPF)",
+          "codeEn": "U/A WBC",
+          "reportedUnitExamples": [
+            "/HPF"
+          ]
+        },
+        {
+          "id": "ua_rbc",
+          "labelFa": "گلبول قرمز ادرار (RBC/HPF)",
+          "codeEn": "U/A RBC",
+          "reportedUnitExamples": [
+            "/HPF"
+          ]
+        },
+        {
+          "id": "uc_cfu",
+          "labelFa": "شمارش کلونی کشت ادرار (CFU/mL)",
+          "codeEn": "U/C CFU",
+          "reportedUnitExamples": [
+            "CFU/mL"
+          ]
+        }
+      ],
+      "arithmeticAllowed": false
+    },
+    {
+      "id": "inflammation",
+      "titleFa": "شاخص‌های التهاب (CRP / ESR)",
+      "parameters": [
+        {
+          "id": "crp",
+          "labelFa": "CRP (پروتئین واکنشی C)",
+          "codeEn": "CRP",
+          "reportedUnitExamples": [
+            "mg/L",
+            "mg/dL"
+          ]
+        },
+        {
+          "id": "esr",
+          "labelFa": "ESR (ساعت اول)",
+          "codeEn": "ESR",
+          "reportedUnitExamples": [
+            "mm/hr"
+          ]
+        }
+      ],
+      "arithmeticAllowed": true
+    },
+    {
+      "id": "iron_vitd",
+      "titleFa": "آهن، فریتین و ویتامین D",
+      "parameters": [
+        {
+          "id": "vit_d",
+          "labelFa": "ویتامین D (25-OH)",
+          "codeEn": "25-OH Vit D",
+          "reportedUnitExamples": [
+            "ng/mL",
+            "nmol/L"
+          ]
+        },
+        {
+          "id": "ferritin",
+          "labelFa": "فریتین (Ferritin)",
+          "codeEn": "Ferritin",
+          "reportedUnitExamples": [
+            "ng/mL",
+            "µg/L"
+          ]
+        },
+        {
+          "id": "serum_iron",
+          "labelFa": "آهن سرم (Serum Iron)",
+          "codeEn": "Serum Iron",
+          "reportedUnitExamples": [
+            "µg/dL"
+          ]
+        }
+      ],
+      "arithmeticAllowed": true
+    },
+    {
+      "id": "neonatal_bilirubin_tsh",
+      "titleFa": "بیلی‌روبین و غربالگری تیروئید نوزاد",
+      "parameters": [
+        {
+          "id": "total_bili",
+          "labelFa": "بیلی‌روبین تام (Total Bilirubin)",
+          "codeEn": "Total Bili",
+          "reportedUnitExamples": [
+            "mg/dL",
+            "µmol/L"
+          ]
+        },
+        {
+          "id": "direct_bili",
+          "labelFa": "بیلی‌روبین مستقیم (Direct Bilirubin)",
+          "codeEn": "Direct Bili",
+          "reportedUnitExamples": [
+            "mg/dL",
+            "µmol/L"
+          ]
+        },
+        {
+          "id": "neonatal_tsh",
+          "labelFa": "هورمون TSH نوزاد / کودک",
+          "codeEn": "TSH",
+          "reportedUnitExamples": [
+            "mIU/L",
+            "µIU/mL"
+          ]
+        }
+      ],
+      "arithmeticAllowed": false
+    }
+  ]
+}

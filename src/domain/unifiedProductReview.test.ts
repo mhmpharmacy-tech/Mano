@@ -1,0 +1,392 @@
+import {ingredientReviewFor} from './ingredientClinicalReview.ts';
+import {productEvidenceLinks} from './unifiedProductReview.ts';
+import intakeCatalog from '../data/catalog-review/pediatric-products.json';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
+test('unified review preserves 520 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,520);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,423);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
+test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo']),null);assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:volotil-kharazmi']),null);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
+
+test('different antibiotics cannot be selected as a pair; strength variants retain their own label evidence', () => {
+ assert.equal(compare(['family:amorax-dana-125','family:afaxim-afachemi']),null);
+ const variants = compare(['family:amorax-dana-125','family:amorax-dana']);
+ assert.deepEqual(variants?.map(p=>p.reportedIdentity?.strength),['125 mg/5 mL','250 mg/5 mL']);
+ const contract=search('amoxicillin-tehranchemie-125','medicine','all','all')[0].reportedIdentity;
+ assert.equal(contract?.manufacturer,'آفا شیمی');
+ assert.equal(contract?.authorizationHolder,'داروسازی تهران شیمی');
+});
+
+test('structured identity search supports reported manufacturer, strengths and Persian digits without implying approval',()=>{
+ const record=d.items.find(p=>p.key==='family:amoxicillin-tehranchemie-125');
+ assert.ok(record);
+ const found=search('آفا شیمی ۱۲۵','medicine','all','all');
+ assert.ok(found.some(p=>p.key===record.key));
+ assert.ok(found.every(p=>!p.clinicalApproved&&!p.labelVerified&&p.irc===null));
+ assert.ok(search('125 آفا شیمی','medicine','all','all').some(p=>p.key===record.key));
+ assert.equal(search('آفا شیمی ۱۲۵','medicine','conflict','all').length,0);
+ assert.deepEqual(search('unmatched-test-token','all','all','all'),[]);
+ for(const p of search('','all','all','linked')) assert.notEqual(p.photoReference,null);
+ for(const p of search('','all','all','missing')) assert.equal(p.photoReference,null);
+});
+
+test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
+ const counts={"missing_source":0,"missing_photo":434,"missing_pack":42,"missing_manufacturer":458,"medicine_identity":0,"duplicate":14};
+ for(const [gap,count] of Object.entries(counts)){
+  const rows=search('','all','all','all',gap);
+  assert.equal(rows.length,count,gap);
+  assert.ok(rows.every(p=>!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+ }
+ assert.equal(search('','all','all','linked','missing_photo').length,0);
+ assert.equal(search('','all','all','all','unknown-gap').length,0);
+ assert.ok(search('','all','all','all','duplicate').every(p=>p.duplicateCandidates.length>0));
+});
+
+test('Kinder vitamin K source conflict stays explicit and unapproved',()=>{
+ const p=search('','all','conflict','all').find(p=>p.key==='base:eurhovital-kinder-multivitamin');
+ assert.ok(p);assert.ok(p.sources.length>=2);assert.equal(p.labelVerified,false);assert.equal(p.clinicalApproved,false);assert.match(p.note??'',/K/);
+});
+
+test('formula stage and specialty identities stay separate and source-only',()=>{
+ const rows=d.items.filter(p=>p.origin==='base'&&p.sourceCategory==='infant_formula');
+ assert.equal(rows.length,22);assert.ok(rows.every(p=>p.sources.length>0&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified));
+ assert.equal(rows.filter(p=>p.pack==='400 g').length,20);
+ assert.equal(rows.find(p=>p.key==='base:aptamil-pepti-2')?.pack,null);
+ assert.equal(rows.find(p=>p.key==='base:biomil-soy')?.pack,null);
+ assert.match(rows.find(p=>p.key==='base:nan-ha-1')?.note??'',/8978765730360055/);
+});
+
+test('AD package ambiguity and zinc strength variants remain explicit',()=>{
+ const p=d.items.find(p=>p.key==='base:alhavi-adokid');assert.ok(p);assert.equal(p.pack,null);assert.ok(p.sources.length>=2);
+ const a=d.items.find(p=>p.key==='base:razak-zinc-sulfate-5'),b=d.items.find(p=>p.key==='base:razak-zinc-sulfate-10');assert.ok(a&&b);assert.notEqual(a.key,b.key);assert.ok(a.ingredients.some(s=>s.includes('5 mg/5 mL')));assert.ok(!b.ingredients.some(s=>s.includes('mg/')));assert.equal(a.clinicalApproved,false);assert.equal(b.clinicalApproved,false);
+});
+
+test('Osteo Wellchild manufacturer-reported resolution remains unapproved and non-executable',()=>{
+ const p=search('','all','manufacturer_reference','all').find(p=>p.key==='base:vitalogic-osteo-wellchild');assert.ok(p);
+ assert.equal(p.reportedIdentity?.active,'کلسیم + منیزیم + زینک + ویتامین D3');
+ assert.equal(p.reportedIdentity?.strength,null);
+ assert.ok(p.sources.includes('https://vitalogicpharma.ir/wellchild/osteo-wellchild/'));
+ assert.match(p.note??'',/۵ در برابر ۶/);
+ assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);
+ assert.ok(!search('','all','conflict','all').some(p=>p.key==='base:vitalogic-osteo-wellchild'));
+});
+
+test('BioGaia package reference distinguishes the vitamin D variant and cosmetic conflicts remain explicit',()=>{
+ const p=search('biogaia-drops','supplement','manufacturer_reference','linked')[0];
+ assert.ok(p);assert.equal(p.pack,'5 mL');
+ assert.deepEqual(p.ingredients,['Limosilactobacillus reuteri DSM 17938']);
+ assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.labelVerified,false);
+ assert.match(p.photoReference??'',/^https:\/\/www\.biogaia\.com\//);
+ assert.match(p.note??'',/ویتامین D بسته جداگانه/);assert.equal(p.photoApproved,false);
+ for(const id of ['irox-sweet-sleep-shampoo','irox-baby-body-lotion','firooz-baby-moisturizing-cream']){
+ const p=d.items.find(p=>p.key==='base:'+id);assert.ok(p);assert.equal(p.sourceStatus,'conflict');assert.equal(p.pack,null);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);
+ }
+});
+
+test('Iranian supplement references preserve product variants without approving images',()=>{
+ const mim=search('meyer-mim-drops','supplement','retail_reference','linked')[0];
+ assert.ok(mim);
+ assert.match(mim.name,/حاوی آهن/);
+ assert.equal(mim.pack,'30 mL');
+ assert.ok(d.items.some(p=>p.key==='base:meyer-mim-syrup'&&p.name.includes('اورنج')));
+ const sideral=search('pharmanutra-sideral-gocce','supplement','retail_reference','linked')[0];
+ assert.ok(sideral);
+ assert.match(sideral.pack??'',/۱٫۹ گرم/);
+ assert.match(sideral.note??'',/Gocce INT/);
+ assert.ok([mim,sideral].every(p=>!p.photoApproved&&!p.labelVerified));
+});
+
+test('bone mineral products and arginine have distinct catalog groups',()=>{
+ const groups=Object.fromEntries(d.items.filter(p=>p.sourceCategory==='calcium_growth').map(p=>[p.id,p.group]));
+ assert.deepEqual(groups,{
+  'vitabiotics-osteocare':'supplement',
+  'eurhovital-osteo-juice':'supplement',
+  'kharazmi-calcicare':'supplement',
+  'vitalogic-osteo-wellchild':'supplement',
+  'osteo-quinone-syrup':'supplement',
+  'healthaid-argitall':'appetite_growth',
+  'kinder-l-arginine-plus':'appetite_growth',
+ });
+});
+
+test('unresolved iron strengths and sleep products stay unapproved',()=>{
+ const f=d.items.find(p=>p.key==='base:intrapharm-fefol-kids');assert.ok(f);assert.match(f.note??'',/۷ و ۱۴/);assert.ok(f.ingredients.every(v=>!v.includes('mg')));
+ for(const row of d.items.filter(p=>p.origin==='base'&&p.sourceCategory==='sleep')){assert.equal(row.clinicalApproved,false);assert.equal(row.labelVerified,false);assert.equal(row.irc,null);}
+});
+
+test('five new 30 mL supplement drops remain separate and photo-linked only',()=>{
+ const ids=['vivakids-ferosis-drops-30','kimazi-lipiferr-drops-30','hihealth-felip-fort-30','hihealth-felip-30','shayegan-quatrekids-zinc-30'];
+ for(const id of ids){const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.pack,'30 میلی‌لیتر');assert.equal(p.reportedIdentity?.strength,null);assert.ok(p.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.irc,null);}
+});
+
+test('eight new drops keep source-only strength and image status separate',()=>{
+ const ids=['simorgh-ferrosomal-30','vitabiotics-wellbaby-iron-30','pediabest-multivitamin-drops-30','vitane-vitaglobin-drops-30','bsk-adzofer-30','apovital-multivitamin-tropfen-30','eadeh-sunactin-forte-30','vitane-kids-plus-drops-30'];
+ const rows=ids.map(id=>d.items.find(p=>p.key==='family:'+id));
+ assert.ok(rows.every(p=>p&&p.reportedIdentity?.pack==='30 میلی‌لیتر'&&!p.photoApproved&&!p.clinicalApproved&&p.irc===null));
+ assert.equal(rows.filter(p=>p?.photoReference).length,6);
+ assert.equal(rows.filter(p=>p?.reportedIdentity?.strength).length,2);
+});
+
+test('vitamin D strengths preserve their units and Forte strength uses drops without inferring mL',()=>{
+ const normal=d.items.find(p=>p.key==='family:bsk-kid3-15');
+ const forte=d.items.find(p=>p.key==='family:bsk-kid3-fort-15');
+ assert.ok(normal&&forte);assert.equal(normal.reportedIdentity?.strength,'400 IU/mL');assert.equal(forte.reportedIdentity?.strength,'400 IU/drop');assert.notEqual(normal.key,forte.key);
+ assert.ok(!normal.clinicalApproved&&!forte.clinicalApproved&&!forte.labelVerified);assert.equal(forte.irc,null);
+ assert.equal(d.items.find(p=>p.key==='family:pediabest-d3-30')?.reportedIdentity?.strength,'1000 IU/mL');
+});
+
+test('oral antihistamine candidates distinguish molecule, pack and brand; never approve substitution',()=>{
+ const ids=['fexofenadine-shayegan-120','fexofenadine-kharazmi-120','fexofenadine-amin-120','kidofast-alhavi-120','allerband-darudarman-120','allegrax-omid-100','dezokid-alhavi-120','desloratadine-asa-60','loratadine-tehranchemie-60','loratadine-nixada-60'];
+ const rows=ids.map(id=>d.items.find(p=>p.key==='family:'+id));assert.ok(rows.every(p=>p&&p.drugGroup==='antihistamine'&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified));
+ assert.equal(compare(['family:dezokid-alhavi-120','family:loratadine-tehranchemie-60']),null);
+ assert.deepEqual(compare(['family:kidofast-alhavi-120','family:allegrax-omid-100'])?.map(p=>p.reportedIdentity?.pack),['120 میلی‌لیتر','100 میلی‌لیتر']);
+});
+
+test('five visually inspected source packshots remain unapproved and Forte volume strength stays disputed',()=>{
+ for(const id of ['bsk-kid3-15','bsk-kid3-fort-15','pediabest-d3-30','vitabiotics-ultra-d3-30','alhavi-zitokid-15']){
+ const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p?.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);
+ }
+ const forte=d.items.find(p=>p.key==='family:bsk-kid3-fort-15');assert.ok(forte);assert.match(forte.note??'',/12000 IU\/mL/);assert.match(forte.note??'',/1200 IU\/mL/);assert.equal(forte.reportedIdentity?.strength,'400 IU/drop');
+});
+
+test('GI liquid candidates distinguish active ingredient, concentration and pack without treatment approval',()=>{
+ const p=compare(['family:domperidone-nona-100','family:domperidone-ofogh-200']);assert.deepEqual(p?.map(x=>x.reportedIdentity?.pack),['100 میلی‌لیتر','200 میلی‌لیتر']);
+ assert.equal(compare(['family:metoclopramide-amin-15','family:domperidone-nona-100']),null);
+ assert.equal(compare(['family:metoclopramide-amin-15','family:picodrop-nona-15']),null);
+ for(const id of ['domperidone-nona-100','metoclopramide-amin-15','picodrop-nona-15']){const x=d.items.find(x=>x.key==='family:'+id);assert.ok(x);assert.equal(x.irc,null);assert.equal(x.clinicalApproved,false);assert.equal(x.labelVerified,false);assert.equal(x.photoApproved,false);}
+});
+
+test('respiratory review retains distinct active compositions and package sizes',()=>{
+ const rows=d.items.filter(p=>p.drugGroup==='respiratory');assert.equal(rows.length,46);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+ assert.equal(compare(['family:guaifenesin-amin-60','family:cofex-toliddaru-60']),null);
+ assert.equal(compare(['family:stadin-g-raha-200','family:cofex-toliddaru-60']),null);
+ assert.deepEqual(compare(['family:dextromethorphan-exir-60','family:dextromethorphan-exir-120'])?.map(p=>p.reportedIdentity?.pack),['60 میلی‌لیتر','120 میلی‌لیتر']);
+});
+
+test('respiratory comparison rejects oral, metered inhaler and nebulizer cross-form pairing',()=>{
+ assert.equal(compare(['family:salbutamol-daroupakhsh-120','family:salbutamol-jaber-mdi-200']),null);
+ assert.equal(compare(['family:salbutamol-ghazi-neb-2p5','family:salbutamol-jaber-mdi-200']),null);
+ assert.equal(compare(['family:salbutamol-daroupakhsh-120','family:salbutamol-ghazi-neb-2p5']),null);
+ assert.equal(compare(['family:salbutamol-jaber-mdi-200','family:asmasol-arang-mdi-200'])?.length,2);
+ assert.deepEqual(compare(['family:pulmicort-cobel-neb-025','family:pulmicort-cobel-neb-05'])?.map(p=>p.reportedIdentity?.strength),['0.25 mg/mL','0.5 mg/mL']);
+ assert.equal(compare(['family:stadin-dc-raha-200','family:stadin-d-raha-200']),null);
+});
+
+test('montelukast granules and chewables, nasal and inhaled steroids retain distinct identities',()=>{
+ assert.equal(compare(['family:actolukast-4-gran','family:actolukast-5-chew']),null);
+ assert.equal(compare(['family:fluticomax-nasal-200','family:flutizox-jaber-mdi-50']),null);
+ assert.equal(compare(['family:flixotide-armad-mdi-125','family:seroflo-koushan-mdi-25-125']),null);
+ assert.deepEqual(compare(['family:flutizox-jaber-mdi-50','family:flixotide-armad-mdi-125'])?.map(p=>p.reportedIdentity?.strength),['50 µg/dose','125 µg/dose']);
+ const row=d.items.find(p=>p.key==='family:loterix-kimazi-4-gran');assert.ok(row);assert.equal(row.reportedIdentity?.manufacturer,'داروسازی طب مفید نیکان');assert.equal(row.reportedIdentity?.authorizationHolder,'کیمیاکالای رازی');assert.equal(row.clinicalApproved,false);
+});
+
+test('ophthalmic and otic forms remain separate and unknown packaging remains unknown',()=>{
+ assert.equal(compare(['family:ciplex-sina-5','family:ciprofloxacin-irandarou-ointment-5']),null);
+ assert.equal(compare(['family:ciplex-sina-5','family:ciprosonate-sina-otic']),null);
+ assert.equal(compare(['family:ciplex-sina-5','family:ciplex-sina-10'])?.length,2);
+ assert.equal(compare(['family:ketoftalmic-sina-5','family:ketozifen-behvazan-5'])?.length,2);
+ const x=d.items.find(p=>p.key==='family:ciprosonate-sina-otic');assert.ok(x);assert.equal(x.reportedIdentity?.pack,null);assert.equal(x.clinicalApproved,false);assert.equal(x.irc,null);
+});
+
+test('dermatologic dosage forms, salts and strength variants remain distinct',()=>{
+ assert.equal(compare(['family:hydrocortisone-irandarou-cream-15','family:hydrocortisone-irandarou-oint-15']),null);
+ assert.equal(compare(['family:ketoconazole-daroupakhsh-cream-30','family:ketoconazole-daroupakhsh-lotion-20']),null);
+ assert.equal(compare(['family:clotrimazole-tehranchemie-cream-15','family:clotrimazole-betamethasone-caspian-15']),null);
+ assert.deepEqual(compare(['family:tacril-tehranchemie-003-30','family:tacril-tehranchemie-01-30'])?.map(p=>p.reportedIdentity?.strength),['0.03%','0.1%']);
+ assert.equal(compare(['family:hydrocortisone-irandarou-cream-15','family:hydrocortisone-toliddaru-cream-15'])?.length,2);
+ const rows=d.items.filter(p=>p.drugGroup==='dermatologic');assert.equal(rows.length,36);assert.ok(rows.every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+});
+
+test('antiviral and antiparasitic review preserves form, strength, manufacturer and packaging evidence',()=>{
+ assert.equal(compare(['family:cloviraz-razan-120','family:zoviramin-amin-120']),null);
+ assert.equal(compare(['family:mahbaflu-30','family:oseltamivir-mahhakim-60']),null);
+ assert.deepEqual(compare(['family:mahbaflu-30','family:mahbaflu-75'])?.map(p=>p.reportedIdentity?.strength),['30 mg','75 mg']);
+ assert.equal(compare(['family:mebendazole-mehr-100','family:alenda-sina-400']),null);
+ const c=d.items.find(p=>p.key==='family:cloviraz-razan-120');assert.ok(c);assert.equal(c.reportedIdentity?.manufacturer,'داروسازی روژین');assert.equal(c.reportedIdentity?.authorizationHolder,'رازان فارمد ایرانیان');
+ const m=d.items.find(p=>p.key==='family:mebendazole-modava-100');assert.ok(m);assert.equal(m.reportedIdentity?.pack,null);
+ assert.ok(d.items.filter(p=>['antiviral','antiparasitic'].includes(p.drugGroup??'')).every(p=>p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+});
+
+test('new nutrition and herbal candidates retain distinct products and do not imply clinical approval',()=>{
+ const ids=['magnum-immumax-200','vitalogic-immune-wellchild-200','vitabiotics-wellkid-liposomal-iron-200','majan-wheat-135','majan-almond-135','majan-kid-350','behestan-prospan-cherry-100','behestan-prospan-menthol-100'];
+ const rows=ids.map(id=>d.items.find(p=>p.key==='family:'+id));assert.ok(rows.every(p=>p&&p.sources.length===1&&p.reportedIdentity?.pack&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved&&p.irc===null));
+ const milk=d.items.find(p=>p.key==='family:majan-kid-350');assert.equal(milk?.group,'food');assert.notEqual(milk?.group,'formula');
+ const prospan=rows.slice(-2);assert.notEqual(prospan[0]?.reportedIdentity?.form,prospan[1]?.reportedIdentity?.form);assert.notEqual(prospan[0]?.sources[0],prospan[1]?.sources[0]);
+ assert.ok(rows.every(p=>p?.reportedIdentity?.strength===null));
+});
+
+test('special formula and growing-up milk records preserve distinct categories without approval',()=>{
+ const rows=['truvital-1-400','truvital-2-400','truvital-3-400','aptamil-pepti-junior-400','aptamil-ha2-400','aptamil-pdf-400','biomil-plus-2-400','biomil-lf-400','biomil-ar-400','bebjunior-400'].map(id=>d.items.find(p=>p.key==='family:'+id));
+ assert.ok(rows.every(p=>p&&p.reportedIdentity?.pack==='400 گرم'&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved&&p.irc===null));
+ assert.equal(compare(['family:truvital-1-400','family:truvital-3-400']),null);
+ assert.equal(compare(['family:aptamil-pdf-400','family:truvital-1-400']),null);
+ assert.equal(rows.filter(p=>p?.group==='special_formula').length,5);
+});
+
+test('unverified formulas and medical nutrition cannot be paired even within the same group',()=>{
+ assert.equal(compare(['base:nan-ha-1','base:nan-optipro-1']),null);
+ assert.equal(compare(['family:pre-nan-400','family:aptamil-pdf-400']),null);
+ assert.equal(compare(['family:sma-pro-1-400','family:sma-pro-2-400']),null);
+ assert.equal(compare(['family:aptamil-fms','family:pediasure-fsmp-400']),null);
+ for(const id of ['aptamil-fms','nan-ha-2','truvital-ar']){
+  const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.pack,null);assert.equal(p.clinicalApproved,false);
+ }
+});
+
+test('historical Alfamino recall candidate is never treated as cleared for supply',()=>{
+ const p=d.items.find(p=>p.key==='family:alfamino-400-recall-review');assert.ok(p);assert.ok(p.name.includes('فراخوان'));assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);assert.equal(p.stock,'unknown');assert.equal(compare([p.key,'family:bebelac-ha-400']),null);
+});
+
+test('probiotic candidates retain reported organisms, count units and uncertain composition',()=>{
+ const rows=['farabiotic-ramnoflor-drops-5','farabiotic-ramnoflor-sachet-10','farabiotic-atoflor-drops-5','farabiotic-sabular-sachet-10','farabiotic-reuteflor-sachet-10','arta-baby-synbiotic-30','zist-bbcare-15','zist-wellgut-d3-15','zist-wellgut-one-15','zist-wellgut-eczema-30','zist-wellgut-gum-gut-30','zist-wellgut-multi-kids-30'].map(id=>d.items.find(p=>p.key==='family:'+id));
+ assert.ok(rows.every(p=>p&&p.group==='supplement'&&!p.clinicalApproved&&!p.labelVerified&&p.irc===null));
+ assert.equal(rows[0]?.reportedIdentity?.strength,'50 میلیارد سلول فعال / 10 قطره');
+ assert.equal(rows[1]?.reportedIdentity?.strength,null);
+ assert.equal(rows[4]?.reportedIdentity?.strength,null);
+ assert.ok(rows[5]?.reportedIdentity?.active?.includes('BB-12'));
+});
+
+test('mineral and omega-3 candidates preserve source serving basis and uncertainty',()=>{
+ const byId=(id:string)=>d.items.find(p=>p.key==='family:'+id);
+ const ids=['eurhovital-calcikid-200','alltone-albone-150','vitane-calcisure-200','vanda-bonizom-plus-150','kharazmi-calcicare-200','arian-calcipower-300','apovital-omega3-150','bioformula-megakid-200','dana-omega3-plus-kids-100','eurhovital-omega3-max-200','vitabiotics-ultra-omega-d-250','nova-liposomag-omega3-120','kasra-vitargin-200'];
+ assert.ok(ids.every(id=>{const p=byId(id);return p&&p.group==='supplement'&&p.irc===null&&!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved}));
+ assert.ok(byId('eurhovital-calcikid-200')?.reportedIdentity?.strength?.includes('250 mg'));
+ assert.equal(byId('alltone-albone-150')?.reportedIdentity?.strength,null);
+ assert.equal(byId('kharazmi-calcicare-200')?.reportedIdentity?.strength,null);
+ assert.ok(byId('apovital-omega3-150')?.reportedIdentity?.strength?.endsWith('/ 5 mL'));
+ assert.ok(byId('eurhovital-omega3-max-200')?.reportedIdentity?.strength?.endsWith('/ 10 mL'));
+ assert.ok(byId('nova-liposomag-omega3-120')?.reportedIdentity?.strength?.includes('نامشخص'));
+});
+
+test('Calcicare cross-source overlap is explicit and never merged or approved',()=>{
+ const a=d.items.find(p=>p.key==='base:kharazmi-calcicare'),b=d.items.find(p=>p.key==='family:kharazmi-calcicare-200');
+ assert.ok(a&&b);assert.ok(a.duplicateCandidates.includes(b.key));assert.ok(b.duplicateCandidates.includes(a.key));assert.equal(a.clinicalApproved,false);assert.equal(b.clinicalApproved,false);assert.equal(a.irc,null);assert.equal(b.irc,null);
+ const bad=JSON.parse(JSON.stringify(d));bad.items.find((p:{key:string})=>p.key===a.key).duplicateCandidates=[];assert.equal(validate(bad),false);
+});
+test('new mineral and growth-marketed supplements do not imply quantified nutrient content or clinical efficacy',()=>{
+ const ids=['apovital-calcium-saft-150','coral-calcium-d-citrate-180','abian-liquo-up-250','vitamediq-tallfactor-240','buddy-baby-arginine-multi-200','eurhovital-argi-plus-200','smartymax-arginine-lysine-150','meyer-kidicare-200','supplex-multivitamin-mineral-300'];
+ for(const id of ids){const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.group,'supplement');assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);}
+});
+
+test('new child-care products preserve measured package units and review-only status',()=>{
+ const p=d.items.find(p=>p.key==='family:seagull-babyfirst-shampoo-250g');assert.ok(p);assert.equal(p.reportedIdentity?.pack,'250 گرم');
+ const s=d.items.find(p=>p.key==='family:ardene-solaris-newgen-kids-100');assert.ok(s);assert.equal(s.reportedIdentity?.strength,'SPF50+');assert.equal(s.clinicalApproved,false);assert.equal(s.labelVerified,false);
+ const c=d.items.find(p=>p.key==='family:sina-icough-kids-60');assert.ok(c);assert.equal(c.reportedIdentity?.strength,null);assert.equal(c.irc,null);
+});
+
+test('Iranian formula photos keep package stages separate and unapproved',()=>{
+ const apt=search('aptamil-pepti-1','special_formula','retail_reference','linked')[0];
+ assert.ok(apt);
+ assert.match(apt.note??'',/Allergy Care/);
+ assert.equal(apt.photoApproved,false);
+ assert.equal(compare([apt.key,'family:aptamil-pepti-junior-400']),null);
+ for(const id of ['bebelac-3','supramil-2']){
+  const product=search(id,'formula','retail_reference','linked')[0];
+  assert.ok(product);
+  assert.equal(product.pack,'400 g');
+  assert.equal(product.photoApproved,false);
+ }
+});
+
+test('legacy product classification cannot be altered to bypass formula comparison restriction',()=>{
+ const bad=JSON.parse(JSON.stringify(d));const p=bad.items.find((x:{origin:string;group:string})=>x.origin==='base'&&x.group==='formula');assert.ok(p);p.group='supplement';assert.equal(validate(bad),false);
+ p.group='formula';p.drugGroup='respiratory';assert.equal(validate(bad),false);
+ p.drugGroup=null;p.name=null;assert.equal(validate(bad),false);
+});
+
+
+test('official packshot evidence is linked separately without granting photo approval',()=>{
+ for(const id of ['pre-nan-400','bsk-dear-bear-multi-60']){
+  const p=d.items.find(p=>p.key==='family:'+id);
+  assert.ok(p?.photoReference);
+  assert.ok(p.sources.includes(p.photoReference));
+  assert.equal(p.photoApproved,false);
+  assert.equal(p.clinicalApproved,false);
+  assert.equal(p.labelVerified,false);
+ }
+});
+
+
+test('three retailer packshot links pending recheck remain evidence only',()=>{
+ for(const id of ['meyer-kidicare-200','supplex-multivitamin-mineral-300','coral-calcium-d-citrate-180']){
+  const p=d.items.find(p=>p.key==='family:'+id);
+  if (!p) throw new Error('Missing product: '+id);
+  assert.ok(p.photoReference?.startsWith('https://www.davacenter.com/product/'));
+  assert.equal(p.photoApproved,false);
+  assert.equal(p.clinicalApproved,false);
+  assert.equal(p.labelVerified,false);
+ }
+});
+
+
+test('Sabular, Ramnoflor, BB Care and ArgiPlus have separately sourced packshot evidence',()=>{
+ for(const id of ['farabiotic-sabular-sachet-10','farabiotic-ramnoflor-drops-5','zist-bbcare-15','eurhovital-argi-plus-200']){
+  const p=d.items.find(p=>p.key==='family:'+id);
+  if (!p) throw new Error('Missing product: '+id);
+  assert.ok(p.photoReference?.startsWith('https://sabads.com/product/'));
+  assert.equal(p.photoApproved,false);
+  assert.equal(p.clinicalApproved,false);
+  assert.equal(p.labelVerified,false);
+ }
+});
+
+
+test('all 97 legacy packshot identities match the unified base catalog exactly',()=>{
+ const legacy=intakeCatalog.categories.flatMap(category=>category.products.map(p=>({id:p.id,name:p.nameFa,category:category.id})));
+ const rows=d.items.filter(p=>p.origin==='base');
+ assert.equal(legacy.length,97);
+ assert.equal(rows.length,97);
+ assert.equal(new Set(legacy.map(p=>p.category+'/'+p.id)).size,97);
+ for(const p of legacy){
+  const match=rows.filter(row=>row.id===p.id&&row.sourceCategory===p.category);
+  assert.equal(match.length,1);
+  assert.equal(match[0].name,p.name);
+  assert.equal(match[0].photoApproved,false);
+ }
+});
+
+
+test('duplicate source links are merged without losing evidence roles or distinct query parameters',()=>{
+ const url='https://example.invalid/product';
+ const links=productEvidenceLinks([url,url,url+'?variant=forte'],url+'/',url);
+ assert.deepEqual(links,[{url,roles:['مرجع محصول','مرجع عکس (تأیید نشده)','اطلاعات سازنده']},{url:url+'?variant=forte',roles:['مرجع محصول']}]);
+ assert.deepEqual(productEvidenceLinks([],null,null),[]);
+});
+
+
+test('Rhinop packshot is evidence only for the nasal spray group',()=>{
+ const p=d.items.find(p=>p.key==='family:rhinop-spray-065');
+ assert.ok(p?.photoReference);
+ assert.equal(p.reportedIdentity?.active,'سدیم کلراید');
+ assert.equal(p.reportedIdentity?.form,'اسپری بینی');
+ assert.equal(p.reportedIdentity?.strength,'0.65%');
+ assert.equal(p.photoApproved,false);
+ assert.equal(p.clinicalApproved,false);
+});
+
+test('legacy reported identity cannot be fabricated or promoted in the unified catalog',()=>{
+ assert.equal(validate(),true);
+ const clone=()=>JSON.parse(JSON.stringify(d));
+ const row=(input:ReturnType<typeof clone>)=>input.items.find((p:{key:string})=>p.key==='base:bsk-liposofer');
+ const bad=clone();row(bad).reportedIdentity.strength='99 mg/mL';assert.equal(validate(bad),false);
+ const absent=clone();row(absent).reportedIdentity=null;assert.equal(validate(absent),false);
+ const promoted=clone();row(promoted).clinicalApproved=true;assert.equal(validate(promoted),false);
+});
+
+
+test('clinical review gaps separate absent references from missing reported strengths',()=>{
+ const unlinked=search('','all','all','all','clinical_unlinked');
+ const missing=search('','all','all','all','linked_missing_strength');
+ assert.equal(unlinked.length,57);
+ assert.equal(missing.length,69);
+ assert.equal(search('','supplement','all','all','linked_missing_strength').length,63);
+ assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
+ assert.equal(search('','medicine','all','all','linked_missing_strength').length,0);
+ const missingKeys=new Set(missing.map(p=>p.key));
+ assert.ok(unlinked.every(p=>!missingKeys.has(p.key)&&ingredientReviewFor(p)===null));
+ assert.ok(missing.every(p=>!!ingredientReviewFor(p)&&!p.reportedIdentity?.strength));
+ assert.ok([...unlinked,...missing].every(p=>!p.clinicalApproved&&!p.labelVerified));
+ const eligible=d.items.filter(p=>['medicine','supplement','cough'].includes(p.group));
+ assert.deepEqual(unlinked.map(p=>p.key).sort(),eligible.filter(p=>ingredientReviewFor(p)===null).map(p=>p.key).sort());
+ assert.deepEqual(missing.map(p=>p.key).sort(),eligible.filter(p=>ingredientReviewFor(p)!==null&&!p.reportedIdentity?.strength?.trim()).map(p=>p.key).sort());
+});

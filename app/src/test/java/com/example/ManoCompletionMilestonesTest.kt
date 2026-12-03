@@ -233,4 +233,3 @@ class ManoCompletionMilestonesTest {
     assertEquals(followUp, decodedFollowUp)
   }
 }
-

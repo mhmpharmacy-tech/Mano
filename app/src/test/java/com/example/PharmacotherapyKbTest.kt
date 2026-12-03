@@ -149,4 +149,84 @@ class PharmacotherapyKbTest {
     assertTrue(auditText.contains(fingerprint))
     assertTrue(auditText.contains("خودکار"))
   }
+
+  @Test
+  fun fingerprintCoversEveryClinicalFieldAndUsesSharedUtf8Vector() {
+    val kb = requireNotNull(PharmacotherapyKb.load(loadSharedJson()))
+    for (entry in kb.entries) {
+      val fingerprint = PharmacotherapyKb.computeEntryFingerprint(entry)
+      val mutations = listOf(
+        entry.copy(id = "synthetic mutation | آزمون"),
+        entry.copy(genericName = "synthetic mutation | آزمون"),
+        entry.copy(genericNameFa = "synthetic mutation | آزمون"),
+        entry.copy(brandNameContextFa = "synthetic mutation | آزمون"),
+        entry.copy(pharmacologicClass = "synthetic mutation | آزمون"),
+        entry.copy(mechanismOfAction = "synthetic mutation | آزمون"),
+        entry.copy(indication = "synthetic mutation | آزمون"),
+        entry.copy(pediatricDosing = "synthetic mutation | آزمون"),
+        entry.copy(weightBasedDosing = "synthetic mutation | آزمون"),
+        entry.copy(maximumSingleDose = "synthetic mutation | آزمون"),
+        entry.copy(maximumDailyDose = "synthetic mutation | آزمون"),
+        entry.copy(frequency = "synthetic mutation | آزمون"),
+        entry.copy(duration = "synthetic mutation | آزمون"),
+        entry.copy(minimumAge = "synthetic mutation | آزمون"),
+        entry.copy(contraindications = "synthetic mutation | آزمون"),
+        entry.copy(precautions = "synthetic mutation | آزمون"),
+        entry.copy(renalAdjustment = "synthetic mutation | آزمون"),
+        entry.copy(hepaticAdjustment = "synthetic mutation | آزمون"),
+        entry.copy(drugInteractions = "synthetic mutation | آزمون"),
+        entry.copy(adverseEffects = "synthetic mutation | آزمون"),
+        entry.copy(monitoring = "synthetic mutation | آزمون"),
+        entry.copy(administration = "synthetic mutation | آزمون"),
+        entry.copy(storage = "synthetic mutation | آزمون"),
+        entry.copy(counseling = "synthetic mutation | آزمون"),
+        entry.copy(offLabelStatus = "synthetic mutation | آزمون"),
+        entry.copy(evidenceRevision = "synthetic mutation | آزمون"),
+        entry.copy(clinicalReviewStatus = "synthetic mutation | آزمون"),
+        entry.copy(evidenceSource = entry.evidenceSource.copy(publisher = "synthetic mutation | آزمون")),
+        entry.copy(evidenceSource = entry.evidenceSource.copy(url = "synthetic mutation | آزمون")),
+        entry.copy(evidenceSource = entry.evidenceSource.copy(section = "synthetic mutation | آزمون")),
+        entry.copy(evidenceSource = entry.evidenceSource.copy(retrievedOn = "synthetic mutation | آزمون")),
+      )
+      assertEquals(31, mutations.size)
+      for (changed in mutations) assertNotEquals(fingerprint, PharmacotherapyKb.computeEntryFingerprint(changed))
+    }
+    val entry = kb.entries.first()
+    val vector = entry.copy(
+      id = "آزمون|x",
+      genericName = "آزمون|x",
+      genericNameFa = "آزمون|x",
+      brandNameContextFa = "آزمون|x",
+      pharmacologicClass = "آزمون|x",
+      mechanismOfAction = "آزمون|x",
+      indication = "آزمون|x",
+      pediatricDosing = "آزمون|x",
+      weightBasedDosing = "آزمون|x",
+      maximumSingleDose = "آزمون|x",
+      maximumDailyDose = "آزمون|x",
+      frequency = "آزمون|x",
+      duration = "آزمون|x",
+      minimumAge = "آزمون|x",
+      contraindications = "آزمون|x",
+      precautions = "آزمون|x",
+      renalAdjustment = "آزمون|x",
+      hepaticAdjustment = "آزمون|x",
+      drugInteractions = "آزمون|x",
+      adverseEffects = "آزمون|x",
+      monitoring = "آزمون|x",
+      administration = "آزمون|x",
+      storage = "آزمون|x",
+      counseling = "آزمون|x",
+      offLabelStatus = "آزمون|x",
+      evidenceRevision = "آزمون|x",
+      clinicalReviewStatus = "آزمون|x",
+      evidenceSource = entry.evidenceSource.copy(
+        publisher = "آزمون|x",
+        url = "آزمون|x",
+        section = "آزمون|x",
+        retrievedOn = "آزمون|x",
+      ),
+    )
+    assertEquals("8697570b8e16e68790fcd9255f5afa50077c9c5220682731f35ce51ce21c7176", PharmacotherapyKb.computeEntryFingerprint(vector))
+  }
 }

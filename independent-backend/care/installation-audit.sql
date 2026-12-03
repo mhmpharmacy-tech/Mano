@@ -32,7 +32,7 @@ WITH expected_tables(name) AS (
     ('followup_records','case_id','INSERT'),('followup_records','symptom_trend','INSERT'),('followup_records','adherence','INSERT'),
     ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT')
 ), actual_tables AS (
-  SELECT c.relname::text AS name,c.relrowsecurity,c.relowner
+  SELECT c.relname::text AS name,c.relrowsecurity,c.relforcerowsecurity,c.relowner
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
   WHERE n.nspname='mano_care' AND c.relkind='r'
 ), runtime_role AS (
@@ -47,6 +47,7 @@ SELECT check_name,passed FROM (
     AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
   UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=9
     AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
+    AND (SELECT count(*) FROM actual_tables WHERE name IN ('lab_records','followup_records') AND relforcerowsecurity)=2
   UNION ALL SELECT '05_nonruntime_table_owners',NOT EXISTS(SELECT 1 FROM actual_tables t JOIN runtime_role r ON r.oid=t.relowner)
   UNION ALL SELECT '06_schema_usage',has_schema_privilege('mano_care_app','mano_care','USAGE')
   UNION ALL SELECT '07_no_schema_create',NOT has_schema_privilege('mano_care_app','mano_care','CREATE')
@@ -59,6 +60,8 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '12_no_session_reads',NOT has_any_column_privilege('mano_care_app','mano_care.sessions','SELECT')
   UNION ALL SELECT '13_immutable_cards',NOT has_any_column_privilege('mano_care_app','mano_care.cards','UPDATE')
     AND NOT has_table_privilege('mano_care_app','mano_care.cards','DELETE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.lab_records','UPDATE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.followup_records','UPDATE')
   UNION ALL SELECT '14_required_functions',NOT EXISTS (
     SELECT 1 FROM (VALUES ('actor'),('touch_session'),('logout'),('prune_expired')) f(name)
     WHERE NOT has_function_privilege('mano_care_app',format('mano_care.%I()',f.name),'EXECUTE'))
@@ -67,4 +70,11 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '16_no_public_clinical_grants',NOT EXISTS(
     SELECT 1 FROM information_schema.table_privileges
     WHERE table_schema='mano_care' AND grantee='PUBLIC')
+  UNION ALL SELECT '17_no_direct_account_access',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','SELECT')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.accounts','INSERT')
+    AND NOT has_table_privilege('mano_care_app','mano_care.accounts','DELETE,TRUNCATE')
+  UNION ALL SELECT '18_no_direct_session_mutation',NOT has_any_column_privilege('mano_care_app','mano_care.sessions','UPDATE')
+    AND NOT has_table_privilege('mano_care_app','mano_care.sessions','DELETE,TRUNCATE')
+  UNION ALL SELECT '19_no_clinical_truncate',NOT EXISTS(SELECT 1 FROM expected_rls
+    WHERE has_table_privilege('mano_care_app',format('mano_care.%I',name),'TRUNCATE'))
 ) checks ORDER BY check_name;

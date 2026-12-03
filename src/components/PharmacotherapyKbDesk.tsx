@@ -46,10 +46,10 @@ export function PharmacotherapyKbDesk() {
     setRegimenIds((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   };
 
-  const handleSaveSignOff = () => {
+  const handleSaveSignOff = (signedAt: Date) => {
     if (!data || !active || reviewerNameFa.trim().length < 3) return;
     const record: ClinicalSignOffRecord = {
-      id: `signoff_${active.id}_${Date.now()}`,
+      id: `signoff_${active.id}_${signedAt.getTime()}`,
       drugId: active.id,
       kbRevision: data.revision,
       contentFingerprint: activeFingerprint,
@@ -58,7 +58,7 @@ export function PharmacotherapyKbDesk() {
       reviewerLicenseId: reviewerLicenseId.trim(),
       decision,
       reviewNoteFa: reviewNoteFa.trim(),
-      signedAtIso: new Date().toISOString(),
+      signedAtIso: signedAt.toISOString(),
       signedAtLabelFa: `امروز ${currentTimeFa()}`,
     };
     if (mano) {
@@ -363,7 +363,7 @@ export function PharmacotherapyKbDesk() {
                     type="button"
                     data-testid={`signoff-submit-btn-${active.id}`}
                     disabled={reviewerNameFa.trim().length < 3}
-                    onClick={handleSaveSignOff}
+                    onClick={() => handleSaveSignOff(new Date())}
                     className="min-h-[44px] rounded-lg bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] disabled:opacity-50"
                   >
                     ثبت امضای ممیزی نسخه (SHA-256)

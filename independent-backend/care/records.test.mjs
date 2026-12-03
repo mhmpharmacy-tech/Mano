@@ -119,9 +119,11 @@ describe('private care lab and followup records', () => {
     assert.ok(queries.some((q) => q.includes('FROM mano_care.followup_records')));
   });
 
-  it('defines RLS policies in schema.sql restricting pharmacist reads to active non-withdrawn cases', () => {
-    const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
-    assert.match(schema, /CREATE POLICY lab_read ON lab_records FOR SELECT[\s\S]*c\.withdrawn_at IS NULL[\s\S]*c\.pharmacy_id IN \(SELECT pharmacy_id FROM actor\(\) WHERE role='pharmacist'\)/);
-    assert.match(schema, /CREATE POLICY followup_read ON followup_records FOR SELECT[\s\S]*c\.withdrawn_at IS NULL[\s\S]*c\.pharmacy_id IN \(SELECT pharmacy_id FROM actor\(\) WHERE role='pharmacist'\)/);
+  it('keeps laboratory records private and scopes shared followups to their active case', () => {
+    const schema = readFileSync(new URL('./history-records.sql', import.meta.url), 'utf8');
+    const labPolicy = schema.split('CREATE POLICY lab_read')[1].split('DROP POLICY')[0];
+    assert.match(labPolicy, /role='family'/);
+    assert.doesNotMatch(labPolicy, /pharmacist/);
+    assert.match(schema, /CREATE POLICY followup_read ON followup_records FOR SELECT[\s\S]*c\.id=followup_records\.case_id[\s\S]*c\.withdrawn_at IS NULL[\s\S]*c\.pharmacy_id IN \(SELECT pharmacy_id FROM actor\(\) WHERE role='pharmacist'\)/);
   });
 });

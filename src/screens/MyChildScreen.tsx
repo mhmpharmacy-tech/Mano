@@ -1,3 +1,4 @@
+import {LabRangeWorksheet} from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
@@ -115,6 +116,7 @@ const LegacyMyChildScreen: React.FC = () => {
         body="این پرونده مستقل از حساب آنلاین است. ورود یا خروج از حساب، این ثبت‌ها را به سرور منتقل یا از دستگاه پاک نمی‌کند. در دستگاه مشترک، از اطلاعات واقعی بیمار استفاده نکنید. ارسال آنلاین فقط از فرم جداگانه و با رضایت شما انجام می‌شود؛ پاسخ هوش مصنوعی در این نسخه فعال نیست."
       />
       <OnlineAccountPanel />
+      <LabRangeWorksheet />
       {(currentAge.status === 'conflict' || currentAge.status === 'invalid') && !clearBirthDate ? (
         <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={currentAge.messageFa ?? ''} testId="age-profile-conflict" />
       ) : null}

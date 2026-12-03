@@ -1,0 +1,1425 @@
+{
+  "schemaVersion": 1,
+  "mode": "quantitative_observations_review_only",
+  "generatedFromCommit": "1ffa61bf5fd645dfd5a6dd528c04ee392d3abdd2",
+  "reviewDate": "2026-12-04",
+  "policy": "Companion to quantitative-composition-review-20261204.json. Extract selected explicit individual quantitative fields from existing reconciliation evidence; preserve exact source value, comparator, basis, study/market scope and unknowns. No inferred conversion, no per-drop to mL conversion, no selection among conflicting values, no clinical execution. Source access has not been independently reverified in this migration. Not exhaustive of prose.",
+  "counts": {
+    "products": 25,
+    "sourceRecords": 40,
+    "observations": 58,
+    "cfu": 12,
+    "unknownBasis": 15,
+    "unknownValue": 9,
+    "historicalSources": 3,
+    "foreignSources": 1
+  },
+  "records": [
+    {
+      "productKey": "base:pharmanutra-sideral-gocce",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/6/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://darunet.com/product/قطره-آهن-سیدرال-گوچه-30-میلی-لیتر/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Local evidence explicitly specifies post-preparation concentration. Approximate sachet mass does not verify exact INT. presentation or final elemental basis, preparation, storage or drop calibration. No imported regimen."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedIronMgPerMlAfterPreparation",
+          "component": "iron after preparation",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 7,
+          "operator": null,
+          "raw": 7
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/9/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://digitandorost.com/product/شربت-فروسیس-لیپوزومال-ویواکیدز/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "New retailer table specifies elemental basis and 10 mL denominator; reported composition only, not a dosing instruction or verified label. Do not copy ordinary liquid ferrous fumarate or sachet formulations."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedElementalIronMg",
+          "component": "elemental iron",
+          "unit": "mg",
+          "basis": {
+            "value": 10,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 15,
+          "operator": null,
+          "raw": 15
+        },
+        {
+          "sourceField": "reportedVitaminB12Mcg",
+          "component": "vitamin B12",
+          "unit": "mcg",
+          "basis": {
+            "value": 10,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 0.5,
+          "operator": null,
+          "raw": 0.5
+        },
+        {
+          "sourceField": "reportedFolicAcidMcg",
+          "component": "folic acid",
+          "unit": "mcg",
+          "basis": {
+            "value": 10,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 150,
+          "operator": null,
+          "raw": 150
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/13/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "New retailer text explicitly identifies elemental basis. Manufacturer site razakpharma.com blocked by robots; local label, hydrate and lot not confirmed. No age, dosing or excipient claim adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedElementalZincMg",
+          "component": "elemental zinc",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 5,
+          "operator": null,
+          "raw": 5
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/13/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://multikade.ir/product/%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "New retailer text explicitly identifies elemental basis. Manufacturer site razakpharma.com blocked by robots; local label, hydrate and lot not confirmed. No age, dosing or excipient claim adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedZincMg",
+          "component": "zinc, basis unspecified",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 5,
+          "operator": null,
+          "raw": 5
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/14/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://daroomaroo.com/product/zinc-sulphate-10mg-5ml-syrup/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Additional listings corroborate nominal presentation distinct from 5 mg. Indexed sources do not establish elemental basis or hydrate. Manufacturer source blocked; no executable dose, no automatic substitution or 2x conversion."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedElementalZincMg",
+          "component": "elemental zinc",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        },
+        {
+          "sourceField": "reportedNominalStrengthMg",
+          "component": "nominal strength, chemical basis unspecified",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 10,
+          "operator": null,
+          "raw": 10
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/14/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://dr-koja.ir/drug/%D8%B2%DB%8C%D9%86%DA%A9-3456",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Additional listings corroborate nominal presentation distinct from 5 mg. Indexed sources do not establish elemental basis or hydrate. Manufacturer source blocked; no executable dose, no automatic substitution or 2x conversion."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedElementalZincMg",
+          "component": "elemental zinc",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        },
+        {
+          "sourceField": "reportedNominalStrengthMg",
+          "component": "nominal strength, chemical basis unspecified",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 10,
+          "operator": null,
+          "raw": 10
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/14/identityEvidenceReview/supplementarySourceReview20261203/sources/2",
+      "sourceUrl": "https://myrivan.com/product/968136/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-10-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D8%B1%D8%A7%D8%B2%DA%A9-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B1%D9%88%DB%8C-%D9%85%D9%88%D8%B1%D8%AF-%D9%86%DB%8C%D8%A7%D8%B2-%D8%A8%D8%AF%D9%86-120ml",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Additional listings corroborate nominal presentation distinct from 5 mg. Indexed sources do not establish elemental basis or hydrate. Manufacturer source blocked; no executable dose, no automatic substitution or 2x conversion."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedNominalStrengthMg",
+          "component": "nominal strength, chemical basis unspecified",
+          "unit": "mg",
+          "basis": null,
+          "representation": "scalar",
+          "value": 10,
+          "operator": null,
+          "raw": 10
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/17/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://drahmadipharmacy.com/product/ghatre-adokid-alhavi/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Do not interpret daily serving as 1 mL; 15/30 mL package discrepancy remains unresolved. No current manufacturer label, vitamin chemical forms, drop calibration, or storage instructions confirmed."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedVitaminAIU",
+          "component": "vitamin A",
+          "unit": "IU",
+          "basis": null,
+          "representation": "scalar",
+          "value": 1500,
+          "operator": null,
+          "raw": 1500
+        },
+        {
+          "sourceField": "reportedVitaminDIU",
+          "component": "vitamin D",
+          "unit": "IU",
+          "basis": null,
+          "representation": "scalar",
+          "value": 400,
+          "operator": null,
+          "raw": 400
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/18/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://www.davacenter.com/product/eurho-vital-ad-drops-30-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Vitamin D and manufacturer attribution conflict. Do not select either strength or merge with Hegmatan record. Chemical form and excipients require actual label."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedVitaminAIU",
+          "component": "vitamin A",
+          "unit": "IU",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 1500,
+          "operator": null,
+          "raw": 1500
+        },
+        {
+          "sourceField": "reportedVitaminD3IU",
+          "component": "vitamin D3",
+          "unit": "IU",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 400,
+          "operator": null,
+          "raw": 400
+        },
+        {
+          "sourceField": "reportedVitaminD3Mcg",
+          "component": "vitamin D3",
+          "unit": "mcg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 10,
+          "operator": null,
+          "raw": 10
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/18/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://limoeepharmacy.com/product/قطره-ویتامین-آ-د-یورو-ویتال/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Vitamin D and manufacturer attribution conflict. Do not select either strength or merge with Hegmatan record. Chemical form and excipients require actual label."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedVitaminAIU",
+          "component": "vitamin A",
+          "unit": "IU",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 1500,
+          "operator": null,
+          "raw": 1500
+        },
+        {
+          "sourceField": "reportedVitaminDIUCandidates",
+          "component": "vitamin D, competing values",
+          "unit": "IU",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "alternatives",
+          "value": [
+            400,
+            600
+          ],
+          "operator": null,
+          "raw": [
+            400,
+            600
+          ]
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/19/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://digionlinepharmacy.com/product/pedia-best-a-plus-d/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Correct arithmetic: 400 IU vitamin D = 10 mcg, not 2.5 mcg. This is a unit correction, not product label verification. Additional C/E status remains unconfirmed. No retailer regimen adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedVitaminAIU",
+          "component": "vitamin A",
+          "unit": "IU",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 1500,
+          "operator": null,
+          "raw": 1500
+        },
+        {
+          "sourceField": "reportedVitaminD3IU",
+          "component": "vitamin D3",
+          "unit": "IU",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 400,
+          "operator": null,
+          "raw": 400
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/24/identityEvidenceReview/historicalStudyReview/sources/1",
+      "sourceUrl": "https://link.springer.com/article/10.1186/s13063-024-08514-x",
+      "scope": "historical_study_not_current_label",
+      "notes": [
+        "Seven versus ten organism names in historical papers; may reflect formulation differences or reporting differences. The protocol is not proof of efficacy or current composition. Do not copy trial dosing or storage into local label."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": null,
+          "representation": "scalar",
+          "value": 1000000000,
+          "operator": null,
+          "raw": 1000000000
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/24/identityEvidenceReview/historicalStudyReview/sources/2",
+      "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171894/",
+      "scope": "historical_study_not_current_label",
+      "notes": [
+        "Seven versus ten organism names in historical papers; may reflect formulation differences or reporting differences. The protocol is not proof of efficacy or current composition. Do not copy trial dosing or storage into local label."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFUPerSachet",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": {
+            "value": 1,
+            "unit": "sachet"
+          },
+          "representation": "scalar",
+          "value": 1000000000,
+          "operator": null,
+          "raw": 1000000000
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/24/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s44337-025-00375-w",
+      "scope": "historical_study_not_current_label",
+      "notes": [
+        "Historical study product reported 5 billion CFU per sachet, versus 1 billion CFU in another study protocol (different or unspecified denominator). Cannot establish current product concentration or prove formulation change. Separate zinc and probiotic arms; not combination-product evidence. No statistically significant group difference."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFUPerSachet",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": {
+            "value": 1,
+            "unit": "sachet"
+          },
+          "representation": "scalar",
+          "value": 5000000000,
+          "operator": null,
+          "raw": 5000000000
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/25/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Do not infer elemental zinc amount, strain count, or therapeutic equivalence to zinc-only regimens. Separate study arms are not evidence for the combination."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedElementalZincMg",
+          "component": "elemental zinc",
+          "unit": "mg",
+          "basis": null,
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/26/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://digionlinepharmacy.com/product/kidi-guard/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedPerSachet/preparationMassMg",
+          "component": "preparation mass",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "sachet"
+          },
+          "representation": "scalar",
+          "value": 250,
+          "operator": null,
+          "raw": 250
+        },
+        {
+          "sourceField": "reportedPerSachet/cfu",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": {
+            "value": 1,
+            "unit": "sachet"
+          },
+          "representation": "scalar",
+          "value": 1000000000,
+          "operator": null,
+          "raw": 1000000000
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/26/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedPreparationMassMg",
+          "component": "preparation mass",
+          "unit": "mg",
+          "basis": null,
+          "representation": "scalar",
+          "value": 250,
+          "operator": null,
+          "raw": 250
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/27/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://daroozhi.com/product/قطره-بایولاکت-تک-ژن-فارما-۱۵-میلی‌لیتر/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Retail CFU statement lacks a defined denominator; do not map to DSM 17938, import retailer dosing, or adopt after-opening storage as verified."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": null,
+          "representation": "scalar",
+          "value": 1000000000,
+          "operator": null,
+          "raw": 1000000000
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/28/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://digitandorost.com/product/ساشه-بایوکید-تک-ژن/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Retail composition table explicitly leaves quantity unspecified; no BB-12 identity or NEC efficacy may be inferred. No age or dose adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": null,
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/29/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": {
+            "value": 5,
+            "unit": "drops"
+          },
+          "representation": "threshold",
+          "value": 1000000000,
+          "operator": ">",
+          "raw": {
+            "operator": ">",
+            "value": 1000000000,
+            "basis": {
+              "value": 5,
+              "unit": "drops"
+            }
+          }
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/29/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": {
+            "value": 5,
+            "unit": "drops"
+          },
+          "representation": "threshold",
+          "value": 1000000000,
+          "operator": ">",
+          "raw": {
+            "operator": ">",
+            "value": 1000000000,
+            "basis": {
+              "value": 5,
+              "unit": "drops"
+            }
+          }
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/30/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Four reported organism names, not four authenticated strains. Distinct from capsule and drop; no CFU or clinical efficacy imported from either. Sachet mass is not viable count."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": null,
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/31/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Species-level concordance only. Ambiguous CFU inequality and conflicting volume/drops basis remain unresolved; do not convert or infer LGG. Do not copy respiratory infection prevention, universal safety, or storage claims."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFUText",
+          "component": "organism count, ambiguous original text",
+          "unit": "CFU",
+          "basis": null,
+          "representation": "text",
+          "value": "1*1Billion CFU<",
+          "operator": null,
+          "raw": "1*1Billion CFU<"
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/32/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://asamdaroo.com/product/irenic-yomogi-20-caps/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedCFU",
+          "component": "organism count",
+          "unit": "CFU",
+          "basis": null,
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        },
+        {
+          "sourceField": "reportedMassMgPerCapsule",
+          "component": "preparation mass",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "capsule"
+          },
+          "representation": "scalar",
+          "value": 250,
+          "operator": null,
+          "raw": 250
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/32/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://www.yomogi.com.au/",
+      "scope": "foreign_market_not_local_label",
+      "notes": [
+        "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedMassMgPerCapsule",
+          "component": "preparation mass",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "capsule"
+          },
+          "representation": "scalar",
+          "value": 250,
+          "operator": null,
+          "raw": 250
+        },
+        {
+          "sourceField": "reportedMinimumCFUPerCapsuleAtBatchRelease",
+          "component": "organism count at batch release",
+          "unit": "CFU",
+          "basis": {
+            "value": 1,
+            "unit": "capsule"
+          },
+          "representation": "threshold",
+          "value": 2500000000,
+          "operator": ">=",
+          "raw": 2500000000
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/44/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://shafacenter.com/product/melatonight-melatonin-drop/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Additional retailer corroborates existing reported concentration; exact local manufacturer label still absent. Reject marketing assertion of no side effects; no clinical regimen adopted.",
+        "Uses inconsistent syrup/drop terminology."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedMelatoninMg",
+          "component": "melatonin",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 1,
+          "operator": null,
+          "raw": 1
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/44/identityEvidenceReview/supplementarySourceReview20261204/sources/1",
+      "sourceUrl": "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Additional retailer corroborates existing reported concentration; exact local manufacturer label still absent. Reject marketing assertion of no side effects; no clinical regimen adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedMelatoninMg",
+          "component": "melatonin",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 1,
+          "operator": null,
+          "raw": 1
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/45/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://www.kiansalamat.com/شربت-کاف-پدیابست/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Local brand corroborates honey/ivy/zinc version rather than competing retailer formula. Current complete label, precise extract characteristics and age eligibility remain unresolved. No dose imported. Honey under 12 months contraindicated; no product age derived from ingredient guidance."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedZincMg",
+          "component": "zinc, basis unspecified",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        },
+        {
+          "sourceField": "reportedHoneyMg",
+          "component": "honey",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 1000,
+          "operator": null,
+          "raw": 1000
+        },
+        {
+          "sourceField": "reportedIvyExtractMg",
+          "component": "ivy extract",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/46/identityEvidenceReview/supplementarySourceReview20261203/sources/0",
+      "sourceUrl": "https://www.kiansalamat.com/قطره-آهن-پدیابست/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Official local brand confirms liposomal formulation, but not concentration in readable text. Retailer heading conflicts with its body; no strength promoted, do not infer 25 mg/mL or substitute Forte. No age or regimen adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedStrengthMgPerMl",
+          "component": "strength, active basis unspecified",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "unknown",
+          "value": null,
+          "operator": null,
+          "raw": null
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/46/identityEvidenceReview/supplementarySourceReview20261203/sources/1",
+      "sourceUrl": "https://www.davacenter.com/product/pedia-best-iron-drop-30-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Official local brand confirms liposomal formulation, but not concentration in readable text. Retailer heading conflicts with its body; no strength promoted, do not infer 25 mg/mL or substitute Forte. No age or regimen adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedIronMgPerMl",
+          "component": "iron, elemental basis unspecified",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 7,
+          "operator": null,
+          "raw": 7
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/46/identityEvidenceReview/supplementarySourceReview20261203/sources/2",
+      "sourceUrl": "https://ebneyamin.ir/Store/pedia-best-iron-drop-30-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Official local brand confirms liposomal formulation, but not concentration in readable text. Retailer heading conflicts with its body; no strength promoted, do not infer 25 mg/mL or substitute Forte. No age or regimen adopted."
+      ],
+      "observations": [
+        {
+          "sourceField": "headingReportedIronMgPerMl",
+          "component": "iron, heading claim",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 7,
+          "operator": null,
+          "raw": 7
+        },
+        {
+          "sourceField": "bodyReportedElementalIronMgPerMl",
+          "component": "elemental iron, body claim",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 25,
+          "operator": null,
+          "raw": 25
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/47/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://ebneyamin.ir/shop-2/page/83/?per_page=15&shop_view=list&stock_status=onsale",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "New explicit marker denominator in product listing. Full extract quantities, species, DER, current label and age eligibility remain unverified. No dose imported; no honey under 12 months."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedPhenolicsAsThymolMg",
+          "component": "phenolics expressed as thymol",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 0.85,
+          "operator": null,
+          "raw": 0.85
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/48/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://rx1.ir/product/شربت-توسیان-اطفال-گل-دارو-حجم-60-میلی-لیت/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "New quantitative detail within previously cited retail source, not a second independent source. Exact wording of minimum/range ambiguous; preserve reported range only, not verified marker specification. DER, solvent, current label and pediatric indication remain unresolved."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedLiquidExtractMg",
+          "component": "liquid botanical extract",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 750,
+          "operator": null,
+          "raw": 750
+        },
+        {
+          "sourceField": "reportedThymolMgRange",
+          "component": "thymol",
+          "unit": "mg",
+          "basis": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "representation": "range",
+          "value": [
+            0.7,
+            0.9
+          ],
+          "operator": null,
+          "raw": [
+            0.7,
+            0.9
+          ]
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/49/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Two retailer reports agree on marker range, not on confirmed volume basis. Do not convert into mg/mL or extrapolate Thymus evidence to Zataria."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedThymolEquivalentMgRange",
+          "component": "thymol equivalent",
+          "unit": "mg",
+          "basis": null,
+          "representation": "range",
+          "value": [
+            1,
+            1.5
+          ],
+          "operator": null,
+          "raw": [
+            1,
+            1.5
+          ]
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/49/identityEvidenceReview/supplementarySourceReview20261204/sources/1",
+      "sourceUrl": "https://darumika.com/product/برونکوتیدی-broncho-t-d/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Two retailer reports agree on marker range, not on confirmed volume basis. Do not convert into mg/mL or extrapolate Thymus evidence to Zataria."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedThymolEquivalentMgRange",
+          "component": "thymol equivalent",
+          "unit": "mg",
+          "basis": null,
+          "representation": "range",
+          "value": [
+            1,
+            1.5
+          ],
+          "operator": null,
+          "raw": [
+            1,
+            1.5
+          ]
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/50/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://darumika.com/product/قطره-سرماخوردگی-و-ضد-سرفه-پلارژین-pelargin-cold-care-and-co/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "One source explicitly attributes extract mass to bottle, not to a serving; second omits basis. No verified DER, solvent, honey status, concentration or age eligibility. Preserve EMA preparation-specific restriction; do not import neonatal directions."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedExtractMg",
+          "component": "extract mass",
+          "unit": "mg",
+          "basis": null,
+          "representation": "scalar",
+          "value": 136.5,
+          "operator": null,
+          "raw": 136.5
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/50/identityEvidenceReview/supplementarySourceReview20261204/sources/1",
+      "sourceUrl": "https://shafacenter.com/product/drops-plarzhyn-pars-gyta-dar-and-30-ml/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "One source explicitly attributes extract mass to bottle, not to a serving; second omits basis. No verified DER, solvent, honey status, concentration or age eligibility. Preserve EMA preparation-specific restriction; do not import neonatal directions."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedExtractMg",
+          "component": "extract mass",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "bottle"
+          },
+          "representation": "scalar",
+          "value": 136.5,
+          "operator": null,
+          "raw": 136.5
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/52/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://rx1.ir/product/پماد-ب-ب-کلد-گل-دارو/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Per-gram basis newly documented. Preserve 28/30 g discrepancy and existing EMA age/seizure restrictions. Do not copy retailer infant-use claims."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedMarkerRangesMg/cineole",
+          "component": "cineole",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "g"
+          },
+          "representation": "range",
+          "value": [
+            12,
+            18
+          ],
+          "operator": null,
+          "raw": [
+            12,
+            18
+          ]
+        },
+        {
+          "sourceField": "reportedMarkerRangesMg/menthol",
+          "component": "menthol",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "g"
+          },
+          "representation": "range",
+          "value": [
+            11,
+            16
+          ],
+          "operator": null,
+          "raw": [
+            11,
+            16
+          ]
+        },
+        {
+          "sourceField": "reportedMarkerRangesMg/thymol",
+          "component": "thymol",
+          "unit": "mg",
+          "basis": {
+            "value": 1,
+            "unit": "g"
+          },
+          "representation": "range",
+          "value": [
+            1.4,
+            2.2
+          ],
+          "operator": null,
+          "raw": [
+            1.4,
+            2.2
+          ]
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/56/identityEvidenceReview/supplementarySourceReview20261204/sources/0",
+      "sourceUrl": "https://ebneyamin.ir/Store/شربت-آوی-پکت-دینه-120-میلی-لیتر/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Explicit volume basis newly established in a retailer table; no verified plant species, DER, solvent, ethanol or age indication. No change to partial legacy identity or clinical hold."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedLiquidThymeExtractMl",
+          "component": "liquid thyme extract",
+          "unit": "mL",
+          "basis": {
+            "value": 100,
+            "unit": "mL"
+          },
+          "representation": "scalar",
+          "value": 50,
+          "operator": null,
+          "raw": 50
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "sourcePath": "docs/review/clinical-coverage-reconciliation-20261203.json",
+      "jsonPointer": "/items/56/identityEvidenceReview/supplementarySourceReview20261204/sources/1",
+      "sourceUrl": "https://darunet.com/product/شربت-آوی-پکت-دینه-120-میلی-لیتری/",
+      "scope": "source_reported_not_verified",
+      "notes": [
+        "Explicit volume basis newly established in a retailer table; no verified plant species, DER, solvent, ethanol or age indication. No change to partial legacy identity or clinical hold."
+      ],
+      "observations": [
+        {
+          "sourceField": "reportedExtractPercent",
+          "component": "extract percentage, type not verified",
+          "unit": "%",
+          "basis": null,
+          "representation": "scalar",
+          "value": 50,
+          "operator": null,
+          "raw": 50
+        }
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "eligibleForDoseCalculation": false,
+      "dose": null
+    }
+  ]
+}

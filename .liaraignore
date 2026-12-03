@@ -31,6 +31,10 @@ firebase.web.generated.json
 .env
 .env.*
 !.env.example
+*.key
+*.p12
+*.pfx
+*.jks
 .git/
 .github/
 .idea/

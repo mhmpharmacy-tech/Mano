@@ -60,3 +60,35 @@ test('clinical review packet is content-bound, independently reviewed and never 
  ];
  for(const [packet,status] of cases)assert.deepEqual(assessCounselingReview(packet),{status,publicationAllowed:false,careCardTransferAllowed:false});
 });
+
+
+import {createAuthLimiter} from './care/auth-limiter.mjs';
+import {careRequestAllowed,exactBodyFields} from './care/request-policy.mjs';
+test('care request boundary denies cross-origin, cross-site, missing marker and unsupported methods',()=>{
+ const origin='https://care.example.invalid', headers={'x-mano-care':'1'};
+ assert.equal(careRequestAllowed('GET',headers,origin,false),true);
+ assert.equal(careRequestAllowed('POST',{...headers,origin,'sec-fetch-site':'same-origin'},origin,true),true);
+ for(const [method,h,json] of [
+  ['GET',{},false],['GET',{...headers,origin:'https://foreign.invalid'},false],
+  ['GET',{...headers,'sec-fetch-site':'cross-site'},false],
+  ['GET',{...headers,'sec-fetch-site':'same-site'},false],
+  ['POST',headers,true],['POST',{...headers,origin},false],
+  ['POST',{...headers,origin,'sec-fetch-site':'cross-site'},true],
+  ['HEAD',headers,false],['OPTIONS',headers,false],['DELETE',{...headers,origin},true]
+ ]) assert.equal(careRequestAllowed(method,h,origin,json),false,method);
+});
+test('authentication and logout bodies reject extra or inherited fields',()=>{
+ assert.equal(exactBodyFields({},[]),true);
+ assert.equal(exactBodyFields({invitation:'fixture'},['invitation']),true);
+ for(const body of [null,[],{invitation:'fixture',role:'pharmacist'},Object.create({invitation:'fixture'})])
+   assert.equal(exactBodyFields(body,['invitation']),false);
+ assert.equal(exactBodyFields({role:'family'},[]),false);
+});
+test('bounded local limiter enforces peer/global quotas, capacity and expiry',()=>{
+ let now=0;
+ const allow=createAuthLimiter({perPeer:2,total:3,capacity:2,windowMs:100,clock:()=>now});
+ assert.equal(allow('a'),true);assert.equal(allow('a'),true);assert.equal(allow('a'),false);
+ assert.equal(allow('b'),true);assert.equal(allow('c'),false);
+ now=101;assert.equal(allow('c'),true);assert.equal(allow('d'),true);assert.equal(allow('e'),false);
+ now=202;assert.equal(allow('e'),true);
+});

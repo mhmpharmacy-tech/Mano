@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { X509Certificate,createHash } from 'node:crypto';
+import { X509Certificate,createHash,randomBytes } from 'node:crypto';
 import https from 'node:https';
 import http from 'node:http';
 import { chromium } from 'playwright';
@@ -20,6 +20,8 @@ const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
 let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
+  await assert.rejects(verifyDatabase(pool));
+  await admin.query(readFileSync(new URL('history-records.sql',import.meta.url),'utf8'));
   assert.deepEqual(await verifyDatabase(pool),{databaseTls:true});
   // Only the disposable PostgreSQL fixture is used here. Production configuration
   // is never read, and operator access has a separate explicit opt-in.
@@ -86,7 +88,7 @@ try{
   console.log('PASS: Liara review ingress requires exact trusted peer, HTTPS scheme and origin; anonymous session denied');
     const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
   const audit=(await admin.query(auditSql)).rows;
-  assert.equal(audit.length,16);
+  assert.equal(audit.length,19);
   assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));
   // Negative test on the disposable database only; always roll back the temporary grant.
   const auditClient=await admin.connect();
@@ -95,13 +97,38 @@ try{
     await auditClient.query('REVOKE USAGE ON SCHEMA mano_care FROM mano_care_app');
     const changed=(await auditClient.query(auditSql)).rows;
     assert.equal(changed.find(row=>row.check_name==='06_schema_usage').passed,false);
+    await auditClient.query('GRANT USAGE ON SCHEMA mano_care TO mano_care_app');
+    await auditClient.query('GRANT SELECT(label) ON mano_care.accounts TO mano_care_app');
+    await auditClient.query('GRANT UPDATE(last_seen) ON mano_care.sessions TO mano_care_app');
+    await auditClient.query('GRANT TRUNCATE ON mano_care.cards TO mano_care_app');
+    const excessive=(await auditClient.query(auditSql)).rows;
+    for(const name of ['17_no_direct_account_access','18_no_direct_session_mutation','19_no_clinical_truncate']) {
+      assert.equal(excessive.find(row=>row.check_name===name).passed,false,name);
+    }
   } finally {
     try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
   }
   console.log('PASS: installation audit required grants, restricted roles and RLS; missing schema grant detected');
+  // Read-only restore quarantine checks: the running synthetic service is not isolated.
+  const quarantineSql=readFileSync(new URL('restore-quarantine-audit.sql',import.meta.url),'utf8');
+  const initialQuarantine=(await admin.query(quarantineSql)).rows;
+  assert.equal(initialQuarantine.length,10);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='01_correct_database').passed,true);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='02_owner_or_superuser').passed,true);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='03_runtime_login_disabled').passed,false);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='04_no_runtime_connections').passed,false);
+  for(const name of ['05_no_restored_sessions','06_no_restored_credentials','07_no_restored_invitations','08_no_restored_challenges']){
+    assert.equal(initialQuarantine.find(row=>row.check_name===name).passed,true,name);
+  }
+
   const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
   const family=await operate(admin,'family',{label:'خانواده نمونه'});
   const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
+  const seededQuarantine=(await admin.query(quarantineSql)).rows;
+  for(const name of ['07_no_restored_invitations','09_no_active_restored_accounts','10_no_active_restored_pharmacies']){
+    assert.equal(seededQuarantine.find(row=>row.check_name===name).passed,false,name);
+  }
+  console.log('PASS: restore quarantine audit rejects connected runtime and seeded historical authorizations');
   await sendFamilyInvite('09100000000',family.invitation,{MANO_CARE_SMS_ENABLED:'true',KAVENEGAR_API_KEY:'a'.repeat(64),MANO_CARE_SMS_TEMPLATE:'test'},async(_url,opts)=>{
     assert.equal(opts.body.get('token'),family.invitation);return Response.json({return:{status:200},entries:[{messageid:1}]});});
   const site=new URL('https://localhost:18348');
@@ -143,6 +170,38 @@ try{
   assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
   const desk=s.getByTestId('private-care-desk');
+  const privacy=profile.getByTestId('private-care-privacy-notice');
+  await privacy.locator('summary').click();
+  await privacy.getByText(/حذف دائمی داده، مدت نگهداری/).waitFor();
+  await privacy.getByText(/نام واقعی، کد ملی/).waitFor();
+  const lab=profile.getByTestId('child-lab-worksheet');
+  await lab.locator('summary').click();
+  for (const [label,value] of [['نام آزمایش','نمونه'],['نتیجه عددی','۱۲٫۵'],['حد پایین چاپ‌شده','۱۰'],['حد بالای چاپ‌شده','۱۵'],['واحد کنار نتیجه','mg/L'],['واحد محدوده مرجع','mg/dL']]) {
+    await lab.getByLabel(label,{exact:true}).fill(value);
+  }
+  await lab.getByRole('checkbox').first().check();
+  await lab.getByText(/واحدها یکسان نیستند/).waitFor();
+  await lab.getByLabel('واحد محدوده مرجع').fill('mg/L');
+  assert.equal(await lab.getByRole('checkbox').first().isChecked(),false);
+  await lab.getByRole('checkbox').first().check();
+  await lab.getByText(/در محدوده عددی چاپ‌شده/).waitFor();
+  await lab.getByRole('checkbox').nth(1).check();
+  await lab.getByRole('alert').waitFor();
+  assert.equal(await lab.getByText(/در محدوده عددی چاپ‌شده/).count(),0);
+  await lab.getByRole('button',{name:'پاک کردن کاربرگ'}).click();
+  await lab.locator('summary').click();
+  assert.equal(await profile.getByTestId('unified-product-review').count(),0);
+  const reviewDesk=desk.getByTestId('unified-product-review');
+  await reviewDesk.locator('summary').click();
+  await reviewDesk.getByLabel('جست‌وجو',{exact:true}).fill('آموراکس');
+  const choices=reviewDesk.getByRole('checkbox');
+  assert.equal(await choices.count(),2);
+  await choices.nth(0).check();
+  await choices.nth(1).check();
+  const comparison=reviewDesk.getByTestId('product-comparison');
+  await comparison.getByText('125 mg/5 mL',{exact:true}).waitFor();
+  await comparison.getByText('250 mg/5 mL',{exact:true}).waitFor();
+  await reviewDesk.locator('summary').click();
   const guard=desk.getByTestId('private-liquid-consistency');
   await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
   for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await guard.locator('[name='+name+']').fill(value);
@@ -191,12 +250,29 @@ try{
   const retryRequest=f.waitForRequest(req=>req.url().endsWith('/api/care/children')&&req.method()==='POST');
   await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
   assert.equal((await retryRequest).postDataJSON().id,lostId);
-  await profile.getByText(/کودک نمونه ·/).waitFor();
+  await profile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
   console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
+  // A verified pharmacist in another pharmacy must not see or modify an active case.
+  const otherPharmacy=await operate(admin,'pharmacy',{name:'داروخانه دوم آزمایشی'});
+  const otherStaff=await operate(admin,'pharmacist',{label:'داروساز دوم آزمایشی',pharmacyId:otherPharmacy.id,verificationRef:'TEST-ONLY'});
+  const otherStaffPage=await account(otherStaff.invitation);
+  const activeCaseId=(await admin.query('SELECT id FROM mano_care.cases WHERE family_id=$1',[family.accountId])).rows[0].id;
+  const staffIsolation=await otherStaffPage.evaluate(async caseId=>{
+    const headers={'x-mano-care':'1'};
+    const session=await fetch('/api/care/session',{headers});
+    const actor=await session.json();
+    const context={...headers,'x-mano-context':actor.context};
+    const response=await fetch('/api/care/workspace',{headers:context});
+    const data=await response.json();
+    const denied=await fetch('/api/care/cases/'+caseId+'/message',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),text:'Synthetic cross-pharmacy test'})});
+    return {role:actor.role,session:session.status,workspace:response.status,cases:data.cases.length,children:data.children.length,denied:denied.status,cache:response.headers.get('cache-control')};
+  },activeCaseId);
+  assert.deepEqual(staffIsolation,{role:'pharmacist',session:200,workspace:200,cases:0,children:0,denied:404,cache:'no-store'});
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
   const issueForm=desk.getByTestId('private-care-issue-form');
@@ -222,6 +298,78 @@ try{
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor();
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
+  const history = cards.getByTestId('private-care-labs-followups');
+  await history.getByTestId('private-lab-toggle-btn').click();
+  const labForm = history.getByTestId('private-lab-form');
+  await labForm.locator('[name=panelLabel]').fill('خلاصه آزمایش ساختگی');
+  await labForm.locator('[name=measuredDate]').fill('۱۴۰۵/۰۹/۱۳');
+  await labForm.locator('[name=urgency]').selectOption('physician_review');
+  await labForm.locator('[name=summaryText]').fill('مقدار آزمایشی ثبت‌شده');
+  await labForm.getByRole('button', { name: 'ذخیره خلاصه آزمایش' }).click();
+  await history.getByText('مقدار آزمایشی ثبت‌شده', { exact: true }).waitFor();
+
+  await f.goto(site.origin+'/?autostart=1#/my-child');
+  await profile.locator('[name=alias]').fill('کودک دوم آزمایشی');
+  await profile.locator('[name=ageMonths]').fill('48');
+  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await profile.getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت', {exact:true}).waitFor();
+  const secondChildId = (await admin.query('SELECT id FROM mano_care.children WHERE family_id=$1 AND alias=$2',
+    [family.accountId, 'کودک دوم آزمایشی'])).rows[0].id;
+  await profile.getByRole('button',{name:'مشاهده کارت‌ها و پیگیری'}).click();
+
+  const rejectedSibling = await f.evaluate(async ({ caseId, childId }) => {
+    const headers = { 'x-mano-care': '1' };
+    const { context } = await fetch('/api/care/session', { headers }).then(response => response.json());
+    return (await fetch('/api/care/followups', {
+      method: 'POST', headers: { ...headers, 'x-mano-context': context, 'content-type': 'application/json' },
+      body: JSON.stringify({ id: crypto.randomUUID(), caseId, childId, symptomTrend: 'unchanged',
+        adherence: 'as_directed', actionLevel: 'pharmacist_review', noteText: 'پیگیری ساختگی ناسازگار' }),
+    })).status;
+  }, { caseId: activeCaseId, childId: secondChildId });
+  assert.equal(rejectedSibling, 409);
+
+  const followupToggle = history.getByTestId('private-followup-toggle-btn');
+  const followupForm = history.getByTestId('private-followup-form');
+  await followupToggle.click();
+  assert.equal(await followupForm.locator('[name=childId]').inputValue(), '');
+  assert.equal(await followupForm.locator('[name=caseId]').isDisabled(), true);
+  await followupForm.locator('[name=childId]').selectOption(lostId);
+  await followupForm.locator('[name=caseId]').selectOption(activeCaseId);
+  await followupForm.getByText('پرسش پروندهٔ انتخاب‌شده: پرسش آزمایشی', {exact:true}).waitFor();
+  await followupForm.locator('[name=noteText]').fill('پیش‌نویس کودک اول');
+  await followupForm.locator('[name=childId]').selectOption(secondChildId);
+  assert.equal(await followupForm.locator('[name=caseId] option').count(), 1);
+  assert.equal(await followupForm.locator('[name=caseId]').inputValue(), '');
+  assert.equal(await followupForm.locator('[name=noteText]').inputValue(), '');
+  await followupToggle.click();
+
+  for (const [caseId, note] of [[activeCaseId, 'پیگیری ساختگی مشترک'], ['', 'پیگیری ساختگی خصوصی']]) {
+    await followupToggle.click();
+    await followupForm.locator('[name=childId]').selectOption(lostId);
+    await followupForm.locator('[name=caseId]').selectOption(caseId);
+    await followupForm.locator('[name=symptomTrend]').selectOption('unchanged');
+    await followupForm.locator('[name=adherence]').selectOption('as_directed');
+    await followupForm.locator('[name=actionLevel]').selectOption('pharmacist_review');
+    await followupForm.locator('[name=noteText]').fill(note);
+    await followupForm.getByRole('button', { name: 'ثبت پیگیری منزل' }).click();
+    await history.getByText(note, { exact: true }).waitFor();
+  }
+  async function historyFrom(page) {
+    return page.evaluate(async () => {
+      const headers = { 'x-mano-care': '1' };
+      const { context } = await fetch('/api/care/session', { headers }).then(response => response.json());
+      const { labs, followups } = await fetch('/api/care/workspace', {
+        headers: { ...headers, 'x-mano-context': context },
+      }).then(response => response.json());
+      return { labs: labs.map(row => row.summaryText), followups: followups.map(row => row.noteText).sort() };
+    });
+  }
+  await admin.query(readFileSync(new URL('history-records.sql', import.meta.url), 'utf8'));
+  assert.deepEqual(await historyFrom(f), { labs: ['مقدار آزمایشی ثبت‌شده'], followups: ['پیگیری ساختگی خصوصی', 'پیگیری ساختگی مشترک'] });
+  assert.deepEqual(await historyFrom(s), { labs: [], followups: ['پیگیری ساختگی مشترک'] });
+  assert.deepEqual(await historyFrom(otherStaffPage), { labs: [], followups: [] });
+  await otherStaffPage.close();
+  console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
@@ -302,7 +450,20 @@ try{
   assert.deepEqual(counts,{cards:2,recalls:1});
   const reviewRows=(await admin.query("SELECT review->>'mode' AS mode,review->>'version' AS version FROM mano_care.cards ORDER BY issued_at")).rows;
   assert.deepEqual(reviewRows,[{mode:'liquid',version:'review-v1'},{mode:'other',version:'review-v1'}]);
+  await followupToggle.click();
+  await followupForm.locator('[name=childId]').selectOption(lostId);
+  await followupForm.locator('[name=caseId]').selectOption(activeCaseId);
+  await followupForm.locator('[name=noteText]').fill('پیش‌نویس آزمایشی پس از لغو دسترسی');
   f.once('dialog',d=>d.accept());await oldCard.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await oldCard.getByText('دسترسی داروخانه لغو شده است.').waitFor();
+  await followupForm.getByRole('status').waitFor();
+  assert.equal(await followupForm.getByRole('button', {name:'ثبت پیگیری منزل'}).isDisabled(), true);
+  assert.equal(await followupForm.locator('[name=noteText]').inputValue(), 'پیش‌نویس آزمایشی پس از لغو دسترسی');
+  await followupForm.locator('[name=caseId]').selectOption('');
+  assert.equal(await followupForm.getByRole('button', {name:'ثبت پیگیری منزل'}).isDisabled(), false);
+  await followupToggle.click();
+  console.log('PASS: child switching clears drafts and revoked case selections require a new destination');
+  assert.deepEqual(await historyFrom(s), { labs: [], followups: [] });
+  assert.deepEqual(await historyFrom(f), { labs: ['مقدار آزمایشی ثبت‌شده'], followups: ['پیگیری ساختگی خصوصی', 'پیگیری ساختگی مشترک'] });
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
   // Withdrawal of a non-recalled, issued card must not expose directions as current.
   const issued=cards.locator('article').filter({has:f.getByText('درخواست اصلاح آزمایشی',{exact:true})});
@@ -319,6 +480,9 @@ try{
   });
   assert.equal(withdrawn.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
   assert.equal(withdrawn.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').withdrawn,true);
+  await issued.getByText('سوابق ثبت‌شده حذف نشده‌اند.',{exact:true}).waitFor();
+  const retained=(await admin.query('SELECT count(*)::int AS n FROM mano_care.cases WHERE family_id=$1 AND withdrawn_at IS NOT NULL',[family.accountId])).rows[0].n;
+  assert.equal(retained,2,'Withdrawal preserves history; it is not an erasure endpoint');
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,2);
   await refresh(desk);
   await desk.getByText('درخواست اصلاح آزمایشی',{exact:true}).waitFor({state:'hidden'});
@@ -326,7 +490,21 @@ try{
   await assert.rejects(operate(admin,'recover',{accountId:family.accountId,identityRechecked:false}));
   const statusBefore=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
   assert.equal(statusBefore,200);
+  // Model an additional signed-in family device with a separate session in the disposable fixture.
+  const additionalToken=randomBytes(32).toString('base64url');
+  await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES ($1,$2)',[createHash('sha256').update(additionalToken).digest('hex'),family.accountId]);
+  const additionalBefore=await transaction(pool,async client=>{
+    await setSession(client,additionalToken);
+    return (await client.query('SELECT id FROM mano_care.actor()')).rows[0]?.id;
+  });
+  assert.equal(additionalBefore,family.accountId);
   const recovered=await operate(admin,'recover',{accountId:family.accountId,identityRechecked:true});
+  const additionalAfter=await transaction(pool,async client=>{
+    await setSession(client,additionalToken);
+    return (await client.query('SELECT id FROM mano_care.actor()')).rowCount;
+  });
+  assert.equal(additionalAfter,0);
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.sessions WHERE account_id=$1',[family.accountId])).rows[0].n,0);
   assert.equal(recovered.accountId,family.accountId);
   const oldStatus=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
   assert.equal(oldStatus,401);
@@ -337,11 +515,8 @@ try{
   assert.equal((await oldAssertion).status(),401);
   const fresh=await account(recovered.invitation,true);
   const freshProfile=fresh.getByTestId('private-care-profile');
-  await freshProfile.getByText(/کودک نمونه ·/).waitFor();
-  await freshProfile.locator('[name=alias]').fill('کودک دوم آزمایشی');
-  await freshProfile.locator('[name=ageMonths]').fill('48');
-  await freshProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
-  await freshProfile.getByText(/کودک دوم آزمایشی ·/).waitFor();
+  await freshProfile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
+  await freshProfile.getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت', {exact:true}).waitFor();
   await freshProfile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   const freshDesk=fresh.getByTestId('private-care-desk');
   await freshDesk.locator('[name=childId]').waitFor();
@@ -370,6 +545,44 @@ try{
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
   assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  // Exercise both absolute and inactivity expiry without waiting or touching real records.
+  for(const expiry of ['idle','absolute']){
+    const expiredToken=randomBytes(32).toString('base64url');
+    await admin.query(`INSERT INTO mano_care.sessions(digest,account_id,last_seen,expires_at)
+      VALUES ($1,$2,CASE WHEN $3='idle' THEN now()-interval '31 minutes' ELSE now() END,
+      CASE WHEN $3='absolute' THEN now()-interval '1 minute' ELSE now()+interval '1 hour' END)`,
+      [createHash('sha256').update(expiredToken).digest('hex'),second.accountId,expiry]);
+    const denied=await transaction(pool,async client=>{
+      await setSession(client,expiredToken);
+      return (await client.query('SELECT id FROM mano_care.actor()')).rowCount;
+    });
+    assert.equal(denied,0,expiry);
+  }
+  // Hold the account lock, revoke the session, then verify the waiting HTTP request cannot reuse it.
+  const lockClient=await admin.connect();
+  const cookieToken=(await other.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
+  assert.ok(cookieToken);
+  let waiting;
+  try {
+    await lockClient.query('BEGIN');
+    await lockClient.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[second.accountId]);
+    waiting=other.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+    // The account lock is shared with authentication/recovery; observe a blocked care transaction.
+    let blocked=false;
+    for(let i=0;i<40;i++){
+      const result=await admin.query("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name='mano-care' AND wait_event_type='Lock' AND wait_event='advisory') AS blocked");
+      if(result.rows[0].blocked){blocked=true;break;}
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    assert.equal(blocked,true,'Request must wait for the account lock');
+    await lockClient.query('DELETE FROM mano_care.sessions WHERE digest=$1',[createHash('sha256').update(cookieToken).digest('hex')]);
+    await lockClient.query('COMMIT');
+    assert.equal(await waiting,401);
+  } finally {
+    await lockClient.query('ROLLBACK').catch(()=>{});
+    lockClient.release();
+    if(waiting) await waiting.catch(()=>{});
+  }
   // A new runtime pool must read the committed records from the same durable store.
   // This is a reconnect test, not a backup restore or server-crash simulation.
   const reconnected=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);

@@ -1,0 +1,152 @@
+{
+  "productKey": "base:sanostol-plus-iron",
+  "sourceType": "photographed_carton",
+  "reviewDate": "2026-12-03",
+  "evidenceScope": "Transcription of the nutrient panel on the pictured presentation. Compound and nutrient amounts are separate printed quantities. No administration regimen or clinical authorization.",
+  "photosSha256": {
+    "front": "4fb5e8b44c247b2c1f9951789b196e82b3e0a6b6119500df7b5a0cae82c79344",
+    "compositionPanel": "78ed0e084952b02c3b7f592624ecd851fbc55fa5df87f6b6ec6f40d685b68b0c"
+  },
+  "nameOnCarton": "multi-sanostol with Iron (Plus)",
+  "form": "oral syrup",
+  "pack": {
+    "value": 155,
+    "unit": "mL"
+  },
+  "countryOfManufacture": "Iran",
+  "authorizationHolder": "Rougine Pharmed Co.",
+  "manufacturer": null,
+  "compositionBasis": {
+    "value": 5,
+    "unit": "mL"
+  },
+  "composition": [
+    {
+      "nutrient": "A",
+      "amount": 1200,
+      "unit": "IU",
+      "labelForm": {
+        "name": "retinyl palmitate",
+        "amount": 0.66,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "C",
+      "amount": 50,
+      "unit": "mg",
+      "labelForm": {
+        "name": "ascorbic acid"
+      }
+    },
+    {
+      "nutrient": "E",
+      "amount": 9,
+      "unit": "IU",
+      "labelForm": {
+        "name": "alpha tocopheryl acetate",
+        "amount": 9,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "D3",
+      "amount": 400,
+      "unit": "IU",
+      "labelForm": {
+        "name": "cholecalciferol",
+        "amount": 10,
+        "unit": "mcg"
+      }
+    },
+    {
+      "nutrient": "B1",
+      "amount": 0.8,
+      "unit": "mg",
+      "labelForm": {
+        "name": "thiamine hydrochloride",
+        "amount": 1,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "B2",
+      "amount": 0.8,
+      "unit": "mg",
+      "labelForm": {
+        "name": "riboflavin sodium phosphate",
+        "amount": 1,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "niacin",
+      "amount": 5,
+      "unit": "mg",
+      "labelForm": {
+        "name": "nicotinamide"
+      }
+    },
+    {
+      "nutrient": "B5",
+      "amount": 2,
+      "unit": "mg",
+      "labelForm": {
+        "name": "panthenol"
+      }
+    },
+    {
+      "nutrient": "B6",
+      "amount": 0.4,
+      "unit": "mg",
+      "labelForm": {
+        "name": "pyridoxine hydrochloride",
+        "amount": 0.5,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "calcium",
+      "amount": 5,
+      "unit": "mg",
+      "labelForm": {
+        "name": "calcium gluconate",
+        "amount": 25,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "calcium",
+      "amount": 2.3,
+      "unit": "mg",
+      "labelForm": {
+        "name": "calcium phospholactate",
+        "amount": 25,
+        "unit": "mg"
+      }
+    },
+    {
+      "nutrient": "folic acid",
+      "amount": 150,
+      "unit": "mcg"
+    },
+    {
+      "nutrient": "B12",
+      "amount": 5,
+      "unit": "mcg",
+      "labelForm": {
+        "name": "cyanocobalamin"
+      }
+    },
+    {
+      "nutrient": "iron",
+      "amount": 10,
+      "unit": "mg",
+      "labelForm": {
+        "name": "ferrous gluconate",
+        "amount": 86.4,
+        "unit": "mg"
+      }
+    }
+  ]
+}

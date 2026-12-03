@@ -16,28 +16,28 @@ import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCard
 import com.example.ui.components.ManoInput
 
-@Composable fun CounselingReviewDeskNative(){
+@Composable fun CounselingReviewDeskNative(productName: String = ""){
  val context=LocalContext.current
  val registry=remember(context){CounselingReview.read(runCatching{context.assets.open("counseling-review.json").bufferedReader().use{it.readText()}}.getOrNull())}
- var expanded by remember{mutableStateOf(false)}
- var draft by remember{mutableStateOf(CounselingReviewDraft())}
- var confirmed by remember{mutableStateOf(false)}
+ var expanded by remember(productName){mutableStateOf(false)}
+ var draft by remember(productName){mutableStateOf(CounselingReviewDraft(product=productName))}
+ var confirmed by remember(productName){mutableStateOf(false)}
  fun change(d:CounselingReviewDraft){draft=d;confirmed=false}
- ManoCard(title="پرونده مشاوره اختصاصی دارو",testTag="counseling_review_desk"){
-  Text("مستندسازی عمومی فرآورده برای بازبینی مستقل، نه نسخه بیمار. اطلاعات شخصی کودک یا خانواده وارد نکنید.",style=MaterialTheme.typography.bodySmall)
+ ManoCard(title="پرونده مشاوره اختصاصی فرآورده",testTag="counseling_review_desk"){
+  Text("مستندسازی عمومی فرآورده برای بازبینی مستقل، نه نسخه بیمار. اطلاعات شخصی کودک یا خانواده وارد نکنید. تغییر نام، شناسه بسته یا مرجع برچسب، مستندات بخش‌ها را پاک می‌کند تا اطلاعات نسخه قبلی منتقل نشود.",style=MaterialTheme.typography.bodySmall)
   if(registry==null)Text("رجیستر معتبر نیست؛ بازبینی متوقف است.",color=MaterialTheme.colorScheme.error)
   else{
    ManoButton(text=if(expanded)"بستن پرونده" else "تکمیل پرونده مستندات",onClick={expanded=!expanded},variant=ManoButtonVariant.Outlined,fullWidth=true)
    if(expanded){
     Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
-     ManoInput(value=draft.product,onValueChange={change(draft.copy(product=it.take(1000)))},label="نام دقیق فرآورده و سازنده")
-     ManoInput(value=draft.identity,onValueChange={change(draft.copy(identity=it.take(1000)))},label="شناسه بسته، شکل و غلظت")
-     ManoInput(value=draft.label,onValueChange={change(draft.copy(label=it.take(1000)))},label="مرجع برچسب، نسخه و تاریخ")
+     ManoInput(value=draft.product,onValueChange={change(draft.copy(product=it.take(1000),identity="",label="",sections=emptyMap()))},label="نام دقیق فرآورده و سازنده")
+     ManoInput(value=draft.identity,onValueChange={change(draft.copy(identity=it.take(1000),label="",sections=emptyMap()))},label="شناسه بسته، شکل و غلظت")
+     ManoInput(value=draft.label,onValueChange={change(draft.copy(label=it.take(1000),sections=emptyMap()))},label="مرجع برچسب، نسخه و تاریخ")
      registry.fields.forEach{f->
       val s=draft.sections[f.id]?:CounselingReviewSection()
       fun section(v:CounselingReviewSection){change(draft.copy(sections=draft.sections+(f.id to v)))}
       Text(f.title,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.bodySmall)
-      var menu by remember(f.id){mutableStateOf(false)}
+      var menu by remember(productName,f.id){mutableStateOf(false)}
       val statuses=mapOf("unknown" to "نامعلوم","documented" to "مستند اولیه","not_applicable" to "عدم کاربرد گزارش‌شده")
       ManoButton(text=statuses[s.status].orEmpty(),onClick={menu=true},variant=ManoButtonVariant.Outlined,fullWidth=true,testTag="counseling_status_"+f.id)
       DropdownMenu(expanded=menu,onDismissRequest={menu=false}){statuses.forEach{(id,title)->DropdownMenuItem(text={Text(title)},onClick={section(CounselingReviewSection(status=id));menu=false})}}
@@ -50,7 +50,7 @@ import com.example.ui.components.ManoInput
       Checkbox(checked=confirmed,onCheckedChange={confirmed=it})
       Text("صرفاً مستندسازی اولیه؛ بررسی مستقل لازم است.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.weight(1f))
      }
-     ManoButton(text="پاک کردن پیش‌نویس",onClick={change(CounselingReviewDraft())},variant=ManoButtonVariant.Outlined,fullWidth=true)
+     ManoButton(text="پاک کردن پیش‌نویس",onClick={change(CounselingReviewDraft(product=productName))},variant=ManoButtonVariant.Outlined,fullWidth=true)
      val output=CounselingReview.build(registry,draft,confirmed)
      if(output==null)Text("هویت، مرجع، اطلاعات بخش‌های انتخاب‌شده و تأیید رونویسی لازم است.",style=MaterialTheme.typography.bodySmall)
      else SelectionContainer{Text(output,style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("counseling_review_draft"))}

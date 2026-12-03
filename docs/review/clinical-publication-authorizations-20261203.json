@@ -1,0 +1,1861 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "mode": "claim_level_editorial_authorization_review_only",
+  "policy": {
+    "ownerAuthorization": "2026-12-03: owner accepts claim-specific direct verification against UpToDate OR another appropriate authoritative reference as initial clinical evidence acceptance; independent clinical audit may follow controlled code merge.",
+    "scope": "Individual claims only; no product-level clinical approval, local label verification, executable dose, or deployment authorization.",
+    "requirement": "Directly read a claim-specific authoritative reference (e.g. UpToDate, FDA, EMA, CDC, AAP, professional guideline, official label or appropriate systematic review). Match population, intervention, scope and strength of evidence; indexed snippets alone insufficient. Retain historical sources without implying direct verification.",
+    "releaseGate": "Initial clinical evidence acceptance and owner authorization of individual wording are distinct from independent clinician sign-off, product/local label approval, executable dose, public UI release and deployment. Independent clinical audit is a post-merge remediation milestone before clinical release. Exact-head technical tests remain required.",
+    "mergeGate": "Independent clinician sign-off is not a prerequisite for a controlled development-code merge of reference-supported, non-executable educational material. Preserve review-only safeguards, visible attribution, exact-head technical checks and existing branch restrictions. No public clinical release, verified local product label, or executable dose is authorized by this decision alone.",
+    "postMergeClinicalAudit": "Record corrections, replacements and withdrawals with source, revision, responsible reviewer and change history. Do not mark independent review complete until it actually occurs."
+  },
+  "claims": [
+    {
+      "id": "montelukast-allergic-rhinitis-restriction",
+      "profileId": "montelukast-oral",
+      "textFa": "در رینیت آلرژیک، مونته‌لوکاست برای مواردی در نظر گرفته می‌شود که درمان‌های جایگزین پاسخ کافی نداده‌اند یا قابل تحمل نیستند.",
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "type": "indexed excerpt of linked guideline abstract; direct page returned no readable text",
+          "title": "The relationship between IgE and allergic disease — reference 43",
+          "url": "https://www.uptodate.com/contents/the-relationship-between-ige-and-allergic-disease/abstract/43",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "type": "accessible safety news reporting",
+          "title": "FDA Adds Boxed Warning to Montelukast Over Mental Health Risks",
+          "url": "https://www.medscape.com/viewarticle/926271",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "FDA",
+          "type": "primary regulatory safety communication",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ],
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "section": "Drug Safety Communication, March 4 2020",
+        "support": "Restriction to inadequate response or intolerance to alternatives."
+      },
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording."
+    },
+    {
+      "id": "montelukast-neuropsychiatric-boxed-warning",
+      "profileId": "montelukast-oral",
+      "textFa": "مونته‌لوکاست دارای هشدار جعبه‌ای FDA درباره عوارض جدی روانی و رفتاری، از جمله افکار یا رفتار خودکشی است. در صورت بروز تغییرات رفتاری یا خلقی جدید، مصرف را متوقف کرده و فوراً با پزشک تماس بگیرید.",
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "type": "indexed professional topic excerpt (adolescents and adults); direct page returned no readable text; not used to infer pediatric dose",
+          "url": "https://www.uptodate.com/contents/initiating-asthma-therapy-and-monitoring-in-adolescents-and-adults/print",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "type": "accessible safety news reporting",
+          "url": "https://www.medscape.com/viewarticle/926271",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "FDA",
+          "type": "primary regulatory warning including pediatric caregiver instructions",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ],
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "section": "Drug Safety Communication, March 4 2020",
+        "support": "Boxed warning and immediate stop/contact instructions."
+      },
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording."
+    },
+    {
+      "id": "gastroenteritis-ors-first-line",
+      "profileId": "ondansetron-oral",
+      "textFa": "در کودک مبتلا به اسهال حاد و کم‌آبی خفیف تا متوسط که قادر به نوشیدن است، ORS درمان اولیه جبران آب و الکترولیت است. کم‌آبی شدید یا اختلال گردش خون نیازمند ارزیابی فوری است.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Patient education: Acute diarrhea in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/print",
+          "type": "accessible patient education",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Diagnostic approach to diarrhea in children in resource-abundant settings",
+          "url": "https://www.uptodate.com/contents/6456",
+          "type": "indexed professional topic excerpt",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "IDSA",
+          "title": "Clinical Practice Guidelines for Infectious Diarrhea",
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "type": "professional guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "IDSA",
+        "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+        "section": "Recommendations 39–41",
+        "support": "Reduced-osmolarity ORS first-line; severe dehydration or shock requires urgent assessment."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "gastroenteritis-ondansetron-adjunct",
+      "profileId": "ondansetron-oral",
+      "textFa": "اندانسترون برای همه کودکان مبتلا به گاستروانتریت لازم نیست؛ پزشک در مرکز درمانی ممکن است برای کودک شش‌ماهه یا بزرگ‌تر با استفراغ و کم‌آبی خفیف تا متوسط یا عدم موفقیت ORS آن را در نظر بگیرد. این دارو جایگزین جبران مایعات نیست و توصیه خوددرمانی نیست.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Patient education: Acute diarrhea in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/print",
+          "type": "accessible patient education",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Canadian Paediatric Society",
+          "title": "Emergency department use of oral ondansetron for acute gastroenteritis-related vomiting",
+          "url": "https://cps.ca/en/documents/position/oral-ondansetron",
+          "type": "professional position statement",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "IDSA",
+          "title": "Clinical Practice Guidelines for Infectious Diarrhea",
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "type": "professional guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Canadian Paediatric Society",
+        "url": "https://cps.ca/en/documents/position/oral-ondansetron",
+        "section": "Conclusion and recommendations",
+        "support": "Selected ED patients six months or older with vomiting and mild/moderate dehydration or failed ORS; not routine home use."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "gastroenteritis-antidiarrheals",
+      "profileId": null,
+      "textFa": "در اسهال حاد کودکان، لوپرامید برای خوددرمانی توصیه نمی‌شود؛ درمان باید بر جبران مایعات و ارزیابی علت متمرکز باشد.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Patient education: Acute diarrhea in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/print",
+          "type": "accessible patient education",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "IDSA",
+          "title": "Clinical Practice Guidelines for Infectious Diarrhea",
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "type": "professional guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "IDSA",
+        "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+        "section": "Recommendation 47",
+        "support": "Do not give loperamide to children under 18 with acute diarrhea."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "cold-otc-efficacy-limits",
+      "profileId": "dextromethorphan-syrup",
+      "textFa": "شواهد سود بالینی داروهای بدون نسخه سرفه و سرماخوردگی در کودکان محدود است و این داروها طول دوره معمول سرماخوردگی را کاهش نمی‌دهند.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "The common cold in children: Management and prevention — linked systematic review abstracts",
+          "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67",
+          "type": "accessible linked abstracts, not full professional topic",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "FDA",
+          "title": "Should You Give Kids Medicine for Coughs and Colds?",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "type": "regulatory consumer guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Review",
+          "title": "The Use and Safety of Cough and Cold Medications in the Pediatric Population",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11809541/",
+          "type": "peer-reviewed review",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+        "section": "Consumer update",
+        "support": "Cold medicine does not hasten recovery; adverse effects can be serious."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "eczema-topical-steroid-potency",
+      "profileId": "hydrocortisone-skin",
+      "textFa": "قدرت کورتون موضعی در اگزمای کودکان به سن، شدت و محل ضایعه بستگی دارد؛ در صورت و نواحی حساس معمولاً قدرت پایین ترجیح دارد.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Corticosteroids for Atopic Dermatitis",
+          "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/",
+          "type": "guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NICE",
+          "title": "Atopic eczema in under 12s",
+          "url": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/",
+        "section": "Selecting a corticosteroid",
+        "support": "Age, site, flare and potency; low-potency on face and occluded areas."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "diaper-barrier-protection",
+      "profileId": "zinc-oxide-skin",
+      "textFa": "در درماتیت تحریکی پوشک، تعویض به‌موقع پوشک، پاک‌کردن ملایم پوست و استفاده از محافظ پوستی در هر تعویض اهمیت دارد.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Nappy rash",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+          "type": "clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+        "section": "Treatment and prevention",
+        "support": "Gentle cleansing, frequent changes and barrier cream with each change."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "tinea-avoid-unsupervised-steroids",
+      "profileId": "clotrimazole-betamethasone-skin",
+      "textFa": "مصرف خودسرانه کورتون یا ترکیب ضدقارچ و کورتون برای ضایعه مشکوک به تینیا می‌تواند بیماری را بدتر کند یا تشخیص را دشوار سازد.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Treatment of ringworm",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "type": "guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+        "section": "Key points and overview, October 21 2026",
+        "support": "Avoid steroid-containing creams on suspected ringworm; can worsen infection."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "red-eye-urgent-referral",
+      "profileId": "ketotifen-ophthalmic",
+      "textFa": "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ نیازمند ارزیابی فوری چشم‌پزشکی است.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Acute red eye",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "type": "pediatric clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+        "section": "Key point 3",
+        "support": "Sight-threatening signs require ophthalmological assessment."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "varicella-acyclovir-not-routine",
+      "profileId": "acyclovir-oral-suspension",
+      "textFa": "آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم به‌صورت روتین توصیه نمی‌شود؛ کودک پرخطر یا بیماری شدید نیازمند ارزیابی تخصصی است.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Clinical guidance for people at risk for severe varicella",
+          "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+          "type": "clinical guidance citing AAP",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+        "section": "Acyclovir treatment, citing AAP",
+        "support": "No routine oral acyclovir for typical uncomplicated varicella in otherwise healthy children; selected risk groups and severe disease differ."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-ferritin-inflammation-2026",
+      "profileId": "supplement-iron-1",
+      "textFa": "فریتین طبیعی در حضور التهاب یا عفونت لزوماً کمبود آهن کودک را رد نمی‌کند؛ آستانه تشخیصی با شرایط بالینی و راهنمای معتبر تفسیر شود.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
+          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "type": "2026 clinical report, indexed detailed excerpts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "ASH",
+          "title": "American Society of Hematology 2026 guidelines for diagnosis of iron deficiency",
+          "url": "https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "title": "Investigations",
+          "type": "authoritative clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+        "section": "Investigations",
+        "support": "Normal ferritin does not rule out iron deficiency with infection or inflammation; thresholds vary."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-accidental-overdose-urgent",
+      "profileId": "supplement-iron-1",
+      "textFa": "در شک به مصرف اتفاقی بیش از مقدار تجویزشده آهن، به‌خصوص مقدار نامشخص، فوراً برای ارزیابی با مرکز مسمومیت یا خدمات درمانی تماس بگیرید؛ منتظر علائم نمانید.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Iron poisoning",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "type": "clinical practice guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NIH ODS",
+          "title": "Iron fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+        "section": "Key points and children requiring assessment",
+        "support": "Unknown ingestion and symptomatic children need assessment; latent period possible."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "vitamin-d-infant-prevention-timing",
+      "profileId": "supplement-d3-1",
+      "textFa": "در توصیه فعلی CDC، مکمل ویتامین D شیرخوار شیرمادرخوار از روزهای نخست تولد آغاز می‌شود؛ زمان شروع و مقدار دریافتی از شیرخشک باید با دستورالعمل محلی تطبیق داده شود.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Vitamin D and Breastfeeding",
+          "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html",
+          "type": "public health guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "title": "Vitamin D Deficiency and Related Disorders",
+          "url": "https://emedicine.medscape.com/article/128762-overview",
+          "type": "indexed excerpt reporting two-month start; conflicting",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html",
+          "title": "When and how much / breastfed infants, April 14 2026",
+          "type": "authoritative clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html",
+        "section": "When and how much / breastfed infants, April 14 2026",
+        "support": "Vitamin D from shortly after birth; local regimen not inferred."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "probiotic-preterm-invasive-infection",
+      "profileId": "supplement-probiotic-4",
+      "textFa": "در نوزاد نارس، پروبیوتیک ممکن است موجب عفونت مهاجم و بالقوه کشنده شود؛ مصرف باید تنها با تصمیم تیم تخصصی انجام شود.",
+      "evidence": [
+        {
+          "publisher": "FDA",
+          "title": "FDA Raises Concerns About Probiotic Products Sold for Use in Hospitalized Preterm Infants",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+          "type": "regulatory safety communication",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+        "section": "Regulatory safety communication",
+        "support": "Potential invasive, fatal infection in hospitalized preterm infants. Specialist assessment essential."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "nasal-rinse-safe-water",
+      "profileId": "saline-nasal",
+      "textFa": "برای شست‌وشوی بینی با وسیله قابل پر کردن از آب استریل، مقطر یا جوشانده و سردشده استفاده شود، نه آب مستقیم لوله‌کشی.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Preventing Waterborne Germs at Home",
+          "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
+          "type": "public health guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
+        "section": "Neti pots or nasal rinses, November 10 2026",
+        "support": "Distilled, sterilized or boiled and cooled water; never straight tap water."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "ivy-extract-age-and-persistence",
+      "profileId": "ivy-dry-extract-syrup",
+      "textFa": "طبق EMA، فرآورده‌های تک‌جزئی برگ عشقه تحت پوشش مونوگراف برای کودک زیر دو سال منع مصرف دارند؛ تشدید یا تداوم علائم بیش از یک هفته هنگام مصرف نیازمند ارزیابی است. این مونوگراف ترکیبات چندگیاهی را پوشش نمی‌دهد.",
+      "evidence": [
+        {
+          "publisher": "EMA",
+          "title": "Hederae helicis folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "EMA",
+        "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+        "section": "HMPC conclusions and risks",
+        "support": "Ivy leaf medicines not for children under two; worsening or persistence beyond one week warrants assessment; combinations excluded."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "mebendazole-metronidazole-safety",
+      "profileId": "metronidazole-suspension",
+      "textFa": "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود.",
+      "evidence": [
+        {
+          "publisher": "DailyMed",
+          "title": "EMVERM prescribing information",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+          "type": "US drug label",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+        "section": "EMVERM section 5.3",
+        "support": "Avoid combination due to reported SJS/TEN."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "multivitamin-nutritional-adequacy",
+      "profileId": "supplement-multi-1",
+      "textFa": "کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ برنامه‌های پیشگیری وابسته به سن و کمبودهای مشخص جداگانه بررسی شوند.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Where We Stand: Vitamin Supplements for Children",
+          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren",
+          "type": "parent guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NIH ODS",
+          "title": "Multivitamin/mineral Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+          "title": "Remember, updated April 17 2026",
+          "type": "authoritative clinical or regulatory guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+        "section": "Remember, updated April 17 2026",
+        "support": "Healthy children usually obtain nutrients from balanced diet; individual needs vary."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "sleep-behavioral-first-line",
+      "textFa": "در بی‌خوابی کودکان، اصلاح عادات خواب و مداخلات رفتاری در اولویت است؛ ملاتونین نباید جایگزین ارزیابی علت بی‌خوابی یا روتین خواب شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Pharmacotherapy for insomnia in children and adolescents",
+          "url": "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "type": "indexed excerpt; direct page unreadable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+          "title": "Good sleep habits, updated January 22 2026",
+          "type": "authoritative clinical or regulatory guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+        "section": "Good sleep habits, updated January 22 2026",
+        "support": "Consistent routines and assessment of causes; melatonin is not a substitute."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "herbal-sleep-age-evidence-boundary",
+      "textFa": "شواهد مصرف سنتی گل ساعتی و بادرنجبویه برای خواب در مونوگراف‌های EMA به فرآورده‌های مشخص و افراد بالای ۱۲ سال محدود است؛ از این شواهد نمی‌توان ایمنی یا اثربخشی شربت ترکیبی در خردسالان را نتیجه گرفت.",
+      "evidence": [
+        {
+          "publisher": "EMA",
+          "title": "Passiflorae herba",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "EMA",
+          "title": "Melissae folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/melissae-folium",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "EMA",
+        "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+        "section": "HMPC conclusions; also Melissa leaf summary",
+        "support": "Traditional-use evidence, age over 12; combinations excluded. Both summaries directly reviewed."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "asthma-spacer-counseling",
+      "profileId": "salbutamol-mdi",
+      "textFa": "هنگام استفاده از اسپری سازگار با اسپیسر، هر پاف جداگانه داده شود و ماسک یا دهانی متناسب با توانایی کودک انتخاب شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Asthma inhaler techniques in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print",
+          "type": "indexed patient education excerpt; direct page unavailable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "MedlinePlus",
+          "title": "How to use an inhaler - with spacer",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000042.htm",
+          "type": "patient instructions",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Medications to Treat Asthma in Children",
+          "url": "https://www.healthychildren.org/english/health-issues/conditions/allergies-asthma/pages/medications-used-to-treat-asthma.aspx",
+          "type": "direct patient guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "MedlinePlus / AAP",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000042.htm",
+        "section": "Breathe in Slowly; Hold Your Breath",
+        "support": "One actuation at a time; AAP confirms age-appropriate mask use."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "asthma-ics-mouth-rinsing",
+      "profileId": "budesonide-nebulizer",
+      "textFa": "پس از مصرف کورتیکواستروئید استنشاقی، کودکی که توانایی شستن دهان دارد، دهان را با آب بشوید و آب را بیرون بریزد. برای خردسالان روش مناسب با داروساز یا پزشک بررسی شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Asthma inhaler techniques in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print",
+          "type": "indexed patient education excerpt; direct page unavailable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "DailyMed",
+          "title": "Pulmicort Respules",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
+          "type": "US prescribing information",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "MedlinePlus",
+          "title": "How to use an inhaler - with spacer",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000042.htm",
+          "type": "direct patient instructions",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "DailyMed",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
+        "section": "Pulmicort Respules prescribing information; local effects",
+        "support": "Mouth rinsing after inhalation; MedlinePlus supports spitting out water."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "growth-velocity-assessment-before-supplements",
+      "profileId": "supplement-amino-growth-1",
+      "textFa": "افت سرعت رشد کودک نیازمند بررسی اندازه‌گیری‌های سریالی و علل زمینه‌ای است؛ مکمل رشد جایگزین ارزیابی بالینی نیست.",
+      "evidence": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "title": "Child with Suspected Short Stature",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "type": "referral guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Normal growth patterns in infants and prepubertal children",
+          "url": "https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children",
+          "type": "indexed introduction; direct text unavailable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "title": "Using Growth Hormone Therapy in Children: Indications, Safety, and Efficacy",
+          "url": "https://www.medscape.org/viewarticle/760933",
+          "type": "older CME indexed excerpt; direct page inaccessible",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Pediatric Endocrine Society",
+        "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+        "section": "Referral guideline: history, referral and previous growth charts",
+        "support": "Declining growth velocity warrants evaluation and longitudinal growth data; supplement is not a substitute."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "vitamin-a-preformed-versus-carotenoids",
+      "profileId": "supplement-multi-5",
+      "textFa": "برای ارزیابی خطر دریافت بیش از حد ویتامین A، مقدار ویتامین A پیش‌ساخته مانند رتینول از بتاکاروتن تفکیک شود؛ حد بالای تغذیه‌ای پیش‌ساخته شامل همه منابع آن است.",
+      "evidence": [
+        {
+          "publisher": "NIH ODS",
+          "title": "Vitamin A and Carotenoids",
+          "url": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "NIH ODS",
+        "url": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+        "section": "Tolerable upper intake levels for preformed vitamin A",
+        "support": "UL applies to preformed vitamin A from food and supplements, not beta-carotene."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "immune-nutrients-no-general-infection-claim",
+      "profileId": "supplement-immune-nutrients-1",
+      "textFa": "در بیشتر موارد، افزایش مصرف مکمل ویتامین و مواد معدنی در کودک بدون کمبود، برای پیشگیری از عفونت سود اثبات‌شده‌ای ندارد؛ اصلاح کمبود و شواهد اختصاصی هر ماده جداگانه بررسی شوند.",
+      "evidence": [
+        {
+          "publisher": "NIH ODS",
+          "title": "Dietary Supplements for Immune Function and Infectious Diseases",
+          "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+          "type": "consumer guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "priorTextFa": "در کودک بدون کمبود ریزمغذی، افزایش مصرف مکمل به‌طور عمومی برای پیشگیری از عفونت سود اثبات‌شده ندارد؛ اصلاح کمبود و شواهد اختصاصی هر ماده جداگانه ارزیابی می‌شوند.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "NIH ODS",
+        "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+        "section": "Vitamins and Minerals",
+        "support": "In most cases, increasing vitamin/mineral intake in people without deficiency does not prevent infections. Preserve exceptions."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "melatonin-safe-storage-pediatric",
+      "textFa": "ملاتونین را مانند سایر داروها و مکمل‌ها دور از دید و دسترس کودک نگهداری کنید. در بلع اتفاقی بیش از مقدار تجویزشده با مرکز مسمومیت یا خدمات درمانی تماس بگیرید؛ در اختلال تنفس، تشنج یا کاهش هوشیاری فوراً کمک اورژانسی بگیرید.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "title": "Emergency Department Visits for Unsupervised Pediatric Melatonin Ingestion — United States, 2019–2022",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+          "type": "surveillance report March 7 2024",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Poison Control",
+          "title": "Potential uses and benefits of melatonin",
+          "url": "https://www.poison.org/articles/melatonin",
+          "type": "direct toxicology guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Melatonin poisoning and safe storage",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+          "type": "directly reviewed authoritative reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+        "section": "Melatonin poisoning and safe storage",
+        "support": "Secure storage and emergency signs confirmed; poison center assessment supported by Poison Control and CDC."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "melatonin-formulation-label-uncertainty",
+      "textFa": "مقدار ملاتونین و نوع فرآورده باید از برچسب معتبر همان محصول بررسی شود؛ شواهد مغایرت محتویات پاستیل‌های آمریکا به غلظت قطره‌های ایرانی قابل تعمیم کمی نیست.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "title": "Majority of Melatonin Gummies in the US Inaccurately Labeled",
+          "url": "https://www.medscape.com/viewarticle/991215",
+          "type": "indexed news excerpt; direct page inaccessible",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "title": "Emergency Department Visits for Unsupervised Pediatric Melatonin Ingestion — United States, 2019–2022",
+          "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+          "type": "surveillance report March 7 2024",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Melatonin poisoning and supplement content",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+          "type": "directly reviewed authoritative reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+        "section": "Melatonin poisoning and supplement content",
+        "support": "US supplement content variability warrants checking product; no quantitative extrapolation to Iranian drops."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "omega3-adhd-treatment-evidence",
+      "profileId": "supplement-omega-1",
+      "textFa": "امگا ۳ نقش تغذیه‌ای دارد؛ مرور کاکرین ۲۰۲۳ در کودکان و نوجوانان مبتلا به ADHD، برای مجموع علائم ارزیابی‌شده توسط والدین، سودی از مکمل‌های اسید چرب غیراشباع نسبت به دارونما نشان نداد. این مکمل‌ها جایگزین درمان استاندارد نیستند.",
+      "evidence": [
+        {
+          "publisher": "NICE",
+          "title": "ADHD: diagnosis and management NG87",
+          "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Cochrane",
+          "title": "PUFA supplements for ADHD in children and adolescents",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "type": "systematic review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "ADHD overview, linked reference abstracts",
+          "url": "https://www.uptodate.com/contents/attention-deficit-hyperactivity-disorder-in-children-and-adolescents-overview-of-treatment-and-prognosis/abstract/6%2C132",
+          "type": "linked abstract",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "priorTextFa": "امگا ۳ نقش تغذیه‌ای دارد، اما NICE مکمل اسیدهای چرب را برای درمان ADHD کودکان و نوجوانان توصیه نمی‌کند.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Cochrane",
+        "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+        "section": "2023 systematic review; authors' conclusions",
+        "support": "High certainty no effect on parent-rated total ADHD symptoms; some low-certainty signals; no replacement for standard treatment."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-formulation-elemental-content",
+      "profileId": "supplement-iron-3",
+      "textFa": "مقدار آهن عنصری مبنای مقایسه است؛ برابری مقدار به‌تنهایی برابری اثربخشی درمانی فرآورده‌ها را ثابت نمی‌کند.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
+          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "type": "2026 clinical report, indexed detailed excerpts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "RCH",
+          "title": "Iron deficiency",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "type": "clinical practice guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; no assertion of direct complete UpToDate/Medscape verification. Educational wording only.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Royal Children's Hospital",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+        "section": "Treatment; oral iron preparations",
+        "support": "Elemental content is basis of dosing and formulation comparison; selection also depends on tolerance and preparation. Equal elemental quantity alone is not evidence of therapeutic equivalence."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact supported wording and visible references. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "asthma-ipratropium-severe-exacerbation",
+      "profileId": "ipratropium-salbutamol-nebulizer",
+      "textFa": "در حمله متوسط تا شدید یا شدید آسم کودک، ایپراتروپیوم استنشاقی ممکن است در درمان اولیه مرکز درمانی به بتا۲ آگونیست افزوده شود؛ این توصیه مجوز خوددرمانی با ترکیب ثابت نیست.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Asthma in children younger than 12 years: Quick-relief (rescue) treatment for acute symptoms",
+          "url": "https://www.uptodate.com/contents/asthma-in-children-younger-than-12-years-quick-relief-rescue-treatment-for-acute-symptoms",
+          "type": "indexed excerpt, general rescue agents",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "WHO",
+          "title": "Recommendations for the management of asthma in children and adolescents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK622554/",
+          "type": "2026 guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Canadian Paediatric Society",
+          "title": "Medical management: inhaled anticholinergics",
+          "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "در حمله شدید آسم کودک، ایپراتروپیوم نبولایزری ممکن است در مرکز درمانی به درمان اصلی افزوده شود؛ این توصیه مجوز خوددرمانی با ترکیب ثابت نیست.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Canadian Paediatric Society",
+        "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+        "section": "Medical management: inhaled anticholinergics",
+        "support": "Supports adjunct inhaled ipratropium during initial management of moderate-severe or severe exacerbations in clinical setting."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "eczema-antibiotic-stewardship",
+      "profileId": "fusidic-acid-skin",
+      "textFa": "در عفونت ثانویه اگزما، اگر کودک بدحالی سیستمیک ندارد، آنتی‌بیوتیک موضعی یا خوراکی به‌صورت روتین توصیه نمی‌شود؛ شدت و گستردگی عفونت باید ارزیابی شود.",
+      "evidence": [
+        {
+          "publisher": "NICE",
+          "title": "Secondary bacterial infection of eczema",
+          "url": "https://www.nice.org.uk/guidance/ng190/chapter/Recommendations",
+          "type": "indexed guideline recommendations",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NICE",
+          "title": "NG190 visual summary, page 1",
+          "url": "https://www.nice.org.uk/guidance/ng190/resources/visual-summary-pdf-9018190045",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "NICE",
+        "url": "https://www.nice.org.uk/guidance/ng190/resources/visual-summary-pdf-9018190045",
+        "section": "NG190 visual summary, page 1",
+        "support": "Nonroutine antibiotics in absence of systemic illness; extent, severity and complication risk guide decision."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "otitis-externa-nonintact-membrane",
+      "profileId": "neomycin-combination-ear",
+      "textFa": "در اوتیت خارجی کودک دو ساله یا بزرگ‌تر، در صورت پارگی قطعی یا مشکوک پرده صماخ یا وجود لوله تهویه، پزشک باید فرآورده موضعی غیراتوتوکسیک مناسب انتخاب کند.",
+      "evidence": [
+        {
+          "publisher": "AAO-HNSF",
+          "title": "Clinical practice guideline: acute otitis externa",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24491310/",
+          "type": "guideline abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "External otitis: linked references 1 and 2",
+          "url": "https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2",
+          "type": "linked guideline abstract, not complete professional topic",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "American Family Physician / AAO-HNSF",
+          "title": "Recommendations, diffuse AOE in patients aged 2 years or older",
+          "url": "https://www.aafp.org/afp/2014/1115/p731",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "در پارگی قطعی یا مشکوک پرده صماخ یا وجود لوله تهویه، انتخاب قطره غیراتوتوکسیک متناسب با تشخیص باید توسط پزشک انجام شود.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "American Family Physician / AAO-HNSF",
+        "url": "https://www.aafp.org/afp/2014/1115/p731",
+        "section": "Recommendations, diffuse AOE in patients aged 2 years or older",
+        "support": "Non-ototoxic topical selection when perforation or tube present."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "otitis-externa-reassessment",
+      "profileId": "ciprofloxacin-dexamethasone-ear",
+      "textFa": "در اوتیت خارجی کودک دو ساله یا بزرگ‌تر، اگر درمان اولیه طی ۴۸ تا ۷۲ ساعت پاسخ مناسب ایجاد نکند، پزشک باید تشخیص و درمان را بازبینی کند.",
+      "evidence": [
+        {
+          "publisher": "AAO-HNSF",
+          "title": "Clinical practice guideline: acute otitis externa",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24491310/",
+          "type": "guideline abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "External otitis: linked references 1 and 2",
+          "url": "https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2",
+          "type": "linked guideline abstract, not complete professional topic",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "American Family Physician / AAO-HNSF",
+          "title": "Recommendations; reassessment",
+          "url": "https://www.aafp.org/afp/2014/1115/p731",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "در اوتیت خارجی، اگر درمان اولیه ظرف ۴۸ تا ۷۲ ساعت پاسخ مناسب ایجاد نکند، تشخیص و درمان نیازمند بازبینی هستند.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "American Family Physician / AAO-HNSF",
+        "url": "https://www.aafp.org/afp/2014/1115/p731",
+        "section": "Recommendations; reassessment",
+        "support": "Reassess lack of response after 48–72 hours and confirm diagnosis."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "infant-colic-simethicone-evidence",
+      "profileId": "simethicone-drops",
+      "textFa": "در مطالعات کوچک و کم‌کیفیت مرور کاکرین، سایمتیکون برای کولیک شیرخوار نسبت به دارونما برتری نشان نداد؛ اثربخشی آن برای کولیک اثبات نشده است.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Infantile colic: Management and outcome, linked trial abstract",
+          "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/64%2C84%2C85",
+          "type": "linked research abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Cochrane",
+          "title": "2016 systematic review: main results and conclusions",
+          "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "در کارآزمایی کنترل‌شده، سایمتیکون نسبت به دارونما برای کولیک شیرخوار برتری نشان نداده است؛ درمان علامتی گاز معادل درمان کولیک نیست.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Cochrane",
+        "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+        "section": "2016 systematic review: main results and conclusions",
+        "support": "Low-quality trials did not demonstrate benefit over placebo for infantile colic."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "constipation-laxative-selection-2026",
+      "profileId": "lactulose-syrup",
+      "textFa": "در یبوست عملکردی شیرخواران ۱ تا ۱۲ ماهه، راهنمای بیمارستان سلطنتی کودکان ملبورن، ماکروگول یا لاکتولوز را از گزینه‌های درمانی می‌داند؛ انتخاب فرآورده و درمان باید با ارزیابی بالینی و برچسب معتبر انجام شود.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN/NASPGHAN",
+          "title": "Guideline 2026",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "What's new in pediatrics",
+          "url": "https://www.uptodate.com/contents/2841",
+          "type": "indexed excerpt",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Royal Children's Hospital",
+          "title": "Oral medications; first-line options",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Constipation/",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "در یبوست عملکردی کودکان، راهنمای ۲۰۲۶ برای PEG توصیه قوی ارائه می‌کند و لاکتولوز نیز جایگاه درمانی دارد؛ انتخاب بر اساس وضعیت کودک انجام شود.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Royal Children's Hospital",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Constipation/",
+        "section": "Oral medications; first-line options",
+        "support": "Macrogol and lactulose are listed options for infants 1–12 months; no claim of verifying the 2026 guideline."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "probiotic-aad-strain-specific",
+      "profileId": "supplement-probiotic-2",
+      "textFa": "در کودکان دارای عوامل خطر اسهال مرتبط با آنتی‌بیوتیک، LGG و S. boulardii دارای شواهد اختصاصی پیشگیری هستند؛ این شواهد به هر محصول پروبیوتیک تعمیم داده نمی‌شود.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN",
+          "title": "Probiotics for the Management of Pediatric Gastrointestinal Disorders",
+          "url": "https://doi.org/10.1097/MPG.0000000000003633",
+          "type": "position paper",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Review",
+          "title": "An update on probiotics in paediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "type": "2026 review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "ESPGHAN",
+          "title": "JPGN 2023;76:233, AAD prevention",
+          "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics%20for%20the%20Management%20of%20Pediatric%20Gastrointestinal%20Disorders%3A%20Position%20Paper%20of%20the%20ESPGHAN%20Special%20Interest%20Group%20on%20Gut%20Microbiota%20and%20Modifications.pdf",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "ESPGHAN",
+        "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics%20for%20the%20Management%20of%20Pediatric%20Gastrointestinal%20Disorders%3A%20Position%20Paper%20of%20the%20ESPGHAN%20Special%20Interest%20Group%20on%20Gut%20Microbiota%20and%20Modifications.pdf",
+        "section": "JPGN 2023;76:233, AAD prevention",
+        "support": "Moderate certainty, strong recommendation for specified LGG or S. boulardii where risk factors justify considering prevention."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "probiotic-colic-breastfed-strains",
+      "profileId": "supplement-probiotic-5",
+      "textFa": "برای کولیک شیرخوار شیرمادرخوار، ESPGHAN سویه‌های DSM 17938 و BB-12 را با توصیه ضعیف و قطعیت متوسط مطرح می‌کند؛ برای DSM 17938 در شیرخوار شیرخشک‌خوار شواهد کافی برای توصیه وجود ندارد.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN",
+          "title": "Probiotics for the Management of Pediatric Gastrointestinal Disorders",
+          "url": "https://doi.org/10.1097/MPG.0000000000003633",
+          "type": "position paper",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Review",
+          "title": "An update on probiotics in paediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "type": "2026 review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Infantile colic: linked trials",
+          "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/57%2C58",
+          "type": "linked abstracts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Infantile colic: linked broader negative trial",
+          "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60",
+          "type": "linked abstracts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "ESPGHAN",
+          "title": "JPGN 2023;76:234, infant colic",
+          "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics%20for%20the%20Management%20of%20Pediatric%20Gastrointestinal%20Disorders%3A%20Position%20Paper%20of%20the%20ESPGHAN%20Special%20Interest%20Group%20on%20Gut%20Microbiota%20and%20Modifications.pdf",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "برای کولیک شیرخوار شیرمادرخوار، DSM 17938 یا BB-12 با توصیه مشروط مطرح هستند؛ شواهد برای شیرخشک‌خواران کافی نیست.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "ESPGHAN",
+        "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics%20for%20the%20Management%20of%20Pediatric%20Gastrointestinal%20Disorders%3A%20Position%20Paper%20of%20the%20ESPGHAN%20Special%20Interest%20Group%20on%20Gut%20Microbiota%20and%20Modifications.pdf",
+        "section": "JPGN 2023;76:234, infant colic",
+        "support": "Weak recommendations, moderate certainty for DSM 17938 and BB-12 in breastfed infants; insufficient evidence for formula-fed DSM 17938."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "probiotic-gastroenteritis-not-ors-substitute",
+      "profileId": "supplement-probiotic-1",
+      "textFa": "نتایج پروبیوتیک‌ها در گاستروانتریت حاد کودکان یکسان نیستند؛ مصرف پروبیوتیک جایگزین جبران آب و الکترولیت نیست.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN",
+          "title": "Probiotics for the Management of Pediatric Gastrointestinal Disorders",
+          "url": "https://doi.org/10.1097/MPG.0000000000003633",
+          "type": "position paper",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Diagnostic approach to diarrhea in children",
+          "url": "https://www.uptodate.com/contents/6456",
+          "type": "indexed excerpt",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Acute diarrhea in children: linked trials",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
+          "type": "linked abstracts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Royal Children's Hospital",
+          "title": "Key points, medications",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Gastroenteritis/",
+          "type": "directly reviewed reference",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "ESPGHAN",
+          "title": "2023 position paper, page 233",
+          "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics%20for%20the%20Management%20of%20Pediatric%20Gastrointestinal%20Disorders%3A%20Position%20Paper%20of%20the%20ESPGHAN%20Special%20Interest%20Group%20on%20Gut%20Microbiota%20and%20Modifications.pdf",
+          "type": "directly reviewed position paper",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Royal Children's Hospital",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Gastroenteritis/",
+        "section": "Key points, medications",
+        "support": "Rehydration central; insufficient evidence for probiotic symptom reduction. ESPGHAN 2023 has weak strain-specific recommendations."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "arginine-growth-evidence-2026",
+      "profileId": "supplement-amino-growth-1",
+      "textFa": "مرور سیستماتیک سال ۲۰۲۶ در کودکان پیش از بلوغ با کوتاهی قد ایدیوپاتیک، شواهد کم‌کیفیت و اثر کوچک بر سرعت رشد گزارش کرد؛ در تحلیل اختصاصی ۱۲ ماهه اثر معنی‌دار نبود. افزایش قد نهایی و اثربخشی برندهای تجاری اثبات نشده است.",
+      "evidence": [
+        {
+          "publisher": "Systematic review",
+          "title": "Efficacy of Oral Arginine as Treatment to Improve Height in Prepubertal Children With Idiopathic Short Stature",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "type": "2026 systematic review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Systematic review",
+          "title": "Full article",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/",
+          "type": "full article",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "شواهد ال‌آرژینین خوراکی برای افزایش قد در کودکان پیش از بلوغ مبتلا به کوتاهی قد ایدیوپاتیک بسیار کم‌قطعیت است؛ افزایش قد نهایی و اثربخشی برندهای تجاری اثبات نشده است.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+        "section": "2026 systematic review, directly readable abstract",
+        "support": "Small pooled growth velocity effect from low-quality studies; 12-month subgroup not statistically significant; final height not established."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-encapsulated-formulation-evidence-2026",
+      "textFa": "کارآزمایی ایرانی سال ۲۰۲۶ در شیرخواران ۴ تا ۶ ماهه با کم‌خونی فقر آهن، آهن لیپوزومال را با فروس سولفات در مقادیر متفاوت آهن عنصری مقایسه کرد؛ یافته آن برای اثبات برتری همه برندها یا جایگزینی مستقیم دوز کافی نیست.",
+      "evidence": [
+        {
+          "publisher": "Journal of Comprehensive Pediatrics",
+          "title": "Liposomal Iron Versus Ferrous Sulfate Supplementation in Infants Aged 4–6 Months with Iron Deficiency Anemia",
+          "url": "https://brieflands.com/journals/jcp/articles/165482",
+          "type": "2026 randomized trial",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Cureus",
+          "title": "Liposomal Iron vs. Conventional Iron in the Treatment of Iron Deficiency Anemia in Children",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "type": "2025 randomized trial",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Narrative review",
+          "title": "Pediatric Oral Iron Therapy: Choosing the Right Product for Your Patient",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "type": "indexed abstract",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "شواهد مقایسه آهن لیپوزومال با فرآورده‌های متداول در کودکان یکسان نیست. مطالعه یک برند یا فناوری به‌تنهایی برتری همه برندها یا امکان جایگزینی مستقیم دوز را ثابت نمی‌کند.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Journal of Comprehensive Pediatrics",
+        "url": "https://brieflands.com/journals/jcp/articles/165482",
+        "section": "2026 trial, limitations and conclusions",
+        "support": "Small single-blind infant trial with unequal elemental iron regimens; results restricted to tested formulation and amounts."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "probiotic-k12-primary-otitis-prevention-2026",
+      "profileId": null,
+      "textFa": "در کارآزمایی تصادفی‌شده سال ۲۰۲۳ روی ۸۲۷ کودک یک تا شش ساله مهدکودکی، استرپتوکوکوس سالیواریوس K12 کاهش معنی‌دار اوتیت میانی حاد نیازمند آنتی‌بیوتیک نشان نداد؛ این یافته به معنی رد همه کاربردهای احتمالی سویه نیست.",
+      "evidence": [
+        {
+          "publisher": "European Journal of Pediatrics",
+          "title": "Preventing otitis media and respiratory tract infections with the oral probiotic Streptococcus salivarius K12",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42693329/",
+          "type": "2026 randomized placebo-controlled trial",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "JAMA Network Open",
+          "title": "Streptococcus salivarius Probiotics to Prevent Acute Otitis Media in Children",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37917062/",
+          "type": "2023 randomized clinical trial",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Only the revised educational wording is accepted. Other original references retained for audit, not asserted to be directly verified. No claim of complete UpToDate or Medscape verification.",
+      "priorTextFa": "دو کارآزمایی تصادفی‌شده در سال‌های ۲۰۲۳ و ۲۰۲۶ از مصرف روتین استرپتوکوکوس سالیواریوس K12 برای پیشگیری اولیه از عفونت گوش میانی در جمعیت عمومی کودکان حمایت نکردند. این نتیجه به معنای رد تمام کاربردهای احتمالی سویه در گروه‌های خاص نیست.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "JAMA Network Open",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37917062/",
+        "section": "2023 RCT, directly readable abstract",
+        "support": "827 children aged 1–6 years attending daycare; no significant decrease in AOM requiring antibiotics."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "asthma-ics-containing-management-age-6-11",
+      "profileId": "salbutamol-mdi",
+      "textFa": "طبق GINA، برنامه درمانی آسم تشخیص‌داده‌شده در کودکان ۶ تا ۱۱ سال باید حاوی کورتیکواستروئید استنشاقی باشد؛ استفاده صرف از SABA برای کنترل آسم توصیه نمی‌شود.",
+      "evidence": [
+        {
+          "publisher": "GINA",
+          "title": "2026 executive summary and key changes",
+          "url": "https://academic.oup.com/ajrccm/article/212/12/2919/8885525",
+          "type": "indexed guideline executive summary",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "GINA",
+          "title": "2026 summary guide",
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=28",
+          "type": "directly reviewed guideline text and page image",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; not complete UpToDate/Medscape verification or product/dose authorization.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "GINA",
+        "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=28",
+        "section": "2026 Summary Guide, printed page 28, Starting asthma treatment",
+        "support": "Direct text and page image confirm ICS-containing treatment for diagnosed asthma ages 6–11; SABA alone not recommended. No specific regimen or dose authorized."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "conjunctivitis-avoid-indiscriminate-antibiotics-steroids",
+      "profileId": "tobramycin-dexamethasone-eye",
+      "textFa": "برای قرمزی چشم بدون تشخیص، آنتی‌بیوتیک و کورتون چشمی خودسرانه استفاده نشود؛ آنتی‌بیوتیک در عفونت ویروسی مؤثر نیست.",
+      "evidence": [
+        {
+          "publisher": "AAO",
+          "title": "Conjunctivitis Preferred Practice Pattern 2024",
+          "url": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+          "type": "clinical practice guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAO",
+          "title": "Conjunctivitis Preferred Practice Pattern 2024, highlights, printed page P144",
+          "url": "https://www.aao.org/Assets/76c4baa7-869e-42ad-9ffc-215781185a7b/638434228319430000/conjunctivitis-ppp-pdf#page=11",
+          "type": "directly reviewed authoritative guideline text",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "title": "How to Treat Pink Eye",
+          "url": "https://www.cdc.gov/conjunctivitis/treatment/",
+          "type": "directly reviewed public health guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; not complete UpToDate/Medscape verification or product/dose authorization.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAO",
+        "url": "https://www.aao.org/Assets/76c4baa7-869e-42ad-9ffc-215781185a7b/638434228319430000/conjunctivitis-ppp-pdf#page=11",
+        "section": "Conjunctivitis Preferred Practice Pattern 2024, highlights, printed page P144",
+        "support": "Direct parsed guideline text discourages indiscriminate topical antibiotics and corticosteroids; viral conjunctivitis does not respond to antibacterial agents. CDC treatment guidance independently confirms viral distinction. PDF page image retrieval failed; parsed text was available."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-ferrous-sulfate-initial-treatment-2026",
+      "textFa": "در کم‌خونی فقر آهن تغذیه‌ای کودک کم‌سن، گزارش بالینی AAP سال ۲۰۲۶ فروس سولفات را درمان اولیه می‌داند؛ انتخاب جایگزین باید بر اساس شرایط بالینی، تحمل و پاسخ درمانی انجام شود.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
+          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "type": "clinical report June 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Narrative review",
+          "title": "Pediatric Oral Iron Therapy: Choosing the Right Product for Your Patient",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "type": "indexed abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Clinical report June 22 2026, summary recommendation 5 and follow-up recommendations 6–8, page 12",
+          "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-077414/1941198/pediatrics.2026077414.pdf#page=12",
+          "type": "directly reviewed authoritative guideline text",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; not complete UpToDate/Medscape verification or product/dose authorization.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-077414/1941198/pediatrics.2026077414.pdf#page=12",
+        "section": "Clinical report June 22 2026, summary recommendation 5 and follow-up recommendations 6–8, page 12",
+        "support": "Direct parsed report text identifies ferrous sulfate as initial therapy for young children with iron deficiency anemia; address etiology and assess response and barriers. No executable dose or substitution authorized. PDF page image retrieval failed; parsed text was available."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    }
+  ],
+  "limitations": [
+    "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
+    "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
+    "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
+    "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations.",
+    "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable.",
+    "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization.",
+    "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization.",
+    "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
+    "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
+    "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
+    "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
+    "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied.",
+    "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization.",
+    "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending.",
+    "K12 evidence follow-up: one new non-product educational candidate; publication remains blocked.",
+    "Owner broadened evidence standard on 2026-12-03; 17 claims directly source-reviewed and eligible educational wording authorized, but not released. Remaining claims require direct verification.",
+    "Second direct-source batch: four additional claims; cumulative 21 source-verified, 24 pending, all release-blocked.",
+    "Nine additional claims directly verified 2026-12-03; omega-3 and immune wording narrowed to directly supported evidence. Other claims remain pending. No public release or executable dose.",
+    "2026-12-03: twelve more claim-specific evidence acceptances; eight wordings narrowed to sources actually accessible. K12 2026 trial, AAP 2026 initial iron treatment, GINA 2026 and AAO full guideline claims are not implied by the verified alternative references. Three claims remain pending.",
+    "2026-12-03: final three educational claims accepted against direct GINA 2026, AAO 2024 and AAP 2026 text. GINA page image reviewed; AAO and AAP screenshot retrieval failed but full parsed relevant text was available. 45/45 reference-supported educational claims; no independent clinical sign-off or release."
+  ],
+  "pendingClaims": []
+}

@@ -7,19 +7,27 @@ import { tokenPattern } from '../policy.mjs';
 import { connectDatabase, verifyDatabase, transaction, setSession, requireValue, CareError } from './database.mjs';
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
-import { addCareFollowUp, addChild, addLabReview, requestCare, updateCase, workspace } from './records.mjs';
+import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
+import { addFollowupRecord, addChild, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 
 export function careApp(pool, site, dist) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
+  // Process-local pilot limits: no tokens, request bodies or forwarded addresses are stored.
+  const allowCare = createAuthLimiter({perPeer:600,total:1800});
+  const allowReady = createAuthLimiter({perPeer:60,total:120});
+  const limited = res => res.set('Retry-After','60').status(429).json({code:'RATE_LIMIT'});
   app.use((req,res,next) => {
     if (req.headers.host !== site.host) return res.sendStatus(400);
     next();
   });
   app.use('/api/care', (req,res,next) => {
-    if (req.headers['x-mano-care'] !== '1' || (req.method !== 'GET' && (req.headers.origin !== site.origin || !req.is('application/json')))) return res.sendStatus(403);
+    if (!careRequestAllowed(req.method,req.headers,site.origin,Boolean(req.is('application/json')))) return res.status(403).json({code:'NOT_ALLOWED'});
+    const peer=req.socket.remoteAddress || 'unknown';
+    if (!allowCare(peer)) return limited(res);
+    if (req.path==='/ready' && !allowReady(peer)) return limited(res);
     next();
   });
   // Report only a boolean; validate the database actually used by this HTTP service.
@@ -34,7 +42,7 @@ export function careApp(pool, site, dist) {
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
-      return res.set('Retry-After','60').status(429).json({code:'RATE_LIMIT'});
+      return limited(res);
     }
     next();
   });
@@ -47,7 +55,8 @@ export function careApp(pool, site, dist) {
   app.post('/api/care/auth/:purpose/:step',async(req,res) => {
     const {purpose,step}=req.params;
     requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
-    requireValue(req.body && typeof req.body === 'object' && !Array.isArray(req.body),400,'INVALID_INPUT');
+    const fields=step==='finish'?['response']:purpose==='register'?['invitation']:[];
+    requireValue(exactBodyFields(req.body,fields),400,'INVALID_INPUT');
     const flow=cookie(req,'__Host-mano-flow');
     if(step==='begin') {
       const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow);
@@ -64,13 +73,17 @@ export function careApp(pool, site, dist) {
     requireValue(token,401,'LOGIN_REQUIRED');
     const value=await transaction(pool,async client=>{
       await setSession(client,token);
+      const {rows:[initialActor]}=await client.query('SELECT * FROM mano_care.actor()');
+      requireValue(initialActor,401,'LOGIN_REQUIRED');
+      // Serialize access with recovery/disable and passkey login for the same account.
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[initialActor.id]);
       const {rows:[actor]}=await client.query('SELECT * FROM mano_care.actor()');
-      requireValue(actor,401,'LOGIN_REQUIRED');
+      requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
       if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
       requireValue(req.method==='POST',404,'NOT_FOUND');
-      if(req.path==='/logout') {await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);
@@ -78,8 +91,8 @@ export function careApp(pool, site, dist) {
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
-      else if(req.path==='/lab-reviews') await addLabReview(client,actor,req.body);
-      else if(req.path==='/follow-ups') await addCareFollowUp(client,actor,req.body);
+      else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
+      else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
       else {
         const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');

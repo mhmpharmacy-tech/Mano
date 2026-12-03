@@ -1,0 +1,37 @@
+{
+  "productKey": "base:intrapharm-fefol-kids",
+  "reviewDate": "2026-12-03",
+  "sourceType": "user_supplied_market_images",
+  "photosSha256": {
+    "flavorLineup": "92d89edb1d057ce589d41fbfd795fe79ff52baeca44287d3f6e979f863e4bbc9",
+    "compositionPanel": "dd8b45f0e54310bc42cafa69980967673eef7464b76633f00250e93cc90a360d"
+  },
+  "nameOnCarton": "Fefol Kids Iron Drops",
+  "form": "oral drops",
+  "brandSource": "https://fefolfamily.com/fefol-kids/",
+  "pack": {"value": 15, "unit": "mL"},
+  "picturedPanel": {
+    "nutrient": "liposomal iron",
+    "amount": 7,
+    "unit": "mg",
+    "compositionBasis": {"value": 1, "unit": "mL"},
+    "servingsPerContainer": 15,
+    "manufacturer": "داروسازی افق دارو",
+    "authorizationHolder": "داروسازی افق دارو",
+    "flavor": null
+  },
+  "brandPresentations": [
+    {
+      "amount": 7,
+      "unit": "mg",
+      "volumeBasisFromPicturedPanelMl": 1,
+      "flavorsFa": ["وانیل", "توت‌فرنگی", "بدون طعم", "بستنی", "پشمک", "پرتقال", "شکلات"]
+    },
+    {
+      "amount": 14,
+      "unit": "mg",
+      "volumeBasisFromPicturedPanelMl": null,
+      "flavorsFa": ["پرتقال", "پشمک", "توت‌فرنگی", "شکلات", "بدون طعم"]
+    }
+  ]
+}

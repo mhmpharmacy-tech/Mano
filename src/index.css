@@ -100,6 +100,11 @@
   --mano-hero-glow: #4CC9B8;
   --mano-hero-halo: #F2A679;
   --mano-hero-muted: #E0F4F2;
+  --mano-family-hero-start: #F8F5ED;
+  --mano-family-hero-mid: #E5F0E7;
+  --mano-family-hero-end: #CFE8E2;
+  --mano-family-hero-ink: #143F3B;
+  --mano-family-hero-muted: #365D56;
   --mano-gold: #945B10;
   --mano-gold-ink: #74450A;
   --mano-gold-soft: #FBF1DC;
@@ -166,6 +171,11 @@
   --mano-hero-glow: #4CC9B8;
   --mano-hero-halo: #F2A679;
   --mano-hero-muted: #E0F4F2;
+  --mano-family-hero-start: var(--mano-hero-start);
+  --mano-family-hero-mid: var(--mano-hero-mid);
+  --mano-family-hero-end: var(--mano-hero-end);
+  --mano-family-hero-ink: #FFFFFF;
+  --mano-family-hero-muted: var(--mano-hero-muted);
   --mano-gold: #F0C674;
   --mano-gold-ink: #F8E3B8;
   --mano-gold-soft: #332714;

@@ -481,22 +481,42 @@ function sha256HexSync(input: string): string {
 }
 
 export function computePharmacotherapyEntryFingerprint(entry: PharmacotherapyEntry): string {
-  const canonical = [
+  // Versioned UTF-8 byte-length framing: identical across web and Android,
+  // unambiguous even if clinical fields contain separators or Persian text.
+  const fields = [
     entry.id,
     entry.genericName,
     entry.genericNameFa,
+    entry.brandNameContextFa,
+    entry.pharmacologicClass,
+    entry.mechanismOfAction,
+    entry.indication,
     entry.pediatricDosing,
     entry.weightBasedDosing,
     entry.maximumSingleDose,
     entry.maximumDailyDose,
+    entry.frequency,
+    entry.duration,
     entry.minimumAge,
     entry.contraindications,
+    entry.precautions,
+    entry.renalAdjustment,
+    entry.hepaticAdjustment,
     entry.drugInteractions,
+    entry.adverseEffects,
+    entry.monitoring,
+    entry.administration,
+    entry.storage,
     entry.counseling,
+    entry.offLabelStatus,
     entry.evidenceSource.publisher,
     entry.evidenceSource.url,
+    entry.evidenceSource.section,
+    entry.evidenceSource.retrievedOn,
     entry.evidenceRevision,
-  ].join('|');
+    entry.clinicalReviewStatus,
+  ];
+  const canonical = 'mano-pharmacotherapy-v2:' + fields.map(value => new TextEncoder().encode(value).length + ':' + value).join('');
   return sha256HexSync(canonical);
 }
 

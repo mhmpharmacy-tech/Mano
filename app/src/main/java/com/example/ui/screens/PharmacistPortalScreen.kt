@@ -65,8 +65,8 @@ fun PharmacistPortalScreen(
   onSubmitStaffCaseReview: (pharmacyId: String, caseId: String, internalNote: String?, parentReply: String, pharmacistAttestation: Boolean) -> Unit,
   onShowFeedback: (String) -> Unit = {},
   onOpenCareCards: () -> Unit = {},
-  clinicalSignOffs: List<com.example.domain.util.ClinicalSignOffRecord> = emptyList(),
-  onSaveClinicalSignOff: (com.example.domain.util.ClinicalSignOffRecord) -> Unit = {},
+
+
 ) {
   if (BuildConfig.CARE_REVIEW_BUILD) {
     PrivateCareReviewScreen(PrivateCareDestination.DESK)
@@ -147,8 +147,8 @@ fun PharmacistPortalScreen(
             it.pharmacyId == staffAccess.pharmacyId
           }?.displayNameFa,
           onOpenCareCards = onOpenCareCards,
-          clinicalSignOffs = clinicalSignOffs,
-          onSaveClinicalSignOff = onSaveClinicalSignOff,
+
+
         )
       }
 

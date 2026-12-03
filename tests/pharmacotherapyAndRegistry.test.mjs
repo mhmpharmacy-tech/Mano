@@ -161,18 +161,18 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 
   // Independent PostgreSQL history migration must enforce RLS + least privilege
   const sql = fs.readFileSync(path.join(ROOT, 'independent-backend', 'care', 'history-records.sql'), 'utf8');
-  assert.match(sql, /CREATE TABLE IF NOT EXISTS child_lab_reviews/i);
-  assert.match(sql, /CREATE TABLE IF NOT EXISTS care_follow_ups/i);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS lab_records/i);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS followup_records/i);
   assert.match(sql, /ENABLE ROW LEVEL SECURITY/i);
   assert.match(sql, /FORCE ROW LEVEL SECURITY/i);
   assert.match(sql, /mano_care_app/);
 
   const recordsMjs = fs.readFileSync(path.join(ROOT, 'independent-backend', 'care', 'records.mjs'), 'utf8');
-  assert.match(recordsMjs, /addLabReview/);
-  assert.match(recordsMjs, /addCareFollowUp/);
+  assert.match(recordsMjs, /addLabRecord/);
+  assert.match(recordsMjs, /addFollowupRecord/);
   const hostMjs = fs.readFileSync(path.join(ROOT, 'independent-backend', 'care', 'host.mjs'), 'utf8');
-  assert.match(hostMjs, /'\/lab-reviews'/);
-  assert.match(hostMjs, /'\/follow-ups'/);
+  assert.match(hostMjs, /'\/labs'/);
+  assert.match(hostMjs, /'\/followups'/);
 
   // Android CareReminderScheduler must use WorkManager + lock-screen privacy (no SCHEDULE_EXACT_ALARM)
   const reminderKt = fs.readFileSync(
