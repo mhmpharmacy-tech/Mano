@@ -6,8 +6,8 @@
   "counts": {
     "catalog": 520,
     "profiles": 138,
-    "linked": 324,
-    "pending": 60
+    "linked": 325,
+    "pending": 59
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -68,7 +68,12 @@
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
+      "additionalEvidence": {
+        "publisher": "Market or supplier reference; not verified label",
+        "url": "https://hakimanteb.com/products/%D8%A8%DB%8C%D8%A8%DB%8C-%D8%AC%D9%88%DB%8C%D8%B3/comment-page-1/",
+        "accessed": "2026-12-03",
+        "note": "Supplier publicly documents earlier A/D formula changes; old comments do not establish current composition."
+      },
       "clinicalApproved": false,
       "labelVerified": false,
       "dose": null,
@@ -426,62 +431,6 @@
       }
     },
     {
-      "productKey": "base:abidi-ferro-fort-children",
-      "group": "supplement",
-      "name": "قطره آهن فروفورت کودکان عبیدی",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "آهن لیپوزومال — 15 mg/mL"
-      ],
-      "sourceStatus": "retail_reference",
-      "sourceUrls": [
-        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Iranian product-specific randomized trial and retail report",
-        "url": "https://brieflands.com/journals/jcp/articles/165482",
-        "additionalUrls": [
-          "https://digionlinepharmacy.com/product/ferro-fort-children/",
-          "https://darunet.com/product/abidi-ferro-fort-kids-drops/"
-        ],
-        "reportedComposition": "Trial describes Children Ferro Fort Abidi 30 mL, 15 mg/mL elemental iron in water-dispersible microencapsulated iron pyrophosphate (liposomal formulation). Retail reports agree on nominal concentration.",
-        "reportedPack": "30 mL in trial and retail reports",
-        "note": "Monazah et al., J Compr Ped 2026;17(1):e165482, DOI 10.5812/jcp-165482. Single-blind RCT, 68 exclusively breastfed infants aged 4–6 months with IDA; both groups improved; adjusted Hb difference favored liposomal formulation (0.51 g/dL at six months), ferritin and MCV similar. Unequal elemental iron amounts, narrow inclusion and small sample preclude generalization to all ages, prevention, other brands or definitive superiority. Trial formulation is not proof of current commercial label. No trial regimen imported.",
-        "integrationBlocker": "Current manufacturer label not retrieved. Existing base identity validator requires manufacturer source, not a trial or retailer alone.",
-        "clinicalReferences": [
-          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
-          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
-          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
-          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
-          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment",
-          "https://doi.org/10.5812/jcp-165482"
-        ],
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
-        "iranMarketDraft": {
-          "reportedComponents": [
-            "آهن پیروفسفات میکروکپسوله"
-          ],
-          "reportedForm": "قطره خوراکی",
-          "reportedPack": {
-            "value": 30,
-            "unit": "mL"
-          },
-          "sources": [
-            "https://brieflands.com/journals/jcp/articles/165482",
-            "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
-          ]
-        }
-      }
-    },
-    {
       "productKey": "base:intrapharm-fefol-kids",
       "group": "supplement",
       "name": "قطره آهن ففول کیدز اینترافارم",
@@ -807,7 +756,12 @@
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
+      "additionalEvidence": {
+        "publisher": "Market or supplier reference; not verified label",
+        "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+        "accessed": "2026-12-03",
+        "note": "Retail text reports 5 mg elemental zinc per 5 mL; no manufacturer verification."
+      },
       "clinicalApproved": false,
       "labelVerified": false,
       "dose": null,
@@ -855,7 +809,12 @@
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
+      "additionalEvidence": {
+        "publisher": "Market or supplier reference; not verified label",
+        "url": "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
+        "accessed": "2026-12-03",
+        "note": "Retail heading differs from English 10 mg/5 mL identifier; retain separately and verify current label."
+      },
       "clinicalApproved": false,
       "labelVerified": false,
       "dose": null,
@@ -1051,7 +1010,12 @@
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
+      "additionalEvidence": {
+        "publisher": "Market or supplier reference; not verified label",
+        "url": "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/",
+        "accessed": "2026-12-03",
+        "note": "Supplier confirms A+D oral drops, orange flavor, 30 mL, but quantitative product table is not readable; no manufacturer status promotion."
+      },
       "clinicalApproved": false,
       "labelVerified": false,
       "dose": null,

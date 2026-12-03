@@ -2310,7 +2310,8 @@
         "family:hihealth-felip-30",
         "family:simorgh-ferrosomal-30",
         "family:vitabiotics-wellbaby-iron-30",
-        "base:bsk-liposofer"
+        "base:bsk-liposofer",
+        "base:abidi-ferro-fort-children"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,

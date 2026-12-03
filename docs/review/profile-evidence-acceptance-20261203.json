@@ -7,7 +7,7 @@
   "totalProfiles": 138,
   "coreSafetyReviewed": 138,
   "coreSafetyPending": 0,
-  "linkedProductsInReviewedProfiles": 324,
+  "linkedProductsInReviewedProfiles": 325,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -2506,7 +2506,8 @@
         "family:hihealth-felip-30",
         "family:simorgh-ferrosomal-30",
         "family:vitabiotics-wellbaby-iron-30",
-        "base:bsk-liposofer"
+        "base:bsk-liposofer",
+        "base:abidi-ferro-fort-children"
       ],
       "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
       "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
@@ -2536,7 +2537,8 @@
       ],
       "remaining": [
         "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
-        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null.",
+        "Children Ferro Fort Abidi: official manufacturer announcement reports 15 mg liposomal iron per 1 mL; current commercial label, elemental basis, and dropper verification remain pending. No treatment equivalence inferred."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
