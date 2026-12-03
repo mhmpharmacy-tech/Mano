@@ -376,7 +376,29 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "SiderAL / PharmaNutra official international brand and Iranian retail report",
+        "url": "https://www.sideral.it/en/sideral-range/sideral-gocce/",
+        "additionalUrls": [
+          "https://www.sideral.it/en/sideral-range/sideral-gocce-forte/",
+          "https://digionlinepharmacy.com/product/sideral-gocce/"
+        ],
+        "reportedComposition": "Standard international Gocce: 7 mg iron per mL, sucrosomial iron. Forte: 14 mg per mL. Iranian retailer reports 7 mg elemental iron per mL; local catalog is Gocce INT. 30 mL bottle + 1.9 g sachet.",
+        "reportedPack": "International standard 30 mL bottle; local reported bottle + sachet",
+        "note": "Manufacturer page does not establish exact INT. reconstitution or package identity. No transfer of drop-count conversion, preparation instructions or storage across variants. Sucrosomial and liposomal carriers not assumed interchangeable.",
+        "integrationBlocker": "Exact current INT. local back label, reconstitution method, final elemental concentration and dropper required.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
+          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+      }
     },
     {
       "productKey": "base:eurhovital-ferrokids",
@@ -432,7 +454,30 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian product-specific randomized trial and retail report",
+        "url": "https://brieflands.com/journals/jcp/articles/165482",
+        "additionalUrls": [
+          "https://digionlinepharmacy.com/product/ferro-fort-children/",
+          "https://darunet.com/product/abidi-ferro-fort-kids-drops/"
+        ],
+        "reportedComposition": "Trial describes Children Ferro Fort Abidi 30 mL, 15 mg/mL elemental iron in water-dispersible microencapsulated iron pyrophosphate (liposomal formulation). Retail reports agree on nominal concentration.",
+        "reportedPack": "30 mL in trial and retail reports",
+        "note": "Monazah et al., J Compr Ped 2026;17(1):e165482, DOI 10.5812/jcp-165482. Single-blind RCT, 68 exclusively breastfed infants aged 4–6 months with IDA; both groups improved; adjusted Hb difference favored liposomal formulation (0.51 g/dL at six months), ferritin and MCV similar. Unequal elemental iron amounts, narrow inclusion and small sample preclude generalization to all ages, prevention, other brands or definitive superiority. Trial formulation is not proof of current commercial label. No trial regimen imported.",
+        "integrationBlocker": "Current manufacturer label not retrieved. Existing base identity validator requires manufacturer source, not a trial or retailer alone.",
+        "clinicalReferences": [
+          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
+          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment",
+          "https://doi.org/10.5812/jcp-165482"
+        ],
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+      }
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -453,7 +498,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Fefol Family / Ofogh Pharma official brand",
+        "url": "https://fefolfamily.com/fefol-kids/",
+        "reportedComposition": "Official brand lists liposomal iron drops in 7 mg and 14 mg strengths, different flavor options; page does not specify volume denominator for the strength.",
+        "reportedPack": "15 mL drops; distinct 120 mL Immuniner syrup",
+        "note": "Existing record does not identify strength or flavor. Do not assign either strength, infer mg/mL, duplicate the ambiguous SKU or conflate syrup with drops.",
+        "integrationBlocker": "Separate current local labels for each strength and denominator; reconcile variant identifiers before linking.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
+          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+      }
     },
     {
       "productKey": "base:freshmorning-lipoferrous",
@@ -473,7 +536,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail report",
+        "url": "https://witalife.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D9%81%D8%B1%D9%88%D8%B3/",
+        "reportedComposition": "Retailer describes iron drops with vanilla flavor but no quantitative active ingredient table or exact carrier chemistry.",
+        "reportedPack": "30 mL from existing retail report, not verified",
+        "note": "Name and taste do not establish liposomal chemistry, absence of adverse effects or concentration.",
+        "integrationBlocker": "Direct manufacturer information, exact chemical form, elemental iron and current pack label.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
+          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+      }
     },
     {
       "productKey": "base:vivakids-ferosis-liposomal",
@@ -494,7 +575,30 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Vita Pharmed international brand variants and Iranian retail report",
+        "url": "https://vitapharmed.ch/en-gb/products/ferosis%C2%AE-liquid",
+        "additionalUrls": [
+          "https://vitapharmed.ch/products/ferosis%C2%AE-liposomal",
+          "https://vitapharmed.ch/products/ferosis-liposomal-drop",
+          "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
+        ],
+        "reportedComposition": "Iranian retail table reports liposomal micronized iron 15 mg, B12 0.5 mcg and folic acid 150 mcg per daily serving; actual volume denominator unclear. Official international Ferosis Liquid is ferrous fumarate with broader vitamin/mineral formula, 15 mg iron per 10 mL. Official Ferosis Liposomal is a distinct 14 mg elemental iron sachet.",
+        "reportedPack": "Local reported 200 mL syrup; international ordinary liquid 200 mL; distinct 15 sachets",
+        "note": "Do not import ordinary liquid, liposomal drop or sachet formula into Iranian liposomal syrup. Retail daily serving varies by age; no conversion to mg/mL. Do not accept no-interaction marketing.",
+        "integrationBlocker": "Exact liposomal liquid manufacturer label, elemental basis, serving denominator and Iranian variant required.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
+          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+      }
     },
     {
       "productKey": "base:eurhovital-zinc-plus",
@@ -2037,14 +2141,14 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:pediabest-sleep",
-      "base:arsham-baby-sleep",
-      "base:kharazmi-meldox",
-      "base:amivital-melatonin-25",
-      "base:vitaviva-melatonight"
+      "base:pharmanutra-sideral-gocce",
+      "base:abidi-ferro-fort-children",
+      "base:intrapharm-fefol-kids",
+      "base:freshmorning-lipoferrous",
+      "base:vivakids-ferosis-liposomal"
     ],
     "newLinked": 0,
-    "reason": "Sleep safety follow-up; manufacturer-label uncertainties remain. CDC accidental-ingestion evidence and AAP updated counseling added."
+    "reason": "Product-specific trial and brand evidence added; exact local variants/quantitative labels or manufacturer provenance remain unresolved."
   },
   "completedIdentityLinks": [
     {
