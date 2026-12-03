@@ -34,7 +34,7 @@ No sleep product in this batch is promoted to a clinically approved profile, no 
 | `base:kharazmi-meldox` | Retail sources identify Kharazmi 30 mL drops with melatonin and B6. One source reports 2.3 mg melatonin and 4.8 mg B6 per 1 mL; another presents the values as a daily-serving table. | Denominator conflict. Do not store 2.3 mg/mL as verified strength or use retailer age/dose text. Manufacturer label required. |
 | `base:amivital-melatonin-25` | One retail page reports 2.5 mg/mL and 30 mL; a separate AmiVital 1 mg/mL SKU exists. | Keep the 2.5 and 1 mg/mL products separate. Concentration only; no dose or age authorization. Manufacturer label required. |
 | `base:vitaviva-melatonight` | Retail sources report 1 mg/mL, 30 mL. Age, duration and interaction statements are retail claims only. | Reported strength not label-verified. No pediatric recommendation or dose. |
-| `family:aras-co-night-60` | Catalog currently reports thyme, 60 mL, with incomplete formulation. | Keep in cough / botanical review. “Co-Night” in the name is not evidence of melatonin or a sleep indication; do not reclassify by name. |
+| `family:aras-co-night-60` | Iranian retailer reports thyme extract, marshmallow, German chamomile and honey in 60 mL; Aras company social page describes Co-Night as the night-time member of a day/night cough-and-cold system for children over 3 years. Quantitative label remains unavailable. | Keep in cough / botanical review. It is not a melatonin product; nighttime marketing does not establish a sedative or insomnia indication. EMA single-ingredient thyme monographs do not validate this combination or its age/dose. |
 
 ## Safety boundaries to preserve in MANO
 
