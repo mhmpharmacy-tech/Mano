@@ -2279,7 +2279,8 @@
               "scope": "Strain- and indication-specific pediatric probiotic evidence; DSM 17938 and BB-12 cannot be inferred from species names."
             }
           ],
-          "note": "Historical study product reported 5 billion CFU per sachet, versus 1 billion CFU in another study protocol (different or unspecified denominator). Cannot establish current product concentration or prove formulation change. Separate zinc and probiotic arms; not combination-product evidence. No statistically significant group difference."
+          "note": "Historical study product reported 5 billion CFU per sachet, versus 1 billion CFU in another study protocol (different or unspecified denominator). Cannot establish current product concentration or prove formulation change. Separate zinc and probiotic arms; not combination-product evidence. No statistically significant group difference.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -2395,7 +2396,8 @@
               "scope": "2025 Iranian RCT evaluated separate zinc and standard KidiLact arms, not KidiLact Zinc combination; no significant AAD difference among arms."
             }
           ],
-          "note": "Do not infer elemental zinc amount, strain count, or therapeutic equivalence to zinc-only regimens. Separate study arms are not evidence for the combination."
+          "note": "Do not infer elemental zinc amount, strain count, or therapeutic equivalence to zinc-only regimens. Separate study arms are not evidence for the combination.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -2520,7 +2522,8 @@
               "scope": "Randomized trial did not demonstrate significant primary prevention of AOM."
             }
           ],
-          "note": "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention."
+          "note": "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -2635,7 +2638,8 @@
               "scope": "Strain- and indication-specific pediatric probiotic evidence; DSM 17938 and BB-12 cannot be inferred from species names."
             }
           ],
-          "note": "Retail CFU statement lacks a defined denominator; do not map to DSM 17938, import retailer dosing, or adopt after-opening storage as verified."
+          "note": "Retail CFU statement lacks a defined denominator; do not map to DSM 17938, import retailer dosing, or adopt after-opening storage as verified.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -2751,7 +2755,8 @@
               "scope": "Strain- and indication-specific pediatric probiotic evidence; DSM 17938 and BB-12 cannot be inferred from species names."
             }
           ],
-          "note": "Retail composition table explicitly leaves quantity unspecified; no BB-12 identity or NEC efficacy may be inferred. No age or dose adopted."
+          "note": "Retail composition table explicitly leaves quantity unspecified; no BB-12 identity or NEC efficacy may be inferred. No age or dose adopted.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -2857,7 +2862,8 @@
               "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
             }
           ],
-          "note": "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots."
+          "note": "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -2945,7 +2951,8 @@
               "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
             }
           ],
-          "note": "Four reported organism names, not four authenticated strains. Distinct from capsule and drop; no CFU or clinical efficacy imported from either. Sachet mass is not viable count."
+          "note": "Four reported organism names, not four authenticated strains. Distinct from capsule and drop; no CFU or clinical efficacy imported from either. Sachet mass is not viable count.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -3032,7 +3039,8 @@
               "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
             }
           ],
-          "note": "Species-level concordance only. Ambiguous CFU inequality and conflicting volume/drops basis remain unresolved; do not convert or infer LGG. Do not copy respiratory infection prevention, universal safety, or storage claims."
+          "note": "Species-level concordance only. Ambiguous CFU inequality and conflicting volume/drops basis remain unresolved; do not convert or infer LGG. Do not copy respiratory infection prevention, universal safety, or storage claims.",
+          "verifiedLocalLabel": false
         }
       }
     },
@@ -3164,7 +3172,8 @@
               "scope": "Fungemia/sepsis risk in critically ill, immunosuppressed or catheter patients; antifungals may impair effect; possible blood pressure elevation with MAO inhibitors; ORS remains central."
             }
           ],
-          "note": "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU."
+          "note": "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU.",
+          "verifiedLocalLabel": false
         }
       }
     },
