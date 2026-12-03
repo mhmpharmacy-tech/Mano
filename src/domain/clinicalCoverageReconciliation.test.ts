@@ -7,7 +7,8 @@ import {ingredientReviewRegistry,ingredientReviewFor} from './ingredientClinical
 test('coverage reconciliation queue exactly matches unlinked supplement and cough products',()=>{
  const q=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8')) as {
   mode:string;counts:{catalog:number;profiles:number;linked:number;pending:number};
-  items:Array<{productKey:string;group:string;clinicalApproved:boolean;labelVerified:boolean;dose:unknown}>;
+  items:Array<{productKey:string;group:string;name:string;reportedIdentity:unknown;reportedIngredients:string[];sourceStatus:string;sourceUrls:string[];duplicateCandidates:string[];status:string;clinicalApproved:boolean;labelVerified:boolean;dose:unknown}>;
+  completedIdentityLinks:Array<{productKey:string;profileId?:string;linkedProfileId?:string}>;
  };
  assert.equal(q.mode,'coverage_reconciliation_review_only');
  assert.equal(validateUnifiedProductReview(),true);
@@ -28,12 +29,32 @@ test('coverage reconciliation queue exactly matches unlinked supplement and coug
  }
  const linked=new Set(links);
  const expected=catalog.filter(p=>['supplement','cough'].includes(p.group)&&!linked.has(p.key)).map(p=>p.key).sort();
+ assert.equal(new Set(q.items.map(p=>p.productKey)).size,q.items.length);
  assert.deepEqual(q.items.map(p=>p.productKey).sort(),expected);
  assert.deepEqual(q.counts,{catalog:catalog.length,profiles:profiles.length,linked:linked.size,pending:expected.length});
  for(const p of q.items){
-  assert.equal(p.group,byKey.get(p.productKey)?.group,p.productKey);
+  const row=byKey.get(p.productKey);
+  assert.ok(row,p.productKey);
+  assert.equal(p.group,row.group,p.productKey);
+  assert.equal(p.name,row.name,p.productKey);
+  assert.deepEqual(p.reportedIdentity,row.reportedIdentity,p.productKey);
+  assert.deepEqual(p.reportedIngredients,row.ingredients,p.productKey);
+  assert.equal(p.sourceStatus,row.sourceStatus,p.productKey);
+  assert.deepEqual(p.sourceUrls,row.sources,p.productKey);
+  assert.deepEqual(p.duplicateCandidates,row.duplicateCandidates,p.productKey);
+  assert.ok(['NEEDS_STRUCTURED_IDENTITY','SOURCE_CONFLICT','NEEDS_FORMULATION_RECONCILIATION'].includes(p.status),p.productKey);
+  assert.equal(ingredientReviewFor(row),null,p.productKey);
   assert.equal(p.clinicalApproved,false,p.productKey);
   assert.equal(p.labelVerified,false,p.productKey);
   assert.equal(p.dose,null,p.productKey);
+ }
+ const completedKeys=new Set<string>();
+ for(const row of q.completedIdentityLinks){
+  assert.equal(completedKeys.has(row.productKey),false,row.productKey);
+  completedKeys.add(row.productKey);
+  const profileId=row.profileId??row.linkedProfileId;
+  assert.ok(profileId,row.productKey);
+  assert.equal(profiles.find(p=>p.productKeys.includes(row.productKey))?.id,profileId,row.productKey);
+  assert.ok(!q.items.some(p=>p.productKey===row.productKey),row.productKey);
  }
 });
