@@ -89,7 +89,11 @@ test('probiotic drops and sachets have independent storage evidence',()=>{
  assert.ok(ram);
  assert.match(ram.before,/۲ تا ۸.*یک هفته.*۲۵/);
  assert.match(ram.discard,/یک ماه/);
- assert.equal(productStorageEvidence('family:farabiotic-ramnoflor-sachet-10'),undefined);
+ const ramSachet=productStorageEvidence('family:farabiotic-ramnoflor-sachet-10');
+ assert.ok(ramSachet);
+ assert.match(ramSachet.before,/مهلت خارج از یخچال مشخص نشده/);
+ assert.match(ramSachet.discard,/بلافاصله/);
+ assert.notEqual(ramSachet.discard,ram.discard);
  const drops=productStorageEvidence('base:gmp-prokid-drops');
  const sachet=productStorageEvidence('base:gmp-prokid-sachet');
  assert.ok(drops&&sachet);
@@ -97,4 +101,17 @@ test('probiotic drops and sachets have independent storage evidence',()=>{
  assert.match(sachet.discard,/مشخص نشده/);
  assert.match(productStorageEvidence('base:parsilact-kidiflora')?.after??'',/بلافاصله/);
  assert.match(productStorageEvidence('base:takgene-biokid')?.after??'',/مشخص نشده/);
+});
+
+test('Farabiotic manufacturer storage limits stay form specific',()=>{
+ const ato=productStorageEvidence('family:farabiotic-atoflor-drops-5');
+ assert.ok(ato);
+ assert.match(ato.before,/۲ تا ۸.*یک هفته.*۲۵/);
+ assert.match(ato.discard,/مشخص نشده/);
+ for(const key of ['family:farabiotic-sabular-sachet-10','family:farabiotic-reuteflor-sachet-10']){
+  const p=productStorageEvidence(key);
+  assert.ok(p);
+  assert.match(p.before,/۲ تا ۸.*یک هفته.*۲۵/);
+  assert.match(p.discard,/۳۰ دقیقه/);
+ }
 });
