@@ -127,3 +127,27 @@ test('clinical evidence ledger and pending identity queue reconcile against live
  assert.equal(queue.counts.linked,links.size);
  assert.equal(queue.counts.pending,pending.length);
 });
+
+test('Fefol Kids ingredient link does not resolve or infer strength from flavor',()=>{
+ const queue=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8'));
+ const key='base:intrapharm-fefol-kids';
+ const item=unifiedProductReview.items.find(p=>p.key===key);
+ assert.ok(item);
+ assert.equal(item.reportedIdentity?.strength,null);
+ assert.equal(item.clinicalApproved,false);
+ assert.equal(item.labelVerified,false);
+ const followup=queue.linkedFormulationFollowups.find((p:{productKey:string})=>p.productKey===key);
+ assert.ok(followup);
+ assert.equal(followup.status,'LINKED_INGREDIENT_ONLY_FORMULATION_UNRESOLVED');
+ assert.equal(followup.dose,null);
+ assert.equal(followup.labelVerified,false);
+ assert.equal(followup.clinicalApproved,false);
+ const variants=followup.additionalEvidence.variants;
+ assert.deepEqual(variants.map((v:{nominalMg:number})=>v.nominalMg),[7,14]);
+ assert.equal(variants[1].reportedMgPerMl,null);
+ assert.ok(variants[0].flavors.includes('orange')&&variants[1].flavors.includes('orange'));
+ const profile=ingredientReviewRegistry.profiles.find(p=>p.productKeys.includes(key));
+ assert.ok(profile);
+ assert.equal(profile.dose,null);
+ assert.equal(profile.clinicalApproved,false);
+});

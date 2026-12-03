@@ -2311,7 +2311,8 @@
         "family:simorgh-ferrosomal-30",
         "family:vitabiotics-wellbaby-iron-30",
         "base:bsk-liposofer",
-        "base:abidi-ferro-fort-children"
+        "base:abidi-ferro-fort-children",
+        "base:intrapharm-fefol-kids"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,

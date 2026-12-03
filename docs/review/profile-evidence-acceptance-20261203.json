@@ -7,7 +7,7 @@
   "totalProfiles": 138,
   "coreSafetyReviewed": 138,
   "coreSafetyPending": 0,
-  "linkedProductsInReviewedProfiles": 325,
+  "linkedProductsInReviewedProfiles": 326,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -2507,7 +2507,8 @@
         "family:simorgh-ferrosomal-30",
         "family:vitabiotics-wellbaby-iron-30",
         "base:bsk-liposofer",
-        "base:abidi-ferro-fort-children"
+        "base:abidi-ferro-fort-children",
+        "base:intrapharm-fefol-kids"
       ],
       "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
       "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
@@ -2538,7 +2539,8 @@
       "remaining": [
         "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
         "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null.",
-        "Children Ferro Fort Abidi: official manufacturer announcement reports 15 mg liposomal iron per 1 mL; current commercial label, elemental basis, and dropper verification remain pending. No treatment equivalence inferred."
+        "Children Ferro Fort Abidi: official manufacturer announcement reports 15 mg liposomal iron per 1 mL; current commercial label, elemental basis, and dropper verification remain pending. No treatment equivalence inferred.",
+        "Fefol Kids parent record only: official brand confirms liposomal iron drops in nominal 7 mg and 14 mg strengths, 15 mL packaging; user-supplied label documentation supports 7 mg per 1 mL. The 14 mg denominator is not verified. Neither flavor nor parent identity may select a strength. Product-specific dosing and therapeutic equivalence remain unverified."
       ],
       "clinicalApproved": false,
       "labelVerified": false,

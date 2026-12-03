@@ -6,8 +6,8 @@
   "counts": {
     "catalog": 520,
     "profiles": 138,
-    "linked": 325,
-    "pending": 59
+    "linked": 326,
+    "pending": 58
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -428,58 +428,6 @@
             "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/"
           ]
         }
-      }
-    },
-    {
-      "productKey": "base:intrapharm-fefol-kids",
-      "group": "supplement",
-      "name": "قطره آهن ففول کیدز اینترافارم",
-      "reportedIdentity": {
-        "active": "آهن لیپوزومال",
-        "form": "قطره خوراکی",
-        "strength": null,
-        "pack": "15 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [
-        "آهن لیپوزومال"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
-        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
-        "https://fefolfamily.com/",
-        "https://darunet.com/product/interpharm-fefol-kids-drops/",
-        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_FORMULATION_RECONCILIATION",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Fefol Family / Ofogh Pharma official brand",
-        "url": "https://fefolfamily.com/fefol-kids/",
-        "reportedComposition": "The supplied supplement facts panel lists 7 mg liposomal iron per 1 mL, with 15 servings per container. The brand also markets a 14 mg presentation.",
-        "reportedPack": "15 mL drops; distinct 120 mL Immuniner syrup",
-        "note": "Flavors share one product record. The seven front panels illustrate flavors; the separate supplement facts panel does not identify its flavor. Flavor alone cannot assign iron concentration.",
-        "integrationBlocker": "The supplied panel resolves the 7 mg/mL presentation. The volume basis of the separately listed 14 mg presentation remains unverified. Keep the unspecific parent strength unset.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "clinicalReferences": [
-          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
-          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
-          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
-          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
-          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
-        ],
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
-        "additionalUrls": [
-          "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
-          "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
-        ]
       }
     },
     {
@@ -3814,5 +3762,97 @@
       }
     }
   ],
-  "iranMarketDraftScope": "Review worksheet only. Components are partial qualitative reports attributed to the listed Iranian-market references or the cited Iranian product study. They are not a complete label. An empty list or null means unresolved. Package quantity is not a strength, serving or dose. These drafts do not feed the runtime catalog or establish product equivalence."
+  "iranMarketDraftScope": "Review worksheet only. Components are partial qualitative reports attributed to the listed Iranian-market references or the cited Iranian product study. They are not a complete label. An empty list or null means unresolved. Package quantity is not a strength, serving or dose. These drafts do not feed the runtime catalog or establish product equivalence.",
+  "linkedFormulationFollowups": [
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "group": "supplement",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [
+        "آهن لیپوزومال"
+      ],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
+        "https://fefolfamily.com/",
+        "https://darunet.com/product/interpharm-fefol-kids-drops/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_INGREDIENT_ONLY_FORMULATION_UNRESOLVED",
+      "additionalEvidence": {
+        "publisher": "Fefol Family / Ofogh Pharma",
+        "url": "https://fefolfamily.com/fefol-kids/",
+        "accessed": "2026-12-03",
+        "reportedNominalStrengthsMg": [
+          7,
+          14
+        ],
+        "reportedPackMl": 15,
+        "variants": [
+          {
+            "nominalMg": 7,
+            "reportedMgPerMl": 7,
+            "provenance": "previously documented supplied carton panel; not independently re-inspected in this pass",
+            "flavors": [
+              "vanilla",
+              "strawberry",
+              "unflavored",
+              "ice cream",
+              "cotton candy",
+              "orange",
+              "chocolate"
+            ]
+          },
+          {
+            "nominalMg": 14,
+            "reportedMgPerMl": null,
+            "provenance": "official brand nominal strength; denominator not stated",
+            "flavors": [
+              "orange",
+              "cotton candy",
+              "strawberry",
+              "chocolate",
+              "unflavored"
+            ]
+          }
+        ],
+        "note": "Flavor is not a unique strength identifier. Parent remains strength-null; this is a review-only ingredient link, not product label approval. Keep separate 120 mL Immuniner syrup."
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Fefol Family / Ofogh Pharma official brand",
+        "url": "https://fefolfamily.com/fefol-kids/",
+        "reportedComposition": "The supplied supplement facts panel lists 7 mg liposomal iron per 1 mL, with 15 servings per container. The brand also markets a 14 mg presentation.",
+        "reportedPack": "15 mL drops; distinct 120 mL Immuniner syrup",
+        "note": "Flavors share one product record. The seven front panels illustrate flavors; the separate supplement facts panel does not identify its flavor. Flavor alone cannot assign iron concentration.",
+        "integrationBlocker": "The supplied panel resolves the 7 mg/mL presentation. The volume basis of the separately listed 14 mg presentation remains unverified. Keep the unspecific parent strength unset.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "https://pubmed.ncbi.nlm.nih.gov/41562673/",
+          "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
+        "additionalUrls": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
+          "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
+        ]
+      }
+    }
+  ]
 }
