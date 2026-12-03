@@ -43,3 +43,18 @@ and stops if a photo has been marked for replacement or already exists in the ch
 Build the review web app with `VITE_MANO_CATALOG_REVIEW=true` or Android with
 `assembleInternalReview`. Both read the staged candidate files. The archive's audit
 preserves the photo source for review.
+
+
+## Private visually screened batch — 2026-12-03
+
+`MANO_visual_review_batch_20261203.zip` is a private review package prepared from 95 archived candidates. Preliminary visual screening retained 80 (including two reference-based reconstructions); 15 are listed as held in its visual-review report. No new overlay or watermark was added; some original retailer images still have marks. Exact label, Iranian-market variant, clinical approval and reuse rights remain unverified. Do not copy the archive or its third-party bytes into the repository.
+
+In a disposable checkout, with the supplied private file available locally:
+
+```sh
+python3 scripts/photo-review/recover-review-archive.py --stage-candidates --reviewed-archive /path/to/MANO_visual_review_batch_20261203.zip
+```
+
+This opt-in path pins both audit and candidate-manifest SHA-256 digests, verifies each asset and private reconstruction reference, and permits archived visual sources only for existing products with no current photo reference and no source conflict. It never changes clinical evidence or approvals; a changed current reference still blocks staging. Use `--allow-subset` only when intentionally quarantining individual mismatches. Standard staging remains strict by default.
+
+Batch categories: 18 formula, 12 probiotics, 8 iron, 8 multivitamin, 8 vitamins A+D, 7 baby care, 6 calcium/growth, 6 zinc, 5 omega-3, 2 sleep. This is coverage for private visual review only, not production coverage. The archive is not a CI dependency.
