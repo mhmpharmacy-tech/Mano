@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 128,
-    "linked": 313,
-    "pending": 71
+    "profiles": 129,
+    "linked": 315,
+    "pending": 69
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -124,29 +124,6 @@
       }
     },
     {
-      "productKey": "base:vivakids-multivitamin-liquid",
-      "group": "supplement",
-      "name": "لیکوئید مولتی ویتامین ویواکیدز",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "مولتی‌ویتامین",
-        "مواد معدنی",
-        "عصاره دانه انگور"
-      ],
-      "sourceStatus": "retail_reference",
-      "sourceUrls": [
-        "https://digionlinepharmacy.com/product/multivitamin-liquid/",
-        "https://darunex.com/product/vivakids-multivitamin-syrup/",
-        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
-    },
-    {
       "productKey": "base:eurhovital-kinder-multivitamin",
       "group": "supplement",
       "name": "شربت کیندر مولتی ویتامین یوروویتال",
@@ -249,7 +226,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://sabads.com/product/alhavi-vitokid/",
+        "additionalUrls": [
+          "https://www.medicib.com/product/3660/%D9%88%DB%8C%D8%AA%D9%88%DA%A9%DB%8C%D8%AF-%DA%A9%D9%85%D9%BE%D9%84%DA%A9%D8%B3-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86",
+          "https://ebneyamin.ir/Store/zahravi-vito-kid-multivitamin-drop-15ml/"
+        ],
+        "reportedComposition": "Vitamins A,C,D3,E and B complex; retailer heading and description differ on Alhavi/Zahravi.",
+        "note": "Separate Vitokid from zinc-containing Zitokid; verify actual manufacturer, quantitative label and after-opening expiry.",
+        "integrationBlocker": "Direct manufacturer label not retrieved; conflicting attribution.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+        ],
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:meyer-mim-drops",
@@ -271,7 +265,20 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail package reference",
+        "url": "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+        "reportedComposition": "30 mL drops, multivitamins, iron and minerals; exact formulation not established.",
+        "note": "Keep separate from MIM-Z and MIM Orange syrup. Meyer international PDF text lacked readable brand mapping and screenshot failed; no composition transcribed.",
+        "integrationBlocker": "Manufacturer product-specific label needed.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+        ],
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:meyer-mim-syrup",
@@ -294,7 +301,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail references",
+        "url": "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
+        "additionalUrls": [
+          "https://www.apollopharmacy.in/otc/mim-orange-syrup-200ml"
+        ],
+        "reportedComposition": "B vitamins, iron, zinc and copper reported; exact salts and amount basis unverified.",
+        "note": "Do not import international MIM Orange-L formulation into Iranian MIM Orange without identity match. Manufacturer PDF screenshot unavailable.",
+        "integrationBlocker": "Local label and formulation verification.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+        ],
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:sandrous-multivitamin-zinc",
@@ -314,7 +337,24 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://mer30daru.com/product/10846/sandrous-multivitamin-zinc-syrup/",
+        "additionalUrls": [
+          "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/",
+          "https://asamdaroo.com/product/sandrous-zinc-200-ml/"
+        ],
+        "reportedComposition": "Retail table lists vitamins, calcium and zinc; amount denominator not explicit. Another retail description mentions iron but table does not.",
+        "note": "Do not infer iron content or claim anemia prevention. Verify elemental zinc and calcium, serving denominator, local label.",
+        "integrationBlocker": "Manufacturer table and quantitative reconciliation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+        ],
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "base:pharmanutra-sideral-gocce",
@@ -769,27 +809,6 @@
         ],
         "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
       }
-    },
-    {
-      "productKey": "base:vivakids-ad-drops",
-      "group": "supplement",
-      "name": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "ویتامین A — 1500 IU/mL",
-        "ویتامین D — 400 IU/mL"
-      ],
-      "sourceStatus": "retail_reference",
-      "sourceUrls": [
-        "https://sabads.com/product/viva-kids-vitamin-a-d/",
-        "https://mer30daru.com/product-category/nutrition-supplements/vitamins/vitamin-a/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
     },
     {
       "productKey": "base:pediabest-ad-drops",
@@ -1760,7 +1779,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://digionlinepharmacy.com/product/pedia-best-multivitamin/",
+        "additionalUrls": [
+          "https://sabads.com/product/pedia-best-multivitamin/"
+        ],
+        "reportedComposition": "Retail per-5 mL table lists A, D3, E, C and B vitamins but no iron or zinc; narrative claims zinc and prevention of iron deficiency.",
+        "note": "No claim of iron deficiency prevention or substitution for zinc-plus-multi. Verify local formulation, age and ingredient units.",
+        "integrationBlocker": "Conflicting table and narrative; no direct manufacturer table retrieved.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+        ],
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+      }
     },
     {
       "productKey": "family:zadiron-30",
@@ -1862,17 +1897,16 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:dayonix-kidssi-ad",
-      "base:eurhovital-zinc-plus",
-      "base:eurhovital-ad-drops",
-      "base:eurhovital-baby-juice",
-      "base:eurhovital-kinder-multivitamin",
-      "base:alborzdarou-zinc-sulfate",
-      "base:razak-zinc-sulfate-5",
-      "base:razak-zinc-sulfate-10"
+      "base:vivakids-multivitamin-liquid",
+      "base:vivakids-ad-drops",
+      "base:alhavi-vitokid",
+      "base:meyer-mim-drops",
+      "base:meyer-mim-syrup",
+      "base:sandrous-multivitamin-zinc",
+      "family:pediabest-multivitamin"
     ],
-    "newLinked": 1,
-    "reason": "Brand composition and local reported identity reconciled for Kidssi AD; remaining products have unresolved supplier/label or salt-elemental basis."
+    "newLinked": 2,
+    "reason": "Two brand-reported identities matched; five products remain unlinked because local label or formulation unresolved."
   },
   "completedIdentityLinks": [
     {
@@ -2089,6 +2123,18 @@
       "profileId": "supplement-vitamin-ad-drops-review",
       "status": "REPORTED_NOT_VERIFIED",
       "source": "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/"
+    },
+    {
+      "productKey": "base:vivakids-multivitamin-liquid",
+      "profileId": "supplement-vivakids-multivitamin-mineral-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://vitapharmed.ch/en-gb/node/6661"
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "profileId": "supplement-vitamin-ad-drops-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0"
     }
   ]
 }
