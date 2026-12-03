@@ -80,7 +80,8 @@
     "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization.",
     "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
     "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
-    "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization."
+    "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
+    "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation."
   ],
   "pendingClaims": [
     {
@@ -829,6 +830,88 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
+    },
+    {
+      "id": "omega3-adhd-treatment-evidence",
+      "profileId": "supplement-omega-1",
+      "textFa": "امگا ۳ نقش تغذیه‌ای دارد، اما NICE مکمل اسیدهای چرب را برای درمان ADHD کودکان و نوجوانان توصیه نمی‌کند.",
+      "evidence": [
+        {
+          "publisher": "NICE",
+          "title": "ADHD: diagnosis and management NG87",
+          "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Cochrane",
+          "title": "PUFA supplements for ADHD in children and adolescents",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "type": "systematic review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "ADHD overview, linked reference abstracts",
+          "url": "https://www.uptodate.com/contents/attention-deficit-hyperactivity-disorder-in-children-and-adolescents-overview-of-treatment-and-prognosis/abstract/6%2C132",
+          "type": "linked abstract",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
+    },
+    {
+      "id": "immune-nutrients-no-general-infection-claim",
+      "profileId": "supplement-immune-nutrients-1",
+      "textFa": "در کودک بدون کمبود ریزمغذی، افزایش مصرف مکمل به‌طور عمومی برای پیشگیری از عفونت سود اثبات‌شده ندارد؛ اصلاح کمبود و شواهد اختصاصی هر ماده جداگانه ارزیابی می‌شوند.",
+      "evidence": [
+        {
+          "publisher": "NIH ODS",
+          "title": "Dietary Supplements for Immune Function and Infectious Diseases",
+          "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+          "type": "consumer guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
+    },
+    {
+      "id": "nasal-rinse-safe-water",
+      "profileId": "saline-nasal",
+      "textFa": "برای شست‌وشوی بینی با وسیله قابل پر کردن از آب استریل، مقطر یا جوشانده و سردشده استفاده شود، نه آب مستقیم لوله‌کشی.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Preventing Waterborne Germs at Home",
+          "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
+          "type": "public health guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
+    },
+    {
+      "id": "ivy-extract-age-and-persistence",
+      "profileId": "ivy-dry-extract-syrup",
+      "textFa": "طبق EMA عصاره برگ عشقه در کودکان زیر دو سال منع مصرف دارد؛ تشدید یا تداوم علائم بیش از یک هفته هنگام مصرف نیازمند ارزیابی است.",
+      "evidence": [
+        {
+          "publisher": "EMA",
+          "title": "Hederae helicis folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
     }
   ]
 }
