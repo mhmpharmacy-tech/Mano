@@ -522,7 +522,26 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references (not manufacturer)",
+        "url": "https://digionlinepharmacy.com/product/liqo-zinc/",
+        "additionalUrls": [
+          "https://www.fereshtesafaei.com/product/abian-pharmed-liqo-zinc-syrup",
+          "https://baladdaroo.com/product/abian-pharmed-liqo-zinc-syrup/"
+        ],
+        "reportedForm": "oral syrup",
+        "reportedPack": "250 mL",
+        "reportedComposition": "Zinc plus vitamins A, D, E, C and B; vitamin E conflicting values 100 IU, 5 IU, 10 IU across listings; serving denominators also inconsistent.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "note": "Do not select a vitamin E amount or compute total intake from these listings. Manufacturer label and current formulation required.",
+        "integrationBlocker": "Unresolved quantitative source conflict; no manufacturer product page retrieved.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        ]
+      }
     },
     {
       "productKey": "base:hihealth-zinc-sulfate-drops",
@@ -563,7 +582,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference (not manufacturer)",
+        "url": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+        "reportedForm": "oral drops",
+        "reportedPack": "15 mL (retail listing only)",
+        "reportedComposition": "Vitamins A and D; quantities and chemical forms not confirmed.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "note": "Do not replace unresolved catalog pack with retail listing or infer IU/drop from IU/mL. Verify exact label and dropper.",
+        "integrationBlocker": "No direct manufacturer composition or current local label retrieved.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ]
+      }
     },
     {
       "productKey": "base:eurhovital-ad-drops",
@@ -730,7 +764,26 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references (not manufacturer)",
+        "url": "https://digionlinepharmacy.com/product/pedilact/",
+        "additionalUrls": [
+          "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+          "https://sabads.com/product/zist-takhmir-pedilact-15ml-drops/"
+        ],
+        "reportedForm": "oral drops",
+        "reportedPack": "15 mL",
+        "reportedComposition": "Retailer reports L. rhamnosus, L. reuteri, B. infantis and FOS; aggregate 10^9 CFU with denominator not established.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "note": "No specific strain identifiers or confirmed viability basis. Do not equate species with LGG or DSM 17938. No inference of efficacy for colic, reflux, eczema or infection prevention.",
+        "integrationBlocker": "Manufacturer identity and current label, cold-chain and after-opening instructions still needed.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ]
+      }
     },
     {
       "productKey": "base:zisttakhmir-kidilact",
@@ -822,7 +875,7 @@
         "reportedForm": "oral drops",
         "reportedPack": "5 mL",
         "reportedComposition": "Limosilactobacillus reuteri DSM 17938; standard formulation, not the added vitamin D version.",
-        "note": "Manufacturer page distinguishes the standard and D3 products. Existing local retail and official package references support candidate identification. Confirm actual Iranian pack, viable CFU and storage before clinical approval.",
+        "note": "Manufacturer page distinguishes the standard and D3 products. Existing local retail and official package references support candidate identification. Confirm actual Iranian pack, viable CFU and storage before clinical approval. Manufacturer Germany identifies standard 5/10 mL oil drops separately from vitamin-D variant; US page explicitly excludes preterm infants. International label does not establish Iranian-market lot, viable CFU or storage instructions.",
         "clinicalReferences": [
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
@@ -830,7 +883,12 @@
         "integrationBlocker": "Manufacturer identity available; update legacy source provenance, catalog projection, profile linkage and cross-platform coverage tests together. Do not infer the vitamin D variant or automated dose.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
-        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication."
+        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication.",
+        "additionalUrls": [
+          "https://www.biogaia.com/products/protectis-baby-drops",
+          "https://bigaia.de/pages/pflichttexte",
+          "https://www.biogaia.com/products/protectis-baby-drops-vitamin-d"
+        ]
       }
     },
     {
@@ -1674,13 +1732,13 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "family:pedi-cough-dineh",
-      "family:ivoramy-kids-ahura",
-      "family:tussiyan-kids-goldaru",
-      "family:bb-cold-goldaru"
+      "base:biogaia-drops",
+      "base:abyan-liqo-zinc",
+      "base:zisttakhmir-pedilact",
+      "base:alhavi-adokid"
     ],
-    "newLinked": 2,
-    "reason": "Two retail-reported identities matched to review-only profiles; thyme and topical essential-oil candidates held for formulation reconciliation."
+    "newLinked": 0,
+    "reason": "Additional reported evidence and quantitative discrepancy; retain source provenance and existing safety gates."
   },
   "completedIdentityLinks": [
     {
