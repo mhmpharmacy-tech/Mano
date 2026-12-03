@@ -122,8 +122,8 @@ def recover(archive, output, catalog=CATALOG):
         (staging / 'known-photo-issues.json').write_text(json.dumps({'schemaVersion':1,'flagged':flagged}, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
         (staging / 'README.txt').write_text('UNVERIFIED VISUAL CANDIDATES ONLY. Not approved, not verified packaging, not for publication.\n', encoding='utf8')
         staging.rename(output)
-    print(f'Recovered {len(recovered)} unverified candidates; {len(flagged)} known photo issues; no approvals granted.')
-    return len(recovered)
+    print(f'Recovered {len(keys)} unverified candidates; {len(flagged)} known photo issues; no approvals granted.')
+    return len(keys)
 
 
 def stage_candidates(source, destination, evidence_path, allow_subset=False):
