@@ -2764,19 +2764,21 @@
         "شربت خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
         "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
-        "ویتامین K2 جایگزین پروفیلاکسی ویتامین K نوزاد نیست؛ در مصرف آنتاگونیست ویتامین K بررسی تخصصی لازم است."
+        "ویتامین K2 جایگزین پروفیلاکسی ویتامین K نوزاد نیست؛ در مصرف آنتاگونیست ویتامین K بررسی تخصصی لازم است.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:eurhovital-calcikid-200"
@@ -2792,20 +2794,23 @@
         "شربت خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
         "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
         "دریافت طولانی‌مدت بیش از حد زینک می‌تواند جذب مس را کاهش دهد؛ دوز درمانی و حد تغذیه‌ای یکسان نیستند.",
-        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود."
+        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود.",
+        "منیزیم و زینک می‌توانند با برخی تتراسایکلین‌ها و فلوروکینولون‌ها تداخل جذب داشته باشند؛ فاصله مصرف طبق برچسب آنتی‌بیوتیک تعیین شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:alltone-albone-150",
@@ -2822,20 +2827,23 @@
         "محلول خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
         "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
         "دریافت طولانی‌مدت بیش از حد زینک می‌تواند جذب مس را کاهش دهد؛ دوز درمانی و حد تغذیه‌ای یکسان نیستند.",
-        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود."
+        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود.",
+        "منیزیم و زینک می‌توانند با برخی تتراسایکلین‌ها و فلوروکینولون‌ها تداخل جذب داشته باشند؛ فاصله مصرف طبق برچسب آنتی‌بیوتیک تعیین شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:vitane-calcisure-200"
@@ -2851,20 +2859,23 @@
         "سوسپانسیون خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
         "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
         "دریافت طولانی‌مدت بیش از حد زینک می‌تواند جذب مس را کاهش دهد؛ دوز درمانی و حد تغذیه‌ای یکسان نیستند.",
-        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود."
+        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود.",
+        "منیزیم و زینک می‌توانند با برخی تتراسایکلین‌ها و فلوروکینولون‌ها تداخل جذب داشته باشند؛ فاصله مصرف طبق برچسب آنتی‌بیوتیک تعیین شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:kharazmi-calcicare-200"
@@ -2880,18 +2891,20 @@
         "شربت خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
-        "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است."
+        "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:arian-calcipower-300"
@@ -2907,20 +2920,23 @@
         "شربت خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
         "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
         "دریافت طولانی‌مدت بیش از حد زینک می‌تواند جذب مس را کاهش دهد؛ دوز درمانی و حد تغذیه‌ای یکسان نیستند.",
-        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود."
+        "اختلال کلیوی می‌تواند خطر تجمع منیزیم را افزایش دهد؛ مقدار منیزیم عنصری از برچسب تأیید شود.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود.",
+        "منیزیم و زینک می‌توانند با برخی تتراسایکلین‌ها و فلوروکینولون‌ها تداخل جذب داشته باشند؛ فاصله مصرف طبق برچسب آنتی‌بیوتیک تعیین شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:apovital-calcium-saft-150"
@@ -2936,19 +2952,21 @@
         "شربت خوراکی"
       ],
       "className": "مکمل کلسیم و استخوان",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. حمایت از دریافت کافی مواد مغذی استخوان با درمان کوتاهی قد یا راشیتیسم یکسان نیست؛ نیاز مکمل بر اساس سن، رژیم و شرایط بالینی تعیین شود.",
       "warnings": [
         "مقدار کلسیم عنصری و دریافت تجمعی ویتامین D و سایر مینرال‌ها بررسی شود.",
         "در بیماری کلیوی یا هیپرکلسمی ارزیابی اختصاصی لازم است.",
         "مقادیر کلسیم، زینک و منیزیم بر اساس ماده عنصری و فقط برای اجزای موجود در برچسب بررسی شوند؛ حد بالای دریافت منیزیم از مکمل و دارو با حد دریافت کل کلسیم و زینک متفاوت است. مقدار هر وعده و دریافت تجمعی از تمام منابع نیازمند تأیید است.",
-        "وزن کلسیم سیترات با مقدار کلسیم عنصری یکسان نیست؛ درصد اسمی نمک بدون تأیید فرمول و برچسب برای تبدیل کافی نیست."
+        "وزن کلسیم سیترات با مقدار کلسیم عنصری یکسان نیست؛ درصد اسمی نمک بدون تأیید فرمول و برچسب برای تبدیل کافی نیست.",
+        "حد بالای قابل تحمل دریافت (UL) وابسته به سن است و هدف درمان یا مقدار پیشنهادی مصرف نیست. مقدار دریافت از غذا، شیر، مکمل و دارو بر اساس نوع ماده و تعریف UL جمع‌بندی شود."
       ],
       "interactions": [
-        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود."
+        "فاصله مصرف با لووتیروکسین و برخی آنتی‌بیوتیک‌ها طبق برچسب بررسی شود.",
+        "کلسیم ممکن است جذب لووتیروکسین را کاهش دهد؛ برچسب برخی فرآورده‌های لووتیروکسین برای کلسیم کربنات فاصله حداقل چهار ساعت ذکر می‌کند. برای نمک‌های دیگر و داروهای همزمان، دستور اختصاصی بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/",
-      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13",
+      "sourceSection": "NIH ODS calcium: intake, supplement forms, upper limits; magnesium, zinc and vitamin K sources in batch 13; NIH ODS calcium: https://ods.od.nih.gov/factsheets/calcium-HealthProfessional/; zinc: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; magnesium: https://ods.od.nih.gov/factsheets/magnesium-healthProfessional/",
       "dose": null,
       "productKeys": [
         "family:coral-calcium-d-citrate-180"
@@ -2964,17 +2982,19 @@
         "قطره خوراکی"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:pediabest-multivitamin-drops-30",
@@ -2991,17 +3011,19 @@
         "قطره خوراکی"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:alhavi-zitokid-15"
@@ -3017,17 +3039,19 @@
         "شربت"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:pediabest-zinc-plus-multi-150"
@@ -3043,17 +3067,19 @@
         "قطره خوراکی"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:vitane-multi-iron-zinc-30"
@@ -3069,17 +3095,19 @@
         "شربت خوراکی"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:magnum-immumax-200",
@@ -3096,17 +3124,19 @@
         "شربت خوراکی"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:meyer-kidicare-200"
@@ -3122,17 +3152,19 @@
         "شربت خوراکی"
       ],
       "className": "مولتی‌ویتامین و مینرال",
-      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
+      "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است. طبق AAP، کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ توصیه‌های اختصاصی سن، کمبود یا برنامه ملی پیشگیری جداگانه بررسی شوند.",
       "warnings": [
         "ترکیب کمی هر ماده و دریافت تجمعی خصوصا ویتامین A و D و آهن بررسی شود.",
-        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود."
+        "وجود آهن و خطر مسمومیت اتفاقی طبق برچسب بررسی شود.",
+        "در صورت وجود ویتامین A، شکل شیمیایی و مقدار رتینول یا استرهای رتینیل از بتاکاروتن تفکیک شود؛ UL ویتامین A پیش‌ساخته به کل منابع آن مربوط است، نه بتاکاروتن. بدون جدول کمی معتبر هیچ محاسبه خودکار انجام نشود.",
+        "درصد DV روی برچسب، الزاماً نیاز یا حد بالای دریافت کودک با سن مشخص نیست. استفاده همزمان از مکمل و غذای غنی‌شده بررسی شود."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب؛ وجود ویتامین K و مینرال‌ها بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "Candidate reference; verification pending; AAP vitamin supplements: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren; NIH ODS multivitamins: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; preformed vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
       "dose": null,
       "productKeys": [
         "family:supplex-multivitamin-mineral-300"
@@ -3232,14 +3264,16 @@
       "warnings": [
         "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
         "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود.",
-        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است."
+        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است.",
+        "مرور نظام‌مند منتشرشده ۲۶ مارس ۲۰۲۶ فقط در کوتاهی قد ایدیوپاتیک پیش از بلوغ، اثر تجمیعی کوچک بر سرعت رشد را گزارش کرد؛ در تحلیل دوره صرفاً ۱۲ ماهه اثر معنی‌دار نبود. قطعیت شواهد بسیار پایین است؛ افزایش قد نهایی یا تحریک اشتها با فرآورده حاضر اثبات نشده است.",
+        "ارزیابی قد سریالی، سرعت رشد، زمینه ژنتیکی و علل زمینه‌ای مقدم بر پیشنهاد مکمل رشد است. مکمل جایگزین ارزیابی پزشکی کودک با افت سرعت رشد نیست."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
-      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13",
+      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13; systematic review March 26 2026: https://pubmed.ncbi.nlm.nih.gov/41908342/; full article: https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/; PES: https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/; UpToDate indexed introduction: https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children; Medscape older CME indexed excerpt, direct page inaccessible: https://www.medscape.org/viewarticle/760933",
       "dose": null,
       "productKeys": [
         "family:kasra-vitargin-200"
@@ -3259,14 +3293,16 @@
       "warnings": [
         "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
         "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود.",
-        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است."
+        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است.",
+        "مرور نظام‌مند منتشرشده ۲۶ مارس ۲۰۲۶ فقط در کوتاهی قد ایدیوپاتیک پیش از بلوغ، اثر تجمیعی کوچک بر سرعت رشد را گزارش کرد؛ در تحلیل دوره صرفاً ۱۲ ماهه اثر معنی‌دار نبود. قطعیت شواهد بسیار پایین است؛ افزایش قد نهایی یا تحریک اشتها با فرآورده حاضر اثبات نشده است.",
+        "ارزیابی قد سریالی، سرعت رشد، زمینه ژنتیکی و علل زمینه‌ای مقدم بر پیشنهاد مکمل رشد است. مکمل جایگزین ارزیابی پزشکی کودک با افت سرعت رشد نیست."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
-      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13",
+      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13; systematic review March 26 2026: https://pubmed.ncbi.nlm.nih.gov/41908342/; full article: https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/; PES: https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/; UpToDate indexed introduction: https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children; Medscape older CME indexed excerpt, direct page inaccessible: https://www.medscape.org/viewarticle/760933",
       "dose": null,
       "productKeys": [
         "family:abian-liquo-up-250"
@@ -3286,14 +3322,16 @@
       "warnings": [
         "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
         "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود.",
-        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است."
+        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است.",
+        "مرور نظام‌مند منتشرشده ۲۶ مارس ۲۰۲۶ فقط در کوتاهی قد ایدیوپاتیک پیش از بلوغ، اثر تجمیعی کوچک بر سرعت رشد را گزارش کرد؛ در تحلیل دوره صرفاً ۱۲ ماهه اثر معنی‌دار نبود. قطعیت شواهد بسیار پایین است؛ افزایش قد نهایی یا تحریک اشتها با فرآورده حاضر اثبات نشده است.",
+        "ارزیابی قد سریالی، سرعت رشد، زمینه ژنتیکی و علل زمینه‌ای مقدم بر پیشنهاد مکمل رشد است. مکمل جایگزین ارزیابی پزشکی کودک با افت سرعت رشد نیست."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
-      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13",
+      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13; systematic review March 26 2026: https://pubmed.ncbi.nlm.nih.gov/41908342/; full article: https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/; PES: https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/; UpToDate indexed introduction: https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children; Medscape older CME indexed excerpt, direct page inaccessible: https://www.medscape.org/viewarticle/760933",
       "dose": null,
       "productKeys": [
         "family:vitamediq-tallfactor-240"
@@ -3313,14 +3351,16 @@
       "warnings": [
         "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
         "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود.",
-        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است."
+        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است.",
+        "مرور نظام‌مند منتشرشده ۲۶ مارس ۲۰۲۶ فقط در کوتاهی قد ایدیوپاتیک پیش از بلوغ، اثر تجمیعی کوچک بر سرعت رشد را گزارش کرد؛ در تحلیل دوره صرفاً ۱۲ ماهه اثر معنی‌دار نبود. قطعیت شواهد بسیار پایین است؛ افزایش قد نهایی یا تحریک اشتها با فرآورده حاضر اثبات نشده است.",
+        "ارزیابی قد سریالی، سرعت رشد، زمینه ژنتیکی و علل زمینه‌ای مقدم بر پیشنهاد مکمل رشد است. مکمل جایگزین ارزیابی پزشکی کودک با افت سرعت رشد نیست."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
-      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13",
+      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13; systematic review March 26 2026: https://pubmed.ncbi.nlm.nih.gov/41908342/; full article: https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/; PES: https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/; UpToDate indexed introduction: https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children; Medscape older CME indexed excerpt, direct page inaccessible: https://www.medscape.org/viewarticle/760933",
       "dose": null,
       "productKeys": [
         "family:buddy-baby-arginine-multi-200"
@@ -3340,14 +3380,16 @@
       "warnings": [
         "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
         "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود.",
-        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است."
+        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است.",
+        "مرور نظام‌مند منتشرشده ۲۶ مارس ۲۰۲۶ فقط در کوتاهی قد ایدیوپاتیک پیش از بلوغ، اثر تجمیعی کوچک بر سرعت رشد را گزارش کرد؛ در تحلیل دوره صرفاً ۱۲ ماهه اثر معنی‌دار نبود. قطعیت شواهد بسیار پایین است؛ افزایش قد نهایی یا تحریک اشتها با فرآورده حاضر اثبات نشده است.",
+        "ارزیابی قد سریالی، سرعت رشد، زمینه ژنتیکی و علل زمینه‌ای مقدم بر پیشنهاد مکمل رشد است. مکمل جایگزین ارزیابی پزشکی کودک با افت سرعت رشد نیست."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
-      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13",
+      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13; systematic review March 26 2026: https://pubmed.ncbi.nlm.nih.gov/41908342/; full article: https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/; PES: https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/; UpToDate indexed introduction: https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children; Medscape older CME indexed excerpt, direct page inaccessible: https://www.medscape.org/viewarticle/760933",
       "dose": null,
       "productKeys": [
         "family:eurhovital-argi-plus-200"
@@ -3367,14 +3409,16 @@
       "warnings": [
         "افزایش قد یا اشتها با این ترکیب اثبات نشده؛ افت سرعت رشد نیازمند بررسی منحنی رشد و علل زمینه‌ای است.",
         "مقدار آمینواسیدها و ترکیبات همراه، بیماری زمینه‌ای و عوارض گوارشی بررسی شود.",
-        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است."
+        "مرور نظام‌مند ۲۰۲۶ در کوتاهی قد ایدیوپاتیک پیش از بلوغ اثر احتمالی کوچک آرژینین بر سرعت رشد با قطعیت بسیار پایین گزارش کرد؛ اثبات افزایش قد نهایی یا اثربخشی این محصول نیست. کاهش سرعت رشد یا عبور نزولی از صدک‌ها پس از سه سالگی نیازمند ارزیابی تخصصی است.",
+        "مرور نظام‌مند منتشرشده ۲۶ مارس ۲۰۲۶ فقط در کوتاهی قد ایدیوپاتیک پیش از بلوغ، اثر تجمیعی کوچک بر سرعت رشد را گزارش کرد؛ در تحلیل دوره صرفاً ۱۲ ماهه اثر معنی‌دار نبود. قطعیت شواهد بسیار پایین است؛ افزایش قد نهایی یا تحریک اشتها با فرآورده حاضر اثبات نشده است.",
+        "ارزیابی قد سریالی، سرعت رشد، زمینه ژنتیکی و علل زمینه‌ای مقدم بر پیشنهاد مکمل رشد است. مکمل جایگزین ارزیابی پزشکی کودک با افت سرعت رشد نیست."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب و مقدار نیازمند بررسی اختصاصی است."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
-      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13",
+      "sourceSection": "Pediatric Endocrine Society referral criteria; 2026 arginine systematic review in batch 13; systematic review March 26 2026: https://pubmed.ncbi.nlm.nih.gov/41908342/; full article: https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/; PES: https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/; UpToDate indexed introduction: https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children; Medscape older CME indexed excerpt, direct page inaccessible: https://www.medscape.org/viewarticle/760933",
       "dose": null,
       "productKeys": [
         "family:smartymax-arginine-lysine-150"
