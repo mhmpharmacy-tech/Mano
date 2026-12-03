@@ -306,7 +306,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
               <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
             </form>}
-            {c.withdrawn ? <><p>دسترسی داروخانه لغو شده است.</p><p className="text-xs">سوابق ثبت‌شده حذف نشده‌اند.</p></> : family && <button className={button} onClick={() => {
+            {c.withdrawn ? <><p>دسترسی داروخانه لغو شده است.</p><p className="text-xs">سوابق ثبت‌شده حذف نشده‌اند.</p></> : family && <button className={'no-print ' + button} onClick={() => {
               if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟ این اقدام سوابق ثبت‌شده را حذف نمی‌کند و به معنی قطع درمان نیست.')) void run(async () => {
                 await api('cases/' + c.id + '/withdraw', { confirmed: true });
                 await refresh();
