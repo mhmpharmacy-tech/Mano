@@ -340,7 +340,7 @@ internal fun nativeStorageEvidence(key:String,registry:JSONObject?):JSONObject?{
   Text("پس از باز کردن یا آماده‌سازی: "+(storage?.optString("after")?:"دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند."),style=MaterialTheme.typography.bodySmall)
   Text("مهلت مصرف یا دورریزی: "+(storage?.optString("discard")?:"نامعلوم؛ برچسب همین بسته بررسی شود."),style=MaterialTheme.typography.bodySmall)
   if(storage!=null){
-   Text("گزارش اولیه داروخانه؛ برچسب ایران هنوز تأیید نشده.",style=MaterialTheme.typography.bodySmall)
+   Text("اطلاعات اولیه منبع؛ برچسب همین بسته در ایران هنوز تأیید نشده.",style=MaterialTheme.typography.bodySmall)
    val refs=storage.getJSONArray("sources")
    SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall)}}
   }
