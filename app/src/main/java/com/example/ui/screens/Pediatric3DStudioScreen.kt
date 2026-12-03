@@ -69,6 +69,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -104,6 +105,7 @@ import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.GlassLightDock
 import com.example.ui.theme.GlassLightOverlay
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.theme.ManoIdentityPalette
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.SuccessSurface
 import com.example.ui.theme.manoBorderColor
@@ -493,7 +495,7 @@ fun Pediatric3DStudioScreen(
       factory = { ctx ->
         WebView(ctx).apply {
           isHapticFeedbackEnabled = true
-          setBackgroundColor(if (isDark) 0xFF111B18.toInt() else 0xFFF7F5EF.toInt())
+          setBackgroundColor((if (isDark) ManoIdentityPalette.DarkBackground else ManoIdentityPalette.Background).toArgb())
           settings.javaScriptEnabled = true
           settings.domStorageEnabled = true
           settings.allowFileAccess = false
