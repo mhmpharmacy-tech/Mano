@@ -73,3 +73,13 @@ test('Loprax export label stays product-specific and preserves separate temperat
  assert.equal(productStorageEvidence('family:afaxim-afachemi'),undefined);
  assert.equal(productStorageEvidence('family:cefixigen-behestan'),undefined);
 });
+
+test('Faramox BD secondary evidence remains specific to its exact product',()=>{
+ const p=productStorageEvidence('family:faramox-bd-200');
+ assert.ok(p);
+ assert.match(p.before,/۲۰۰.*۷۰/);
+ assert.match(p.after,/مشخص نشده/);
+ assert.match(p.discard,/۱۴ روز.*۷ روز/);
+ assert.match(p.discard,/تأیید بروشور اصلی/);
+ assert.equal(productStorageEvidence('family:amoxicillin-farabi'),undefined);
+});
