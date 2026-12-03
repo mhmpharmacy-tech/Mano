@@ -3,7 +3,7 @@ package com.example.ui.screens
 import org.json.JSONObject
 
 internal fun ingredientReviewFor(data:JSONObject?,p:JSONObject):JSONObject?{
- if(data==null||data.optInt("schemaVersion")!=1||data.optString("mode")!="ingredient_reference_review_only"||p.optString("group") !in setOf("medicine","cough","supplement")||p.opt("clinicalApproved")!=false||p.opt("labelVerified")!=false)return null
+ if(data==null||data.optInt("schemaVersion")!=1||data.optString("mode")!="ingredient_reference_review_only"||p.optString("group") !in setOf("medicine","cough","supplement")||p.opt("clinicalApproved")!=false||p.opt("labelVerified")!=false||p.optString("sourceStatus") !in setOf("manufacturer_reference","market_reference","retail_reference"))return null
  val identity=p.optJSONObject("reportedIdentity")?:return null
  if(listOf("active","form").any { (identity.opt(it) as? String).isNullOrBlank() }) return null
  val rows=data.optJSONArray("profiles")?:return null

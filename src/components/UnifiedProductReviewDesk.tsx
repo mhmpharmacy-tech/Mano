@@ -21,10 +21,13 @@ function RecallReview({productKey}:{productKey:string}){
  </section>;
 }
 function IngredientReference({p}:{p:UnifiedProduct}){
- const r=ingredientReviewFor(p);if(!r)return null;
+ if(!['medicine','cough','supplement'].includes(p.group))return null;
+ const r=ingredientReviewFor(p);
+ if(!r)return <p className="text-xs border-t py-2" data-testid="ingredient-reference-unavailable">مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.</p>;
  return <details className="space-y-2 border-t border-[#DCE5DD] py-3" data-testid="ingredient-reference-review">
  <summary className="cursor-pointer font-bold">مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی</summary>
  <p className="text-xs">مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.</p>
+ {!p.reportedIdentity?.strength&&<p className="text-xs font-bold" data-testid="ingredient-strength-unverified">غلظت یا قدرت دقیق این فرآورده مشخص نیست؛ از این مرجع برای محاسبهٔ مقدار مصرف استفاده نشود.</p>}
  <p>{r.className}</p><p>{r.scope}</p>
  <h5 className="font-bold">هشدارهای منتخب</h5><ul className="list-disc ps-5">{r.warnings.map(w=><li key={w}>{w}</li>)}</ul>
  <h5 className="font-bold">تداخلات منتخب</h5><ul className="list-disc ps-5">{r.interactions.map(w=><li key={w}>{w}</li>)}</ul>

@@ -20,8 +20,11 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(324,items.count{ingredientReviewFor(registry,it)!=null})
+  val queue=JSONObject(listOf(File("../docs/review/clinical-coverage-reconciliation-20261203.json"),File("docs/review/clinical-coverage-reconciliation-20261203.json")).first{it.isFile}.readText())
+  val counts=queue.getJSONObject("counts")
   val profiles=registry.getJSONArray("profiles")
+  assertEquals(counts.getInt("linked"),items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(counts.getInt("profiles"),profiles.length())
   for(i in 0 until profiles.length()){
    val profile=profiles.getJSONObject(i)
    val keys=profile.getJSONArray("productKeys")
@@ -35,6 +38,9 @@ class IngredientClinicalReviewTest {
   assertNotNull(r);assertTrue(r!!.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
   val altered=JSONObject(p.toString());altered.getJSONObject("reportedIdentity").put("form","شیاف")
   assertNull(ingredientReviewFor(registry,altered))
+  for (status in listOf("conflict","pending")) {
+   assertNull(ingredientReviewFor(registry,JSONObject(p.toString()).put("sourceStatus",status)))
+  }
   val combo=items.first{it.getString("key")=="family:stadin-g-raha-200"}
   assertEquals("acetaminophen-guaifenesin-phenylephrine",ingredientReviewFor(registry,combo)?.getString("id"))
   assertNull(ingredientReviewFor(registry,JSONObject(combo.toString()).put("reportedIdentity",p.getJSONObject("reportedIdentity"))))

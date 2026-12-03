@@ -220,11 +220,17 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
 @Composable private fun IngredientReferenceNative(p:JSONObject){
  val context=LocalContext.current
  val registry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val r=ingredientReviewFor(registry,p)?:return
+ if(p.optString("group") !in setOf("medicine","cough","supplement"))return
+ val r=ingredientReviewFor(registry,p)
+ if(r==null){
+  Text("مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("ingredient_reference_unavailable"))
+  return
+ }
  var expanded by remember(p.optString("key")){mutableStateOf(false)}
  TextButton(onClick={expanded=!expanded}){Text("مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی",fontWeight=FontWeight.Bold)}
  if(expanded){
   Text("مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.",style=MaterialTheme.typography.bodySmall)
+  if((p.optJSONObject("reportedIdentity")?.opt("strength") as? String).isNullOrBlank())Text("غلظت یا قدرت دقیق این فرآورده مشخص نیست؛ از این مرجع برای محاسبهٔ مقدار مصرف استفاده نشود.",fontWeight=FontWeight.Bold,style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("ingredient_strength_unverified"))
   Text(r.optString("className"));Text(r.optString("scope"))
   for((key,title) in listOf("warnings" to "هشدارهای منتخب","interactions" to "تداخلات منتخب")){
    Text(title,fontWeight=FontWeight.Bold)
