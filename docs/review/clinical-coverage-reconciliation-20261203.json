@@ -34,7 +34,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "DR. KADE (German variant); Iranian retail reports",
+        "url": "https://www.sanostol.de/produkte/multi-sanostol-sirup/",
+        "additionalUrls": [
+          "https://digionlinepharmacy.com/product/multi-sanostol/",
+          "https://www.davacenter.com/product/rougine-syrup-200ml/",
+          "https://www.sanostol.de/produkte/sanostol-multi-vitamine/"
+        ],
+        "reportedComposition": "Iranian retailers report vitamins A, D, C, E, B and calcium. German medicinal syrup lists calcium gluconate and calcium phospholactate as excipients, not established supplemental elemental calcium; the German food supplement is also a distinct product.",
+        "reportedPack": "Iranian retailers differ: 200 g vs 200 mL; German medicinal syrup 300 g.",
+        "note": "Do not equate German medicine, German food supplement and Iranian product. No mass-volume conversion without density or current local label.",
+        "integrationBlocker": "Exact Iranian formulation and package denominator unresolved; local manufacturer evidence required.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding."
+      }
     },
     {
       "productKey": "base:sanostol-plus-iron",
@@ -55,7 +71,22 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "DR. KADE (German variant); Iranian retail reports",
+        "url": "https://www.sanostol.de/produkte/sanostol-plus-eisen/",
+        "additionalUrls": [
+          "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/",
+          "https://fardamarket.com/product/1005960/multivitamin-plus-iron-syrup-155-ml-sunstol"
+        ],
+        "reportedComposition": "German supplement reports 3.3 mg iron per 10 mL and nine vitamins, age 6+. Iranian 155 mL product is reported as local manufacture; retail table has an inappropriate capsule denominator.",
+        "reportedPack": "German 230/460 mL; Iranian retail 155 mL.",
+        "note": "No transfer of German age or iron quantity to Iranian product. Resolve elemental iron, serving basis and vitamin A/D overlap; keep overdose precautions.",
+        "integrationBlocker": "Local manufacturer label and denominator required; no dose.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding."
+      }
     },
     {
       "productKey": "base:sanostol-plus-zinc",
@@ -76,7 +107,21 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail reports",
+        "url": "https://digitandorost.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84/",
+        "additionalUrls": [
+          "https://www.davacenter.com/product/sanostol-syrup-155ml/"
+        ],
+        "reportedComposition": "Multivitamin plus zinc gluconate reported; elemental zinc basis and serving denominator not verified.",
+        "reportedPack": "155 mL reported.",
+        "note": "Retail source equates a teaspoon to 50 mL, an erroneous volume instruction. Do not import its administration instructions or silently normalize to an assumed product dose.",
+        "integrationBlocker": "Obtain current local label and measuring device information; resolve serving and elemental zinc basis.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding."
+      }
     },
     {
       "productKey": "base:vivakids-multivitamin-liquid",
@@ -1732,13 +1777,12 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:biogaia-drops",
-      "base:abyan-liqo-zinc",
-      "base:zisttakhmir-pedilact",
-      "base:alhavi-adokid"
+      "base:multi-sanostol",
+      "base:sanostol-plus-iron",
+      "base:sanostol-plus-zinc"
     ],
     "newLinked": 0,
-    "reason": "Additional reported evidence and quantitative discrepancy; retain source provenance and existing safety gates."
+    "reason": "German versus Iranian formulation/package and unsafe retail administration discrepancies; retain review-only status."
   },
   "completedIdentityLinks": [
     {
