@@ -258,7 +258,7 @@ internal fun quantitativeEvidenceRows(data:JSONObject?,productKey:String):List<J
   if(entries.length()==0)return null
   for(j in 0 until entries.length()){
    val e=entries.optJSONObject(j)?:return null
-   if(listOf("component","valueText","basisText").any{(e.opt(it) as? String).isNullOrBlank()})return null
+   if(listOf("component","componentFa","valueText","basisText").any{(e.opt(it) as? String).isNullOrBlank()})return null
   }
   result.add(row)
  }
@@ -282,8 +282,8 @@ internal fun quantitativeEvidenceRows(data:JSONObject?,productKey:String):List<J
    val entries=row.getJSONArray("entries")
    for(i in 0 until entries.length()){
     val e=entries.getJSONObject(i)
-    Text(e.getString("component")+" · "+e.getString("valueText")+" · "+e.getString("basisText"),style=MaterialTheme.typography.bodySmall)
-    (e.opt("detail") as? String)?.let{Text("Label form: "+it,style=MaterialTheme.typography.bodySmall)}
+    Text(e.getString("componentFa")+" ("+e.getString("component")+") · "+e.getString("valueText")+" · "+e.getString("basisText"),style=MaterialTheme.typography.bodySmall)
+    (e.opt("detail") as? String)?.let{Text("شکل درج‌شده در برچسب: "+it,style=MaterialTheme.typography.bodySmall)}
    }
    row.optJSONArray("notes")?.let{a->for(i in 0 until a.length())Text(a.optString(i),style=MaterialTheme.typography.bodySmall)}
    val url=row.getString("sourceUrl")
