@@ -119,14 +119,15 @@
         "سابقه حساسیت به ستیریزین یا هیدروکسی‌زین بررسی شود.",
         "اختلال کلیوی یا کبدی نیازمند ارزیابی پیش از تعیین دوز است.",
         "در کودک زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است؛ دوز نسخه‌ای با دوز خودمراقبتی یکسان فرض نشود.",
-        "هشدار FDA مه ۲۰۲۵: پس از قطع مصرف طولانی‌مدت ستیریزین خوراکی، به‌ندرت خارش شدید جدید گزارش شده است؛ در صورت بروز با پزشک تماس گرفته شود. میزان خطر اختصاصی اطفال مشخص نیست."
+        "هشدار FDA مه ۲۰۲۵: پس از قطع مصرف طولانی‌مدت ستیریزین خوراکی، به‌ندرت خارش شدید جدید گزارش شده است؛ در صورت بروز با پزشک تماس گرفته شود. میزان خطر اختصاصی اطفال مشخص نیست.",
+        "خارش شدید گزارش‌شده پس از قطع ستیریزین معمولاً طی چند روز و پس از مصرف روزانه طولانی‌مدت (اغلب چند ماه یا بیشتر) ایجاد شده است؛ در صورت بروز با پزشک تماس گرفته شود."
       ],
       "interactions": [
         "داروهای آرام‌بخش و سایر عوامل تضعیف‌کننده CNS ممکن است خواب‌آلودگی را افزایش دهند."
       ],
       "administration": "غلظت واقعی و وسیله اندازه‌گیری مدرج بسته بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
-      "sourceSection": "Indications and Usage; Pediatric Use; Dosage and Administration; FDA safety communication May 2025: https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-warning-about-rare-severe-itching-after-stopping-long-term-use-oral-allergy-medicines",
+      "sourceSection": "Indications and Usage; Pediatric Use; Dosage and Administration; FDA safety communication May 2025: https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-warning-about-rare-severe-itching-after-stopping-long-term-use-oral-allergy-medicines; Direct core safety review 2026-12-03: DailyMed, Indications, pediatric use, contraindications: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39; FDA, May 2025 safety communication; long-term use and severe pruritus: https://www.fda.gov/drugs/drug-safety-communications/fda-requires-warning-about-rare-severe-itching-after-stopping-long-term-use-oral-allergy-medicines",
       "dose": null,
       "productKeys": [
         "family:cetirizine-amin",
@@ -158,7 +159,7 @@
       ],
       "administration": "غلظت و وسیله مدرج مطابق بسته واقعی بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
-      "sourceSection": "Drug Facts: Directions, Warnings, Other Information; general allergy review: https://reference.medscape.com/slideshow/allergic-reactions-6009738",
+      "sourceSection": "Drug Facts: Directions, Warnings, Other Information; general allergy review: https://reference.medscape.com/slideshow/allergic-reactions-6009738; Direct core safety review 2026-12-03: DailyMed, Drug Facts: age 2+, renal/hepatic disease and warnings: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
       "dose": null,
       "productKeys": [
         "family:loratadine-tehranchemie-60",
@@ -188,7 +189,7 @@
       ],
       "administration": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
-      "sourceSection": "Indications; Dosage and Administration; Contraindications; Warnings; US oral solution label section 7",
+      "sourceSection": "Indications; Dosage and Administration; Contraindications; Warnings; US oral solution label section 7; Direct core safety review 2026-12-03: DailyMed, Sections 1, 2.5, 4, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
       "dose": null,
       "productKeys": [
         "family:dezokid-alhavi-120",
@@ -811,15 +812,17 @@
         "سابقه تشنج نیازمند بررسی اختصاصی است.",
         "حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است.",
         "درمان کنترل کننده آسم نباید خودسرانه قطع شود.",
-        "در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد."
+        "در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد.",
+        "محلول مرجع ایرلند حاوی مالتیتول است و در عدم تحمل ارثی فروکتوز نباید مصرف شود؛ وجود مالتیتول، اتانول و سایر مواد جانبی در شربت ایرانی باید جداگانه بررسی شود."
       ],
       "interactions": [
         "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند.",
-        "در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند."
+        "در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند.",
+        "در SmPC ایرلند احتمال تقویت اثر ضدانعقادها نیز ذکر شده است؛ مصرف همزمان نیازمند بررسی اختصاصی است."
       ],
       "administration": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود.",
       "source": "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
-      "sourceSection": "HPRA SmPC (2021), sections 2, 4.1–4.5, pages 1–2; oral solution, not verified Iranian syrup",
+      "sourceSection": "HPRA SmPC (2021), sections 2, 4.1–4.5, pages 1–2; oral solution, not verified Iranian syrup; Direct core safety review 2026-12-03: HPRA, 2021 SmPC pp.1–2, sections 2, 4.1–4.5; parsed text and screenshots: https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
       "dose": null,
       "productKeys": [
         "family:ketotifen-alborz",
@@ -846,14 +849,15 @@
         "درد چشم، تغییر بینایی، قرمزی یا تداوم خارش بیش از ۷۲ ساعت نیازمند ارزیابی است.",
         "برای تحریک ناشی از لنز استفاده نشود.",
         "برچسب OTC آمریکا غلظت 0.025% کتوتیفن پایه معادل 0.035% فومارات را ذکر می‌کند؛ از سه سالگی رژیم مشخص دارد و زیر سه سال نیازمند پزشک است. مبنای غلظت نمک یا پایه در بسته ایرانی بررسی شود.",
-        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود."
+        "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ چشم نیازمند ارزیابی فوری چشم‌پزشکی است؛ برای این علائم درمان علامتی خودسرانه توصیه نشود.",
+        "در بلع اتفاقی قطره چشمی، فوراً از خدمات درمانی یا مرکز مسمومیت راهنمایی گرفته شود."
       ],
       "interactions": [
         "مرجع OTC تداخل دارویی اختصاصی فهرست نکرده است؛ نبود تداخل اثبات نشده است."
       ],
       "administration": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e7be193-63ec-474d-a596-e22fc8b1be0f",
-      "sourceSection": "Drug Facts, active ingredient, directions; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+      "sourceSection": "Drug Facts, active ingredient, directions; RCH acute red eye: https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/; Direct core safety review 2026-12-03: DailyMed, Drug Facts: active moiety, ophthalmic-only, age 3+, warnings: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e7be193-63ec-474d-a596-e22fc8b1be0f",
       "dose": null,
       "productKeys": [
         "family:ketoftalmic-sina-5",
@@ -884,7 +888,7 @@
       ],
       "administration": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30517ea8-0a97-4c8f-ad95-739a103784c5",
-      "sourceSection": "Drug Facts: Uses, Warnings, Directions; September 2026 OTC label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054",
+      "sourceSection": "Drug Facts: Uses, Warnings, Directions; September 2026 OTC label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054; Direct core safety review 2026-12-03: DailyMed, Drug Facts: kidney disease, antacids, fruit juices: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30517ea8-0a97-4c8f-ad95-739a103784c5",
       "dose": null,
       "productKeys": [
         "family:fexofenadine-shayegan-120",
@@ -912,14 +916,15 @@
         "طبق FDA، برچسب‌های داوطلبانه داروهای OTC سرفه و سرماخوردگی آمریکا مصرف زیر ۴ سال را منع می‌کنند؛ این محدودیت عمومی جایگزین بررسی برچسب اختصاصی ایران نیست.",
         "هم‌پوشانی دکسترومتورفان با Stadin DC و Stadex و دیگر فرآورده‌های ترکیبی باید پیش از هر توصیه بررسی شود؛ این شناسایی از هویت گزارش‌شده بازار است، نه برچسب تأییدشده.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "در مطالعات مرورشده، سود بالینی ضدسرفه‌ها در کودکان مبتلا به عفونت تنفسی فوقانی به‌طور قابل اتکا اثبات نشده است؛ افزایش دوز برای جبران پاسخ ضعیف مجاز نیست."
+        "در مطالعات مرورشده، سود بالینی ضدسرفه‌ها در کودکان مبتلا به عفونت تنفسی فوقانی به‌طور قابل اتکا اثبات نشده است؛ افزایش دوز برای جبران پاسخ ضعیف مجاز نیست.",
+        "سرفه مزمن، عودکننده یا همراه خلط فراوان نیازمند ارزیابی است؛ از انتقال حجم مصرف برچسب ترکیبی خارجی به شربت تک‌جزئی ایرانی خودداری شود."
       ],
       "interactions": [
         "همزمان با MAOI یا تا ۱۴ روز پس از قطع آن مصرف نشود."
       ],
       "administration": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
-      "sourceSection": "Drug Facts: Warnings; combination reference only; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+      "sourceSection": "Drug Facts: Warnings; combination reference only; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; Direct core safety review 2026-12-03: DailyMed, Drug Facts: MAOI warning, 14-day interval, chronic cough, overdose: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522; FDA, Giving Children Cough and Cold Medicines: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
       "dose": null,
       "productKeys": [
         "family:dextromethorphan-exir-60",
@@ -945,14 +950,15 @@
         "سرفه بیش از هفت روز یا همراه تب نیازمند ارزیابی است.",
         "هشدار برچسب منتخب گایافنزین 100 mg/5 mL آمریکا: سرفه بیش از هفت روز، عود سرفه یا همراهی با تب، بثورات یا سردرد پایدار نیازمند ارزیابی است. مصرف تکراری گایافنزین از شربت‌های ترکیبی بررسی شود؛ برچسب ایرانی مستقل است.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "در مرور Cochrane پیوندشده در UpToDate، مطالعه واجد معیار برای خلط‌آورها در کودکان یافت نشد؛ شواهد بزرگسالان به کودکان تعمیم داده نشود."
+        "در مرور Cochrane پیوندشده در UpToDate، مطالعه واجد معیار برای خلط‌آورها در کودکان یافت نشد؛ شواهد بزرگسالان به کودکان تعمیم داده نشود.",
+        "برچسب منتخب آمریکا (۳۰ اکتبر ۲۰۲۶) استفاده از پیمانه همان بسته را توصیه می‌کند؛ پیمانه فرآورده دیگر و قاشق خانگی جایگزین مناسب نیست."
       ],
       "interactions": [
         "تداخل اختصاصی در برچسب منتخب فهرست نشده؛ نبود تداخل اثبات نشده است."
       ],
       "administration": "غلظت و ابزار مدرج بررسی شود؛ از مصرف تکراری ترکیبات جلوگیری شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=034d39c0-9aad-4dff-a158-a041b9f0504f",
-      "sourceSection": "Drug Facts: Warnings; single-ingredient foreign oral solution; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+      "sourceSection": "Drug Facts: Warnings; single-ingredient foreign oral solution; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; Direct core safety review 2026-12-03: DailyMed, Drug Facts updated Oct 30 2026: warnings, age restriction, dosing cup: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=034d39c0-9aad-4dff-a158-a041b9f0504f; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
       "dose": null,
       "productKeys": [
         "family:guaiaphax-kharazmi-60",
@@ -984,7 +990,7 @@
       ],
       "administration": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود.",
       "source": "https://www.medsafe.govt.nz/profs/PUArticles/June2016/CoughAndColdMedicinesInChildrenInappropriate.htm",
-      "sourceSection": "2016 safety reminder; EMA supplementary safety reference in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+      "sourceSection": "2016 safety reminder; EMA supplementary safety reference in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; Direct core safety review 2026-12-03: Medsafe, 2 June 2016 safety reminder, age below six contraindicated; historical source: https://www.medsafe.govt.nz/profs/PUArticles/June2016/CoughAndColdMedicinesInChildrenInappropriate.htm",
       "dose": null,
       "productKeys": [
         "family:bromhexine-kharazmi-60",
@@ -1011,14 +1017,15 @@
         "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است.",
         "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: guaifenesin + chlorpheniramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد."
+        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد.",
+        "از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; Direct core safety review 2026-12-03: FDA, Giving Children Cough and Cold Medicines: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA, Questions 65–68; proposal, oral route only: https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
       "dose": null,
       "productKeys": [
         "family:cofex-toliddaru-60"
@@ -1041,14 +1048,15 @@
         "مجموع استامینوفن از تمام فرآورده‌ها بررسی شود.",
         "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد."
+        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد.",
+        "از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; Direct core safety review 2026-12-03: FDA, Giving Children Cough and Cold Medicines: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA, Questions 65–68; proposal, oral route only: https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
       "dose": null,
       "productKeys": [
         "family:stadin-g-raha-200",
@@ -1073,14 +1081,16 @@
         "خواب آلودگی و اثرات آنتی کولینرژیک نیازمند بررسی است.",
         "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + chlorpheniramine + dextromethorphan + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد."
+        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد.",
+        "از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند."
       ],
       "interactions": [
-        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود.",
+        "در ترکیب حاوی دکسترومتورفان، مصرف همزمان MAOI یا تا ۱۴ روز پس از قطع آن طبق مرجع آمریکایی منع مصرف دارد؛ این هشدار ماده مؤثره است و تأیید برچسب ترکیب ایرانی نیست."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; Direct core safety review 2026-12-03: FDA, Giving Children Cough and Cold Medicines: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA, Questions 65–68; proposal, oral route only: https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; DailyMed, Drug Facts: MAOI warning, 14-day interval, chronic cough, overdose: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
       "dose": null,
       "productKeys": [
         "family:stadin-dc-raha-200",
@@ -1107,14 +1117,15 @@
         "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: acetaminophen + diphenhydramine + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست.",
         "برچسب تک‌جزئی دیفن‌هیدرامین خوراکی آمریکا: برای خواباندن کودک یا همراه فرآورده دیگر حاوی دیفن‌هیدرامین حتی موضعی مصرف نشود؛ این برچسب مجوز یا دوز ترکیب Stadin D نیست.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد."
+        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد.",
+        "از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند."
       ],
       "interactions": [
         "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; Direct core safety review 2026-12-03: FDA, Giving Children Cough and Cold Medicines: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA, Questions 65–68; proposal, oral route only: https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
       "dose": null,
       "productKeys": [
         "family:stadin-d-raha-200"
@@ -1136,14 +1147,16 @@
         "خطر مصرف تکراری مواد موثره و اوردوز؛ اثربخشی فنیل افرین خوراکی برای احتقان مورد تردید FDA و موضوع پیشنهاد حذف است.",
         "قبل از توصیه، مواد مؤثره مشترک با تمام داروهای مصرفی کودک بررسی شوند. ترکیب گزارش‌شده بازار: dextromethorphan + guaifenesin + phenylephrine. FDA حذف فنیل‌افرین خوراکی برای احتقان را پیشنهاد کرده است؛ این پیشنهاد منع قطعی همه محصولات یا حکم مجوز ایران نیست.",
         "در منابع AAP، زیر ۴ سال از داروهای OTC سرفه و سرماخوردگی استفاده نشود؛ ۴ تا ۶ سال تنها با توصیه پزشک. این مرجع عمومی جایگزین محدودیت اختصاصی فرآورده و کشور نیست.",
-        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد."
+        "پیشنهاد FDA درباره فنیل‌افرین صرفاً به اثر ضداحتقان خوراکی مربوط است؛ اثربخشی اجزای دیگر یا فرم بینی از آن نتیجه‌گیری نمی‌شود. بررسی تا ۳ دسامبر ۲۰۲۶ حکم نهایی حذف را احراز نکرد.",
+        "از فرآورده مخصوص بزرگسال یا ابزار اندازه‌گیری فرآورده دیگر برای کودک استفاده نشود؛ پیش از مصرف، همه مواد مؤثره مشترک از برچسب جاری بررسی شوند."
       ],
       "interactions": [
-        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود."
+        "همپوشانی مواد موثره و تداخلات هر جزء باید مستقل بررسی شود.",
+        "در ترکیب حاوی دکسترومتورفان، مصرف همزمان MAOI یا تا ۱۴ روز پس از قطع آن طبق مرجع آمریکایی منع مصرف دارد؛ این هشدار ماده مؤثره است و تأیید برچسب ترکیب ایرانی نیست."
       ],
       "administration": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "sourceSection": "General US pediatric cough and cold safety; phenylephrine proposal in batch 07; UpToDate linked systematic review: https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67; AAP: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA: https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids; https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; Direct core safety review 2026-12-03: FDA, Giving Children Cough and Cold Medicines: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds; AAP, Cough & cold medicines: https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx; FDA, Questions 65–68; proposal, oral route only: https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine; DailyMed, Drug Facts: MAOI warning, 14-day interval, chronic cough, overdose: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
       "dose": null,
       "productKeys": [
         "family:stadex-raha-200"
