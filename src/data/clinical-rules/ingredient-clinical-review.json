@@ -1677,14 +1677,16 @@
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
         "عفونت درمان نشده و مصرف طولانی بررسی شود.",
-        "NHS برای مصرف خودمراقبتی هیدروکورتیزون پوستی زیر ده سال مشورت حرفه‌ای و برای مصرف بیش از هفت روز دستور پزشک یا داروساز را لازم می‌داند. این محدودیت عمومی بریتانیا تأیید نمک استات یا برچسب ایران نیست."
+        "NHS برای مصرف خودمراقبتی هیدروکورتیزون پوستی زیر ده سال مشورت حرفه‌ای و برای مصرف بیش از هفت روز دستور پزشک یا داروساز را لازم می‌داند. این محدودیت عمومی بریتانیا تأیید نمک استات یا برچسب ایران نیست.",
+        "در اگزمای اطفال قدرت استروئید بر اساس سن، شدت، محل و شکل فرآورده انتخاب شود؛ برای صورت و نواحی حساس به‌طور معمول قدرت پایین ترجیح دارد. پوشک جذب را افزایش می‌دهد. محدودیت سنی یا منع مصرف اختصاصی همین فرآورده بر توصیه عمومی مقدم است.",
+        "در درماتیت پوشک تحریکی ابتدا تعویض پوشک و محافظ پوستی؛ اگر کافی نبود، استروئید کم‌قدرت فقط با ارزیابی حرفه‌ای و دوره محدود. این توصیه تأیید خودکار هیدروکورتیزون استات ایرانی نیست."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://www.nhs.uk/medicines/hydrocortisone-for-skin/",
-      "sourceSection": "Who can and cannot use; How and when to use; general hydrocortisone guidance",
+      "sourceSection": "Who can and cannot use; How and when to use; general hydrocortisone guidance; AAP corticosteroid selection and adverse effects: https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/; NICE CG57 1.5.1.13–17: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations; RCH nappy rash: https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
       "dose": null,
       "productKeys": [
         "family:hydrocortisone-irandarou-cream-15",
@@ -1710,14 +1712,15 @@
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
         "عفونت درمان نشده و مصرف طولانی بررسی شود.",
-        "در SmPC بریتانیا برای کرم Betnovate، زیر یک سال منع مصرف و دوره درمان کودک حداکثر پنج روز بدون پانسمان بسته ذکر شده است. محدودیت همان کرم به پماد یا سایر قدرت‌ها بدون تطبیق برچسب منتقل نشود."
+        "در SmPC بریتانیا برای کرم Betnovate، زیر یک سال منع مصرف و دوره درمان کودک حداکثر پنج روز بدون پانسمان بسته ذکر شده است. محدودیت همان کرم به پماد یا سایر قدرت‌ها بدون تطبیق برچسب منتقل نشود.",
+        "در اگزمای اطفال قدرت استروئید بر اساس سن، شدت، محل و شکل فرآورده انتخاب شود؛ برای صورت و نواحی حساس به‌طور معمول قدرت پایین ترجیح دارد. پوشک جذب را افزایش می‌دهد. محدودیت سنی یا منع مصرف اختصاصی همین فرآورده بر توصیه عمومی مقدم است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://www.medicines.org.uk/emc/product/929/smpc",
-      "sourceSection": "Sections 4.1, 4.2, 4.3, 4.4; UK cream only",
+      "sourceSection": "Sections 4.1, 4.2, 4.3, 4.4; UK cream only; AAP corticosteroid selection and adverse effects: https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/; NICE CG57 1.5.1.13–17: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:betamethasone-aburaihan-cream-15",
@@ -1740,14 +1743,15 @@
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
         "عفونت درمان نشده و مصرف طولانی بررسی شود.",
-        "برچسب کرم مومتازون 0.1% آمریکا از دو سالگی مصرف یک بار در روز را ذکر می‌کند؛ در محل پوشک، صورت، کشاله و زیربغل استفاده نشود. در عدم پاسخ پس از دو هفته تشخیص بازبینی شود."
+        "برچسب کرم مومتازون 0.1% آمریکا از دو سالگی مصرف یک بار در روز را ذکر می‌کند؛ در محل پوشک، صورت، کشاله و زیربغل استفاده نشود. در عدم پاسخ پس از دو هفته تشخیص بازبینی شود.",
+        "در اگزمای اطفال قدرت استروئید بر اساس سن، شدت، محل و شکل فرآورده انتخاب شود؛ برای صورت و نواحی حساس به‌طور معمول قدرت پایین ترجیح دارد. پوشک جذب را افزایش می‌دهد. محدودیت سنی یا منع مصرف اختصاصی همین فرآورده بر توصیه عمومی مقدم است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad47cceb-e471-48d6-85d6-e4a3f10e2ac6",
-      "sourceSection": "Sections 1, 2, 5.1, 8.4",
+      "sourceSection": "Sections 1, 2, 5.1, 8.4; AAP corticosteroid selection and adverse effects: https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/; NICE CG57 1.5.1.13–17: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:mometasone-irandarou-cream-15"
@@ -1767,14 +1771,15 @@
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
         "عفونت درمان نشده و مصرف طولانی بررسی شود.",
-        "برچسب منتخب آمریکا برای پماد دزوناید 0.05% ایمنی و اثربخشی در اطفال را تثبیت‌شده نمی‌داند؛ حداقل سن ژل یا فوم به پماد تعمیم داده نشود. دوز بزرگسال برای کودک استنباط نشود."
+        "برچسب منتخب آمریکا برای پماد دزوناید 0.05% ایمنی و اثربخشی در اطفال را تثبیت‌شده نمی‌داند؛ حداقل سن ژل یا فوم به پماد تعمیم داده نشود. دوز بزرگسال برای کودک استنباط نشود.",
+        "در اگزمای اطفال قدرت استروئید بر اساس سن، شدت، محل و شکل فرآورده انتخاب شود؛ برای صورت و نواحی حساس به‌طور معمول قدرت پایین ترجیح دارد. پوشک جذب را افزایش می‌دهد. محدودیت سنی یا منع مصرف اختصاصی همین فرآورده بر توصیه عمومی مقدم است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d4d19d4-e47b-407e-9df4-fed5f3db91b9",
-      "sourceSection": "Pediatric Use, precautions; ointment only",
+      "sourceSection": "Pediatric Use, precautions; ointment only; AAP corticosteroid selection and adverse effects: https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/; NICE CG57 1.5.1.13–17: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:janonide-desonide-oint-15"
@@ -1794,14 +1799,15 @@
       "warnings": [
         "خطر آتروفی پوست و جذب سیستمیک در سطح وسیع، پوشک و پانسمان بسته؛ در صورت و چین ها نیازمند ارزیابی اختصاصی.",
         "عفونت درمان نشده و مصرف طولانی بررسی شود.",
-        "برچسب پماد تریامسینولون آمریکا خطر سرکوب محور HPA، سندرم کوشینگ، اختلال رشد و افزایش فشار داخل جمجمه را در کودکان شرح می‌دهد. سطح وسیع و پوشاندن پوست جذب را افزایش می‌دهند؛ کمترین مقدار مؤثر و ارزیابی حرفه‌ای ضروری است."
+        "برچسب پماد تریامسینولون آمریکا خطر سرکوب محور HPA، سندرم کوشینگ، اختلال رشد و افزایش فشار داخل جمجمه را در کودکان شرح می‌دهد. سطح وسیع و پوشاندن پوست جذب را افزایش می‌دهند؛ کمترین مقدار مؤثر و ارزیابی حرفه‌ای ضروری است.",
+        "در اگزمای اطفال قدرت استروئید بر اساس سن، شدت، محل و شکل فرآورده انتخاب شود؛ برای صورت و نواحی حساس به‌طور معمول قدرت پایین ترجیح دارد. پوشک جذب را افزایش می‌دهد. محدودیت سنی یا منع مصرف اختصاصی همین فرآورده بر توصیه عمومی مقدم است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33793dfe-1214-4e0f-904c-771711ecb125",
-      "sourceSection": "Precautions, Pediatric Use, Laboratory Tests",
+      "sourceSection": "Precautions, Pediatric Use, Laboratory Tests; AAP corticosteroid selection and adverse effects: https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/; NICE CG57 1.5.1.13–17: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:triamcinolone-irandarou-oint-15",
@@ -1822,14 +1828,15 @@
       "scope": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است.",
       "warnings": [
         "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند.",
-        "مرجع آموزشی اطفال بریتانیا استعمال موضعی برای عفونت قارچی پوست را معمولاً دو تا سه بار در روز توصیف می‌کند؛ مدت و شکل دقیق باید مطابق تشخیص و برچسب تعیین شوند. رژیم پوست به چشم، گوش یا مخاط منتقل نشود."
+        "مرجع آموزشی اطفال بریتانیا استعمال موضعی برای عفونت قارچی پوست را معمولاً دو تا سه بار در روز توصیف می‌کند؛ مدت و شکل دقیق باید مطابق تشخیص و برچسب تعیین شوند. رژیم پوست به چشم، گوش یا مخاط منتقل نشود.",
+        "در عفونت درماتوفیتی پوست سر معمولاً درمان ضدقارچ سیستمیک با تجویز پزشک لازم است؛ کرم یا شامپو به‌تنهایی جایگزین درمان نیست. از مصرف خودسرانه کورتون برای ضایعه مشکوک به تینیا اجتناب شود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/clotrimazole-for-fungal-infections/",
-      "sourceSection": "UK educational leaflet; how and when to give",
+      "sourceSection": "UK educational leaflet; how and when to give; CDC ringworm treatment: https://www.cdc.gov/ringworm/treatment/index.html",
       "dose": null,
       "productKeys": [
         "family:clotrimazole-tehranchemie-cream-15",
@@ -1852,14 +1859,15 @@
       "scope": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است.",
       "warnings": [
         "تحریک موضعی؛ از تماس با چشم اجتناب شود؛ شامپو و کرم قابل جایگزینی خودکار نیستند.",
-        "راهنمای NHS مصرف شامپو کتوکونازول را از ۱۲ سالگی ذکر می‌کند؛ این حد سنی به کرم و لوسیون قابل تعمیم نیست. دفعات و مدت درمان وابسته به تشخیص و شکل فرآورده است."
+        "راهنمای NHS مصرف شامپو کتوکونازول را از ۱۲ سالگی ذکر می‌کند؛ این حد سنی به کرم و لوسیون قابل تعمیم نیست. دفعات و مدت درمان وابسته به تشخیص و شکل فرآورده است.",
+        "در عفونت درماتوفیتی پوست سر معمولاً درمان ضدقارچ سیستمیک با تجویز پزشک لازم است؛ کرم یا شامپو به‌تنهایی جایگزین درمان نیست. از مصرف خودسرانه کورتون برای ضایعه مشکوک به تینیا اجتناب شود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://www.nhs.uk/medicines/ketoconazole-cream-and-shampoo/",
-      "sourceSection": "UK general guidance; cream and shampoo",
+      "sourceSection": "UK general guidance; cream and shampoo; CDC ringworm treatment: https://www.cdc.gov/ringworm/treatment/index.html",
       "dose": null,
       "productKeys": [
         "family:ketoconazole-daroupakhsh-cream-30",
@@ -1877,17 +1885,18 @@
         "پماد موضعی"
       ],
       "className": "آنتی بیوتیک موضعی",
-      "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد.",
+      "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند.",
       "warnings": [
         "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است.",
-        "در برچسب پماد ۲٪ آمریکا شواهد اطفال از دو ماهگی برای زردزخم وجود دارد. پایه پلی‌اتیلن گلیکول در سطح آسیب‌دیده وسیع، به‌خصوص اختلال کلیوی متوسط یا شدید، خطر جذب دارد؛ پایه ایرانی باید تأیید شود. پماد پوستی برای داخل بینی نیست."
+        "در برچسب پماد ۲٪ آمریکا شواهد اطفال از دو ماهگی برای زردزخم وجود دارد. پایه پلی‌اتیلن گلیکول در سطح آسیب‌دیده وسیع، به‌خصوص اختلال کلیوی متوسط یا شدید، خطر جذب دارد؛ پایه ایرانی باید تأیید شود. پماد پوستی برای داخل بینی نیست.",
+        "بدحالی، تب، گسترش سریع یا درد نامتناسب نیازمند ارزیابی فوری است؛ انتخاب آنتی‌بیوتیک به شدت، محل، سن و مقاومت محلی وابسته است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c9cd7fc-b72e-406e-b9aa-0f1bc035b832",
-      "sourceSection": "Sections 1, 2, 5.6–5.7, 8.4",
+      "sourceSection": "Sections 1, 2, 5.6–5.7, 8.4; NICE NG190: https://www.nice.org.uk/guidance/ng190/chapter/Recommendations; NG153: https://www.nice.org.uk/guidance/ng153/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:afirocin-oint-15",
@@ -1905,17 +1914,18 @@
         "کرم موضعی"
       ],
       "className": "آنتی بیوتیک موضعی",
-      "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد.",
+      "scope": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند.",
       "warnings": [
         "حساسیت و مقاومت میکروبی؛ در عفونت منتشر یا تب ارزیابی پزشکی لازم است.",
-        "راهنمای NICE برای زردزخم موضعی غیرتاولی در شرایط مشخص، فوزیدیک اسید ۲٪ را در صورت نامناسب بودن یا عدم اثربخشی هیدروژن پراکسید موضعی معرفی می‌کند؛ سه بار در روز برای پنج روز در جدول ذکر شده است. رژیم به سایر عفونت‌ها تعمیم داده نشود."
+        "راهنمای NICE برای زردزخم موضعی غیرتاولی در شرایط مشخص، فوزیدیک اسید ۲٪ را در صورت نامناسب بودن یا عدم اثربخشی هیدروژن پراکسید موضعی معرفی می‌کند؛ سه بار در روز برای پنج روز در جدول ذکر شده است. رژیم به سایر عفونت‌ها تعمیم داده نشود.",
+        "بدحالی، تب، گسترش سریع یا درد نامتناسب نیازمند ارزیابی فوری است؛ انتخاب آنتی‌بیوتیک به شدت، محل، سن و مقاومت محلی وابسته است."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات و سایر فرآورده های موضعی لازم است."
       ],
       "administration": "محل، سطح مصرف، غلظت، شکل، سن و مدت درمان طبق برچسب و تجویز بررسی شود.",
       "source": "https://www.nice.org.uk/guidance/ng153/chapter/Recommendations",
-      "sourceSection": "NICE NG153 topical antibiotic table; impetigo",
+      "sourceSection": "NICE NG153 topical antibiotic table; impetigo; NICE NG190: https://www.nice.org.uk/guidance/ng190/chapter/Recommendations; NG153: https://www.nice.org.uk/guidance/ng153/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:fusidin-behestan-cream-15",
@@ -1933,7 +1943,7 @@
         "کرم موضعی"
       ],
       "className": "مهارکننده کلسینورین",
-      "scope": "درماتیت آتوپیک؛ سن و مجوز بررسی شود.",
+      "scope": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود.",
       "warnings": [
         "سوزش موضعی؛ از مصرف روی عفونت فعال و مواجهه بیش از حد UV اجتناب شود؛ هشدار بدخیمی و محدودیت مصرف طولانی بررسی شود.",
         "برچسب آمریکا کرم پیمکرولیموس ۱٪ را از دو سالگی به عنوان خط دوم درمان درماتیت آتوپیک خفیف تا متوسط در افراد بدون نقص ایمنی معرفی می‌کند؛ مصرف مداوم طولانی‌مدت توصیه نمی‌شود."
@@ -1943,7 +1953,7 @@
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6601e43e-ce7d-446a-8568-8e7b24b86f06",
-      "sourceSection": "Boxed Warning; Indications and Usage",
+      "sourceSection": "Boxed Warning; Indications and Usage; AAP 2025 clinical report: https://publications.aap.org/pediatrics/article/155/6/e2025071812/201952/; NICE CG57: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:exidel-aburaihan-cream-30",
@@ -1961,7 +1971,7 @@
         "پماد موضعی"
       ],
       "className": "مهارکننده کلسینورین",
-      "scope": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است.",
+      "scope": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود.",
       "warnings": [
         "سوزش موضعی، عفونت فعال، مواجهه UV و هشدار بدخیمی بررسی شوند.",
         "در برچسب آمریکا برای کودک ۲ تا ۱۵ سال فقط پماد 0.03% به عنوان خط دوم درماتیت آتوپیک متوسط تا شدید ذکر شده است؛ قدرت 0.1% به این گروه سنی تعمیم داده نشود. زیر دو سال اندیکاسیون تأییدشده ندارد."
@@ -1971,7 +1981,7 @@
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2d2e3a1-f346-4245-b445-6dd44e371180",
-      "sourceSection": "Indications and Usage; Pediatric Use; Boxed Warning",
+      "sourceSection": "Indications and Usage; Pediatric Use; Boxed Warning; AAP 2025 clinical report: https://publications.aap.org/pediatrics/article/155/6/e2025071812/201952/; NICE CG57: https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:tacril-tehranchemie-003-30",
@@ -1996,9 +2006,9 @@
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
-      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
+      "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود. در هر تعویض پوشک، پوست به‌آرامی تمیز و خشک و لایه محافظ تجدید شود؛ مالش شدید برای پاک کردن تمام لایه قبلی ضروری نیست.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=014d0028-486e-4f1c-a14f-8162e393ebca",
-      "sourceSection": "Drug Facts; diaper rash ointment",
+      "sourceSection": "Drug Facts; diaper rash ointment; RCH nappy rash: https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
       "dose": null,
       "productKeys": [
         "family:zinc-irandarou-oint-30",
@@ -2019,14 +2029,15 @@
       "scope": "فقط در اندیکاسیون مشخص و مدت محدود طبق مجوز.",
       "warnings": [
         "خطر پوشاندن عفونت، آتروفی و جذب سیستمیک؛ مصرف زیر پوشک بدون ارزیابی ممنوع شود.",
-        "SmPC بریتانیا برای کرم کلوتریمازول و هیدروکورتیزون استات حداکثر هفت روز درمان را ذکر می‌کند؛ زیر پوشک یا پانسمان بسته و سطح وسیع مصرف نشود. نسبت ماده پایه و نمک استات و مجوز ایران مستقل بررسی شوند."
+        "SmPC بریتانیا برای کرم کلوتریمازول و هیدروکورتیزون استات حداکثر هفت روز درمان را ذکر می‌کند؛ زیر پوشک یا پانسمان بسته و سطح وسیع مصرف نشود. نسبت ماده پایه و نمک استات و مجوز ایران مستقل بررسی شوند.",
+        "طبق CDC، کورتون موضعی می‌تواند عفونت درماتوفیتی را بدتر یا ظاهر آن را تغییر دهد؛ ترکیب ضدقارچ و کورتون برای خوددرمانی ضایعه مشکوک به تینیا توصیه نشود. محدودیت اختصاصی پوشک و سن حفظ شود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
       "source": "https://www.medicines.org.uk/emc/product/6970/smpc",
-      "sourceSection": "Canesten HC SmPC sections 2,4.1–4.4",
+      "sourceSection": "Canesten HC SmPC sections 2,4.1–4.4; CDC ringworm treatment: https://www.cdc.gov/ringworm/treatment/index.html",
       "dose": null,
       "productKeys": [
         "family:clotrimazole-hydrocortisone-tolid-15"
@@ -2045,14 +2056,15 @@
       "scope": "مجوز و محدودیت سنی اختصاصی؛ توصیه خودکار برای کودک نشود.",
       "warnings": [
         "خطر سرکوب محور HPA، آتروفی و پوشاندن عفونت؛ برای دایپر راش توصیه نشود.",
-        "برچسب منتخب آمریکا برای ترکیب کلوتریمازول و بتامتازون دی‌پروپیونات از ۱۷ سالگی است؛ مصرف زیر ۱۷ سال و در درماتیت پوشک توصیه نمی‌شود. این محدودیت خارجی مستقل از مجوز ایران است."
+        "برچسب منتخب آمریکا برای ترکیب کلوتریمازول و بتامتازون دی‌پروپیونات از ۱۷ سالگی است؛ مصرف زیر ۱۷ سال و در درماتیت پوشک توصیه نمی‌شود. این محدودیت خارجی مستقل از مجوز ایران است.",
+        "طبق CDC، کورتون موضعی می‌تواند عفونت درماتوفیتی را بدتر یا ظاهر آن را تغییر دهد؛ ترکیب ضدقارچ و کورتون برای خوددرمانی ضایعه مشکوک به تینیا توصیه نشود. محدودیت اختصاصی پوشک و سن حفظ شود."
       ],
       "interactions": [
         "بررسی اختصاصی تداخلات لازم است."
       ],
       "administration": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e947a6be-90ae-40d8-b9dd-afa14a66bb9d",
-      "sourceSection": "Pediatric Use; Warnings; US combination cream",
+      "sourceSection": "Pediatric Use; Warnings; US combination cream; CDC ringworm treatment: https://www.cdc.gov/ringworm/treatment/index.html",
       "dose": null,
       "productKeys": [
         "family:clotrimazole-betamethasone-caspian-15"
