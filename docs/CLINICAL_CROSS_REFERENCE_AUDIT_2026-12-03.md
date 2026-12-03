@@ -79,3 +79,13 @@ Registry commit f0bc5c873a57fc92b1d1504545ab13a19d304c94. Ten newly screened pro
 - AAO-HNSF cerumen guideline scope: https://www.entnet.org/quality-practice/quality-products/clinical-practice-guidelines/cerumen-impaction/ . No inference of pediatric phenol/glycerin formulation safety.
 - Corrected acetic acid/hydrocortisone solution administration (previously included suspension-specific shaking wording).
 - Relevant Medscape treatment/monograph content not retrieved; no dual-source approval. No executable doses, verified Iranian labels or clinicalApproved status changed.
+
+## Batch 08 — remaining gastrointestinal and selected anti-infective medicines (2026-12-03)
+Registry commit c7083083d7b1032b3464d3b1b056a28cdb488802. Eight previously unscreened profiles amended: simethicone, lactulose, sodium picosulfate, metronidazole, nystatin, mebendazole, albendazole, acyclovir. Cumulative 68/118 screened, 63 amended, 50 not yet screened.
+- UpToDate linked colic trial abstract: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/64%2C84%2C85 ; simethicone did not outperform placebo in the cited trial. Not verification of the complete professional topic.
+- ESPGHAN/NASPGHAN 2026 guideline https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/ ; UpToDate indexed What's new in pediatrics https://www.uptodate.com/contents/2841 supports PEG as first-line; NICE CG99 https://www.nice.org.uk/guidance/cg99/chapter/Recommendations supports stimulant laxative selection and red-flag assessment. No executable laxative dose.
+- DailyMed EMVERM https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d and metronidazole tablet https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3ef765c-b531-4aaa-a86d-e32b7254ca48 support reciprocal mebendazole/metronidazole avoidance and severe skin-reaction warning. No verification of Iranian formulation.
+- Nystatin oral suspension https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15 ; oral candidiasis, not systemic mycoses.
+- CDC pinworm clinical overview and prevention https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html ; https://www.cdc.gov/pinworm/prevention/index.html ; household hygiene and individualized suitability.
+- CDC/AAP varicella https://www.cdc.gov/chickenpox/hcp/clinical-guidance/ ; no routine antiviral for otherwise healthy children with typical uncomplicated varicella.
+- Medscape searches did not retrieve relevant pediatric drug-specific evidence; adult IBS commentary cannot establish pediatric recommendations. No full dual-source confirmation or new publication authorization. Existing clinical flags and doses remain unchanged.
