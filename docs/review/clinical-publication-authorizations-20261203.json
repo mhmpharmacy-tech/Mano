@@ -74,7 +74,8 @@
     "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
     "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
     "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
-    "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations."
+    "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations.",
+    "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable."
   ],
   "pendingClaims": [
     {
@@ -289,6 +290,81 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
+    },
+    {
+      "id": "eczema-topical-steroid-potency",
+      "profileId": "hydrocortisone-skin",
+      "textFa": "قدرت کورتون موضعی در اگزمای کودکان به سن، شدت و محل ضایعه بستگی دارد؛ در صورت و نواحی حساس معمولاً قدرت پایین ترجیح دارد.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Corticosteroids for Atopic Dermatitis",
+          "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/",
+          "type": "guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NICE",
+          "title": "Atopic eczema in under 12s",
+          "url": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
+    },
+    {
+      "id": "diaper-barrier-protection",
+      "profileId": "zinc-oxide-skin",
+      "textFa": "در درماتیت تحریکی پوشک، تعویض به‌موقع پوشک، پاک‌کردن ملایم پوست و استفاده از محافظ پوستی در هر تعویض اهمیت دارد.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Nappy rash",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+          "type": "clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
+    },
+    {
+      "id": "tinea-avoid-unsupervised-steroids",
+      "profileId": "clotrimazole-betamethasone-skin",
+      "textFa": "مصرف خودسرانه کورتون یا ترکیب ضدقارچ و کورتون برای ضایعه مشکوک به تینیا می‌تواند بیماری را بدتر کند یا تشخیص را دشوار سازد.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Treatment of ringworm",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "type": "guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
+    },
+    {
+      "id": "eczema-antibiotic-stewardship",
+      "profileId": "fusidic-acid-skin",
+      "textFa": "در عفونت ثانویه اگزما، اگر کودک بدحالی سیستمیک ندارد، آنتی‌بیوتیک موضعی یا خوراکی به‌صورت روتین توصیه نمی‌شود؛ شدت و گستردگی عفونت باید ارزیابی شود.",
+      "evidence": [
+        {
+          "publisher": "NICE",
+          "title": "Secondary bacterial infection of eczema",
+          "url": "https://www.nice.org.uk/guidance/ng190/chapter/Recommendations",
+          "type": "indexed guideline recommendations",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
     }
   ]
 }
