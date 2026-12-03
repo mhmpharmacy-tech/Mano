@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Validate and recover an existing unverified photo-review archive, offline.
 
-This never changes the repository or approves images. Output is a new directory
-outside the checkout and retains the original audit, hashes and review status.
+Recovery preserves the original audit and hashes outside the checkout. Optional
+staging prepares an internal build without changing photo approvals.
 """
 import argparse
 import hashlib
 import json
 import re
+import shutil
 import tempfile
 import zipfile
 from pathlib import Path
@@ -89,9 +90,64 @@ def recover(archive, output, catalog=CATALOG):
     return len(recovered)
 
 
+def stage_candidates(source, destination, evidence_path):
+    """Populate an empty disposable checkout with current photo references."""
+    manifest = json.loads((source / 'photo-candidates.json').read_text(encoding='utf8'))
+    audit = json.loads((source / 'audit.json').read_text(encoding='utf8'))
+    evidence = json.loads(evidence_path.read_text(encoding='utf8'))
+    products = {(p['categoryId'], p['id']): p for p in evidence['products']}
+    blocked = json.loads((source / 'known-photo-issues.json').read_text(encoding='utf8'))['flagged']
+    target_manifest = destination / 'photo-candidates.json'
+    target_photos = destination / 'candidate-photos'
+    if target_photos.exists() or json.loads(target_manifest.read_text(encoding='utf8'))['candidates']:
+        raise ValueError('Stage in a checkout with no existing base photo candidates')
+    if blocked:
+        raise ValueError('Archive contains photos marked for replacement')
+    approved = json.loads((destination / 'photo-approvals.json').read_text(encoding='utf8'))['approved']
+    approved_ids = {(item['category'], item['id']) for item in approved}
+    reserved_hashes = {item['sha256'] for item in approved}
+    for filename, field in (
+        ('family-photo-candidates.json', 'candidates'),
+        ('family-photo-library.json', 'entries'),
+    ):
+        registry = json.loads((destination / filename).read_text(encoding='utf8'))
+        reserved_hashes.update(item['sha256'] for item in registry[field])
+    for item in audit:
+        key = (item['category'], item['id'])
+        product = products.get(key)
+        if (not product or product.get('photoStatus') != 'front_match_candidate'
+                or product.get('photoReference') != item['source']):
+            raise ValueError(f'Photo source does not match the current product reference: {item["id"]}')
+        if key in approved_ids or item['sha256'] in reserved_hashes:
+            raise ValueError(f'Candidate duplicates an existing catalog photo: {item["id"]}')
+    with tempfile.TemporaryDirectory(prefix='.mano-stage-', dir=destination) as folder:
+        temporary = Path(folder)
+        shutil.copytree(source / 'candidate-photos', temporary / 'candidate-photos')
+        (temporary / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf8')
+        (temporary / 'candidate-photos').rename(target_photos)
+        try:
+            (temporary / 'manifest.json').replace(target_manifest)
+        except OSError:
+            shutil.rmtree(target_photos)
+            raise
+    print(f'Staged {len(audit)} package photos for internal review.')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
-    parser.add_argument('output', type=Path)
+    parser.add_argument('output', type=Path, nargs='?')
+    parser.add_argument('--stage-candidates', action='store_true',
+                        help='stage matched photos in the current disposable checkout')
     args = parser.parse_args()
-    recover(args.archive, args.output)
+    if args.stage_candidates:
+        if args.output:
+            parser.error('omit output when staging a review checkout')
+        with tempfile.TemporaryDirectory(prefix='mano-photo-review-') as folder:
+            recovered = Path(folder) / 'recovered'
+            recover(args.archive, recovered)
+            stage_candidates(recovered, ROOT / PREFIX, ROOT / 'src/data/clinical-rules/iran-product-evidence.json')
+    elif args.output:
+        recover(args.archive, args.output)
+    else:
+        parser.error('specify an output directory or --stage-candidates')

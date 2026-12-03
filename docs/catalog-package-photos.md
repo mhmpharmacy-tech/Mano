@@ -22,3 +22,11 @@ The shared-library CI validates persistent real files; a separate job creates un
 Review-only photo byte imports are excluded from regular web builds by Vite module resolution; they are included only when `VITE_MANO_CATALOG_REVIEW=true`. The synthetic CI job builds both modes and compares the image hashes, including inlined WebP data URLs. This does not alter repository visibility or approve any image. Android continues to include review assets only in its `internalReview` source set.
 
 Known unsuitable image bytes are recorded by SHA-256 in `photo-exclusions.json`. All image registries reject those exact bytes; a replacement with a new hash remains eligible for identity review. Archive recovery preserves original bytes and writes a separate `known-photo-issues.json` so the flagged originals are not mistaken for usable candidates. This list is not proof that other images are approved.
+
+For a package made from current base catalog photo references, run
+`python3 scripts/photo-review/recover-review-archive.py --stage-candidates /path/to/review.zip`
+in a disposable checkout. Staging checks the product ID, category, source and file hash
+and stops if a photo has been marked for replacement or already exists in the checkout.
+Build the review web app with `VITE_MANO_CATALOG_REVIEW=true` or Android with
+`assembleInternalReview`. Both read the staged candidate files. The archive's audit
+preserves the photo source for review.

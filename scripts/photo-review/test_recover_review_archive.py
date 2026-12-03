@@ -33,6 +33,28 @@ class RecoverTest(unittest.TestCase):
             self.assertEqual(m.recover(archive,out,catalog),1)
             self.assertEqual((out/'candidate-photos/medicine/sample.webp').read_bytes(),image)
             self.assertEqual(json.loads((out/'photo-candidates.json').read_text())['status'],'visual_review_only')
+            destination = root / 'checkout'
+            destination.mkdir()
+            for filename, field in (
+                ('photo-candidates.json', 'candidates'),
+                ('photo-approvals.json', 'approved'),
+                ('family-photo-candidates.json', 'candidates'),
+                ('family-photo-library.json', 'entries'),
+            ):
+                (destination / filename).write_text(json.dumps({field: []}))
+            evidence = root / 'evidence.json'
+            product = dict(id='sample', categoryId='medicine', photoStatus='front_match_candidate',
+                           photoReference='https://example.org/other')
+            evidence.write_text(json.dumps({'products': [product]}))
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                m.stage_candidates(out, destination, evidence)
+            self.assertFalse((destination / 'candidate-photos').exists())
+            product['photoReference'] = audit[0]['source']
+            evidence.write_text(json.dumps({'products': [product]}))
+            m.stage_candidates(out, destination, evidence)
+            self.assertEqual((destination / audit[0]['path']).read_bytes(), image)
+            with self.assertRaisesRegex(ValueError, 'existing'):
+                m.stage_candidates(out, destination, evidence)
             with self.assertRaises(ValueError): m.recover(archive,out,catalog)
             write(image+b'tamper')
             with self.assertRaises(ValueError): m.recover(archive,root/'invalid',catalog)
