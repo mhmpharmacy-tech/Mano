@@ -43,6 +43,19 @@ class LibraryTest(unittest.TestCase):
             entry['packagingIdentity'] = ident; write()
             entry['imageOrigin'] = 'generated'; write()
             with self.assertRaises(ValueError): m.verify(root, catalog)
+            entry['imageOrigin'] = 'processed_photograph'; write()
+            with self.assertRaisesRegex(ValueError, 'original checksum'): m.verify(root, catalog)
+            entry['sourceSha256'] = 'a'*64
+            entry['processingOperations'] = ['crop', 'format_conversion']
+            entry['packageTextUnchanged'] = True; write()
+            m.verify(root, catalog)
+            entry['processingOperations'] = ['rewrite_label']; write()
+            with self.assertRaisesRegex(ValueError, 'processing operations'): m.verify(root, catalog)
+            entry['processingOperations'] = ['crop']
+            entry['packageTextUnchanged'] = False; write()
+            with self.assertRaisesRegex(ValueError, 'unchanged package text'): m.verify(root, catalog)
+            for field in ('sourceSha256', 'processingOperations', 'packageTextUnchanged'):
+                del entry[field]
             entry['imageOrigin'] = 'real_photograph'; entry['sourceImageUrl'] = ''; write()
             with self.assertRaises(ValueError): m.verify(root, catalog)
             entry['sourceImageUrl'] = 'https://example.org/photo.webp'; write()
