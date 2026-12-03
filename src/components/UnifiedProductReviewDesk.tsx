@@ -155,13 +155,16 @@ function IngredientOverlapReview({keys}:{keys:string[]}){
  const products=keys.map(key=>data.items.find(p=>p.key===key));
  if(products.some(p=>!p||!['medicine','supplement','cough'].includes(p.group)))return null;
  const labels:Record<string,string>=overlapRegistry.labels;
- const records=keys.map(key=>overlapRegistry.rows.find(r=>r.productKey===key));
- if(overlapRegistry.schemaVersion!==1||overlapRegistry.mode!=='selected_product_overlap_review_only'||records.some(r=>r&&(r.clinicalApproved!==false||r.labelVerified!==false||r.dose!==null||r.markers.some(m=>!Object.hasOwn(labels,m)))))return <p role="status">رجیستر هم‌پوشانی معتبر نیست.</p>;
+ const selectedRows=keys.map(key=>overlapRegistry.rows.filter(r=>r.productKey===key));
+ if(overlapRegistry.schemaVersion!==1||overlapRegistry.mode!=='selected_product_overlap_review_only'||selectedRows.some(rows=>rows.length>1||rows.some(r=>r.clinicalApproved!==false||r.labelVerified!==false||r.dose!==null||!r.markers.length||new Set(r.markers).size!==r.markers.length||r.markers.some(m=>!Object.hasOwn(labels,m)))))return <p role="status">رجیستر هم‌پوشانی معتبر نیست.</p>;
+ const records=selectedRows.map(rows=>rows[0]);
  const shared=(records[0]?.markers??[]).filter(m=>records[1]?.markers.includes(m));
+ const missing=products.filter((_,i)=>!records[i]).map(p=>p?.name);
  return <section className="space-y-2 border-t py-2" data-testid="ingredient-overlap-review">
  <h5 className="font-bold">بازبینی محدود مواد مشترک</h5>
  <p className="text-xs">{products.map(p=>p?.name).join(' / ')}</p>
- {shared.length?<p role="status" className="font-bold">ماده مشترک گزارش‌شده: {shared.map(m=>labels[m]).join('، ')}؛ ترکیبات و مصرف هم‌زمان بررسی شود.</p>:<p role="status">در داده محدود موجود، هم‌پوشانی شناسایی نشد؛ این نتیجه به معنای نبود ماده مشترک یا ایمن بودن مصرف هم‌زمان نیست.</p>}
+ {missing.length>0&&<p role="status" className="font-bold">پوشش داده ناکافی: {missing.join('، ')}؛ نتیجه منفی قابل تفسیر نیست.</p>}
+ {shared.length?<p role="status" className="font-bold">ماده مشترک گزارش‌شده: {shared.map(m=>labels[m]).join('، ')}؛ ترکیبات و مصرف هم‌زمان بررسی شود.</p>:missing.length===0?<p role="status">در داده محدود موجود، هم‌پوشانی شناسایی نشد؛ این نتیجه به معنای نبود ماده مشترک یا ایمن بودن مصرف هم‌زمان نیست.</p>:null}
  <p className="text-xs">فقط ۱۱ نشانگر منتخب از هویت گزارش‌شده و بسته تصویری؛ مقادیر و برچسب تأیید نشده‌اند. همه داروها، مکمل‌ها و منابع غذایی بررسی نشده‌اند. نه بررسی کامل تداخل و نه محاسبه دوز تجمعی.</p>
  </section>;
 }
