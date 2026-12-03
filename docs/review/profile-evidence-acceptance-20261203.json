@@ -3,11 +3,11 @@
   "reviewDate": "2026-12-03",
   "mode": "reference_supported_core_safety_review_only",
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
-  "registryCommit": "d306cee6ff87045bb3d8b036bc5d81a7efbf49fc",
+  "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 46,
-  "coreSafetyPending": 92,
-  "linkedProductsInReviewedProfiles": 188,
+  "coreSafetyReviewed": 56,
+  "coreSafetyPending": 82,
+  "linkedProductsInReviewedProfiles": 204,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -1626,6 +1626,336 @@
       "verifiedScope": "Pinworm fasting versus tissue disease with food, repeat-treatment boundary; marrow and liver monitoring during tissue disease regimens, fetal risk and indication-specific neurologic/retinal assessment.",
       "remaining": [
         "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "chloramphenicol-eye",
+      "active": "کلرامفنیکل",
+      "productKeys": [
+        "family:clobiotic-sina-5",
+        "family:clobiotic-sina-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "MHRA",
+          "url": "https://www.gov.uk/drug-safety-update/chloramphenicol-eye-drops-containing-borax-or-boric-acid-buffers-use-in-children-younger-than-2-years",
+          "section": "7 July 2021; advice to healthcare professionals and benefit-risk conclusion",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "section": "Key points and management of acute red eye",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "MHRA supports appropriate prescribed short-term antibiotic eye treatment at age 0–2 despite borate excipients; not blanket local authorization. RCH red flags.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ciprofloxacin-eye",
+      "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+      "productKeys": [
+        "family:ciplex-sina-5",
+        "family:ciplex-sina-10",
+        "family:ciprofloxacin-dana-unitdose-05",
+        "family:ciprofloxacin-irandarou-ointment-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09ca5374-2a16-4a95-91b3-70591d78254e",
+          "section": "CILOXAN ophthalmic ointment 0.3%; pediatric use",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "section": "Key points and management of acute red eye",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US ointment below age 2 safety/efficacy not established; solution-specific age not verified in this batch. RCH urgent referral signs.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "olopatadine-eye",
+      "active": "اولوپاتادین (به صورت هیدروکلراید)",
+      "productKeys": [
+        "family:olantin-sina-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ea97d3d8-dc96-4c40-91e7-f076c588bf12",
+          "section": "Drug Facts, directions: age 2+, 0.1%, spacing",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "section": "Key points and management of acute red eye",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US 0.1% age and concentration-specific instructions; five-minute interval with other ocular agents; no extrapolation to other strengths.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "carbomer-eye",
+      "active": "کربومر",
+      "productKeys": [
+        "family:carbomer-sina-gel-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "emc",
+          "url": "https://www.medicines.org.uk/emc/product/2311/smpc",
+          "section": "Viscotears SDU SmPC sections 4.2–4.5",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "section": "Key points and management of acute red eye",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Pediatric experience without trial data; single-dose discard and last administration after at least five minutes; not a tube label.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "polyvinyl-alcohol-ophthalmic",
+      "active": "پلی وینیل الکل",
+      "productKeys": [
+        "family:sinatears-sina-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f18b61da-4033-341a-e053-2a95a90a8ebf",
+          "section": "Drug Facts: warnings, contamination, stop-use criteria",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "section": "Key points and management of acute red eye",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Temporary relief of dryness, cloudy/discolored solution exclusion, pain or vision change and persistent symptoms require evaluation. No local age or dose validation.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "tobramycin-dexamethasone-eye",
+      "active": "توبرامایسین + دگزامتازون",
+      "productKeys": [
+        "family:combistil-sinapishgam-5",
+        "family:tobradex-reza-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=33de419e-a89b-47e5-952b-87e837f5d531",
+          "section": "Contraindications, warnings, precautions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "section": "Key points and management of acute red eye",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Contraindications in epithelial HSV, other listed viral, fungal and mycobacterial ocular disease; prolonged corticosteroid IOP elevation, cataract, masked infection, corneal/scleral thinning. Legacy age and AAO wording not independently revalidated here.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "neomycin-combination-ear",
+      "active": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+      "productKeys": [
+        "family:mixacort-sina-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f17fae0-c6ea-452e-b84f-066caf2a95fc",
+          "section": "Warnings: permanent hearing loss and perforated membrane",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAFP",
+          "url": "https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
+          "section": "Follow-up and referral",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Permanent sensorineural hearing loss risk, prohibition with perforation, selected US label maximum 10 consecutive days, contact sensitization, reassessment if no improvement within 24–72 h.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "acetic-hydrocortisone-ear",
+      "active": "هیدروکورتیزون + استیک اسید",
+      "productKeys": [
+        "family:otisept-sina-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9a3597c-2c9d-46cc-818b-8bb3aa5c4f32",
+          "section": "Contraindications, warnings and pediatric use",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAFP",
+          "url": "https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
+          "section": "Follow-up and referral",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Selected US 1%/2% solution below 3 years not established; perforation, hypersensitivity and listed viral infections contraindicated.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ciprofloxacin-dexamethasone-ear",
+      "active": "سیپروفلوکساسین + دگزامتازون",
+      "productKeys": [
+        "family:ciprosonate-sina-otic"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89fef4d2-7078-47f1-96bf-aca50b135a97",
+          "section": "Sections 1, 2.1, 4, 5.2–5.3, 8.4",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAFP",
+          "url": "https://www.aafp.org/afp/2023/0200/acute-otitis-externa",
+          "section": "Follow-up and referral",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US age ≥6 months for AOE or AOM with tubes; otic only; viral/fungal infections contraindicated; continued or recurrent otorrhea requires reassessment.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "phenol-glycerin-otic-review",
+      "active": "فنل + گلیسرین",
+      "productKeys": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "AAO-HNS via Guideline Central",
+          "url": "https://eguideline.guidelinecentral.com/i/765510-cerumen-impaction-pocket-guideline/9",
+          "section": "Cerumen impaction pocket guideline, shared decision grid, table 5",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "General cerumenolytic safety boundary below age 3 and nonintact tympanic membrane only; no direct confirmation of phenol-glycerin formulation or pediatric safety.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
         "Current Iranian label and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
