@@ -54,6 +54,22 @@ jobs:
         with:
           gradle-version: '8.14.3'
           cache-disabled: true
+      - name: Prepare Kotlin test classes; retry only confirmed Maven HTTP 429
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for attempt in 1 2 3; do
+            if gradle -p ../android-integration-test testClasses --no-daemon 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if ! grep -Eq 'Received status code 429|HTTP[^[:digit:]]*429' "$log" || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 30))"
+          done
+          exit 1
       - run: node --experimental-transform-types --test integration.test.mjs
         env:
           MANO_CROSS_PLATFORM_REQUIRED: 'true'
