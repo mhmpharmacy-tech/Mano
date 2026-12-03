@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { X509Certificate,createHash } from 'node:crypto';
+import { X509Certificate,createHash,randomBytes } from 'node:crypto';
 import https from 'node:https';
 import http from 'node:http';
 import { chromium } from 'playwright';
@@ -372,7 +372,21 @@ try{
   await assert.rejects(operate(admin,'recover',{accountId:family.accountId,identityRechecked:false}));
   const statusBefore=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
   assert.equal(statusBefore,200);
+  // Model an additional signed-in family device with a separate session in the disposable fixture.
+  const additionalToken=randomBytes(32).toString('base64url');
+  await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES ($1,$2)',[createHash('sha256').update(additionalToken).digest('hex'),family.accountId]);
+  const additionalBefore=await transaction(pool,async client=>{
+    await setSession(client,additionalToken);
+    return (await client.query('SELECT id FROM mano_care.actor()')).rows[0]?.id;
+  });
+  assert.equal(additionalBefore,family.accountId);
   const recovered=await operate(admin,'recover',{accountId:family.accountId,identityRechecked:true});
+  const additionalAfter=await transaction(pool,async client=>{
+    await setSession(client,additionalToken);
+    return (await client.query('SELECT id FROM mano_care.actor()')).rowCount;
+  });
+  assert.equal(additionalAfter,0);
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.sessions WHERE account_id=$1',[family.accountId])).rows[0].n,0);
   assert.equal(recovered.accountId,family.accountId);
   const oldStatus=await f.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
   assert.equal(oldStatus,401);
@@ -416,6 +430,44 @@ try{
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
   assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  // Exercise both absolute and inactivity expiry without waiting or touching real records.
+  for(const expiry of ['idle','absolute']){
+    const expiredToken=randomBytes(32).toString('base64url');
+    await admin.query(`INSERT INTO mano_care.sessions(digest,account_id,last_seen,expires_at)
+      VALUES ($1,$2,CASE WHEN $3='idle' THEN now()-interval '31 minutes' ELSE now() END,
+      CASE WHEN $3='absolute' THEN now()-interval '1 minute' ELSE now()+interval '1 hour' END)`,
+      [createHash('sha256').update(expiredToken).digest('hex'),second.accountId,expiry]);
+    const denied=await transaction(pool,async client=>{
+      await setSession(client,expiredToken);
+      return (await client.query('SELECT id FROM mano_care.actor()')).rowCount;
+    });
+    assert.equal(denied,0,expiry);
+  }
+  // Hold the account lock, revoke the session, then verify the waiting HTTP request cannot reuse it.
+  const lockClient=await admin.connect();
+  const cookieToken=(await other.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
+  assert.ok(cookieToken);
+  let waiting;
+  try {
+    await lockClient.query('BEGIN');
+    await lockClient.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[second.accountId]);
+    waiting=other.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status);
+    // The account lock is shared with authentication/recovery; observe a blocked care transaction.
+    let blocked=false;
+    for(let i=0;i<40;i++){
+      const result=await admin.query("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name='mano-care' AND wait_event_type='Lock' AND wait_event='advisory') AS blocked");
+      if(result.rows[0].blocked){blocked=true;break;}
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    assert.equal(blocked,true,'Request must wait for the account lock');
+    await lockClient.query('DELETE FROM mano_care.sessions WHERE digest=$1',[createHash('sha256').update(cookieToken).digest('hex')]);
+    await lockClient.query('COMMIT');
+    assert.equal(await waiting,401);
+  } finally {
+    await lockClient.query('ROLLBACK').catch(()=>{});
+    lockClient.release();
+    if(waiting) await waiting.catch(()=>{});
+  }
   // A new runtime pool must read the committed records from the same durable store.
   // This is a reconnect test, not a backup restore or server-crash simulation.
   const reconnected=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);

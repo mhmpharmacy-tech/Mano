@@ -64,8 +64,12 @@ export function careApp(pool, site, dist) {
     requireValue(token,401,'LOGIN_REQUIRED');
     const value=await transaction(pool,async client=>{
       await setSession(client,token);
+      const {rows:[initialActor]}=await client.query('SELECT * FROM mano_care.actor()');
+      requireValue(initialActor,401,'LOGIN_REQUIRED');
+      // Serialize access with recovery/disable and passkey login for the same account.
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[initialActor.id]);
       const {rows:[actor]}=await client.query('SELECT * FROM mano_care.actor()');
-      requireValue(actor,401,'LOGIN_REQUIRED');
+      requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
       if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
