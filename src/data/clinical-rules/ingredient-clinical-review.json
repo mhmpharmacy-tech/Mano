@@ -3966,6 +3966,166 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "sanostol-multivitamin-carton-review",
+      "active": "مولتی‌ویتامین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین",
+      "scope": "ترکیبات گزارش‌شده در کارتن ایرانی ۱۵۵ میلی‌لیتری؛ ویتامین D3 و B12 این نسخه با نسخه‌های پلاس متفاوت‌اند. کلسیم در این جدول ذکر نشده است.",
+      "warnings": [
+        "دریافت تجمعی ویتامین‌ها از شیر، غذا و مکمل‌ها و شکل ویتامین A بررسی شود.",
+        "مقادیر گزارش‌شده ترکیب، توصیه دوز نیستند؛ برچسب جاری، سن، وضعیت بالینی و دریافت همزمان پیش از مصرف بررسی شوند."
+      ],
+      "interactions": [
+        "تداخلات بر اساس اجزای کامل و داروهای همزمان بررسی شوند."
+      ],
+      "administration": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "Professional reference and reported product identity: https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/multi-sanostol.json",
+      "dose": null,
+      "productKeys": [
+        "base:multi-sanostol"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "sanostol-iron-carton-review",
+      "active": "مولتی‌ویتامین + کلسیم + آهن",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و آهن",
+      "scope": "جدول کارتن نسخه پلاس آهن؛ آهن ۱۰ میلی‌گرم در ۵ میلی‌لیتر گزارش شده است. مکمل تغذیه‌ای معادل درمان کم‌خونی فقر آهن نیست.",
+      "warnings": [
+        "مقدار آهن عنصری مبنای ارزیابی است؛ از وزن نمک به دوز تبدیل نشود مگر با تأیید برچسب.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده فوراً ارزیابی سم‌شناسی انجام شود.",
+        "مقادیر کلسیم از دو ترکیب جداگانه گزارش شده؛ دریافت تجمعی A و D بررسی شود.",
+        "مقادیر گزارش‌شده ترکیب، توصیه دوز نیستند؛ برچسب جاری، سن، وضعیت بالینی و دریافت همزمان پیش از مصرف بررسی شوند."
+      ],
+      "interactions": [
+        "همزمانی آهن و داروها از جمله لووتیروکسین و برخی آنتی‌بیوتیک‌ها نیازمند بررسی اختصاصی است."
+      ],
+      "administration": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است.",
+      "source": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+      "sourceSection": "Professional reference and reported product identity: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+      "dose": null,
+      "productKeys": [
+        "base:sanostol-plus-iron"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "sanostol-zinc-carton-review",
+      "active": "مولتی‌ویتامین + روی",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و زینک",
+      "scope": "جدول کارتن نسخه پلاس زینک؛ روی ۵ میلی‌گرم در ۵ میلی‌لیتر گزارش شده است. مقدار B12 و D3 با نسخه ساده یکسان نیست.",
+      "warnings": [
+        "مقدار روی عنصری و دریافت تجمعی بررسی شود؛ دریافت بیش از حد طولانی‌مدت می‌تواند باعث اختلال وضعیت مس شود.",
+        "عدد نادرست حجم قاشق در منبع فروشگاهی وارد دستور مصرف نشود.",
+        "مقادیر گزارش‌شده ترکیب، توصیه دوز نیستند؛ برچسب جاری، سن، وضعیت بالینی و دریافت همزمان پیش از مصرف بررسی شوند."
+      ],
+      "interactions": [
+        "روی می‌تواند با تتراسایکلین‌ها و فلوروکینولون‌ها تداخل جذب داشته باشد؛ فاصله طبق داروی خاص بررسی شود."
+      ],
+      "administration": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است.",
+      "source": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "sourceSection": "Professional reference and reported product identity: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
+      "dose": null,
+      "productKeys": [
+        "base:sanostol-plus-zinc"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "eurhovital-zinc-plus-oral-review",
+      "active": "روی + ویتامین C + ویتامین‌های گروه B",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "زینک و ویتامین‌ها",
+      "scope": "هویت گزارش‌شده از برند و بازار؛ جدول کمی ایرانی هنوز تأیید نشده است.",
+      "warnings": [
+        "روی عنصری، مقدار هر وعده و دریافت تجمعی بررسی شود؛ مصرف بیش از حد طولانی‌مدت می‌تواند باعث کمبود مس شود.",
+        "مقادیر گزارش‌شده ترکیب، توصیه دوز نیستند؛ برچسب جاری، سن، وضعیت بالینی و دریافت همزمان پیش از مصرف بررسی شوند."
+      ],
+      "interactions": [
+        "تداخل جذب با برخی آنتی‌بیوتیک‌ها و پنی‌سیلامین طبق برچسب بررسی شود."
+      ],
+      "administration": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است.",
+      "source": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "sourceSection": "Professional reference and reported product identity: https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/; https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
+      "dose": null,
+      "productKeys": [
+        "base:eurhovital-zinc-plus"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "eurhovital-omega3-plus-oral-review",
+      "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "امگا ۳ و ویتامین‌ها",
+      "scope": "ترکیبات گزارش‌شده روغن ماهی و ویتامین‌های A، D و E؛ نسخه ایرانی از لحاظ کمی تأیید نشده است.",
+      "warnings": [
+        "EPA و DHA جدا از وزن کل روغن بررسی شوند؛ آلرژی به ماهی و ویتامین‌های همراه بررسی شوند.",
+        "ادعای درمان اختلال رشد یا تمرکز از این هویت استنباط نشود.",
+        "مقادیر گزارش‌شده ترکیب، توصیه دوز نیستند؛ برچسب جاری، سن، وضعیت بالینی و دریافت همزمان پیش از مصرف بررسی شوند."
+      ],
+      "interactions": [
+        "مصرف همزمان ضدانعقادها و مکمل‌های A و D نیازمند بررسی است."
+      ],
+      "administration": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است.",
+      "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "sourceSection": "Professional reference and reported product identity: https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/; https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+      "dose": null,
+      "productKeys": [
+        "base:eurhovital-omega3-plus"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "eurhovital-osteo-juice-oral-review",
+      "active": "کلسیم + منیزیم + روی + ویتامین D",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "کلسیم و مواد معدنی",
+      "scope": "مکمل تغذیه‌ای استخوان؛ ترکیب کمی ایرانی هنوز تأیید نشده است؛ افزایش قد نهایی اثبات نشده است.",
+      "warnings": [
+        "کلسیم، منیزیم و روی عنصری و مجموع دریافت ویتامین D بررسی شوند؛ در بیماری کلیوی و هیپرکلسمی ارزیابی اختصاصی لازم است.",
+        "مقادیر گزارش‌شده ترکیب، توصیه دوز نیستند؛ برچسب جاری، سن، وضعیت بالینی و دریافت همزمان پیش از مصرف بررسی شوند."
+      ],
+      "interactions": [
+        "کلسیم و سایر مواد معدنی ممکن است جذب لووتیروکسین و بعضی آنتی‌بیوتیک‌ها را کاهش دهند؛ دستور اختصاصی بررسی شود."
+      ],
+      "administration": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است.",
+      "source": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "sourceSection": "Professional reference and reported product identity: https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/; https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/; https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+      "dose": null,
+      "productKeys": [
+        "base:eurhovital-osteo-juice"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
