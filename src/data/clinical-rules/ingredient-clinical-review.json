@@ -3884,6 +3884,33 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "supplement-vitamin-ad-drops-review",
+      "active": "ویتامین A + ویتامین D3",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل ویتامین A و D3؛ مرجع اولیه",
+      "scope": "تأمین نیاز تغذیه‌ای و پیشگیری طبق برنامه محلی، نه درمان خودکار کمبود و نه توصیه عمومی به همه شیرخواران.",
+      "warnings": [
+        "مقدار اعلام‌شده در جدول برند بین‌المللی را به برچسب ایران یا تعداد قطره تبدیل نکنید؛ نوع ویتامین A و وسیله اندازه‌گیری باید بررسی شود.",
+        "دریافت تجمعی ویتامین A پیش‌ساخته و D از شیرخشک، مکمل‌ها و سایر منابع بررسی شود؛ مسمومیت ویتامین D می‌تواند هیپرکلسمی ایجاد کند.",
+        "برنامه پیشگیری وابسته به سن و محل زندگی با درمان کمبود متفاوت است."
+      ],
+      "interactions": [
+        "همزمانی با رتینوئیدها، سایر مکمل‌های A/D، کلسیم و تیازیدها نیازمند بررسی اختصاصی است؛ فهرست کامل نیست."
+      ],
+      "administration": "برچسب ایران، سن، فرم شیمیایی، مقدار هر mL و شرایط نگهداری پس از بازکردن تأیید شوند؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+      "sourceSection": "NIH ODS vitamin A; vitamin D: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; international brand composition, not verified Iranian label: https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+      "dose": null,
+      "productKeys": [
+        "base:dayonix-kidssi-ad"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
