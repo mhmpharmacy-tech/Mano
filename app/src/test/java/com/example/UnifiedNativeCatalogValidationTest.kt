@@ -54,4 +54,11 @@ class UnifiedNativeCatalogValidationTest {
   assertNotNull(com.example.ui.screens.nativeStorageEvidence("base:zisttakhmir-pedilact",registry))
   assertNull(com.example.ui.screens.nativeStorageEvidence("family:clavicillin-kowsar",registry))
  }
+ @Test fun nonMedicineBrandsRetainIndependentIdentity(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val registry=read("catalog-storage-brand-review")
+  val nonMedicines=rows.filter{it.optString("group")!="medicine"}
+  assertTrue(nonMedicines.any{it.optString("group")=="supplement"})
+  for(row in nonMedicines)assertTrue(com.example.ui.screens.nativeReportedBrandGroup(row,rows,registry).isEmpty())
+ }
 }
