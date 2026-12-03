@@ -13,6 +13,7 @@ on:
       - 'tests/catalog-photo-review.mjs'
       - 'tests/fixtures/photo-review*'
       - 'app/**'
+      - 'vite.config.ts'
       - '.github/workflows/mano-package-photo-review.yml'
   workflow_dispatch:
 permissions:
@@ -86,12 +87,19 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Verify regular web build excludes review-only images
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'false'
+        run: |
+          npm run build
+          python3 scripts/photo-review/verify-web-photo-bundle.py production --require-fixtures
       - name: Verify fixture registries and build review UI
         env:
           VITE_MANO_CATALOG_REVIEW: 'true'
         run: |
           npm run check
           npm run build
+          python3 scripts/photo-review/verify-web-photo-bundle.py review --require-fixtures
       - run: npx playwright install --with-deps chromium firefox
       - name: Exercise candidate labels, review, representative grouping and schematic fallback
         run: node tests/catalog-photo-review.mjs

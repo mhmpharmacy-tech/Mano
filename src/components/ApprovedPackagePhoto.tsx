@@ -10,9 +10,7 @@ const atlasUrl = (() => { try { return import.meta.glob<string>('../data/catalog
 const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
-const candidateFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
-const familyApprovedFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/family-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
-const familyFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/family-candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
+import { candidateFiles, familyApprovedFiles, familyFiles } from './reviewPhotoAssets.ts';
 type Entry = {category: string; id: string; sha256: string};
 const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
 const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e => e.category + '/' + e.id) : []);
