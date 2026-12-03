@@ -69,6 +69,9 @@ def recover(archive, output, catalog=CATALOG):
             recovered.append((relative, image))
         if keys != set(audit_by_key):
             raise ValueError('Audit and candidate lists differ')
+    exclusions = json.loads((ROOT / 'src/data/catalog-review/photo-exclusions.json').read_text(encoding='utf8'))
+    blocked = {item['sha256']: item for item in exclusions['blocked']}
+    flagged = [blocked[item['sha256']] for item in manifest['candidates'] if item['sha256'] in blocked]
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.mano-recover-', dir=output.parent) as temp:
         staging = Path(temp) / 'recovered'
@@ -79,9 +82,10 @@ def recover(archive, output, catalog=CATALOG):
             path.write_bytes(image)
         (staging / 'photo-candidates.json').write_bytes(manifest_bytes)
         (staging / 'audit.json').write_bytes(audit_bytes)
+        (staging / 'known-photo-issues.json').write_text(json.dumps({'schemaVersion':1,'flagged':flagged}, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
         (staging / 'README.txt').write_text('UNVERIFIED VISUAL CANDIDATES ONLY. Not approved, not verified packaging, not for publication.\n', encoding='utf8')
         staging.rename(output)
-    print(f'Recovered {len(recovered)} unverified candidates; no approvals granted.')
+    print(f'Recovered {len(recovered)} unverified candidates; {len(flagged)} known photo issues; no approvals granted.')
     return len(recovered)
 
 

@@ -183,3 +183,20 @@ test('generated form atlas is separate from product photos and covers every repo
     assert.ok(!(m.approved??m.candidates).some((r:{sha256:string})=>r.sha256===atlas.sha256));
   }
 });
+
+test('known unsuitable image bytes are blocked across photo registries without blocking a replacement', () => {
+  const dir = fileURLToPath(new URL('../data/catalog-review/', import.meta.url));
+  const exclusions = JSON.parse(readFileSync(join(dir,'photo-exclusions.json'),'utf8')) as {schemaVersion:number;blocked:{sha256:string;status:string;reason:string}[]};
+  assert.equal(exclusions.schemaVersion,1);
+  const blocked = new Set(exclusions.blocked.map(e => {
+    assert.match(e.sha256,/^[a-f0-9]{64}$/);
+    assert.equal(e.status,'replace_photo');
+    assert.ok(e.reason.trim());
+    return e.sha256;
+  }));
+  assert.equal(blocked.size,exclusions.blocked.length);
+  for (const [file, field] of [['photo-approvals.json','approved'],['photo-candidates.json','candidates'],['family-photo-candidates.json','candidates'],['family-photo-library.json','entries']] as const) {
+    const registry = JSON.parse(readFileSync(join(dir,file),'utf8')) as Record<string,{sha256:string}[]>;
+    for (const entry of registry[field]) assert.ok(!blocked.has(entry.sha256), `${file}: known unsuitable photo must be replaced`);
+  }
+});

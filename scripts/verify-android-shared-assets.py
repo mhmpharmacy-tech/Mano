@@ -8,7 +8,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'src/data/catalog-review'
 fixed = ('form-atlas.json', 'form-atlas.webp', 'photo-approvals.json',
-         'photo-candidates.json', 'family-photo-candidates.json', 'family-photo-library.json')
+         'photo-candidates.json', 'family-photo-candidates.json', 'family-photo-library.json', 'photo-exclusions.json')
 registries = (('photo-approvals.json', 'approved', 'photos'),
               ('photo-candidates.json', 'candidates', 'candidate-photos'),
               ('family-photo-candidates.json', 'candidates', 'family-candidate-photos'),
@@ -16,6 +16,10 @@ registries = (('photo-approvals.json', 'approved', 'photos'),
 
 
 def verify(apk, source):
+    exclusions = json.loads((source / 'photo-exclusions.json').read_text())
+    if exclusions.get('schemaVersion') != 1:
+        raise ValueError('Invalid photo exclusion registry')
+    blocked = {item['sha256'] for item in exclusions['blocked']}
     with zipfile.ZipFile(apk) as archive:
         names = archive.namelist()
         for path in fixed:
@@ -27,6 +31,8 @@ def verify(apk, source):
             expected = set()
             for entry in entries:
                 category, identifier = entry['category'], entry['id']
+                if entry['sha256'] in blocked:
+                    raise ValueError('Known unsuitable photo must be replaced')
                 if any(not isinstance(part, str) or not part or part in ('.', '..') or '/' in part or '\\' in part for part in (category, identifier)):
                     raise ValueError('Unsafe asset identifier')
                 relative = f'{folder}/{category}/{identifier}.webp'

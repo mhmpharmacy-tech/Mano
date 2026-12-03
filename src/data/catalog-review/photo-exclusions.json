@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "blocked": [
+    {
+      "sha256": "b26bdf5a2a0fbfb31d69f22748d520e68859ae047f58e8d6ffb0693e03a4825a",
+      "category": "probiotics",
+      "id": "biogaia-drops",
+      "reason": "A person's hand is visible; the image is not an isolated product photo.",
+      "status": "replace_photo",
+      "replacementReference": "https://www.biogaia.com/products/protectis-baby-drops",
+      "replacementNote": "Manufacturer reference only; confirm exact variant, strength, pack and image reuse before replacing."
+    }
+  ]
+}
