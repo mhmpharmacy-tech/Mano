@@ -1,3 +1,4 @@
+import {ingredientReviewFor} from './ingredientClinicalReview.ts';
 import {productEvidenceLinks} from './unifiedProductReview.ts';
 import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
@@ -368,4 +369,22 @@ test('legacy reported identity cannot be fabricated or promoted in the unified c
  const bad=clone();row(bad).reportedIdentity.strength='99 mg/mL';assert.equal(validate(bad),false);
  const absent=clone();row(absent).reportedIdentity=null;assert.equal(validate(absent),false);
  const promoted=clone();row(promoted).clinicalApproved=true;assert.equal(validate(promoted),false);
+});
+
+
+test('clinical review gaps separate absent references from missing reported strengths',()=>{
+ const unlinked=search('','all','all','all','clinical_unlinked');
+ const missing=search('','all','all','all','linked_missing_strength');
+ assert.equal(unlinked.length,57);
+ assert.equal(missing.length,69);
+ assert.equal(search('','supplement','all','all','linked_missing_strength').length,63);
+ assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
+ assert.equal(search('','medicine','all','all','linked_missing_strength').length,0);
+ const missingKeys=new Set(missing.map(p=>p.key));
+ assert.ok(unlinked.every(p=>!missingKeys.has(p.key)&&ingredientReviewFor(p)===null));
+ assert.ok(missing.every(p=>!!ingredientReviewFor(p)&&!p.reportedIdentity?.strength));
+ assert.ok([...unlinked,...missing].every(p=>!p.clinicalApproved&&!p.labelVerified));
+ const eligible=d.items.filter(p=>['medicine','supplement','cough'].includes(p.group));
+ assert.deepEqual(unlinked.map(p=>p.key).sort(),eligible.filter(p=>ingredientReviewFor(p)===null).map(p=>p.key).sort());
+ assert.deepEqual(missing.map(p=>p.key).sort(),eligible.filter(p=>ingredientReviewFor(p)!==null&&!p.reportedIdentity?.strength?.trim()).map(p=>p.key).sort());
 });
