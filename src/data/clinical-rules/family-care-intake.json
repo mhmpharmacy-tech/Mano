@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-03.43",
+  "revision": "2026-12-03.44",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -2584,7 +2584,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "مولتی‌ویتامین",
         "form": "شربت",
         "strength": null,
         "pack": "150 میلی‌لیتر",
