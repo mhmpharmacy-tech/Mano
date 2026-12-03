@@ -3,11 +3,11 @@
   "reviewDate": "2026-12-03",
   "mode": "reference_supported_core_safety_review_only",
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
-  "registryCommit": "1939f8d170158ccef9b463a1402fb927b48e6fd3",
+  "registryCommit": "88e45157485c4c08cfb46df51ad6d97546c1dd0c",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 15,
-  "coreSafetyPending": 123,
-  "linkedProductsInReviewedProfiles": 78,
+  "coreSafetyReviewed": 29,
+  "coreSafetyPending": 109,
+  "linkedProductsInReviewedProfiles": 124,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -549,6 +549,512 @@
       "remaining": [
         "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
         "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "cetirizine-oral",
+      "active": "ستیریزین",
+      "productKeys": [
+        "family:cetirizine-amin",
+        "family:cetirizine-daroupakhsh",
+        "family:cetirizine-nixada",
+        "family:cetirizine-abidi-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=efabbad5-a162-45c8-a896-5af58e5d2d39",
+          "section": "Indications, pediatric use, contraindications",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-warning-about-rare-severe-itching-after-stopping-long-term-use-oral-allergy-medicines",
+          "section": "May 2025 safety communication; long-term use and severe pruritus",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Age and indication boundaries for selected US oral solution; rare severe pruritus following discontinuation of prolonged use. No pediatric incidence estimated.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "loratadine-oral",
+      "active": "لوراتادین",
+      "productKeys": [
+        "family:loratadine-tehranchemie-60",
+        "family:loratadine-nixada-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b86a9fe-db7e-470a-a8fa-d7d4373116ba",
+          "section": "Drug Facts: age 2+, renal/hepatic disease and warnings",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "OTC age boundary and need for clinician input with renal/hepatic disease; not a universal pediatric dose.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "desloratadine-oral",
+      "active": "دس لوراتادین",
+      "productKeys": [
+        "family:dezokid-alhavi-120",
+        "family:desloratadine-asa-60",
+        "family:neotadine-abidi-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
+          "section": "Sections 1, 2.5, 4, 8.4",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US indication-specific ages, lack of pediatric renal/hepatic dosing data; no generalization of adult dose.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ketotifen-oral-syrup",
+      "active": "کتوتیفن",
+      "productKeys": [
+        "family:ketotifen-alborz",
+        "family:amiten-amin",
+        "family:ketotifen-kharazmi-60",
+        "family:ketotifen-abidi",
+        "family:zadikid-alhavi",
+        "family:ketof-behestan"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "HPRA",
+          "url": "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+          "section": "2021 SmPC pp.1–2, sections 2, 4.1–4.5; parsed text and screenshots",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Irish solution age range, epilepsy and oral antidiabetic contraindications, sedation, renal/hepatic evidence gap; excipients specific to foreign product.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ketotifen-ophthalmic",
+      "active": "کتوتیفن (به صورت فومارات)",
+      "productKeys": [
+        "family:ketoftalmic-sina-5",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e7be193-63ec-474d-a596-e22fc8b1be0f",
+          "section": "Drug Facts: active moiety, ophthalmic-only, age 3+, warnings",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US OTC age restriction and active-moiety strength, ophthalmic route and accidental ingestion precautions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "fexofenadine-oral-suspension",
+      "active": "فکسوفنادین هیدروکلراید",
+      "productKeys": [
+        "family:fexofenadine-shayegan-120",
+        "family:fexofenadine-kharazmi-120",
+        "family:fexofenadine-amin-120",
+        "family:kidofast-alhavi-120",
+        "family:allerband-darudarman-120",
+        "family:allegrax-omid-100"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=30517ea8-0a97-4c8f-ad95-739a103784c5",
+          "section": "Drug Facts: kidney disease, antacids, fruit juices",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Renal assessment and separation from aluminum/magnesium antacids; use water instead of fruit juices.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "dextromethorphan-syrup",
+      "active": "دکسترومتورفان هیدروبروماید",
+      "productKeys": [
+        "family:dextromethorphan-exir-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-amin-60",
+        "family:dex-debet-alhavi-60",
+        "family:dex-debet-alhavi-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
+          "section": "Drug Facts: MAOI warning, 14-day interval, chronic cough, overdose",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Giving Children Cough and Cold Medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "MAOI contraindication and 14-day interval; general pediatric OTC restrictions and duplicate ingredient risk. Combination label not a single-ingredient dosing reference.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "guaifenesin-syrup",
+      "active": "گایافنزین",
+      "productKeys": [
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-amin-60",
+        "family:guaifenesin-ramo-60",
+        "family:guaifenesin-shahrdaru-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=034d39c0-9aad-4dff-a158-a041b9f0504f",
+          "section": "Drug Facts updated Oct 30 2026: warnings, age restriction, dosing cup",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Selected US label warns against use below four years; persistent cough and appropriate measuring device. AAP ages 4–6 clinician recommendation. No efficacy extrapolation.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "bromhexine-oral",
+      "active": "برم هگزین هیدروکلراید",
+      "productKeys": [
+        "family:bromhexine-kharazmi-60",
+        "family:bromhexine-kharazmi-120",
+        "family:bromhexine-ramo-60",
+        "family:mucolin-toliddaru-60",
+        "family:bromosil-daroupakhsh-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Medsafe",
+          "url": "https://www.medsafe.govt.nz/profs/PUArticles/June2016/CoughAndColdMedicinesInChildrenInappropriate.htm",
+          "section": "2 June 2016 safety reminder, age below six contraindicated; historical source",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Historical New Zealand age restriction; current local label and any later regulatory revision not established; EMA severe skin reaction statement not independently revalidated this batch.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "guaifenesin-chlorpheniramine-phenylephrine",
+      "active": "گایافنزین + کلرفنیرآمین + فنیل افرین",
+      "productKeys": [
+        "family:cofex-toliddaru-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Giving Children Cough and Cold Medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+          "section": "Questions 65–68; proposal, oral route only",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "General pediatric OTC age restrictions, duplicate active ingredients, oral phenylephrine proposal only; Not an exact Iranian combination label or approval of all component interactions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "acetaminophen-guaifenesin-phenylephrine",
+      "active": "استامینوفن + گایافنزین + فنیل افرین",
+      "productKeys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Giving Children Cough and Cold Medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+          "section": "Questions 65–68; proposal, oral route only",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "General pediatric OTC age restrictions, duplicate active ingredients, oral phenylephrine proposal only; Not an exact Iranian combination label or approval of all component interactions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+      "active": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+      "productKeys": [
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:fourcold-tidi-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Giving Children Cough and Cold Medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+          "section": "Questions 65–68; proposal, oral route only",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
+          "section": "Drug Facts: MAOI warning, 14-day interval, chronic cough, overdose",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "General pediatric OTC age restrictions, duplicate active ingredients, oral phenylephrine proposal only; MAOI warning for dextromethorphan component from separate US combination label. Not an exact Iranian combination label or approval of all component interactions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "acetaminophen-diphenhydramine-phenylephrine",
+      "active": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+      "productKeys": [
+        "family:stadin-d-raha-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Giving Children Cough and Cold Medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+          "section": "Questions 65–68; proposal, oral route only",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "General pediatric OTC age restrictions, duplicate active ingredients, oral phenylephrine proposal only; Not an exact Iranian combination label or approval of all component interactions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "dextromethorphan-guaifenesin-phenylephrine",
+      "active": "دکسترومتورفان + گایافنزین + فنیل افرین",
+      "productKeys": [
+        "family:stadex-raha-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Giving Children Cough and Cold Medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx",
+          "section": "Cough & cold medicines",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+          "section": "Questions 65–68; proposal, oral route only",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51e48201-bb62-4e89-85eb-e4a416f93522",
+          "section": "Drug Facts: MAOI warning, 14-day interval, chronic cough, overdose",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "General pediatric OTC age restrictions, duplicate active ingredients, oral phenylephrine proposal only; MAOI warning for dextromethorphan component from separate US combination label. Not an exact Iranian combination label or approval of all component interactions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
+        "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
