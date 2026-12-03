@@ -3,10 +3,12 @@
   "date": "2026-12-03",
   "mode": "claim_level_editorial_authorization_review_only",
   "policy": {
-    "ownerAuthorization": "2026-12-03: user accepts UpToDate OR a relevant authoritative reference for claim-specific clinical educational approval.",
+    "ownerAuthorization": "2026-12-03: owner accepts claim-specific direct verification against UpToDate OR another appropriate authoritative reference as initial clinical evidence acceptance; independent clinical audit may follow controlled code merge.",
     "scope": "Individual claims only; no product-level clinical approval, local label verification, executable dose, or deployment authorization.",
     "requirement": "Directly read a claim-specific authoritative reference (e.g. UpToDate, FDA, EMA, CDC, AAP, professional guideline, official label or appropriate systematic review). Match population, intervention, scope and strength of evidence; indexed snippets alone insufficient. Retain historical sources without implying direct verification.",
-    "releaseGate": "Evidence verification and owner authorization of individual educational wording are separate from independent clinician review, product/local label approval, executable dose, UI integration, exact-head CI and deployment."
+    "releaseGate": "Initial clinical evidence acceptance and owner authorization of individual wording are distinct from independent clinician sign-off, product/local label approval, executable dose, public UI release and deployment. Independent clinical audit is a post-merge remediation milestone before clinical release. Exact-head technical tests remain required.",
+    "mergeGate": "Independent clinician sign-off is not a prerequisite for a controlled development-code merge of reference-supported, non-executable educational material. Preserve review-only safeguards, visible attribution, exact-head technical checks and existing branch restrictions. No public clinical release, verified local product label, or executable dose is authorized by this decision alone.",
+    "postMergeClinicalAudit": "Record corrections, replacements and withdrawals with source, revision, responsible reviewer and change history. Do not mark independent review complete until it actually occurs."
   },
   "claims": [
     {
@@ -40,7 +42,7 @@
         }
       ],
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ],
       "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
       "evidenceVerification": {
@@ -83,7 +85,7 @@
         }
       ],
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ],
       "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
       "evidenceVerification": {
@@ -138,7 +140,7 @@
         "support": "Reduced-osmolarity ORS first-line; severe dehydration or shock requires urgent assessment."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -182,7 +184,7 @@
         "support": "Selected ED patients six months or older with vomiting and mild/moderate dehydration or failed ORS; not routine home use."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -219,7 +221,7 @@
         "support": "Do not give loperamide to children under 18 with acute diarrhea."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -263,7 +265,7 @@
         "support": "Cold medicine does not hasten recovery; adverse effects can be serious."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -300,7 +302,7 @@
         "support": "Age, site, flare and potency; low-potency on face and occluded areas."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -330,7 +332,7 @@
         "support": "Gentle cleansing, frequent changes and barrier cream with each change."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -360,7 +362,7 @@
         "support": "Avoid steroid-containing creams on suspected ringworm; can worsen infection."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -390,7 +392,7 @@
         "support": "Sight-threatening signs require ophthalmological assessment."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -420,7 +422,7 @@
         "support": "No routine oral acyclovir for typical uncomplicated varicella in otherwise healthy children; selected risk groups and severe disease differ."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -464,7 +466,7 @@
         "support": "Normal ferritin does not rule out iron deficiency with infection or inflammation; thresholds vary."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -501,7 +503,7 @@
         "support": "Unknown ingestion and symptomatic children need assessment; latent period possible."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -545,7 +547,7 @@
         "support": "Vitamin D from shortly after birth; local regimen not inferred."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -575,7 +577,7 @@
         "support": "Potential invasive, fatal infection in hospitalized preterm infants. Specialist assessment essential."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -605,7 +607,7 @@
         "support": "Distilled, sterilized or boiled and cooled water; never straight tap water."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -635,7 +637,7 @@
         "support": "Ivy leaf medicines not for children under two; worsening or persistence beyond one week warrants assessment; combinations excluded."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -665,7 +667,7 @@
         "support": "Avoid combination due to reported SJS/TEN."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -709,7 +711,7 @@
         "support": "Healthy children usually obtain nutrients from balanced diet; individual needs vary."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -753,7 +755,7 @@
         "support": "Consistent routines and assessment of causes; melatonin is not a substitute."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     },
     {
@@ -790,7 +792,7 @@
         "support": "Traditional-use evidence, age over 12; combinations excluded. Both summaries directly reviewed."
       },
       "releaseBlockers": [
-        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; integrate exact evidence-supported wording and visible references in web/Android. Controlled code integration may precede independent review. No product label, dose or deployment authorization."
       ]
     }
   ],
