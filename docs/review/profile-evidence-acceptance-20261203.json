@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 81,
-  "coreSafetyPending": 57,
-  "linkedProductsInReviewedProfiles": 261,
+  "coreSafetyReviewed": 95,
+  "coreSafetyPending": 43,
+  "linkedProductsInReviewedProfiles": 275,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -2882,6 +2882,496 @@
       "remaining": [
         "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
         "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-1",
+      "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+      "productKeys": [
+        "family:farabiotic-ramnoflor-drops-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-2",
+      "active": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+      "productKeys": [
+        "family:farabiotic-ramnoflor-sachet-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified. Reported organism must be matched to the actual studied preparation and indication. LGG and S. boulardii have evidence for antibiotic-associated diarrhea prevention; DSM 17938 and BB-12 have conditional evidence for colic in breastfed infants. S. boulardii is contraindicated in critically ill, immunocompromised or central venous catheter patients per cited European safety information."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-3",
+      "active": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+      "productKeys": [
+        "family:farabiotic-atoflor-drops-5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-4",
+      "active": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+      "productKeys": [
+        "family:farabiotic-sabular-sachet-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified. Reported organism must be matched to the actual studied preparation and indication. LGG and S. boulardii have evidence for antibiotic-associated diarrhea prevention; DSM 17938 and BB-12 have conditional evidence for colic in breastfed infants. S. boulardii is contraindicated in critically ill, immunocompromised or central venous catheter patients per cited European safety information."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-5",
+      "active": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
+      "productKeys": [
+        "family:farabiotic-reuteflor-sachet-10"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-6",
+      "active": "Bifidobacterium lactis BB-12 + FOS",
+      "productKeys": [
+        "family:arta-baby-synbiotic-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified. Reported organism must be matched to the actual studied preparation and indication. LGG and S. boulardii have evidence for antibiotic-associated diarrhea prevention; DSM 17938 and BB-12 have conditional evidence for colic in breastfed infants. S. boulardii is contraindicated in critically ill, immunocompromised or central venous catheter patients per cited European safety information."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-7",
+      "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+      "productKeys": [
+        "family:zist-bbcare-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-8",
+      "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+      "productKeys": [
+        "family:zist-wellgut-d3-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-9",
+      "active": "پروبیوتیک + پری‌بیوتیک؛ ترکیب دقیق نیازمند تطبیق",
+      "productKeys": [
+        "family:zist-wellgut-one-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-10",
+      "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+      "productKeys": [
+        "family:zist-wellgut-eczema-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-11",
+      "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+      "productKeys": [
+        "family:zist-wellgut-gum-gut-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-probiotic-12",
+      "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+      "productKeys": [
+        "family:zist-wellgut-multi-kids-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-reuteri-unidentified-strain-sachet",
+      "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+      "productKeys": [
+        "base:parsilact-kidiflora"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "biogaia-protectis-dsm17938-review",
+      "active": "Limosilactobacillus reuteri DSM 17938",
+      "productKeys": [
+        "base:biogaia-drops"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "ESPGHAN",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633",
+          "section": "Summary of recommendations; infant colic; antibiotic-associated diarrhea; NEC safety",
+          "access": "readable recommendation text"
+        },
+        {
+          "publisher": "Current Opinion in Clinical Nutrition & Metabolic Care",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "section": "2026 review abstract: strain-specific indications and unchanged recommendations",
+          "access": "direct readable abstract"
+        }
+      ],
+      "verifiedScope": [
+        "Evidence is strain- and indication-specific; unidentified strains or combinations cannot inherit efficacy from studied strains. Probiotics are not recommended for functional constipation. No automatic use in preterm, critically ill or immunocompromised children; specialist safety assessment required. Product identity, viable CFU and dose not verified. Reported organism must be matched to the actual studied preparation and indication. LGG and S. boulardii have evidence for antibiotic-associated diarrhea prevention; DSM 17938 and BB-12 have conditional evidence for colic in breastfed infants. S. boulardii is contraindicated in critically ill, immunocompromised or central venous catheter patients per cited European safety information."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
+        "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
