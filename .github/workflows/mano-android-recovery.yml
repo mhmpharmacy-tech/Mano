@@ -9,6 +9,8 @@ on:
       - 'scripts/android-review-smoke.py'
       - 'scripts/prepare-android-review.py'
       - 'scripts/verify-android-shared-assets.py'
+      - 'scripts/verify-family-photo-library.py'
+      - 'scripts/test-family-photo-library.py'
       - 'scripts/prefetch-robolectric.sh'
       - 'src/**'
       - 'server/**'
@@ -53,6 +55,8 @@ jobs:
       - name: Build isolated installable review APK with synthetic origin
         run: |
           set -euo pipefail
+          python3 scripts/test-family-photo-library.py
+          python3 scripts/verify-family-photo-library.py
           python3 scripts/prepare-android-review.py
           gradle :app:assembleInternalReview -PmanoCareOrigin=https://care-review.invalid --no-daemon --no-build-cache --no-configuration-cache --stacktrace
           apk=$(find app/build/outputs/apk/internalReview -name '*.apk' -type f -print -quit)

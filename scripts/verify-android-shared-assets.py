@@ -8,10 +8,11 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'src/data/catalog-review'
 fixed = ('form-atlas.json', 'form-atlas.webp', 'photo-approvals.json',
-         'photo-candidates.json', 'family-photo-candidates.json')
+         'photo-candidates.json', 'family-photo-candidates.json', 'family-photo-library.json')
 registries = (('photo-approvals.json', 'approved', 'photos'),
               ('photo-candidates.json', 'candidates', 'candidate-photos'),
-              ('family-photo-candidates.json', 'candidates', 'family-candidate-photos'))
+              ('family-photo-candidates.json', 'candidates', 'family-candidate-photos'),
+              ('family-photo-library.json', 'entries', 'family-photos'))
 
 
 def verify(apk, source):

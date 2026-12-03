@@ -4,12 +4,14 @@ import { X } from 'lucide-react';
 import raw from '../data/catalog-review/photo-approvals.json?raw';
 import candidateRaw from '../data/catalog-review/photo-candidates.json?raw';
 import familyRaw from '../data/catalog-review/family-photo-candidates.json?raw';
+import familyLibraryRaw from '../data/catalog-review/family-photo-library.json?raw';
 import atlasRaw from '../data/catalog-review/form-atlas.json?raw';
 const atlasUrl = (() => { try { return import.meta.glob<string>('../data/catalog-review/form-atlas.webp', { eager: true, query: '?url', import: 'default' })['../data/catalog-review/form-atlas.webp']; } catch { return undefined; } })();
 const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 const candidateFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
+const familyApprovedFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/family-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 const familyFiles = (() => { try { return import.meta.glob<string>('../data/catalog-review/family-candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 type Entry = {category: string; id: string; sha256: string};
 const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
@@ -21,11 +23,14 @@ const candidates = new Set(candidateRegistry.schemaVersion === 1 && candidateReg
 const familyRegistry = (typeof familyRaw === 'string' ? JSON.parse(familyRaw) : familyRaw) as typeof candidateRegistry & {representatives?: Record<string,{id:string;name:string}>};
 const familyCandidates = new Set(familyRegistry.schemaVersion === 1 && familyRegistry.status === 'visual_review_only' ? familyRegistry.candidates.map(e => e.category + '/' + e.id) : []);
 
+const familyLibrary = (typeof familyLibraryRaw === 'string' ? JSON.parse(familyLibraryRaw) : familyLibraryRaw) as {schemaVersion:number; entries:Entry[]; representatives:Record<string,{id:string;name:string}>};
+const familyApproved = new Set(familyLibrary.schemaVersion === 1 ? familyLibrary.entries.map(e => e.category + '/' + e.id) : []);
+
 type MedicineIdentity = {active?: string | null; form?: string | null; strength?: string | null};
 export function ApprovedPackagePhoto({category, productId, name, family = false, identity}: {category: string; productId: string; name: string; family?: boolean; identity?: MedicineIdentity | null}) {
-  const representative = family && category==='medicine' && familyRegistry.schemaVersion===1 && familyRegistry.status==='visual_review_only' ? familyRegistry.representatives?.[productId] : undefined;
+  const representative = family && category==='medicine' ? (familyLibrary.schemaVersion===1 ? familyLibrary.representatives?.[productId] : undefined) ?? (familyRegistry.schemaVersion===1 && familyRegistry.status==='visual_review_only' && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? familyRegistry.representatives?.[productId] : undefined) : undefined;
   const key = category + '/' + (representative?.id ?? productId);
-  const approvedPath = !family && approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined;
+  const approvedPath = family ? (import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && familyApproved.has(key) ? familyApprovedFiles['../data/catalog-review/family-photos/' + key + '.webp'] : undefined) : (approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined);
   const candidatePath = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? (family ? (familyCandidates.has(key) ? familyFiles['../data/catalog-review/family-candidate-photos/' + key + '.webp'] : undefined) : (candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined)) : undefined;
   const path = approvedPath ?? candidatePath;
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;

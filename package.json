@@ -19,7 +19,7 @@
     "test": "tsx --test src/domain/*.test.ts src/state/*.test.ts src/api/*.test.ts src/navigation/*.test.ts src/online/*.test.ts server/*.test.ts server/aiGateway/*.test.ts",
     "test:web": "node --test tests/web.test.mjs",
     "test:browser": "node tests/browser.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run test:web",
+    "check": "python3 scripts/test-family-photo-library.py && python3 scripts/verify-family-photo-library.py && npm run typecheck && npm run lint && npm test && npm run test:web",
     "hosting:web:config": "tsx scripts/generate-web-hosting-config.ts",
     "verify:web-build": "tsx scripts/verify-web-build.ts",
     "predev": "node scripts/prepare-mascot.mjs",

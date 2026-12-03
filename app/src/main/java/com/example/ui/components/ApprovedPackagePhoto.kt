@@ -45,9 +45,12 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   val context = LocalContext.current
   val representative = remember(context, category, productId, family) {
     if (!family || category != "medicine" || !BuildConfig.CARE_REVIEW_BUILD) null else runCatching {
-      val registry = context.assets.open("family-photo-candidates.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
-      require(registry.getInt("schemaVersion") == 1 && registry.getString("status") == "visual_review_only")
-      registry.optJSONObject("representatives")?.optJSONObject(productId)?.let {
+      val registry = context.assets.open("family-photo-library.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      require(registry.getInt("schemaVersion") == 1)
+      val approved = registry.optJSONObject("representatives")?.optJSONObject(productId)
+      val candidates = context.assets.open("family-photo-candidates.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      val entry = approved ?: candidates.takeIf { it.getInt("schemaVersion") == 1 && it.getString("status") == "visual_review_only" }?.optJSONObject("representatives")?.optJSONObject(productId)
+      entry?.let {
         it.getString("id") to it.getString("name")
       }
     }.getOrNull()
@@ -71,7 +74,8 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
           BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 })?.asImageBitmap()?.let { bitmap -> bitmap to candidate }
         }
       }.getOrNull()
-      if (family) readPhoto("family-photo-candidates.json", "candidates", "family-candidate-photos", true)
+      if (family) readPhoto("family-photo-library.json", "entries", "family-photos", false)
+        ?: readPhoto("family-photo-candidates.json", "candidates", "family-candidate-photos", true)
       else readPhoto("photo-approvals.json", "approved", "photos", false)
         ?: readPhoto("photo-candidates.json", "candidates", "candidate-photos", true)
     }
@@ -135,7 +139,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   if (opened && photo != null) {
     val full = remember(context, category, productId, family, photo.second) {
       runCatching {
-        val folder = if (family) "family-candidate-photos" else if (photo.second) "candidate-photos" else "photos"
+        val folder = if (family && !photo.second) "family-photos" else if (family) "family-candidate-photos" else if (photo.second) "candidate-photos" else "photos"
         context.assets.open("$folder/$category/$imageProductId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
       }.getOrNull()
     }
