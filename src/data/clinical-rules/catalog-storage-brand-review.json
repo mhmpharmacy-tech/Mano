@@ -512,7 +512,8 @@
       "after": "پس از باز کردن، در یخچال نگهداری شود (گزارش داروخانه).",
       "discard": "تا دو ماه پس از باز شدن طبق گزارش منبع؛ برچسب بسته و تاریخ انقضا ملاک نهایی‌اند.",
       "sources": [
-        "https://digionlinepharmacy.com/product/pedilact/"
+        "https://digionlinepharmacy.com/product/pedilact/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
       ]
     },
     {
@@ -554,6 +555,26 @@
       "sources": [
         "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
         "https://ebneyamin.ir/Store/zist-takhmir-kidi-guard-%DB%B1%DB%B5-sachets/"
+      ]
+    },
+    {
+      "key": "base:takgene-biolact",
+      "before": "طبق منابع داروخانه‌ای، در محیط خشک و خنک و دور از نور؛ دمای دقیق قبل از بازشدن ذکر نشده.",
+      "after": "یک منبع داروخانه‌ای نگهداری پس از بازشدن در ۲ تا ۸ درجه را گزارش می‌کند؛ نیازمند تطبیق برچسب.",
+      "discard": "یک ماه پس از بازکردن طبق گزارش منبع دوم؛ برچسب همین بسته ملاک است.",
+      "sources": [
+        "https://daroozhi.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%DB%B1%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA/",
+        "https://digionlinepharmacy.com/product/bio-lact/"
+      ]
+    },
+    {
+      "key": "base:biogaia-drops",
+      "before": "سازنده برای نسخه بازار آمریکا نگهداری در محیط خشک و دمای اتاق را گزارش می‌کند؛ برچسب بازار ایران هنوز تأیید نشده.",
+      "after": "طبق راهنمای سازنده، دمای اتاق پایدار و دور از گرما یا سرمای شدید؛ تعمیم به بسته ایران بدون تطبیق مجاز نیست.",
+      "discard": "تا سه ماه پس از بازشدن طبق راهنمای سازنده برای Baby Drops؛ برچسب بسته ایرانی باید تطبیق داده شود.",
+      "sources": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
+        "https://www.biogaia.com/pages/faq"
       ]
     }
   ]
