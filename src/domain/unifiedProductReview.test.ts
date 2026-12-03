@@ -30,7 +30,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":434,"missing_pack":42,"missing_manufacturer":459,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":434,"missing_pack":42,"missing_manufacturer":458,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -60,8 +60,14 @@ test('AD package ambiguity and zinc strength variants remain explicit',()=>{
  const a=d.items.find(p=>p.key==='base:razak-zinc-sulfate-5'),b=d.items.find(p=>p.key==='base:razak-zinc-sulfate-10');assert.ok(a&&b);assert.notEqual(a.key,b.key);assert.ok(a.ingredients.some(s=>s.includes('5 mg/5 mL')));assert.ok(!b.ingredients.some(s=>s.includes('mg/')));assert.equal(a.clinicalApproved,false);assert.equal(b.clinicalApproved,false);
 });
 
-test('Osteo Wellchild conflicting zinc quantities remain unapproved',()=>{
- const p=search('','all','conflict','all').find(p=>p.key==='base:vitalogic-osteo-wellchild');assert.ok(p);assert.match(p.note??'',/6 mg\/10 mL/);assert.match(p.note??'',/5 mg\/10 mL/);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);
+test('Osteo Wellchild manufacturer-reported resolution remains unapproved and non-executable',()=>{
+ const p=search('','all','manufacturer_reference','all').find(p=>p.key==='base:vitalogic-osteo-wellchild');assert.ok(p);
+ assert.equal(p.reportedIdentity?.active,'کلسیم + منیزیم + زینک + ویتامین D3');
+ assert.equal(p.reportedIdentity?.strength,null);
+ assert.ok(p.sources.includes('https://vitalogicpharma.ir/wellchild/osteo-wellchild/'));
+ assert.match(p.note??'',/۵ در برابر ۶/);
+ assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);
+ assert.ok(!search('','all','conflict','all').some(p=>p.key==='base:vitalogic-osteo-wellchild'));
 });
 
 test('BioGaia package reference distinguishes the vitamin D variant and cosmetic conflicts remain explicit',()=>{
