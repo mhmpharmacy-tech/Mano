@@ -3635,6 +3635,112 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "ivy-menthol-oral-solution-review",
+      "active": "عصاره خشک برگ عشقه؛ طعم منتول",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "className": "خلط‌آور گیاهی؛ مرجع اولیه",
+      "scope": "مرجع EMA برای Hedera helix و سرفه خلط‌دار؛ گزارش فروشگاهی هویت اولیه است، نه تأیید عصاره، طعم‌دهنده یا برچسب محصول.",
+      "warnings": [
+        "مصرف فرآورده‌های برگ عشقه زیر دو سال در مرجع EMA منع شده است؛ ایمنی منتول و فرمول کامل این محصول جداگانه بررسی شود.",
+        "در صورت تنگی نفس، تشدید علائم یا تداوم بیش از یک هفته حین مصرف، ارزیابی بالینی لازم است."
+      ],
+      "interactions": [
+        "ترکیب کامل، نسبت استخراج و داروهای همزمان هنوز نیازمند بررسی هستند."
+      ],
+      "source": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "sourceSection": "EMA public summary; reported market identity only: https://ebneyamin.ir/Store/behestan-behdasht-prospan-liquid-100-ml/",
+      "administration": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود.",
+      "dose": null,
+      "productKeys": [
+        "family:behestan-prospan-menthol-100"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-dha-ade-drops-review",
+      "active": "DHA + ویتامین A + D3 + E",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "className": "مکمل DHA و ویتامین‌های محلول در چربی",
+      "scope": "بررسی ایمنی دریافت تغذیه‌ای؛ ادعای افزایش هوش یا درمان اختلال رشد و توجه تایید نشده است.",
+      "warnings": [
+        "DHA و ویتامین‌های A، D و E جداگانه و بر اساس واحد واقعی برچسب بررسی شوند؛ دریافت تجمعی ویتامین A و D از همه منابع اهمیت دارد.",
+        "اطلاعات سازنده جایگزین تطبیق برچسب فیزیکی و مقدار هر وعده نیست."
+      ],
+      "interactions": [
+        "ضدانعقادها، تیازیدها و سایر مکمل‌های حاوی ویتامین D و کلسیم نیازمند ارزیابی اختصاصی هستند."
+      ],
+      "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "sourceSection": "NIH ODS fatty acids; vitamin A: https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/; vitamin D: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; manufacturer: https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "administration": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود.",
+      "dose": null,
+      "productKeys": [
+        "family:bsk-klevikids-30"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-multivitamin-gummy-review",
+      "active": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+      "forms": [
+        "پاستیل"
+      ],
+      "className": "مولتی‌ویتامین جویدنی",
+      "scope": "بررسی نیاز تغذیه‌ای؛ ادعای افزایش اشتها و مصرف در همه سنین تأیید نشده است.",
+      "warnings": [
+        "در کودک فاقد توان جویدن ایمن از پاستیل استفاده نشود؛ عبارت تبلیغاتی مناسب همه سنین معیار ایمنی نیست.",
+        "مقادیر اعلامی سازنده به دلیل عنوان مبهم هر ساشه نیازمند تطبیق واحد هر پاستیل هستند؛ ویتامین A و D تجمعی بررسی شوند.",
+        "پاستیل مکمل خوراکی معمولی نیست و دور از دسترس کودک نگهداری شود."
+      ],
+      "interactions": [
+        "فهرست داروها و مکمل‌های همزمان بر اساس ترکیب کامل بررسی شود."
+      ],
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "NIH ODS multivitamins; AAP choking prevention: https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx; manufacturer: https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+      "administration": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود.",
+      "dose": null,
+      "productKeys": [
+        "family:bsk-dear-bear-multi-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-d3-gummy-review",
+      "active": "ویتامین D3",
+      "forms": [
+        "پاستیل"
+      ],
+      "className": "مکمل ویتامین D3 جویدنی",
+      "scope": "پیشگیری تغذیه‌ای از کمبود با درمان کمبود متفاوت است؛ مقدار مناسب کودک تعیین نشده است.",
+      "warnings": [
+        "مصرف تجمعی ویتامین D می‌تواند هیپرکلسمی ایجاد کند.",
+        "سازنده 600 IU را گزارش می‌کند، اما عنوان جدول هر ساشه است؛ مقدار هر پاستیل از برچسب تأیید شود.",
+        "در کودک فاقد توان جویدن ایمن پاستیل مناسب نیست؛ دور از دسترس نگهداری شود."
+      ],
+      "interactions": [
+        "تیازیدها، سایر مکمل‌های ویتامین D و کلسیم و بیماری کلیوی نیازمند بررسی هستند."
+      ],
+      "source": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "sourceSection": "NIH ODS vitamin D; AAP choking prevention: https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx; manufacturer: https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/",
+      "administration": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود.",
+      "dose": null,
+      "productKeys": [
+        "family:bsk-dear-bear-d3-60"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
