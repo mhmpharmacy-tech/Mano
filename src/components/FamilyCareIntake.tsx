@@ -1,3 +1,4 @@
+import labIndex from '../data/clinical-rules/pediatric-lab-review-index.json';
 import {useState} from 'react';
 import {familyCareRegistry as reg,familyCareCategories,comparePrintedLabRange,labRangeLabel,filterFamilyMarket,familyMarketRegistryValid,familyDrugGroups} from '../domain/familyCareIntake.ts';
 const surface='space-y-3 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]';
@@ -7,15 +8,26 @@ export function ComplementaryFoodGuide(){
 }
 export function LabRangeWorksheet({onEdit}:{onEdit?:()=>void}={}){
  const [name,setName]=useState(''),[value,setValue]=useState(''),[low,setLow]=useState(''),[high,setHigh]=useState(''),[unit,setUnit]=useState(''),[rangeUnit,setRangeUnit]=useState(''),[confirmed,setConfirmed]=useState(false),[critical,setCritical]=useState(false);
- const result=name.trim()&&!critical?comparePrintedLabRange(value,low,high,unit,confirmed,rangeUnit):null;
+ const [presetId,setPresetId]=useState('');
+ const indexValid=labIndex.schemaVersion===1&&labIndex.mode==='lab_parameter_index_review_only';
+ const presets=indexValid?labIndex.panels.flatMap(panel=>panel.parameters.map(parameter=>({...parameter,panelTitle:panel.titleFa,arithmeticAllowed:panel.arithmeticAllowed}))):[];
+ const preset=presets.find(p=>p.id===presetId);
+ const canCompare=indexValid&&(!presetId||preset?.arithmeticAllowed===true);
+ const selectPreset=(id:string)=>{setPresetId(id);setName(presets.find(p=>p.id===id)?.labelFa??'');setValue('');setLow('');setHigh('');setUnit('');setRangeUnit('');setConfirmed(false);onEdit?.();};
+ const result=canCompare&&name.trim()&&!critical?comparePrintedLabRange(value,low,high,unit,confirmed,rangeUnit):null;
  const inputs=[['نام آزمایش',name,setName],['نتیجه عددی',value,setValue],['حد پایین چاپ‌شده',low,setLow],['حد بالای چاپ‌شده',high,setHigh],['واحد کنار نتیجه',unit,setUnit],['واحد محدوده مرجع',rangeUnit,setRangeUnit]] as const;
- return <details className={surface} data-testid="child-lab-worksheet" onChange={onEdit}><summary className="cursor-pointer font-bold">بررسی آزمایش کودک من — کاربرگ آموزشی</summary><p className="text-sm leading-7">نتیجه، واحد و محدودهٔ مخصوص سن کودک را از همان برگه وارد کنید. کاربرگ فقط جای عدد در محدوده را نشان می‌دهد. اطلاعات در همین صفحه می‌ماند؛ نام کودک را وارد نکنید.</p>
- <div className="grid gap-3 sm:grid-cols-2">{inputs.map(([label,val,set])=><label key={label} className="space-y-1 text-xs">{label}<input className={field} maxLength={label==='نام آزمایش'?80:40} value={val} onChange={e=>{set(e.target.value);setConfirmed(false);}}/></label>)}</div>
+ return <details className={surface} data-testid="child-lab-worksheet"><summary className="cursor-pointer font-bold">بررسی آزمایش کودک من — کاربرگ آموزشی</summary><p className="text-sm leading-7">نتیجه، واحد و محدودهٔ مخصوص سن کودک را از همان برگه وارد کنید. کاربرگ فقط جای عدد در محدوده را نشان می‌دهد. اطلاعات در همین صفحه می‌ماند؛ نام کودک را وارد نکنید.</p>
+ {!indexValid&&<p role="alert">فهرست آزمایش معتبر نیست؛ مقایسه متوقف شد.</p>}
+ <label className="block text-xs font-bold">انتخاب آزمایش از فهرست
+ <select className={field} value={presetId} onChange={e=>selectPreset(e.target.value)}><option value="">ورود نام آزمایش دیگر</option>{labIndex.panels.map(p=><optgroup key={p.id} label={p.titleFa}>{p.parameters.map(t=><option key={t.id} value={t.id}>{t.labelFa}</option>)}</optgroup>)}</select></label>
+ {preset&&<p className="text-xs">نمونه واحدهای گزارش: <bdi>{preset.reportedUnitExamples.join(' / ')}</bdi> — واحد واقعی را از برگه وارد کنید؛ هیچ واحدی خودکار انتخاب نمی‌شود.</p>}
+ {preset&&!preset.arithmeticAllowed&&<p role="status" className="font-bold text-sm">این گروه به ارزیابی اختصاصی پزشک نیاز دارد؛ در این کاربرگ نتیجه عددی طبقه‌بندی نمی‌شود.</p>}
+ <div className="grid gap-3 sm:grid-cols-2">{inputs.map(([label,val,set])=><label key={label} className="space-y-1 text-xs">{label}<input className={field} maxLength={label==='نام آزمایش'?80:40} value={val} readOnly={label==='نام آزمایش'&&!!presetId} onChange={e=>{set(e.target.value);setConfirmed(false);onEdit?.();}}/></label>)}</div>
  {!critical && unit.trim() && rangeUnit.trim() && unit.trim()!==rangeUnit.trim() && <p role="status" className="text-sm">واحدها یکسان نیستند. واحدها را از روی برگه بررسی کنید؛ تبدیل خودکار انجام نمی‌شود.</p>}
- <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>محدوده و واحد نتیجه دقیقاً از گزارش همان آزمایش و مناسب کودک رونویسی شده‌اند.</label>
- <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={critical} onChange={e=>{setCritical(e.target.checked);setConfirmed(false);}}/>آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.</label>
+ <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={confirmed} disabled={!canCompare||critical} onChange={e=>{setConfirmed(e.target.checked);onEdit?.();}}/>هر دو حد مرجع و واحدها از همان گزارش و متناسب با سن کودک هنگام نمونه‌گیری رونویسی شده‌اند.</label>
+ <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={critical} onChange={e=>{setCritical(e.target.checked);setConfirmed(false);onEdit?.();}}/>آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.</label>
  {critical?<p role="alert" className="font-bold text-[#9E3526] dark:text-[#F49586]">طبق دستور فوری آزمایشگاه عمل کنید و برای تفسیر منتظر مانو نمانید.</p>:result?<p role="status" className="text-sm font-bold">{labRangeLabel[result]} — این وضعیت معادل سالم یا بیمار بودن کودک نیست.</p>:<p className="text-xs">نتیجه عددی تا تکمیل اطلاعات معتبر و تأیید شما نمایش داده نمی‌شود.</p>}
- <button type="button" className="min-h-[44px] rounded-xl border px-3 text-sm" onClick={()=>{setName('');setValue('');setLow('');setHigh('');setUnit('');setRangeUnit('');onEdit?.();setConfirmed(false);setCritical(false);}}>پاک کردن کاربرگ</button>
+ <button type="button" className="min-h-[44px] rounded-xl border px-3 text-sm" onClick={()=>{setPresetId('');setName('');setValue('');setLow('');setHigh('');setUnit('');setRangeUnit('');onEdit?.();setConfirmed(false);setCritical(false);}}>پاک کردن کاربرگ</button>
  <a href={reg.sources.lab} target="_blank" rel="noreferrer" className="block text-xs underline">راهنمای خواندن آزمایش — MedlinePlus</a></details>;
 }
 export function FamilyCareProductIntake(){
