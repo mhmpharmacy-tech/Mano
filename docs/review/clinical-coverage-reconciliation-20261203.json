@@ -981,6 +981,33 @@
           "sources": [
             "https://ebneyamin.ir/Store/razak-zinc-sulfate-5mg-120-ml/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+              "access": "direct readable retail composition table and text",
+              "basisMl": 5,
+              "reportedElementalZincMg": 5,
+              "reportedSalt": "zinc sulfate",
+              "reportedPackMl": 120
+            },
+            {
+              "url": "https://multikade.ir/product/%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+              "access": "indexed retail text",
+              "basisMl": 5,
+              "reportedZincMg": 5,
+              "reportedSalt": "zinc sulfate"
+            }
+          ],
+          "note": "New retailer text explicitly identifies elemental basis. Manufacturer site razakpharma.com blocked by robots; local label, hydrate and lot not confirmed. No age, dosing or excipient claim adopted."
         }
       }
     },
@@ -1034,6 +1061,40 @@
           "sources": [
             "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://daroomaroo.com/product/zinc-sulphate-10mg-5ml-syrup/",
+              "access": "indexed product listing; direct open failed",
+              "basisMl": 5,
+              "reportedNominalStrengthMg": 10,
+              "reportedElementalZincMg": null,
+              "reportedSalt": "zinc sulfate"
+            },
+            {
+              "url": "https://dr-koja.ir/drug/%D8%B2%DB%8C%D9%86%DA%A9-3456",
+              "access": "indexed drug directory text",
+              "reportedNominalStrengthMg": 10,
+              "basisMl": 5,
+              "reportedPackMl": 120,
+              "reportedElementalZincMg": null
+            },
+            {
+              "url": "https://myrivan.com/product/968136/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-10-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D8%B1%D8%A7%D8%B2%DA%A9-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B1%D9%88%DB%8C-%D9%85%D9%88%D8%B1%D8%AF-%D9%86%DB%8C%D8%A7%D8%B2-%D8%A8%D8%AF%D9%86-120ml",
+              "access": "indexed retailer text",
+              "reportedNominalStrengthMg": 10,
+              "reportedPackMl": 120
+            }
+          ],
+          "note": "Additional listings corroborate nominal presentation distinct from 5 mg. Indexed sources do not establish elemental basis or hydrate. Manufacturer source blocked; no executable dose, no automatic substitution or 2x conversion."
         }
       }
     },
