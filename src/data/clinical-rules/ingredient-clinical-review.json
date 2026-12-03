@@ -3777,6 +3777,59 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "supplement-reuteri-unidentified-strain-sachet",
+      "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "className": "پروبیوتیک؛ سویه نامشخص",
+      "scope": "سازنده گونه L. reuteri و ۱۰۰ میلیون CFU در هر ساشه را در متن نمایه‌شده گزارش می‌کند؛ متن مستقیم صفحه در دسترس نبود. این اطلاعات اثبات شناسه سویه، مقدار زنده در پایان عمر قفسه‌ای یا اثربخشی محصول نیست.",
+      "warnings": [
+        "توصیه ESPGHAN برای کولیک شیرخوار شیرمادرخوار به سویه مشخص DSM 17938 مربوط است؛ برای این محصول شناسه سویه تأیید نشده و تعمیم شواهد مجاز نیست.",
+        "پروبیوتیک جایگزین ORS یا بررسی کم‌آبی نیست؛ در نوزاد نارس، نقص ایمنی یا بیماری بحرانی بدون تصمیم تخصصی پیشنهاد نشود."
+      ],
+      "interactions": [
+        "زمان مصرف همراه آنتی‌بیوتیک و سایر داروها طبق سویه و برچسب بررسی شود."
+      ],
+      "administration": "برچسب فیزیکی، شرایط نگهداری، شناسه سویه و مبنای CFU بررسی شود؛ دوز ارائه نشود.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+      "sourceSection": "ESPGHAN 2023 strain-specific position paper; 2026 review: https://pubmed.ncbi.nlm.nih.gov/41334956/; manufacturer indexed product excerpt, direct page inaccessible: https://www.parsilact.com/product/life5/; manufacturer indexed colic discussion: https://www.parsilact.com/2026/10/03/infant-colic-reuteri/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+      "productKeys": [
+        "base:parsilact-kidiflora"
+      ],
+      "dose": null,
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "pelargonium-honey-syrup-review",
+      "active": "عصاره ریشه پلارگونیوم + عسل",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "فرآورده گیاهی سرفه؛ همراه عسل",
+      "scope": "هویت اولیه بر اساس دو مرجع بازار؛ مونوگراف EMA برای فرآورده‌های مشخص ریشه پلارگونیوم است، نه تأیید شربت ترکیبی ایرانی.",
+      "warnings": [
+        "به شیرخوار زیر ۱۲ ماه فرآورده حاوی عسل داده نشود؛ خطر بوتولیسم شیرخوار.",
+        "سن مجاز و مدت مصرف به نوع عصاره و برچسب وابسته است؛ گزارش فروشگاهی سن مجاز یا دوز معتبر محسوب نمی‌شود.",
+        "تنگی نفس، علائم شدید یا تشدید بیماری نیازمند ارزیابی پزشکی است؛ جایگزین درمان عفونت تشخیص‌داده‌شده نیست."
+      ],
+      "interactions": [
+        "تداخلات دارویی اختصاصی عصاره و فرمولاسیون باید با مرجع معتبر و برچسب بررسی شود؛ نبود تداخل اثبات نشده است."
+      ],
+      "administration": "گونه گیاه، نوع و نسبت استخراج، مقدار عصاره و وجود عسل از بسته واقعی بررسی شود؛ دوز یا جایگزینی با قطره ارائه نشود.",
+      "source": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
+      "sourceSection": "EMA revision 2 landing page; CDC honey safety: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html; retail identity: https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/; additional retail report: https://digionlinepharmacy.com/product/pelargin-syrup-kids/",
+      "productKeys": [
+        "family:pelargin-kids"
+      ],
+      "dose": null,
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }

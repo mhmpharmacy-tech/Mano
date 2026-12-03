@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 123,
-    "linked": 308,
-    "pending": 76
+    "profiles": 125,
+    "linked": 310,
+    "pending": 74
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -910,23 +910,6 @@
       "dose": null
     },
     {
-      "productKey": "base:parsilact-kidiflora",
-      "group": "supplement",
-      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
-      "reportedIdentity": null,
-      "reportedIngredients": [],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://www.parsilact.com/product/life5/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
-    },
-    {
       "productKey": "base:yomogi-capsule",
       "group": "supplement",
       "name": "کپسول پروبیوتیک یوموگی آیریانیک",
@@ -1291,30 +1274,6 @@
       "dose": null
     },
     {
-      "productKey": "family:pelargin-kids",
-      "group": "cough",
-      "name": "شربت پلارژین کیدز ۱۲۰ میلی‌لیتر",
-      "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
-        "strength": null,
-        "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [],
-      "sourceStatus": "market_reference",
-      "sourceUrls": [
-        "https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
-    },
-    {
       "productKey": "family:pediabest-cough",
       "group": "cough",
       "name": "شربت کاف پدیابست",
@@ -1456,7 +1415,14 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Retail reports",
+        "url": "https://medicib.com/product/2207/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%D8%B1%D9%85%D8%A7%D8%AE%D9%88%D8%B1%D8%AF%DA%AF%DB%8C-%D9%88-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%BE%D9%84%D8%A7%D8%B1%DA%98%DB%8C%D9%86",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Retail sources report infant use, but full extract and age-specific regulatory label are unverified. Do not copy syrup data or retailer dose. EMA revision 2: https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix."
+      }
     },
     {
       "productKey": "family:asmavit-vitabiotics",
@@ -1702,11 +1668,12 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:kimiakala-lipiferr-forte",
-      "family:liposofer-multi"
+      "base:parsilact-kidiflora",
+      "family:pelargin-kids",
+      "family:pelargin-drops"
     ],
     "newLinked": 2,
-    "reason": "Source-supported ingredient and form; existing keys preserved."
+    "reason": "Species-only and retail-reported composition review; infant drops held."
   },
   "completedIdentityLinks": [
     {
@@ -1851,6 +1818,60 @@
       "linkedProfileId": "supplement-iron-multivitamin-drops-review",
       "completionDate": "2026-12-03",
       "note": "Manufacturer-reported composition only. Numeric strength, physical label and clinical release remain unverified."
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "group": "supplement",
+      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://www.parsilact.com/product/life5/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_REVIEW_ONLY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "linkedProfileId": "supplement-reuteri-unidentified-strain-sachet",
+      "completionDate": "2026-12-03",
+      "note": "Indexed manufacturer reports species and CFU; direct page unavailable, strain unspecified. Strength and pack intentionally null."
+    },
+    {
+      "productKey": "family:pelargin-kids",
+      "group": "cough",
+      "name": "شربت پلارژین کیدز ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_REVIEW_ONLY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "linkedProfileId": "pelargonium-honey-syrup-review",
+      "completionDate": "2026-12-03",
+      "note": "Two retail references report root extract and honey; full label and extract identity not verified. No executable dose."
     }
   ]
 }

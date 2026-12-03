@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-03.41",
+  "revision": "2026-12-03.42",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -218,8 +218,8 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
+        "active": "عصاره ریشه پلارگونیوم + عسل",
+        "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,

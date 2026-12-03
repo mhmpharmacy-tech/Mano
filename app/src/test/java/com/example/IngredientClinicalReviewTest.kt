@@ -20,7 +20,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(308,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(310,items.count{ingredientReviewFor(registry,it)!=null})
   val profiles=registry.getJSONArray("profiles")
   for(i in 0 until profiles.length()){
    val profile=profiles.getJSONObject(i)
@@ -278,5 +278,15 @@ class IngredientClinicalReviewTest {
    assertFalse(p.getBoolean("clinicalApproved"))
   }
   assertNull(ingredientReviewFor(registry,JSONObject(multi.toString()).put("reportedIdentity",forte.getJSONObject("reportedIdentity"))))
+ }
+
+ @Test fun speciesOnlyProbioticAndHoneySyrupRemainReviewOnly(){
+  val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
+  assertEquals(520,rows.size)
+  val registry=load("ingredient-clinical-review.json")
+  fun p(key:String)=rows.single{it.getString("key")==key}
+  assertEquals("supplement-reuteri-unidentified-strain-sachet",ingredientReviewFor(registry,p("base:parsilact-kidiflora"))?.getString("id"))
+  assertEquals("pelargonium-honey-syrup-review",ingredientReviewFor(registry,p("family:pelargin-kids"))?.getString("id"))
+  assertNull(ingredientReviewFor(registry,p("family:pelargin-drops")))
  }
 }

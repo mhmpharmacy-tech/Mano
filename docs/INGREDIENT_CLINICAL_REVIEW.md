@@ -2,9 +2,9 @@
 
 ## Current inventory and scope
 
-The shared web/Android review-only registry contains 123 unique ingredient profiles linked to 308 of 520 product records (118 original profiles plus five new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
+The shared web/Android review-only registry contains 125 unique ingredient profiles linked to 310 of 520 product records (118 original profiles plus seven new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
 
-Matching is by explicit product key, reported active ingredient and dosage form. 212 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
+Matching is by explicit product key, reported active ingredient and dosage form. 210 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
 
 ## Source display and release safety
 
@@ -23,9 +23,9 @@ The review-only clinical registry, product catalog and publication ledger are se
 
 ## Coverage extension — 2026-12-03
 
-All 240 medicine records are linked. Supplement coverage is 65/127 and cough coverage is 3/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
+All 240 medicine records are linked. Supplement coverage is 66/127 and cough coverage is 4/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
 
-The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 76 remaining supplement and cough records: 71 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
+The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 74 remaining supplement and cough records: 69 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
 
 ## Legacy identity pilot
 
@@ -34,3 +34,7 @@ The optional `reportedIdentityEvidence` object on the original base ledger requi
 ## Iron identity extension
 
 The Forte Lipiferr source row now links to the existing nanoliposomal iron/B12/folate review profile; ordinary and Forte product keys stay separate. BSK Liposofer Multi drops have a distinct iron/multivitamin review profile. Manufacturer compositions are reported, not verified local labels. Strength stays null in both identities; the multi drop and syrup must not be interchanged. Ferrokids remains in reconciliation due to version uncertainty. No dose or clinical approval.
+
+## Probiotic and cough identity extension
+
+Kidi Flora is linked to a species-only L. reuteri profile, explicitly not DSM 17938. The manufacturer indexed text reports 100 million CFU per sachet, but direct page and physical label verification are incomplete. Pelargin Kids syrup has a separate retail-reported Pelargonium/honey review profile. Do not use honey below 12 months. Pelargin drops remain unlinked pending extraction and age-specific label evidence. All additions remain review only; requested professional dual-source confirmation and exact-head CI outstanding.

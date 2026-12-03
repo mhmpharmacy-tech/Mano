@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.5",
-    "family": "2026-12-03.41"
+    "base": "2026-12-03.6",
+    "family": "2026-12-03.42"
   },
   "groups": {
     "medicine": "دارو",
@@ -1422,7 +1422,14 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "base:yomogi-capsule",
@@ -3234,8 +3241,8 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
+        "active": "عصاره ریشه پلارگونیوم + عسل",
+        "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,

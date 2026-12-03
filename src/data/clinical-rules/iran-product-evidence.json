@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.5",
+  "revision": "2026-12-03.6",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -1145,7 +1145,20 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://www.parsilact.com/product/life5/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+          "form": "ساشه خوراکی",
+          "strength": null,
+          "pack": null,
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "yomogi-capsule",
