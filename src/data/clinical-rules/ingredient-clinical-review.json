@@ -2157,7 +2157,11 @@
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
         "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
-        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند."
       ],
       "interactions": [
         "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
@@ -2165,7 +2169,7 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
       "dose": null,
       "productKeys": [
         "family:vivakids-ferosis-drops-30"
@@ -2185,7 +2189,11 @@
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
         "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
-        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند."
       ],
       "interactions": [
         "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
@@ -2193,7 +2201,7 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
       "dose": null,
       "productKeys": [
         "family:kimazi-lipiferr-drops-30"
@@ -2213,7 +2221,11 @@
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
         "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
-        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند."
       ],
       "interactions": [
         "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
@@ -2221,7 +2233,7 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
       "dose": null,
       "productKeys": [
         "family:hihealth-felip-fort-30",
@@ -2244,7 +2256,11 @@
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
         "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
-        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند."
       ],
       "interactions": [
         "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
@@ -2252,7 +2268,7 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
       "dose": null,
       "productKeys": [
         "family:vitane-vitaglobin-drops-30"
@@ -2272,7 +2288,11 @@
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
         "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
-        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند."
       ],
       "interactions": [
         "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
@@ -2280,7 +2300,7 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
       "dose": null,
       "productKeys": [
         "family:eadeh-sunactin-forte-30"
@@ -2300,7 +2320,11 @@
       "warnings": [
         "مسمومیت اتفاقی آهن در کودک خطرناک است؛ دور از دسترس نگهداری شود.",
         "تهوع، یبوست یا اسهال ممکن است رخ دهد؛ دریافت تجمعی آهن بررسی شود.",
-        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند."
+        "مبنای مقایسه و دوز، آهن عنصری است نه وزن نمک یا حامل لیپوزومال؛ مقدار هر میلی‌لیتر یا هر قطره و اندازه وعده باید از برچسب همان فرآورده تأیید شود. دریافت تغذیه‌ای، پیشگیری و درمان کمبود آهن با یکدیگر یکسان نیستند.",
+        "طبق گزارش AAP ژوئن ۲۰۲۶، CBC و فریتین سرم از ابزارهای ارزیابی کمبود آهن‌اند؛ آستانه پیشنهادی فریتین در کودکان کم‌سن و سن مدرسه ۲۰ ng/mL یا کمتر و در نوجوانان و افراد دارای قاعدگی ۳۰ ng/mL یا کمتر است. التهاب می‌تواند فریتین را کاذباً طبیعی یا بالا نشان دهد. این آستانه‌ها به‌تنهایی تشخیص خودکار یا دستور درمان نیستند.",
+        "راهنمای ASH ۲۰۲۶ برای سن ۹ ماه تا ۴ سال بدون التهاب شناخته‌شده یا مشکوک، آستانه فریتین ۲۰ ng/mL یا کمتر را با توصیه مشروط و قطعیت پایین پیشنهاد می‌کند. حدود مرجع و زمینه بالینی باید جداگانه ارزیابی شوند.",
+        "توصیه AAP برای درمان اولیه کودکان کم‌سن بر فروس سولفات استوار است؛ مقدار آهن عنصری یا شواهد آن به‌تنهایی برابری درمانی حامل لیپوزومال یا میکروکپسوله را اثبات نمی‌کند. فرآورده و پاسخ درمانی جداگانه بررسی شوند.",
+        "در شک به بلع اتفاقی بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس گرفته شود؛ بهبود گذرای علائم، خطر مسمومیت شدید را رد نمی‌کند."
       ],
       "interactions": [
         "تداخل با لووتیروکسین و برخی آنتی‌بیوتیک‌ها وابسته به فرآورده و زمان مصرف بررسی شود.",
@@ -2308,7 +2332,7 @@
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11",
+      "sourceSection": "Health professional fact sheet: sources, intake, health risks, interactions; pediatric clinical guideline in batch 11; AAP June 2026 clinical report: https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/; ASH 2026 guideline: https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for; RCH iron deficiency: https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/; RCH poisoning: https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/; UpToDate What's new in pediatrics indexed excerpt: https://www.uptodate.com/contents/2841",
       "dose": null,
       "productKeys": [
         "family:vitabiotics-wellkid-liposomal-iron-200"
@@ -2330,14 +2354,17 @@
         "غلظت قطره‌ها قابل جایگزینی خودکار نیست.",
         "مستند سازنده برای family:bsk-kid3-15: 400 IU/mL. Manufacturer page only; physical label pending. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
         "مستند سازنده برای family:bsk-kid3-fort-15: 400 IU/drop; 1200 IU/mL. Reported units require reconciliation against actual dropper and label; do not calculate doses. https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
-        "ویتامین D باید از همه مکمل‌ها و شیرخشک محاسبه شود؛ IU در هر قطره و IU در هر میلی‌لیتر قابل جایگزینی نیستند. حدود بالای دریافت تغذیه‌ای، دوز درمان کمبود نیستند. مغایرت واحدهای گزارش‌شده Kid3 Forte تا تطبیق برچسب و قطره‌چکان حل‌نشده باقی می‌ماند."
+        "ویتامین D باید از همه مکمل‌ها و شیرخشک محاسبه شود؛ IU در هر قطره و IU در هر میلی‌لیتر قابل جایگزینی نیستند. حدود بالای دریافت تغذیه‌ای، دوز درمان کمبود نیستند. مغایرت واحدهای گزارش‌شده Kid3 Forte تا تطبیق برچسب و قطره‌چکان حل‌نشده باقی می‌ماند.",
+        "CDC برای شیرخوار شیرمادرخوار یا تغذیه مختلط دریافت روزانه ۴۰۰ IU مکمل از روزهای نخست تولد را توصیه می‌کند؛ در شیرخشک‌خوار، مقدار ویتامین D دریافتی از شیرخشک و غلظت واقعی برچسب در تصمیم‌گیری لحاظ شوند. آستانه حجمی شیرخشک آمریکا بدون تطبیق ترکیب به ایران منتقل نشود. این توصیه پیشگیری است، نه درمان کمبود.",
+        "نشانه‌های احتمالی مسمومیت ویتامین D ناشی از هیپرکلسمی، مانند استفراغ، ضعف یا تشنگی و ادرار بیش از حد، نیازمند ارزیابی پزشکی است؛ دریافت تجمعی ویتامین D و کلسیم بررسی شود.",
+        "مطلب Medscape موجود زمان شروع مکمل در شیرخوار شیرمادرخوار را دو ماهگی گزارش می‌کند که با توصیه فعلی CDC از روزهای نخست تولد متفاوت است؛ تا رفع اختلاف و تطبیق برنامه ملی ایران، این گزاره مجوز انتشار دو مرجعی یا اجرای خودکار ندارد."
       ],
       "interactions": [
         "مصرف همزمان تیازیدها و مکمل‌های کلسیم نیازمند بررسی است."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: intake recommendations, toxicity, upper limits; CDC infant guidance in batch 11",
+      "sourceSection": "Health professional fact sheet: intake recommendations, toxicity, upper limits; CDC infant guidance in batch 11; CDC breastfed infant guidance: https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html; NIH ODS toxicity: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; Medscape indexed conflicting timing statement: https://emedicine.medscape.com/article/128762-overview",
       "dose": null,
       "productKeys": [
         "family:pediabest-d3-30",
