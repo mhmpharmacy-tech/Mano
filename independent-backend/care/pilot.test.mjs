@@ -99,9 +99,26 @@ try{
     try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
   }
   console.log('PASS: installation audit required grants, restricted roles and RLS; missing schema grant detected');
+  // Read-only restore quarantine checks: the running synthetic service is not isolated.
+  const quarantineSql=readFileSync(new URL('restore-quarantine-audit.sql',import.meta.url),'utf8');
+  const initialQuarantine=(await admin.query(quarantineSql)).rows;
+  assert.equal(initialQuarantine.length,10);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='01_correct_database').passed,true);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='02_owner_or_superuser').passed,true);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='03_runtime_login_disabled').passed,false);
+  assert.equal(initialQuarantine.find(row=>row.check_name==='04_no_runtime_connections').passed,false);
+  for(const name of ['05_no_restored_sessions','06_no_restored_credentials','07_no_restored_invitations','08_no_restored_challenges']){
+    assert.equal(initialQuarantine.find(row=>row.check_name===name).passed,true,name);
+  }
+
   const pharmacy=await operate(admin,'pharmacy',{name:'داروخانه نمونه'});
   const family=await operate(admin,'family',{label:'خانواده نمونه'});
   const staff=await operate(admin,'pharmacist',{label:'داروساز نمونه',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
+  const seededQuarantine=(await admin.query(quarantineSql)).rows;
+  for(const name of ['07_no_restored_invitations','09_no_active_restored_accounts','10_no_active_restored_pharmacies']){
+    assert.equal(seededQuarantine.find(row=>row.check_name===name).passed,false,name);
+  }
+  console.log('PASS: restore quarantine audit rejects connected runtime and seeded historical authorizations');
   await sendFamilyInvite('09100000000',family.invitation,{MANO_CARE_SMS_ENABLED:'true',KAVENEGAR_API_KEY:'a'.repeat(64),MANO_CARE_SMS_TEMPLATE:'test'},async(_url,opts)=>{
     assert.equal(opts.body.get('token'),family.invitation);return Response.json({return:{status:200},entries:[{messageid:1}]});});
   const site=new URL('https://localhost:18348');
