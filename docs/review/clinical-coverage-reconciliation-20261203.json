@@ -1296,7 +1296,17 @@
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "marketSafetySignal": {
+          "scope": "Reported Prokid Pouya lot 14035 only; exact dosage form not independently resolved in notice",
+          "reportedDate": "2025-05-27",
+          "status": "historical_report_pending_current_regulator_confirmation",
+          "sources": [
+            "https://www.tasnimnews.com/fa/news/1404/03/06/3322431/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%D9%81%D9%85%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D9%88-%D8%B1%DA%AF%D9%81%D9%84%D9%88%D8%B1-%D8%BA%DB%8C%D8%B1%D9%85%D8%AC%D8%A7%D8%B2-%D8%A7%D8%B3%D8%AA-%D8%A7%D8%B3%D8%A7%D9%85%DB%8C-%D8%AF%DB%8C%DA%AF%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%D9%87%D8%A7",
+            "https://t.me/s/semums/55329?q=%23%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA_%D9%85%D9%85%D9%86%D9%88%D8%B9%D9%87"
+          ],
+          "note": "Verify lot and current regulatory status through official Iranian channels before dispensing; no inference that all lots are recalled or currently unauthorized."
+        }
       }
     },
     {
@@ -1314,7 +1324,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/",
+        "additionalUrls": [],
+        "reportedComposition": "L. acidophilus, L. rhamnosus, B. bifidum, B. lactis reported; 10 sachets. Species names are not strain identifiers.",
+        "note": "Verify exact strains and viable CFU per sachet. Do not copy capsule or drop formulation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
+        ],
+        "clinicalNote": "Strain-specific evidence only; no routine use in high-risk preterm infants without specialist review.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:gmp-protect-pouya",
@@ -1333,7 +1359,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail reports",
+        "url": "https://hivaj.com/brands/%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/",
+        "additionalUrls": [
+          "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/"
+        ],
+        "reportedComposition": "L. rhamnosus reported; other listing describes nonspecific Lactobacillus species. 15 mL drops.",
+        "note": "No LGG assumption, CFU denominator or clinical indication confirmed.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
+        ],
+        "clinicalNote": "Strain-specific evidence only; no routine use in high-risk preterm infants without specialist review.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:yomogi-capsule",
@@ -1395,7 +1439,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb brand supplier",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+        "additionalUrls": [],
+        "reportedComposition": "Fish oil, EPA and DHA; catalog additionally reports A/D/E. Exact full local quantitative table not confirmed.",
+        "note": "Distinguish total oil from EPA+DHA and check vitamins, fish allergens and cumulative exposure.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+        ],
+        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:eurhovital-omega3-zinc-kids",
@@ -1421,7 +1481,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb brand supplier",
+        "url": "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/",
+        "additionalUrls": [],
+        "reportedComposition": "EPA, DHA, zinc, D, C, E, B6 reported by brand supplier.",
+        "note": "Verify elemental zinc, EPA and DHA separately, all serving units and local manufacturer. No cognitive or immune treatment claim.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+        ],
+        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:sanostol-omega3",
@@ -1448,7 +1524,26 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail reports",
+        "url": "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "additionalUrls": [
+          "https://digionlinepharmacy.com/product/sanostol-omega-3/",
+          "https://darunex.com/product/sunstol-omega3-syrup/"
+        ],
+        "reportedComposition": "155 mL; one table gives DHA 500 mg + EPA 100 mg = 600 mg; another gives total 6000 mg and repeats DHA instead of EPA. Serving basis not verified.",
+        "note": "Quantitative source conflict: do not select or normalize either value. Confirm actual local label and fish vs algal source; A/D/K/E/C/B6 need review.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+        ],
+        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:pediabest-omega3",
@@ -1469,7 +1564,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian retail reports",
+        "url": "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/",
+        "additionalUrls": [
+          "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/"
+        ],
+        "reportedComposition": "150 mL lemon syrup; fish oil DHA and fat-soluble vitamins reported; EPA/DHA quantity not established.",
+        "note": "Age claims differ (3+ vs 4+ years); do not infer regimen or omit vitamins from duplicate-exposure checks.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+        ],
+        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:eternivit-omega3",
@@ -1489,7 +1602,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "additionalUrls": [],
+        "reportedComposition": "EPA and DHA reported, 150 mL. Current quantitative label not retrieved.",
+        "note": "Verify individual fatty acid quantities, source, additives and manufacturer.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
+        ],
+        "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:vitabiotics-osteocare",
@@ -1553,7 +1682,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Hakiman Teb brand supplier",
+        "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
+        "additionalUrls": [],
+        "reportedComposition": "Calcium, magnesium, zinc, vitamin D; retail reports carbonate, hydroxide and gluconate salts.",
+        "note": "Local manufacturer and elemental basis/serving need confirmation; do not infer increased final height.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:kharazmi-calcicare",
@@ -1578,7 +1723,25 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references",
+        "url": "https://shafacenter.com/product/syrup-klsy-care/",
+        "additionalUrls": [
+          "https://sabads.com/product/kharazmi-calcicare/"
+        ],
+        "reportedComposition": "200 mL calcium, magnesium, zinc, D3 reported.",
+        "note": "Verify mineral salts, elemental amounts, and suspension identity; no automatic age regimen.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:vitalogic-osteo-wellchild",
@@ -1601,7 +1764,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Vitalogic official brand page",
+        "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+        "additionalUrls": [],
+        "reportedComposition": "Brand table headed 2 x 5 mL: calcium 500 mg, magnesium 150 mg, zinc 6 mg, D3 10 micrograms (400 IU). 200 mL reported by local retailers.",
+        "note": "Composition evidence is stronger than retailer-only records. Confirm elemental basis, local package, manufacturer provenance and physical label before linkage; not a dose recommendation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:osteo-quinone-syrup",
@@ -1622,7 +1801,23 @@
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy reference",
+        "url": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/",
+        "additionalUrls": [],
+        "reportedComposition": "Calcium, D3 and K2-7 reported.",
+        "note": "Verify MK-7, elemental calcium, quantitative label and interaction with vitamin K antagonists. No proven final-height benefit.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
+        "directDualSourceVerification": "not established"
+      }
     },
     {
       "productKey": "base:pediabest-sleep",
@@ -2258,16 +2453,21 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:zisttakhmir-kidilact",
-      "base:zisttakhmir-kidilact-zinc",
-      "base:zisttakhmir-kidiguard",
-      "base:takgene-biolact",
-      "base:takgene-biokid",
-      "base:gmp-prokid-drops",
-      "base:yomogi-capsule"
+      "base:gmp-prokid-sachet",
+      "base:gmp-protect-pouya",
+      "base:eurhovital-omega3-plus",
+      "base:eurhovital-omega3-zinc-kids",
+      "base:sanostol-omega3",
+      "base:pediabest-omega3",
+      "base:eternivit-omega3",
+      "base:eurhovital-osteo-juice",
+      "base:kharazmi-calcicare",
+      "base:vitalogic-osteo-wellchild",
+      "base:osteo-quinone-syrup",
+      "base:gmp-prokid-drops"
     ],
     "newLinked": 0,
-    "reason": "Seven probiotic identity evidence records; exact local labels and strain/CFU confirmation outstanding."
+    "reason": "Eleven identity evidence annotations and historical lot-specific safety signal; no product approval or quantitative dose."
   },
   "completedIdentityLinks": [
     {
