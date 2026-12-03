@@ -19,85 +19,99 @@
           "component": "c",
           "valueText": "40 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "niacin",
           "valueText": "6 mg NE",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیاسین"
         },
         {
           "component": "a",
           "valueText": "450 mcg RE",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "b5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "b2",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b1",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b6",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "folicAcid",
           "valueText": "200 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "b12",
           "valueText": "1.2 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "biotin",
           "valueText": "8 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         },
         {
           "component": "d",
           "valueText": "10 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         },
         {
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "e",
           "valueText": "4.6 mg alpha-TE",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "k",
           "valueText": "15 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین K"
         }
       ],
       "clinicalApproved": false,
@@ -121,85 +135,99 @@
           "component": "c",
           "valueText": "40 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "niacin",
           "valueText": "6 mg NE",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیاسین"
         },
         {
           "component": "a",
           "valueText": "450 mcg RE",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "b5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "b2",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b1",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b6",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "folicAcid",
           "valueText": "200 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "b12",
           "valueText": "1.2 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "biotin",
           "valueText": "8 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         },
         {
           "component": "d",
           "valueText": "10 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         },
         {
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "e",
           "valueText": "4.9 mg alpha-TE",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "k",
           "valueText": "مقدار نامشخص",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین K"
         }
       ],
       "clinicalApproved": false,
@@ -222,61 +250,71 @@
           "component": "a",
           "valueText": "1500 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d3",
           "valueText": "400 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "e",
           "valueText": "5 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "b1",
           "valueText": "0.5 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "0.6 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b6",
           "valueText": "0.4 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "1.5 mcg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "c",
           "valueText": "35 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "nicotinamide",
           "valueText": "8 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیکوتینامید"
         },
         {
           "component": "folicAcid",
           "valueText": "100 mcg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         }
       ],
       "clinicalApproved": false,
@@ -300,55 +338,64 @@
           "component": "a",
           "valueText": "1500 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d3",
           "valueText": "400 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "e",
           "valueText": "5 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "b1",
           "valueText": "0.5 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "0.6 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b6",
           "valueText": "0.4 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "1.5 mcg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "c",
           "valueText": "35 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "nicotinamide",
           "valueText": "8 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیکوتینامید"
         }
       ],
       "clinicalApproved": false,
@@ -371,55 +418,64 @@
           "component": "b1",
           "valueText": "4.5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "2.5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b6",
           "valueText": "1.5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "5 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "iron",
           "valueText": "18 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن"
         },
         {
           "component": "zinc",
           "valueText": "7.5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "iodine",
           "valueText": "75 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ید"
         },
         {
           "component": "copper",
           "valueText": "0.45 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "مس"
         },
         {
           "component": "selenium",
           "valueText": "40 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "سلنیوم"
         }
       ],
       "clinicalApproved": false,
@@ -442,55 +498,64 @@
           "component": "b1",
           "valueText": "4.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "2.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b6",
           "valueText": "1.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "5 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "iron",
           "valueText": "18 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن"
         },
         {
           "component": "zinc",
           "valueText": "7.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "iodine",
           "valueText": "75 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ید"
         },
         {
           "component": "copper",
           "valueText": "0.45 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "مس"
         },
         {
           "component": "selenium",
           "valueText": "40 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "سلنیوم"
         }
       ],
       "clinicalApproved": false,
@@ -514,31 +579,36 @@
           "component": "iron",
           "valueText": "87.8 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن"
         },
         {
           "component": "zinc",
           "valueText": "33 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "potassium",
           "valueText": "98.12 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "پتاسیم"
         },
         {
           "component": "copper",
           "valueText": "1.77 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "مس"
         },
         {
           "component": "sodiumSelenate",
           "valueText": "40 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "سدیم سلنات"
         }
       ],
       "clinicalApproved": false,
@@ -561,67 +631,78 @@
           "component": "a",
           "valueText": "1000 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d3",
           "valueText": "600 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "e",
           "valueText": "14 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "b1",
           "valueText": "1 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b6",
           "valueText": "1 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "c",
           "valueText": "40 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "b12",
           "valueText": "1 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "biotin",
           "valueText": "12 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         },
         {
           "component": "folicAcid",
           "valueText": "150 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "calciumAsGluconate",
           "valueText": "5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم به‌صورت گلوکونات (مطابق منبع)"
         },
         {
           "component": "zincAsGluconate",
           "valueText": "5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی به‌صورت گلوکونات (مطابق منبع)"
         }
       ],
       "clinicalApproved": false,
@@ -644,61 +725,71 @@
           "component": "a",
           "valueText": "1000 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d3",
           "valueText": "100 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "e",
           "valueText": "4 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "b1",
           "valueText": "1 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b6",
           "valueText": "1 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "c",
           "valueText": "40 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "biotin",
           "valueText": "200 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         },
         {
           "component": "folicAcid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "calciumGluconate",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم گلوکونات"
         },
         {
           "component": "zincGluconate",
           "valueText": "35 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "زینک گلوکونات"
         }
       ],
       "clinicalApproved": false,
@@ -721,67 +812,78 @@
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "choline",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کولین"
         },
         {
           "component": "c",
           "valueText": "30 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "b1",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "0.6 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b3",
           "valueText": "6 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B3"
         },
         {
           "component": "b5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "b6",
           "valueText": "0.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "1 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "folicAcid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "biotin",
           "valueText": "10 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         }
       ],
       "clinicalApproved": false,
@@ -804,67 +906,78 @@
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "choline",
           "valueText": "50 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "کولین"
         },
         {
           "component": "c",
           "valueText": "30 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "b1",
           "valueText": "0.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "0.6 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b3",
           "valueText": "6 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B3"
         },
         {
           "component": "b5",
           "valueText": "2 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "b6",
           "valueText": "0.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "1 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "folicAcid",
           "valueText": "150 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "biotin",
           "valueText": "10 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         }
       ],
       "clinicalApproved": false,
@@ -887,79 +1000,92 @@
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "a",
           "valueText": "1000 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d",
           "valueText": "400 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         },
         {
           "component": "e",
           "valueText": "5 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "c",
           "valueText": "40 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "b1",
           "valueText": "0.6 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "0.6 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b3",
           "valueText": "7 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B3"
         },
         {
           "component": "b5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "b6",
           "valueText": "0.7 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "1.8 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "folicAcid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "biotin",
           "valueText": "25 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         }
       ],
       "clinicalApproved": false,
@@ -982,79 +1108,92 @@
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "a",
           "valueText": "1000 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d",
           "valueText": "400 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         },
         {
           "component": "e",
           "valueText": "5 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "c",
           "valueText": "40 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "b1",
           "valueText": "0.6 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b2",
           "valueText": "0.6 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "b3",
           "valueText": "7 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B3"
         },
         {
           "component": "b5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "b6",
           "valueText": "0.7 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b12",
           "valueText": "1.8 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "folicAcid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "biotin",
           "valueText": "25 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوتین"
         }
       ],
       "clinicalApproved": false,
@@ -1077,49 +1216,57 @@
           "component": "omega3",
           "valueText": "570 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "امگا ۳"
         },
         {
           "component": "epa",
           "valueText": "288 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "EPA"
         },
         {
           "component": "dha",
           "valueText": "175 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "DHA"
         },
         {
           "component": "zinc",
           "valueText": "3 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "b6",
           "valueText": "1 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "d3",
           "valueText": "10 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "c",
           "valueText": "12 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "e",
           "valueText": "3 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         }
       ],
       "clinicalApproved": false,
@@ -1142,49 +1289,57 @@
           "component": "omega3",
           "valueText": "570 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "امگا ۳"
         },
         {
           "component": "epa",
           "valueText": "288 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "EPA"
         },
         {
           "component": "dha",
           "valueText": "175 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "DHA"
         },
         {
           "component": "zinc",
           "valueText": "3 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "b6",
           "valueText": "1 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "d3",
           "valueText": "10 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "c",
           "valueText": "12 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "e",
           "valueText": "3 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         }
       ],
       "clinicalApproved": false,
@@ -1207,61 +1362,71 @@
           "component": "fishOil",
           "valueText": "2000 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روغن ماهی"
         },
         {
           "component": "omega3",
           "valueText": "600 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "امگا ۳"
         },
         {
           "component": "epa",
           "valueText": "100 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "EPA"
         },
         {
           "component": "dha",
           "valueText": "500 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "DHA"
         },
         {
           "component": "vitaminA",
           "valueText": "1000 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "vitaminD3",
           "valueText": "800 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitaminC",
           "valueText": "150 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "vitaminE",
           "valueText": "18 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "vitaminB6",
           "valueText": "2 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "vitaminK1",
           "valueText": "30 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین K1"
         }
       ],
       "clinicalApproved": false,
@@ -1284,19 +1449,22 @@
           "component": "omega3",
           "valueText": "700 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "امگا ۳"
         },
         {
           "component": "epa",
           "valueText": "360 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "EPA"
         },
         {
           "component": "dha",
           "valueText": "240 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "DHA"
         }
       ],
       "clinicalApproved": false,
@@ -1319,19 +1487,22 @@
           "component": "omega3",
           "valueText": "700 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "امگا ۳"
         },
         {
           "component": "epa",
           "valueText": "360 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "EPA"
         },
         {
           "component": "dha",
           "valueText": "240 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "DHA"
         }
       ],
       "clinicalApproved": false,
@@ -1354,31 +1525,36 @@
           "component": "calcium",
           "valueText": "500 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم"
         },
         {
           "component": "magnesium",
           "valueText": "150 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "zinc",
           "valueText": "6 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "vitaminD3",
           "valueText": "10 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitaminD3",
           "valueText": "400 IU",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         }
       ],
       "clinicalApproved": false,
@@ -1401,31 +1577,36 @@
           "component": "calcium",
           "valueText": "500 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم"
         },
         {
           "component": "magnesium",
           "valueText": "150 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "zinc",
           "valueText": "6 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "vitaminD3",
           "valueText": "10 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitaminD3",
           "valueText": "400 IU",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         }
       ],
       "clinicalApproved": false,
@@ -1449,25 +1630,29 @@
           "component": "calcium",
           "valueText": "500 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم"
         },
         {
           "component": "magnesium",
           "valueText": "150 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "zinc",
           "valueText": "4 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "vitaminD",
           "valueText": "مقدار نامشخص",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         }
       ],
       "clinicalApproved": false,
@@ -1490,25 +1675,29 @@
           "component": "calcium",
           "valueText": "250 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم"
         },
         {
           "component": "magnesium",
           "valueText": "75 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "zinc",
           "valueText": "2 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "vitaminD",
           "valueText": "200 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         }
       ],
       "clinicalApproved": false,
@@ -1531,19 +1720,22 @@
           "component": "calcium",
           "valueText": "125 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم"
         },
         {
           "component": "vitaminD3",
           "valueText": "200 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitaminK2_7",
           "valueText": "22.5 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین K2 (MK-7)"
         }
       ],
       "clinicalApproved": false,
@@ -1566,37 +1758,43 @@
           "component": "melatonin",
           "valueText": "1 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ملاتونین"
         },
         {
           "component": "melissaOfficinalisExtract",
           "valueText": "250 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره بادرنجبویه"
         },
         {
           "component": "passifloraIncarnataExtract",
           "valueText": "200 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره گل ساعتی"
         },
         {
           "component": "thiamin",
           "valueText": "1 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "تیامین"
         },
         {
           "component": "pyridoxine",
           "valueText": "1.2 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "پیریدوکسین"
         },
         {
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         }
       ],
       "clinicalApproved": false,
@@ -1620,37 +1818,43 @@
           "component": "melissaOfficinalis",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بادرنجبویه (Melissa officinalis)"
         },
         {
           "component": "passifloraIncarnata",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "گل ساعتی (Passiflora incarnata)"
         },
         {
           "component": "chamomileAqueousExtract",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره آبی بابونه"
         },
         {
           "component": "thiamin",
           "valueText": "0.28 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "تیامین"
         },
         {
           "component": "pyridoxine",
           "valueText": "0.35 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "پیریدوکسین"
         },
         {
           "component": "magnesium",
           "valueText": "22.5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         }
       ],
       "clinicalApproved": false,
@@ -1673,103 +1877,120 @@
           "component": "a",
           "valueText": "1500 IU",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d3",
           "valueText": "25 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "e",
           "valueText": "10 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "b1",
           "valueText": "3 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b6",
           "valueText": "1.5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b2",
           "valueText": "1 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "folicAcid",
           "valueText": "200 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "b12",
           "valueText": "2.5 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "c",
           "valueText": "40 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "niacin",
           "valueText": "10 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیاسین"
         },
         {
           "component": "b5",
           "valueText": "5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "iron",
           "valueText": "5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن"
         },
         {
           "component": "magnesium",
           "valueText": "50 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "manganese",
           "valueText": "0.5 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منگنز"
         },
         {
           "component": "selenium",
           "valueText": "40 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "سلنیوم"
         },
         {
           "component": "lLysine",
           "valueText": "25 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ال-لیزین"
         },
         {
           "component": "citrusBioflavonoids",
           "valueText": "10 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوفلاونوئیدهای مرکبات"
         }
       ],
       "clinicalApproved": false,
@@ -1792,109 +2013,127 @@
           "component": "a",
           "valueText": "1500 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "d3",
           "valueText": "25 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "e",
           "valueText": "10 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "b1",
           "valueText": "3 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "b6",
           "valueText": "1.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "b2",
           "valueText": "1 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "folicAcid",
           "valueText": "200 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "b12",
           "valueText": "2.5 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "c",
           "valueText": "40 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "niacin",
           "valueText": "10 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیاسین"
         },
         {
           "component": "b5",
           "valueText": "5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "iron",
           "valueText": "5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن"
         },
         {
           "component": "magnesium",
           "valueText": "50 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "manganese",
           "valueText": "0.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "منگنز"
         },
         {
           "component": "selenium",
           "valueText": "40 mcg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "سلنیوم"
         },
         {
           "component": "lLysine",
           "valueText": "25 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ال-لیزین"
         },
         {
           "component": "citrusBioflavonoids",
           "valueText": "10 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوفلاونوئیدهای مرکبات"
         },
         {
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         }
       ],
       "clinicalApproved": false,
@@ -1917,49 +2156,57 @@
           "component": "vitaminD3",
           "valueText": "800 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitaminE",
           "valueText": "5 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "vitaminB12",
           "valueText": "2 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "vitaminC",
           "valueText": "30 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "selenium",
           "valueText": "40 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "سلنیوم"
         },
         {
           "component": "manganese",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منگنز"
         },
         {
           "component": "citrusBioflavonoids",
           "valueText": "10 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "بیوفلاونوئیدهای مرکبات"
         },
         {
           "component": "ivyLeafExtract",
           "valueText": "15 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره برگ پیچک"
         }
       ],
       "clinicalApproved": false,
@@ -1982,67 +2229,78 @@
           "component": "A",
           "valueText": "1200 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "C",
           "valueText": "100 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین C"
         },
         {
           "component": "E",
           "valueText": "14 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین E"
         },
         {
           "component": "D3",
           "valueText": "800 IU",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "B1",
           "valueText": "0.8 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "B2",
           "valueText": "0.8 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "niacin",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "نیاسین"
         },
         {
           "component": "B5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "B6",
           "valueText": "0.4 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "folic acid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "B12",
           "valueText": "5 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         }
       ],
       "clinicalApproved": false,
@@ -2065,85 +2323,99 @@
           "component": "A",
           "valueText": "1200 IU",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"retinyl palmitate\",\"amount\":0.66,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"retinyl palmitate\",\"amount\":0.66,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین A"
         },
         {
           "component": "C",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"ascorbic acid\"}"
+          "detail": "{\"name\":\"ascorbic acid\"}",
+          "componentFa": "ویتامین C"
         },
         {
           "component": "E",
           "valueText": "9 IU",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"alpha tocopheryl acetate\",\"amount\":9,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"alpha tocopheryl acetate\",\"amount\":9,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین E"
         },
         {
           "component": "D3",
           "valueText": "400 IU",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"cholecalciferol\",\"amount\":10,\"unit\":\"mcg\"}"
+          "detail": "{\"name\":\"cholecalciferol\",\"amount\":10,\"unit\":\"mcg\"}",
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "B1",
           "valueText": "0.8 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"thiamine hydrochloride\",\"amount\":1,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"thiamine hydrochloride\",\"amount\":1,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "B2",
           "valueText": "0.8 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"riboflavin sodium phosphate\",\"amount\":1,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"riboflavin sodium phosphate\",\"amount\":1,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "niacin",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"nicotinamide\"}"
+          "detail": "{\"name\":\"nicotinamide\"}",
+          "componentFa": "نیاسین"
         },
         {
           "component": "B5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"panthenol\"}"
+          "detail": "{\"name\":\"panthenol\"}",
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "B6",
           "valueText": "0.4 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"pyridoxine hydrochloride\",\"amount\":0.5,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"pyridoxine hydrochloride\",\"amount\":0.5,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "calcium",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"calcium gluconate\",\"amount\":25,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"calcium gluconate\",\"amount\":25,\"unit\":\"mg\"}",
+          "componentFa": "کلسیم"
         },
         {
           "component": "calcium",
           "valueText": "2.3 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"calcium phospholactate\",\"amount\":25,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"calcium phospholactate\",\"amount\":25,\"unit\":\"mg\"}",
+          "componentFa": "کلسیم"
         },
         {
           "component": "folic acid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "B12",
           "valueText": "5 mcg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"cyanocobalamin\"}"
+          "detail": "{\"name\":\"cyanocobalamin\"}",
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "iron",
           "valueText": "10 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"ferrous gluconate\",\"amount\":86.4,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"ferrous gluconate\",\"amount\":86.4,\"unit\":\"mg\"}",
+          "componentFa": "آهن"
         }
       ],
       "clinicalApproved": false,
@@ -2166,73 +2438,85 @@
           "component": "A",
           "valueText": "1000 IU",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"retinyl palmitate\",\"amount\":0.5,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"retinyl palmitate\",\"amount\":0.5,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین A"
         },
         {
           "component": "C",
           "valueText": "50 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"ascorbic acid\"}"
+          "detail": "{\"name\":\"ascorbic acid\"}",
+          "componentFa": "ویتامین C"
         },
         {
           "component": "E",
           "valueText": "1.5 IU",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"alpha tocopheryl acetate\",\"amount\":1.5,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"alpha tocopheryl acetate\",\"amount\":1.5,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین E"
         },
         {
           "component": "D3",
           "valueText": "400 IU",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"cholecalciferol\",\"amount\":10,\"unit\":\"mcg\"}"
+          "detail": "{\"name\":\"cholecalciferol\",\"amount\":10,\"unit\":\"mcg\"}",
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "B1",
           "valueText": "0.8 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"thiamine hydrochloride\",\"amount\":1,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"thiamine hydrochloride\",\"amount\":1,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین B1"
         },
         {
           "component": "B2",
           "valueText": "0.8 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"riboflavin sodium phosphate\",\"amount\":1,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"riboflavin sodium phosphate\",\"amount\":1,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین B2"
         },
         {
           "component": "niacin",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"nicotinamide\"}"
+          "detail": "{\"name\":\"nicotinamide\"}",
+          "componentFa": "نیاسین"
         },
         {
           "component": "B5",
           "valueText": "2 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"panthenol\"}"
+          "detail": "{\"name\":\"panthenol\"}",
+          "componentFa": "ویتامین B5"
         },
         {
           "component": "B6",
           "valueText": "0.4 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"pyridoxine hydrochloride\",\"amount\":0.5,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"pyridoxine hydrochloride\",\"amount\":0.5,\"unit\":\"mg\"}",
+          "componentFa": "ویتامین B6"
         },
         {
           "component": "folic acid",
           "valueText": "150 mcg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         },
         {
           "component": "B12",
           "valueText": "0.5 mcg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"cobalamin\"}"
+          "detail": "{\"name\":\"cobalamin\"}",
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": "{\"name\":\"zinc gluconate\",\"amount\":35,\"unit\":\"mg\"}"
+          "detail": "{\"name\":\"zinc gluconate\",\"amount\":35,\"unit\":\"mg\"}",
+          "componentFa": "روی"
         }
       ],
       "clinicalApproved": false,
@@ -2255,7 +2539,8 @@
           "component": "liposomal iron",
           "valueText": "7 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن لیپوزومال"
         }
       ],
       "clinicalApproved": false,
@@ -2279,31 +2564,36 @@
           "component": "calcium",
           "valueText": "500 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "کلسیم"
         },
         {
           "component": "magnesium",
           "valueText": "150 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "منیزیم"
         },
         {
           "component": "zinc",
           "valueText": "6 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی"
         },
         {
           "component": "vitaminD3",
           "valueText": "10 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitaminD3",
           "valueText": "400 IU",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         }
       ],
       "clinicalApproved": false,
@@ -2326,7 +2616,8 @@
           "component": "iron after preparation",
           "valueText": "7 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن پس از آماده‌سازی"
         }
       ],
       "clinicalApproved": false,
@@ -2349,19 +2640,22 @@
           "component": "elemental iron",
           "valueText": "15 mg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن عنصری"
         },
         {
           "component": "vitamin B12",
           "valueText": "0.5 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین B12"
         },
         {
           "component": "folic acid",
           "valueText": "150 mcg",
           "basisText": "10 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "فولیک اسید"
         }
       ],
       "clinicalApproved": false,
@@ -2384,7 +2678,8 @@
           "component": "elemental zinc",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی عنصری"
         }
       ],
       "clinicalApproved": false,
@@ -2407,7 +2702,8 @@
           "component": "zinc, basis unspecified",
           "valueText": "5 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی (مبنای مقدار نامشخص)"
         }
       ],
       "clinicalApproved": false,
@@ -2430,13 +2726,15 @@
           "component": "elemental zinc",
           "valueText": "مقدار نامشخص",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی عنصری"
         },
         {
           "component": "nominal strength, chemical basis unspecified",
           "valueText": "10 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "قدرت اسمی (مبنای شیمیایی نامشخص)"
         }
       ],
       "clinicalApproved": false,
@@ -2459,13 +2757,15 @@
           "component": "elemental zinc",
           "valueText": "مقدار نامشخص",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی عنصری"
         },
         {
           "component": "nominal strength, chemical basis unspecified",
           "valueText": "10 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "قدرت اسمی (مبنای شیمیایی نامشخص)"
         }
       ],
       "clinicalApproved": false,
@@ -2488,7 +2788,8 @@
           "component": "nominal strength, chemical basis unspecified",
           "valueText": "10 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "قدرت اسمی (مبنای شیمیایی نامشخص)"
         }
       ],
       "clinicalApproved": false,
@@ -2511,13 +2812,15 @@
           "component": "vitamin A",
           "valueText": "1500 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "vitamin D",
           "valueText": "400 IU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D"
         }
       ],
       "clinicalApproved": false,
@@ -2540,19 +2843,22 @@
           "component": "vitamin A",
           "valueText": "1500 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "vitamin D3",
           "valueText": "400 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         },
         {
           "component": "vitamin D3",
           "valueText": "10 mcg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         }
       ],
       "clinicalApproved": false,
@@ -2575,13 +2881,15 @@
           "component": "vitamin A",
           "valueText": "1500 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "vitamin D, competing values",
           "valueText": "400 / 600 IU (مقادیر متعارض)",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D (مقادیر متعارض)"
         }
       ],
       "clinicalApproved": false,
@@ -2604,13 +2912,15 @@
           "component": "vitamin A",
           "valueText": "1500 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین A"
         },
         {
           "component": "vitamin D3",
           "valueText": "400 IU",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ویتامین D3"
         }
       ],
       "clinicalApproved": false,
@@ -2633,7 +2943,8 @@
           "component": "organism count",
           "valueText": "1000000000 CFU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2656,7 +2967,8 @@
           "component": "organism count",
           "valueText": "1000000000 CFU",
           "basisText": "1 sachet",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2679,7 +2991,8 @@
           "component": "organism count",
           "valueText": "5000000000 CFU",
           "basisText": "1 sachet",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2702,7 +3015,8 @@
           "component": "elemental zinc",
           "valueText": "مقدار نامشخص",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی عنصری"
         }
       ],
       "clinicalApproved": false,
@@ -2725,13 +3039,15 @@
           "component": "preparation mass",
           "valueText": "250 mg",
           "basisText": "1 sachet",
-          "detail": null
+          "detail": null,
+          "componentFa": "جرم فرآورده"
         },
         {
           "component": "organism count",
           "valueText": "1000000000 CFU",
           "basisText": "1 sachet",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2754,7 +3070,8 @@
           "component": "preparation mass",
           "valueText": "250 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "جرم فرآورده"
         }
       ],
       "clinicalApproved": false,
@@ -2777,7 +3094,8 @@
           "component": "organism count",
           "valueText": "1000000000 CFU",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2800,7 +3118,8 @@
           "component": "organism count",
           "valueText": "مقدار نامشخص",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2823,7 +3142,8 @@
           "component": "organism count",
           "valueText": "> 1000000000 CFU",
           "basisText": "5 drops",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2846,7 +3166,8 @@
           "component": "organism count",
           "valueText": "> 1000000000 CFU",
           "basisText": "5 drops",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2869,7 +3190,8 @@
           "component": "organism count",
           "valueText": "مقدار نامشخص",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         }
       ],
       "clinicalApproved": false,
@@ -2892,7 +3214,8 @@
           "component": "organism count, ambiguous original text",
           "valueText": "1*1Billion CFU< (متن مبهم منبع)",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (متن مبهم منبع)"
         }
       ],
       "clinicalApproved": false,
@@ -2915,13 +3238,15 @@
           "component": "organism count",
           "valueText": "مقدار نامشخص",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم (CFU)"
         },
         {
           "component": "preparation mass",
           "valueText": "250 mg",
           "basisText": "1 capsule",
-          "detail": null
+          "detail": null,
+          "componentFa": "جرم فرآورده"
         }
       ],
       "clinicalApproved": false,
@@ -2944,13 +3269,15 @@
           "component": "preparation mass",
           "valueText": "250 mg",
           "basisText": "1 capsule",
-          "detail": null
+          "detail": null,
+          "componentFa": "جرم فرآورده"
         },
         {
           "component": "organism count at batch release",
           "valueText": ">= 2500000000 CFU",
           "basisText": "1 capsule",
-          "detail": null
+          "detail": null,
+          "componentFa": "شمار میکروارگانیسم هنگام آزادسازی بچ"
         }
       ],
       "clinicalApproved": false,
@@ -2974,7 +3301,8 @@
           "component": "melatonin",
           "valueText": "1 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ملاتونین"
         }
       ],
       "clinicalApproved": false,
@@ -2997,7 +3325,8 @@
           "component": "melatonin",
           "valueText": "1 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ملاتونین"
         }
       ],
       "clinicalApproved": false,
@@ -3020,19 +3349,22 @@
           "component": "zinc, basis unspecified",
           "valueText": "مقدار نامشخص",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "روی (مبنای مقدار نامشخص)"
         },
         {
           "component": "honey",
           "valueText": "1000 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عسل"
         },
         {
           "component": "ivy extract",
           "valueText": "مقدار نامشخص",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره پیچک"
         }
       ],
       "clinicalApproved": false,
@@ -3055,7 +3387,8 @@
           "component": "strength, active basis unspecified",
           "valueText": "مقدار نامشخص",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "قدرت (مبنای ماده مؤثره نامشخص)"
         }
       ],
       "clinicalApproved": false,
@@ -3078,7 +3411,8 @@
           "component": "iron, elemental basis unspecified",
           "valueText": "7 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن (مبنای عنصری نامشخص)"
         }
       ],
       "clinicalApproved": false,
@@ -3101,13 +3435,15 @@
           "component": "iron, heading claim",
           "valueText": "7 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن (ادعای عنوان منبع)"
         },
         {
           "component": "elemental iron, body claim",
           "valueText": "25 mg",
           "basisText": "1 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "آهن عنصری (ادعای متن منبع)"
         }
       ],
       "clinicalApproved": false,
@@ -3130,7 +3466,8 @@
           "component": "phenolics expressed as thymol",
           "valueText": "0.85 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "ترکیبات فنلی برحسب تیمول"
         }
       ],
       "clinicalApproved": false,
@@ -3153,13 +3490,15 @@
           "component": "liquid botanical extract",
           "valueText": "750 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره مایع گیاهی"
         },
         {
           "component": "thymol",
           "valueText": "0.7–0.9 mg",
           "basisText": "5 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "تیمول"
         }
       ],
       "clinicalApproved": false,
@@ -3182,7 +3521,8 @@
           "component": "thymol equivalent",
           "valueText": "1–1.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "معادل تیمول"
         }
       ],
       "clinicalApproved": false,
@@ -3205,7 +3545,8 @@
           "component": "thymol equivalent",
           "valueText": "1–1.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "معادل تیمول"
         }
       ],
       "clinicalApproved": false,
@@ -3228,7 +3569,8 @@
           "component": "extract mass",
           "valueText": "136.5 mg",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "جرم عصاره"
         }
       ],
       "clinicalApproved": false,
@@ -3251,7 +3593,8 @@
           "component": "extract mass",
           "valueText": "136.5 mg",
           "basisText": "1 bottle",
-          "detail": null
+          "detail": null,
+          "componentFa": "جرم عصاره"
         }
       ],
       "clinicalApproved": false,
@@ -3274,19 +3617,22 @@
           "component": "cineole",
           "valueText": "12–18 mg",
           "basisText": "1 g",
-          "detail": null
+          "detail": null,
+          "componentFa": "سینئول"
         },
         {
           "component": "menthol",
           "valueText": "11–16 mg",
           "basisText": "1 g",
-          "detail": null
+          "detail": null,
+          "componentFa": "منتول"
         },
         {
           "component": "thymol",
           "valueText": "1.4–2.2 mg",
           "basisText": "1 g",
-          "detail": null
+          "detail": null,
+          "componentFa": "تیمول"
         }
       ],
       "clinicalApproved": false,
@@ -3309,7 +3655,8 @@
           "component": "liquid thyme extract",
           "valueText": "50 mL",
           "basisText": "100 mL",
-          "detail": null
+          "detail": null,
+          "componentFa": "عصاره مایع آویشن"
         }
       ],
       "clinicalApproved": false,
@@ -3332,7 +3679,8 @@
           "component": "extract percentage, type not verified",
           "valueText": "50 %",
           "basisText": "مبنای مقدار نامشخص",
-          "detail": null
+          "detail": null,
+          "componentFa": "درصد عصاره (نوع درصد تأیید نشده)"
         }
       ],
       "clinicalApproved": false,
