@@ -3,11 +3,11 @@
   "reviewDate": "2026-12-03",
   "mode": "reference_supported_core_safety_review_only",
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
-  "registryCommit": "88e45157485c4c08cfb46df51ad6d97546c1dd0c",
+  "registryCommit": "522b6445ef1af2fa6700e5f104a39c1883fd539c",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 29,
-  "coreSafetyPending": 109,
-  "linkedProductsInReviewedProfiles": 124,
+  "coreSafetyReviewed": 39,
+  "coreSafetyPending": 99,
+  "linkedProductsInReviewedProfiles": 161,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -1055,6 +1055,333 @@
       "remaining": [
         "Complete claim-by-claim monograph validation, remaining interactions, indication-specific efficacy and any unreviewed legacy statements.",
         "Current Iranian label, exact concentration and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "salbutamol-mdi",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "productKeys": [
+        "family:salbutamol-jaber-mdi-200",
+        "family:asmasol-arang-mdi-200",
+        "family:starix-pars-mdi-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7c6ae06-b1a8-4bf1-934d-439572e19931",
+          "section": "Sections 5.1–5.5: paradoxical bronchospasm, asthma deterioration and excessive use",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Canadian Paediatric Society",
+          "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+          "section": "Medical management: inhaled bronchodilators and anticholinergics",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Paradoxical bronchospasm, need for reevaluation when use increases, inhaled SABA not a substitute for anti-inflammatory therapy; CPS warning on lactate with inappropriate escalation.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "salbutamol-nebulizer",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "productKeys": [
+        "family:salbutamol-ghazi-neb-2p5",
+        "family:astalin-rayan-neb-2p5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d89fac7-9a9f-a8c5-e063-6394a90a6360",
+          "section": "Indications, dosage and patient instructions for 0.63/1.25 mg single-dose vials",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Canadian Paediatric Society",
+          "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+          "section": "Medical management: inhaled bronchodilators and anticholinergics",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Selected US age 2–12 and specific ready-to-use presentation; no extrapolation to local 2.5 mg vial or acute asthma regimen.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "budesonide-nebulizer",
+      "active": "بودزوناید",
+      "productKeys": [
+        "family:pulmicort-cobel-neb-05",
+        "family:pulmicort-cobel-neb-025",
+        "family:budecort-koushan-neb-05"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
+          "section": "Sections 4, 5.1–5.4, 8.4, patient instructions and carton labeling",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US age 12 months–8 years, maintenance rather than acute rescue, oral rinsing, growth and systemic effects in younger infants, jet nebulizer compatibility.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "fluticasone-nasal",
+      "active": "فلوتیکازون پروپیونات",
+      "productKeys": [
+        "family:fluticomax-nasal-200",
+        "family:apo-fluticasone-osveh-nasal-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc08915f-fa3a-4509-a01c-42b577f39b99",
+          "section": "Sections 1, 5.1–5.7: local nasal effects and systemic precautions",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US selected perennial nonallergic rhinitis indication at age ≥4, ulceration, septal perforation, candidiasis and wound healing; age and indication not transferred to local labels.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "fluticasone-propionate-mdi",
+      "active": "فلوتیکازون پروپیونات",
+      "productKeys": [
+        "family:flutizox-jaber-mdi-50",
+        "family:flixotide-armad-mdi-125"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74563f7b-8512-4b76-8c55-b88b9cd3206b",
+          "section": "Sections 4, 5.1, 8.4 and patient information",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US Flovent HFA age ≥4; no established safety/efficacy below age 4; candidiasis risk and mouth rinse; no rescue use.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "salmeterol-fluticasone-mdi",
+      "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+      "productKeys": [
+        "family:catosin-plus-sina-mdi-25-125",
+        "family:seroflo-koushan-mdi-25-125"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
+          "section": "Sections 1, 2.2, 5.3, 8.4",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Advair HFA US age ≥12, no acute bronchospasm relief, no additional LABA, monitor growth; other formulations not inferred.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "salbutamol-syrup",
+      "active": "سالبوتامول (به صورت سولفات)",
+      "productKeys": [
+        "family:salbutamol-daroupakhsh-120",
+        "family:salbutamol-kharazmi-120",
+        "family:salbudic-caspian-120",
+        "family:salbutamol-emad-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99a490cc-e41d-436b-9cf3-8facb7ac714f",
+          "section": "Indications, pediatric use, precautions and overdose",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Selected US label age ≥2, hypokalemia and cardiovascular toxicity, diuretic interaction. Earlier GINA 2026 oral-use statement not revalidated in this batch.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ipratropium-salbutamol-nebulizer",
+      "active": "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+      "productKeys": [
+        "family:iprasal-sina-neb-2p5",
+        "family:combiprasal-pars-neb-2p5"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38f9a201-3954-4370-8e71-7ec2df88a1ff",
+          "section": "Pediatric use; precautions; information for patients",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Canadian Paediatric Society",
+          "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+          "section": "Medical management: inhaled bronchodilators and anticholinergics",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "US fixed-combination safety/efficacy below 18 not established; avoid ocular exposure; renal/hepatic evidence gap; CPS supports adjunct ipratropium during initial moderate-severe/severe crisis, not home use or blanket fixed-combination approval. WHO 2026 legacy reference not revalidated.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "mometasone-nasal",
+      "active": "مومتازون فوروآت",
+      "productKeys": [
+        "family:momenix-jaber-nasal-15",
+        "family:mometomax-nasal-20",
+        "family:megacort-nasal-15",
+        "family:ravizone-raha-nasal-20",
+        "family:restanex-sina-nasal-20"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48ba8c52-73b6-4ee9-ba13-756a645a9183",
+          "section": "Drug Facts: directions and age groups",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89873693-186b-4db0-9f33-6ad33eeeb0f6",
+          "section": "Sections 1, 5.1–5.2: indication-specific age and local/ocular adverse effects",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Selected US OTC age 2–11 vs prescription prevention ≥12 and adult polyps; mucosal monitoring and ocular adverse effects.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "saline-nasal",
+      "active": "سدیم کلراید",
+      "productKeys": [
+        "family:saline-ani-spray-065",
+        "family:saline-ramo-drop-065",
+        "family:normonix-jaber",
+        "family:soloride-kharazmi",
+        "family:rhinop-drop-065",
+        "family:saline-ani-spray-09",
+        "family:rhinop-spray-09",
+        "family:db-saline-spray",
+        "family:saline-toliddaru-drop",
+        "family:saline-amin-drop",
+        "family:rinosaltin-sina",
+        "family:rhinop-spray-065"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "section": "Supportive measures: saline and bulb suction",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
+          "section": "Nov 10 2026: neti pots or nasal rinses",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Saline and gentle suction as supportive care; only distilled, sterile or boiled/cooled water for refillable nasal rinse devices.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
+        "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
