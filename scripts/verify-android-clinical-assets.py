@@ -13,6 +13,7 @@ REQUIRED = (
     'quantitative-evidence-display.json',
     'quantitative-comparison-review.json',
     'ingredient-overlap-review.json',
+    'pediatric-pharmacotherapy-kb.json',
 )
 
 
