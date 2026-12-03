@@ -38,3 +38,11 @@ The Forte Lipiferr source row now links to the existing nanoliposomal iron/B12/f
 ## Probiotic and cough identity extension
 
 Kidi Flora is linked to a species-only L. reuteri profile, explicitly not DSM 17938. The manufacturer indexed text reports 100 million CFU per sachet, but direct page and physical label verification are incomplete. Pelargin Kids syrup has a separate retail-reported Pelargonium/honey review profile. Do not use honey below 12 months. Pelargin drops remain unlinked pending extraction and age-specific label evidence. All additions remain review only; requested professional dual-source confirmation and exact-head CI outstanding.
+
+## Native legacy evidence reader compatibility — 2026-12-03
+
+The legacy identity pilot introduced `reportedIdentityEvidence` in the base evidence ledger. The separate Android Kotlin serialization model did not accept this field, so its strict decoder could reject the entire ledger. The model now accepts the optional JSON object, and the original JSON rows are checked using the same fail-closed identity validator shared by the unified native catalog. Unknown fields remain rejected by strict decoding. An explicitly null, malformed, credentialed/non-HTTPS, mismatched-source, conflicted or approval-bearing identity is not accepted. No change to clinical approval, stock, label verification or dose policy.
+
+Regression tests cover successful decoding of the actual ledger and rejection of altered source, status, extra dose field, explicit null identity and retail-only identity. These tests are added but not yet executed in full Android CI.
+
+The coverage queue now records manufacturer evidence for standard BioGaia Protectis Baby drops (DSM 17938, no added D3) and the international Osteocare Liquid composition. The 5 mL local BioGaia package and viable CFU still require label verification; Osteocare's international formulation must not be copied to the locally manufactured product without matching the local label. Ferrokids remains blocked by source/version uncertainty, not by the previously resolved legacy schema limitation. Inventory counts remain 125 profiles, 310 linked products, 74 outstanding supplement/cough records.
