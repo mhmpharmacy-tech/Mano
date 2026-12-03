@@ -6,8 +6,8 @@
   "counts": {
     "catalog": 520,
     "profiles": 138,
-    "linked": 326,
-    "pending": 58
+    "linked": 327,
+    "pending": 57
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -2130,6 +2130,30 @@
           "sources": [
             "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/"
           ]
+        },
+        "variantReconciliationReview": {
+          "reviewedOn": "2026-12-03",
+          "source": "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/",
+          "access": "direct readable supplier page",
+          "reportedIngredients": [
+            "EPA",
+            "DHA",
+            "zinc",
+            "vitamin D",
+            "vitamin C",
+            "vitamin E",
+            "vitamin B6"
+          ],
+          "packMl": 200,
+          "flavorConflict": [
+            "orange",
+            "lemon"
+          ],
+          "note": "Supplier page gives conflicting flavor descriptions; quantitative table image not inspected, no product dose or cognitive/ADHD efficacy claims adopted.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -2350,6 +2374,22 @@
           "sources": [
             "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
           ]
+        },
+        "foreignMarketReview": {
+          "reviewedOn": "2026-12-03",
+          "source": "https://www.vitabiotics.com/products/osteocare-liquid",
+          "access": "direct readable international manufacturer page",
+          "reportedIngredients": [
+            "calcium",
+            "magnesium",
+            "zinc",
+            "vitamin D"
+          ],
+          "note": "International liquid formula identity corroborated; no exact Iranian pack/manufacturer match, no quantitative or age transfer.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -2410,45 +2450,6 @@
             "https://shafacenter.com/product/syrup-klsy-care/"
           ]
         }
-      }
-    },
-    {
-      "productKey": "base:vitalogic-osteo-wellchild",
-      "group": "supplement",
-      "name": "شربت استئو ول چایلد ویتالوجیک",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "کلسیم",
-        "منیزیم",
-        "روی",
-        "ویتامین D3"
-      ],
-      "sourceStatus": "conflict",
-      "sourceUrls": [
-        "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
-        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/"
-      ],
-      "duplicateCandidates": [],
-      "status": "SOURCE_CONFLICT",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Vitalogic official brand page",
-        "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
-        "additionalUrls": [],
-        "reportedComposition": "Brand table headed 2 x 5 mL: calcium 500 mg, magnesium 150 mg, zinc 6 mg, D3 10 micrograms (400 IU). 200 mL reported by local retailers.",
-        "note": "Composition evidence is stronger than retailer-only records. Confirm elemental basis, local package, manufacturer provenance and physical label before linkage; not a dose recommendation.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
-        "clinicalReferences": [
-          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
-          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
-        ],
-        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
-        "directDualSourceVerification": "not established"
       }
     },
     {
@@ -2551,7 +2552,25 @@
         ],
         "clinicalNote": "Melatonin only under individualized pediatric assessment; behavior and sleep routine first. EMA passionflower use is restricted to >12 years; lemon balm under 12 not established. No child-facing recommendation or dose. Safe storage: keep all medicines/supplements out of sight and reach; accidental ingestion requires individualized poison-center/medical assessment. Emergency signs include breathing difficulty, seizure or inability to awaken. CDC US surveillance estimate is not an Iranian incidence estimate. AAP guidance updated January 22 2026; no local product regimen inferred.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "sleepSafetyReview": {
+          "reviewedOn": "2026-12-03",
+          "references": [
+            {
+              "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+              "scope": "cautious shared decision, sleep routines, variable product strength and poisoning"
+            },
+            {
+              "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+              "scope": "unsupervised pediatric ingestions, storage safety"
+            }
+          ],
+          "note": "Do not use retail age or volume instructions. Verify exact mg/mL, excipients, indication, interactions, clinician review; secure storage and urgent poison-centre/medical evaluation for suspected accidental excess. Long-term pediatric safety and product-specific efficacy not established by these references.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
+        }
       }
     },
     {
@@ -2602,7 +2621,21 @@
         ],
         "clinicalNote": "EMA: passionflower traditional use only >12 years; lemon balm use under 12 not established; chamomile pediatric use varies by preparation and indication. No dose or age extrapolation. Safe storage: keep all medicines/supplements out of sight and reach; accidental ingestion requires individualized poison-center/medical assessment. Emergency signs include breathing difficulty, seizure or inability to awaken. CDC US surveillance estimate is not an Iranian incidence estimate. AAP guidance updated January 22 2026; no local product regimen inferred.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "sleepSafetyReview": {
+          "reviewedOn": "2026-12-03",
+          "references": [
+            {
+              "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+              "scope": "clinical assessment of sleep problems before supplements; not evidence for botanical combination"
+            }
+          ],
+          "note": "No melatonin inferred in this reported botanical combination; ingredient-specific evidence and local label pending.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
+        }
       }
     },
     {
@@ -2663,6 +2696,24 @@
           "sources": [
             "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%DB%8C%D9%86-%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-b6-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85/"
           ]
+        },
+        "sleepSafetyReview": {
+          "reviewedOn": "2026-12-03",
+          "references": [
+            {
+              "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+              "scope": "cautious shared decision, sleep routines, variable product strength and poisoning"
+            },
+            {
+              "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+              "scope": "unsupervised pediatric ingestions, storage safety"
+            }
+          ],
+          "note": "Do not use retail age or volume instructions. Verify exact mg/mL, excipients, indication, interactions, clinician review; secure storage and urgent poison-centre/medical evaluation for suspected accidental excess. Long-term pediatric safety and product-specific efficacy not established by these references.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -2717,6 +2768,24 @@
           "sources": [
             "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/"
           ]
+        },
+        "sleepSafetyReview": {
+          "reviewedOn": "2026-12-03",
+          "references": [
+            {
+              "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+              "scope": "cautious shared decision, sleep routines, variable product strength and poisoning"
+            },
+            {
+              "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+              "scope": "unsupervised pediatric ingestions, storage safety"
+            }
+          ],
+          "note": "Do not use retail age or volume instructions. Verify exact mg/mL, excipients, indication, interactions, clinician review; secure storage and urgent poison-centre/medical evaluation for suspected accidental excess. Long-term pediatric safety and product-specific efficacy not established by these references.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -2775,6 +2844,24 @@
           "sources": [
             "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/"
           ]
+        },
+        "sleepSafetyReview": {
+          "reviewedOn": "2026-12-03",
+          "references": [
+            {
+              "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+              "scope": "cautious shared decision, sleep routines, variable product strength and poisoning"
+            },
+            {
+              "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+              "scope": "unsupervised pediatric ingestions, storage safety"
+            }
+          ],
+          "note": "Do not use retail age or volume instructions. Verify exact mg/mL, excipients, indication, interactions, clinician review; secure storage and urgent poison-centre/medical evaluation for suspected accidental excess. Long-term pediatric safety and product-specific efficacy not established by these references.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -4203,6 +4290,58 @@
           "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
           "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
         ]
+      }
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "group": "supplement",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sourceStatus": "conflict",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_INGREDIENT_ONLY_FORMULATION_UNRESOLVED",
+      "additionalEvidence": {
+        "publisher": "Vitalogic official brand",
+        "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+        "accessed": "2026-12-03",
+        "reportedPerMl": 10,
+        "reportedAmounts": {
+          "calciumMg": 500,
+          "magnesiumMg": 150,
+          "zincMg": 6,
+          "vitaminD3Mcg": 10,
+          "vitaminD3IU": 400
+        },
+        "note": "Official table resolves retail source discrepancy at reported-identity level; not a verified local label or dosing instruction."
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "Vitalogic official brand page",
+        "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+        "additionalUrls": [],
+        "reportedComposition": "Brand table headed 2 x 5 mL: calcium 500 mg, magnesium 150 mg, zinc 6 mg, D3 10 micrograms (400 IU). 200 mL reported by local retailers.",
+        "note": "Composition evidence is stronger than retailer-only records. Confirm elemental basis, local package, manufacturer provenance and physical label before linkage; not a dose recommendation.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        ],
+        "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
+        "directDualSourceVerification": "not established"
       }
     }
   ]

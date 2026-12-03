@@ -2887,7 +2887,8 @@
       "dose": null,
       "productKeys": [
         "family:alltone-albone-150",
-        "family:vanda-bonizom-plus-150"
+        "family:vanda-bonizom-plus-150",
+        "base:vitalogic-osteo-wellchild"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.13",
+    "base": "2026-12-03.14",
     "family": "2026-12-03.46"
   },
   "groups": {
@@ -1874,11 +1874,12 @@
       ],
       "sources": [
         "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
-        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/"
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+        "https://vitalogicpharma.ir/wellchild/osteo-wellchild/"
       ],
-      "sourceStatus": "conflict",
+      "sourceStatus": "manufacturer_reference",
       "photoReference": null,
-      "note": "تعارض داخلی منبع اول: جدول روی 6 mg/10 mL ولی متن 5 mg/10 mL گزارش کرده است؛ مقدار روی نامشخص، تولیدکننده و برچسب واقعی نیازمند بررسی. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "جدول رسمی برند ویتالوجیک در هر ۲ × ۵ میلی‌لیتر کلسیم ۵۰۰، منیزیم ۱۵۰، زینک ۶ میلی‌گرم و ویتامین D3 معادل ۱۰ میکروگرم (۴۰۰ IU) گزارش می‌کند. اختلاف متن و جدول فروشگاهی (۵ در برابر ۶ میلی‌گرم روی) در سطح منبع رسمی تعیین تکلیف شد؛ تطبیق بسته واقعی، مبنای عنصری، سازنده و غلظت برچسب هنوز لازم است. حجم ۲۰۰ میلی‌لیتر گزارش بازار است؛ هیچ دوزی ثبت نشده.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1888,7 +1889,14 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "base:osteo-quinone-syrup",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.13",
+  "revision": "2026-12-03.14",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -1609,7 +1609,7 @@
       "id": "vitalogic-osteo-wellchild",
       "nameFa": "شربت استئو ول چایلد ویتالوجیک",
       "categoryId": "calcium_growth",
-      "status": "conflict",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "200 mL",
@@ -1621,17 +1621,31 @@
       ],
       "sources": [
         "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
-        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/"
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+        "https://vitalogicpharma.ir/wellchild/osteo-wellchild/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "تعارض داخلی منبع اول: جدول روی 6 mg/10 mL ولی متن 5 mg/10 mL گزارش کرده است؛ مقدار روی نامشخص، تولیدکننده و برچسب واقعی نیازمند بررسی. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "جدول رسمی برند ویتالوجیک در هر ۲ × ۵ میلی‌لیتر کلسیم ۵۰۰، منیزیم ۱۵۰، زینک ۶ میلی‌گرم و ویتامین D3 معادل ۱۰ میکروگرم (۴۰۰ IU) گزارش می‌کند. اختلاف متن و جدول فروشگاهی (۵ در برابر ۶ میلی‌گرم روی) در سطح منبع رسمی تعیین تکلیف شد؛ تطبیق بسته واقعی، مبنای عنصری، سازنده و غلظت برچسب هنوز لازم است. حجم ۲۰۰ میلی‌لیتر گزارش بازار است؛ هیچ دوزی ثبت نشده.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
       "stock": "unknown",
-      "reviewGroup": "supplement"
+      "reviewGroup": "supplement",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+          "form": "شربت خوراکی",
+          "strength": null,
+          "pack": "200 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "osteo-quinone-syrup",

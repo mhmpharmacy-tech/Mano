@@ -7,7 +7,7 @@
   "totalProfiles": 138,
   "coreSafetyReviewed": 138,
   "coreSafetyPending": 0,
-  "linkedProductsInReviewedProfiles": 326,
+  "linkedProductsInReviewedProfiles": 327,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -3435,7 +3435,8 @@
       "active": "کلسیم + منیزیم + زینک + ویتامین D3",
       "productKeys": [
         "family:alltone-albone-150",
-        "family:vanda-bonizom-plus-150"
+        "family:vanda-bonizom-plus-150",
+        "base:vitalogic-osteo-wellchild"
       ],
       "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
       "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
@@ -3473,7 +3474,8 @@
       ],
       "remaining": [
         "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
-        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null.",
+        "Osteo WellChild: official brand table per 2 × 5 mL lists calcium 500 mg, magnesium 150 mg, zinc 6 mg and D3 10 mcg (400 IU). Prior retailer 5 vs 6 mg zinc discrepancy resolved at brand-report level only; current pack label, elemental basis and actual manufacturing site pending. No dose or final-height efficacy inferred."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
