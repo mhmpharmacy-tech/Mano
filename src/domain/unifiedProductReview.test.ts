@@ -65,7 +65,7 @@ test('Osteo Wellchild conflicting zinc quantities remain unapproved',()=>{
 });
 
 test('BioGaia package reference distinguishes the vitamin D variant and cosmetic conflicts remain explicit',()=>{
- const p=search('biogaia-drops','supplement','retail_reference','linked')[0];
+ const p=search('biogaia-drops','supplement','manufacturer_reference','linked')[0];
  assert.ok(p);assert.equal(p.pack,'5 mL');assert.equal(p.ingredients.length,0);
  assert.match(p.photoReference??'',/^https:\/\/www\.biogaia\.com\//);
  assert.match(p.note??'',/ویتامین D بسته جداگانه/);assert.equal(p.photoApproved,false);
