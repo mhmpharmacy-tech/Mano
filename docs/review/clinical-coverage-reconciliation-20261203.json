@@ -25,12 +25,14 @@
         "کلسیم گلوکونات",
         "کلسیم فسفولاکتات"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "conflict",
       "sourceUrls": [
-        "https://darunex.com/product/sunstol-simple-syrup/"
+        "https://darunex.com/product/sunstol-simple-syrup/",
+        "https://digionlinepharmacy.com/product/multi-sanostol/",
+        "https://www.davacenter.com/product/rougine-syrup-200ml/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "SOURCE_CONFLICT",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
@@ -44,7 +46,7 @@
           "https://www.sanostol.de/produkte/sanostol-multi-vitamine/"
         ],
         "reportedComposition": "Iranian retailers report vitamins A, D, C, E, B and calcium. German medicinal syrup lists calcium gluconate and calcium phospholactate as excipients, not established supplemental elemental calcium; the German food supplement is also a distinct product.",
-        "reportedPack": "Iranian retailers differ: 200 g vs 200 mL; German medicinal syrup 300 g.",
+        "reportedPack": "Iranian retail listings: Darunex 155 mL, Digi Online Pharmacy 200 g, Dava Center 200 mL. The German 300 g pack does not resolve the Iranian presentation.",
         "note": "Do not equate German medicine, German food supplement and Iranian product. No mass-volume conversion without density or current local label.",
         "integrationBlocker": "Exact Iranian formulation and package denominator unresolved; local manufacturer evidence required.",
         "accessed": "2026-12-03",
@@ -483,18 +485,26 @@
       "productKey": "base:intrapharm-fefol-kids",
       "group": "supplement",
       "name": "قطره آهن ففول کیدز اینترافارم",
-      "reportedIdentity": null,
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
       "reportedIngredients": [
         "آهن لیپوزومال"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "manufacturer_reference",
       "sourceUrls": [
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
         "https://fefolfamily.com/",
         "https://darunet.com/product/interpharm-fefol-kids-drops/",
         "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
@@ -505,7 +515,7 @@
         "reportedComposition": "Official brand lists liposomal iron drops in 7 mg and 14 mg strengths, different flavor options; page does not specify volume denominator for the strength.",
         "reportedPack": "15 mL drops; distinct 120 mL Immuniner syrup",
         "note": "Existing record does not identify strength or flavor. Do not assign either strength, infer mg/mL, duplicate the ambiguous SKU or conflate syrup with drops.",
-        "integrationBlocker": "Separate current local labels for each strength and denominator; reconcile variant identifiers before linking.",
+        "integrationBlocker": "Both marketed strengths share the same reported iron, form and pack. An Iranian pack identifying the specific strength and its volume denominator is needed to reconcile this unspecific entry.",
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
         "clinicalReferences": [
@@ -515,7 +525,10 @@
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
+        "additionalUrls": [
+          "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
+        ]
       }
     },
     {
@@ -604,19 +617,27 @@
       "productKey": "base:eurhovital-zinc-plus",
       "group": "supplement",
       "name": "شربت زینک پلاس یوروویتال",
-      "reportedIdentity": null,
+      "reportedIdentity": {
+        "active": "روی + ویتامین C + ویتامین‌های گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
       "reportedIngredients": [
         "روی",
         "ویتامین C",
         "ویتامین‌های گروه B"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "manufacturer_reference",
       "sourceUrls": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
         "https://hakimanteb.com/products/شربت-زینک-پلاس/",
         "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
@@ -626,7 +647,7 @@
         "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D9%BE%D9%84%D8%A7%D8%B3/",
         "reportedComposition": "Zinc, B vitamins, vitamin C; full quantitative label and elemental zinc not established.",
         "note": "Supplier is not confirmed manufacturer; no universal antibiotic spacing or height/appetite claim copied.",
-        "integrationBlocker": "Exact local label, elemental zinc and manufacturer.",
+        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
         "clinicalReferences": [
@@ -634,7 +655,10 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "additionalUrls": [
+          "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/"
+        ]
       }
     },
     {
@@ -1533,7 +1557,14 @@
       "productKey": "base:eurhovital-omega3-plus",
       "group": "supplement",
       "name": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
-      "reportedIdentity": null,
+      "reportedIdentity": {
+        "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
       "reportedIngredients": [
         "EPA",
         "DHA",
@@ -1541,13 +1572,14 @@
         "ویتامین D",
         "ویتامین E"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "manufacturer_reference",
       "sourceUrls": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
         "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
         "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
@@ -1555,12 +1587,14 @@
       "identityEvidenceReview": {
         "publisher": "Hakiman Teb brand supplier",
         "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
-        "additionalUrls": [],
+        "additionalUrls": [
+          "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/"
+        ],
         "reportedComposition": "Fish oil, EPA and DHA; catalog additionally reports A/D/E. Exact full local quantitative table not confirmed.",
         "note": "Distinguish total oil from EPA+DHA and check vitamins, fish allergens and cumulative exposure.",
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
-        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
           "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
@@ -1777,20 +1811,28 @@
       "productKey": "base:eurhovital-osteo-juice",
       "group": "supplement",
       "name": "شربت استئو جویس یوروویتال",
-      "reportedIdentity": null,
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + روی + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
       "reportedIngredients": [
         "کلسیم",
         "منیزیم",
         "روی",
         "ویتامین D"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "manufacturer_reference",
       "sourceUrls": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
         "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
         "https://genesabz.com/product/14916/eurovital-osteojuice"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "REPORTED_IDENTITY_PENDING_LOCAL_LABEL",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
@@ -1798,12 +1840,14 @@
       "identityEvidenceReview": {
         "publisher": "Hakiman Teb brand supplier",
         "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
-        "additionalUrls": [],
+        "additionalUrls": [
+          "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/"
+        ],
         "reportedComposition": "Calcium, magnesium, zinc, vitamin D; retail reports carbonate, hydroxide and gluconate salts.",
         "note": "Local manufacturer and elemental basis/serving need confirmation; do not infer increased final height.",
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
-        "integrationBlocker": "Exact current Iranian label and verified provenance/quantitative identity required before registry integration.",
+        "integrationBlocker": "Brand and Iranian market sources agree on the core composition and oral liquid presentation. Local quantitative label and production details still required before clinical use.",
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"

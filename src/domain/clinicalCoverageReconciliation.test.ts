@@ -42,7 +42,12 @@ test('coverage reconciliation queue exactly matches unlinked supplement and coug
   assert.equal(p.sourceStatus,row.sourceStatus,p.productKey);
   assert.deepEqual(p.sourceUrls,row.sources,p.productKey);
   assert.deepEqual(p.duplicateCandidates,row.duplicateCandidates,p.productKey);
-  assert.ok(['NEEDS_STRUCTURED_IDENTITY','SOURCE_CONFLICT','NEEDS_FORMULATION_RECONCILIATION'].includes(p.status),p.productKey);
+  assert.ok(['NEEDS_STRUCTURED_IDENTITY','SOURCE_CONFLICT','NEEDS_FORMULATION_RECONCILIATION','REPORTED_IDENTITY_PENDING_LOCAL_LABEL'].includes(p.status),p.productKey);
+  if (p.status === 'REPORTED_IDENTITY_PENDING_LOCAL_LABEL') {
+   assert.equal(row.sourceStatus, 'manufacturer_reference', p.productKey);
+   assert.ok(row.reportedIdentity?.active && row.reportedIdentity.form, p.productKey);
+   assert.equal(row.reportedIdentity.strength, null, p.productKey);
+  }
   assert.equal(ingredientReviewFor(row),null,p.productKey);
   assert.equal(p.clinicalApproved,false,p.productKey);
   assert.equal(p.labelVerified,false,p.productKey);

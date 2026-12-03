@@ -39,7 +39,7 @@ test('legacy identity requires exact same-row manufacturer evidence and stays un
   {...clone(),reportedIdentityEvidence:{...clone().reportedIdentityEvidence,identity:{...clone().reportedIdentityEvidence.identity,form:null}}},
   {...clone(),reportedIdentityEvidence:{...clone().reportedIdentityEvidence,identity:{...clone().reportedIdentityEvidence.identity,dose:1}}}
  ];
- for(const bad of patches){assert.equal(baseReportedIdentity(bad).valid,false);assert.equal(readProductEvidence({...ledger,products:ledger.products.map(p=>p.id===row.id?bad:p)}),null);}
+ for(const bad of patches){assert.equal(baseReportedIdentity(bad).valid,false);assert.equal(readProductEvidence({...ledger,products:ledger.products.map((p): unknown => p.id===row.id ? bad : p)}),null);}
  const absent=clone();delete absent.reportedIdentityEvidence;
  assert.deepEqual(baseReportedIdentity(absent),{valid:true,identity:null});
 });

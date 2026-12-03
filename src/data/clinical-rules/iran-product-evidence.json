@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.8",
+  "revision": "2026-12-03.9",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -8,10 +8,10 @@
       "id": "multi-sanostol",
       "nameFa": "شربت مولتی سانستول (ساده)",
       "categoryId": "multivitamin",
-      "status": "retail_reference",
+      "status": "conflict",
       "manufacturer": null,
       "manufacturerSku": null,
-      "pack": "155 mL",
+      "pack": null,
       "ingredients": [
         "ویتامین A",
         "ویتامین C",
@@ -22,11 +22,13 @@
         "کلسیم فسفولاکتات"
       ],
       "sources": [
-        "https://darunex.com/product/sunstol-simple-syrup/"
+        "https://darunex.com/product/sunstol-simple-syrup/",
+        "https://digionlinepharmacy.com/product/multi-sanostol/",
+        "https://www.davacenter.com/product/rougine-syrup-200ml/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "نسخه ساده طبق داروخانه، نه بدون قند یا آهن‌دار؛ مقدار ترکیبات نیازمند برچسب. IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "نسخه ساده؛ دارونکس ۱۵۵ میلی‌لیتر، دیجی‌فارماسی ۲۰۰ گرم و دواسنتر ۲۰۰ میلی‌لیتر نوشته‌اند. اندازه بسته و مقدار ترکیبات به تطبیق برچسب ایران نیاز دارد. نسخه‌های آهن‌دار، زینک‌دار و بدون قند جدا هستند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
@@ -438,7 +440,7 @@
       "id": "intrapharm-fefol-kids",
       "nameFa": "قطره آهن ففول کیدز اینترافارم",
       "categoryId": "iron",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "15 mL",
@@ -446,6 +448,7 @@
         "آهن لیپوزومال"
       ],
       "sources": [
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
         "https://fefolfamily.com/",
         "https://darunet.com/product/interpharm-fefol-kids-drops/",
         "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
@@ -457,7 +460,20 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "آهن لیپوزومال",
+          "form": "قطره خوراکی",
+          "strength": null,
+          "pack": "15 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "freshmorning-lipoferrous",
@@ -512,7 +528,7 @@
       "id": "eurhovital-zinc-plus",
       "nameFa": "شربت زینک پلاس یوروویتال",
       "categoryId": "zinc",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "200 mL",
@@ -522,17 +538,31 @@
         "ویتامین‌های گروه B"
       ],
       "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
         "https://hakimanteb.com/products/شربت-زینک-پلاس/",
         "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "ترکیبات اولیه عرضه‌کننده و بسته گزارش داروخانه؛ مقدار روی المنتال و سایر اجزا و تولیدکننده نیازمند تطبیق برچسب.",
+      "note": "ترکیبات اولیه عرضه‌کننده و بسته گزارش داروخانه؛ مقدار روی المنتال و سایر اجزا و تولیدکننده نیازمند تطبیق برچسب. هویت گزارش‌شده با صفحه رسمی برند تطبیق داده شد. غلظت برچسب ایران و محل تولید هنوز تأیید نشده‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "روی + ویتامین C + ویتامین‌های گروه B",
+          "form": "شربت خوراکی",
+          "strength": null,
+          "pack": "200 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "vivakids-zinc-plus",
@@ -1230,7 +1260,7 @@
       "id": "eurhovital-omega3-plus",
       "nameFa": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
       "categoryId": "omega3",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "200 mL",
@@ -1242,17 +1272,31 @@
         "ویتامین E"
       ],
       "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
         "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
         "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "مرجع عرضه‌کننده و داروخانه؛ روغن ماهی و کبد ماهی گزارش شده؛ مقدار هر ترکیب و نسخه برچسب نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "مرجع عرضه‌کننده و داروخانه؛ روغن ماهی و کبد ماهی گزارش شده؛ مقدار هر ترکیب و نسخه برچسب نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص. هویت گزارش‌شده با صفحه رسمی برند تطبیق داده شد. غلظت برچسب ایران و محل تولید هنوز تأیید نشده‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+          "form": "شربت خوراکی",
+          "strength": null,
+          "pack": "200 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "eurhovital-omega3-zinc-kids",
@@ -1396,7 +1440,7 @@
       "id": "eurhovital-osteo-juice",
       "nameFa": "شربت استئو جویس یوروویتال",
       "categoryId": "calcium_growth",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "200 mL",
@@ -1407,18 +1451,32 @@
         "ویتامین D"
       ],
       "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
         "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
         "https://genesabz.com/product/14916/eurovital-osteojuice"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "طعم پرتقال و حجم گزارش عرضه‌کننده؛ مقدار ترکیبات و تولیدکننده دقیق تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "طعم پرتقال و حجم گزارش عرضه‌کننده؛ مقدار ترکیبات و تولیدکننده دقیق تأیید نشده. IRC، موجودی، برچسب و تأیید بالینی نامشخص. هویت گزارش‌شده با صفحه رسمی برند تطبیق داده شد. غلظت برچسب ایران و محل تولید هنوز تأیید نشده‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
       "stock": "unknown",
-      "reviewGroup": "supplement"
+      "reviewGroup": "supplement",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "کلسیم + منیزیم + روی + ویتامین D",
+          "form": "شربت خوراکی",
+          "strength": null,
+          "pack": "200 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "kharazmi-calcicare",
