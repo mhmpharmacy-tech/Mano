@@ -537,6 +537,53 @@
           "sources": [
             "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
           ]
+        },
+        "variantReconciliationReview": {
+          "issue": "NEEDS_FORMULATION_RECONCILIATION",
+          "sources": [
+            {
+              "url": "https://vitapharmed.ch/en-gb/products/ferosis%C2%AE-liquid",
+              "type": "search-returned official international brand page text"
+            },
+            {
+              "url": "https://vitapharmed.ch/products/ferosis-liposomal-drop",
+              "type": "search-returned official international brand page text"
+            },
+            {
+              "url": "https://vitapharmed.ch/products/ferosis%C2%AE-liposomal",
+              "type": "search-returned official international brand page text"
+            }
+          ],
+          "reported": {
+            "foreignVariants": [
+              {
+                "name": "Ferosis Liquid",
+                "form": "syrup",
+                "packMl": 200,
+                "ironForm": "ferrous fumarate"
+              },
+              {
+                "name": "Ferosis Liposomal Drop",
+                "form": "drops",
+                "packMl": 30,
+                "ironForm": "ferric pyrophosphate (liposomal/sucrosomial as reported)"
+              },
+              {
+                "name": "Ferosis Liposomal",
+                "form": "sachet",
+                "packCount": 15,
+                "ironForm": "liposomal ferric pyrophosphate"
+              }
+            ],
+            "iranianSyrupFormulation": null
+          },
+          "note": "No exact official liposomal syrup match established; do not transfer composition, quantitative amounts or dose among variants.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -686,6 +733,29 @@
           "sources": [
             "https://asamdaroo.com/product/alborzdarou-zinc-sulfate-120-ml/"
           ]
+        },
+        "variantReconciliationReview": {
+          "issue": "NEEDS_QUANTITATIVE_RECONCILIATION",
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+              "type": "directly readable retail text"
+            }
+          ],
+          "reported": {
+            "saltMg": 22,
+            "denominatorMl": 5,
+            "elementalMg": null,
+            "hydrate": null,
+            "packMl": 120
+          },
+          "note": "Retailer cites a drug list but primary list and hydrate were not verified; no elemental conversion or dose.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -939,6 +1009,37 @@
           "sources": [
             "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/"
           ]
+        },
+        "variantReconciliationReview": {
+          "issue": "NEEDS_VARIANT_RECONCILIATION",
+          "sources": [
+            {
+              "url": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+              "type": "directly readable retail page; composition table missing"
+            },
+            {
+              "url": "https://www.medicib.com/product/3654/%D8%A2%D8%AF%D9%88%DA%A9%DB%8C%D8%AF-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1",
+              "type": "directly readable secondary product directory"
+            }
+          ],
+          "reported": {
+            "reportedPackSizesMl": [
+              15,
+              30
+            ],
+            "reportedIngredients": [
+              "vitamin A",
+              "vitamin D"
+            ],
+            "currentProduction30Ml": null
+          },
+          "note": "30 mL directory row says not in production; this is not official current confirmation. No dose, chemical form or stability imported.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -1045,6 +1146,31 @@
           "sources": [
             "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/"
           ]
+        },
+        "variantReconciliationReview": {
+          "issue": "SOURCE_TEXT_CONFLICT",
+          "sources": [
+            {
+              "url": "https://www.pediabest.com/vitamin-a-d/",
+              "type": "search-returned manufacturer page text; direct open failed"
+            }
+          ],
+          "reported": {
+            "reportedPackMl": 30,
+            "reportedTitleIngredients": [
+              "vitamin A",
+              "vitamin D"
+            ],
+            "additionalIngredientMention": "vitamin C",
+            "confirmedCurrentLocalIngredients": null
+          },
+          "note": "Manufacturer page title and description differ; text not independently verified by direct open. No product age, serving or label imported.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -1097,6 +1223,34 @@
           "sources": [
             "https://darunex.com/product/30-ml-drops-of-health-kamvits/"
           ]
+        },
+        "variantReconciliationReview": {
+          "issue": "NEEDS_VARIANT_RECONCILIATION",
+          "sources": [
+            {
+              "url": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%DA%A9%D8%A7%D9%85%D9%88%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30ml/",
+              "type": "indexed retail listing"
+            },
+            {
+              "url": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D8%A7%D9%85%D9%88%DB%8C%D8%AA-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D9%88-%D8%A2%D9%87%D9%86-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84/",
+              "type": "indexed retail listing for separate Plus variant"
+            }
+          ],
+          "reported": {
+            "reportedParentIngredients": [
+              "vitamin A",
+              "vitamin D"
+            ],
+            "separateVariant": "Camvit Plus Zinc and Iron",
+            "reportedPackMl": 30
+          },
+          "note": "Separate Plus variant; no ingredient or quantitative transfer from it to standard Camvit.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3177,7 +3331,32 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "variantReconciliationReview": {
+          "issue": "NEEDS_FULL_INGREDIENT_RECONCILIATION",
+          "sources": [
+            {
+              "url": "https://baladdaroo.com/product/salamat-gostar-artiman-avishan-syrup/",
+              "type": "directly readable retail product text"
+            }
+          ],
+          "reported": {
+            "reportedAdditionalIngredients": [
+              "fig extract",
+              "red sugar",
+              "honey"
+            ],
+            "verifiedHoneyContent": null,
+            "packMl": 120
+          },
+          "note": "Legacy structured identity is incomplete relative to retail report; honey safety requires no use in infants under 12 months if honey-containing. Species/extract and current manufacturer label required; no retailer directions imported.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
+        }
       }
     },
     {
