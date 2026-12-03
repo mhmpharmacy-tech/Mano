@@ -62,3 +62,11 @@ Viva Kids multivitamin liquid and A+D drops are linked for review only on intern
 ## PediaBest formulation review
 
 Multivitamin syrup linked for review only at the broad ingredient-class level; official brand and Iranian retail age/flavor/serving discrepancies are explicitly recorded. PediaBest Iron and Cough remain in reconciliation pending local formulation and quantitative labels. No approval or automated dose. Current counts: 130 profiles, 316 links, 68 outstanding. CI not verified.
+
+## Pediatric sleep-product review — 2026-12-03
+
+Six sleep-adjacent product records were reviewed and annotated in the [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json), with a dedicated [pediatric sleep clinical review](review/pediatric-sleep-products-20261203.md). PediaBest Sleep has an international/local age and instruction conflict; Arsham Baby Sleep has unstandardized botanical reports; Meldox has an unresolved melatonin/B6 serving denominator; AmiVital 2.5 mg/mL and Melatonight 1 mg/mL remain retail-reported strengths only. Co-Night remains a thyme/cough record and is not classified as a melatonin sleep product based on its name.
+
+The current UpToDate topic supports behavioral interventions as first-line and pharmacotherapy only in selected cases; full subscriber text was not accessible for line-by-line verification. AAP and NCCIH note limited long-term pediatric safety data, adverse effects, interaction potential, accidental-ingestion risk and product-label variability. Medscape's label-accuracy report concerns US gummies and is not quantitatively generalizable to Iranian liquids. EMA monographs are preparation- and age-specific: passionflower traditional use is restricted to people over 12 years, and Melissa use under 12 years is not established due to inadequate data. These monographs do not validate mixed pediatric syrups.
+
+No new ingredient profiles or product links were created. All six products remain unapproved, label-unverified and without executable doses. No product-specific pediatric sleep recommendation is authorized. Current inventory remains 130 profiles, 316 links and 68 outstanding supplement/cough records. Exact-HEAD CI and independent clinical sign-off remain outstanding.
