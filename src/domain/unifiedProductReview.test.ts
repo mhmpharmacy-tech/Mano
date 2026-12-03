@@ -354,3 +354,12 @@ test('Rhinop packshot is evidence only for the nasal spray group',()=>{
  assert.equal(p.photoApproved,false);
  assert.equal(p.clinicalApproved,false);
 });
+
+test('legacy reported identity cannot be fabricated or promoted in the unified catalog',()=>{
+ assert.equal(validate(),true);
+ const clone=()=>JSON.parse(JSON.stringify(d));
+ const row=(input:ReturnType<typeof clone>)=>input.items.find((p:{key:string})=>p.key==='base:bsk-liposofer');
+ const bad=clone();row(bad).reportedIdentity.strength='99 mg/mL';assert.equal(validate(bad),false);
+ const absent=clone();row(absent).reportedIdentity=null;assert.equal(validate(absent),false);
+ const promoted=clone();row(promoted).clinicalApproved=true;assert.equal(validate(promoted),false);
+});

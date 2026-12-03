@@ -1,6 +1,8 @@
 package com.example
 import com.example.ui.screens.ingredientReviewFor
 import com.example.ui.screens.ingredientSourceLinks
+import com.example.ui.screens.baseReportedIdentityNative
+import com.example.ui.screens.validatedNativeProductRows
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -238,5 +240,26 @@ class IngredientClinicalReviewTest {
    assertTrue(p.getString("id"),links.contains(p.getString("source")))
    assertEquals(links.size,links.toSet().size)
   }
+ }
+
+ @Test fun legacyIdentityRequiresSameProductSourceAndNeverApprovesDose(){
+  val base=load("iran-product-evidence.json")
+  val family=load("family-care-intake.json")
+  val catalog=load("unified-product-review.json")
+  val validated=validatedNativeProductRows(catalog,base,family)
+  assertEquals(520,validated.size)
+  val p=validated.single{it.getString("key")=="base:bsk-liposofer"}
+  assertTrue(p.getJSONObject("reportedIdentity").isNull("strength"))
+  val r=ingredientReviewFor(load("ingredient-clinical-review.json"),p)!!
+  assertEquals("supplement-iron-3",r.getString("id"))
+  assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"))
+  val products=base.getJSONArray("products")
+  val source=(0 until products.length()).map{products.getJSONObject(it)}.single{it.getString("id")=="bsk-liposofer"}
+  assertTrue(baseReportedIdentityNative(source).first)
+  source.getJSONObject("reportedIdentityEvidence").put("source","https://example.org/other")
+  assertFalse(baseReportedIdentityNative(source).first)
+  assertTrue(validatedNativeProductRows(catalog,base,family).isEmpty())
+  p.getJSONObject("reportedIdentity").put("strength","99 mg/mL")
+  assertTrue(validatedNativeProductRows(catalog,load("iran-product-evidence.json"),family).isEmpty())
  }
 }
