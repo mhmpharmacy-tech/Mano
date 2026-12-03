@@ -11,7 +11,7 @@ const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) a
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 import { candidateFiles, familyApprovedFiles, familyFiles } from './reviewPhotoAssets.ts';
-type Entry = {category: string; id: string; sha256: string};
+type Entry = {category: string; id: string; sha256: string; imageOrigin?: 'real_photograph' | 'processed_photograph'};
 const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
 const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e => e.category + '/' + e.id) : []);
 
@@ -31,6 +31,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const approvedPath = family ? (import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && familyApproved.has(key) ? familyApprovedFiles['../data/catalog-review/family-photos/' + key + '.webp'] : undefined) : (approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined);
   const candidatePath = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? (family ? (familyCandidates.has(key) ? familyFiles['../data/catalog-review/family-candidate-photos/' + key + '.webp'] : undefined) : (candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined)) : undefined;
   const path = approvedPath ?? candidatePath;
+  const processed = Boolean(family && approvedPath && familyLibrary.entries.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'processed_photograph');
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;
   const atlasStyle = region ? {width:84*region[2]/region[3],height:84,backgroundImage:'url('+atlasUrl+')',backgroundSize:(atlas.width/region[2]*100)+'% '+(atlas.height/region[3]*100)+'%',backgroundPosition:(region[0]/(atlas.width-region[2])*100)+'% '+(region[1]/(atlas.height-region[3])*100)+'%'} : undefined;
   const [failedUrl, setFailedUrl] = useState<string>();
@@ -45,7 +46,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C58]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
         <img src={path} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={() => setFailedUrl(path)} />
       </button>
-      <p className="mt-1 text-center text-[10px] leading-4 font-normal text-[#476260] dark:text-[#A4BEB9]">{approvedPath ? (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده') : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده')}</p>
+      <p className="mt-1 text-center text-[10px] leading-4 font-normal text-[#476260] dark:text-[#A4BEB9]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده')}</p>
       {opened && <AccessibleDialog id={dialogId} label={label} describedBy={dialogId + '-note'} initialFocusRef={titleRef}
         fallbackFocusId="mano-main-content" onClose={() => setOpened(false)} closeOnBackdrop
         backdropClassName="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-[12px]"
