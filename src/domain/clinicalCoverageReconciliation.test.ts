@@ -91,3 +91,33 @@ test('pediatric sleep products remain evidence-reviewed, non-executable and unli
  assert.equal(coNight?.group,'cough');
  assert.ok(coNight?.identityEvidenceReview?.note?.includes('not a melatonin sleep product'));
 });
+
+test('Iranian market worksheet retains source attribution and disputed identity fields', () => {
+ type MarketDraft = {
+  reportedComponents: string[];
+  reportedForm: string;
+  reportedPack: {value: number; unit: string} | null;
+  sources: string[];
+ };
+ const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as {
+  items: Array<{productKey: string; identityEvidenceReview: {iranMarketDraft?: MarketDraft}}>;
+ };
+ const drafts = new Map(queue.items.map(row => [row.productKey, row.identityEvidenceReview.iranMarketDraft]));
+ for (const draft of drafts.values()) {
+  if (!draft) continue;
+  assert.deepEqual(Object.keys(draft).sort(), ['reportedComponents', 'reportedForm', 'reportedPack', 'sources']);
+  assert.ok(Array.isArray(draft.reportedComponents) && draft.reportedComponents.every(s => s.trim()));
+  assert.ok(draft.reportedForm.trim());
+  if (draft.reportedPack) {
+   assert.ok(draft.reportedPack.value > 0 && Number.isFinite(draft.reportedPack.value));
+   assert.ok(['mL', 'sachet', 'capsule'].includes(draft.reportedPack.unit));
+  }
+  assert.ok(draft.sources.length && draft.sources.every(s => new URL(s).protocol === 'https:'));
+ }
+ assert.equal(drafts.get('base:multi-sanostol')?.reportedPack, null);
+ assert.equal(drafts.get('family:bb-cold-goldaru')?.reportedPack, null);
+ assert.deepEqual(drafts.get('family:pediabest-cough')?.reportedComponents, []);
+ const fefol = unifiedProductReview.items.find(p => p.key === 'base:intrapharm-fefol-kids');
+ assert.equal(fefol?.reportedIdentity?.strength, null);
+ assert.equal(fefol?.reportedIdentity?.pack, '15 mL');
+});

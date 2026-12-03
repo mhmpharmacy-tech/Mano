@@ -51,7 +51,23 @@
         "integrationBlocker": "Exact Iranian formulation and package denominator unresolved; local manufacturer evidence required.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
-        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding."
+        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین C",
+            "ویتامین D",
+            "ویتامین E",
+            "ویتامین‌های گروه B"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": null,
+          "sources": [
+            "https://darunex.com/product/sunstol-simple-syrup/",
+            "https://digionlinepharmacy.com/product/multi-sanostol/",
+            "https://www.davacenter.com/product/rougine-syrup-200ml/"
+          ]
+        }
       }
     },
     {
@@ -87,7 +103,21 @@
         "integrationBlocker": "Local manufacturer label and denominator required; no dose.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
-        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding."
+        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "مولتی‌ویتامین",
+            "آهن"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 155,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/"
+          ]
+        }
       }
     },
     {
@@ -122,7 +152,21 @@
         "integrationBlocker": "Obtain current local label and measuring device information; resolve serving and elemental zinc basis.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
-        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding."
+        "clinicalNote": "Identity research only; no clinical approval, verified dose or claim authorization. Direct UpToDate and Medscape confirmation outstanding.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "مولتی‌ویتامین",
+            "روی"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 155,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digitandorost.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84/"
+          ]
+        }
       }
     },
     {
@@ -199,7 +243,22 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D",
+            "ویتامین‌های گروه B"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://hakimanteb.com/products/%D8%A8%DB%8C%D8%A8%DB%8C-%D8%AC%D9%88%DB%8C%D8%B3/"
+          ]
+        }
       }
     },
     {
@@ -244,7 +303,24 @@
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
         ],
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D3",
+            "ویتامین E",
+            "ویتامین C",
+            "ویتامین‌های گروه B"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 15,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://sabads.com/product/alhavi-vitokid/"
+          ]
+        }
       }
     },
     {
@@ -279,7 +355,22 @@
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
         ],
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "مولتی‌ویتامین",
+            "آهن",
+            "مواد معدنی"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/"
+          ]
+        }
       }
     },
     {
@@ -318,7 +409,23 @@
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
         ],
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین‌های گروه B",
+            "آهن",
+            "روی",
+            "مس"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/"
+          ]
+        }
       }
     },
     {
@@ -355,7 +462,21 @@
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
         ],
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "مولتی‌ویتامین",
+            "روی"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://mer30daru.com/product/10846/sandrous-multivitamin-zinc-syrup/"
+          ]
+        }
       }
     },
     {
@@ -399,7 +520,17 @@
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آهن سوکروزومیال"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": null,
+          "sources": [
+            "https://digionlinepharmacy.com/product/sideral-gocce/"
+          ]
+        }
       }
     },
     {
@@ -426,7 +557,7 @@
         "url": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
         "reportedForm": "oral drops",
         "reportedPack": null,
-        "reportedComposition": "Microencapsulated ferric pyrophosphate; 10 mg/mL reported in page responses",
+        "reportedComposition": "The current supplier product description reports microencapsulated iron pyrophosphate and 10 mg per mL. Earlier comments describe other versions. The supplied Iranian batch has not been matched.",
         "note": "Older comments describe other versions and different after-opening durations. Confirm current physical label, elemental basis and storage instructions; not a resolved source conflict.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
@@ -436,7 +567,20 @@
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
         "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
-        "integrationBlocker": "Legacy identity schema now supports same-row manufacturer references; this row remains retail_reference with version uncertainty, so it is ineligible until exact manufacturer evidence and current formula are reconciled."
+        "integrationBlocker": "Legacy identity schema now supports same-row manufacturer references; this row remains retail_reference with version uncertainty, so it is ineligible until exact manufacturer evidence and current formula are reconciled.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آهن پیروفسفات میکروکپسوله"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/"
+          ]
+        }
       }
     },
     {
@@ -478,7 +622,21 @@
         ],
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آهن پیروفسفات میکروکپسوله"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://brieflands.com/journals/jcp/articles/165482",
+            "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
+          ]
+        }
       }
     },
     {
@@ -566,7 +724,20 @@
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آهن"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://witalife.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D9%81%D8%B1%D9%88%D8%B3/"
+          ]
+        }
       }
     },
     {
@@ -610,7 +781,22 @@
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
-        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved."
+        "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آهن لیپوزومال",
+            "ویتامین B12",
+            "اسید فولیک"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
+          ]
+        }
       }
     },
     {
@@ -696,7 +882,22 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی",
+            "ویتامین‌های گروه B",
+            "کولین"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://darunex.com/product/vivakids-zinc-plus-syrup/"
+          ]
+        }
       }
     },
     {
@@ -731,7 +932,20 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی به فرم گلوکونات"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 120,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/neo-zinc/"
+          ]
+        }
       }
     },
     {
@@ -766,7 +980,20 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی به فرم سولفات"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 120,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://asamdaroo.com/product/alborzdarou-zinc-sulfate-120-ml/"
+          ]
+        }
       }
     },
     {
@@ -801,7 +1028,20 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی به فرم سولفات"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 120,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/razak-zinc-sulfate-5mg-120-ml/"
+          ]
+        }
       }
     },
     {
@@ -836,7 +1076,20 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی به فرم سولفات"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 120,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/"
+          ]
+        }
       }
     },
     {
@@ -875,7 +1128,21 @@
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
-        ]
+        ],
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی",
+            "مولتی‌ویتامین"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 250,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/liqo-zinc/"
+          ]
+        }
       }
     },
     {
@@ -909,7 +1176,20 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روی به فرم سولفات"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+          ]
+        }
       }
     },
     {
@@ -945,7 +1225,18 @@
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
-        ]
+        ],
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": null,
+          "sources": [
+            "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/"
+          ]
+        }
       }
     },
     {
@@ -981,7 +1272,21 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/"
+          ]
+        }
       }
     },
     {
@@ -1006,9 +1311,11 @@
       "identityEvidenceReview": {
         "publisher": "Iranian pharmacy references; not manufacturer verified",
         "url": "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/",
-        "additionalUrls": [],
+        "additionalUrls": [
+          "https://www.pediabest.com/vitamin-a-d/"
+        ],
         "reportedComposition": "Retail listing of A+D oral drops, 30 mL; exact amounts and vitamin chemical forms not established.",
-        "note": "Distinct from multivitamin and iron products; no IU/drop or dose inferred.",
+        "note": "Distinct from multivitamin and iron products; no IU/drop or dose inferred. The brand lists a 30 mL drop but its description also mentions C. Verify the exact Iranian actives.",
         "clinicalReferences": [
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
@@ -1016,7 +1323,21 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/"
+          ]
+        }
       }
     },
     {
@@ -1054,7 +1375,21 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://darunex.com/product/30-ml-drops-of-health-kamvits/"
+          ]
+        }
       }
     },
     {
@@ -1091,7 +1426,21 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-30-%D9%85%DB%8C%D9%84%DB%8C/"
+          ]
+        }
       }
     },
     {
@@ -1129,7 +1478,21 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+          ]
+        }
       }
     },
     {
@@ -1171,7 +1534,23 @@
         "clinicalReferences": [
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
-        ]
+        ],
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "L. reuteri",
+            "L. rhamnosus",
+            "B. infantis",
+            "FOS"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 15,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/pedilact/"
+          ]
+        }
       }
     },
     {
@@ -1211,7 +1590,23 @@
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "لاکتوباسیل‌ها",
+            "بیفیدوباکتری‌ها",
+            "S. thermophilus",
+            "FOS"
+          ],
+          "reportedForm": "پودر در ساشه",
+          "reportedPack": {
+            "value": 15,
+            "unit": "sachet"
+          },
+          "sources": [
+            "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/"
+          ]
+        }
       }
     },
     {
@@ -1250,7 +1645,21 @@
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "مخلوط پروبیوتیک",
+            "روی"
+          ],
+          "reportedForm": "پودر در ساشه",
+          "reportedPack": {
+            "value": 15,
+            "unit": "sachet"
+          },
+          "sources": [
+            "https://digitandorost.com/product/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+          ]
+        }
       }
     },
     {
@@ -1291,7 +1700,20 @@
           "https://pubmed.ncbi.nlm.nih.gov/37917062/",
           "https://pubmed.ncbi.nlm.nih.gov/30616011/"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "S. salivarius K12"
+          ],
+          "reportedForm": "پودر در ساشه",
+          "reportedPack": {
+            "value": 15,
+            "unit": "sachet"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/kidi-guard/"
+          ]
+        }
       }
     },
     {
@@ -1331,7 +1753,20 @@
           "https://www.biogaia.com/products/protectis-baby-drops",
           "https://bigaia.de/pages/pflichttexte",
           "https://www.biogaia.com/products/protectis-baby-drops-vitamin-d"
-        ]
+        ],
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "L. reuteri"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://nidomarket.com/product/biogaia-protectis-drops/"
+          ]
+        }
       }
     },
     {
@@ -1363,7 +1798,20 @@
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "L. reuteri"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 15,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/takgene-pharma-bio-lact-drop-15-ml/"
+          ]
+        }
       }
     },
     {
@@ -1398,7 +1846,20 @@
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "B. animalis subsp. lactis"
+          ],
+          "reportedForm": "پودر در ساشه",
+          "reportedPack": {
+            "value": 15,
+            "unit": "sachet"
+          },
+          "sources": [
+            "https://digitandorost.com/product/ساشه-بایوکید-تک-ژن/"
+          ]
+        }
       }
     },
     {
@@ -1442,6 +1903,19 @@
             "https://t.me/s/semums/55329?q=%23%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA_%D9%85%D9%85%D9%86%D9%88%D8%B9%D9%87"
           ],
           "note": "Verify lot and current regulatory status through official Iranian channels before dispensing; no inference that all lots are recalled or currently unauthorized."
+        },
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "L. reuteri"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 15,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/"
+          ]
         }
       }
     },
@@ -1475,7 +1949,23 @@
           "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
         ],
         "clinicalNote": "Strain-specific evidence only; no routine use in high-risk preterm infants without specialist review.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "L. acidophilus",
+            "L. rhamnosus",
+            "B. bifidum",
+            "B. lactis"
+          ],
+          "reportedForm": "پودر در ساشه",
+          "reportedPack": {
+            "value": 10,
+            "unit": "sachet"
+          },
+          "sources": [
+            "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/"
+          ]
+        }
       }
     },
     {
@@ -1512,7 +2002,20 @@
           "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
         ],
         "clinicalNote": "Strain-specific evidence only; no routine use in high-risk preterm infants without specialist review.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "Lactobacillus spp."
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 15,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://hivaj.com/brands/%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
+          ]
+        }
       }
     },
     {
@@ -1550,7 +2053,20 @@
           "https://doi.org/10.1097/MPG.0000000000003633",
           "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
         ],
-        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established."
+        "clinicalNote": "Strain-, indication- and formulation-specific evidence; no replacement for ORS in diarrhea. No automatic regimen. Direct claim-specific UpToDate/Medscape confirmation not established.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "S. boulardii"
+          ],
+          "reportedForm": "کپسول",
+          "reportedPack": {
+            "value": 20,
+            "unit": "capsule"
+          },
+          "sources": [
+            "https://darunex.com/product/yomogi-irianic-capsule/"
+          ]
+        }
       }
     },
     {
@@ -1642,7 +2158,26 @@
           "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
         ],
         "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "EPA",
+            "DHA",
+            "روی",
+            "ویتامین D",
+            "ویتامین C",
+            "ویتامین E",
+            "ویتامین B6"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/"
+          ]
+        }
       }
     },
     {
@@ -1688,7 +2223,20 @@
           "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
         ],
         "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "امگا ۳"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 155,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+          ]
+        }
       }
     },
     {
@@ -1715,7 +2263,8 @@
         "publisher": "Iranian retail reports",
         "url": "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/",
         "additionalUrls": [
-          "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/"
+          "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/",
+          "https://www.pediabest.com/omega-3/"
         ],
         "reportedComposition": "150 mL lemon syrup; fish oil DHA and fat-soluble vitamins reported; EPA/DHA quantity not established.",
         "note": "Age claims differ (3+ vs 4+ years); do not infer regimen or omit vitamins from duplicate-exposure checks.",
@@ -1727,7 +2276,21 @@
           "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
         ],
         "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "روغن ماهی",
+            "DHA"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 150,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/"
+          ]
+        }
       }
     },
     {
@@ -1763,7 +2326,21 @@
           "https://www.nice.org.uk/guidance/ng87/chapter/recommendations"
         ],
         "clinicalNote": "Nutritional support is distinct from treatment of ADHD; NICE does not recommend fatty acid supplementation for ADHD treatment.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "EPA",
+            "DHA"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 150,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+          ]
+        }
       }
     },
     {
@@ -1804,7 +2381,23 @@
         "integrationBlocker": "Verify current Iranian manufacturer's label; do not promote source status or copy international quantities until market-specific formulation is reconciled.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
-        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication."
+        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "کلسیم",
+            "منیزیم",
+            "روی",
+            "ویتامین D"
+          ],
+          "reportedForm": "مایع خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
+          ]
+        }
       }
     },
     {
@@ -1896,7 +2489,23 @@
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
         "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "کلسیم",
+            "منیزیم",
+            "روی",
+            "ویتامین D3"
+          ],
+          "reportedForm": "مایع خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://shafacenter.com/product/syrup-klsy-care/"
+          ]
+        }
       }
     },
     {
@@ -1972,7 +2581,22 @@
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
         "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
-        "directDualSourceVerification": "not established"
+        "directDualSourceVerification": "not established",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "کلسیم",
+            "ویتامین D3",
+            "ویتامین K2"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 300,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/"
+          ]
+        }
       }
     },
     {
@@ -2121,7 +2745,21 @@
         ],
         "clinicalNote": "No product-specific pediatric indication or dose authorized. AAP/UpToDate favor behavioral interventions first and individualized clinician-supervised use only. Safe storage: keep all medicines/supplements out of sight and reach; accidental ingestion requires individualized poison-center/medical assessment. Emergency signs include breathing difficulty, seizure or inability to awaken. CDC US surveillance estimate is not an Iranian incidence estimate. AAP guidance updated January 22 2026; no local product regimen inferred.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ملاتونین",
+            "ویتامین B6"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%DB%8C%D9%86-%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-b6-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85/"
+          ]
+        }
       }
     },
     {
@@ -2162,7 +2800,20 @@
         ],
         "clinicalNote": "No recommendation or dose. Confirm concentration on the actual pack and prescribe only after clinician assessment. Safe storage: keep all medicines/supplements out of sight and reach; accidental ingestion requires individualized poison-center/medical assessment. Emergency signs include breathing difficulty, seizure or inability to awaken. CDC US surveillance estimate is not an Iranian incidence estimate. AAP guidance updated January 22 2026; no local product regimen inferred.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ملاتونین"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/"
+          ]
+        }
       }
     },
     {
@@ -2207,7 +2858,20 @@
         ],
         "clinicalNote": "No dose or pediatric use recommendation; retain under pharmacist/physician review only. Safe storage: keep all medicines/supplements out of sight and reach; accidental ingestion requires individualized poison-center/medical assessment. Emergency signs include breathing difficulty, seizure or inability to awaken. CDC US surveillance estimate is not an Iranian incidence estimate. AAP guidance updated January 22 2026; no local product regimen inferred.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ملاتونین"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/"
+          ]
+        }
       }
     },
     {
@@ -2251,7 +2915,20 @@
         ],
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 150,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://hivaj.com/product/pediabest-cough-syrup/",
+            "https://ebneyamin.ir/Store/pedia-best-cough-syrup-150-ml/",
+            "https://baladdaroo.com/product/pedia-best-cough/"
+          ]
+        }
       }
     },
     {
@@ -2291,7 +2968,17 @@
         ],
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
-        "clinicalNote": "Review only; no direct dual-source clinical validation or dose."
+        "clinicalNote": "Review only; no direct dual-source clinical validation or dose.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آهن"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": null,
+          "sources": [
+            "https://hivaj.com/product/pediabest-iron-drops/"
+          ]
+        }
       }
     },
     {
@@ -2333,7 +3020,25 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "عسل",
+            "آویشن",
+            "زنجبیل",
+            "ختمی",
+            "عشقه",
+            "ویتامین C"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 120,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://mer30daru.com/product/29308/salamat-gostar-artiman-zingavish-syrup-120ml/"
+          ]
+        }
       }
     },
     {
@@ -2367,7 +3072,20 @@
         ],
         "integrationBlocker": "Species and formulation reconciliation required.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "عصاره مایع آویشن"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 60,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D9%88%D8%B3%DB%8C%D8%A7%D9%86-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-60-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA/"
+          ]
+        }
       }
     },
     {
@@ -2407,7 +3125,20 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "آویشن شیرازی"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 120,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/"
+          ]
+        }
       }
     },
     {
@@ -2438,7 +3169,21 @@
         "url": "https://medicib.com/product/2207/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%D8%B1%D9%85%D8%A7%D8%AE%D9%88%D8%B1%D8%AF%DA%AF%DB%8C-%D9%88-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%BE%D9%84%D8%A7%D8%B1%DA%98%DB%8C%D9%86",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
-        "note": "Retail sources report infant use, but full extract and age-specific regulatory label are unverified. Do not copy syrup data or retailer dose. EMA revision 2: https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix."
+        "note": "Retail sources report infant use, but full extract and age-specific regulatory label are unverified. Do not copy syrup data or retailer dose. EMA revision 2: https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix.",
+        "integrationBlocker": "Match the extract identity, plant part, specification and age range to the Iranian drop label.",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "عصاره پلارگونیوم"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://medicib.com/product/2207/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%D8%B1%D9%85%D8%A7%D8%AE%D9%88%D8%B1%D8%AF%DA%AF%DB%8C-%D9%88-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%BE%D9%84%D8%A7%D8%B1%DA%98%DB%8C%D9%86"
+          ]
+        }
       }
     },
     {
@@ -2477,9 +3222,26 @@
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
-        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
+        "integrationBlocker": "Iranian listings call this presentation syrup or suspension. Match the actual form, ingredients and serving basis on the current pack.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "مولتی‌ویتامین",
+            "مواد معدنی",
+            "لیزین",
+            "بیوفلاونوئیدهای مرکبات"
+          ],
+          "reportedForm": "مایع خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://darunex.com/product/vitabiotics-asmavit-syrup/",
+            "https://sabads.com/product/vitabiotics-asmavit-suspension/"
+          ]
+        }
       }
     },
     {
@@ -2513,7 +3275,18 @@
         ],
         "integrationBlocker": "Package mismatch and uncertain age limits. Do not copy retailer infant-use claim; reconcile current label and EMA revised monograph before any recommendation.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "اسانس اکالیپتوس",
+            "اسانس آویشن"
+          ],
+          "reportedForm": "پماد موضعی",
+          "reportedPack": null,
+          "sources": [
+            "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_60057574/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-%C2%A028-%DA%AF%D8%B1%D9%85/"
+          ]
+        }
       }
     },
     {
@@ -2553,7 +3326,23 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین‌ها",
+            "مواد معدنی",
+            "عشقه",
+            "بیوفلاونوئیدهای مرکبات"
+          ],
+          "reportedForm": "شربت خوراکی",
+          "reportedPack": {
+            "value": 200,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://darunex.com/product/respovit-vitan-syrup/"
+          ]
+        }
       }
     },
     {
@@ -2597,7 +3386,23 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D",
+            "روی",
+            "آهن"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/zadiron/"
+          ]
+        }
       }
     },
     {
@@ -2981,5 +3786,6 @@
       "status": "REPORTED_NOT_VERIFIED",
       "source": "https://www.pediabest.com/multivitamin/"
     }
-  ]
+  ],
+  "iranMarketDraftScope": "Review worksheet only. Components are partial qualitative reports attributed to the listed Iranian-market references or the cited Iranian product study. They are not a complete label. An empty list or null means unresolved. Package quantity is not a strength, serving or dose. These drafts do not feed the runtime catalog or establish product equivalence."
 }

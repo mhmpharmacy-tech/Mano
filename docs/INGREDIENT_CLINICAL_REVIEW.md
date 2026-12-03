@@ -1,5 +1,11 @@
 # Ingredient clinical reference review — 2026-12-03
 
+## Iranian product identities under review
+
+On 2026-12-03 the 61 products originally awaiting structured identities were reconciled in the [product queue](review/clinical-coverage-reconciliation-20261203.json). Four now have brand-reported qualitative identities in the shared catalog. ZinkPlus Juice, Omega-3 Plus and OsteoJuice await their Iranian quantitative labels. Both Fefol Kids drop strengths share a 15 mL presentation; the existing catalog entry does not identify which one it represents. No strength was assigned.
+
+The other 57 have source-attributed Iranian-market worksheets (partial components, form and package). For plain Sanostol the retail listings report 155 mL, 200 g and 200 mL, so its catalog pack is unset. The remaining 56 still require structured catalog identity. All 68 unlinked items remain in the review queue. No worksheet creates a profile match, dose or publication authorization.
+
 ## Current inventory and scope
 
 The shared web/Android review-only registry contains 130 unique ingredient profiles linked to 316 of 520 product records (118 original profiles plus twelve new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
