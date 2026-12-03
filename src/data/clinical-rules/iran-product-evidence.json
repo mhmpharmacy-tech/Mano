@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.11",
+  "revision": "2026-12-03.12",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -1136,24 +1136,40 @@
       "id": "biogaia-drops",
       "nameFa": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
       "categoryId": "probiotics",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "5 mL",
-      "ingredients": [],
+      "ingredients": [
+        "Limosilactobacillus reuteri DSM 17938"
+      ],
       "sources": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
         "https://nidomarket.com/product/biogaia-protectis-drops/",
         "https://uk.biogaia.com/pages/compare-our-products",
-        "https://www.biogaia.com/products/protectis-baby-drops"
+        "https://ca.biogaia.com/products/protectis-baby-drops"
       ],
       "photoStatus": "front_match_candidate",
       "photoReference": "https://www.biogaia.com/cdn/shop/files/Protectis5mLB_7-251.png?v=1759773248",
-      "note": "فهرست فروشنده ایرانی و عکس رسمی سازنده هر دو بسته Protectis Baby با حجم ۵ میلی‌لیتر را نشان می‌دهند. مرجع عکس برای همین مدل ثبت شد. نسخه حاوی ویتامین D بسته جداگانه دارد. مجوز واردات، موجودی و برچسب بسته عرضه‌شده هنوز بررسی نشده‌اند.",
+      "note": "فهرست فروشنده ایرانی و عکس رسمی سازنده هر دو بسته Protectis Baby با حجم ۵ میلی‌لیتر را نشان می‌دهند. مرجع عکس برای همین مدل ثبت شد. نسخه حاوی ویتامین D بسته جداگانه دارد. مجوز واردات، موجودی و برچسب بسته عرضه‌شده هنوز بررسی نشده‌اند. صفحه رسمی برند، سویه DSM 17938 را برای نسخه معمولی و جدا از D3 گزارش می‌کند. برچسب فیزیکی ایران، CFU و شرایط نگهداری همان بسته هنوز تأیید نشده‌اند.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://www.biogaia.com/products/protectis-baby-drops",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "Limosilactobacillus reuteri DSM 17938",
+          "form": "قطره خوراکی",
+          "strength": null,
+          "pack": "5 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "takgene-biolact",
