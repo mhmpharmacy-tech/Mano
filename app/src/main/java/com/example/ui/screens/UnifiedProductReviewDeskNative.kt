@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.domain.util.validateBaseReportedIdentity
 import com.example.ui.components.SectionCard
 import com.example.ui.components.ApprovedPackagePhoto
 import org.json.JSONArray
@@ -310,18 +311,4 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
 
 
 /** Optional manufacturer-reported legacy identity, never a verified label. */
-internal fun baseReportedIdentityNative(p:JSONObject):Pair<Boolean,JSONObject?>{
- if(!p.has("reportedIdentityEvidence"))return true to null
- if(p.opt("status")!="manufacturer_reference"||p.optString("categoryId") !in setOf("iron","multivitamin","zinc","vitamin_ad","probiotics","omega3","calcium_growth"))return false to null
- val e=p.optJSONObject("reportedIdentityEvidence")?:return false to null
- val source=e.opt("source") as? String?:return false to null
- val accessed=e.opt("accessed") as? String?:return false to null
- val sources=p.optJSONArray("sources")?:return false to null
- if(e.length()!=4||e.opt("status")!="REPORTED_NOT_VERIFIED"||!Regex("""\d{4}-\d{2}-\d{2}""").matches(accessed)||!(0 until sources.length()).any{sources.opt(it)==source})return false to null
- val uri=runCatching{java.net.URI(source)}.getOrNull()?:return false to null
- if(uri.scheme!="https"||uri.host.isNullOrBlank()||uri.userInfo!=null)return false to null
- val identity=e.optJSONObject("identity")?:return false to null
- val keys=listOf("active","form","strength","pack","manufacturer","authorizationHolder")
- if(identity.length()!=keys.size||keys.any{!identity.has(it)||(!identity.isNull(it)&&(identity.opt(it) as? String).isNullOrBlank())}||listOf("active","form").any{(identity.opt(it) as? String).isNullOrBlank()})return false to null
- return true to identity
-}
+internal fun baseReportedIdentityNative(p:JSONObject):Pair<Boolean,JSONObject?> = validateBaseReportedIdentity(p)
