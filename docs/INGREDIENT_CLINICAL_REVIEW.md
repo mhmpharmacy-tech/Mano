@@ -2,9 +2,9 @@
 
 ## Current inventory and scope
 
-The shared web/Android review-only registry contains 128 unique ingredient profiles linked to 313 of 520 product records (118 original profiles plus ten new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
+The shared web/Android review-only registry contains 129 unique ingredient profiles linked to 315 of 520 product records (118 original profiles plus eleven new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
 
-Matching is by explicit product key, reported active ingredient and dosage form. 207 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
+Matching is by explicit product key, reported active ingredient and dosage form. 205 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
 
 ## Source display and release safety
 
@@ -23,9 +23,9 @@ The review-only clinical registry, product catalog and publication ledger are se
 
 ## Coverage extension — 2026-12-03
 
-All 240 medicine records are linked. Supplement coverage is 67/127 and cough coverage is 6/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
+All 240 medicine records are linked. Supplement coverage is 69/127 and cough coverage is 6/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
 
-The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 71 remaining supplement and cough records: 66 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
+The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 69 remaining supplement and cough records: 64 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
 
 ## Legacy identity pilot
 
@@ -54,3 +54,7 @@ Pedi Cough and Ivoramy Kids have retail-reported identities and separate non-exe
 ## Vitamin A+D and zinc evidence extension
 
 Kidssi A+D is linked for review only on the basis of brand-reported ingredients and local market identity; Iranian strength and label remain unverified. Seven other zinc/multivitamin rows have additional source notes but remain unlinked. Current counts: 128 profiles, 313 links, 71 outstanding supplement/cough records. No release approval or dosing. CI not yet verified.
+
+## Viva Kids and multivitamin evidence extension
+
+Viva Kids multivitamin liquid and A+D drops are linked for review only on international brand evidence matched to local reported identity. The A+D profile is reused; no verified local concentration. Five other products have documented formulation uncertainties. Current counts: 129 profiles, 315 links, 69 outstanding supplement/cough records. No release approval or dosing. CI not yet verified.
