@@ -1310,6 +1310,36 @@
           "sources": [
             "https://digionlinepharmacy.com/product/pedilact/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://digionlinepharmacy.com/product/pedilact/",
+              "type": "retail product page"
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+              "type": "retail product page"
+            }
+          ],
+          "reportedSpecies": [
+            "Lactobacillus rhamnosus",
+            "Lactobacillus reuteri",
+            "Bifidobacterium infantis"
+          ],
+          "reportedOther": [
+            "FOS"
+          ],
+          "note": "Two retailer descriptions agree on three named organisms plus FOS; species names are not strain identifiers. Manufacturer domain was inaccessible. Retail storage claims not adopted.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -1366,6 +1396,39 @@
           "sources": [
             "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1/",
+              "type": "retail product page; readable composition table"
+            }
+          ],
+          "reportedSpecies": [
+            "Lactobacillus rhamnosus",
+            "Lactobacillus casei",
+            "Lactobacillus acidophilus",
+            "Lactobacillus bulgaricus",
+            "Lactobacillus reuteri",
+            "Bifidobacterium infantis",
+            "Bifidobacterium breve",
+            "Bifidobacterium lactis",
+            "Bifidobacterium bifidum",
+            "Streptococcus thermophilus"
+          ],
+          "reportedOther": [
+            "FOS"
+          ],
+          "note": "Ten organism names transcribed as reported, not ten verified strains. Legacy catalog list is partial; no substitution with zinc variant.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -1419,6 +1482,28 @@
           "sources": [
             "https://digitandorost.com/product/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D8%B9%D8%AF%D8%AF%DB%8C/",
+              "type": "retail product page; readable composition table"
+            }
+          ],
+          "reportedSpecies": [],
+          "reportedOther": [
+            "zinc, elemental quantity unknown"
+          ],
+          "note": "Retail page explicitly states exact CFU and zinc amount are unconfirmed. Preserve separate variant; do not copy organisms from standard KidiLact.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -1473,6 +1558,34 @@
           "sources": [
             "https://digionlinepharmacy.com/product/kidi-guard/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://daroubank.com/product/%DA%A9%DB%8C%D8%AF%DB%8C-%DA%AF%D8%A7%D8%B1%D8%AF-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1/",
+              "type": "retail product page; internally inconsistent"
+            }
+          ],
+          "reportedSpecies": [
+            "Streptococcus salivarius"
+          ],
+          "reportedOther": [
+            "sorbitol (reported)"
+          ],
+          "reportedStrainCandidates": [
+            "K12",
+            "K2"
+          ],
+          "note": "Same retail page states K12 in introduction and K2 later; possible transcription error, not resolved by assumption. Do not authorize ENT prevention claim.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -1518,6 +1631,33 @@
           "sources": [
             "https://ebneyamin.ir/Store/takgene-pharma-bio-lact-drop-15-ml/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://takgene.com/product/takgene-pharma/",
+              "type": "official manufacturer catalog; product name only"
+            },
+            {
+              "url": "https://digionlinepharmacy.com/product/bio-lact/",
+              "type": "retail product page"
+            }
+          ],
+          "manufacturerCatalogName": "BioLact",
+          "reportedSpecies": [
+            "Lactobacillus reuteri (prior retail evidence; not manufacturer verified)"
+          ],
+          "reportedOther": [],
+          "note": "Official catalog confirms BioLact name only, no ingredient or strain data. Retain formulation and CFU blocker.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -1566,6 +1706,33 @@
           "sources": [
             "https://digitandorost.com/product/ساشه-بایوکید-تک-ژن/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://takgene.com/product/takgene-pharma/",
+              "type": "official manufacturer catalog; product name only"
+            },
+            {
+              "url": "https://digionlinepharmacy.com/product/biokid-probiotic/",
+              "type": "retail product page"
+            }
+          ],
+          "manufacturerCatalogName": "BioKid",
+          "reportedSpecies": [
+            "Bifidobacterium animalis subsp. lactis (prior retail evidence; not manufacturer verified)"
+          ],
+          "reportedOther": [],
+          "note": "Official catalog confirms BioKid name only. No manufacturer-confirmed strain identifier; no BB-12 or NEC efficacy inference.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -1773,6 +1940,33 @@
           "sources": [
             "https://darunex.com/product/yomogi-irianic-capsule/"
           ]
+        },
+        "structuredProvenanceReview": {
+          "sources": [
+            {
+              "url": "https://www.ardeypharm.de/produkte-und-anwendungsgebiete/darmgesundheit/yomogi/",
+              "type": "official German brand product page; different market"
+            },
+            {
+              "url": "https://darunex.com/product/yomogi-irianic-capsule/",
+              "type": "Iranian retail product page"
+            }
+          ],
+          "reportedSpecies": [
+            "Saccharomyces boulardii"
+          ],
+          "foreignMarketStrain": "Saccharomyces cerevisiae HANSEN CBS 5926",
+          "reportedOther": [],
+          "note": "German manufacturer confirms CBS 5926 and lactose warning for its Yomogi; local Irianic market identity and strain not matched. No foreign-market age, storage, dose or excipient transfer.",
+          "accessed": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "clinicalApproval": false,
+          "labelVerified": false,
+          "executableDose": null,
+          "eligibleForClinicalMapping": false
         }
       }
     },
