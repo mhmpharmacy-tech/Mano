@@ -75,7 +75,8 @@
     "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
     "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
     "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations.",
-    "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable."
+    "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable.",
+    "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization."
   ],
   "pendingClaims": [
     {
@@ -365,6 +366,88 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
+    },
+    {
+      "id": "conjunctivitis-avoid-indiscriminate-antibiotics-steroids",
+      "profileId": "tobramycin-dexamethasone-eye",
+      "textFa": "برای قرمزی چشم بدون تشخیص، آنتی‌بیوتیک و کورتون چشمی خودسرانه استفاده نشود؛ آنتی‌بیوتیک در عفونت ویروسی مؤثر نیست.",
+      "evidence": [
+        {
+          "publisher": "AAO",
+          "title": "Conjunctivitis Preferred Practice Pattern 2024",
+          "url": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+          "type": "clinical practice guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
+    },
+    {
+      "id": "red-eye-urgent-referral",
+      "profileId": "ketotifen-ophthalmic",
+      "textFa": "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ نیازمند ارزیابی فوری چشم‌پزشکی است.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Acute red eye",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "type": "pediatric clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
+    },
+    {
+      "id": "otitis-externa-nonintact-membrane",
+      "profileId": "neomycin-combination-ear",
+      "textFa": "در پارگی قطعی یا مشکوک پرده صماخ یا وجود لوله تهویه، انتخاب قطره غیراتوتوکسیک متناسب با تشخیص باید توسط پزشک انجام شود.",
+      "evidence": [
+        {
+          "publisher": "AAO-HNSF",
+          "title": "Clinical practice guideline: acute otitis externa",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24491310/",
+          "type": "guideline abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "External otitis: linked references 1 and 2",
+          "url": "https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2",
+          "type": "linked guideline abstract, not complete professional topic",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
+    },
+    {
+      "id": "otitis-externa-reassessment",
+      "profileId": "ciprofloxacin-dexamethasone-ear",
+      "textFa": "در اوتیت خارجی، اگر درمان اولیه ظرف ۴۸ تا ۷۲ ساعت پاسخ مناسب ایجاد نکند، تشخیص و درمان نیازمند بازبینی هستند.",
+      "evidence": [
+        {
+          "publisher": "AAO-HNSF",
+          "title": "Clinical practice guideline: acute otitis externa",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24491310/",
+          "type": "guideline abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "External otitis: linked references 1 and 2",
+          "url": "https://www.uptodate.com/contents/external-otitis-including-swimmers-ear-beyond-the-basics/abstract/1%2C2",
+          "type": "linked guideline abstract, not complete professional topic",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
     }
   ]
 }
