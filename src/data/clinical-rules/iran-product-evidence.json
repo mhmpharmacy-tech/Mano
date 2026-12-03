@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.6",
+  "revision": "2026-12-03.7",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -866,7 +866,7 @@
       "id": "dayonix-kidssi-ad",
       "nameFa": "قطره ویتامین آ د کیدزی دایونیکس فارما",
       "categoryId": "vitamin_ad",
-      "status": "retail_reference",
+      "status": "manufacturer_reference",
       "manufacturer": null,
       "manufacturerSku": null,
       "pack": "30 mL",
@@ -875,16 +875,30 @@
         "ویتامین D"
       ],
       "sources": [
+        "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
         "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "هویت و وزن حجمی گزارش فروشگاه؛ مقدار و تولیدکننده دقیق برچسب نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "هویت و وزن حجمی گزارش فروشگاه؛ مقدار و تولیدکننده دقیق برچسب نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص. صفحه رسمی برند برای نسخه بین‌المللی 1500 IU ویتامین A و 400 IU ویتامین D3 در هر mL گزارش می‌کند؛ غلظت، شکل شیمیایی ویتامین A، تولیدکننده و دستور مصرف برچسب ایرانی هنوز تأیید نشده‌اند. بسته 30 mL گزارش بازار ایران است.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "ویتامین A + ویتامین D3",
+          "form": "قطره خوراکی",
+          "strength": null,
+          "pack": "30 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "zisttakhmir-pedilact",
