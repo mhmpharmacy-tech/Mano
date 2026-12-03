@@ -41,6 +41,23 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
  }
 }
 @Composable fun LabRangeWorksheetNative(onEdit: () -> Unit = {}){
+ val context=LocalContext.current
+ val labIndex=remember(context){runCatching{JSONObject(context.assets.open("pediatric-lab-review-index.json").bufferedReader().use{it.readText()})}.getOrNull()?.takeIf{it.opt("schemaVersion")==1&&it.optString("mode")=="lab_parameter_index_review_only"}}
+ val panels=labIndex?.optJSONArray("panels")
+ val presets=remember(panels){buildList<Triple<JSONObject,JSONObject,Boolean>>{
+  if(panels!=null)for(i in 0 until panels.length()){
+   val panel=panels.optJSONObject(i)?:continue
+   val parameters=panel.optJSONArray("parameters")?:continue
+   for(j in 0 until parameters.length()){
+    val parameter=parameters.optJSONObject(j)?:continue
+    add(Triple(panel,parameter,panel.opt("arithmeticAllowed")==true))
+   }
+  }
+ }}
+ var presetId by remember{mutableStateOf("")}
+ var presetOpen by remember{mutableStateOf(false)}
+ val preset=presets.find{it.second.optString("id")==presetId}
+ val canCompare=labIndex!=null&&panels!=null&&(presetId.isEmpty()||preset?.third==true)
  var expanded by remember{mutableStateOf(false)}
  var name by remember{mutableStateOf("")};var value by remember{mutableStateOf("")};var low by remember{mutableStateOf("")};var high by remember{mutableStateOf("")};var unit by remember{mutableStateOf("")}
  var rangeUnit by remember{mutableStateOf("")}
@@ -49,20 +66,37 @@ fun comparePrintedLabRange(value:String,low:String,high:String,unit:String,confi
   TextButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text("بررسی آزمایش کودک من — کاربرگ آموزشی",fontWeight=FontWeight.Bold)}
   if(expanded){
    Text("نتیجه، واحد و محدودهٔ مخصوص سن کودک را از همان برگه وارد کنید. کاربرگ فقط جای عدد در محدوده را نشان می‌دهد. اطلاعات در همین صفحه می‌ماند؛ نام کودک را وارد نکنید.",style=MaterialTheme.typography.bodySmall)
-   OutlinedTextField(name,{name=it.take(80);confirmed=false;onEdit()},label={Text("نام آزمایش")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+   if(labIndex==null||panels==null)Text("فهرست آزمایش معتبر نیست؛ مقایسه متوقف شد.",color=MaterialTheme.colorScheme.error)
+   Box{
+    OutlinedButton(onClick={presetOpen=true},modifier=Modifier.fillMaxWidth()){Text(preset?.second?.optString("labelFa")?:"انتخاب آزمایش از فهرست")}
+    DropdownMenu(expanded=presetOpen,onDismissRequest={presetOpen=false}){
+     DropdownMenuItem(text={Text("ورود نام آزمایش دیگر")},onClick={presetId="";name="";value="";low="";high="";unit="";rangeUnit="";confirmed=false;presetOpen=false;onEdit()})
+     presets.forEach{(panel,parameter,_)->
+      DropdownMenuItem(text={Column{Text(panel.optString("titleFa"),style=MaterialTheme.typography.bodySmall);Text(parameter.optString("labelFa"))}},onClick={
+       presetId=parameter.optString("id");name=parameter.optString("labelFa");value="";low="";high="";unit="";rangeUnit="";confirmed=false;presetOpen=false;onEdit()
+      })
+     }
+    }
+   }
+   preset?.let{(_,parameter,allowed)->
+    val examples=parameter.optJSONArray("reportedUnitExamples")
+    if(examples!=null)Text("نمونه واحدهای گزارش: "+(0 until examples.length()).joinToString(" / "){examples.optString(it)}+" — واحد واقعی را از برگه وارد کنید؛ هیچ واحدی خودکار انتخاب نمی‌شود.",style=MaterialTheme.typography.bodySmall)
+    if(!allowed)Text("این گروه به ارزیابی اختصاصی پزشک نیاز دارد؛ در این کاربرگ نتیجه عددی طبقه‌بندی نمی‌شود.",fontWeight=FontWeight.Bold)
+   }
+   OutlinedTextField(name,{name=it.take(80);confirmed=false;onEdit()},label={Text("نام آزمایش")},modifier=Modifier.fillMaxWidth(),singleLine=true,readOnly=presetId.isNotEmpty())
    OutlinedTextField(value,{value=it.take(40);confirmed=false;onEdit()},label={Text("نتیجه عددی")},modifier=Modifier.fillMaxWidth(),singleLine=true)
    OutlinedTextField(low,{low=it.take(40);confirmed=false;onEdit()},label={Text("حد پایین چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
    OutlinedTextField(high,{high=it.take(40);confirmed=false;onEdit()},label={Text("حد بالای چاپ‌شده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
    OutlinedTextField(unit,{unit=it.take(40);confirmed=false;onEdit()},label={Text("واحد کنار نتیجه")},modifier=Modifier.fillMaxWidth(),singleLine=true)
    OutlinedTextField(rangeUnit,{rangeUnit=it.take(40);confirmed=false;onEdit()},label={Text("واحد محدوده مرجع")},modifier=Modifier.fillMaxWidth(),singleLine=true)
    if(!critical && unit.isNotBlank() && rangeUnit.isNotBlank() && unit.trim()!=rangeUnit.trim())Text("واحدها یکسان نیستند. واحدها را از روی برگه بررسی کنید؛ تبدیل خودکار انجام نمی‌شود.")
-   Row{Checkbox(confirmed,{confirmed=it;onEdit()});Text("محدوده و واحد از همان گزارش و مناسب کودک هستند.")}
+   Row{Checkbox(confirmed,{confirmed=it;onEdit()},enabled=canCompare&&!critical);Text("هر دو حد مرجع و واحدها از همان گزارش و متناسب با سن کودک هنگام نمونه‌گیری رونویسی شده‌اند.")}
    Row{Checkbox(critical,{critical=it;confirmed=false;onEdit()});Text("آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.")}
-   val result=if(name.isNotBlank()&&!critical)comparePrintedLabRange(value,low,high,unit,confirmed,rangeUnit)else null
+   val result=if(canCompare&&name.isNotBlank()&&!critical)comparePrintedLabRange(value,low,high,unit,confirmed,rangeUnit)else null
    if(critical)Text("طبق دستور فوری آزمایشگاه عمل کنید و منتظر مانو نمانید.",color=MaterialTheme.colorScheme.error,fontWeight=FontWeight.Bold)
    else if(result!=null)Text(when(result){"below"->"کمتر از حد پایین چاپ‌شده";"above"->"بیشتر از حد بالای چاپ‌شده";else->"در محدوده عددی چاپ‌شده"}+" — معادل سالم یا بیمار بودن نیست.")
    else Text("تا تکمیل اطلاعات معتبر و تأیید شما، نتیجه عددی نمایش داده نمی‌شود.")
-   TextButton(onClick={name="";value="";low="";high="";unit="";rangeUnit="";confirmed=false;critical=false;onEdit()}){Text("پاک کردن کاربرگ")}
+   TextButton(onClick={presetId="";name="";value="";low="";high="";unit="";rangeUnit="";confirmed=false;critical=false;onEdit()}){Text("پاک کردن کاربرگ")}
    Text("مرجع: MedlinePlus — خواندن نتایج آزمایش",style=MaterialTheme.typography.bodySmall)
   }
  }
