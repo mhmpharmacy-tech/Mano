@@ -40,8 +40,19 @@ def verify(data=DATA, catalog_path=CATALOG, exclusions_path=DATA / 'photo-exclus
             value = identity.get(field)
             if not isinstance(value, str) or not value.strip() or value != reported.get(field):
                 raise ValueError('Packaging identity missing or inconsistent: ' + field)
-        if e.get('imageOrigin') != 'real_photograph':
-            raise ValueError('Verified photo must declare real photograph origin')
+        origin = e.get('imageOrigin')
+        if origin not in ('real_photograph', 'processed_photograph'):
+            raise ValueError('Verified photo must declare real or processed photograph origin')
+        if origin == 'processed_photograph':
+            if not isinstance(e.get('sourceSha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', e['sourceSha256']):
+                raise ValueError('Processed photograph requires original checksum')
+            if e['sourceSha256'] in blocked:
+                raise ValueError('Known unsuitable original requires separate review')
+            operations = e.get('processingOperations')
+            if not isinstance(operations, list) or not operations or not all(isinstance(op, str) and op in ('crop', 'background_removal', 'lighting_normalization', 'format_conversion', 'resize') for op in operations):
+                raise ValueError('Invalid non-destructive photo processing operations')
+            if e.get('packageTextUnchanged') is not True:
+                raise ValueError('Processed photograph requires unchanged package text attestation')
         image_source = urlparse(e.get('sourceImageUrl', ''))
         if image_source.scheme != 'https' or not image_source.hostname or image_source.username or image_source.password:
             raise ValueError('Missing source image provenance')
