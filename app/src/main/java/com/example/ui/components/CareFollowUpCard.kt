@@ -6,11 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
@@ -20,15 +18,11 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -57,11 +51,7 @@ import com.example.ui.theme.DangerCrimson
 import com.example.ui.theme.DangerSurface
 import com.example.ui.theme.DarkCoral
 import com.example.ui.theme.DarkGold
-import com.example.ui.theme.DarkPlum
-import com.example.ui.theme.DeepForest
 import com.example.ui.theme.ManoTheme
-import com.example.ui.theme.PlumCare
-import com.example.ui.theme.PureWhite
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
 import com.example.ui.theme.manoSemanticAccent
@@ -88,7 +78,6 @@ fun CareFollowUpCard(
   val cardSurface = manoCardSurface()
   val dangerAccent = manoSemanticAccent(DangerCrimson, DarkCoral)
   val cautionAccent = manoSemanticAccent(CautionAmber, DarkGold)
-  val plumAccent = manoSemanticAccent(PlumCare, DarkPlum)
 
   var symptomTrend by remember { mutableStateOf(SymptomTrend.IMPROVING) }
   var adherence by remember { mutableStateOf(MedicationAdherence.TAKEN_AS_DIRECTED) }
@@ -162,7 +151,8 @@ fun CareFollowUpCard(
           )
         }
       }
-      OutlinedButton(
+      ManoButton(
+        text = "بازنشانی",
         onClick = {
           symptomTrend = SymptomTrend.IMPROVING
           adherence = MedicationAdherence.TAKEN_AS_DIRECTED
@@ -170,12 +160,10 @@ fun CareFollowUpCard(
           parentNoteFa = ""
           sentFingerprint = ""
         },
-        modifier = Modifier.minimumInteractiveComponentSize().testTag("care_followup_reset_btn"),
-      ) {
-        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(4.dp))
-        Text("بازنشانی")
-      }
+        variant = ManoButtonVariant.Outlined,
+        leadingIcon = Icons.Rounded.Refresh,
+        testTag = "care_followup_reset_btn",
+      )
     }
 
     Text("۱. روند علائم کودک در منزل:", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.ink)
@@ -235,12 +223,12 @@ fun CareFollowUpCard(
       }
     }
 
-    OutlinedTextField(
+    ManoInput(
       value = parentNoteFa,
       onValueChange = { parentNoteFa = it },
-      label = { Text("۴. یادداشت والد برای بازبینی داروساز (اختیاری)") },
+      label = "۴. یادداشت والد برای بازبینی داروساز (اختیاری)",
       singleLine = true,
-      modifier = Modifier.fillMaxWidth().testTag("care_followup_note_input"),
+      testTag = "care_followup_note_input",
     )
 
     SeverityAlert(
@@ -270,39 +258,38 @@ fun CareFollowUpCard(
     }
 
     if (onSendToPharmacistQueue != null) {
-      Button(
+      ManoButton(
+        text = if (alreadySentToQueue) "به صف بازبینی داروساز ارسال شد ✓" else "ارسال مستقیم پیگیری به صف داروساز",
         onClick = {
           if (!alreadySentToQueue) {
             onSendToPharmacistQueue(buildRecord(sentToQueue = true))
             sentFingerprint = draftFingerprint
           }
         },
+        variant = ManoButtonVariant.Tonal,
         enabled = !alreadySentToQueue,
-        colors = ButtonDefaults.buttonColors(containerColor = plumAccent, contentColor = PureWhite),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("care_followup_send_queue_btn"),
-      ) {
-        Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(if (alreadySentToQueue) "به صف بازبینی داروساز ارسال شد ✓" else "ارسال مستقیم پیگیری به صف داروساز")
-      }
+        fullWidth = true,
+        leadingIcon = Icons.AutoMirrored.Rounded.Send,
+        testTag = "care_followup_send_queue_btn",
+      )
     }
 
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
       if (onSaveFollowUp != null) {
-        Button(
+        ManoButton(
+          text = "ذخیره در پرونده",
           onClick = {
             onSaveFollowUp(buildRecord(sentToQueue = false))
             onShowFeedback("گزارش پیگیری در تاریخچه پرونده ذخیره شد.")
           },
-          colors = ButtonDefaults.buttonColors(containerColor = DeepForest, contentColor = PureWhite),
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("care_followup_save_btn"),
-        ) {
-          Icon(Icons.Rounded.BookmarkAdded, contentDescription = null, modifier = Modifier.size(16.dp))
-          Spacer(Modifier.width(6.dp))
-          Text("ذخیره در پرونده")
-        }
+          variant = ManoButtonVariant.Primary,
+          leadingIcon = Icons.Rounded.BookmarkAdded,
+          modifier = Modifier.weight(1f),
+          testTag = "care_followup_save_btn",
+        )
       }
-      OutlinedButton(
+      ManoButton(
+        text = "خروجی PDF",
         onClick = {
           val res =
             ClinicalReportPdfHelper.generateAndSharePdf(
@@ -315,34 +302,33 @@ fun CareFollowUpCard(
             )
           if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF فراهم نشد.")
         },
-        modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("care_followup_pdf_btn"),
-      ) {
-        Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(6.dp))
-        Text("خروجی PDF")
-      }
+        variant = ManoButtonVariant.Outlined,
+        leadingIcon = Icons.Rounded.PictureAsPdf,
+        modifier = Modifier.weight(1f),
+        testTag = "care_followup_pdf_btn",
+      )
     }
 
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-      OutlinedButton(
+      ManoButton(
+        text = "کپی خلاصه",
         onClick = {
           val copied = ManoLinkShareHelper.copyToClipboard(context, "MANO Care Follow-Up", handoffText, sensitive = true)
           onShowFeedback(if (copied) "خلاصه پیگیری و ادامه مراقبت کپی شد." else "امکان کپی خلاصه فراهم نشد.")
         },
-        modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("care_followup_copy_btn"),
-      ) {
-        Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(6.dp))
-        Text("کپی خلاصه")
-      }
-      OutlinedButton(
+        variant = ManoButtonVariant.Outlined,
+        leadingIcon = Icons.Rounded.ContentCopy,
+        modifier = Modifier.weight(1f),
+        testTag = "care_followup_copy_btn",
+      )
+      ManoButton(
+        text = "مشاوره داروساز",
         onClick = onAskPharmacist,
-        modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("care_followup_ask_pharmacist_btn"),
-      ) {
-        Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(6.dp))
-        Text("مشاوره داروساز")
-      }
+        variant = ManoButtonVariant.Outlined,
+        leadingIcon = Icons.Rounded.LocalPharmacy,
+        modifier = Modifier.weight(1f),
+        testTag = "care_followup_ask_pharmacist_btn",
+      )
     }
   }
 }

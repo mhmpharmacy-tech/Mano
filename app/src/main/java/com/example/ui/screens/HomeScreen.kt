@@ -58,8 +58,6 @@ import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -123,6 +121,9 @@ import com.example.ui.components.DashboardHealthSummaryState
 import com.example.ui.components.GoldenOrbitalGeometry
 import com.example.ui.components.Mano3DIconArtwork
 import com.example.ui.components.ManoBrandCrest
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoDashboardHealthSummaryCard
 import com.example.ui.components.ManoEcosystemPillar
 import com.example.ui.components.ManoIconMedallion
@@ -520,7 +521,15 @@ fun HomeScreen(
             }
           }
 
-          onCareCards?.let { open -> androidx.compose.material3.TextButton(onClick = open) { Text("ادامهٔ مراقبت داروخانه") } }
+          onCareCards?.let { open ->
+            ManoButton(
+              text = "ادامهٔ مراقبت داروخانه",
+              onClick = open,
+              variant = ManoButtonVariant.Tonal,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+              testTag = "home_care_card_btn",
+            )
+          }
           if (previousCare != null) {
             ContinueCareRow(previousCare, onClick = { onContinueCare(previousCare) })
           }
@@ -643,7 +652,7 @@ fun HomeScreen(
                     0.9.dp,
                     if (isDark) DarkBorder else HairlineBorder.copy(alpha = 0.85f),
                   ),
-                shadowElevation = 1.dp,
+                shadowElevation = 0.dp,
                 modifier = Modifier.minimumInteractiveComponentSize().testTag(tool.tag),
               ) {
                 Row(
@@ -700,9 +709,9 @@ private fun FeverDoseQuickEntryCard(
   Surface(
     onClick = onClick,
     color = cardBg,
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.2.dp, borderColor),
-    shadowElevation = 2.dp,
+    shadowElevation = 0.dp,
     modifier =
       Modifier
         .fillMaxWidth()
@@ -1332,26 +1341,18 @@ private fun PharmacistConciergeDock(
         horizontalArrangement = Arrangement.spacedBy(spacing.chipGap),
         verticalArrangement = Arrangement.spacedBy(spacing.chipGap),
       ) {
-        Button(
+        ManoButton(
+          text = "پرسش از داروساز",
           onClick = onNavigateAskPharmacist,
-          shape = RoundedCornerShape(14.dp),
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("home_pharmacist_cta"),
-        ) {
-          Text(
-            text = "پرسش از داروساز",
-            style = ManoTheme.typeScale.actionLabel,
-          )
-        }
-        androidx.compose.material3.TextButton(
+          variant = ManoButtonVariant.Primary,
+          testTag = "home_pharmacist_cta",
+        )
+        ManoButton(
+          text = "پیگیری پاسخ",
           onClick = onNavigateFollowUp,
-          shape = RoundedCornerShape(14.dp),
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("home_followup_chip"),
-        ) {
-          Text(
-            text = "پیگیری پاسخ",
-            style = ManoTheme.typeScale.actionLabel,
-          )
-        }
+          variant = ManoButtonVariant.Tonal,
+          testTag = "home_followup_chip",
+        )
       }
     }
   }

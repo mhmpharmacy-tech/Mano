@@ -23,7 +23,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -128,12 +127,12 @@ fun PharmacotherapyKbDeskNative(
               modifier = Modifier.weight(1f),
             )
             if (regimenIds.isNotEmpty()) {
-              TextButton(
+              ManoButton(
+                text = "پاک‌کردن",
                 onClick = { regimenIds = emptyList() },
-                modifier = Modifier.testTag("pharmacotherapy_regimen_clear"),
-              ) {
-                Text("پاک‌کردن")
-              }
+                variant = ManoButtonVariant.Outlined,
+                testTag = "pharmacotherapy_regimen_clear",
+              )
             }
           }
 

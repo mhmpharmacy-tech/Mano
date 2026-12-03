@@ -19,8 +19,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -94,12 +92,16 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
       }.getOrNull()
     }
     Dialog(onDismissRequest = { opened = false }) {
-      Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface) {
+      Surface(shape = ManoComponentDefaults.CardShape, color = MaterialTheme.colorScheme.surface) {
         Column(modifier = Modifier.padding(14.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(name, style = MaterialTheme.typography.titleSmall)
           Text("مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست.", style = MaterialTheme.typography.bodySmall)
           if (full != null) {
-            OutlinedButton(onClick = { zoomed = !zoomed }) { Text(if (zoomed) "نمایش متناسب با صفحه" else "بزرگ‌نمایی جزئیات") }
+            ManoButton(
+              text = if (zoomed) "نمایش متناسب با صفحه" else "بزرگ‌نمایی جزئیات",
+              onClick = { zoomed = !zoomed },
+              variant = ManoButtonVariant.Outlined,
+            )
             if (zoomed) {
               Box(Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()).horizontalScroll(rememberScrollState())) {
                 Image(bitmap = full, contentDescription = name, contentScale = ContentScale.Fit, modifier = Modifier.size(640.dp))
@@ -108,7 +110,12 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
               Image(bitmap = full, contentDescription = name, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp))
             }
           } else Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
-          TextButton(onClick = { opened = false }, modifier = Modifier.align(Alignment.End)) { Text("بستن تصویر") }
+          ManoButton(
+            text = "بستن تصویر",
+            onClick = { opened = false },
+            variant = ManoButtonVariant.Outlined,
+            modifier = Modifier.align(Alignment.End),
+          )
         }
       }
     }

@@ -26,14 +26,11 @@ import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -1144,27 +1141,15 @@ fun PediatricPharmacyProductVariantsCard(
             }
 
             if (onCompareVariant != null && (PediatricSupplementCatalog.findCompareCategoryForVariant(variant.id)?.variants?.size ?: 0) >= 2) {
-              FilledTonalButton(
+              ManoButton(
+                text = "مقایسه با سایر برندهای ایرانی این دسته",
                 onClick = { onCompareVariant(variant) },
-                shape = RoundedCornerShape(12.dp),
-                colors =
-                  ButtonDefaults.filledTonalButtonColors(
-                    containerColor = accentColor.copy(alpha = 0.14f),
-                    contentColor = accentColor,
-                  ),
+                variant = ManoButtonVariant.Secondary,
+                fullWidth = true,
+                leadingIcon = Icons.Rounded.CompareArrows,
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("variant_compare_btn_${variant.id}"),
-              ) {
-                Icon(Icons.Rounded.CompareArrows, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(
-                  text = "مقایسه با سایر برندهای ایرانی این دسته",
-                  style = MaterialTheme.typography.labelMedium,
-                  fontWeight = FontWeight.Bold,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
+                testTag = "variant_compare_btn_${variant.id}",
+              )
             }
           }
         }

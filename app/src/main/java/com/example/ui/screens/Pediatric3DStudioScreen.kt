@@ -46,17 +46,15 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Thermostat
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.ViewInAr
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -90,6 +88,10 @@ import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoIconButton
 import com.example.ui.components.manoFloatingGlass
 import com.example.ui.util.ManoHaptics
 import com.example.ui.theme.CautionAmber
@@ -606,9 +608,9 @@ fun Pediatric3DStudioScreen(
     ) {
       Surface(
         color = if (isDark) DarkSurface.copy(alpha = 0.94f) else GlassLightOverlay,
-        shape = RoundedCornerShape(18.dp),
+        shape = ManoComponentDefaults.CardShape,
         border = BorderStroke(1.dp, borderColor),
-        shadowElevation = 6.dp,
+        shadowElevation = 0.dp,
         modifier = Modifier.manoFloatingGlass(intensity = 0.55f, enableSheen = true),
       ) {
         Row(
@@ -701,9 +703,9 @@ fun Pediatric3DStudioScreen(
     // Collapsible floating RGBA control dock (compact <= 15% collapsed height)
     Surface(
       color = if (isDark) DarkSurface.copy(alpha = 0.95f) else GlassLightDock,
-      shape = RoundedCornerShape(22.dp),
+      shape = ManoComponentDefaults.CardShape,
       border = BorderStroke(1.dp, borderColor),
-      shadowElevation = 8.dp,
+      shadowElevation = 0.dp,
       modifier =
         Modifier
           .align(Alignment.BottomCenter)
@@ -771,29 +773,22 @@ fun Pediatric3DStudioScreen(
             }
           }
 
-          Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            ManoIconButton(
+              icon = Icons.Rounded.Refresh,
+              contentDescription = "بازنشانی زاویه دوربین سه‌بعدی",
               onClick = {
                 guidedStep = 0
                 runJs("window.Mano3D && window.Mano3D.resetCamera();")
               },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_reset_camera"),
-            ) {
-              Icon(
-                imageVector = Icons.Rounded.Refresh,
-                contentDescription = "بازنشانی زاویه دوربین سه‌بعدی",
-                tint = MaterialTheme.colorScheme.primary,
-              )
-            }
-            IconButton(
+              testTag = "studio_3d_reset_camera",
+            )
+            ManoIconButton(
+              icon = if (dockExpanded) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
+              contentDescription = if (dockExpanded) "بستن تنظیمات ابزار" else "باز کردن تنظیمات ابزار",
               onClick = { dockExpanded = !dockExpanded },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_expand_dock"),
-            ) {
-              Icon(
-                imageVector = if (dockExpanded) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess,
-                contentDescription = if (dockExpanded) "بستن تنظیمات ابزار" else "باز کردن تنظیمات ابزار",
-              )
-            }
+              testTag = "studio_3d_expand_dock",
+            )
           }
         }
 
@@ -858,20 +853,28 @@ fun Pediatric3DStudioScreen(
                   color = if (isTargetMatched) successAccent else MaterialTheme.colorScheme.primary,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                  OutlinedButton(
+                  ManoButton(
+                    text = "تکان بطری",
                     onClick = { runJs("window.Mano3D && window.Mano3D.triggerBottleShake();") },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("studio_3d_shake_bottle_btn"),
-                  ) {
-                    Icon(Icons.Rounded.Vibration, contentDescription = null, modifier = Modifier.size(15.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("تکان بطری", style = MaterialTheme.typography.labelSmall)
-                  }
-                  TextButton(onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('syringe');") }) {
-                    Text("سرنگ", style = MaterialTheme.typography.labelSmall)
-                  }
-                  TextButton(onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('thermometer');") }) {
-                    Text("تب‌سنج", style = MaterialTheme.typography.labelSmall)
-                  }
+                    variant = ManoButtonVariant.Outlined,
+                    leadingIcon = Icons.Rounded.Vibration,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    testTag = "studio_3d_shake_bottle_btn",
+                  )
+                  ManoButton(
+                    text = "سرنگ",
+                    onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('syringe');") },
+                    variant = ManoButtonVariant.Tonal,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    testTag = "studio_3d_focus_syringe_btn",
+                  )
+                  ManoButton(
+                    text = "تب‌سنج",
+                    onClick = { runJs("window.Mano3D && window.Mano3D.focusTarget('thermometer');") },
+                    variant = ManoButtonVariant.Tonal,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    testTag = "studio_3d_focus_thermometer_btn",
+                  )
                 }
               }
               Slider(
@@ -993,21 +996,20 @@ fun Pediatric3DStudioScreen(
                   horizontalArrangement = Arrangement.SpaceBetween,
                   verticalAlignment = Alignment.CenterVertically,
                 ) {
-                  OutlinedButton(
+                  ManoButton(
+                    text = "مرحله قبل",
                     onClick = { weighingStep = if (weighingStep <= 1) 4 else weighingStep - 1 },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("weighing_prev_step_btn"),
-                  ) {
-                    Text("مرحله قبل", style = MaterialTheme.typography.labelMedium)
-                  }
-                  TextButton(
+                    variant = ManoButtonVariant.Outlined,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    testTag = "weighing_prev_step_btn",
+                  )
+                  ManoButton(
+                    text = if (weighingStep < 4) "مرحله بعد (${weighingStep + 1}/4)" else "شروع مجدد از مرحله ۱",
                     onClick = { weighingStep = if (weighingStep >= 4) 1 else weighingStep + 1 },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("weighing_next_step_btn"),
-                  ) {
-                    Text(
-                      text = if (weighingStep < 4) "مرحله بعد (${weighingStep + 1}/4)" else "شروع مجدد از مرحله ۱",
-                      style = MaterialTheme.typography.labelMedium,
-                    )
-                  }
+                    variant = ManoButtonVariant.Secondary,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    testTag = "weighing_next_step_btn",
+                  )
                 }
               }
             } else {
@@ -1061,9 +1063,13 @@ fun Pediatric3DStudioScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                   )
-                  TextButton(onClick = onBack) {
-                    Text("بستن")
-                  }
+                  ManoButton(
+                    text = "بستن",
+                    onClick = onBack,
+                    variant = ManoButtonVariant.Outlined,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                    testTag = "studio_3d_close_btn",
+                  )
                 }
               }
             }

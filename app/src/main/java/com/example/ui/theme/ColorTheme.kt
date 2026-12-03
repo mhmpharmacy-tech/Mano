@@ -449,7 +449,7 @@ data class ManoComponentShapes(
   val card: RoundedCornerShape = RoundedCornerShape(18.dp),
   val featuredCard: RoundedCornerShape = RoundedCornerShape(20.dp),
   val heroCard: RoundedCornerShape = RoundedCornerShape(20.dp),
-  val floatingDock: RoundedCornerShape = RoundedCornerShape(22.dp),
+  val floatingDock: RoundedCornerShape = RoundedCornerShape(18.dp),
   val pill: RoundedCornerShape = RoundedCornerShape(50),
 )
 
@@ -460,7 +460,7 @@ val ManoShapes = Shapes(
   small = RoundedCornerShape(12.dp),
   medium = RoundedCornerShape(18.dp),
   large = RoundedCornerShape(20.dp),
-  extraLarge = RoundedCornerShape(22.dp),
+  extraLarge = RoundedCornerShape(20.dp),
 )
 
 @Immutable

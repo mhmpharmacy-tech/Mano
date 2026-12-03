@@ -21,12 +21,9 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -290,9 +287,9 @@ fun PediatricSuspensionReferenceCard(modifier: Modifier = Modifier) {
 
   Surface(
     color = manoCardSurface(),
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, manoBorderColor()),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("pediatric_suspension_reference_card"),
   ) {
     Column(
@@ -330,24 +327,23 @@ fun PediatricSuspensionReferenceCard(modifier: Modifier = Modifier) {
         }
       }
 
-      OutlinedTextField(
+      ManoInput(
         value = query,
         onValueChange = { query = it },
-        placeholder = { Text("جست‌وجو: آموکسی‌سیلین، کوآموکسی‌کلاو، آزیترومایسین، سفیکسیم، ستیریزین...", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
+        label = "جست‌وجو در سوسپانسیون‌ها",
+        placeholder = "آموکسی‌سیلین، کوآموکسی‌کلاو، آزیترومایسین، سفیکسیم، ستیریزین...",
+        leadingIcon = Icons.Rounded.Search,
         trailingIcon = {
           if (query.isNotEmpty()) {
-            IconButton(
+            ManoIconButton(
+              icon = Icons.Rounded.Close,
+              contentDescription = "پاک کردن جست‌وجو",
               onClick = { query = "" },
-              modifier = Modifier.minimumInteractiveComponentSize(),
-            ) {
-              Icon(Icons.Rounded.Close, contentDescription = "پاک کردن جست‌وجو", modifier = Modifier.size(18.dp))
-            }
+              testTag = "suspension_reference_search_clear",
+            )
           }
         },
-        singleLine = true,
-        shape = RoundedCornerShape(14.dp),
-        modifier = Modifier.fillMaxWidth().testTag("suspension_reference_search"),
+        testTag = "suspension_reference_search",
       )
 
       visible.forEach { item ->
@@ -488,9 +484,9 @@ fun VerifiedInfantFormulaGuideCard(
 
   Surface(
     color = manoCardSurface(),
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, manoBorderColor()),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("verified_infant_formula_guide_card"),
   ) {
     Column(

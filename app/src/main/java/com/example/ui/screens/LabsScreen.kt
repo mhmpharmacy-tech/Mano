@@ -35,11 +35,9 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -67,6 +65,7 @@ import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoClinicalAlert
 import com.example.ui.components.ManoCompactScreenHeader
+import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoInput
 import com.example.ui.components.SectionCard
 import com.example.ui.theme.CautionAmber
@@ -308,12 +307,12 @@ fun LabsScreen(
                       color = colors.muted,
                     )
                   }
-                  IconButton(
+                  ManoIconButton(
+                    icon = Icons.Rounded.DeleteOutline,
+                    contentDescription = "حذف گزارش آزمایش",
                     onClick = { onDeleteLabReview(record.id) },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف گزارش آزمایش", tint = dangerAccent)
-                  }
+                    tint = dangerAccent,
+                  )
                 }
                 Text(record.headlineFa, style = MaterialTheme.typography.bodySmall, color = colors.ink)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -425,20 +424,14 @@ fun LabsScreen(
               }
             }
 
-            TextButton(
+            ManoButton(
+              text = "نکته سنی و آزمایشگاهی این پنل",
               onClick = { showAgeContext = !showAgeContext },
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-            ) {
-              Text(
-                text = "نکته سنی و آزمایشگاهی این پنل",
-                style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier.weight(1f),
-              )
-              Icon(
-                imageVector = if (showAgeContext) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = if (showAgeContext) "بستن نکته سنی" else "نمایش نکته سنی",
-              )
-            }
+              variant = ManoButtonVariant.Outlined,
+              trailingIcon = if (showAgeContext) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+              fullWidth = true,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            )
             if (showAgeContext) {
               Text(
                 text = panel.ageContextWarningFa,

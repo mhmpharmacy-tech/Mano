@@ -27,7 +27,6 @@ import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -69,9 +68,9 @@ fun ManoCompactScreenHeader(
 ) {
   Surface(
     color = manoCardSurface(),
-    shape = RoundedCornerShape(20.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, accentColor.copy(alpha = 0.28f)),
-    shadowElevation = 2.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth(),
   ) {
     Row(
@@ -239,7 +238,7 @@ fun ManoFlowchartIconTile(
     color = if (selected) accentColor.copy(alpha = 0.14f) else manoCardSurface(),
     shape = shape,
     border = BorderStroke(if (selected) 1.5.dp else 1.dp, if (selected) accentColor else accentColor.copy(alpha = 0.28f)),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.dp,
     modifier =
       modifier
         .clip(shape)
@@ -377,12 +376,11 @@ fun ManoFlowDetailBottomSheet(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
-        IconButton(
+        ManoIconButton(
+          icon = Icons.Rounded.Close,
+          contentDescription = "بستن",
           onClick = onDismiss,
-          modifier = Modifier.minimumInteractiveComponentSize(),
-        ) {
-          Icon(Icons.Rounded.Close, contentDescription = "بستن")
-        }
+        )
       }
       content()
       Spacer(Modifier.height(20.dp))

@@ -44,18 +44,11 @@ import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -90,7 +83,12 @@ import com.example.notifications.CareReminderPreset
 import com.example.notifications.CareReminderScheduler
 import com.example.ui.components.CareFollowUpCard
 import com.example.ui.components.LtrText
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCircularProgressSize
+import com.example.ui.components.ManoDialog
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import com.example.ui.components.SectionCard
 import com.example.ui.theme.CautionAmber
@@ -104,7 +102,6 @@ import com.example.ui.theme.DeepForest
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.OrbitCyan
-import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SoftLavender
 import com.example.ui.theme.SoftSage
 import com.example.ui.theme.SuccessEmerald
@@ -358,12 +355,13 @@ private fun CareCardsContent(
                   style = MaterialTheme.typography.bodySmall,
                   color = colors.ink,
                 )
-                OutlinedButton(
+                ManoButton(
+                  text = "ورود و ارتباط با داروساز",
                   onClick = onAskPharmacist,
-                  modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("care_cards_go_pharmacist_btn"),
-                ) {
-                  Text("ورود و ارتباط با داروساز")
-                }
+                  variant = ManoButtonVariant.Secondary,
+                  fullWidth = true,
+                  testTag = "care_cards_go_pharmacist_btn",
+                )
               }
             }
           } else {
@@ -378,15 +376,15 @@ private fun CareCardsContent(
                 fontWeight = FontWeight.Bold,
                 color = forestAccent,
               )
-              OutlinedButton(
+              ManoButton(
+                text = "به‌روزرسانی",
                 onClick = { refresh++ },
+                variant = ManoButtonVariant.Secondary,
                 enabled = !loading && !busy,
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("care_cards_refresh_btn"),
-              ) {
-                Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("به‌روزرسانی")
-              }
+                leadingIcon = Icons.Rounded.Refresh,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                testTag = "care_cards_refresh_btn",
+              )
             }
           }
         }
@@ -722,15 +720,16 @@ private fun CareCardPresentation(
           )
         }
       }
-      TextButton(
+      ManoButton(
+        text = if (expanded) "بستن جزئیات" else "مشاهده کارت",
         onClick = {
           val next = !expanded
           expanded = next
           if (next) onOpen()
         },
-      ) {
-        Text(if (expanded) "بستن جزئیات" else "مشاهده کارت")
-      }
+        variant = ManoButtonVariant.Outlined,
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+      )
     }
 
     if (expanded) {
@@ -814,15 +813,16 @@ private fun CareCardPresentation(
           modifier = Modifier.fillMaxWidth(),
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          OutlinedButton(
+          ManoButton(
+            text = if (showQrSharePreview) "بستن کارت اشتراک" else "پیش‌نمایش کارت اشتراک",
             onClick = { showQrSharePreview = !showQrSharePreview },
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-          ) {
-            Icon(Icons.Rounded.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(if (showQrSharePreview) "بستن کارت اشتراک" else "پیش‌نمایش کارت اشتراک")
-          }
-          OutlinedButton(
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.QrCode2,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
+          ManoButton(
+            text = "کپی خلاصه",
             onClick = {
               val summary =
                 buildString {
@@ -835,14 +835,14 @@ private fun CareCardPresentation(
               val copied = ManoLinkShareHelper.copyToClipboard(context, "MANO Care Card", summary, sensitive = true)
               onShowFeedback(if (copied) "خلاصه کارت در حافظه موقت کپی شد؛ با احتیاط به اشتراک بگذارید." else "کپی خلاصه ممکن نشد.")
             },
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-          ) {
-            Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("کپی خلاصه")
-          }
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.ContentCopy,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
         }
-        OutlinedButton(
+        ManoButton(
+          text = "خروجی PDF آماده چاپ کارت مراقبت",
           onClick = {
             val body =
               buildString {
@@ -875,12 +875,11 @@ private fun CareCardPresentation(
               )
             if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد.")
           },
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("care_card_pdf_btn"),
-        ) {
-          Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-          Spacer(Modifier.width(6.dp))
-          Text("خروجی PDF آماده چاپ کارت مراقبت")
-        }
+          variant = ManoButtonVariant.Secondary,
+          leadingIcon = Icons.Rounded.PictureAsPdf,
+          fullWidth = true,
+          testTag = "care_card_pdf_btn",
+        )
         if (showQrSharePreview) {
           val qrUrl = "${ManoDomainLinks.homeUrl()}/care-card/${card.shareToken}"
           val qrBitmap = remember(qrUrl) { PharmacyQrCard.createQrBitmap(qrUrl) }
@@ -965,121 +964,116 @@ private fun CareCardPresentation(
 
       // Live Interaction Controls vs Guest CTA
       if (card.isEducationalSample) {
-        Button(
+        ManoButton(
+          text = "درخواست کارت اختصاصی از داروساز",
           onClick = onAskPharmacist,
-          colors = ButtonDefaults.buttonColors(containerColor = DeepForest, contentColor = PureWhite),
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("care_card_sample_ask_btn"),
-        ) {
-          Text("درخواست کارت اختصاصی از داروساز")
-        }
+          fullWidth = true,
+          testTag = "care_card_sample_ask_btn",
+        )
       } else if (card.closedAtMs == null) {
         HorizontalDivider(color = manoBorderColor())
         if (!staff) {
-          Button(
+          ManoButton(
+            text = "گزارش مصرف توسط والد",
             enabled = !busy,
             onClick = { confirmDoseReport = true },
-            colors = ButtonDefaults.buttonColors(containerColor = DeepForest, contentColor = PureWhite),
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-          ) {
-            Text("گزارش مصرف توسط والد")
-          }
+            fullWidth = true,
+          )
           Text(
             text = "این گزارش فقط زمان ثبت را ذخیره می‌کند و جایگزین تأیید مقدار مصرف یا ساعت دقیق درمان توسط داروساز نیست.",
             style = MaterialTheme.typography.bodySmall,
             color = colors.muted,
           )
           if (confirmDoseReport) {
-            AlertDialog(
+            ManoDialog(
+              title = "تأیید گزارش مصرف",
               onDismissRequest = { confirmDoseReport = false },
-              title = { Text("تأیید گزارش مصرف") },
-              text = { Text("آیا مصرف دارو را گزارش می‌کنید؟ این ثبت به‌معنی تأیید مقدار یا ساعت واقعی مصرف توسط داروساز نیست.") },
-              confirmButton = {
-                TextButton(
-                  enabled = !busy,
-                  onClick = {
-                    confirmDoseReport = false
-                    onSubmitAction("dose", emptyMap())
-                  },
-                ) { Text("ثبت گزارش") }
+              confirmLabel = "ثبت گزارش",
+              onConfirm = {
+                confirmDoseReport = false
+                onSubmitAction("dose", emptyMap())
               },
-              dismissButton = { TextButton(onClick = { confirmDoseReport = false }) { Text("انصراف") } },
-            )
+              dismissLabel = "انصراف",
+            ) {
+              Text("آیا مصرف دارو را گزارش می‌کنید؟ این ثبت به‌معنی تأیید مقدار یا ساعت واقعی مصرف توسط داروساز نیست.")
+            }
           }
         }
 
-        OutlinedTextField(
+        ManoInput(
           value = replyOrQuestionText,
           onValueChange = { replyOrQuestionText = it },
-          label = { Text(if (staff) "پاسخ یا توصیه تکمیلی داروساز" else "سؤال یا گزارش وضعیت کودک") },
-          minLines = 2,
-          modifier = Modifier.fillMaxWidth(),
+          label = if (staff) "پاسخ یا توصیه تکمیلی داروساز" else "سؤال یا گزارش وضعیت کودک",
+          singleLine = false,
         )
 
         if (staff) {
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            Button(
+            ManoButton(
+              text = "ثبت پاسخ",
               enabled = !busy && replyOrQuestionText.isNotBlank(),
               onClick = {
                 val txt = replyOrQuestionText
                 replyOrQuestionText = ""
                 onSubmitAction("reply", mapOf("text" to txt))
               },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) { Text("ثبت پاسخ") }
-            OutlinedButton(
+              modifier = Modifier.weight(1f),
+            )
+            ManoButton(
+              text = "ویرایش کارت",
               enabled = !busy,
               onClick = onToggleRevise,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) {
-              Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("ویرایش کارت")
-            }
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.Edit,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+            )
           }
-          TextButton(
+          ManoButton(
+            text = "پایان پیگیری و بستن کارت",
             enabled = !busy,
             onClick = { confirmCloseFollowUp = true },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-          ) {
-            Text("پایان پیگیری و بستن کارت", color = dangerAccent)
-          }
+            variant = ManoButtonVariant.Destructive,
+            fullWidth = true,
+          )
           if (confirmCloseFollowUp) {
-            AlertDialog(
+            ManoDialog(
+              title = "تأیید پایان پیگیری",
               onDismissRequest = { confirmCloseFollowUp = false },
-              title = { Text("تأیید پایان پیگیری") },
-              text = { Text("پس از بستن کارت، ثبت پاسخ یا گزارش جدید ممکن نیست. آیا پیگیری این پرونده به پایان رسیده است؟") },
-              confirmButton = {
-                TextButton(
-                  enabled = !busy,
-                  onClick = {
-                    confirmCloseFollowUp = false
-                    onSubmitAction("close", emptyMap())
-                  },
-                ) { Text("بستن کارت") }
+              confirmLabel = "بستن کارت",
+              onConfirm = {
+                confirmCloseFollowUp = false
+                onSubmitAction("close", emptyMap())
               },
-              dismissButton = { TextButton(onClick = { confirmCloseFollowUp = false }) { Text("انصراف") } },
-            )
+              dismissLabel = "انصراف",
+              destructive = true,
+            ) {
+              Text("پس از بستن کارت، ثبت پاسخ یا گزارش جدید ممکن نیست. آیا پیگیری این پرونده به پایان رسیده است؟")
+            }
           }
         } else {
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            Button(
+            ManoButton(
+              text = "گزارش پیگیری",
               enabled = !busy && replyOrQuestionText.isNotBlank(),
               onClick = {
                 val txt = replyOrQuestionText
                 replyOrQuestionText = ""
                 onSubmitAction("checkin", mapOf("text" to txt))
               },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) { Text("گزارش پیگیری") }
-            OutlinedButton(
+              modifier = Modifier.weight(1f),
+            )
+            ManoButton(
+              text = "پرسش جدید",
               enabled = !busy && replyOrQuestionText.isNotBlank(),
               onClick = {
                 val txt = replyOrQuestionText
                 replyOrQuestionText = ""
                 onSubmitAction("question", mapOf("text" to txt))
               },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-            ) { Text("پرسش جدید") }
+              variant = ManoButtonVariant.Secondary,
+              modifier = Modifier.weight(1f),
+            )
           }
         }
       }
@@ -1116,29 +1110,28 @@ private fun CareCardStaffComposer(
         "pharmacyNameFa" to "نام داروخانه صادرکننده",
       )
     requiredFields.forEach { (key, label) ->
-      OutlinedTextField(
+      ManoInput(
         value = fields[key].orEmpty(),
         onValueChange = { fields[key] = it },
-        label = { Text(label) },
-        modifier = Modifier.fillMaxWidth(),
+        label = label,
+        singleLine = key != "instructions",
       )
     }
     optionalStructuredFields.forEach { (key, label) ->
-      OutlinedTextField(
+      ManoInput(
         value = fields[key].orEmpty(),
         onValueChange = { fields[key] = it },
-        label = { Text(label) },
-        modifier = Modifier.fillMaxWidth(),
+        label = label,
+        singleLine = key != "precautions",
       )
     }
-    Button(
+    ManoButton(
+      text = submitLabelFa,
       enabled = !busy && requiredFields.all { !fields[it.first].isNullOrBlank() },
       onClick = onSubmit,
-      colors = ButtonDefaults.buttonColors(containerColor = DeepForest, contentColor = PureWhite),
-      modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-    ) {
-      Text(submitLabelFa)
-    }
+      loading = busy,
+      fullWidth = true,
+    )
   }
 }
 
@@ -1219,12 +1212,13 @@ private fun CareRemindersSectionCard(
 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       CareReminderPreset.entries.forEach { preset ->
-        OutlinedButton(
+        ManoButton(
+          text = preset.labelFa,
           onClick = { requestAndSchedule(preset) },
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("care_reminder_preset_${preset.kind}"),
-        ) {
-          Text(preset.labelFa, style = MaterialTheme.typography.labelMedium)
-        }
+          variant = ManoButtonVariant.Secondary,
+          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+          testTag = "care_reminder_preset_${preset.kind}",
+        )
       }
     }
 
@@ -1252,12 +1246,13 @@ private fun CareRemindersSectionCard(
               Text(rem.labelFa, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.ink)
               Text("${rem.careCardTitleFa} • موعد: ${rem.triggerAtLabelFa}", style = MaterialTheme.typography.labelSmall, color = colors.muted)
             }
-            IconButton(
+            ManoIconButton(
+              icon = Icons.Rounded.DeleteOutline,
+              contentDescription = "لغو یادآور",
               onClick = { onCancel(rem.workName) },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("care_reminder_cancel_${rem.id}"),
-            ) {
-              Icon(Icons.Rounded.DeleteOutline, contentDescription = "لغو یادآور", tint = dangerAccent)
-            }
+              tint = dangerAccent,
+              testTag = "care_reminder_cancel_${rem.id}",
+            )
           }
         }
       }
@@ -1312,12 +1307,12 @@ private fun SavedFollowUpHistorySectionCard(
                 Text(rec.headlineFa, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.ink)
                 Text("${rec.careCardTitleFa} • ${rec.createdAtLabelFa}", style = MaterialTheme.typography.labelSmall, color = colors.muted)
               }
-              IconButton(
+              ManoIconButton(
+                icon = Icons.Rounded.DeleteOutline,
+                contentDescription = "حذف سابقه پیگیری",
                 onClick = { onDelete(rec.id) },
-                modifier = Modifier.minimumInteractiveComponentSize(),
-              ) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف سابقه پیگیری", tint = dangerAccent)
-              }
+                tint = dangerAccent,
+              )
             }
             if (rec.sentToPharmacistQueue) {
               Text(
@@ -1330,7 +1325,8 @@ private fun SavedFollowUpHistorySectionCard(
             if (rec.parentNoteFa.isNotBlank()) {
               Text("یادداشت: ${rec.parentNoteFa}", style = MaterialTheme.typography.bodySmall, color = colors.muted)
             }
-            OutlinedButton(
+            ManoButton(
+              text = "خروجی PDF",
               onClick = {
                 val res =
                   ClinicalReportPdfHelper.generateAndSharePdf(
@@ -1343,12 +1339,10 @@ private fun SavedFollowUpHistorySectionCard(
                   )
                 if (res.isFailure) onShowFeedback("امکان ساخت PDF فراهم نشد.")
               },
-              modifier = Modifier.minimumInteractiveComponentSize(),
-            ) {
-              Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("خروجی PDF")
-            }
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.PictureAsPdf,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+            )
           }
         }
       }

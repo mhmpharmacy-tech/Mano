@@ -29,19 +29,12 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import com.example.ui.components.ManoCircularProgressSize
-import com.example.ui.components.ManoHealthRingTone
-import com.example.ui.components.ManoTurquoiseLoadingRing
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -69,7 +62,12 @@ import com.example.ui.components.AgeSelectorRow
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.EmptyState
 import com.example.ui.components.LtrText
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoFramedIllustration
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.SourceBadge
@@ -129,25 +127,23 @@ fun FaqScreen(
             ManoFramedIllustration(R.drawable.mano_orbit_attentive, "مانو کید، همراه پرسش‌های والدین", width = 48.dp, aspectRatio = 1f)
             Text("پرسش‌های والدین", style = MaterialTheme.typography.titleLarge)
           }
-          OutlinedTextField(
+          ManoInput(
             value = query,
             onValueChange = { showAssistant = false; onQueryChange(it) },
-            label = { Text("پرسش یا موضوع را جست‌وجو کنید") },
-            placeholder = { Text("مثلاً تب، شیرخشک یا یبوست") },
-            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+            label = "پرسش یا موضوع را جست‌وجو کنید",
+            placeholder = "مثلاً تب، شیرخشک یا یبوست",
+            leadingIcon = Icons.Rounded.Search,
             trailingIcon = {
               if (query.isNotEmpty()) {
-                IconButton(
+                ManoIconButton(
+                  icon = Icons.Rounded.Close,
+                  contentDescription = "پاک کردن جست‌وجو",
                   onClick = { onQueryChange("") },
-                  modifier = Modifier.minimumInteractiveComponentSize(),
-                ) {
-                  Icon(Icons.Rounded.Close, contentDescription = "پاک کردن جست‌وجو")
-                }
+                  testTag = "faq_search_clear",
+                )
               }
             },
-            singleLine = true,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.fillMaxWidth().testTag("faq_search_input"),
+            testTag = "faq_search_input",
           )
         }
       }
@@ -167,10 +163,12 @@ fun FaqScreen(
       }
 
       item {
-        androidx.compose.material3.TextButton(onClick = { showAssistant = !showAssistant },
-          modifier = Modifier.testTag("faq_toggle_assistant")) {
-          Text(if (showAssistant) "بستن دستیار آموزشی" else "پرسیدن از دستیار هوش مصنوعی")
-        }
+        ManoButton(
+          text = if (showAssistant) "بستن دستیار آموزشی" else "پرسیدن از دستیار هوش مصنوعی",
+          onClick = { showAssistant = !showAssistant },
+          variant = ManoButtonVariant.Outlined,
+          testTag = "faq_toggle_assistant",
+        )
       }
       // دستیار آموزشی؛ پاسخ هوش مصنوعی (MANO Documented Q&A Assistant)
       if (showAssistant) item {
@@ -234,33 +232,24 @@ fun FaqScreen(
             }
           }
 
-          OutlinedTextField(
+          ManoInput(
             value = assistantQuestionInput,
             onValueChange = { assistantQuestionInput = it },
-            label = { Text("سوال شما از دستیار مستند (مثلاً نحوه نگهداری شربت آنتی‌بیوتیک)") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("documented_qa_input"),
+            label = "سوال شما از دستیار مستند (مثلاً نحوه نگهداری شربت آنتی‌بیوتیک)",
+            testTag = "documented_qa_input",
           )
 
-          Button(
+          val isQaLoading = documentedQaState is DocumentedQaUiState.Loading
+          ManoButton(
+            text = if (isQaLoading) "در حال تولید پاسخ آموزشی..." else "دریافت پاسخ آموزشی",
             onClick = { onAskDocumentedQuestion(assistantQuestionInput.ifBlank { query }) },
-            enabled = documentedQaState !is DocumentedQaUiState.Loading && assistantQuestionInput.ifBlank { query }.trim().length >= 4,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("documented_qa_submit_btn"),
-          ) {
-            if (documentedQaState is DocumentedQaUiState.Loading) {
-              ManoTurquoiseLoadingRing(
-                size = ManoCircularProgressSize.COMPACT,
-                tone = ManoHealthRingTone.ON_PRIMARY,
-                contentDescriptionFa = "در حال تولید پاسخ آموزشی",
-              )
-              Spacer(Modifier.width(8.dp))
-              Text("در حال تولید پاسخ آموزشی...")
-            } else {
-              Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(8.dp))
-              Text("دریافت پاسخ آموزشی")
-            }
-          }
+            variant = ManoButtonVariant.Primary,
+            enabled = !isQaLoading && assistantQuestionInput.ifBlank { query }.trim().length >= 4,
+            loading = isQaLoading,
+            fullWidth = true,
+            leadingIcon = Icons.AutoMirrored.Rounded.MenuBook,
+            testTag = "documented_qa_submit_btn",
+          )
 
           when (documentedQaState) {
             DocumentedQaUiState.Idle -> Unit
@@ -359,15 +348,17 @@ fun FaqScreen(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween,
           modifier = Modifier.fillMaxWidth()) {
           Text("${measurementNumberFa(faqs.size.toDouble())} پرسش", style = MaterialTheme.typography.labelLarge)
-          androidx.compose.material3.TextButton(onClick = { showFilters = !showFilters },
-            modifier = Modifier.testTag("faq_toggle_filters")) {
-            val selected = listOfNotNull(selectedCategory?.labelFa, selectedAgeBand?.labelFa).joinToString("، ")
-            Text(when {
+          val selected = listOfNotNull(selectedCategory?.labelFa, selectedAgeBand?.labelFa).joinToString("، ")
+          ManoButton(
+            text = when {
               showFilters -> "بستن فیلترها"
               selected.isNotEmpty() -> "فیلترها: $selected"
               else -> "فیلتر سن و موضوع"
-            })
-          }
+            },
+            onClick = { showFilters = !showFilters },
+            variant = ManoButtonVariant.Outlined,
+            testTag = "faq_toggle_filters",
+          )
         }
       }
       if (showFilters) item {
@@ -414,7 +405,9 @@ fun FaqScreen(
           val expanded = faq.id in expandedIds
           Card(
             onClick = { onToggleExpand(faq.id) },
-            shape = RoundedCornerShape(16.dp),
+            shape = ManoComponentDefaults.CardShape,
+            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            border = BorderStroke(ManoComponentDefaults.SubtleBorderWidth, manoBorderColor()),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             modifier = Modifier.fillMaxWidth().testTag("faq_card_${faq.id}"),
           ) {

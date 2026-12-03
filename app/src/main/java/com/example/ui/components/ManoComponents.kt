@@ -44,8 +44,6 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -53,12 +51,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -72,7 +67,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -341,7 +335,7 @@ fun ManoPoseAvatar(
     color = if (isDark) DarkSurfaceHigh else LightMint,
     shape = shape,
     border = BorderStroke(1.2.dp, accentTint.copy(alpha = if (isDark) 0.52f else 0.38f)),
-    shadowElevation = 3.dp,
+    shadowElevation = 0.dp,
     modifier =
       modifier
         .size(size)
@@ -446,7 +440,7 @@ fun ManoFramedIllustration(
     color = PureWhite,
     shape = shape,
     border = BorderStroke(1.3.dp, accentColor.copy(alpha = 0.28f)),
-    shadowElevation = 3.dp,
+    shadowElevation = 0.dp,
     modifier =
       modifier
         .width(width)
@@ -563,8 +557,6 @@ fun SeverityAlert(
           Icons.Rounded.CheckCircle,
         )
     }
-  val actionTextColor = if (isDark) DarkBackground else PureWhite
-
   val spacing = ManoTheme.spacing
   Surface(
     color = bg,
@@ -604,13 +596,12 @@ fun SeverityAlert(
         color = MaterialTheme.colorScheme.onSurface,
       )
       if (actionLabel != null && onAction != null) {
-        Button(
+        ManoButton(
+          text = actionLabel,
           onClick = onAction,
-          colors = ButtonDefaults.buttonColors(containerColor = fg, contentColor = actionTextColor),
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("severity_alert_action"),
-        ) {
-          Text(actionLabel)
-        }
+          variant = if (severity == AlertSeverity.DANGER) ManoButtonVariant.Destructive else ManoButtonVariant.Secondary,
+          testTag = "severity_alert_action",
+        )
       }
     }
   }
@@ -806,16 +797,13 @@ fun ArticleCard(
           }
           SourceBadge(reviewStatus = article.review.status)
         }
-        IconButton(
+        ManoIconButton(
+          icon = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+          contentDescription = if (isBookmarked) "حذف نشان مقاله" else "نشان‌گذاری مقاله",
           onClick = onToggleBookmark,
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("bookmark_${article.slug}"),
-        ) {
-          Icon(
-            imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-            contentDescription = if (isBookmarked) "حذف نشان مقاله" else "نشان‌گذاری مقاله",
-            tint = if (isBookmarked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-          )
-        }
+          selected = isBookmarked,
+          testTag = "bookmark_${article.slug}",
+        )
       }
 
       Text(
@@ -1229,19 +1217,14 @@ fun PharmacistCtaCard(
         }
       }
       Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-      Button(
+      ManoButton(
+        text = "پرسش از داروساز",
         onClick = onClick,
-        colors =
-          ButtonDefaults.buttonColors(
-            containerColor = connectAccent,
-            contentColor = if (isDark) DarkBackground else PureWhite,
-          ),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("pharmacist_cta_button"),
-      ) {
-        Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
-        Text("پرسش از داروساز")
-      }
+        variant = ManoButtonVariant.Tonal,
+        fullWidth = true,
+        leadingIcon = Icons.Rounded.LocalPharmacy,
+        testTag = "pharmacist_cta_button",
+      )
     }
   }
 }
@@ -1341,11 +1324,12 @@ fun EmptyState(
       Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
       Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
       if (actionLabel != null && onAction != null) {
-        OutlinedButton(onClick = onAction, modifier = Modifier.minimumInteractiveComponentSize()) {
-          Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-          Spacer(Modifier.width(6.dp))
-          Text(actionLabel)
-        }
+        ManoButton(
+          text = actionLabel,
+          onClick = onAction,
+          variant = ManoButtonVariant.Outlined,
+          leadingIcon = Icons.Rounded.Refresh,
+        )
       }
     }
   }
@@ -1390,12 +1374,12 @@ fun RadialTopicSelector(
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
-      TextButton(
+      ManoButton(
+        text = if (useRadialView) "نمایش فهرست استاندارد" else "نمای چرخ موضوعات",
         onClick = { useRadialView = !useRadialView },
-        modifier = Modifier.minimumInteractiveComponentSize().testTag("toggle_radial_view"),
-      ) {
-        Text(if (useRadialView) "نمایش فهرست استاندارد" else "نمای چرخ موضوعات")
-      }
+        variant = ManoButtonVariant.Outlined,
+        testTag = "toggle_radial_view",
+      )
     }
 
     if (useRadialView) {
@@ -1417,18 +1401,18 @@ fun RadialTopicSelector(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
           ) {
-            OutlinedButton(
+            ManoButton(
+              text = "قبلی",
               onClick = { wheelOffset -= 1f },
-              modifier = Modifier.minimumInteractiveComponentSize().semantics { contentDescription = "چرخش به موضوع قبلی" },
-            ) {
-              Text("قبلی")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Outlined,
+              modifier = Modifier.semantics { contentDescription = "چرخش به موضوع قبلی" },
+            )
+            ManoButton(
+              text = "بعدی",
               onClick = { wheelOffset += 1f },
-              modifier = Modifier.minimumInteractiveComponentSize().semantics { contentDescription = "چرخش به موضوع بعدی" },
-            ) {
-              Text("بعدی")
-            }
+              variant = ManoButtonVariant.Outlined,
+              modifier = Modifier.semantics { contentDescription = "چرخش به موضوع بعدی" },
+            )
           }
           FlowRow(
             maxItemsInEachRow = 2,

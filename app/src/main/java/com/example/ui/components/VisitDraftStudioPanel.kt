@@ -30,17 +30,11 @@ import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -104,9 +98,9 @@ fun VisitDraftEntryBannerCard(
   val sageAccent = manoSemanticAccent(SageCare, DarkSage)
   Surface(
     color = ManoTheme.colors.heroBannerTint,
-    shape = RoundedCornerShape(20.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, primary.copy(alpha = 0.24f)),
-    shadowElevation = 2.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().manoFloatingGlass(intensity = 0.70f, enableSheen = true),
   ) {
     Column(modifier = Modifier.padding(spacing.cardPadding), verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap)) {
@@ -150,20 +144,16 @@ fun VisitDraftEntryBannerCard(
         }
       }
 
-      Button(
+      ManoButton(
+        text =
+          if (savedDraftsCount > 0) "تولید پیش‌نویس جدید / مشاهده $savedDraftsCount ذخیره"
+          else "تولید و ذخیره پیش‌نویس هوشمند ویزیت",
         onClick = onOpenStudio,
-        colors = ButtonDefaults.buttonColors(containerColor = primary),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag(buttonTag),
-      ) {
-        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(
-          text =
-            if (savedDraftsCount > 0) "تولید پیش‌نویس جدید / مشاهده $savedDraftsCount ذخیره"
-            else "تولید و ذخیره پیش‌نویس هوشمند ویزیت",
-          fontWeight = FontWeight.Bold,
-        )
-      }
+        variant = ManoButtonVariant.Primary,
+        fullWidth = true,
+        leadingIcon = Icons.Rounded.AutoAwesome,
+        testTag = buttonTag,
+      )
     }
   }
 }
@@ -291,12 +281,12 @@ fun VisitDraftStudioContent(
           )
         }
       }
-      IconButton(
+      ManoIconButton(
+        icon = Icons.Rounded.Close,
+        contentDescription = "بستن پنجره پیش‌نویس",
         onClick = onClose,
-        modifier = Modifier.minimumInteractiveComponentSize().testTag("visit_draft_close_btn"),
-      ) {
-        Icon(Icons.Rounded.Close, contentDescription = "بستن پنجره پیش‌نویس")
-      }
+        testTag = "visit_draft_close_btn",
+      )
     }
 
     // Live Context Summary Chips from Timeline + Symptom Navigator
@@ -320,31 +310,26 @@ fun VisitDraftStudioContent(
       }
     }
 
-    OutlinedTextField(
+    ManoInput(
       value = parentNoteInput,
       onValueChange = { parentNoteInput = it },
-      label = { Text("پرسش یا یادداشت اضافه برای پزشک (اختیاری)") },
-      placeholder = { Text("مثلاً: از دیشب بی‌اشتها شده و فقط مایعات می‌خورد...") },
-      minLines = 2,
-      maxLines = 4,
-      shape = RoundedCornerShape(14.dp),
-      modifier = Modifier.fillMaxWidth().testTag("visit_draft_parent_note_input"),
+      label = "پرسش یا یادداشت اضافه برای پزشک (اختیاری)",
+      placeholder = "مثلاً: از دیشب بی‌اشتها شده و فقط مایعات می‌خورد...",
+      singleLine = false,
+      testTag = "visit_draft_parent_note_input",
     )
 
-    Button(
+    ManoButton(
+      text =
+        if (draftUiState is VisitDraftUiState.Streaming) "در حال تولید با دستیار هوشمند..."
+        else "تولید و ذخیره پیش‌نویس هوشمند",
       onClick = { onGenerateAndSave(parentNoteInput) },
       enabled = draftUiState !is VisitDraftUiState.Streaming,
-      modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("generate_save_visit_draft_btn"),
-    ) {
-      Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-      Spacer(Modifier.width(8.dp))
-      Text(
-        text =
-          if (draftUiState is VisitDraftUiState.Streaming) "در حال تولید با دستیار هوشمند..."
-          else "تولید و ذخیره پیش‌نویس هوشمند",
-        fontWeight = FontWeight.Bold,
-      )
-    }
+      loading = draftUiState is VisitDraftUiState.Streaming,
+      fullWidth = true,
+      leadingIcon = Icons.Rounded.AutoAwesome,
+      testTag = "generate_save_visit_draft_btn",
+    )
 
     when (draftUiState) {
       is VisitDraftUiState.Idle -> {
@@ -422,50 +407,49 @@ fun VisitDraftStudioContent(
               }
             }
 
-            OutlinedTextField(
+            ManoInput(
               value = draftUiState.titleFa,
               onValueChange = { onEditDraft(it, null) },
-              label = { Text("عنوان پیش‌نویس") },
+              label = "عنوان پیش‌نویس",
               singleLine = true,
-              modifier = Modifier.fillMaxWidth().testTag("visit_draft_title_input"),
+              testTag = "visit_draft_title_input",
             )
 
-            OutlinedTextField(
+            ManoInput(
               value = draftUiState.draftTextFa,
               onValueChange = { onEditDraft(null, it) },
-              label = { Text("متن پیش‌نویس برای پزشک (قابل ویرایش)") },
-              minLines = 6,
-              maxLines = 14,
-              modifier = Modifier.fillMaxWidth().testTag("visit_draft_body_input"),
+              label = "متن پیش‌نویس برای پزشک (قابل ویرایش)",
+              singleLine = false,
+              testTag = "visit_draft_body_input",
             )
 
             Row(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-              Button(
+              ManoButton(
+                text = if (draftUiState.isSaved) "ذخیره شد" else "ذخیره تغییرات",
                 onClick = { onSaveEdits(draftUiState) },
                 enabled = !draftUiState.isSaved || draftUiState.draftId == null,
-                modifier = Modifier.weight(1.2f).minimumInteractiveComponentSize().testTag("visit_draft_save_btn"),
-              ) {
-                Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(if (draftUiState.isSaved) "ذخیره شد" else "ذخیره تغییرات", maxLines = 1)
-              }
+                leadingIcon = Icons.Rounded.Save,
+                modifier = Modifier.weight(1.2f),
+                testTag = "visit_draft_save_btn",
+              )
 
-              OutlinedButton(
+              ManoButton(
+                text = "کپی",
                 onClick = {
                   clipboardManager.setText(AnnotatedString("${draftUiState.titleFa}\n\n${draftUiState.draftTextFa}"))
                   onFeedback("متن پیش‌نویس ویزیت در کلیپ‌بورد کپی شد.")
                 },
-                modifier = Modifier.weight(0.9f).minimumInteractiveComponentSize().testTag("visit_draft_copy_btn"),
-              ) {
-                Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text("کپی")
-              }
+                variant = ManoButtonVariant.Outlined,
+                leadingIcon = Icons.Rounded.ContentCopy,
+                modifier = Modifier.weight(0.9f),
+                testTag = "visit_draft_copy_btn",
+              )
 
-              OutlinedButton(
+              ManoButton(
+                text = "ارسال متن",
                 onClick = {
                   val sendIntent =
                     Intent(Intent.ACTION_SEND).apply {
@@ -477,12 +461,11 @@ fun VisitDraftStudioContent(
                     context.startActivity(Intent.createChooser(sendIntent, "ارسال متنی پیش‌نویس ویزیت برای پزشک"))
                   }
                 },
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("visit_draft_share_btn"),
-              ) {
-                Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text("ارسال متن")
-              }
+                variant = ManoButtonVariant.Outlined,
+                leadingIcon = Icons.Rounded.Share,
+                modifier = Modifier.weight(1f),
+                testTag = "visit_draft_share_btn",
+              )
             }
 
             Surface(
@@ -523,35 +506,32 @@ fun VisitDraftStudioContent(
                   verticalArrangement = Arrangement.spacedBy(8.dp),
                   modifier = Modifier.fillMaxWidth(),
                 ) {
-                  FilledTonalButton(
+                  ManoButton(
+                    text = "ذخیره PDF در حافظه موقت",
                     onClick = onSavePdfToCache,
+                    variant = ManoButtonVariant.Tonal,
                     enabled = !isPdfBusy,
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("visit_draft_save_pdf_btn"),
-                  ) {
-                    Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("ذخیره PDF در حافظه موقت", maxLines = 1)
-                  }
+                    leadingIcon = Icons.Rounded.PictureAsPdf,
+                    testTag = "visit_draft_save_pdf_btn",
+                  )
 
-                  OutlinedButton(
+                  ManoButton(
+                    text = "چاپ PDF",
                     onClick = onPrintPdf,
+                    variant = ManoButtonVariant.Outlined,
                     enabled = !isPdfBusy,
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("visit_draft_print_pdf_btn"),
-                  ) {
-                    Icon(Icons.Rounded.Print, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("چاپ PDF", maxLines = 1)
-                  }
+                    leadingIcon = Icons.Rounded.Print,
+                    testTag = "visit_draft_print_pdf_btn",
+                  )
 
-                  OutlinedButton(
+                  ManoButton(
+                    text = "اشتراک‌گذاری PDF",
                     onClick = onSharePdf,
+                    variant = ManoButtonVariant.Outlined,
                     enabled = !isPdfBusy,
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("visit_draft_share_pdf_btn"),
-                  ) {
-                    Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("اشتراک‌گذاری PDF", maxLines = 1)
-                  }
+                    leadingIcon = Icons.Rounded.Share,
+                    testTag = "visit_draft_share_pdf_btn",
+                  )
                 }
 
                 when (pdfState) {
@@ -596,14 +576,13 @@ fun VisitDraftStudioContent(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                           )
                         }
-                        OutlinedButton(
+                        ManoButton(
+                          text = "باز کردن",
                           onClick = { onOpenCachedPdf(pdfState.cachedPdf) },
-                          modifier = Modifier.minimumInteractiveComponentSize().testTag("visit_draft_open_pdf_btn"),
-                        ) {
-                          Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "باز کردن فایل PDF", modifier = Modifier.size(15.dp))
-                          Spacer(Modifier.width(4.dp))
-                          Text("باز کردن", maxLines = 1)
-                        }
+                          variant = ManoButtonVariant.Outlined,
+                          leadingIcon = Icons.AutoMirrored.Rounded.OpenInNew,
+                          testTag = "visit_draft_open_pdf_btn",
+                        )
                       }
                     }
                   }
@@ -683,12 +662,13 @@ fun VisitDraftStudioContent(
                   )
                 }
               }
-              IconButton(
+              ManoIconButton(
+                icon = Icons.Rounded.DeleteOutline,
+                contentDescription = "حذف پیش‌نویس ویزیت",
                 onClick = { onDeleteDraft(draft) },
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("delete_visit_draft_${draft.id}"),
-              ) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف پیش‌نویس ویزیت", tint = MaterialTheme.colorScheme.error)
-              }
+                tint = MaterialTheme.colorScheme.error,
+                testTag = "delete_visit_draft_${draft.id}",
+              )
             }
           }
         }

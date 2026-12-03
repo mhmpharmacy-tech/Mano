@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -48,21 +49,12 @@ import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import com.example.ui.components.ManoCircularProgressSize
-import com.example.ui.components.ManoHealthRingTone
-import com.example.ui.components.ManoTurquoiseLoadingRing
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -113,10 +105,16 @@ import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
 import com.example.domain.util.VaccinationScheduleEngine
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ConsentBox
 import com.example.ui.components.LtrText
+import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoDialog
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoPoseAvatar
 import com.example.ui.components.ProgressTimeline
 import com.example.ui.components.SectionCard
@@ -135,7 +133,6 @@ import com.example.ui.theme.DarkGold
 import com.example.ui.theme.DarkSage
 import com.example.ui.theme.DarkSky
 import com.example.ui.theme.PaleWarmSand
-import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SageCare
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.SuccessSurface
@@ -296,12 +293,13 @@ fun AskPharmacistScreen(
           }
         }
 
-        OutlinedTextField(
+        ManoInput(
           value = state.questionText,
           onValueChange = onQuestionChange,
-          label = { Text("شرح پرسش غیرتشخیصی (لطفاً اطلاعات هویتی واقعی وارد نکنید)") },
-          minLines = 3,
-          modifier = Modifier.fillMaxWidth().testTag("ask_pharmacist_question_input"),
+          label = "شرح پرسش غیرتشخیصی (لطفاً اطلاعات هویتی واقعی وارد نکنید)",
+          singleLine = false,
+          inputModifier = Modifier.heightIn(min = 96.dp),
+          testTag = "ask_pharmacist_question_input",
         )
 
         ConsentBox(
@@ -335,33 +333,24 @@ fun AskPharmacistScreen(
             modifier = Modifier.testTag("offline_consultation_queue_notice"))
         }
         val canSubmitOfflineFallback = currentUser != null && acceptingPharmacies.isEmpty()
-        Button(
+        ManoButton(
+          text = when {
+            isSubmitting -> "در حال بررسی تریاژ و ثبت..."
+            currentUser == null -> "ذخیره روی این دستگاه"
+            canSubmitOfflineFallback -> "ذخیره در صف ارسال آفلاین"
+            else -> "ارسال به داروخانه"
+          },
           onClick = onSubmit,
+          variant = ManoButtonVariant.Primary,
           enabled = !isSubmitting && (currentUser == null || selectedPharmacyId != null || canSubmitOfflineFallback),
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("ask_pharmacist_submit"),
-        ) {
-          if (isSubmitting) {
-            ManoTurquoiseLoadingRing(
-              size = ManoCircularProgressSize.COMPACT,
-              tone = ManoHealthRingTone.ON_PRIMARY,
-              contentDescriptionFa = "در حال بررسی تریاژ و ثبت",
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("در حال بررسی تریاژ و ثبت...")
-          } else {
-            Text(
-              when {
-                currentUser == null -> "ذخیره روی این دستگاه"
-                canSubmitOfflineFallback -> "ذخیره در صف ارسال آفلاین"
-                else -> "ارسال به داروخانه"
-              }
-            )
-          }
-        }
+          loading = isSubmitting,
+          fullWidth = true,
+          testTag = "ask_pharmacist_submit",
+        )
         if (currentUser != null && pendingOfflineConsultationsCount > 0) {
           Surface(
             color = manoTintedSurface(CautionSurface, DarkGold, lightAlpha = 1f, darkAlpha = 0.18f),
-            shape = RoundedCornerShape(14.dp),
+            shape = ManoComponentDefaults.ButtonShape,
             border = BorderStroke(1.dp, manoSemanticAccent(CautionAmber, DarkGold).copy(alpha = 0.45f)),
             modifier = Modifier.fillMaxWidth().testTag("ask_offline_queue_banner"),
           ) {
@@ -371,13 +360,15 @@ fun AskPharmacistScreen(
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
               )
-              OutlinedButton(
+              ManoButton(
+                text = if (isSyncingOfflineQueue) "در حال همگام‌سازی..." else "همگام‌سازی و ارسال با اینترنت",
                 onClick = onRetryOfflineSync,
+                variant = ManoButtonVariant.Secondary,
                 enabled = !isSyncingOfflineQueue,
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("ask_retry_sync_btn"),
-              ) {
-                Text(if (isSyncingOfflineQueue) "در حال همگام‌سازی..." else "همگام‌سازی و ارسال با اینترنت")
-              }
+                loading = isSyncingOfflineQueue,
+                fullWidth = true,
+                testTag = "ask_retry_sync_btn",
+              )
             }
           }
         }
@@ -547,7 +538,8 @@ fun AskPharmacistScreen(
                     Text(text = labelFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
                   }
                 }
-                OutlinedButton(
+                ManoButton(
+                  text = "کپی خلاصه مشاوره و برنامه پیگیری",
                   onClick = {
                     val summaryText =
                       buildString {
@@ -564,20 +556,21 @@ fun AskPharmacistScreen(
                       else "دسترسی به حافظه موقت برای کپی خلاصه امکان‌پذیر نیست."
                     )
                   },
-                  modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("followup_copy_btn_${req.id}"),
-                ) {
-                  Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(6.dp))
-                  Text("کپی خلاصه مشاوره و برنامه پیگیری")
-                }
+                  variant = ManoButtonVariant.Secondary,
+                  leadingIcon = Icons.Rounded.ContentCopy,
+                  fullWidth = true,
+                  testTag = "followup_copy_btn_${req.id}",
+                )
               }
             }
           }
           if (req.status != ConsultationStatus.REVIEWED) {
-            OutlinedButton(
+            ManoButton(
+              text = "استعلام آخرین وضعیت از سرور",
               onClick = { onAdvanceStatus(req.id, req.status) },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("ask_pharmacist_refresh_${req.id}"),
-            ) { Text("استعلام آخرین وضعیت از سرور") }
+              variant = ManoButtonVariant.Secondary,
+              testTag = "ask_pharmacist_refresh_${req.id}",
+            )
           }
         }
       }
@@ -725,14 +718,14 @@ fun AskPharmacistScreen(
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            OutlinedButton(
+            ManoButton(
+              text = "ورود به پرتال اختصاصی داروسازان",
               onClick = onOpenPharmacistPortal,
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("open_pharmacist_portal_btn"),
-            ) {
-              Icon(Icons.Rounded.VerifiedUser, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(8.dp))
-              Text("ورود به پرتال اختصاصی داروسازان")
-            }
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.VerifiedUser,
+              fullWidth = true,
+              testTag = "open_pharmacist_portal_btn",
+            )
           }
         }
       }
@@ -905,235 +898,224 @@ fun MyChildScreen(
     remember(birthOrAge) { VaccinationScheduleEngine.parseFlexibleDateToEpochMs(birthOrAge) }
 
   if (showProfileDeleteConfirmation) {
-    AlertDialog(
+    ManoDialog(
+      title = "تأیید حذف پروفایل کودک",
       onDismissRequest = { showProfileDeleteConfirmation = false },
-      title = { Text("تأیید حذف پروفایل کودک") },
-      text = {
-        Text(
-          if (currentUser != null) {
-            "فقط پروفایل کودک از حساب ابری حذف می‌شود. سوابق تب، دارو، واکسن، مشاوره و اسناد داروساز با این دکمه پاک نمی‌شوند."
-          } else {
-            "فقط اطلاعات پروفایل و اندازه‌گیری‌های پایه این دستگاه پاک می‌شود. سوابق دیگر با این دکمه حذف نمی‌شوند."
-          }
-        )
-      },
-      confirmButton = {
-        TextButton(
-          onClick = { showProfileDeleteConfirmation = false; onDeleteProfile() },
-          modifier = Modifier.testTag("confirm_profile_delete_btn"),
-        ) { Text("حذف فقط پروفایل", color = MaterialTheme.colorScheme.error) }
-      },
-      dismissButton = {
-        TextButton(onClick = { showProfileDeleteConfirmation = false }) { Text("انصراف") }
-      },
-    )
+      confirmLabel = "حذف فقط پروفایل",
+      onConfirm = { showProfileDeleteConfirmation = false; onDeleteProfile() },
+      dismissLabel = "انصراف",
+      destructive = true,
+      confirmTestTag = "confirm_profile_delete_btn",
+      testTag = "profile_delete_dialog",
+    ) {
+      Text(
+        text = if (currentUser != null) {
+          "فقط پروفایل کودک از حساب ابری حذف می‌شود. سوابق تب، دارو، واکسن، مشاوره و اسناد داروساز با این دکمه پاک نمی‌شوند."
+        } else {
+          "فقط اطلاعات پروفایل و اندازه‌گیری‌های پایه این دستگاه پاک می‌شود. سوابق دیگر با این دکمه حذف نمی‌شوند."
+        },
+        style = MaterialTheme.typography.bodySmall,
+      )
+    }
   }
   if (backupDialogMode != null) {
-    AlertDialog(
+    val isExportMode = backupDialogMode == "export"
+    val backupConfirmLabel =
+      when {
+        isExportMode -> if (backupBusy) "در حال رمزگذاری..." else "ادامه و انتخاب محل ذخیره"
+        importedCandidate == null -> if (backupBusy) "در حال رمزگشایی..." else "رمزگشایی و پیش‌نمایش"
+        else -> "تایید و جایگزینی اطلاعات دستگاه"
+      }
+    val backupConfirmEnabled =
+      when {
+        isExportMode -> !backupBusy
+        importedCandidate == null -> !backupBusy && !importedFileRawJson.isNullOrBlank()
+        else -> !backupBusy && backupReplaceConfirmed
+      }
+    val backupConfirmTestTag =
+      when {
+        isExportMode -> "android_backup_dialog_export_confirm_btn"
+        importedCandidate == null -> "android_backup_inspect_btn"
+        else -> "android_backup_restore_btn"
+      }
+    ManoDialog(
+      title = if (isExportMode) "ساخت فایل پشتیبان رمزدار" else "بازخوانی و بازیابی پشتیبان رمزدار",
       onDismissRequest = { if (!backupBusy) resetBackupDialogState() },
-      modifier = Modifier.testTag("android_backup_dialog"),
-      title = {
-        Text(
-          if (backupDialogMode == "export") "ساخت فایل پشتیبان رمزدار" else "بازخوانی و بازیابی پشتیبان رمزدار",
-        )
-      },
-      text = {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-          if (backupDialogMode == "export") {
-            Text(
-              text = "اطلاعات دستگاه با AES-256-GCM رمزگذاری می‌شود. رمز عبور ذخیره یا بازیابی نمی‌شود؛ آن را در مکان امن یادداشت کنید.",
-              style = MaterialTheme.typography.bodySmall,
-            )
-            OutlinedTextField(
-              value = backupPassphrase,
-              onValueChange = { backupPassphrase = it; backupErrorFa = null },
-              label = { Text("رمز عبور پشتیبان (حداقل ۱۲ نویسه)") },
-              visualTransformation = PasswordVisualTransformation(),
-              keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-              singleLine = true,
-              modifier = Modifier.fillMaxWidth().testTag("android_backup_passphrase_input"),
-            )
-            OutlinedTextField(
-              value = backupPassphraseConfirm,
-              onValueChange = { backupPassphraseConfirm = it; backupErrorFa = null },
-              label = { Text("تکرار رمز عبور") },
-              visualTransformation = PasswordVisualTransformation(),
-              keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-              singleLine = true,
-              modifier = Modifier.fillMaxWidth().testTag("android_backup_passphrase_confirm_input"),
-            )
-          } else {
-            val candidate = importedCandidate
-            if (candidate == null) {
-              Text(
-                text = "فایل انتخاب شد. برای مشاهده خلاصه و بررسی صحت فایل، رمز عبور پشتیبان را وارد کنید.",
-                style = MaterialTheme.typography.bodySmall,
-              )
-              OutlinedTextField(
-                value = backupPassphrase,
-                onValueChange = { backupPassphrase = it; backupErrorFa = null },
-                label = { Text("رمز عبور پشتیبان") },
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("android_backup_import_passphrase_input"),
-              )
-            } else {
-              val summary = candidate.second
-              Surface(
-                color = manoTintedSurface(AquaSurface, DarkSky, lightAlpha = 0.7f, darkAlpha = 0.2f),
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, manoBorderColor()),
-                modifier = Modifier.fillMaxWidth().testTag("android_backup_review"),
-              ) {
-                Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                  Text("پیش‌نمایش فایل رمزگشایی‌شده", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                  Text("• نام مستعار کودک: ${summary.childAliasFa}", style = MaterialTheme.typography.bodySmall)
-                  Text(
-                    "• سوابق: ${PersianNormalizer.toPersianDigits(summary.feverCount.toString())} تب، ${PersianNormalizer.toPersianDigits(summary.doseCount.toString())} دارو، ${PersianNormalizer.toPersianDigits(summary.syrupScanCount.toString())} اسکن بطری، ${PersianNormalizer.toPersianDigits(summary.visitDraftCount.toString())} پیش‌نویس ویزیت",
-                    style = MaterialTheme.typography.bodySmall,
-                  )
-                  Text(
-                    "• واکسن: ${PersianNormalizer.toPersianDigits(summary.vaccineRecordCount.toString())} مورد • برنامه درمانی: ${PersianNormalizer.toPersianDigits(summary.treatmentMedCount.toString())} قلم",
-                    style = MaterialTheme.typography.bodySmall,
-                  )
-                  Text(
-                    text = "تضمین ایمنی: هنگام بازیابی، یادآورهای خودکار و نشانه‌های تأیید داروساز/صف غیرفعال می‌شوند و نیاز به تطبیق مجدد دارند.",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = manoSemanticAccent(CautionAmber, DarkGold),
-                  )
+      confirmLabel = backupConfirmLabel,
+      onConfirm = {
+        when {
+          isExportMode -> {
+            val valid = ManoLocalBackupEngine.validatePassphrase(backupPassphrase)
+            if (valid.isFailure) {
+              backupErrorFa = valid.exceptionOrNull()?.message
+              return@ManoDialog
+            }
+            if (backupPassphrase != backupPassphraseConfirm) {
+              backupErrorFa = "رمز عبور و تکرار آن یکسان نیستند."
+              return@ManoDialog
+            }
+            backupScope.launch {
+              backupBusy = true
+              backupErrorFa = null
+              onBuildEncryptedBackup(backupPassphrase)
+                .onSuccess { encrypted ->
+                  pendingExportPayload = encrypted
+                  createBackupDocLauncher.launch("mano-kid-backup.json")
                 }
-              }
-              Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().clickable { backupReplaceConfirmed = !backupReplaceConfirmed },
-              ) {
-                Checkbox(
-                  checked = backupReplaceConfirmed,
-                  onCheckedChange = { backupReplaceConfirmed = it },
-                  modifier = Modifier.testTag("android_backup_confirm_checkbox"),
-                )
-                Text(
-                  text = "می‌دانم اطلاعات محلی فعلی دستگاه با محتوای این فایل جایگزین می‌شود.",
-                  style = MaterialTheme.typography.bodySmall,
-                )
-              }
+                .onFailure { err ->
+                  backupBusy = false
+                  backupErrorFa = err.localizedMessage ?: "ساخت پشتیبان رمزدار انجام نشد."
+                }
             }
           }
-          if (backupErrorFa != null) {
+          importedCandidate == null -> {
+            val raw = importedFileRawJson ?: return@ManoDialog
+            backupScope.launch {
+              backupBusy = true
+              backupErrorFa = null
+              onInspectEncryptedBackup(raw, backupPassphrase)
+                .onSuccess { pair ->
+                  importedCandidate = pair
+                  backupBusy = false
+                }
+                .onFailure { err ->
+                  backupBusy = false
+                  backupErrorFa = err.localizedMessage ?: "رمز درست نیست یا فایل معتبر نیست."
+                }
+            }
+          }
+          else -> {
+            val prepared = importedCandidate?.first ?: return@ManoDialog
+            backupScope.launch {
+              backupBusy = true
+              backupErrorFa = null
+              onApplyRestoredBackup(prepared)
+                .onSuccess {
+                  resetBackupDialogState(keepStatus = true)
+                  backupStatusFa = "بازیابی اطلاعات محلی انجام شد؛ یادآورها و وضعیت‌های بالینی برای ایمنی غیرفعال ماندند."
+                }
+                .onFailure { err ->
+                  backupBusy = false
+                  backupErrorFa = err.localizedMessage ?: "بازیابی پشتیبان انجام نشد."
+                }
+            }
+          }
+        }
+      },
+      dismissLabel = "انصراف",
+      confirmEnabled = backupConfirmEnabled,
+      confirmLoading = backupBusy,
+      dismissEnabled = !backupBusy,
+      confirmTestTag = backupConfirmTestTag,
+      testTag = "android_backup_dialog",
+    ) {
+      if (isExportMode) {
+        Text(
+          text = "اطلاعات دستگاه با AES-256-GCM رمزگذاری می‌شود. رمز عبور ذخیره یا بازیابی نمی‌شود؛ آن را در مکان امن یادداشت کنید.",
+          style = MaterialTheme.typography.bodySmall,
+        )
+        ManoInput(
+          value = backupPassphrase,
+          onValueChange = { backupPassphrase = it; backupErrorFa = null },
+          label = "رمز عبور پشتیبان (حداقل ۱۲ نویسه)",
+          forceLtrValue = true,
+          visualTransformation = PasswordVisualTransformation(),
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+          testTag = "android_backup_passphrase_input",
+        )
+        ManoInput(
+          value = backupPassphraseConfirm,
+          onValueChange = { backupPassphraseConfirm = it; backupErrorFa = null },
+          label = "تکرار رمز عبور",
+          forceLtrValue = true,
+          visualTransformation = PasswordVisualTransformation(),
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+          testTag = "android_backup_passphrase_confirm_input",
+        )
+      } else {
+        val candidate = importedCandidate
+        if (candidate == null) {
+          Text(
+            text = "فایل انتخاب شد. برای مشاهده خلاصه و بررسی صحت فایل، رمز عبور پشتیبان را وارد کنید.",
+            style = MaterialTheme.typography.bodySmall,
+          )
+          ManoInput(
+            value = backupPassphrase,
+            onValueChange = { backupPassphrase = it; backupErrorFa = null },
+            label = "رمز عبور پشتیبان",
+            forceLtrValue = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            testTag = "android_backup_import_passphrase_input",
+          )
+        } else {
+          val summary = candidate.second
+          Surface(
+            color = manoTintedSurface(AquaSurface, DarkSky, lightAlpha = 0.7f, darkAlpha = 0.2f),
+            shape = ManoComponentDefaults.ButtonShape,
+            border = BorderStroke(1.dp, manoBorderColor()),
+            modifier = Modifier.fillMaxWidth().testTag("android_backup_review"),
+          ) {
+            Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+              Text("پیش‌نمایش فایل رمزگشایی‌شده", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+              Text("• نام مستعار کودک: ${summary.childAliasFa}", style = MaterialTheme.typography.bodySmall)
+              Text(
+                "• سوابق: ${PersianNormalizer.toPersianDigits(summary.feverCount.toString())} تب، ${PersianNormalizer.toPersianDigits(summary.doseCount.toString())} دارو، ${PersianNormalizer.toPersianDigits(summary.syrupScanCount.toString())} اسکن بطری، ${PersianNormalizer.toPersianDigits(summary.visitDraftCount.toString())} پیش‌نویس ویزیت",
+                style = MaterialTheme.typography.bodySmall,
+              )
+              Text(
+                "• واکسن: ${PersianNormalizer.toPersianDigits(summary.vaccineRecordCount.toString())} مورد • برنامه درمانی: ${PersianNormalizer.toPersianDigits(summary.treatmentMedCount.toString())} قلم",
+                style = MaterialTheme.typography.bodySmall,
+              )
+              Text(
+                text = "تضمین ایمنی: هنگام بازیابی، یادآورهای خودکار و نشانه‌های تأیید داروساز/صف غیرفعال می‌شوند و نیاز به تطبیق مجدد دارند.",
+                style = MaterialTheme.typography.labelSmall,
+                color = manoSemanticAccent(CautionAmber, DarkGold),
+              )
+            }
+          }
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth().clickable { backupReplaceConfirmed = !backupReplaceConfirmed },
+          ) {
+            Checkbox(
+              checked = backupReplaceConfirmed,
+              onCheckedChange = { backupReplaceConfirmed = it },
+              modifier = Modifier.testTag("android_backup_confirm_checkbox"),
+            )
             Text(
-              text = backupErrorFa!!,
+              text = "می‌دانم اطلاعات محلی فعلی دستگاه با محتوای این فایل جایگزین می‌شود.",
               style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.error,
             )
           }
         }
-      },
-      confirmButton = {
-        if (backupDialogMode == "export") {
-          TextButton(
-            enabled = !backupBusy,
-            onClick = {
-              val valid = ManoLocalBackupEngine.validatePassphrase(backupPassphrase)
-              if (valid.isFailure) {
-                backupErrorFa = valid.exceptionOrNull()?.message
-                return@TextButton
-              }
-              if (backupPassphrase != backupPassphraseConfirm) {
-                backupErrorFa = "رمز عبور و تکرار آن یکسان نیستند."
-                return@TextButton
-              }
-              backupScope.launch {
-                backupBusy = true
-                backupErrorFa = null
-                onBuildEncryptedBackup(backupPassphrase)
-                  .onSuccess { encrypted ->
-                    pendingExportPayload = encrypted
-                    createBackupDocLauncher.launch("mano-kid-backup.json")
-                  }
-                  .onFailure { err ->
-                    backupBusy = false
-                    backupErrorFa = err.localizedMessage ?: "ساخت پشتیبان رمزدار انجام نشد."
-                  }
-              }
-            },
-            modifier = Modifier.testTag("android_backup_dialog_export_confirm_btn"),
-          ) {
-            Text(if (backupBusy) "در حال رمزگذاری..." else "ادامه و انتخاب محل ذخیره")
-          }
-        } else if (importedCandidate == null) {
-          TextButton(
-            enabled = !backupBusy && !importedFileRawJson.isNullOrBlank(),
-            onClick = {
-              val raw = importedFileRawJson ?: return@TextButton
-              backupScope.launch {
-                backupBusy = true
-                backupErrorFa = null
-                onInspectEncryptedBackup(raw, backupPassphrase)
-                  .onSuccess { pair ->
-                    importedCandidate = pair
-                    backupBusy = false
-                  }
-                  .onFailure { err ->
-                    backupBusy = false
-                    backupErrorFa = err.localizedMessage ?: "رمز درست نیست یا فایل معتبر نیست."
-                  }
-              }
-            },
-            modifier = Modifier.testTag("android_backup_inspect_btn"),
-          ) {
-            Text(if (backupBusy) "در حال رمزگشایی..." else "رمزگشایی و پیش‌نمایش")
-          }
-        } else {
-          TextButton(
-            enabled = !backupBusy && backupReplaceConfirmed,
-            onClick = {
-              val prepared = importedCandidate?.first ?: return@TextButton
-              backupScope.launch {
-                backupBusy = true
-                backupErrorFa = null
-                onApplyRestoredBackup(prepared)
-                  .onSuccess {
-                    resetBackupDialogState(keepStatus = true)
-                    backupStatusFa = "بازیابی اطلاعات محلی انجام شد؛ یادآورها و وضعیت‌های بالینی برای ایمنی غیرفعال ماندند."
-                  }
-                  .onFailure { err ->
-                    backupBusy = false
-                    backupErrorFa = err.localizedMessage ?: "بازیابی پشتیبان انجام نشد."
-                  }
-              }
-            },
-            modifier = Modifier.testTag("android_backup_restore_btn"),
-          ) {
-            Text("تایید و جایگزینی اطلاعات دستگاه")
-          }
-        }
-      },
-      dismissButton = {
-        TextButton(enabled = !backupBusy, onClick = { resetBackupDialogState() }) {
-          Text("انصراف")
-        }
-      },
-    )
+      }
+      if (backupErrorFa != null) {
+        Text(
+          text = backupErrorFa!!,
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.error,
+        )
+      }
+    }
   }
 
   if (showLocalEraseConfirmation) {
-    AlertDialog(
+    ManoDialog(
+      title = "پاک‌سازی داده‌های آفلاین مانو",
       onDismissRequest = { showLocalEraseConfirmation = false },
-      title = { Text("پاک‌سازی داده‌های آفلاین مانو") },
-      text = {
-        Text("اطلاعات آفلاین مانو (DataStore) و خلاصه ویجت پاک می‌شوند، ولی کش داخلی Firebase ممکن است باقی بماند. برای پاک‌سازی کامل فضای ذخیره‌سازی اپ پس از خروج از حساب، از تنظیمات Android > برنامه‌ها > Manokid > فضای ذخیره‌سازی > پاک کردن داده‌ها استفاده کنید. پرونده ابری حذف نمی‌شود.")
-      },
-      confirmButton = {
-        TextButton(
-          onClick = { showLocalEraseConfirmation = false; onEraseLocalData() },
-          modifier = Modifier.testTag("confirm_local_health_erase_btn"),
-        ) { Text("پاک‌سازی داده‌های آفلاین", color = MaterialTheme.colorScheme.error) }
-      },
-      dismissButton = {
-        TextButton(onClick = { showLocalEraseConfirmation = false }) { Text("انصراف") }
-      },
-    )
+      confirmLabel = "پاک‌سازی داده‌های آفلاین",
+      onConfirm = { showLocalEraseConfirmation = false; onEraseLocalData() },
+      dismissLabel = "انصراف",
+      destructive = true,
+      confirmTestTag = "confirm_local_health_erase_btn",
+      testTag = "local_erase_dialog",
+    ) {
+      Text(
+        text = "اطلاعات آفلاین مانو (DataStore) و خلاصه ویجت پاک می‌شوند، ولی کش داخلی Firebase ممکن است باقی بماند. برای پاک‌سازی کامل فضای ذخیره‌سازی اپ پس از خروج از حساب، از تنظیمات Android > برنامه‌ها > Manokid > فضای ذخیره‌سازی > پاک کردن داده‌ها استفاده کنید. پرونده ابری حذف نمی‌شود.",
+        style = MaterialTheme.typography.bodySmall,
+      )
+    }
   }
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -1317,13 +1299,15 @@ fun MyChildScreen(
             }
 
             if (showRetryButton) {
-              OutlinedButton(
+              ManoButton(
+                text = if (isSyncingOfflineQueue) "در حال همگام‌سازی با ابر..." else "همگام‌سازی الان با ابر",
                 onClick = onRetryCloudSync,
+                variant = ManoButtonVariant.Secondary,
                 enabled = !isSyncingOfflineQueue,
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("child_profile_retry_sync_btn"),
-              ) {
-                Text(if (isSyncingOfflineQueue) "در حال همگام‌سازی با ابر..." else "همگام‌سازی الان با ابر")
-              }
+                loading = isSyncingOfflineQueue,
+                fullWidth = true,
+                testTag = "child_profile_retry_sync_btn",
+              )
             }
           }
         }
@@ -1396,60 +1380,63 @@ fun MyChildScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
-            OutlinedButton(
+            ManoButton(
+              text = if (showArchiveDetails) "بستن خلاصه ثبت‌ها" else "نمایش خلاصه ثبت‌ها",
               onClick = { showArchiveDetails = !showArchiveDetails },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_toggle_details_btn"),
-            ) {
-              Icon(
-                imageVector = if (showArchiveDetails) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp),
-              )
-              Spacer(Modifier.width(4.dp))
-              Text(if (showArchiveDetails) "بستن خلاصه ثبت‌ها" else "نمایش خلاصه ثبت‌ها")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = if (showArchiveDetails) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_toggle_details_btn",
+            )
+            ManoButton(
+              text = "پیش‌نویس ویزیت",
               onClick = onOpenVisitDrafts,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_drafts_btn"),
-            ) {
-              Text("پیش‌نویس ویزیت")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_drafts_btn",
+            )
+            ManoButton(
+              text = "تب و دوز",
               onClick = onOpenFeverCalculator,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_fever_btn"),
-            ) {
-              Text("تب و دوز")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_fever_btn",
+            )
+            ManoButton(
+              text = "پایش رشد",
               onClick = onOpenGrowthTracker,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_growth_btn"),
-            ) {
-              Text("پایش رشد")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_growth_btn",
+            )
+            ManoButton(
+              text = "اسکنر بطری",
               onClick = onOpenSyrupScanner,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_scanner_btn"),
-            ) {
-              Text("اسکنر بطری")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_scanner_btn",
+            )
+            ManoButton(
+              text = "پیگیری و داروساز",
               onClick = onOpenAskPharmacistFollowUp,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_followup_btn"),
-            ) {
-              Text("پیگیری و داروساز")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_followup_btn",
+            )
+            ManoButton(
+              text = "یادآور واکسن",
               onClick = onOpenVaccinesSchedule,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_reminders_btn"),
-            ) {
-              Text("یادآور واکسن")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_reminders_btn",
+            )
+            ManoButton(
+              text = "کارت‌های مراقبت",
               onClick = onOpenCareCards,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_archive_open_cards_btn"),
-            ) {
-              Text("کارت‌های مراقبت")
-            }
+              variant = ManoButtonVariant.Secondary,
+              contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+              testTag = "child_archive_open_cards_btn",
+            )
           }
 
           if (showArchiveDetails) {
@@ -1538,12 +1525,11 @@ fun MyChildScreen(
 
       item {
         SectionCard {
-          OutlinedTextField(
+          ManoInput(
             value = alias,
             onValueChange = { alias = it },
-            label = { Text("نام مستعار کودک (مثلاً کودک ۱)") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("child_alias_input"),
+            label = "نام مستعار کودک (مثلاً کودک ۱)",
+            testTag = "child_alias_input",
           )
           Text("گروه سنی:", style = MaterialTheme.typography.labelLarge)
           FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1551,56 +1537,53 @@ fun MyChildScreen(
               SymptomChip(label = band.labelFa, selected = ageBand == band, onClick = { ageBand = band })
             }
           }
-          OutlinedTextField(
+          ManoInput(
             value = birthOrAge,
             onValueChange = { birthOrAge = it },
-            label = { Text("سن دقیق یا تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲ یا ۱۴ ماهه)") },
-            singleLine = true,
-            supportingText =
-              parsedBirthEpochMs?.let { epoch ->
-                {
-                  Text(
-                    text = "تاریخ تولد معتبر (${VaccinationScheduleEngine.formatPersianDate(epoch)}) — با تقویم واکسن و سرنگ mL همگام می‌شود.",
-                    color = MaterialTheme.colorScheme.primary,
-                  )
-                }
-              },
-            modifier = Modifier.fillMaxWidth().testTag("child_birth_or_age_input"),
+            label = "سن دقیق یا تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲ یا ۱۴ ماهه)",
+            supportingText = parsedBirthEpochMs?.let { epoch ->
+              "تاریخ تولد معتبر (${VaccinationScheduleEngine.formatPersianDate(epoch)}) — با تقویم واکسن و سرنگ mL همگام می‌شود."
+            },
+            isSuccess = parsedBirthEpochMs != null,
+            testTag = "child_birth_or_age_input",
           )
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedTextField(
+            ManoInput(
               value = weightKg,
               onValueChange = { raw ->
                 weightKg = PersianNormalizer.toAsciiDigits(raw).replace("٫", ".").replace(",", ".").filter { ch -> ch.isDigit() || ch == '.' }.take(5)
                 weightErrorFa = null
               },
-              label = { Text("وزن (kg)") },
-              placeholder = { Text("مثلاً 11.5") },
+              label = "وزن (kg)",
+              placeholder = "مثلاً 11.5",
+              forceLtrValue = true,
+              errorText = weightErrorFa,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-              isError = weightErrorFa != null,
-              supportingText = weightErrorFa?.let { err -> { Text(err, color = MaterialTheme.colorScheme.error) } },
-              singleLine = true,
-              modifier = Modifier.weight(1f).testTag("child_weight_input"),
+              modifier = Modifier.weight(1f),
+              testTag = "child_weight_input",
             )
-            OutlinedTextField(
+            ManoInput(
               value = weightDate,
               onValueChange = { weightDate = it },
-              label = { Text("تاریخ ثبت وزن") },
-              singleLine = true,
-              modifier = Modifier.weight(1f).testTag("child_weight_date_input"),
+              label = "تاریخ ثبت وزن",
+              forceLtrValue = true,
+              modifier = Modifier.weight(1f),
+              testTag = "child_weight_date_input",
             )
           }
-          OutlinedTextField(
+          ManoInput(
             value = allergies,
             onValueChange = { allergies = it },
-            label = { Text("حساسیت‌های شناخته‌شده (اختیاری)") },
-            modifier = Modifier.fillMaxWidth().testTag("child_allergies_input"),
+            label = "حساسیت‌های شناخته‌شده (اختیاری)",
+            singleLine = false,
+            testTag = "child_allergies_input",
           )
-          OutlinedTextField(
+          ManoInput(
             value = currentMeds,
             onValueChange = { currentMeds = it },
-            label = { Text("داروهای فعلی (اختیاری)") },
-            modifier = Modifier.fillMaxWidth().testTag("child_meds_input"),
+            label = "داروهای فعلی (اختیاری)",
+            singleLine = false,
+            testTag = "child_meds_input",
           )
 
           ConsentBox(
@@ -1610,23 +1593,24 @@ fun MyChildScreen(
             description = "این داده‌ها فقط روی دستگاه و (در صورت ورود) در حساب خصوصی گوگل برای محاسبه دوز و فیلتر سنی نگهداری می‌شوند و به ابزار ردیاب تبلیغاتی ارسال نمی‌گردند.",
           )
 
-          Button(
+          ManoButton(
+            text = "ذخیره پروفایل کودک",
             onClick = {
               val trimmedWeight = weightKg.trim()
               if (trimmedWeight.isNotEmpty()) {
                 val parsedKg = PersianNormalizer.normalize(trimmedWeight).replace("٫", ".").replace(",", ".").toDoubleOrNull()
                 if (parsedKg == null || parsedKg !in 1.5..60.0) {
                   weightErrorFa = "وزن معتبر بین ۱.۵ تا ۶۰ کیلوگرم وارد کنید."
-                  return@Button
+                  return@ManoButton
                 }
               }
               weightErrorFa = null
               onSaveProfile(alias, birthOrAge, ageBand, trimmedWeight, weightDate, allergies, currentMeds, consent)
             },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("save_child_profile_btn"),
-          ) {
-            Text("ذخیره پروفایل کودک")
-          }
+            variant = ManoButtonVariant.Primary,
+            fullWidth = true,
+            testTag = "save_child_profile_btn",
+          )
         }
       }
 
@@ -1636,44 +1620,50 @@ fun MyChildScreen(
             Text("خلاصه پروفایل فعال: ${profile.aliasFa}", style = MaterialTheme.typography.titleMedium)
             Text("سن: ${profile.birthDateOrAgeFa} • وزن: ${profile.weightKgText.ifEmpty { "ثبت نشده" }}", style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-              OutlinedButton(
+              ManoButton(
+                text = "خروجی خلاصه",
                 onClick = onExportSummary,
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("export_child_btn"),
-              ) {
-                Text("خروجی خلاصه")
-              }
-              Button(
+                variant = ManoButtonVariant.Secondary,
+                fullWidth = true,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                modifier = Modifier.weight(1f),
+                testTag = "export_child_btn",
+              )
+              ManoButton(
+                text = "حذف پروفایل",
                 onClick = { showProfileDeleteConfirmation = true },
-                colors = ButtonDefaults.buttonColors(containerColor = DangerCrimson, contentColor = PureWhite),
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("delete_child_btn"),
-              ) {
-                Text("حذف پروفایل")
-              }
-            }
-            OutlinedButton(
-              onClick = onOpenNutritionAdvisor,
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("child_profile_nutrition_btn"),
-            ) {
-              Text("پیشنهاد غذای سالم و مقوی بر اساس این پروفایل (هوشمند)")
-            }
-            OutlinedButton(
-              onClick = onOpenVaccinesSchedule,
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("child_profile_vaccines_btn"),
-            ) {
-              Text("مدیریت برنامه واکسیناسیون و یادآور کودک")
-            }
-            OutlinedButton(
-              onClick = onOpenTreatmentPlan,
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("child_profile_treatment_btn"),
-            ) {
-              Text(
-                if (treatmentPlanMedCount > 0) {
-                  "برنامه مراقبت و درمان ($treatmentPlanMedCount مورد)"
-                } else {
-                  "مدیریت برنامه مراقبت و درمان"
-                },
+                variant = ManoButtonVariant.Destructive,
+                fullWidth = true,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                modifier = Modifier.weight(1f),
+                testTag = "delete_child_btn",
               )
             }
+            ManoButton(
+              text = "پیشنهاد غذای سالم و مقوی بر اساس این پروفایل (هوشمند)",
+              onClick = onOpenNutritionAdvisor,
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              testTag = "child_profile_nutrition_btn",
+            )
+            ManoButton(
+              text = "مدیریت برنامه واکسیناسیون و یادآور کودک",
+              onClick = onOpenVaccinesSchedule,
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              testTag = "child_profile_vaccines_btn",
+            )
+            ManoButton(
+              text = if (treatmentPlanMedCount > 0) {
+                "برنامه مراقبت و درمان ($treatmentPlanMedCount مورد)"
+              } else {
+                "مدیریت برنامه مراقبت و درمان"
+              },
+              onClick = onOpenTreatmentPlan,
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              testTag = "child_profile_treatment_btn",
+            )
             if (exportedJson != null) {
               Surface(
                 color = manoTintedSurface(PaleWarmSand, DarkGold, lightAlpha = 1f, darkAlpha = 0.16f),
@@ -1705,7 +1695,8 @@ fun MyChildScreen(
             )
           }
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
+            ManoButton(
+              text = "ساخت پشتیبان رمزدار",
               onClick = {
                 backupStatusFa = null
                 backupErrorFa = null
@@ -1713,20 +1704,25 @@ fun MyChildScreen(
                 backupPassphraseConfirm = ""
                 backupDialogMode = "export"
               },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("android_backup_export_btn"),
-            ) {
-              Text("ساخت پشتیبان رمزدار")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "android_backup_export_btn",
+            )
+            ManoButton(
+              text = "بازیابی از فایل",
               onClick = {
                 backupStatusFa = null
                 backupErrorFa = null
                 openBackupDocLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
               },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("android_backup_import_btn"),
-            ) {
-              Text("بازیابی از فایل")
-            }
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "android_backup_import_btn",
+            )
           }
         }
       }
@@ -1738,10 +1734,13 @@ fun MyChildScreen(
             "این گزینه داده‌های آفلاین مانو و ویجت را پاک می‌کند، نه کش Firebase یا اطلاعات ابری. برای پاک‌سازی کامل حافظه اپ، پس از خروج از حساب از تنظیمات Android گزینه «پاک کردن داده‌ها» را انتخاب کنید.",
             style = MaterialTheme.typography.bodySmall,
           )
-          OutlinedButton(
+          ManoButton(
+            text = "پاک‌سازی داده‌های آفلاین مانو و ویجت",
             onClick = { showLocalEraseConfirmation = true },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("erase_local_health_data_btn"),
-          ) { Text("پاک‌سازی داده‌های آفلاین مانو و ویجت") }
+            variant = ManoButtonVariant.Outlined,
+            fullWidth = true,
+            testTag = "erase_local_health_data_btn",
+          )
         }
       }
     }
@@ -1878,7 +1877,8 @@ fun InfoScreen(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurface,
               )
-              OutlinedButton(
+              ManoButton(
+                text = "تست لرزش روی دستگاه",
                 onClick = {
                   ManoHaptics.perform(context, hostView, hapticIntensity, isPrimaryInteraction = true)
                   onShowFeedback(
@@ -1886,12 +1886,11 @@ fun InfoScreen(
                     else "لرزش با شدت «${hapticIntensity.labelFa}» اجرا شد."
                   )
                 },
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("test_haptic_btn"),
-              ) {
-                Icon(Icons.Rounded.Vibration, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("تست لرزش روی دستگاه")
-              }
+                variant = ManoButtonVariant.Secondary,
+                leadingIcon = Icons.Rounded.Vibration,
+                fullWidth = true,
+                testTag = "test_haptic_btn",
+              )
             }
           }
 
@@ -1914,20 +1913,22 @@ fun InfoScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
               ) {
-                Button(
+                ManoButton(
+                  text = "شروع مجدد معرفی ۳ مرحله‌ای",
                   onClick = onLaunchOnboarding,
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("info_reopen_onboarding_btn"),
-                ) {
-                  Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                  Spacer(Modifier.width(6.dp))
-                  Text("شروع مجدد معرفی ۳ مرحله‌ای")
-                }
-                OutlinedButton(
+                  variant = ManoButtonVariant.Primary,
+                  leadingIcon = Icons.Rounded.AutoAwesome,
+                  fullWidth = true,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "info_reopen_onboarding_btn",
+                )
+                ManoButton(
+                  text = "بررسی دامنه",
                   onClick = { activeTab = "domain" },
-                  modifier = Modifier.minimumInteractiveComponentSize(),
-                ) {
-                  Text("بررسی دامنه")
-                }
+                  variant = ManoButtonVariant.Secondary,
+                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                )
               }
             }
           }
@@ -1962,16 +1963,18 @@ fun InfoScreen(
                       Text("پشتیبانی از زیردامنه www.$domain", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                      OutlinedButton(
+                      ManoIconButton(
+                        icon = Icons.Rounded.ContentCopy,
+                        contentDescription = "کپی آدرس",
                         onClick = {
                           ManoLinkShareHelper.copyToClipboard(context, domain, url)
                           onShowFeedback("نشانی $domain کپی شد.")
                         },
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                      ) {
-                        Icon(Icons.Rounded.ContentCopy, contentDescription = "کپی آدرس", modifier = Modifier.size(16.dp))
-                      }
-                      OutlinedButton(
+                        testTag = "copy_domain_${domain}",
+                      )
+                      ManoIconButton(
+                        icon = Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = "باز کردن در مرورگر",
                         onClick = {
                           ManoLinkShareHelper.openExternalBrowserUrl(context, url)
                             .onFailure {
@@ -1979,10 +1982,8 @@ fun InfoScreen(
                               onShowFeedback("مرورگر در دسترس نیست؛ نشانی کپی شد.")
                             }
                         },
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                      ) {
-                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "باز کردن در مرورگر", modifier = Modifier.size(16.dp))
-                      }
+                        testTag = "open_domain_${domain}",
+                      )
                     }
                   }
                 }
@@ -2016,12 +2017,12 @@ fun InfoScreen(
                     Text(labelFa, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                     LtrText(text = sampleUrl, color = MaterialTheme.colorScheme.onSurfaceVariant)
                   }
-                  TextButton(
+                  ManoButton(
+                    text = "تست مسیر",
                     onClick = { onTestDeepLink(sampleUrl) },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Text("تست مسیر")
-                  }
+                    variant = ManoButtonVariant.Outlined,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                  )
                 }
               }
             }
@@ -2043,19 +2044,19 @@ fun InfoScreen(
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
               )
-              Button(
+              ManoButton(
+                text = "کپی کامل assetlinks.json",
                 onClick = {
                   ManoLinkShareHelper.copyToClipboard(context, "assetlinks.json", assetLinksJson)
                   onShowFeedback("فایل assetlinks.json در حافظه کپی شد.")
                 },
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("copy_assetlinks_btn"),
-              ) {
-                Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("کپی کامل assetlinks.json")
-              }
-              OutlinedButton(
-                enabled = !isVerifyingDomains,
+                variant = ManoButtonVariant.Primary,
+                leadingIcon = Icons.Rounded.ContentCopy,
+                fullWidth = true,
+                testTag = "copy_assetlinks_btn",
+              )
+              ManoButton(
+                text = if (isVerifyingDomains) "در حال بررسی زنده سرورها..." else "بررسی زنده assetlinks.json روی سرور واقعی",
                 onClick = {
                   isVerifyingDomains = true
                   scope.launch {
@@ -2076,21 +2077,13 @@ fun InfoScreen(
                     )
                   }
                 },
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("verify_assetlinks_btn"),
-              ) {
-                if (isVerifyingDomains) {
-                  ManoTurquoiseLoadingRing(
-                    size = ManoCircularProgressSize.COMPACT,
-                    contentDescriptionFa = "در حال بررسی زنده سرورها",
-                  )
-                  Spacer(Modifier.width(8.dp))
-                  Text("در حال بررسی زنده سرورها...")
-                } else {
-                  Icon(Icons.Rounded.CloudDone, contentDescription = null, modifier = Modifier.size(18.dp))
-                  Spacer(Modifier.width(8.dp))
-                  Text("بررسی زنده assetlinks.json روی سرور واقعی")
-                }
-              }
+                variant = ManoButtonVariant.Secondary,
+                enabled = !isVerifyingDomains,
+                loading = isVerifyingDomains,
+                leadingIcon = Icons.Rounded.CloudDone,
+                fullWidth = true,
+                testTag = "verify_assetlinks_btn",
+              )
 
               if (domainReports.isNotEmpty()) {
                 domainReports.forEach { report ->
@@ -2253,12 +2246,11 @@ fun InfoScreen(
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 LtrText(text = "manokid.ir | manokid.com")
-                TextButton(
+                ManoButton(
+                  text = "مدیریت اتصال دامنه",
                   onClick = { activeTab = "domain" },
-                  modifier = Modifier.minimumInteractiveComponentSize(),
-                ) {
-                  Text("مدیریت اتصال دامنه")
-                }
+                  variant = ManoButtonVariant.Outlined,
+                )
               }
             }
           }

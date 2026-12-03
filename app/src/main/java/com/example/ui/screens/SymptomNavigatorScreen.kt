@@ -28,24 +28,22 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import com.example.ui.components.ManoCircularProgressSize
-import com.example.ui.components.ManoHealthRingTone
-import com.example.ui.components.ManoTurquoiseLoadingRing
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -171,38 +169,28 @@ fun SymptomNavigatorScreen(
           )
         }
         item {
-          OutlinedButton(
+          ManoButton(
+            text = "راهنمای فوری بحران آفلاین و ۱۱۵ (تشنج، خفگی، تنگی نفس)",
             onClick = { showEmergencyDialog = true },
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, DangerCrimson.copy(alpha = 0.55f)),
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("symptom_emergency_guide_btn"),
-          ) {
-            Icon(
-              imageVector = Icons.Rounded.WarningAmber,
-              contentDescription = null,
-              tint = DangerCrimson,
-              modifier = Modifier.size(18.dp),
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(
-              text = "راهنمای فوری بحران آفلاین و ۱۱۵ (تشنج، خفگی، تنگی نفس)",
-              color = DangerCrimson,
-              fontWeight = FontWeight.Bold,
-            )
-          }
+            variant = ManoButtonVariant.Destructive,
+            leadingIcon = Icons.Rounded.WarningAmber,
+            fullWidth = true,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+            testTag = "symptom_emergency_guide_btn",
+          )
         }
         item {
           Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("انتخاب علائم و مراحل بررسی", modifier = Modifier.weight(1f),
               style = MaterialTheme.typography.titleLarge)
-            TextButton(
+            ManoButton(
+              text = "شروع مجدد",
               onClick = { selectedCompanionSymptoms = emptyList(); showCompanions = false; search = ""; onReset() },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("wizard_reset_button"),
-            ) {
-              Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("شروع مجدد")
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = Icons.Rounded.Refresh,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+              testTag = "wizard_reset_button",
+            )
           }
         }
 
@@ -220,14 +208,23 @@ fun SymptomNavigatorScreen(
               Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                   ManoFramedIllustration(R.drawable.mano_orbit_attentive, "مانو کید، همراه بررسی علائم کودک", width = 48.dp, aspectRatio = 1f)
-                  OutlinedTextField(
+                  ManoInput(
                     value = search,
                     onValueChange = { search = it },
-                    label = { Text("جست‌وجوی علامت") },
-                    placeholder = { Text("مثلاً گوششو می‌گیره") },
+                    label = "جست‌وجوی علامت",
+                    placeholder = "مثلاً گوششو می‌گیره",
                     singleLine = true,
-                    trailingIcon = { if (searching) TextButton(onClick = { search = "" }) { Text("پاک کردن") } },
-                    modifier = Modifier.weight(1f).testTag("symptom_search"),
+                    trailingIcon = {
+                      if (searching) {
+                        ManoIconButton(
+                          icon = Icons.Rounded.Close,
+                          contentDescription = "پاک کردن",
+                          onClick = { search = "" },
+                        )
+                      }
+                    },
+                    modifier = Modifier.weight(1f),
+                    testTag = "symptom_search",
                   )
                 }
                 if (matches.isEmpty()) Text("علامتی پیدا نشد. عبارت کوتاه‌تری بنویسید یا جست‌وجو را پاک کنید.")
@@ -268,14 +265,17 @@ fun SymptomNavigatorScreen(
                   }
                 }
 
-                TextButton(onClick = { showCompanions = !showCompanions },
-                  modifier = Modifier.testTag("symptom_toggle_companions")) {
-                  Text(when {
+                ManoButton(
+                  text = when {
                     showCompanions -> "بستن فهرست علائم همراه"
                     selectedCompanionSymptoms.isEmpty() -> "افزودن علامت همراه (اختیاری)"
                     else -> "علائم همراه: ${selectedCompanionSymptoms.joinToString("، ")}"
-                  })
-                }
+                  },
+                  onClick = { showCompanions = !showCompanions },
+                  variant = ManoButtonVariant.Outlined,
+                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                  testTag = "symptom_toggle_companions",
+                )
                 if (showCompanions) FlowRow(
                   horizontalArrangement = Arrangement.spacedBy(6.dp),
                   verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -324,33 +324,38 @@ fun SymptomNavigatorScreen(
                 }
 
                 if (wizard.selectedAgeBand == AgeBand.INFANT_3_12M) {
-                  OutlinedTextField(
-                    value = wizard.ageMonthsText, onValueChange = onUpdateAgeMonths,
-                    label = { Text("سن دقیق به ماه (اگر می‌دانید)") },
-                    supportingText = { Text("در نبود سن دقیق، برای تب بالا مسیر محتاطانه انتخاب می‌شود.") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("wizard_exact_age_input"),
+                  ManoInput(
+                    value = wizard.ageMonthsText,
+                    onValueChange = onUpdateAgeMonths,
+                    label = "سن دقیق به ماه (اگر می‌دانید)",
+                    supportingText = "در نبود سن دقیق، برای تب بالا مسیر محتاطانه انتخاب می‌شود.",
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    forceLtrValue = true,
+                    testTag = "wizard_exact_age_input",
                   )
                 }
                 if (currentFlow.asksTemperature || wizard.temperatureText.isNotBlank() ||
                   wizard.selectedAgeBand in setOf(AgeBand.NEWBORN, AgeBand.INFANT_3_12M)) {
-                  OutlinedTextField(
+                  ManoInput(
                     value = wizard.temperatureText,
                     onValueChange = onUpdateTemp,
-                    label = { Text("دمای ثبت‌شده دماسنج به سانتی‌گراد (مثلاً 38.0)") },
+                    label = "دمای ثبت‌شده دماسنج به سانتی‌گراد (مثلاً 38.0)",
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("wizard_temp_input"),
+                    forceLtrValue = true,
+                    testTag = "wizard_temp_input",
                   )
                 }
 
-                OutlinedTextField(
+                ManoInput(
                   value = wizard.durationHoursText,
                   onValueChange = onUpdateDuration,
-                  label = { Text("مدت زمان تقریبی علامت بر حسب ساعت (اختیاری)") },
+                  label = "مدت زمان تقریبی علامت بر حسب ساعت (اختیاری)",
                   keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                   singleLine = true,
-                  modifier = Modifier.fillMaxWidth().testTag("wizard_duration_input"),
+                  forceLtrValue = true,
+                  testTag = "wizard_duration_input",
                 )
               }
             }
@@ -464,12 +469,13 @@ fun SymptomNavigatorScreen(
               }
 
               item {
-                OutlinedButton(
+                ManoButton(
+                  text = "مطالعه مقاله کامل مرتبط",
                   onClick = { onOpenArticle(result.relatedArticleSlug) },
-                  modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("triage_related_article_btn"),
-                ) {
-                  Text("مطالعه مقاله کامل مرتبط")
-                }
+                  variant = ManoButtonVariant.Secondary,
+                  fullWidth = true,
+                  testTag = "triage_related_article_btn",
+                )
               }
 
               if (result.showPharmacistOption) {
@@ -539,27 +545,32 @@ fun SymptomNavigatorScreen(
       if (wizard.step < 3) {
         Surface(
           color = MaterialTheme.colorScheme.surface,
-          tonalElevation = 2.dp,
+          tonalElevation = 0.dp,
+          shadowElevation = 0.dp,
           modifier = Modifier.fillMaxWidth(),
         ) {
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-          ) {
-            if (wizard.step > 0) {
-              OutlinedButton(
-                onClick = onBack,
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("wizard_back_btn"),
-              ) {
-                Text("مرحله قبل")
-              }
-            }
-            Button(
-              onClick = onNext,
-              enabled = !searching,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("wizard_next_btn"),
+          Column(modifier = Modifier.fillMaxWidth()) {
+            HorizontalDivider(color = manoBorderColor())
+            Row(
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-              Text(if (wizard.step == 2) "مشاهده نتیجه راهنما" else "ادامه")
+              if (wizard.step > 0) {
+                ManoButton(
+                  text = "مرحله قبل",
+                  onClick = onBack,
+                  variant = ManoButtonVariant.Secondary,
+                  modifier = Modifier.weight(1f),
+                  testTag = "wizard_back_btn",
+                )
+              }
+              ManoButton(
+                text = if (wizard.step == 2) "مشاهده نتیجه راهنما" else "ادامه",
+                onClick = onNext,
+                enabled = !searching,
+                modifier = Modifier.weight(1f),
+                testTag = "wizard_next_btn",
+              )
             }
           }
         }
@@ -649,25 +660,17 @@ private fun GeminiPediatricianSafetyChecklistCard(
       }
     }
 
-    Button(
+    val isChecklistLoading = checklistState is SafetyChecklistUiState.Loading
+    ManoButton(
+      text =
+        if (isChecklistLoading) "در حال تنظیم چک‌لیست ایمنی با Gemini..."
+        else "تولید چک‌لیست ایمنی مراجعه به متخصص کودکان",
       onClick = onGenerate,
-      enabled = checklistState !is SafetyChecklistUiState.Loading,
-      modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("generate_safety_checklist_btn"),
-    ) {
-      if (checklistState is SafetyChecklistUiState.Loading) {
-        ManoTurquoiseLoadingRing(
-          size = ManoCircularProgressSize.COMPACT,
-          tone = ManoHealthRingTone.ON_PRIMARY,
-          contentDescriptionFa = "در حال تنظیم چک‌لیست ایمنی",
-        )
-        Spacer(Modifier.width(8.dp))
-        Text("در حال تنظیم چک‌لیست ایمنی با Gemini...")
-      } else {
-        Icon(Icons.Rounded.Checklist, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
-        Text("تولید چک‌لیست ایمنی مراجعه به متخصص کودکان")
-      }
-    }
+      loading = isChecklistLoading,
+      leadingIcon = Icons.Rounded.Checklist,
+      fullWidth = true,
+      testTag = "generate_safety_checklist_btn",
+    )
 
     when (checklistState) {
       SafetyChecklistUiState.Idle -> Unit
