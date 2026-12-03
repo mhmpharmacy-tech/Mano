@@ -4370,6 +4370,39 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://www.kiansalamat.com/شربت-کاف-پدیابست/",
+              "access": "direct readable Iranian brand page, product description",
+              "basisMl": 5,
+              "reportedHoneyMg": 1000,
+              "reportedBotanical": "Hedera helix",
+              "reportedAdditionalIngredient": "zinc",
+              "reportedIvyExtractMg": null,
+              "reportedZincMg": null
+            },
+            {
+              "url": "https://limoeepharmacy.com/product/pediabest-cough/",
+              "access": "indexed retailer text",
+              "reportedComponents": [
+                "honey",
+                "ivy extract",
+                "vitamin C",
+                "zinc gluconate"
+              ],
+              "note": "Vitamin C and chemical form of zinc not independently established by brand text."
+            }
+          ],
+          "note": "Local brand corroborates honey/ivy/zinc version rather than competing retailer formula. Current complete label, precise extract characteristics and age eligibility remain unresolved. No dose imported. Honey under 12 months contraindicated; no product age derived from ingredient guidance."
         }
       }
     },
@@ -4593,6 +4626,34 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://rx1.ir/product/شربت-توسیان-اطفال-گل-دارو-حجم-60-میلی-لیت/",
+              "access": "indexed readable retailer composition section; linked page opened",
+              "basisMl": 5,
+              "reportedSpecies": "Thymus vulgaris",
+              "reportedPlantParts": [
+                "leaves",
+                "flowering tops"
+              ],
+              "reportedLiquidExtractMg": 750,
+              "reportedThymolMgRange": [
+                0.7,
+                0.9
+              ],
+              "reportedPackMl": 60
+            }
+          ],
+          "note": "New quantitative detail within previously cited retail source, not a second independent source. Exact wording of minimum/range ambiguous; preserve reported range only, not verified marker specification. DER, solvent, current label and pediatric indication remain unresolved."
         }
       }
     },
@@ -4926,6 +4987,34 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://asamdaroo.com/product/vitane-respovit-oral-liquid-200-ml/",
+              "access": "direct readable retailer table headed per 5 mL",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "vitaminD3IU": 800,
+                "vitaminEIU": 5,
+                "vitaminB12Mcg": 2,
+                "vitaminCMg": 30,
+                "seleniumMcg": 40,
+                "manganeseMg": 2,
+                "citrusBioflavonoidsMg": 10,
+                "ivyLeafExtractMg": 15
+              },
+              "reportedPackMl": 200
+            }
+          ],
+          "note": "Table header gives 5 mL but column calls it daily serving; no administration schedule imported. Exact ivy species, DER, solvent, nutrient chemical forms and current manufacturer label unresolved. Not asthma rescue or controller therapy."
         }
       }
     },
