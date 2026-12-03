@@ -1,5 +1,6 @@
 package com.example
 import com.example.ui.screens.ingredientReviewFor
+import com.example.ui.screens.ingredientSourceLinks
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -223,6 +224,19 @@ class IngredientClinicalReviewTest {
    val warnings=r.getJSONArray("warnings")
    assertTrue(key,(0 until warnings.length()).any{warnings.getString(it)==warning})
    assertTrue(r.isNull("dose"));assertFalse(r.getBoolean("clinicalApproved"));assertFalse(r.getBoolean("labelVerified"))
+  }
+ }
+
+ @Test fun sourceLinksAreIndependentDeduplicatedAndHttpsOnly(){
+  val primary="https://example.org/primary"
+  assertEquals(listOf(primary,"https://example.org/article?q=a%2Cb#page=2","https://example.org/other"),ingredientSourceLinks(primary,"Section; $primary; https://example.org/article?q=a%2Cb#page=2; (https://example.org/other)."))
+  assertTrue(ingredientSourceLinks("javascript:alert(1)","http://example.org/insecure https://user:secret@example.org/unsafe").isEmpty())
+  val rows=load("ingredient-clinical-review.json").getJSONArray("profiles")
+  for(i in 0 until rows.length()){
+   val p=rows.getJSONObject(i)
+   val links=ingredientSourceLinks(p.getString("source"),p.getString("sourceSection"))
+   assertTrue(p.getString("id"),links.contains(p.getString("source")))
+   assertEquals(links.size,links.toSet().size)
   }
  }
 }
