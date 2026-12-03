@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-03.6",
-    "family": "2026-12-03.42"
+    "family": "2026-12-03.43"
   },
   "groups": {
     "medicine": "دارو",
@@ -3668,7 +3668,7 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+        "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
@@ -3683,7 +3683,7 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره خشک برگ عشقه",
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
@@ -3702,7 +3702,7 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/"
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%B1%D9%81%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%AF%DB%8C-%DA%A9%D8%A7%D9%81-%D8%AF%DB%8C%D9%86%D9%87-60-%D9%85%DB%8C%D9%84/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/",
@@ -3717,7 +3717,7 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره آویشن + عشقه + ختمی",
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
