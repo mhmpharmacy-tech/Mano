@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-03",
+  "mode": "reference_supported_core_safety_review_only",
+  "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
+  "registryCommit": "f135c56cc171402a62b66bd9ba28b1ba41c8f3ce",
+  "totalProfiles": 138,
+  "coreSafetyReviewed": 6,
+  "coreSafetyPending": 132,
+  "linkedProductsInReviewedProfiles": 33,
+  "entries": [
+    {
+      "profileId": "acetaminophen-oral",
+      "active": "استامینوفن",
+      "productKeys": [
+        "family:tylofen-exir",
+        "family:minophen-minoo",
+        "family:volotil-kharazmi",
+        "family:acetaminophen-shafa",
+        "family:acetaminophen-soha",
+        "family:acetaminophen-emad",
+        "family:acetaminophen-kharazmi-susp",
+        "family:sasfen-pharmachemi",
+        "family:novafen-children-alhavi",
+        "family:acetaminophen-hakim"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx",
+          "section": "Table notes: children under 2, first 12 weeks, liquid concentration and measuring device",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
+          "section": "Drug Facts: liver warning, allergy, duplicate ingredients, warfarin, overdose",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Age and fever referral boundary, liquid measurement, hepatic toxicity and duplicate exposure, warfarin caution and urgent overdose assessment."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ibuprofen-oral",
+      "active": "ایبوپروفن",
+      "productKeys": [
+        "family:adwikid-alhavi",
+        "family:ibukim-hakim",
+        "family:ibuprofen-kharazmi",
+        "family:ibuprofen-daroupakhsh"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx",
+          "section": "Table notes: age under 6 months",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=2cf2f35b-5d66-e3ff-e063-6294a90a9b45&type=display",
+          "section": "Drug Facts: contraindications, fluid loss, renal disease, gastrointestinal bleeding, diuretics",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Age boundary, dehydration/renal risk, gastrointestinal bleeding, NSAID hypersensitivity and measurement."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ondansetron-oral",
+      "active": "اندانسترون",
+      "productKeys": [
+        "family:ondansetron-exir",
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Canadian Paediatric Society",
+          "url": "https://cps.ca/en/documents/position/oral-ondansetron",
+          "section": "Recommendations: selected emergency-department gastroenteritis cases",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=68a4d845-0c1c-4867-bfca-c0fb11dc93cd",
+          "section": "Sections 4, 5.1–5.5: contraindications, QT, serotonin syndrome, ischemia, masking ileus",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Selected acute gastroenteritis use, QT and ECG risk factors, serotonergic interactions and apomorphine contraindication."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "montelukast-oral",
+      "active": "مونته لوکاست (به صورت سدیم)",
+      "productKeys": [
+        "family:loterix-kimazi-4-gran",
+        "family:actolukast-4-gran",
+        "family:montelukast-daroupakhsh-5-chew",
+        "family:montex-aburaihan-5-chew",
+        "family:actolukast-5-chew",
+        "family:airokast-abidi-5-chew"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "FDA",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+          "section": "March 4 2020: Boxed Warning, restricted allergic rhinitis use, caregiver counseling",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Neuropsychiatric warning and allergic rhinitis restriction; not a full review of every formulation, indication age, or interaction."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "domperidone-suspension",
+      "active": "دومپریدون",
+      "productKeys": [
+        "family:domperidone-sinapishgam-120",
+        "family:domperidone-nona-100",
+        "family:motilomid-omid-100",
+        "family:domperidone-ofogh-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "MHRA",
+          "url": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents",
+          "section": "December 2019: age AND weight eligibility, contraindications, pediatric trial and duration",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "MHRA",
+          "url": "https://www.gov.uk/drug-safety-update/domperidone-new-contraindication-in-patients-with-phaeochromocytoma-due-to-the-risk-of-severe-hypertension",
+          "section": "21 July 2026: confirmed or suspected phaeochromocytoma",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/domperidone-containing-medicines",
+          "section": "2014 cardiac safety assessment, historical EU authorization",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "UK pediatric authorization boundary, lack of demonstrated benefit in pediatric acute gastroenteritis trial, QT and CYP3A4 contraindications, July 2026 phaeochromocytoma warning."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "metoclopramide-drops",
+      "active": "متوکلوپرامید هیدروکلراید",
+      "productKeys": [
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-hakim-15",
+        "family:plamid-gut-kharazmi-15",
+        "family:plazilin-zahravi-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "EMA",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+          "section": "Information to healthcare professionals: pediatric indications, 5-day maximum duration, withdrawal of oral liquids >1 mg/mL",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Neurological risk, age under one year contraindication, second-line limited pediatric indications, short duration and oral liquid concentration safety. Other US label details not revalidated in this batch."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    }
+  ]
+}
