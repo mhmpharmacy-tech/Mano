@@ -2243,7 +2243,8 @@
         "family:hihealth-felip-fort-30",
         "family:hihealth-felip-30",
         "family:simorgh-ferrosomal-30",
-        "family:vitabiotics-wellbaby-iron-30"
+        "family:vitabiotics-wellbaby-iron-30",
+        "base:bsk-liposofer"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,

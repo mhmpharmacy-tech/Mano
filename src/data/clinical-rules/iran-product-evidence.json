@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.3",
+  "revision": "2026-12-03.4",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -295,7 +295,20 @@
       "gtin": null,
       "clinicalApproval": null,
       "photoRights": "not_cleared",
-      "stock": "unknown"
+      "stock": "unknown",
+      "reportedIdentityEvidence": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "source": "https://bsk.ir/products/قطره-لیپوزوفر/",
+        "accessed": "2026-12-03",
+        "identity": {
+          "active": "آهن لیپوزومال",
+          "form": "قطره خوراکی",
+          "strength": null,
+          "pack": "30 mL",
+          "manufacturer": null,
+          "authorizationHolder": null
+        }
+      }
     },
     {
       "id": "pharmanutra-sideral-gocce",

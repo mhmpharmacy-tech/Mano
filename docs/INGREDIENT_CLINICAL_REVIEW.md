@@ -2,9 +2,9 @@
 
 ## Current inventory and scope
 
-The shared web/Android review-only registry contains 122 unique ingredient profiles linked to 305 of 520 product records (118 original profiles plus four new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
+The shared web/Android review-only registry contains 122 unique ingredient profiles linked to 306 of 520 product records (118 original profiles plus four new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
 
-Matching is by explicit product key, reported active ingredient and dosage form. 215 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
+Matching is by explicit product key, reported active ingredient and dosage form. 214 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
 
 ## Source display and release safety
 
@@ -23,6 +23,10 @@ The review-only clinical registry, product catalog and publication ledger are se
 
 ## Coverage extension — 2026-12-03
 
-All 240 medicine records are linked. Supplement coverage is 62/127 and cough coverage is 3/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
+All 240 medicine records are linked. Supplement coverage is 63/127 and cough coverage is 3/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
 
-The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 79 remaining supplement and cough records: 74 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
+The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 78 remaining supplement and cough records: 73 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
+
+## Legacy identity pilot
+
+The optional `reportedIdentityEvidence` object on the original base ledger requires a manufacturer reference, an exact URL already present in the same row's sources, an access date, unverified status and a complete six-field identity shape. Web and Android validators compare the resulting identity to the unified catalog; missing evidence must preserve null identity. Conflicted or retail-only legacy evidence cannot use this path. Pilot: regular BSK Liposofer drops linked to the existing liposomal iron review profile; reported iron strength remains in original source text, not a numeric strength/dosing field. Actual manufacturing site and physical label remain unverified. Regression tests added; full builds and CI are not yet verified.

@@ -6,8 +6,8 @@
   "counts": {
     "catalog": 520,
     "profiles": 122,
-    "linked": 305,
-    "pending": 79
+    "linked": 306,
+    "pending": 78
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -240,45 +240,6 @@
       "clinicalApproved": false,
       "labelVerified": false,
       "dose": null
-    },
-    {
-      "productKey": "base:bsk-liposofer",
-      "group": "supplement",
-      "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
-      "reportedIdentity": null,
-      "reportedIngredients": [
-        "آهن لیپوزومال — 7 mg/mL"
-      ],
-      "sourceStatus": "manufacturer_reference",
-      "sourceUrls": [
-        "https://bsk.ir/products/قطره-لیپوزوفر/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": {
-        "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-        "note": "Manufacturer confirms liposomal iron; confirm elemental basis, package, and exact identity before linking."
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "BSK",
-        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-        "reportedForm": "oral suspension drops",
-        "reportedPack": "30 mL",
-        "reportedComposition": "Liposomal iron 7 mg per mL",
-        "note": "Manufacturer explicitly distinguishes regular drops from Forte. Confirm elemental basis and physical label; do not inherit promotional claims of no interactions or no adverse effects.",
-        "accessed": "2026-12-03",
-        "status": "REPORTED_NOT_VERIFIED",
-        "clinicalReferences": [
-          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
-          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
-        ],
-        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
-        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
-      }
     },
     {
       "productKey": "base:pharmanutra-sideral-gocce",
@@ -1822,12 +1783,60 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:bsk-liposofer",
-      "family:liposofer-multi",
-      "base:kimiakala-lipiferr-forte",
-      "base:eurhovital-ferrokids"
+      "base:bsk-liposofer"
     ],
-    "newLinked": 0,
-    "reason": "Preserve existing catalog validator and source lineage. Evidence is non-executable."
-  }
+    "newLinked": 1,
+    "reason": "Exact source-backed reported identity; review only."
+  },
+  "completedIdentityLinks": [
+    {
+      "productKey": "base:bsk-liposofer",
+      "group": "supplement",
+      "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [
+        "آهن لیپوزومال — 7 mg/mL"
+      ],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/"
+      ],
+      "duplicateCandidates": [],
+      "status": "LINKED_REVIEW_ONLY",
+      "additionalEvidence": {
+        "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+        "note": "Manufacturer confirms liposomal iron; confirm elemental basis, package, and exact identity before linking."
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "publisher": "BSK",
+        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+        "reportedForm": "oral suspension drops",
+        "reportedPack": "30 mL",
+        "reportedComposition": "Liposomal iron 7 mg per mL",
+        "note": "Manufacturer explicitly distinguishes regular drops from Forte. Confirm elemental basis and physical label; do not inherit promotional claims of no interactions or no adverse effects.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalReferences": [
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
+        ],
+        "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
+        "integrationBlocker": "validateUnifiedProductReview currently rejects non-null reportedIdentity on base records. A provenance-aware upstream schema and matching validation change, cross-platform tests and reviewed migration are required."
+      },
+      "linkedProfileId": "supplement-iron-3",
+      "completionDate": "2026-12-03",
+      "note": "Manufacturer-reported identity linked via source-backed legacy schema; numeric strength deliberately null pending physical label and elemental basis. No dosing or approval."
+    }
+  ]
 }

@@ -6,7 +6,7 @@ test('each registered link resolves exactly once to its matching review-only ref
  const pairs=data.items.map(p=>[p,ingredientReviewFor(p)] as const).filter(([,r])=>r!==null);
  const registered=ingredientReviewRegistry.profiles.flatMap(r=>r.productKeys.map(key=>[key,r.id].join('/'))).sort();
  assert.deepEqual(pairs.map(([p,r])=>[p.key,r?.id].join('/')).sort(),registered);
- assert.equal(registered.length,305);
+ assert.equal(registered.length,306);
  assert.equal(ingredientReviewRegistry.profiles.length,122);
  for(const [p,r] of pairs){assert.ok(r);assert.equal(p.reportedIdentity?.active,r.active);assert.ok(r.forms.some(f=>f===p.reportedIdentity?.form));assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);assert.ok(r.source.startsWith('https://'));assert.equal(r.status,'NEEDS_CLINICAL_REVIEW');}
 });
@@ -204,4 +204,12 @@ test('bone and growth supplements retain evidence and elemental amount boundarie
   assert.ok(r.warnings.includes(warning),key);
   assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);
  }
+});
+
+test('legacy liposofer uses the source-backed review-only identity',()=>{
+ const p=data.items.find(x=>x.key==='base:bsk-liposofer');assert.ok(p);
+ assert.equal(p.reportedIdentity?.strength,null);
+ assert.equal(ingredientReviewFor(p)?.id,'supplement-iron-3');
+ assert.equal(ingredientReviewFor(p)?.dose,null);
+ assert.equal(ingredientReviewFor({...p,reportedIdentity:{...p.reportedIdentity!,active:'آهن + فولیک اسید'}}),null);
 });

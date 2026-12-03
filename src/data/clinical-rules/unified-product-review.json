@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.3",
+    "base": "2026-12-03.4",
     "family": "2026-12-03.40"
   },
   "groups": {
@@ -380,7 +380,14 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "base:pharmanutra-sideral-gocce",

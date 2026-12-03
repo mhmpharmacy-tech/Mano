@@ -18,7 +18,7 @@ class IngredientClinicalReviewTest {
   val registry=load("ingredient-clinical-review.json")
   val rows=load("unified-product-review.json").getJSONArray("items")
   val items=(0 until rows.length()).map{rows.getJSONObject(it)}
-  assertEquals(305,items.count{ingredientReviewFor(registry,it)!=null})
+  assertEquals(306,items.count{ingredientReviewFor(registry,it)!=null})
   val profiles=registry.getJSONArray("profiles")
   for(i in 0 until profiles.length()){
    val profile=profiles.getJSONObject(i)
