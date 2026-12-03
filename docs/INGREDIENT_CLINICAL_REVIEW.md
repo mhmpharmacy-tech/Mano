@@ -100,3 +100,7 @@ The final 14 pending records were annotated, bringing review-only identity-evide
 ## Authoritative-reference policy and six review-only links
 
 On 2026-12-03 the owner authorized claim-specific evidence verification using UpToDate OR another appropriate authoritative reference. Twenty-one educational claims have directly reviewed supporting references and owner authorization for the educational wording; 24 await review. None is deployed or independently signed off by a clinician. Six reported identities (three Sanostol carton variants and three Eurho Vital products) are now linked to separate review-only profiles. 136 profiles, 322 links, 62 outstanding supplement/cough records. No label approval, executable dose or deployment. Exact-head CI remains outstanding. Earlier dated inventory sections are historical.
+
+## BioGaia Protectis and Zadiron reported identity linkage
+
+Two additional review-only links: BioGaia ordinary Protectis Baby DSM 17938 (separate from D3) and Zadiron iron/zinc/A/D drops. Brand pages directly confirm core ingredients; current Iranian quantitative labels remain unverified. Zadiron vitamin D unit discrepancy is retained, not resolved by choosing a value. 138 profiles, 324 links, 60 pending. No new product approval, label verification, executable dose or deployment. CI not verified.
