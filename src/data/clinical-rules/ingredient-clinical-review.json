@@ -554,16 +554,17 @@
         "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است.",
         "افزایش نیاز به دارو نشانه احتمالی افت کنترل آسم است.",
         "تاکی‌کاردی، هیپوکالمی و حساسیت شدید ممکن است رخ دهد.",
-        "در برچسب منتخب آمریکا برای سن حداقل ۴ سال، مقدار تحویلی از دهانه معادل 90 mcg سالبوتامول پایه است؛ مقدار نمک و مقدار اندازه‌گیری‌شده در شیر متفاوت‌اند. تعداد پاف بدون تطبیق برچسب دستگاه ایرانی منتقل نشود."
+        "در برچسب منتخب آمریکا برای سن حداقل ۴ سال، مقدار تحویلی از دهانه معادل 90 mcg سالبوتامول پایه است؛ مقدار نمک و مقدار اندازه‌گیری‌شده در شیر متفاوت‌اند. تعداد پاف بدون تطبیق برچسب دستگاه ایرانی منتقل نشود.",
+        "در آسم تشخیص‌داده‌شده کودکان ۶ تا ۱۱ سال، درمان صرفاً با SABA مطابق GINA توصیه نمی‌شود و برنامه درمانی حاوی ICS لازم است. این اصل با کاربرد SABA در درمان حاد تناقض ندارد؛ تغییر درمان فقط با ارزیابی بالینی."
       ],
       "interactions": [
         "بتابلوکرها ممکن است اثر را کاهش دهند و برونکواسپاسم ایجاد کنند.",
         "دیورتیک‌های دفع‌کننده پتاسیم خطر هیپوکالمی را افزایش می‌دهند.",
         "MAOI و ضدافسردگی سه‌حلقه‌ای ممکن است اثر قلبی عروقی را تشدید کنند."
       ],
-      "administration": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود.",
+      "administration": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود. در صورت تجویز اسپری pMDI سازگار با اسپیسر، هر پاف جداگانه داده شود؛ ماسک یا دهانی متناسب با توانایی کودک انتخاب شود. تکنیک و آماده‌سازی دستگاه با داروساز تمرین شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7c6ae06-b1a8-4bf1-934d-439572e19931",
-      "sourceSection": "Sections 1–3, 5, 8.4",
+      "sourceSection": "Sections 1–3, 5, 8.4; GINA 2026 executive summary (indexed excerpt): https://academic.oup.com/ajrccm/article/212/12/2919/8885525; UpToDate emergency management (indexed excerpt): https://www.uptodate.com/contents/5740; UpToDate patient education (indexed excerpt): https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print; MedlinePlus: https://medlineplus.gov/ency/patientinstructions/000042.htm",
       "dose": null,
       "productKeys": [
         "family:salbutamol-jaber-mdi-200",
@@ -586,14 +587,15 @@
         "حساسیت به اجزای فرآورده و درمان اولیه حمله شدید آسم از موارد منع مصرف مرجع هستند.",
         "کاندیدیاز دهانی، سرکوب آدرنال و اثر بر رشد نیازمند توجه و پایش هستند.",
         "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است.",
-        "در برچسب Pulmicort Respules برای ۱۲ ماه تا ۸ سال سقف دوز نگهدارنده به درمان پیشین وابسته است. مقدار mg در کل نبول با mg/mL یکسان نیست؛ برای حمله حاد جایگزین داروی نجات‌بخش نشود."
+        "در برچسب Pulmicort Respules برای ۱۲ ماه تا ۸ سال سقف دوز نگهدارنده به درمان پیشین وابسته است. مقدار mg در کل نبول با mg/mL یکسان نیست؛ برای حمله حاد جایگزین داروی نجات‌بخش نشود.",
+        "در صورت کاهش اثر داروی نجات‌بخش یا نیاز بیشتر از معمول به آن، ارزیابی فوری کنترل آسم ضروری است. بودزوناید نگهدارنده نباید بدون دستور پزشک قطع شود."
       ],
       "interactions": [
         "مهارکننده‌های قوی CYP3A4 نیازمند بررسی اختصاصی هستند."
       ],
-      "administration": "طبق مرجع از نبولایزر جت استفاده شود؛ سازگاری دستگاه و اختلاط با داروهای دیگر بر اساس برچسب واقعی بررسی شود. پس از مصرف دهان شسته شود.",
+      "administration": "طبق مرجع از نبولایزر جت استفاده شود؛ سازگاری دستگاه و اختلاط با داروهای دیگر بر اساس برچسب واقعی بررسی شود. پس از مصرف دهان شسته شود. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
-      "sourceSection": "Sections 1, 2, 3, 5",
+      "sourceSection": "Sections 1, 2, 3, 5; UpToDate inhaler technique (indexed excerpt): https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print; US Pulmicort Respules label sections 5.1, 5.2, 5.8, 17.3: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
       "dose": null,
       "productKeys": [
         "family:pulmicort-cobel-neb-05",
@@ -617,14 +619,15 @@
         "برونکواسپاسم پارادوکسیک نیازمند قطع و ارزیابی فوری است.",
         "افزایش نیاز به دارو یا کاهش اثر نیازمند ارزیابی تشدید آسم است.",
         "اثرات قلبی عروقی و هیپوکالمی ممکن است رخ دهند.",
-        "برچسب محلول نبولایزر منتخب برای سن ۲ تا ۱۲ سال و قدرت‌های 0.63 یا 1.25 mg است؛ رژیم آن به نبول 2.5 mg ایرانی یا پروتکل حمله حاد تعمیم داده نشود. نیاز به رقیق‌سازی از بسته واقعی تعیین شود."
+        "برچسب محلول نبولایزر منتخب برای سن ۲ تا ۱۲ سال و قدرت‌های 0.63 یا 1.25 mg است؛ رژیم آن به نبول 2.5 mg ایرانی یا پروتکل حمله حاد تعمیم داده نشود. نیاز به رقیق‌سازی از بسته واقعی تعیین شود.",
+        "در آسم تشخیص‌داده‌شده کودکان ۶ تا ۱۱ سال، درمان صرفاً با SABA مطابق GINA توصیه نمی‌شود و برنامه درمانی حاوی ICS لازم است. این اصل با کاربرد SABA در درمان حاد تناقض ندارد؛ تغییر درمان فقط با ارزیابی بالینی."
       ],
       "interactions": [
         "سایر داروهای سمپاتومیمتیک؛ خطر تجمع اثر قلبی عروقی نیازمند بررسی است."
       ],
       "administration": "فقط مسیر استنشاقی؛ غلظت، نیاز به رقیق‌سازی و سازگاری دستگاه از برچسب همان بسته بررسی شود. اختلاط با سایر محلول‌ها بدون شواهد سازگاری انجام نشود.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d89fac7-9a9f-a8c5-e063-6394a90a6360",
-      "sourceSection": "Dosage and Administration; Pediatric Use",
+      "sourceSection": "Dosage and Administration; Pediatric Use; GINA 2026 executive summary (indexed excerpt): https://academic.oup.com/ajrccm/article/212/12/2919/8885525; UpToDate emergency management (indexed excerpt): https://www.uptodate.com/contents/5740",
       "dose": null,
       "productKeys": [
         "family:salbutamol-ghazi-neb-2p5",
@@ -677,12 +680,12 @@
       "interactions": [
         "مهارکننده‌های قوی CYP3A4 مانند ریتوناویر توصیه نمی‌شوند."
       ],
-      "administration": "پس از استنشاق دهان شسته شود؛ تکنیک دستگاه و قدرت واقعی هر پاف بررسی شود.",
+      "administration": "پس از استنشاق دهان شسته شود؛ تکنیک دستگاه و قدرت واقعی هر پاف بررسی شود. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74563f7b-8512-4b76-8c55-b88b9cd3206b",
       "forms": [
         "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
       ],
-      "sourceSection": "Sections 2, 3, 5, 8.4",
+      "sourceSection": "Sections 2, 3, 5, 8.4; UpToDate inhaler technique (indexed excerpt): https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print",
       "dose": null,
       "productKeys": [
         "family:flutizox-jaber-mdi-50",
@@ -706,12 +709,12 @@
       "interactions": [
         "مهارکننده‌های قوی CYP3A4؛ بتابلوکرها؛ MAOI/TCA؛ دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
       ],
-      "administration": "شستشوی دهان پس از مصرف؛ مقدار تحویلی از دهانه و مقدار اندازه‌گیری‌شده یکسان فرض نشوند.",
+      "administration": "شستشوی دهان پس از مصرف؛ مقدار تحویلی از دهانه و مقدار اندازه‌گیری‌شده یکسان فرض نشوند. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfaca6f9-3277-47b2-319d-1377917cb54c",
       "forms": [
         "اسپری استنشاقی با دوز اندازه‌گیری‌شده"
       ],
-      "sourceSection": "Sections 1, 2, 5, 8.4",
+      "sourceSection": "Sections 1, 2, 5, 8.4; UpToDate inhaler technique (indexed excerpt): https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print",
       "dose": null,
       "productKeys": [
         "family:catosin-plus-sina-mdi-25-125",
@@ -733,14 +736,15 @@
         "لرزش، بی‌قراری، تاکی‌کاردی و هیپوکالمی ممکن است رخ دهند.",
         "حساسیت به اجزا منع مصرف است.",
         "در بیماری قلبی و پرکاری تیروئید احتیاط شود.",
-        "راهنمای GINA 2026 برای کودکان ۶ تا ۱۱ سال سالبوتامول خوراکی را به علت افزایش خطر عوارض توصیه نمی‌کند. وجود شربت در بازار یا اندیکاسیون برچسب قدیمی، توصیه درمانی خودکار نیست."
+        "راهنمای GINA 2026 برای کودکان ۶ تا ۱۱ سال سالبوتامول خوراکی را به علت افزایش خطر عوارض توصیه نمی‌کند. وجود شربت در بازار یا اندیکاسیون برچسب قدیمی، توصیه درمانی خودکار نیست.",
+        "وجود فرآورده خوراکی نباید به عنوان گزینه جایگزین خودکار اسپری یا نبولایزر در برنامه درمان آسم نمایش داده شود."
       ],
       "interactions": [
         "بتابلوکرها، MAOI/TCA و دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
       ],
       "administration": "غلظت واقعی و واحد میلی‌گرم بر میلی‌لیتر بررسی شود؛ از سرنگ مدرج خوراکی استفاده شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=99a490cc-e41d-436b-9cf3-8facb7ac714f",
-      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions; Pediatric Use; Adverse Reactions",
+      "sourceSection": "Indications and Usage; Contraindications; Warnings; Precautions; Pediatric Use; Adverse Reactions; GINA 2026 executive summary: https://academic.oup.com/ajrccm/article/212/12/2919/8885525",
       "dose": null,
       "productKeys": [
         "family:salbutamol-daroupakhsh-120",
@@ -763,14 +767,15 @@
       "warnings": [
         "حساسیت به اجزا یا مشتقات آتروپین؛ برونکواسپاسم پارادوکسیک؛ تاکی‌کاردی و هیپوکالمی.",
         "خطر تشدید گلوکوم زاویه بسته در تماس چشمی و احتباس ادرار.",
-        "برچسب ترکیب ثابت آمریکا برای COPD بزرگسالان است و ایمنی و اثربخشی زیر ۱۸ سال ثابت نشده است؛ از پروتکل تخصصی تشدید آسم کودک، دوز ترکیب ثابت استنباط نشود."
+        "برچسب ترکیب ثابت آمریکا برای COPD بزرگسالان است و ایمنی و اثربخشی زیر ۱۸ سال ثابت نشده است؛ از پروتکل تخصصی تشدید آسم کودک، دوز ترکیب ثابت استنباط نشود.",
+        "WHO 2026 ایپراتروپیوم نبولایزری را در حمله شدید آسم اطفال در مرکز درمانی به‌عنوان درمان کمکی در کنار SABA و کورتیکواستروئید سیستمیک توصیه می‌کند؛ این توصیه برای مصرف خودسرانه خانگی یا جایگزینی خودکار ترکیب ثابت نیست."
       ],
       "interactions": [
         "داروهای آنتی‌کولینرژیک و سمپاتومیمتیک دیگر، بتابلوکرها و دیورتیک‌های دفع‌کننده پتاسیم نیازمند بررسی هستند."
       ],
       "administration": "فقط استنشاق با دستگاه سازگار؛ از تماس محلول یا مه با چشم جلوگیری شود. مصرف کودک نیازمند دستور تخصصی است.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=38f9a201-3954-4370-8e71-7ec2df88a1ff",
-      "sourceSection": "Pediatric use; US fixed combination",
+      "sourceSection": "Pediatric use; US fixed combination; WHO 2026 pediatric asthma recommendations: https://www.ncbi.nlm.nih.gov/books/NBK622554/",
       "dose": null,
       "productKeys": [
         "family:iprasal-sina-neb-2p5",
