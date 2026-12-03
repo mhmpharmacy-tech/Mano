@@ -86,7 +86,7 @@ try{
   console.log('PASS: Liara review ingress requires exact trusted peer, HTTPS scheme and origin; anonymous session denied');
     const auditSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
   const audit=(await admin.query(auditSql)).rows;
-  assert.equal(audit.length,16);
+  assert.equal(audit.length,19);
   assert.ok(audit.every(row=>row.passed===true),JSON.stringify(audit));
   // Negative test on the disposable database only; always roll back the temporary grant.
   const auditClient=await admin.connect();
@@ -95,6 +95,14 @@ try{
     await auditClient.query('REVOKE USAGE ON SCHEMA mano_care FROM mano_care_app');
     const changed=(await auditClient.query(auditSql)).rows;
     assert.equal(changed.find(row=>row.check_name==='06_schema_usage').passed,false);
+    await auditClient.query('GRANT USAGE ON SCHEMA mano_care TO mano_care_app');
+    await auditClient.query('GRANT SELECT(label) ON mano_care.accounts TO mano_care_app');
+    await auditClient.query('GRANT UPDATE(last_seen) ON mano_care.sessions TO mano_care_app');
+    await auditClient.query('GRANT TRUNCATE ON mano_care.cards TO mano_care_app');
+    const excessive=(await auditClient.query(auditSql)).rows;
+    for(const name of ['17_no_direct_account_access','18_no_direct_session_mutation','19_no_clinical_truncate']) {
+      assert.equal(excessive.find(row=>row.check_name===name).passed,false,name);
+    }
   } finally {
     try { await auditClient.query('ROLLBACK'); } finally { auditClient.release(); }
   }

@@ -58,4 +58,11 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '16_no_public_clinical_grants',NOT EXISTS(
     SELECT 1 FROM information_schema.table_privileges
     WHERE table_schema='mano_care' AND grantee='PUBLIC')
+  UNION ALL SELECT '17_no_direct_account_access',NOT has_any_column_privilege('mano_care_app','mano_care.accounts','SELECT')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.accounts','INSERT')
+    AND NOT has_table_privilege('mano_care_app','mano_care.accounts','DELETE,TRUNCATE')
+  UNION ALL SELECT '18_no_direct_session_mutation',NOT has_any_column_privilege('mano_care_app','mano_care.sessions','UPDATE')
+    AND NOT has_table_privilege('mano_care_app','mano_care.sessions','DELETE,TRUNCATE')
+  UNION ALL SELECT '19_no_clinical_truncate',NOT EXISTS(SELECT 1 FROM expected_rls
+    WHERE has_table_privilege('mano_care_app',format('mano_care.%I',name),'TRUNCATE'))
 ) checks ORDER BY check_name;
