@@ -3830,6 +3830,60 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "thyme-ivy-marshmallow-syrup-review",
+      "active": "عصاره آویشن + عشقه + ختمی",
+      "forms": [
+        "شربت"
+      ],
+      "className": "فرآورده گیاهی سرفه؛ مرجع اولیه",
+      "scope": "هویت گزارش‌شده فروشگاهی؛ مرجع گیاه منفرد، تأیید بالینی فرمول یا برچسب ایران نیست.",
+      "warnings": [
+        "منبع EMA عشقه مصرف زیر دو سال را منع می‌کند؛ حد سنی ترکیب حاضر از این مونوگراف به دست نمی‌آید.",
+        "مونوگراف آویشن مربوط به گونه و عصاره مشخص است و ترکیب سه‌گیاهی را تأیید نمی‌کند؛ گونه، بخش گیاه، نسبت استخراج و حلال هر عصاره بررسی شود.",
+        "در صورت تنگی نفس، سیانوز یا بدحالی ارزیابی فوری لازم است."
+      ],
+      "interactions": [
+        "ترکیب کامل، حساسیت و داروهای همزمان بررسی شوند؛ فهرست تداخلات کامل نیست."
+      ],
+      "administration": "برچسب واقعی، سن، ترکیب کمی و نوع عصاره باید تطبیق داده شوند؛ دوز ارائه نشود.",
+      "source": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "sourceSection": "EMA ingredient references: https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium; https://www.ema.europa.eu/en/medicines/herbal/thymi-herba; https://www.ema.europa.eu/en/medicines/herbal/althaeae-radix; retail-reported product identity: https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%B1%D9%81%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%AF%DB%8C-%DA%A9%D8%A7%D9%81-%D8%AF%DB%8C%D9%86%D9%87-60-%D9%85%DB%8C%D9%84/",
+      "dose": null,
+      "productKeys": [
+        "family:pedi-cough-dineh"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "ivy-dry-extract-reported-syrup-review",
+      "active": "عصاره خشک برگ عشقه",
+      "forms": [
+        "شربت"
+      ],
+      "className": "فرآورده گیاهی سرفه؛ مرجع اولیه",
+      "scope": "هویت گزارش‌شده فروشگاهی؛ مرجع گیاه منفرد، تأیید بالینی فرمول یا برچسب ایران نیست.",
+      "warnings": [
+        "EMA مصرف عشقه زیر دو سال را منع می‌کند؛ ادعای فروشگاهی جایگزین برچسب رسمی نیست.",
+        "گونه، نسبت استخراج و حلال باید تأیید شوند؛ درمان سیاه‌سرفه یا بیماری شدید ریوی از ادعاهای فروشگاهی استنباط نشود.",
+        "در صورت تنگی نفس یا بدحالی ارزیابی فوری لازم است؛ تشدید یا تداوم علائم بیش از یک هفته نیازمند بازبینی است."
+      ],
+      "interactions": [
+        "ترکیب کامل، حساسیت و داروهای همزمان بررسی شوند؛ فهرست تداخلات کامل نیست."
+      ],
+      "administration": "برچسب واقعی، سن، ترکیب کمی و نوع عصاره باید تطبیق داده شوند؛ دوز ارائه نشود.",
+      "source": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "sourceSection": "EMA ingredient references: https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium; retail-reported product identity: https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/",
+      "dose": null,
+      "productKeys": [
+        "family:ivoramy-kids-ahura"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
