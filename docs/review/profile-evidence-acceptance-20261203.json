@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 123,
-  "coreSafetyPending": 15,
-  "linkedProductsInReviewedProfiles": 308,
+  "coreSafetyReviewed": 138,
+  "coreSafetyPending": 0,
+  "linkedProductsInReviewedProfiles": 324,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -4676,6 +4676,521 @@
       "remaining": [
         "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
         "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ivy-dry-extract-syrup",
+      "active": "عصاره خشک برگ عشقه",
+      "productKeys": [
+        "family:behestan-prospan-cherry-100",
+        "family:sina-icough-kids-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "section": "Public summary: indication, risks, age and duration; combination products excluded",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EMA ivy leaf summary supports expectorant use for productive cough, excludes children under 2 due to respiratory worsening risk, describes gastrointestinal and hypersensitivity reactions, and advises clinical consultation for worsening symptoms or persistence beyond one week. Species, extraction ratio, solvent, formulation and local label must be matched; no transfer of dose or automatic product indication."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-amino-growth-1",
+      "active": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+      "productKeys": [
+        "family:kasra-vitargin-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "section": "Referral criteria; declining growth velocity; urgent referral",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "section": "2026-03-26 systematic review; results and conclusion",
+          "access": "direct readable abstract; full PMC text blocked"
+        }
+      ],
+      "verifiedScope": [
+        "2026 systematic review abstract reports low-quality studies in prepubertal idiopathic short stature; a pooled small growth velocity effect of 0.59 cm/year across 6- or 12-month studies, not statistically significant for exclusively 12-month treatment. No established final adult height, appetite, efficacy of these commercial combinations, or benefit in healthy children.",
+        "PES recommends evaluation for height below third percentile, declining growth velocity after age three or mismatch with genetic potential. Poor growth plus headache or vision change warrants urgent referral. Product-specific amino acid safety, interactions and all additional nutrients remain unverified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Full systematic review was blocked by browser challenge; abstract only; exact GRADE category in legacy text not independently verified today."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-amino-growth-2",
+      "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+      "productKeys": [
+        "family:abian-liquo-up-250"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "section": "Referral criteria; declining growth velocity; urgent referral",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "section": "2026-03-26 systematic review; results and conclusion",
+          "access": "direct readable abstract; full PMC text blocked"
+        }
+      ],
+      "verifiedScope": [
+        "2026 systematic review abstract reports low-quality studies in prepubertal idiopathic short stature; a pooled small growth velocity effect of 0.59 cm/year across 6- or 12-month studies, not statistically significant for exclusively 12-month treatment. No established final adult height, appetite, efficacy of these commercial combinations, or benefit in healthy children.",
+        "PES recommends evaluation for height below third percentile, declining growth velocity after age three or mismatch with genetic potential. Poor growth plus headache or vision change warrants urgent referral. Product-specific amino acid safety, interactions and all additional nutrients remain unverified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Full systematic review was blocked by browser challenge; abstract only; exact GRADE category in legacy text not independently verified today."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-amino-growth-3",
+      "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+      "productKeys": [
+        "family:vitamediq-tallfactor-240"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "section": "Referral criteria; declining growth velocity; urgent referral",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "section": "2026-03-26 systematic review; results and conclusion",
+          "access": "direct readable abstract; full PMC text blocked"
+        }
+      ],
+      "verifiedScope": [
+        "2026 systematic review abstract reports low-quality studies in prepubertal idiopathic short stature; a pooled small growth velocity effect of 0.59 cm/year across 6- or 12-month studies, not statistically significant for exclusively 12-month treatment. No established final adult height, appetite, efficacy of these commercial combinations, or benefit in healthy children.",
+        "PES recommends evaluation for height below third percentile, declining growth velocity after age three or mismatch with genetic potential. Poor growth plus headache or vision change warrants urgent referral. Product-specific amino acid safety, interactions and all additional nutrients remain unverified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Full systematic review was blocked by browser challenge; abstract only; exact GRADE category in legacy text not independently verified today."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-amino-growth-4",
+      "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+      "productKeys": [
+        "family:buddy-baby-arginine-multi-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "section": "Referral criteria; declining growth velocity; urgent referral",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "section": "2026-03-26 systematic review; results and conclusion",
+          "access": "direct readable abstract; full PMC text blocked"
+        }
+      ],
+      "verifiedScope": [
+        "2026 systematic review abstract reports low-quality studies in prepubertal idiopathic short stature; a pooled small growth velocity effect of 0.59 cm/year across 6- or 12-month studies, not statistically significant for exclusively 12-month treatment. No established final adult height, appetite, efficacy of these commercial combinations, or benefit in healthy children.",
+        "PES recommends evaluation for height below third percentile, declining growth velocity after age three or mismatch with genetic potential. Poor growth plus headache or vision change warrants urgent referral. Product-specific amino acid safety, interactions and all additional nutrients remain unverified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Full systematic review was blocked by browser challenge; abstract only; exact GRADE category in legacy text not independently verified today."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-amino-growth-5",
+      "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+      "productKeys": [
+        "family:eurhovital-argi-plus-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "section": "Referral criteria; declining growth velocity; urgent referral",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "section": "2026-03-26 systematic review; results and conclusion",
+          "access": "direct readable abstract; full PMC text blocked"
+        }
+      ],
+      "verifiedScope": [
+        "2026 systematic review abstract reports low-quality studies in prepubertal idiopathic short stature; a pooled small growth velocity effect of 0.59 cm/year across 6- or 12-month studies, not statistically significant for exclusively 12-month treatment. No established final adult height, appetite, efficacy of these commercial combinations, or benefit in healthy children.",
+        "PES recommends evaluation for height below third percentile, declining growth velocity after age three or mismatch with genetic potential. Poor growth plus headache or vision change warrants urgent referral. Product-specific amino acid safety, interactions and all additional nutrients remain unverified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Full systematic review was blocked by browser challenge; abstract only; exact GRADE category in legacy text not independently verified today."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-amino-growth-6",
+      "active": "ال آرژینین + ال لیزین",
+      "productKeys": [
+        "family:smartymax-arginine-lysine-150"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "section": "Referral criteria; declining growth velocity; urgent referral",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Virú-Loza et al., Sage Open Pediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "section": "2026-03-26 systematic review; results and conclusion",
+          "access": "direct readable abstract; full PMC text blocked"
+        }
+      ],
+      "verifiedScope": [
+        "2026 systematic review abstract reports low-quality studies in prepubertal idiopathic short stature; a pooled small growth velocity effect of 0.59 cm/year across 6- or 12-month studies, not statistically significant for exclusively 12-month treatment. No established final adult height, appetite, efficacy of these commercial combinations, or benefit in healthy children.",
+        "PES recommends evaluation for height below third percentile, declining growth velocity after age three or mismatch with genetic potential. Poor growth plus headache or vision change warrants urgent referral. Product-specific amino acid safety, interactions and all additional nutrients remain unverified."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Full systematic review was blocked by browser challenge; abstract only; exact GRADE category in legacy text not independently verified today."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-immune-nutrients-1",
+      "active": "فولات + روی + ویتامین C",
+      "productKeys": [
+        "family:shayegan-quatrekids-zinc-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+          "section": "Vitamins and minerals; adequacy versus excess; A, C, D, zinc and selenium safety",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Adequate micronutrient intake supports normal immune function; in most cases increasing intake without deficiency does not prevent infection or accelerate recovery. Specific nutrient indications cannot be extrapolated to a commercial combination.",
+        "Sustained excessive zinc can lower copper status; assess elemental quantity and concomitant medication.",
+        "Excess vitamin C can cause gastrointestinal effects; cold-prevention evidence does not establish product efficacy."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-immune-nutrients-2",
+      "active": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+      "productKeys": [
+        "family:bsk-adzofer-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+          "section": "Vitamins and minerals; adequacy versus excess; A, C, D, zinc and selenium safety",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Adequate micronutrient intake supports normal immune function; in most cases increasing intake without deficiency does not prevent infection or accelerate recovery. Specific nutrient indications cannot be extrapolated to a commercial combination.",
+        "Preformed vitamin A and carotenoids have different toxicity profiles; excessive vitamin D can cause serious toxicity. Verify cumulative intake.",
+        "Sustained excessive zinc can lower copper status; assess elemental quantity and concomitant medication."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Reported Adzofer iron and zinc elemental basis unresolved; iron poisoning and quantitative label review remain pending."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-immune-nutrients-3",
+      "active": "ویتامین A + ویتامین D + ویتامین C",
+      "productKeys": [
+        "family:vitane-kids-plus-drops-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+          "section": "Vitamins and minerals; adequacy versus excess; A, C, D, zinc and selenium safety",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Adequate micronutrient intake supports normal immune function; in most cases increasing intake without deficiency does not prevent infection or accelerate recovery. Specific nutrient indications cannot be extrapolated to a commercial combination.",
+        "Preformed vitamin A and carotenoids have different toxicity profiles; excessive vitamin D can cause serious toxicity. Verify cumulative intake.",
+        "Excess vitamin C can cause gastrointestinal effects; cold-prevention evidence does not establish product efficacy."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-immune-nutrients-4",
+      "active": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+      "productKeys": [
+        "family:vitane-immusense-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
+          "section": "Vitamins and minerals; adequacy versus excess; A, C, D, zinc and selenium safety",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Adequate micronutrient intake supports normal immune function; in most cases increasing intake without deficiency does not prevent infection or accelerate recovery. Specific nutrient indications cannot be extrapolated to a commercial combination.",
+        "Preformed vitamin A and carotenoids have different toxicity profiles; excessive vitamin D can cause serious toxicity. Verify cumulative intake.",
+        "Sustained excessive zinc can lower copper status; assess elemental quantity and concomitant medication.",
+        "Excess selenium can cause hair/nail, gastrointestinal and neurologic symptoms."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ivy-menthol-oral-solution-review",
+      "active": "عصاره خشک برگ عشقه؛ طعم منتول",
+      "productKeys": [
+        "family:behestan-prospan-menthol-100"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "section": "Public summary: indication, risks, age and duration; combination products excluded",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EMA ivy leaf summary supports expectorant use for productive cough, excludes children under 2 due to respiratory worsening risk, describes gastrointestinal and hypersensitivity reactions, and advises clinical consultation for worsening symptoms or persistence beyond one week. Species, extraction ratio, solvent, formulation and local label must be matched; no transfer of dose or automatic product indication."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted.",
+        "Menthol and other excipients require independent verification."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "pelargonium-honey-syrup-review",
+      "active": "عصاره ریشه پلارگونیوم + عسل",
+      "productKeys": [
+        "family:pelargin-kids"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
+          "section": "Public summary: traditional use in common cold; age 6 and above; combination products excluded",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+          "section": "2026-04-14; honey before 12 months",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EMA public summary describes traditional use of specified pelargonium root extracts for common cold symptoms from age 6; consult if worsening or persistent beyond one week. This summary excludes combinations and does not establish a licensed age for the Iranian syrup.",
+        "CDC advises no honey before 12 months because of infant botulism risk; no honey-containing product recommendation for that age."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "thyme-ivy-marshmallow-syrup-review",
+      "active": "عصاره آویشن + عشقه + ختمی",
+      "productKeys": [
+        "family:pedi-cough-dineh"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "section": "Public summary: indication, risks, age and duration; combination products excluded",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+          "section": "Public summary: productive cough, preparation-dependent age limits",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/althaeae-radix",
+          "section": "Public summary: dry cough; preparation-dependent age and ethanol extract restriction",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EMA ivy leaf summary supports expectorant use for productive cough, excludes children under 2 due to respiratory worsening risk, describes gastrointestinal and hypersensitivity reactions, and advises clinical consultation for worsening symptoms or persistence beyond one week. Species, extraction ratio, solvent, formulation and local label must be matched; no transfer of dose or automatic product indication.",
+        "EMA single-herb summaries: thyme preparations for productive cough generally over age 12, selected preparations above age 4; marshmallow root for dry cough generally over age 3, ethanol extracts adults only. These references explicitly exclude combinations and do not establish an age or indication for the three-herb product."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "ivy-dry-extract-reported-syrup-review",
+      "active": "عصاره خشک برگ عشقه",
+      "productKeys": [
+        "family:ivoramy-kids-ahura"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "section": "Public summary: indication, risks, age and duration; combination products excluded",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EMA ivy leaf summary supports expectorant use for productive cough, excludes children under 2 due to respiratory worsening risk, describes gastrointestinal and hypersensitivity reactions, and advises clinical consultation for worsening symptoms or persistence beyond one week. Species, extraction ratio, solvent, formulation and local label must be matched; no transfer of dose or automatic product indication."
+      ],
+      "remaining": [
+        "Verify actual Iranian label, formulation, amount, age, contraindications and interactions; independent clinical audit pending; executable dose remains null.",
+        "Full UpToDate and Medscape texts not verified in this batch; only explicitly scoped claims accepted."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
