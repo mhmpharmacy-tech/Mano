@@ -1,6 +1,6 @@
 import data from '../data/clinical-rules/unified-product-review.json';
 import base from '../data/clinical-rules/iran-product-evidence.json';
-import { validReviewGroup } from './iranProductEvidence.ts';
+import { validReviewGroup, baseReportedIdentity } from './iranProductEvidence.ts';
 import family from '../data/clinical-rules/family-care-intake.json';
 type CatalogRow = typeof data.items[number];
 type ReportedIdentity = Record<keyof NonNullable<CatalogRow['reportedIdentity']>, string | null>;
@@ -23,7 +23,9 @@ export function validateUnifiedProductReview(input:unknown=data):boolean{
    const p=base.products.find(p=>p.id===x.id);
    if(!p||!Object.hasOwn(baseGroups,p.categoryId))return false;
    if(!validReviewGroup(p.categoryId,p.reviewGroup))return false;
-   if(x.group!==(p.reviewGroup??baseGroups[p.categoryId])||x.drugGroup!==null||x.reportedIdentity!==null||x.name!==p.nameFa||x.company!==p.manufacturer||x.pack!==p.pack||x.sourceCategory!==p.categoryId||x.sourceStatus!==p.status||x.photoReference!==p.photoReference||x.note!==p.note||JSON.stringify(x.sources)!==JSON.stringify(p.sources)||JSON.stringify(x.ingredients)!==JSON.stringify(p.ingredients))return false;
+   const reported=baseReportedIdentity(p);
+   if(!reported.valid)return false;
+   if(x.group!==(p.reviewGroup??baseGroups[p.categoryId])||x.drugGroup!==null||JSON.stringify(x.reportedIdentity)!==JSON.stringify(reported.identity)||x.name!==p.nameFa||x.company!==p.manufacturer||x.pack!==p.pack||x.sourceCategory!==p.categoryId||x.sourceStatus!==p.status||x.photoReference!==p.photoReference||x.note!==p.note||JSON.stringify(x.sources)!==JSON.stringify(p.sources)||JSON.stringify(x.ingredients)!==JSON.stringify(p.ingredients))return false;
   }else{
    const p=family.products.find(p=>p.id===x.id);
    if(!p||JSON.stringify(x.reportedIdentity)!==JSON.stringify(p.reportedIdentity)||x.name!==p.name||x.company!==p.brand||x.pack!==null||x.ingredients.length!==0||x.sourceCategory!==p.category||x.group!==p.category||x.sourceStatus!=='market_reference'||x.drugGroup!==p.drugGroup||x.photoReference!==(p.photoReference?.page??null)||x.note!==(p.photoReference?.note??null)||JSON.stringify(x.sources)!==JSON.stringify([p.source]))return false;
