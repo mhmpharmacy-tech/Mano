@@ -7,6 +7,7 @@ import { currentTimeFa } from '../domain/treatmentPlan.ts';
 import { formatTempC } from '../domain/feverDoseTimelineEngine.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
+import { CareFollowUpCard } from '../components/CareFollowUpCard.tsx';
 
 export const CareCardsScreen: React.FC = () => privateCareEnabled ? <PrivateCareScreen surface="cards"/> : <LegacyCareCardsScreen/>;
 const LegacyCareCardsScreen: React.FC = () => {
@@ -127,6 +128,25 @@ const LegacyCareCardsScreen: React.FC = () => {
       </div>
 
       <PharmacyClinicSummaryCard />
+
+      <CareFollowUpCard
+        context={{
+          childAliasFa: childProfile.aliasFa,
+          childAgeLabelFa: ageLabel,
+          childWeightKgText: childProfile.weightKgText,
+          activeCareCardTitleFa: careCards[0]?.titleFa ?? '',
+          latestTempSummaryFa:
+            timelineSnapshot.tempPoints.length > 0
+              ? `${formatTempC(timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1].tempCelsius)} (${timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1].timeLabelFa})`
+              : '',
+          latestDoseSummaryFa:
+            timelineSnapshot.dosePoints.length > 0
+              ? `${timelineSnapshot.dosePoints[timelineSnapshot.dosePoints.length - 1].medicationNameFa} (${timelineSnapshot.dosePoints[timelineSnapshot.dosePoints.length - 1].volumeMlText})`
+              : '',
+        }}
+        onCopySuccess={(msg) => notify(msg, 'success')}
+        onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'otc' })}
+      />
 
       {/* Card Builder */}
       <form

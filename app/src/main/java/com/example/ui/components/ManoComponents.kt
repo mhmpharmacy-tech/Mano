@@ -850,6 +850,7 @@ fun ArticleCard(
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MedicineCard(
   medication: MedicationMonograph,
@@ -964,6 +965,60 @@ fun MedicineCard(
       }
 
       Text(text = medication.treatsFa, style = MaterialTheme.typography.bodyMedium)
+
+      val provenance =
+        com.example.domain.util.ProductDisambiguation.resolveAssetProvenance(
+          productIdOrSlug = medication.slug,
+          hasEducationalDrawable = medication.photoResId != null,
+        )
+      val differentiators =
+        com.example.domain.util.ProductDisambiguation.extractVariantDifferentiators(
+          "${medication.nameFa} ${medication.dosageFormAlertFa} ${medication.treatsFa}",
+        ).take(3)
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+      ) {
+        val provBg =
+          when (provenance.kind) {
+            com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING -> ManoTheme.colors.sage.container
+            com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION -> ManoTheme.colors.cyan.container
+            com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION -> ManoTheme.colors.gold.container
+          }
+        val provInk =
+          when (provenance.kind) {
+            com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING -> ManoTheme.colors.sage.accentInk
+            com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION -> ManoTheme.colors.cyan.accentInk
+            com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION -> ManoTheme.colors.gold.accentInk
+          }
+        Surface(
+          color = provBg,
+          shape = RoundedCornerShape(8.dp),
+          modifier = Modifier.testTag("medicine_provenance_${medication.slug}"),
+        ) {
+          Text(
+            text = provenance.labelFa,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = provInk,
+            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+          )
+        }
+        differentiators.forEach { diff ->
+          Surface(
+            color = if (diff.caution) ManoTheme.colors.gold.container else MaterialTheme.colorScheme.surfaceContainerLow,
+            shape = RoundedCornerShape(8.dp),
+          ) {
+            Text(
+              text = diff.labelFa,
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.SemiBold,
+              color = if (diff.caution) ManoTheme.colors.gold.accentInk else MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+            )
+          }
+        }
+      }
 
       Surface(
         color = warningBg,

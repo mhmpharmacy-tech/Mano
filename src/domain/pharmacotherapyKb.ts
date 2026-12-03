@@ -210,3 +210,128 @@ export function buildPharmacotherapyReviewSheetText(
     `منبع بازبینی‌شده: ${entry.evidenceSource.publisher} — ${entry.evidenceSource.section} (${entry.evidenceSource.url} | ${entry.evidenceSource.retrievedOn})`,
   ].join('\n');
 }
+
+export type RegimenAlertSeverity = 'HIGH' | 'MODERATE';
+
+export interface PharmacotherapyRegimenAlert {
+  code: string;
+  severity: RegimenAlertSeverity;
+  involvedIds: readonly string[];
+  titleFa: string;
+  detailFa: string;
+}
+
+export interface PharmacotherapyRegimenCheckResult {
+  selectedIds: readonly string[];
+  alerts: readonly PharmacotherapyRegimenAlert[];
+  disclaimerFa: string;
+}
+
+export const REGIMEN_CHECK_DISCLAIMER_FA =
+  'نبود هشدار در این بررسی‌گر محدود ۲۰ دارویی به‌معنای نبود تداخل دارویی، تداخل با مکمل‌ها/فرآورده‌های ترکیبی یا ایمن بودن نسخه نیست؛ ارزیابی جامع بر عهده داروساز و پزشک است.';
+
+const SEDATING_OR_ANTICHOLINERGIC_IDS = new Set([
+  'diphenhydramine',
+  'cetirizine',
+  'ketotifen',
+  'dicyclomine',
+  'hyoscine-butylbromide',
+]);
+
+export function evaluatePharmacotherapyRegimenAlerts(
+  selectedDrugIds: readonly string[],
+): PharmacotherapyRegimenCheckResult {
+  const uniqueIds = Array.from(new Set(selectedDrugIds.map((id) => id.trim()).filter(Boolean)));
+  const set = new Set(uniqueIds);
+  const alerts: PharmacotherapyRegimenAlert[] = [];
+
+  if (set.has('amoxicillin') && set.has('amoxicillin-clavulanate')) {
+    alerts.push({
+      code: 'DUPLICATE_AMOXICILLIN',
+      severity: 'HIGH',
+      involvedIds: ['amoxicillin', 'amoxicillin-clavulanate'],
+      titleFa: 'هم‌پوشانی مستقیم آموکسی‌سیلین و کوآموکسی‌کلاو',
+      detailFa:
+        'کوآموکسی‌کلاو حاوی آموکسی‌سیلین است؛ تجویز هم‌زمان هر دو باعث دوبرابر شدن ماده مؤثره آموکسی‌سیلین و خطای نسخه‌پیچی می‌شود.',
+    });
+  }
+
+  if (set.has('cefixime') && (set.has('amoxicillin') || set.has('amoxicillin-clavulanate'))) {
+    const partner = set.has('amoxicillin-clavulanate') ? 'amoxicillin-clavulanate' : 'amoxicillin';
+    alerts.push({
+      code: 'DUAL_BETA_LACTAM',
+      severity: 'MODERATE',
+      involvedIds: ['cefixime', partner],
+      titleFa: 'هم‌زمانی دو آنتی‌بیوتیک بتالاکتام (سفیکسیم + آموکسی‌سیلین/کوآموکسی‌کلاو)',
+      detailFa:
+        'مصرف هم‌زمان دو آنتی‌بیوتیک بتالاکتام خوراکی معمولاً غیرضروری و نیازمند بازبینی فوری اندیکاسیون و نسخه توسط پزشک/داروساز است.',
+    });
+  }
+
+  if (set.has('ondansetron') && set.has('azithromycin')) {
+    alerts.push({
+      code: 'QT_PROLONGATION_PAIR',
+      severity: 'HIGH',
+      involvedIds: ['ondansetron', 'azithromycin'],
+      titleFa: 'خطر تجمعی طولانی‌شدن فاصله QT قلبی (اندانسترون + آزیترومایسین)',
+      detailFa:
+        'هر دو دارو می‌توانند فاصله QT را طولانی کنند؛ به‌ویژه در کودکان مبتلا به استفراغ/اسهال با احتمال کاهش پتاسیم یا منیزیم نیازمند ارزیابی دقیق پزشک است.',
+    });
+  }
+
+  const sedatingOverlap = uniqueIds.filter((id) => SEDATING_OR_ANTICHOLINERGIC_IDS.has(id));
+  if (sedatingOverlap.length >= 2) {
+    alerts.push({
+      code: 'ANTICHOLINERGIC_SEDATIVE_STACK',
+      severity: 'HIGH',
+      involvedIds: sedatingOverlap,
+      titleFa: 'تجمع اثر خواب‌آوری و/یا آنتی‌کولینرژیک',
+      detailFa:
+        'هم‌زمانی بیش از یک آنتی‌هیستامین یا ضداسپاسم می‌تواند خواب‌آلودگی شدید، بی‌قراری پارادوکس، خشکی دهان، تاکی‌کاردی و در خردسالان خطر تنفسی ایجاد کند.',
+    });
+  }
+
+  if (set.has('prednisolone-oral') && set.has('ibuprofen')) {
+    alerts.push({
+      code: 'STEROID_NSAID_GI_RISK',
+      severity: 'MODERATE',
+      involvedIds: ['prednisolone-oral', 'ibuprofen'],
+      titleFa: 'افزایش خطر تحریک گوارشی (پردنیزولون خوراکی + ایبوپروفن)',
+      detailFa:
+        'مصرف هم‌زمان کورتیکواستروئید سیستمیک با NSAID خطر تحریک یا خونریزی گوارشی را بالا می‌برد؛ در صورت نیاز تب‌بر جایگزین با پزشک بررسی شود.',
+    });
+  }
+
+  if (
+    set.has('salbutamol-inhaled') &&
+    (set.has('hyoscine-butylbromide') || set.has('dicyclomine'))
+  ) {
+    const anti = set.has('dicyclomine') ? 'dicyclomine' : 'hyoscine-butylbromide';
+    alerts.push({
+      code: 'TACHYCARDIA_STACK',
+      severity: 'MODERATE',
+      involvedIds: ['salbutamol-inhaled', anti],
+      titleFa: 'احتمال تشدید تپش قلب (سالبوتامول + آنتی‌کولینرژیک)',
+      detailFa:
+        'هم‌زمانی بتاآگونیست استنشاقی و داروی آنتی‌کولینرژیک می‌تواند ضربان قلب کودک را به‌طور تجمعی افزایش دهد.',
+    });
+  }
+
+  if (set.has('dicyclomine')) {
+    alerts.push({
+      code: 'DICYCLOMINE_INFANT_HAZARD',
+      severity: 'HIGH',
+      involvedIds: ['dicyclomine'],
+      titleFa: 'هشدار مطلق سنی دی‌سیکلومین در شیرخواران زیر ۶ ماه',
+      detailFa:
+        'دی‌سیکلومین در شیرخواران زیر ۶ ماه به‌طور مطلق منع مصرف دارد (گزارش آپنه، تشنج و مرگ در بروشور FDA).',
+    });
+  }
+
+  return {
+    selectedIds: uniqueIds,
+    alerts,
+    disclaimerFa: REGIMEN_CHECK_DISCLAIMER_FA,
+  };
+}
+

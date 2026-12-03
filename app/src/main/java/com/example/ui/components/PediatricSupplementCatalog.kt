@@ -862,12 +862,59 @@ fun PediatricPharmacyProductVariantsCard(
                   style = MaterialTheme.typography.labelSmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (!variant.elementalPerMlFa.isNullOrBlank() || !variant.openedShelfLifeFa.isNullOrBlank()) {
-                  FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                val provenance =
+                  com.example.domain.util.ProductDisambiguation.resolveAssetProvenance(
+                    productIdOrSlug = variant.id,
+                    hasEducationalDrawable = true,
+                  )
+                val differentiators =
+                  com.example.domain.util.ProductDisambiguation.extractVariantDifferentiators(
+                    "${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa.orEmpty()}",
+                  ).take(3)
+                FlowRow(
+                  horizontalArrangement = Arrangement.spacedBy(5.dp),
+                  verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  val provBg =
+                    when (provenance.kind) {
+                      com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING -> ManoTheme.colors.sage.container
+                      com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION -> ManoTheme.colors.cyan.container
+                      com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION -> ManoTheme.colors.gold.container
+                    }
+                  val provInk =
+                    when (provenance.kind) {
+                      com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING -> ManoTheme.colors.sage.accentInk
+                      com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION -> ManoTheme.colors.cyan.accentInk
+                      com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION -> ManoTheme.colors.gold.accentInk
+                    }
+                  Surface(
+                    color = provBg,
+                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.testTag("variant_provenance_${variant.id}"),
                   ) {
-                    if (!variant.elementalPerMlFa.isNullOrBlank()) {
+                    Text(
+                      text = provenance.labelFa,
+                      style = MaterialTheme.typography.labelSmall,
+                      fontWeight = FontWeight.ExtraBold,
+                      color = provInk,
+                      modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                    )
+                  }
+                  differentiators.forEach { diff ->
+                    Surface(
+                      color = if (diff.caution) ManoTheme.colors.gold.container else MaterialTheme.colorScheme.surfaceContainerLow,
+                      shape = RoundedCornerShape(8.dp),
+                    ) {
+                      Text(
+                        text = diff.labelFa,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (diff.caution) ManoTheme.colors.gold.accentInk else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                      )
+                    }
+                  }
+                  if (!variant.elementalPerMlFa.isNullOrBlank()) {
                       Surface(
                         color = ManoTheme.colors.cyan.container,
                         shape = RoundedCornerShape(8.dp),
@@ -898,7 +945,6 @@ fun PediatricPharmacyProductVariantsCard(
                       }
                     }
                   }
-                }
               }
             }
 

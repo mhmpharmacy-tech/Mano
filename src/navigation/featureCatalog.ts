@@ -149,6 +149,15 @@ export const FEATURES: FeatureCatalog = {
     group: 'tracking',
     availability: 'local',
   },
+  labs: {
+    labelFa: 'بررسی آزمایش کودک',
+    descriptionFa: 'مقایسه ساختاریافته با بازه مرجع آزمایشگاه بدون تشخیص خودکار',
+    route: { name: 'labs' },
+    iconKey: 'ClipboardList',
+    imagePath: '/assets/images/ic_brand_labs.png',
+    group: 'tracking',
+    availability: 'local',
+  },
   'my-child': {
     labelFa: 'پرونده کودک',
     descriptionFa: 'مرور و ویرایش پرونده ذخیره‌شده در این دستگاه',
@@ -174,7 +183,7 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
   {
     id: 'tracking',
     titleFa: 'ثبت و پیگیری',
-    featureIds: ['growth', 'vaccines', 'treatment-plan', 'care-cards'],
+    featureIds: ['growth', 'vaccines', 'treatment-plan', 'care-cards', 'labs'],
   },
   {
     id: 'learn',
@@ -195,5 +204,5 @@ export const HOME_TOOL_FEATURE_IDS: readonly FeatureId[] = [
 ];
 
 export const HOME_SECONDARY_FEATURE_IDS: readonly FeatureId[] = [
-  'nutrition', 'supplements-hygiene', 'skin', 'devices', 'topics', 'ask-pharmacist', 'care-cards',
+  'nutrition', 'supplements-hygiene', 'skin', 'devices', 'topics', 'ask-pharmacist', 'care-cards', 'labs',
 ];

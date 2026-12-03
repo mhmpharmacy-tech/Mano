@@ -95,7 +95,9 @@ import com.example.domain.util.parseActualDoseTimeMs
 import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.ManoDomainLinks
+import com.example.domain.util.DosageFormFilter
 import com.example.domain.util.MedicationOverlapEngine
+import com.example.domain.util.ProductDisambiguation
 import com.example.ui.auth.CloudSyncAuthCard
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.components.AlertSeverity
@@ -187,6 +189,20 @@ fun MedicinesScreen(
 ) {
   val checklistProgress = remember(checkedMedSafetyIds) { MedicationSafetyChecklistCatalog.evaluateProgress(checkedMedSafetyIds) }
   var focusTemperatureEntry by rememberSaveable { mutableStateOf(openTemperatureEntry) }
+  var selectedDosageFormId by rememberSaveable { mutableStateOf(DosageFormFilter.ALL.id) }
+  val selectedDosageForm = remember(selectedDosageFormId) {
+    DosageFormFilter.entries.firstOrNull { it.id == selectedDosageFormId } ?: DosageFormFilter.ALL
+  }
+  val formFilteredMedications = remember(medications, selectedDosageForm) {
+    if (selectedDosageForm == DosageFormFilter.ALL) {
+      medications
+    } else {
+      medications.filter { med ->
+        val haystack = "${med.nameFa} ${med.genericNameEn} ${med.dosageFormAlertFa} ${med.treatsFa} ${med.aliasesSearchTermsFa.joinToString(" ")}"
+        ProductDisambiguation.matchesDosageFormFilter(haystack, selectedDosageForm)
+      }
+    }
+  }
   var activeSubTab by rememberSaveable {
     mutableStateOf(
       when {
@@ -440,12 +456,27 @@ fun MedicinesScreen(
                 }
               }
 
+              LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().testTag("medicines_dosage_form_chips"),
+              ) {
+                items(DosageFormFilter.entries) { form ->
+                  FilterChip(
+                    selected = selectedDosageForm == form,
+                    onClick = { selectedDosageFormId = form.id },
+                    label = { Text(form.labelFa, style = MaterialTheme.typography.labelMedium) },
+                    colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
+                    modifier = Modifier.testTag("med_form_${form.id}"),
+                  )
+                }
+              }
+
               Text(
                 text =
-                  if (query.isBlank() && selectedCategory == null) {
-                    "${medications.size} راهنمای ایمنی دارو در پایگاه دانش"
+                  if (query.isBlank() && selectedCategory == null && selectedDosageForm == DosageFormFilter.ALL) {
+                    "${formFilteredMedications.size} راهنمای ایمنی دارو در پایگاه دانش"
                   } else {
-                    "${medications.size} نتیجه یافت شد"
+                    "${formFilteredMedications.size} نتیجه یافت شد"
                   },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -453,27 +484,28 @@ fun MedicinesScreen(
             }
           }
 
-          if (medications.isEmpty()) {
+          if (formFilteredMedications.isEmpty()) {
             item {
               com.example.ui.components.ManoSectionEmptyStateCard(
                 domain = com.example.ui.components.ManoEmptyStateDomain.MEDICINES,
                 titleFa = "دارویی با این عبارت پیدا نشد",
-                subtitleFa = "عبارت جست‌وجو یا فیلتر دسته‌بندی را پاک کنید یا سوال دارویی خود را برای داروساز بفرستید.",
+                subtitleFa = "عبارت جست‌وجو یا فیلتر دسته‌بندی و شکل دارویی را پاک کنید یا سوال دارویی خود را برای داروساز بفرستید.",
                 nextStepsFa = listOf(
-                  "فیلتر جست‌وجو را پاک کنید تا همه راهنماهای دارویی نمایش داده شوند.",
+                  "فیلتر جست‌وجو و شکل دارویی را پاک کنید تا همه راهنماهای دارویی نمایش داده شوند.",
                   "نام ماده مؤثر (مثل استامینوفن یا ایبوپروفن) را امتحان کنید یا از داروساز بپرسید.",
                 ),
                 primaryActionLabelFa = "نمایش همه داروها",
                 onPrimaryAction = {
                   onQueryChange("")
                   onCategorySelect(null)
+                  selectedDosageFormId = DosageFormFilter.ALL.id
                 },
                 secondaryActionLabelFa = "پرسش از داروساز",
                 onSecondaryAction = onNavigateAskPharmacist,
               )
             }
           } else {
-            items(medications, key = { it.slug }) { med ->
+            items(formFilteredMedications, key = { it.slug }) { med ->
               MedicineCard(medication = med, onOpen = { onOpenMedication(med.slug) })
             }
           }

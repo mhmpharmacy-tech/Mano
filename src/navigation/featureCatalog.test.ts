@@ -12,7 +12,7 @@ describe('Feature navigation catalog', () => {
   const destinationIds: FeatureId[] = [
     'symptoms', 'fever-dose', 'syrup-scanner', 'vaccines', 'growth', 'nutrition',
     'treatment-plan', 'medicines', 'topics', 'faq', 'supplements-hygiene', 'skin',
-    'devices', 'ask-pharmacist', 'care-cards', 'my-child',
+    'devices', 'ask-pharmacist', 'care-cards', 'labs', 'my-child',
   ];
 
   it('makes every tool reachable through its existing hash destination', () => {

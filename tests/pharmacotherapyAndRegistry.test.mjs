@@ -9,7 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const PRIORITY_12_DRUGS = [
+const PRIORITY_20_DRUGS = [
   'acetaminophen',
   'ibuprofen',
   'cetirizine',
@@ -22,6 +22,15 @@ const PRIORITY_12_DRUGS = [
   'metronidazole',
   'dicyclomine',
   'hyoscine-butylbromide',
+  // Wave 2 pediatric priority additions
+  'amoxicillin',
+  'amoxicillin-clavulanate',
+  'azithromycin',
+  'cefixime',
+  'salbutamol-inhaled',
+  'prednisolone-oral',
+  'peg-3350',
+  'clotrimazole-topical',
 ];
 
 const REQUIRED_FIELDS = [
@@ -53,19 +62,20 @@ const REQUIRED_FIELDS = [
   'evidenceRevision',
 ];
 
-test('pediatric-pharmacotherapy-kb.json covers all 12 priority drugs with all 26 required fields and strict REVIEW_ONLY gating', () => {
+test('pediatric-pharmacotherapy-kb.json covers all 20 priority drugs with all 26 required fields and strict REVIEW_ONLY gating', () => {
   const raw = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'clinical-rules', 'pediatric-pharmacotherapy-kb.json'), 'utf8'),
   );
   assert.equal(raw.schemaVersion, 1);
+  assert.equal(raw.revision, '2026-12-03.pharmacotherapy.draft.2');
   assert.equal(raw.mode, 'REVIEW_ONLY');
   assert.equal(raw.publishToFamilyAllowed, false);
   assert.deepEqual(raw.reviewers, []);
   assert.equal(raw.frozenEvidenceHash, null);
-  assert.equal(raw.entries.length, 12);
+  assert.equal(raw.entries.length, 20);
 
   const ids = raw.entries.map((e) => e.id);
-  assert.deepEqual([...ids].sort(), [...PRIORITY_12_DRUGS].sort());
+  assert.deepEqual([...ids].sort(), [...PRIORITY_20_DRUGS].sort());
 
   for (const entry of raw.entries) {
     assert.equal(entry.clinicalReviewStatus, 'NEEDS_CLINICAL_REVIEW');
@@ -76,13 +86,47 @@ test('pediatric-pharmacotherapy-kb.json covers all 12 priority drugs with all 26
     assert.doesNotMatch(entry.evidenceSource.publisher, /uptodate|lexicomp|harriet\s+lane/i, 'Must not claim paywalled sources');
   }
 
-  // Critical pediatric medication safety assertions
+  // Critical pediatric medication safety assertions (Wave 1 + Wave 2)
   const dicyclomine = raw.entries.find((e) => e.id === 'dicyclomine');
   assert.match(dicyclomine.contraindications, /زیر ۶ ماه/);
   const ibuprofen = raw.entries.find((e) => e.id === 'ibuprofen');
   assert.match(ibuprofen.contraindications, /زیر ۶ ماه/);
   const diphenhydramine = raw.entries.find((e) => e.id === 'diphenhydramine');
   assert.match(diphenhydramine.minimumAge, /زیر ۶ سال/);
+  const azithromycin = raw.entries.find((e) => e.id === 'azithromycin');
+  assert.match(azithromycin.drugInteractions, /QT/i);
+  const amoxClav = raw.entries.find((e) => e.id === 'amoxicillin-clavulanate');
+  assert.match(amoxClav.weightBasedDosing, /آموکسی‌سیلین/);
+});
+
+test('Milestones 1-4 Web + Android files exist with consistent safety and non-diagnostic invariants', () => {
+  const expectedFiles = [
+    'src/domain/pediatricLabReview.ts',
+    'src/screens/LabsScreen.tsx',
+    'src/domain/productDisambiguation.ts',
+    'src/domain/careFollowUp.ts',
+    'src/components/CareFollowUpCard.tsx',
+    'app/src/main/java/com/example/domain/util/PediatricLabReview.kt',
+    'app/src/main/java/com/example/ui/screens/LabsScreen.kt',
+    'app/src/main/java/com/example/domain/util/ProductDisambiguation.kt',
+    'app/src/main/java/com/example/domain/util/CareFollowUp.kt',
+    'app/src/main/java/com/example/ui/components/CareFollowUpCard.kt',
+    'public/assets/images/ic_brand_labs.png',
+  ];
+  for (const rel of expectedFiles) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Expected milestone file missing: ${rel}`);
+  }
+
+  const labTs = fs.readFileSync(path.join(ROOT, 'src', 'domain', 'pediatricLabReview.ts'), 'utf8');
+  assert.match(labTs, /REQUIRES_LAB_RANGE/);
+  assert.match(labTs, /URGENT_PHYSICIAN_OR_115/);
+  assert.match(labTs, /PEDIATRIC_LAB_NON_DIAGNOSTIC_DISCLAIMER_FA/);
+
+  const kbTs = fs.readFileSync(path.join(ROOT, 'src', 'domain', 'pharmacotherapyKb.ts'), 'utf8');
+  assert.match(kbTs, /DUPLICATE_AMOXICILLIN/);
+  assert.match(kbTs, /QT_PROLONGATION_PAIR/);
+  assert.match(kbTs, /STEROID_NSAID_GI_RISK/);
+  assert.match(kbTs, /REGIMEN_CHECK_DISCLAIMER_FA/);
 });
 
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {

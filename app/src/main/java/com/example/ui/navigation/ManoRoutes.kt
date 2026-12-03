@@ -9,6 +9,9 @@ data object HomeRoute
 data object CareCardsRoute
 
 @Serializable
+data object LabsRoute
+
+@Serializable
 data object SupplementsHygieneRoute
 
 @Serializable

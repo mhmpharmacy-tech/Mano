@@ -12,20 +12,31 @@ import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { PediatricSuspensionReferenceCard } from '../components/PediatricSuspensionReferenceCard.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import {
+  DOSAGE_FORM_FILTERS,
+  extractVariantDifferentiators,
+  matchesDosageFormFilter,
+  resolveAssetProvenance,
+  type DosageFormFilterId,
+} from '../domain/productDisambiguation.ts';
 
 export const MedicinesScreen: React.FC = () => {
   const { checkedMedSafetyIds, toggleMedSafetyItem, navigate } = useMano();
   const [query, setQuery] = useState('');
+  const [dosageFormFilter, setDosageFormFilter] = useState<DosageFormFilterId>('all');
   const [firstSlug, setFirstSlug] = useState(ALL_MEDICATIONS[0].slug);
   const [secondSlug, setSecondSlug] = useState(ALL_MEDICATIONS[2].slug);
 
   const filteredMeds = useMemo(() => {
-    if (!query.trim()) return ALL_MEDICATIONS;
-    return ALL_MEDICATIONS.filter(
-      (m) =>
-        scoreMatch(query, [m.nameFa, m.genericNameEn, m.categoryFa, ...m.aliasesSearchTermsFa]) > 0,
-    );
-  }, [query]);
+    return ALL_MEDICATIONS.filter((m) => {
+      const formHaystack = `${m.nameFa} ${m.genericNameEn} ${m.categoryFa} ${m.shortSummaryFa} ${m.aliasesSearchTermsFa.join(' ')}`;
+      if (!matchesDosageFormFilter(formHaystack, dosageFormFilter)) return false;
+      if (!query.trim()) return true;
+      return (
+        scoreMatch(query, [m.nameFa, m.genericNameEn, m.categoryFa, ...m.aliasesSearchTermsFa]) > 0
+      );
+    });
+  }, [query, dosageFormFilter]);
 
   const firstMed = ALL_MEDICATIONS.find((m) => m.slug === firstSlug) ?? ALL_MEDICATIONS[0];
   const secondMed = ALL_MEDICATIONS.find((m) => m.slug === secondSlug) ?? ALL_MEDICATIONS[1];
@@ -113,43 +124,94 @@ export const MedicinesScreen: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {filteredMeds.map((med) => (
+        <div className="flex flex-wrap gap-1.5" data-testid="medicines-dosage-form-filters">
+          {DOSAGE_FORM_FILTERS.map((f) => (
             <button
-              key={med.slug}
+              key={f.id}
               type="button"
-              data-testid={`med-card-${med.slug}`}
-              onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-              className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
+              data-testid={`med-form-filter-${f.id}`}
+              onClick={() => setDosageFormFilter(f.id)}
+              className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+                dosageFormFilter === f.id
+                  ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#143232] dark:text-[#66DFD1]'
+                  : 'border-[#E5E0D5] bg-white text-[#476260] hover:border-[#0F5C58]/50 dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]'
+              }`}
             >
-              <div className="flex items-start gap-3">
-                {med.photoPath ? (
-                  <img
-                    src={med.photoPath}
-                    alt={`تصویر نمونه داروی ${med.nameFa}`}
-                    loading="lazy"
-                    className="h-20 w-24 shrink-0 rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] object-cover dark:border-[#264148] dark:bg-[#192F34]"
-                  />
-                ) : (
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
-                    <Pill className="h-5 w-5" />
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
-                    {med.categoryFa} · {med.genericNameEn}
-                  </div>
-                  <h3 className="font-display-fa mt-1 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-                    {med.nameFa}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
-                    {med.shortSummaryFa}
-                  </p>
-                </div>
-              </div>
-              <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-[#476260]" />
+              {f.labelFa}
             </button>
           ))}
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {filteredMeds.map((med) => {
+            const provenance = resolveAssetProvenance(med.slug, med.photoPath);
+            const differentiators = extractVariantDifferentiators(
+              `${med.nameFa} ${med.shortSummaryFa} ${med.aliasesSearchTermsFa.join(' ')}`,
+            ).slice(0, 3);
+            const provenanceClass =
+              provenance.kind === 'VERIFIED_PACKAGING'
+                ? 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]'
+                : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
+                  ? 'border-[#BCDCE9] bg-[#E1F1F7] text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+                  : 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+
+            return (
+              <button
+                key={med.slug}
+                type="button"
+                data-testid={`med-card-${med.slug}`}
+                onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
+                className="flex items-start justify-between gap-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 text-right shadow-xs transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:hover:border-[#66DFD1]"
+              >
+                <div className="flex items-start gap-3">
+                  {med.photoPath ? (
+                    <img
+                      src={med.photoPath}
+                      alt={`تصویر نمونه داروی ${med.nameFa}`}
+                      loading="lazy"
+                      className="h-20 w-24 shrink-0 rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] object-cover dark:border-[#264148] dark:bg-[#192F34]"
+                    />
+                  ) : (
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+                      <Pill className="h-5 w-5" />
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
+                      {med.categoryFa} · {med.genericNameEn}
+                    </div>
+                    <h3 className="font-display-fa mt-1 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                      {med.nameFa}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                      {med.shortSummaryFa}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span
+                        data-testid={`med-provenance-${med.slug}`}
+                        className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${provenanceClass}`}
+                      >
+                        {provenance.labelFa}
+                      </span>
+                      {differentiators.map((diff) => (
+                        <span
+                          key={diff.code}
+                          className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                            diff.caution
+                              ? 'bg-[#FBF1DC] text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]'
+                              : 'bg-[#F1F7F5] text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                          }`}
+                        >
+                          {diff.labelFa}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-[#476260]" />
+              </button>
+            );
+          })}
         </div>
       </section>
 

@@ -111,6 +111,7 @@ const FEATURE_FAMILY_MAP: Record<FeatureId, HarmonicFamilyKey> = {
   topics: 'iris',
   'ask-pharmacist': 'emerald',
   'care-cards': 'honey',
+  labs: 'lagoon',
   'my-child': 'iris',
 };
 

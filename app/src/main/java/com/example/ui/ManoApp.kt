@@ -207,6 +207,7 @@ import com.example.domain.model.PreviousCare
 import com.example.ui.navigation.GrowthRoute
 import com.example.ui.navigation.HomeRoute
 import com.example.ui.navigation.InfoRoute
+import com.example.ui.navigation.LabsRoute
 import com.example.ui.navigation.MedicineDetailRoute
 import com.example.ui.navigation.MedicinesRoute
 import com.example.ui.navigation.MyChildRoute
@@ -229,6 +230,7 @@ import com.example.ui.screens.FeverDoseCalculatorScreen
 import com.example.ui.screens.GrowthScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.InfoScreen
+import com.example.ui.screens.LabsScreen
 import com.example.ui.screens.MedicineDetailScreen
 import com.example.ui.screens.MedicinesScreen
 import com.example.ui.screens.MyChildScreen
@@ -841,6 +843,7 @@ fun ManoApp(
           val drawerLinks =
             listOf(
               DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
+              DrawerNavItem("بررسی ساختاریافته آزمایش کودک", Icons.AutoMirrored.Rounded.Assignment, LabsRoute, TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB, testTag = "drawer_labs_item"),
               DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.PLUM, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
               DrawerNavItem("داروهای کودک و سرنگ دوز", Icons.Rounded.MedicalServices, MedicinesRoute, TopicAccentRole.SKY, PediatricIconKind.MEDICINE, testTag = "drawer_medicines_item"),
               DrawerNavItem("مکمل‌ها و بهداشت کودک", Icons.Rounded.Spa, SupplementsHygieneRoute, TopicAccentRole.GOLD, PediatricIconKind.SUPPLEMENTS, testTag = "drawer_supplements_item"),
@@ -863,6 +866,7 @@ fun ManoApp(
             val isItemSelected =
               when (item.route) {
                 is CareCardsRoute -> currentDest?.hasRoute<CareCardsRoute>() == true
+                is LabsRoute -> currentDest?.hasRoute<LabsRoute>() == true
                 is TreatmentPlanRoute -> currentDest?.hasRoute<TreatmentPlanRoute>() == true
                 is MedicinesRoute -> currentDest?.hasRoute<MedicinesRoute>() == true
                 is SupplementsHygieneRoute -> currentDest?.hasRoute<SupplementsHygieneRoute>() == true
@@ -2178,6 +2182,17 @@ fun ManoApp(
                   onAskPharmacist = {
                     navController.navigate(AskPharmacistRoute("otc")) { launchSingleTop = true }
                   },
+                )
+              }
+
+              composable<LabsRoute> {
+                LabsScreen(
+                  childProfile = effectiveChildProfile,
+                  onNavigateAskPharmacist = {
+                    navController.navigate(AskPharmacistRoute("symptoms")) { launchSingleTop = true }
+                  },
+                  onShowFeedback = viewModel::showToast,
+                  onBack = { navController.popBackStack() },
                 )
               }
 

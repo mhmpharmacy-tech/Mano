@@ -70,7 +70,9 @@ import com.example.R
 import com.example.data.ConsultationPayloadMapper
 import com.example.domain.model.CareCardDto
 import com.example.domain.model.CareCardEventDto
+import com.example.domain.util.ContinueCareContext
 import com.example.domain.util.ManoDomainLinks
+import com.example.ui.components.CareFollowUpCard
 import com.example.ui.components.LtrText
 import com.example.ui.components.ManoCircularProgressSize
 import com.example.ui.components.ManoTurquoiseLoadingRing
@@ -389,6 +391,19 @@ private fun CareCardsContent(
             onAskPharmacist = onAskPharmacist,
           )
         }
+      }
+
+      item(key = "family_care_followup_loop") {
+        val activeCard = rows.firstOrNull { it.card != null }?.card ?: sampleCard
+        CareFollowUpCard(
+          careContext =
+            ContinueCareContext(
+              childAliasFa = activeCard.child,
+              activeCareCardTitleFa = "${activeCard.medicine} (${activeCard.strength})",
+            ),
+          onAskPharmacist = onAskPharmacist,
+          onShowFeedback = onShowFeedback,
+        )
       }
 
       itemsIndexed(rows, key = { _, item -> "${item.pharmacyId}_${item.caseId}" }) { _, row ->

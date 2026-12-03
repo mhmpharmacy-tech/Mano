@@ -17,6 +17,10 @@ import {
 import {
   evaluateVariantAgeSuitability,
 } from '../domain/supplementAgeContext.ts';
+import {
+  extractVariantDifferentiators,
+  resolveAssetProvenance,
+} from '../domain/productDisambiguation.ts';
 
 interface IranianProductVariantsSectionProps {
   catalog: IranianGuideProductCatalog;
@@ -69,6 +73,16 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               onCompareVariant != null &&
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
             const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
+            const provenance = resolveAssetProvenance(variant.id, variant.photoPath);
+            const differentiators = extractVariantDifferentiators(
+              `${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa ?? ''}`,
+            ).slice(0, 3);
+            const provenanceClass =
+              provenance.kind === 'VERIFIED_PACKAGING'
+                ? 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]'
+                : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
+                  ? 'border-[#BCDCE9] bg-[#E1F1F7] text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]'
+                  : 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
 
             return (
               <article
@@ -85,23 +99,39 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     <div className="text-[11px] font-medium text-[#476260] dark:text-[#A4BEB9]">
                       {variant.brandMakerFa} · <span className="font-bold text-[#0F5C58] dark:text-[#66DFD1]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
-                    {(variant.elementalPerMlFa || variant.openedShelfLifeFa) ? (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {variant.elementalPerMlFa ? (
-                          <span className="rounded-lg bg-[#E1F1F7] px-2 py-0.5 text-[11px] font-extrabold text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
-                            مؤثره در واحد پایه: {variant.elementalPerMlFa}
-                          </span>
-                        ) : null}
-                        {variant.openedShelfLifeFa ? (
-                          <span
-                            data-testid={`variant-shelf-life-${variant.id}`}
-                            className="rounded-lg border border-[#EAD19E]/80 bg-[#FBF1DC] px-2 py-0.5 text-[11px] font-bold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]"
-                          >
-                            {variant.openedShelfLifeFa}
-                          </span>
-                        ) : null}
-                      </div>
-                    ) : null}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      <span
+                        data-testid={`variant-provenance-${variant.id}`}
+                        className={`rounded-lg border px-2 py-0.5 text-[10px] font-extrabold ${provenanceClass}`}
+                      >
+                        {provenance.labelFa}
+                      </span>
+                      {differentiators.map((diff) => (
+                        <span
+                          key={diff.code}
+                          className={`rounded-lg px-2 py-0.5 text-[10px] font-bold ${
+                            diff.caution
+                              ? 'bg-[#FBF1DC] text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]'
+                              : 'bg-[#F1F7F5] text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                          }`}
+                        >
+                          {diff.labelFa}
+                        </span>
+                      ))}
+                      {variant.elementalPerMlFa ? (
+                        <span className="rounded-lg bg-[#E1F1F7] px-2 py-0.5 text-[11px] font-extrabold text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
+                          مؤثره در واحد پایه: {variant.elementalPerMlFa}
+                        </span>
+                      ) : null}
+                      {variant.openedShelfLifeFa ? (
+                        <span
+                          data-testid={`variant-shelf-life-${variant.id}`}
+                          className="rounded-lg border border-[#EAD19E]/80 bg-[#FBF1DC] px-2 py-0.5 text-[11px] font-bold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]"
+                        >
+                          {variant.openedShelfLifeFa}
+                        </span>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
 
