@@ -94,7 +94,8 @@
     "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
     "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied.",
     "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization.",
-    "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending."
+    "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending.",
+    "K12 evidence follow-up: one new non-product educational candidate; publication remains blocked."
   ],
   "pendingClaims": [
     {
@@ -1083,6 +1084,30 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "UpToDate professional topic not readable; no relevant pediatric Medscape monograph retrieved. No product label, dose or clinical approval."
+    },
+    {
+      "id": "probiotic-k12-primary-otitis-prevention-2026",
+      "profileId": null,
+      "textFa": "دو کارآزمایی تصادفی‌شده در سال‌های ۲۰۲۳ و ۲۰۲۶ از مصرف روتین استرپتوکوکوس سالیواریوس K12 برای پیشگیری اولیه از عفونت گوش میانی در جمعیت عمومی کودکان حمایت نکردند. این نتیجه به معنای رد تمام کاربردهای احتمالی سویه در گروه‌های خاص نیست.",
+      "evidence": [
+        {
+          "publisher": "European Journal of Pediatrics",
+          "title": "Preventing otitis media and respiratory tract infections with the oral probiotic Streptococcus salivarius K12",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42693329/",
+          "type": "2026 randomized placebo-controlled trial",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "JAMA Network Open",
+          "title": "Streptococcus salivarius Probiotics to Prevent Acute Otitis Media in Children",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37917062/",
+          "type": "2023 randomized clinical trial",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Neither requested professional source confirmed this claim directly. No product label, dosing or universal indication approved."
     }
   ]
 }
