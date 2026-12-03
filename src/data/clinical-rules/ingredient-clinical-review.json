@@ -3903,10 +3903,38 @@
       ],
       "administration": "برچسب ایران، سن، فرم شیمیایی، مقدار هر mL و شرایط نگهداری پس از بازکردن تأیید شوند؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
-      "sourceSection": "NIH ODS vitamin A; vitamin D: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; international brand composition, not verified Iranian label: https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+      "sourceSection": "NIH ODS vitamin A; vitamin D: https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/; international brand composition, not verified Iranian label: https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/; brand-specific reference (international, local label unverified): https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0",
       "dose": null,
       "productKeys": [
-        "base:dayonix-kidssi-ad"
+        "base:dayonix-kidssi-ad",
+        "base:vivakids-ad-drops"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "id": "supplement-vivakids-multivitamin-mineral-review",
+      "active": "مولتی‌ویتامین + مواد معدنی + عصاره انگور",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "className": "مولتی‌ویتامین و مینرال همراه عصاره گیاهی؛ مرجع اولیه",
+      "scope": "تکمیل دریافت تغذیه‌ای در صورت نیاز؛ شواهد عمومی مولتی‌ویتامین‌ها به این فرمول تجاری یا ادعای افزایش قد و اشتها تعمیم داده نمی‌شود.",
+      "warnings": [
+        "مقدار هر ماده، شکل شیمیایی و واحد وعده برچسب ایران بررسی شود؛ از تبدیل جدول خارجی به دستور مصرف خودداری شود.",
+        "مصرف همزمان مکمل‌های A، D، روی، ید و سلنیوم بررسی شود؛ حد بالای دریافت وابسته به سن است.",
+        "وجود عصاره انگور اثبات‌کننده اثر بالینی بر ایمنی یا رشد کودک نیست."
+      ],
+      "interactions": [
+        "در مصرف وارفارین و سایر آنتاگونیست‌های ویتامین K، تغییر دریافت ویتامین K نیازمند بررسی درمانگر است؛ تداخلات مواد معدنی و داروها جداگانه بررسی شوند."
+      ],
+      "administration": "برچسب ایران، ترکیب کمی، سن و شرایط نگهداری تأیید شوند؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "NIH ODS MVM; vitamin K: https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/; international brand reference: https://vitapharmed.ch/en-gb/node/6661",
+      "dose": null,
+      "productKeys": [
+        "base:vivakids-multivitamin-liquid"
       ],
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
