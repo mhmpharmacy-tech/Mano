@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.1",
+    "base": "2026-12-03.2",
     "family": "2026-12-03.40"
   },
   "groups": {
@@ -1216,19 +1216,20 @@
       "key": "base:biogaia-drops",
       "id": "biogaia-drops",
       "origin": "base",
-      "name": "قطره پروبیوتیک بیوگایا (BioGaia)",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
       "group": "supplement",
       "sourceCategory": "probiotics",
       "company": null,
-      "pack": null,
+      "pack": "5 mL",
       "ingredients": [],
       "sources": [
         "https://nidomarket.com/product/biogaia-protectis-drops/",
-        "https://uk.biogaia.com/pages/compare-our-products"
+        "https://uk.biogaia.com/pages/compare-our-products",
+        "https://www.biogaia.com/products/protectis-baby-drops"
       ],
       "sourceStatus": "retail_reference",
-      "photoReference": null,
-      "note": "یک فروشگاه ایرانی Protectis را معرفی می‌کند. سازنده نسخه معمولی و نسخه حاوی ویتامین D را جداگانه فهرست کرده است. تا مشخص شدن نوع و حجم بسته متعلق به این رکورد، عکس محصول ثبت نشده است.",
+      "photoReference": "https://www.biogaia.com/cdn/shop/files/Protectis5mLB_7-251.png?v=1759773248",
+      "note": "فهرست فروشنده ایرانی و عکس رسمی سازنده هر دو بسته Protectis Baby با حجم ۵ میلی‌لیتر را نشان می‌دهند. مرجع عکس برای همین مدل ثبت شد. نسخه حاوی ویتامین D بسته جداگانه دارد. مجوز واردات، موجودی و برچسب بسته عرضه‌شده هنوز بررسی نشده‌اند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,

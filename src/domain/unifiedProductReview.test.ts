@@ -30,7 +30,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":438,"missing_pack":43,"missing_manufacturer":460,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":437,"missing_pack":42,"missing_manufacturer":460,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -64,8 +64,11 @@ test('Osteo Wellchild conflicting zinc quantities remain unapproved',()=>{
  const p=search('','all','conflict','all').find(p=>p.key==='base:vitalogic-osteo-wellchild');assert.ok(p);assert.match(p.note??'',/6 mg\/10 mL/);assert.match(p.note??'',/5 mg\/10 mL/);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);
 });
 
-test('ambiguous probiotic variant and cosmetic mass-volume conflicts remain explicit',()=>{
- const p=d.items.find(p=>p.key==='base:biogaia-drops');assert.ok(p);assert.equal(p.pack,null);assert.equal(p.ingredients.length,0);
+test('BioGaia package reference distinguishes the vitamin D variant and cosmetic conflicts remain explicit',()=>{
+ const p=search('biogaia-drops','supplement','retail_reference','linked')[0];
+ assert.ok(p);assert.equal(p.pack,'5 mL');assert.equal(p.ingredients.length,0);
+ assert.match(p.photoReference??'',/^https:\/\/www\.biogaia\.com\//);
+ assert.match(p.note??'',/ویتامین D بسته جداگانه/);assert.equal(p.photoApproved,false);
  for(const id of ['irox-sweet-sleep-shampoo','irox-baby-body-lotion','firooz-baby-moisturizing-cream']){
  const p=d.items.find(p=>p.key==='base:'+id);assert.ok(p);assert.equal(p.sourceStatus,'conflict');assert.equal(p.pack,null);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);
  }
