@@ -47,14 +47,14 @@ Internal pharmacist evidence review only. The international labels below are com
 | family:faramox-bd-200 | فاراموکس بی دی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 70 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-98oj) | Product-specific secondary guide located; original leaflet pending |
 | family:zoviramin-amin-120 | زوویرامین — آسیکلوویر پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر؛ یک ساشه | [Source](https://pillix.ir/medicine/med-g8ss) | Exact local storage label not verified |
 | family:oseltamivir-mahhakim-60 | اسلتامیویر ماه داروی حکیم — اسلتامیویر (به صورت فسفات) پودر تهیه محلول خوراکی 30 mg/5 mL، 60 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-yo77) | Exact local storage label not verified |
-| family:cephalexin-dana-125 | سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-r99p) | Exact local storage label not verified |
-| family:cephalexin-dana-250 | سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-8z3x) | Exact local storage label not verified |
-| family:cephalexin-jaber-125 | کفالکس جابر ابن حیان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-jlpu) | Exact local storage label not verified |
-| family:cephalexin-jaber-250 | کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-0suo) | Exact local storage label not verified |
-| family:cephalexin-loghman-125 | سفالکسین لقمان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-ugvl) | Exact local storage label not verified |
-| family:cephalexin-loghman-250 | سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-fwnt) | Exact local storage label not verified |
-| family:cephalexin-kowsar-125 | سفالکسین کوثر — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-mksd) | Exact local storage label not verified |
-| family:cephalexin-kowsar-250 | سفلکس کوثر — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-nt4u) | Exact local storage label not verified |
+| family:cephalexin-dana-125 | سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-r99p) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-dana-250 | سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-8z3x) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-jaber-125 | کفالکس جابر ابن حیان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-jlpu) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-jaber-250 | کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-0suo) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-loghman-125 | سفالکسین لقمان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-ugvl) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-loghman-250 | سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-fwnt) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-kowsar-125 | سفالکسین کوثر — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-mksd) | Generic monograph on exact product page located; manufacturer leaflet pending |
+| family:cephalexin-kowsar-250 | سفلکس کوثر — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-nt4u) | Generic monograph on exact product page located; manufacturer leaflet pending |
 | family:nystatin-kimazi | نیستاتین کیمازی — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم | [Source](https://kimiakalarazi.com/nistatin/) | Partial manufacturer storage statement; stage and discard unknown |
 
 ## Acceptance criteria
@@ -71,3 +71,11 @@ Internal pharmacist evidence review only. The international labels below are com
 ## Faramox BD 200 mg/5 mL (70 mL)
 
 - [Product-specific secondary guide](https://www.yadbegir.com/new/?p=71747): dry storage below 30°C before preparation; after preparation 14 days refrigerated or 7 days at room temperature, protect from freezing. Exact numerical ranges for the constituted suspension are not stated. Original Farabi package leaflet remains pending; do not transfer to other amoxicillin products.
+
+## Cephalexin generic monograph comparators — eight Iranian SKUs
+
+The product pages linked above reproduce the same general cephalexin monograph, describing 14 days refrigerated after reconstitution. They do not establish each manufacturer's stability data, exact temperature range, or dry-powder storage. Keep each SKU independently review-only. No manufacturer-specific approval.
+
+## Arta Baby age and formulation conflict
+
+The [manufacturer's page](https://artabiotic.com/products/artabiotic-baby-sachets/) lists LGG, BS01, 3 billion CFU total, FOS and 400 IU vitamin D3 per sachet, and an age range above 12 years. The [retailer](https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/) lists BB-12 and FOS for infants and children. The source intake remains unchanged pending exact package reconciliation; no clinical recommendation, substitution or age inference is authorized.
