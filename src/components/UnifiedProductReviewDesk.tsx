@@ -1,3 +1,4 @@
+import overlapRegistry from '../data/clinical-rules/ingredient-overlap-review.json';
 import quantitativeComparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
 import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
@@ -149,12 +150,27 @@ function EvidenceComparison({pair}:{pair:UnifiedProduct[]}) {
  <QuantitativeComparison pair={pair}/>
  </section>;
 }
+function IngredientOverlapReview({keys}:{keys:string[]}){
+ if(keys.length!==2||keys[0]===keys[1])return null;
+ const products=keys.map(key=>data.items.find(p=>p.key===key));
+ if(products.some(p=>!p||!['medicine','supplement','cough'].includes(p.group)))return null;
+ const labels:Record<string,string>=overlapRegistry.labels;
+ const records=keys.map(key=>overlapRegistry.rows.find(r=>r.productKey===key));
+ if(overlapRegistry.schemaVersion!==1||overlapRegistry.mode!=='selected_product_overlap_review_only'||records.some(r=>r&&(r.clinicalApproved!==false||r.labelVerified!==false||r.dose!==null||r.markers.some(m=>!Object.hasOwn(labels,m)))))return <p role="status">رجیستر هم‌پوشانی معتبر نیست.</p>;
+ const shared=(records[0]?.markers??[]).filter(m=>records[1]?.markers.includes(m));
+ return <section className="space-y-2 border-t py-2" data-testid="ingredient-overlap-review">
+ <h5 className="font-bold">بازبینی محدود مواد مشترک</h5>
+ <p className="text-xs">{products.map(p=>p?.name).join(' / ')}</p>
+ {shared.length?<p role="status" className="font-bold">ماده مشترک گزارش‌شده: {shared.map(m=>labels[m]).join('، ')}؛ ترکیبات و مصرف هم‌زمان بررسی شود.</p>:<p role="status">در داده محدود موجود، هم‌پوشانی شناسایی نشد؛ این نتیجه به معنای نبود ماده مشترک یا ایمن بودن مصرف هم‌زمان نیست.</p>}
+ <p className="text-xs">فقط ۱۱ نشانگر منتخب از هویت گزارش‌شده و بسته تصویری؛ مقادیر و برچسب تأیید نشده‌اند. همه داروها، مکمل‌ها و منابع غذایی بررسی نشده‌اند. نه بررسی کامل تداخل و نه محاسبه دوز تجمعی.</p>
+ </section>;
+}
 export function UnifiedProductReviewDesk(){
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[status,setStatus]=useState('all'),[photo,setPhoto]=useState('all'),[gap,setGap]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState<string[]>([]),[detail,setDetail]=useState('');
  const valid=useMemo(()=>validateUnifiedProductReview(),[]);
  const results=useMemo(()=>searchUnifiedProducts(query,group,status,photo,gap),[query,group,status,photo,gap]);
  const pair=useMemo(()=>compareUnifiedProducts(selected),[selected]);
- const reset=()=>{setPage(0);setSelected([]);setDetail('');};
+ const reset=()=>{setPage(0);setDetail('');};
  const current=results.slice(page*12,page*12+12);
  return <details className="space-y-4 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]" data-testid="unified-product-review">
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
@@ -164,8 +180,10 @@ export function UnifiedProductReviewDesk(){
  <p className="text-xs leading-6">صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.</p>
  <p role="status" className="text-xs">{results.length.toLocaleString('fa-IR')} نتیجه · تصاویر این نما تأیید انتشار ندارند</p>
  {results.length===0&&<p className="text-sm">رکوردی با این فیلترها پیدا نشد.</p>}
+ {selected.length>0&&<div className="space-y-1 text-xs"><p>انتخاب فعلی: {selected.map(k=>data.items.find(p=>p.key===k)?.name??k).join(' / ')}</p><button type="button" className="min-h-[44px] underline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>}
+ <IngredientOverlapReview keys={selected}/>
  {selected.length===2 && (pair?<EvidenceComparison pair={pair}/>:<p role="status">مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.</p>)}
- <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={selected.length>=2&&!selected.includes(p.key)} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای مقایسه مستندات</label>{detail===p.key&&<ProductEvidence p={p}/>}</article>)}</div>
+ <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={selected.length>=2&&!selected.includes(p.key)} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence p={p}/>}</article>)}</div>
  <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="min-h-[44px] rounded-lg border px-3" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
  </>}
  </details>;
