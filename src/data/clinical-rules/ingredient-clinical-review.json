@@ -487,7 +487,7 @@
         "پودر تهیه سوسپانسیون خوراکی"
       ],
       "className": "آنالوگ نوکلئوزیدی ضدویروس",
-      "scope": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است.",
+      "scope": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند.",
       "warnings": [
         "حساسیت شدید به آسیکلوویر یا والاسیکلوویر منع مصرف است.",
         "خطر آسیب کلیوی؛ وضعیت آب بدن و عملکرد کلیه بررسی شود.",
@@ -500,7 +500,7 @@
       ],
       "administration": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bdcf22-51f3-4c81-9bd4-a2dc48bec580",
-      "sourceSection": "Clinical Trials: Chickenpox; Dosage and Administration",
+      "sourceSection": "Clinical Trials: Chickenpox; Dosage and Administration; CDC/AAP varicella guidance: https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
       "dose": null,
       "productKeys": [
         "family:cloviraz-razan-120",
@@ -1213,14 +1213,15 @@
       "scope": "تسکین علائم گاز؛ اثبات درمان کولیک نیست.",
       "warnings": [
         "در مصرف بیش از حد ارزیابی پزشکی لازم است.",
-        "برچسب منتخب آمریکا برای 20 mg/0.3 mL و علائم گاز، حداکثر ۱۲ نوبت در روز را ذکر می‌کند؛ حجم و ابزار آن به قطره‌های با غلظت متفاوت ایران منتقل نشود. وجود گاز یا گریه شیرخوار به تنهایی تشخیص کولیک نیست."
+        "برچسب منتخب آمریکا برای 20 mg/0.3 mL و علائم گاز، حداکثر ۱۲ نوبت در روز را ذکر می‌کند؛ حجم و ابزار آن به قطره‌های با غلظت متفاوت ایران منتقل نشود. وجود گاز یا گریه شیرخوار به تنهایی تشخیص کولیک نیست.",
+        "در کارآزمایی تصادفی کنترل‌شده با دارونما که در منابع UpToDate فهرست شده، سایمتیکون برای کولیک شیرخوار برتری نشان نداد. درمان علامتی گاز را معادل درمان کولیک ندانید."
       ],
       "interactions": [
         "مرجع منتخب تداخل اختصاصی ذکر نکرده؛ بررسی مستقل لازم است."
       ],
       "administration": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9b0fde90-35ae-498e-99cc-d120f1a87182",
-      "sourceSection": "Drug Facts, active ingredient, directions",
+      "sourceSection": "Drug Facts, active ingredient, directions; UpToDate linked trial abstract: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/64%2C84%2C85",
       "dose": null,
       "productKeys": [
         "family:simethicone-amin",
@@ -1241,17 +1242,18 @@
         "قطره خوراکی"
       ],
       "className": "ملین محرک",
-      "scope": "یبوست کودک با تجویز متخصص؛ مرجع آموزشی اطفال نه برچسب ایرانی.",
+      "scope": "یبوست کودک با تجویز متخصص؛ مرجع آموزشی اطفال نه برچسب ایرانی. در راهنمای NICE، ملین محرک در صورت پاسخ ناکافی به PEG یا عدم تحمل آن جایگاه دارد؛ این توصیه عمومی، دوز یا مجوز قطره خاص ایرانی را تعیین نمی‌کند.",
       "warnings": [
         "مصرف بیش از حد باعث کرامپ، اسهال و دهیدراتاسیون می‌شود.",
-        "مرجع آموزشی بریتانیا پیکوسولفات را بخشی از برنامه درمان یبوست پس از ملین اسمزی توصیف می‌کند. شروع اثر حدود ۶ تا ۱۲ ساعت است؛ ضعف عضلانی، تپش قلب و نشانه‌های کم‌آبی نیازمند ارزیابی هستند. دوز قطره ایرانی از محلول 5 mg/5 mL استنباط نشود."
+        "مرجع آموزشی بریتانیا پیکوسولفات را بخشی از برنامه درمان یبوست پس از ملین اسمزی توصیف می‌کند. شروع اثر حدود ۶ تا ۱۲ ساعت است؛ ضعف عضلانی، تپش قلب و نشانه‌های کم‌آبی نیازمند ارزیابی هستند. دوز قطره ایرانی از محلول 5 mg/5 mL استنباط نشود.",
+        "در یبوست همراه با علائم هشدار مانند اتساع شکم همراه استفراغ یا شروع علائم از بدو تولد، ارزیابی علت زمینه‌ای مقدم بر خوددرمانی با ملین است."
       ],
       "interactions": [
         "نیازمند بررسی مستقل."
       ],
       "administration": "شروع اثر معمولاً ۶ تا ۱۲ ساعت؛ غلظت و ابزار مدرج بسته بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/",
-      "sourceSection": "Why important; timing; adverse effects; older educational leaflet, review date February 2017",
+      "sourceSection": "Why important; timing; adverse effects; older educational leaflet, review date February 2017; NICE CG99: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations; NICE CG99 red flags: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:picolaxin-behsa-15",
@@ -1268,18 +1270,19 @@
         "شربت خوراکی"
       ],
       "className": "ملین اسموتیک",
-      "scope": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران.",
+      "scope": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود.",
       "warnings": [
         "نفخ، درد شکم و تهوع ممکن است رخ دهد.",
         "عدم بهبود پس از دو تا سه روز نیازمند بازبینی است.",
-        "اثر ملین فوری نیست؛ در صورت عدم بهبود پس از ۲ تا ۳ روز با پزشک مشورت شود. افزایش دوز خودکار در سامانه مجاز نیست."
+        "اثر ملین فوری نیست؛ در صورت عدم بهبود پس از ۲ تا ۳ روز با پزشک مشورت شود. افزایش دوز خودکار در سامانه مجاز نیست.",
+        "در یبوست همراه با علائم هشدار مانند اتساع شکم همراه استفراغ یا شروع علائم از بدو تولد، ارزیابی علت زمینه‌ای مقدم بر خوددرمانی با ملین است."
       ],
       "interactions": [
         "مرجع آموزشی فهرست جامع تداخلات ندارد؛ بررسی مستقل لازم است."
       ],
       "administration": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/lactulose-for-constipation/",
-      "sourceSection": "How much; administration; onset; side effects",
+      "sourceSection": "How much; administration; onset; side effects; ESPGHAN/NASPGHAN 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/; NICE CG99 red flags: https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
       "dose": null,
       "productKeys": [
         "family:lactulose-exir",
@@ -1306,14 +1309,16 @@
       "warnings": [
         "تهوع، درد شکم، اسهال و طعم فلزی ممکن است رخ دهند.",
         "اسهال شدید یا خونی نیازمند ارزیابی است.",
-        "رژیم آمیبیاز در برچسب قرص آمریکا برای عفونت‌های دیگر قابل تعمیم نیست. اختلال شدید کبدی و انتخاب درمان تکمیلی آمیبیاز نیازمند بازبینی پزشک و داروساز است؛ غلظت و شکل سوسپانسیون ایران باید مستقلاً تأیید شود."
+        "رژیم آمیبیاز در برچسب قرص آمریکا برای عفونت‌های دیگر قابل تعمیم نیست. اختلال شدید کبدی و انتخاب درمان تکمیلی آمیبیاز نیازمند بازبینی پزشک و داروساز است؛ غلظت و شکل سوسپانسیون ایران باید مستقلاً تأیید شود.",
+        "بروز تاول، ضایعات مخاطی یا راش شدید هنگام درمان نیازمند قطع دارو و ارزیابی فوری است."
       ],
       "interactions": [
-        "مرجع آموزشی بر بررسی همه داروهای همزمان تاکید دارد؛ فهرست تداخلات اختصاصی هنوز تکمیل نشده."
+        "مرجع آموزشی بر بررسی همه داروهای همزمان تاکید دارد؛ فهرست تداخلات اختصاصی هنوز تکمیل نشده.",
+        "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود."
       ],
       "administration": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/metronidazole-for-bacterial-infections/",
-      "sourceSection": "Administration; side effects; other medicines",
+      "sourceSection": "Administration; side effects; other medicines; US EMVERM warning: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d; metronidazole tablet label SCAR warning: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3ef765c-b531-4aaa-a86d-e32b7254ca48",
       "dose": null,
       "productKeys": [
         "family:metronidazole-emad",
@@ -1332,7 +1337,7 @@
         "پودر تهیه سوسپانسیون خوراکی"
       ],
       "className": "ضدقارچ پلی ان",
-      "scope": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی.",
+      "scope": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی. برچسب سوسپانسیون خوراکی آمریکا درمان کاندیدیاز حفره دهان را ذکر می‌کند؛ برای قارچ سیستمیک مناسب نیست. این برچسب دستور بازسازی پودر ایرانی محسوب نمی‌شود.",
       "warnings": [
         "تهوع، تحریک مخاط و بثورات ممکن است رخ دهند.",
         "دوره تجویزشده کامل شود؛ بهبود علائم به تنهایی معیار قطع نیست. دستور بازسازی پودر، غلظت پس از بازسازی و محل مصرف باید از برچسب همان فرآورده تأیید شود."
@@ -1342,7 +1347,7 @@
       ],
       "administration": "بازسازی و پایداری پس از بازسازی فقط طبق برچسب بسته؛ پس از آماده سازی طبق دستور تکان داده شود، تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/nystatin-for-candida-infections/",
-      "sourceSection": "Administration; side effects; liquid formulation only",
+      "sourceSection": "Administration; side effects; liquid formulation only; US oral suspension indications: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
       "dose": null,
       "productKeys": [
         "family:nystat-jaber",
@@ -1432,14 +1437,15 @@
       "warnings": [
         "در کودک خردسال خطر خفگی و محدودیت سنی بررسی شود.",
         "مصرف همزمان مترونیدازول به دلیل خطر واکنش شدید پوستی اجتناب شود.",
-        "در انتروبیاز طبق CDC تکرار درمان پس از دو هفته برای کرم‌های تازه خارج‌شده از تخم ضروری است؛ در کودک زیر دو سال ارزیابی سود و زیان لازم است. رژیم سایر انگل‌ها متفاوت است."
+        "در انتروبیاز طبق CDC تکرار درمان پس از دو هفته برای کرم‌های تازه خارج‌شده از تخم ضروری است؛ در کودک زیر دو سال ارزیابی سود و زیان لازم است. رژیم سایر انگل‌ها متفاوت است.",
+        "در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند."
       ],
       "interactions": [
         "مترونیدازول: اجتناب از مصرف همزمان؛ سایر تداخلات نیازمند بررسی."
       ],
       "administration": "توانایی جویدن و دستور برچسب بررسی شود.",
       "source": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
-      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only",
+      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only; CDC pinworm treatment and prevention: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; https://www.cdc.gov/pinworm/prevention/index.html",
       "dose": null,
       "productKeys": [
         "family:mebendazole-mehr-100",
@@ -1461,14 +1467,15 @@
       "scope": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است.",
       "warnings": [
         "در دوره طولانی پایش CBC و کبد لازم است؛ بارداری در نوجوان بررسی شود.",
-        "رژیم انتروبیاز با رژیم عفونت بافتی یکسان نیست؛ CDC برای انتروبیاز مصرف ناشتا و تکرار پس از دو هفته را ذکر می‌کند. در کودک زیر دو سال سود و زیان بررسی شود؛ رژیم برنامه‌های جمعیتی به درمان فردی تعمیم داده نشود."
+        "رژیم انتروبیاز با رژیم عفونت بافتی یکسان نیست؛ CDC برای انتروبیاز مصرف ناشتا و تکرار پس از دو هفته را ذکر می‌کند. در کودک زیر دو سال سود و زیان بررسی شود؛ رژیم برنامه‌های جمعیتی به درمان فردی تعمیم داده نشود.",
+        "در انتروبیاز، رعایت بهداشت دست و ارزیابی درمان همزمان افراد خانواده و مراقبان برای کاهش عفونت مجدد اهمیت دارد؛ سن، بارداری و شرایط منع مصرف هر فرد جداگانه بررسی شوند."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
       "administration": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است.",
       "source": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
-      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only",
+      "sourceSection": "Treatment and recovery; pediatric precautions; pinworm only; CDC pinworm treatment and prevention: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html; https://www.cdc.gov/pinworm/prevention/index.html",
       "dose": null,
       "productKeys": [
         "family:albendazole-cipla-400",
