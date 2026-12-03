@@ -1,4 +1,13 @@
 pluginManagement {
+    // Resolve the pinned Compose implementation directly when its marker artifact
+    // is unavailable. No compiler version change or additional repository.
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "org.jetbrains.kotlin.plugin.compose") {
+                useModule("org.jetbrains.kotlin:compose-compiler-gradle-plugin:${requireNotNull(requested.version)}")
+            }
+        }
+    }
     repositories {
         google {
             content {
