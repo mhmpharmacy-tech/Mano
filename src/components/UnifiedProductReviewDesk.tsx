@@ -51,7 +51,7 @@ function QuantitativeEvidenceReview({productKey}:{productKey:string}){
  if(!valid)return <p role="status">رجیستر کمی معتبر نیست؛ نمایش متوقف شد.</p>;
  const records=quantitativeEvidence.rows.filter(r=>r.productKey===productKey);
  if(!records.length)return null;
- const safe=records.every(r=>r.clinicalApproved===false&&r.labelVerified===false&&r.eligibleForDoseCalculation===false&&r.dose===null&&Object.hasOwn(compositionScopeLabels,r.scope)&&r.entries.length>0&&/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/|$)/i.test(r.sourceUrl));
+ const safe=records.every(r=>r.clinicalApproved===false&&r.labelVerified===false&&r.eligibleForDoseCalculation===false&&r.dose===null&&Object.hasOwn(compositionScopeLabels,r.scope)&&r.entries.length>0&&r.entries.every(e=>[e.component,e.componentFa,e.valueText,e.basisText].every(v=>typeof v==='string'&&v.trim().length>0))&&/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/|$)/i.test(r.sourceUrl));
  if(!safe)return <p role="status">شواهد کمی این فرآورده معتبر نیست؛ نمایش متوقف شد.</p>;
  return <details className="space-y-3 border-t border-[#DCE5DD] py-3" data-testid="quantitative-evidence-review">
  <summary className="cursor-pointer font-bold">ترکیبات کمی گزارش‌شده — بازبینی داروساز ({records.length})</summary>
@@ -59,8 +59,8 @@ function QuantitativeEvidenceReview({productKey}:{productKey:string}){
  {records.map((r,i)=><section key={r.id} className="space-y-2 border-t py-2" data-testid="quantitative-source">
  <h5 className="font-bold text-sm">منبع {i+1} · {compositionScopeLabels[r.scope]}</h5>
  <table className="w-full table-fixed text-start text-xs leading-6">
- <thead><tr>{['ترکیب (نام منبع)','مقدار گزارش‌شده','مبنای مقدار'].map(label=><th key={label} scope="col" className="p-1 text-start">{label}</th>)}</tr></thead>
- <tbody>{r.entries.map((e,j)=><tr key={j} className="border-b border-[#C7D6CF] dark:border-[#476260]"><th scope="row" className="p-1 break-words text-start"><bdi>{e.component}</bdi></th><td className="p-1 break-words"><bdi>{e.valueText}</bdi>{e.detail&&<p dir="ltr" className="break-all text-xs">Label form: {e.detail}</p>}</td><td className="p-1 break-words"><bdi>{e.basisText}</bdi></td></tr>)}</tbody>
+ <thead><tr>{['ترکیب / نام منبع','مقدار گزارش‌شده','مبنای مقدار'].map(label=><th key={label} scope="col" className="p-1 text-start">{label}</th>)}</tr></thead>
+ <tbody>{r.entries.map((e,j)=><tr key={j} className="border-b border-[#C7D6CF] dark:border-[#476260]"><th scope="row" className="p-1 break-words text-start"><bdi>{e.componentFa}</bdi><p dir="ltr" className="text-xs font-normal break-words">{e.component}</p></th><td className="p-1 break-words"><bdi>{e.valueText}</bdi>{e.detail&&<p dir="ltr" className="break-all text-xs">شکل درج‌شده در برچسب: {e.detail}</p>}</td><td className="p-1 break-words"><bdi>{e.basisText}</bdi></td></tr>)}</tbody>
  </table>
  {r.notes.map((note,j)=><p key={j} dir="auto" className="text-xs break-words">{note}</p>)}
  <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline break-all text-xs" dir="ltr">{r.sourceUrl}</a>
