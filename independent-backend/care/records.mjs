@@ -175,7 +175,7 @@ export async function workspace(client, actor) {
   const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
-  const { rows: cases } = await client.query(`SELECT c.id, p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
+  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
