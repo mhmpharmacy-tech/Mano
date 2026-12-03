@@ -79,7 +79,8 @@
     "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization.",
     "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization.",
     "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
-    "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization."
+    "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
+    "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization."
   ],
   "pendingClaims": [
     {
@@ -732,6 +733,102 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Medscape relevant pediatric strain-specific evidence unavailable. UpToDate indexed excerpts and linked abstracts do not constitute full topic confirmation. No Iranian product or dose approval."
+    },
+    {
+      "id": "arginine-growth-evidence-2026",
+      "profileId": "supplement-amino-growth-1",
+      "textFa": "شواهد ال‌آرژینین خوراکی برای افزایش قد در کودکان پیش از بلوغ مبتلا به کوتاهی قد ایدیوپاتیک بسیار کم‌قطعیت است؛ افزایش قد نهایی و اثربخشی برندهای تجاری اثبات نشده است.",
+      "evidence": [
+        {
+          "publisher": "Systematic review",
+          "title": "Efficacy of Oral Arginine as Treatment to Improve Height in Prepubertal Children With Idiopathic Short Stature",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+          "type": "2026 systematic review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Systematic review",
+          "title": "Full article",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/",
+          "type": "full article",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
+    },
+    {
+      "id": "growth-velocity-assessment-before-supplements",
+      "profileId": "supplement-amino-growth-1",
+      "textFa": "افت سرعت رشد کودک نیازمند بررسی اندازه‌گیری‌های سریالی و علل زمینه‌ای است؛ مکمل رشد جایگزین ارزیابی بالینی نیست.",
+      "evidence": [
+        {
+          "publisher": "Pediatric Endocrine Society",
+          "title": "Child with Suspected Short Stature",
+          "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+          "type": "referral guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Normal growth patterns in infants and prepubertal children",
+          "url": "https://www.uptodate.com/contents/normal-growth-patterns-in-infants-and-prepubertal-children",
+          "type": "indexed introduction; direct text unavailable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "title": "Using Growth Hormone Therapy in Children: Indications, Safety, and Efficacy",
+          "url": "https://www.medscape.org/viewarticle/760933",
+          "type": "older CME indexed excerpt; direct page inaccessible",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
+    },
+    {
+      "id": "multivitamin-nutritional-adequacy",
+      "profileId": "supplement-multi-1",
+      "textFa": "کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ برنامه‌های پیشگیری وابسته به سن و کمبودهای مشخص جداگانه بررسی شوند.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Where We Stand: Vitamin Supplements for Children",
+          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren",
+          "type": "parent guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NIH ODS",
+          "title": "Multivitamin/mineral Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
+    },
+    {
+      "id": "vitamin-a-preformed-versus-carotenoids",
+      "profileId": "supplement-multi-5",
+      "textFa": "برای ارزیابی خطر دریافت بیش از حد ویتامین A، مقدار ویتامین A پیش‌ساخته مانند رتینول از بتاکاروتن تفکیک شود؛ حد بالای تغذیه‌ای پیش‌ساخته شامل همه منابع آن است.",
+      "evidence": [
+        {
+          "publisher": "NIH ODS",
+          "title": "Vitamin A and Carotenoids",
+          "url": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
     }
   ]
 }
