@@ -126,6 +126,8 @@ export async function updateCase(client, actor, caseId, action, body) {
 }
 
 export async function workspace(client, actor) {
+  // Explicit application-level tenant scope in addition to PostgreSQL RLS.
+  requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
   const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
@@ -145,6 +147,9 @@ export async function workspace(client, actor) {
     LEFT JOIN mano_care.recall_receipts rr ON rr.case_id=c.id
     LEFT JOIN mano_care.case_replacements incoming ON incoming.next_case_id=c.id
     LEFT JOIN mano_care.case_replacements outgoing ON outgoing.previous_case_id=c.id
-    ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`);
+    WHERE ($1::text='family' AND c.family_id=$2::uuid)
+       OR ($1::text='pharmacist' AND c.pharmacy_id=$3::uuid AND c.withdrawn_at IS NULL)
+    ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`,
+    [actor.role,actor.id,actor.pharmacy_id??null]);
   return { children, pharmacies, cases };
 }

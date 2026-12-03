@@ -225,6 +225,24 @@ try{
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
+  // A verified pharmacist in another pharmacy must not see or modify an active case.
+  const otherPharmacy=await operate(admin,'pharmacy',{name:'داروخانه دوم آزمایشی'});
+  const otherStaff=await operate(admin,'pharmacist',{label:'داروساز دوم آزمایشی',pharmacyId:otherPharmacy.id,verificationRef:'TEST-ONLY'});
+  const otherStaffPage=await account(otherStaff.invitation);
+  const activeCaseId=(await admin.query('SELECT id FROM mano_care.cases WHERE family_id=$1',[family.accountId])).rows[0].id;
+  const staffIsolation=await otherStaffPage.evaluate(async caseId=>{
+    const headers={'x-mano-care':'1'};
+    const session=await fetch('/api/care/session',{headers});
+    const actor=await session.json();
+    const context={...headers,'x-mano-context':actor.context};
+    const response=await fetch('/api/care/workspace',{headers:context});
+    const data=await response.json();
+    const denied=await fetch('/api/care/cases/'+caseId+'/message',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),text:'Synthetic cross-pharmacy test'})});
+    return {role:actor.role,session:session.status,workspace:response.status,cases:data.cases.length,children:data.children.length,denied:denied.status,cache:response.headers.get('cache-control')};
+  },activeCaseId);
+  assert.deepEqual(staffIsolation,{role:'pharmacist',session:200,workspace:200,cases:0,children:0,denied:404,cache:'no-store'});
+  await otherStaffPage.close();
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
   const issueForm=desk.getByTestId('private-care-issue-form');
