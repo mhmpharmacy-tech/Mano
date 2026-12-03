@@ -2,6 +2,7 @@ import data from '../data/clinical-rules/unified-product-review.json';
 import base from '../data/clinical-rules/iran-product-evidence.json';
 import { validReviewGroup, baseReportedIdentity } from './iranProductEvidence.ts';
 import family from '../data/clinical-rules/family-care-intake.json';
+import {ingredientReviewFor} from './ingredientClinicalReview.ts';
 type CatalogRow = typeof data.items[number];
 type ReportedIdentity = Record<keyof NonNullable<CatalogRow['reportedIdentity']>, string | null>;
 export type UnifiedProduct = Omit<CatalogRow, 'reportedIdentity' | 'duplicateCandidates'> & {
@@ -62,7 +63,7 @@ export function validateUnifiedProductReview(input:unknown=data):boolean{
  });
 }
 const registryValid = validateUnifiedProductReview();
-export const reviewGapLabels:Record<string,string>={all:'همه',missing_source:'بدون مرجع محصول',missing_photo:'بدون مرجع عکس',missing_pack:'مقدار بسته نامشخص',missing_manufacturer:'تولیدکننده صریحاً ثبت نشده',medicine_identity:'مشخصات دارویی ناقص',duplicate:'نام یا شناسه مشابه'};
+export const reviewGapLabels:Record<string,string>={all:'همه',missing_source:'بدون مرجع محصول',missing_photo:'بدون مرجع عکس',missing_pack:'مقدار بسته نامشخص',missing_manufacturer:'تولیدکننده صریحاً ثبت نشده',medicine_identity:'مشخصات دارویی ناقص',clinical_unlinked:'فاقد اتصال علمی ماده مؤثره',linked_missing_strength:'دارای مرجع علمی؛ غلظت ثبت نشده',duplicate:'نام یا شناسه مشابه'};
 const present=(v:unknown):boolean=>typeof v==='string'&&v.trim().length>0;
 export function matchesReviewGap(p:UnifiedProduct,gap:string):boolean{
  switch(gap){
@@ -72,6 +73,8 @@ export function matchesReviewGap(p:UnifiedProduct,gap:string):boolean{
   case 'missing_pack':return !present(p.reportedIdentity?.pack)&&!present(p.pack);
   case 'missing_manufacturer':return !present(p.reportedIdentity?.manufacturer);
   case 'medicine_identity':return p.group==='medicine'&&[p.reportedIdentity?.active,p.reportedIdentity?.strength,p.reportedIdentity?.form].some(v=>!present(v));
+  case 'clinical_unlinked':return ['medicine','supplement','cough'].includes(p.group)&&ingredientReviewFor(p)===null;
+  case 'linked_missing_strength':return !present(p.reportedIdentity?.strength)&&ingredientReviewFor(p)!==null;
   case 'duplicate':return p.duplicateCandidates.length>0;
   default:return false;
  }
