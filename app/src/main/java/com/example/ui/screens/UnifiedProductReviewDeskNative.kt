@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -231,7 +232,16 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   }
   Text(r.optString("administration"))
   Text("دوزینگ، حداقل سن، تنظیم کلیوی و کبدی، و شناسنامه برچسب ایران هنوز تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
-  SelectionContainer{Text("مرجع علمی — "+r.optString("sourceSection")+"\n"+r.optString("source"),style=MaterialTheme.typography.bodySmall)}
+  val uriHandler=LocalUriHandler.current
+  var linkError by remember(p.optString("key")){mutableStateOf(false)}
+  Text("منابع علمی — در انتظار تأیید نهایی",fontWeight=FontWeight.Bold)
+  ingredientSourceLinks(r.optString("source"),r.optString("sourceSection")).forEachIndexed{index,url->
+   TextButton(onClick={linkError=runCatching{uriHandler.openUri(url)}.isFailure}){
+    Text("${index+1}. "+url,style=MaterialTheme.typography.bodySmall)
+   }
+  }
+  if(linkError)Text("باز کردن لینک ممکن نبود؛ نشانی را از جزئیات کپی کنید.",style=MaterialTheme.typography.bodySmall)
+  SelectionContainer{Text("جزئیات و بخش‌های منابع — "+r.optString("sourceSection")+"\n"+r.optString("source"),style=MaterialTheme.typography.bodySmall)}
  }
 }
 
