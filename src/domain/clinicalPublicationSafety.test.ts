@@ -179,3 +179,29 @@ test('conflicting FerroKids concentrations remain unverified and duplicate candi
  assert.equal(reviewed.size,q.duplicateCandidateReview.reviewedCandidates);
  assert.deepEqual([...reviewed].sort(),unifiedProductReview.items.filter(p=>p.duplicateCandidates.length>0).map(p=>p.key).sort());
 });
+
+
+test('linked formulation followups are explicitly non-executable and separate from unlinked queue',()=>{
+ const queue=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8'));
+ const pending=new Set<string>(queue.items.map((p:{productKey:string})=>p.productKey));
+ const followups=new Set<string>();
+ for(const followup of queue.linkedFormulationFollowups??[]){
+  const key=followup.productKey;
+  assert.ok(!pending.has(key),key);
+  assert.ok(!followups.has(key),key);
+  followups.add(key);
+  assert.equal(followup.status,'LINKED_INGREDIENT_ONLY_FORMULATION_UNRESOLVED',key);
+  assert.equal(followup.clinicalApproved,false,key);
+  assert.equal(followup.labelVerified,false,key);
+  assert.equal(followup.dose,null,key);
+  const product=unifiedProductReview.items.find(p=>p.key===key);
+  assert.ok(product,key);
+  assert.equal(product.reportedIdentity?.strength,null,key);
+  assert.equal(product.labelVerified,false,key);
+  assert.equal(product.clinicalApproved,false,key);
+  const profile=ingredientReviewRegistry.profiles.filter(p=>p.productKeys.includes(key));
+  assert.equal(profile.length,1,key);
+  assert.equal(profile[0].dose,null,key);
+  assert.equal(profile[0].clinicalApproved,false,key);
+ }
+});

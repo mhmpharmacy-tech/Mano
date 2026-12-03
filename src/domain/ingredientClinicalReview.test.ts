@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {ingredientReviewFor,ingredientReviewRegistry} from './ingredientClinicalReview.ts';
 import {unifiedProductReview as data} from './unifiedProductReview.ts';
 test('each registered link resolves exactly once to its matching review-only reference',()=>{
  const pairs=data.items.map(p=>[p,ingredientReviewFor(p)] as const).filter(([,r])=>r!==null);
  const registered=ingredientReviewRegistry.profiles.flatMap(r=>r.productKeys.map(key=>[key,r.id].join('/'))).sort();
  assert.deepEqual(pairs.map(([p,r])=>[p.key,r?.id].join('/')).sort(),registered);
- assert.equal(registered.length,324);
- assert.equal(ingredientReviewRegistry.profiles.length,138);
+ const queue=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8'));
+ assert.equal(registered.length,queue.counts.linked);
+ assert.equal(ingredientReviewRegistry.profiles.length,queue.counts.profiles);
  for(const [p,r] of pairs){assert.ok(r);assert.equal(p.reportedIdentity?.active,r.active);assert.ok(r.forms.some(f=>f===p.reportedIdentity?.form));assert.equal(r.dose,null);assert.equal(r.clinicalApproved,false);assert.equal(r.labelVerified,false);assert.ok(r.source.startsWith('https://'));assert.equal(r.status,'NEEDS_CLINICAL_REVIEW');}
 });
 test('combined cold medicines and altered identity do not inherit a single ingredient draft',()=>{
@@ -237,4 +239,14 @@ test('species-only probiotic and honey syrup remain non-executable; infant drops
 test('herbal cough review retains ingredient and age boundaries',()=>{
  for(const [key,id] of [['family:pedi-cough-dineh','thyme-ivy-marshmallow-syrup-review'],['family:ivoramy-kids-ahura','ivy-dry-extract-reported-syrup-review']]){const p=data.items.find(x=>x.key===key);assert.ok(p);const r=ingredientReviewFor(p);assert.equal(r?.id,id);assert.equal(r?.dose,null);assert.equal(r?.clinicalApproved,false);assert.ok(r?.warnings.some(w=>w.includes('زیر دو سال')));}
  for(const key of ['family:tussiyan-kids-goldaru','family:bb-cold-goldaru']){const p=data.items.find(x=>x.key===key);assert.ok(p);assert.equal(ingredientReviewFor(p),null);}
+});
+
+
+test('source conflict and pending provenance fail closed even with a matching ingredient identity',()=>{
+ const item=data.items.find(p=>p.key==='family:tylofen-exir');
+ assert.ok(item);
+ assert.ok(ingredientReviewFor(item));
+ for(const sourceStatus of ['conflict','pending']){
+  assert.equal(ingredientReviewFor({...item,sourceStatus:sourceStatus as typeof item.sourceStatus}),null,sourceStatus);
+ }
 });
