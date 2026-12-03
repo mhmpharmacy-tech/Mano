@@ -38,4 +38,22 @@ class IranProductEvidenceTest{
   assertNull(buildProductCounselingWorksheet(raw,"missing"))
   assertNull(buildProductCounselingWorksheet(raw.replace("review_only","published"),d.products.first().id))
  }
+
+ @Test fun legacyEvidenceReaderAcceptsReportedIdentityButRejectsTampering(){
+  val raw=listOf(File("../src/data/clinical-rules/iran-product-evidence.json"),File("src/data/clinical-rules/iran-product-evidence.json")).first{it.isFile}.readText()
+  val d=requireNotNull(IranProductEvidence.read(raw))
+  assertNotNull(d.products.single{it.id=="bsk-liposofer"}.reportedIdentityEvidence)
+  fun altered(change:(org.json.JSONObject,org.json.JSONObject)->Unit):String {
+   val root=org.json.JSONObject(raw)
+   val rows=root.getJSONArray("products")
+   val row=(0 until rows.length()).map{rows.getJSONObject(it)}.single{it.getString("id")=="bsk-liposofer"}
+   change(row,row.getJSONObject("reportedIdentityEvidence"))
+   return root.toString()
+  }
+  assertNull(IranProductEvidence.read(altered{_,e->e.put("source","https://example.org/other")}))
+  assertNull(IranProductEvidence.read(altered{_,e->e.put("status","APPROVED")}))
+  assertNull(IranProductEvidence.read(altered{_,e->e.getJSONObject("identity").put("dose",1)}))
+  assertNull(IranProductEvidence.read(altered{row,_->row.put("reportedIdentityEvidence",org.json.JSONObject.NULL)}))
+  assertNull(IranProductEvidence.read(altered{row,_->row.put("status","retail_reference")}))
+ }
 }
