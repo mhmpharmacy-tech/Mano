@@ -16,7 +16,8 @@ test('storage only applies to the exact product, unknown remains unknown',()=>{
  assert.match(productStorageEvidence('base:zisttakhmir-pedilact')?.discard??'',/دو ماه/);
  assert.match(productStorageEvidence('base:zisttakhmir-kidilact')?.after??'',/مشخص نشده/);
  assert.equal(productStorageEvidence('family:clavicillin-kowsar'),undefined);
- assert.equal(productStorageEvidence('base:biogaia-drops'),undefined);
+ assert.match(productStorageEvidence('base:biogaia-drops')?.before??'',/بازار آمریکا/);
+ assert.match(productStorageEvidence('base:takgene-biolact')?.after??'',/۲ تا ۸/);
 });
 
 test('every registry group remains stable and disjoint',()=>{
@@ -32,8 +33,8 @@ test('every registry group remains stable and disjoint',()=>{
  }
  assert.equal(seen.size,206);
 });
-test('all five storage records reference actual catalog keys and remain distinct',()=>{
- assert.equal(registry.storage.length,5);
+test('all seven storage records reference actual catalog keys and remain distinct',()=>{
+ assert.equal(registry.storage.length,7);
  for(const row of registry.storage){
   assert.ok(data.items.some(p=>p.key===row.key));
   assert.deepEqual(productStorageEvidence(row.key),row);
