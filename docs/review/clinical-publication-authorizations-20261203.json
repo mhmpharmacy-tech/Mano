@@ -637,6 +637,161 @@
       "releaseBlockers": [
         "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
       ]
+    },
+    {
+      "id": "mebendazole-metronidazole-safety",
+      "profileId": "metronidazole-suspension",
+      "textFa": "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود.",
+      "evidence": [
+        {
+          "publisher": "DailyMed",
+          "title": "EMVERM prescribing information",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+          "type": "US drug label",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+        "section": "EMVERM section 5.3",
+        "support": "Avoid combination due to reported SJS/TEN."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+      ]
+    },
+    {
+      "id": "multivitamin-nutritional-adequacy",
+      "profileId": "supplement-multi-1",
+      "textFa": "کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ برنامه‌های پیشگیری وابسته به سن و کمبودهای مشخص جداگانه بررسی شوند.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Where We Stand: Vitamin Supplements for Children",
+          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren",
+          "type": "parent guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NIH ODS",
+          "title": "Multivitamin/mineral Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+          "title": "Remember, updated April 17 2026",
+          "type": "authoritative clinical or regulatory guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+        "section": "Remember, updated April 17 2026",
+        "support": "Healthy children usually obtain nutrients from balanced diet; individual needs vary."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+      ]
+    },
+    {
+      "id": "sleep-behavioral-first-line",
+      "textFa": "در بی‌خوابی کودکان، اصلاح عادات خواب و مداخلات رفتاری در اولویت است؛ ملاتونین نباید جایگزین ارزیابی علت بی‌خوابی یا روتین خواب شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Pharmacotherapy for insomnia in children and adolescents",
+          "url": "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
+          "type": "indexed excerpt; direct page unreadable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
+          "type": "parent guidance, updated January 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+          "title": "Good sleep habits, updated January 22 2026",
+          "type": "authoritative clinical or regulatory guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+        "section": "Good sleep habits, updated January 22 2026",
+        "support": "Consistent routines and assessment of causes; melatonin is not a substitute."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+      ]
+    },
+    {
+      "id": "herbal-sleep-age-evidence-boundary",
+      "textFa": "شواهد مصرف سنتی گل ساعتی و بادرنجبویه برای خواب در مونوگراف‌های EMA به فرآورده‌های مشخص و افراد بالای ۱۲ سال محدود است؛ از این شواهد نمی‌توان ایمنی یا اثربخشی شربت ترکیبی در خردسالان را نتیجه گرفت.",
+      "evidence": [
+        {
+          "publisher": "EMA",
+          "title": "Passiflorae herba",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "EMA",
+          "title": "Melissae folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/melissae-folium",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific source support only; no product approval or executable dose.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "EMA",
+        "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+        "section": "HMPC conclusions; also Melissa leaf summary",
+        "support": "Traditional-use evidence, age over 12; combinations excluded. Both summaries directly reviewed."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android."
+      ]
     }
   ],
   "limitations": [
@@ -655,7 +810,8 @@
     "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization.",
     "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending.",
     "K12 evidence follow-up: one new non-product educational candidate; publication remains blocked.",
-    "Owner broadened evidence standard on 2026-12-03; 17 claims directly source-reviewed and eligible educational wording authorized, but not released. Remaining claims require direct verification."
+    "Owner broadened evidence standard on 2026-12-03; 17 claims directly source-reviewed and eligible educational wording authorized, but not released. Remaining claims require direct verification.",
+    "Second direct-source batch: four additional claims; cumulative 21 source-verified, 24 pending, all release-blocked."
   ],
   "pendingClaims": [
     {
@@ -878,23 +1034,6 @@
       "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
     },
     {
-      "id": "mebendazole-metronidazole-safety",
-      "profileId": "metronidazole-suspension",
-      "textFa": "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود.",
-      "evidence": [
-        {
-          "publisher": "DailyMed",
-          "title": "EMVERM prescribing information",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
-          "type": "US drug label",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
-    },
-    {
       "id": "iron-formulation-elemental-content",
       "profileId": "supplement-iron-3",
       "textFa": "مقدار آهن عنصری مبنای مقایسه است؛ برابری مقدار به‌تنهایی برابری اثربخشی درمانی فرآورده‌ها را ثابت نمی‌کند.",
@@ -1067,30 +1206,6 @@
       "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
     },
     {
-      "id": "multivitamin-nutritional-adequacy",
-      "profileId": "supplement-multi-1",
-      "textFa": "کودک سالم با رژیم متعادل معمولاً نیازمند مولتی‌ویتامین اضافی فراتر از نیاز تغذیه‌ای نیست؛ برنامه‌های پیشگیری وابسته به سن و کمبودهای مشخص جداگانه بررسی شوند.",
-      "evidence": [
-        {
-          "publisher": "AAP",
-          "title": "Where We Stand: Vitamin Supplements for Children",
-          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Where-We-Stand-Vitamins.aspx?form=HealthyChildren",
-          "type": "parent guidance",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "NIH ODS",
-          "title": "Multivitamin/mineral Supplements",
-          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
-          "type": "professional fact sheet",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Complete claim-specific UpToDate/Medscape text not retrieved; indexed excerpts not equivalent to verified full recommendations. No product, diagnosis or dose approval."
-    },
-    {
       "id": "vitamin-a-preformed-versus-carotenoids",
       "profileId": "supplement-multi-5",
       "textFa": "برای ارزیابی خطر دریافت بیش از حد ویتامین A، مقدار ویتامین A پیش‌ساخته مانند رتینول از بتاکاروتن تفکیک شود؛ حد بالای تغذیه‌ای پیش‌ساخته شامل همه منابع آن است.",
@@ -1156,30 +1271,6 @@
       "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
     },
     {
-      "id": "sleep-behavioral-first-line",
-      "textFa": "در بی‌خوابی کودکان، اصلاح عادات خواب و مداخلات رفتاری در اولویت است؛ ملاتونین نباید جایگزین ارزیابی علت بی‌خوابی یا روتین خواب شود.",
-      "evidence": [
-        {
-          "publisher": "UpToDate",
-          "title": "Pharmacotherapy for insomnia in children and adolescents",
-          "url": "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents",
-          "type": "indexed excerpt; direct page unreadable",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "AAP",
-          "title": "Melatonin for Kids: What Parents Should Know About This Sleep Aid",
-          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx?form=HealthyChildren",
-          "type": "parent guidance, updated January 22 2026",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "profileId": null,
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
-    },
-    {
       "id": "melatonin-safe-storage-pediatric",
       "textFa": "ملاتونین را مانند سایر داروها و مکمل‌ها دور از دید و دسترس کودک نگهداری کنید. در بلع اتفاقی بیش از مقدار تجویزشده با مرکز مسمومیت یا خدمات درمانی تماس بگیرید؛ در اختلال تنفس، تشنج یا کاهش هوشیاری فوراً کمک اورژانسی بگیرید.",
       "evidence": [
@@ -1226,30 +1317,6 @@
           "title": "Emergency Department Visits for Unsupervised Pediatric Melatonin Ingestion — United States, 2019–2022",
           "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
           "type": "surveillance report March 7 2024",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "profileId": null,
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
-    },
-    {
-      "id": "herbal-sleep-age-evidence-boundary",
-      "textFa": "شواهد مصرف سنتی گل ساعتی و بادرنجبویه برای خواب در مونوگراف‌های EMA به فرآورده‌های مشخص و افراد بالای ۱۲ سال محدود است؛ از این شواهد نمی‌توان ایمنی یا اثربخشی شربت ترکیبی در خردسالان را نتیجه گرفت.",
-      "evidence": [
-        {
-          "publisher": "EMA",
-          "title": "Passiflorae herba",
-          "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
-          "type": "public regulatory summary",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "EMA",
-          "title": "Melissae folium",
-          "url": "https://www.ema.europa.eu/en/medicines/herbal/melissae-folium",
-          "type": "public regulatory summary",
           "accessed": "2026-12-03"
         }
       ],
