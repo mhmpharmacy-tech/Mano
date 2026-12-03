@@ -5,9 +5,9 @@
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
     "catalog": 520,
-    "profiles": 136,
-    "linked": 322,
-    "pending": 62
+    "profiles": 138,
+    "linked": 324,
+    "pending": 60
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -1513,59 +1513,6 @@
       }
     },
     {
-      "productKey": "base:biogaia-drops",
-      "group": "supplement",
-      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
-      "reportedIdentity": null,
-      "reportedIngredients": [],
-      "sourceStatus": "retail_reference",
-      "sourceUrls": [
-        "https://nidomarket.com/product/biogaia-protectis-drops/",
-        "https://uk.biogaia.com/pages/compare-our-products",
-        "https://www.biogaia.com/products/protectis-baby-drops"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "BioGaia",
-        "url": "https://uk.biogaia.com/collections/probiotics-for-babies/products/protectis-baby-drops",
-        "reportedForm": "oral drops",
-        "reportedPack": "5 mL",
-        "reportedComposition": "Limosilactobacillus reuteri DSM 17938; standard formulation, not the added vitamin D version.",
-        "note": "Manufacturer page distinguishes the standard and D3 products. Existing local retail and official package references support candidate identification. Confirm actual Iranian pack, viable CFU and storage before clinical approval. Manufacturer Germany identifies standard 5/10 mL oil drops separately from vitamin-D variant; US page explicitly excludes preterm infants. International label does not establish Iranian-market lot, viable CFU or storage instructions.",
-        "clinicalReferences": [
-          "https://doi.org/10.1097/MPG.0000000000003633",
-          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
-        ],
-        "integrationBlocker": "Manufacturer identity available; update legacy source provenance, catalog projection, profile linkage and cross-platform coverage tests together. Do not infer the vitamin D variant or automated dose.",
-        "accessed": "2026-12-03",
-        "status": "REPORTED_NOT_VERIFIED",
-        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication.",
-        "additionalUrls": [
-          "https://www.biogaia.com/products/protectis-baby-drops",
-          "https://bigaia.de/pages/pflichttexte",
-          "https://www.biogaia.com/products/protectis-baby-drops-vitamin-d"
-        ],
-        "iranMarketDraft": {
-          "reportedComponents": [
-            "L. reuteri"
-          ],
-          "reportedForm": "قطره خوراکی",
-          "reportedPack": {
-            "value": 5,
-            "unit": "mL"
-          },
-          "sources": [
-            "https://nidomarket.com/product/biogaia-protectis-drops/"
-          ]
-        }
-      }
-    },
-    {
       "productKey": "base:takgene-biolact",
       "group": "supplement",
       "name": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
@@ -3043,66 +2990,6 @@
       }
     },
     {
-      "productKey": "family:zadiron-30",
-      "group": "supplement",
-      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
-      "reportedIdentity": {
-        "active": null,
-        "form": "قطره",
-        "strength": null,
-        "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "reportedIngredients": [],
-      "sourceStatus": "market_reference",
-      "sourceUrls": [
-        "https://digionlinepharmacy.com/product/zadiron/"
-      ],
-      "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
-      "additionalEvidence": null,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null,
-      "identityEvidenceReview": {
-        "publisher": "Iranian pharmacy references; not manufacturer verified",
-        "url": "https://digionlinepharmacy.com/product/zadiron/",
-        "additionalUrls": [
-          "https://asamdaroo.com/product/eurho-vital-zadiron-oral-drops-30-ml/"
-        ],
-        "reportedComposition": "Retail per mL table reports A 1500 IU/450 mcg, D 600 IU/10 mcg (inconsistent), zinc 5 mg, iron 15 mg; iron pyrophosphate and zinc gluconate mentioned.",
-        "note": "10 mcg vitamin D equals 400 IU, not 600. Do not select either quantity. Confirm elemental iron/zinc, vitamin A chemical form, actual label and manufacturer/authorization holder. Accidental iron ingestion warrants urgent individualized toxicology assessment.",
-        "clinicalReferences": [
-          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
-          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
-          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
-          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
-          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
-        ],
-        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
-        "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
-        "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03",
-        "iranMarketDraft": {
-          "reportedComponents": [
-            "ویتامین A",
-            "ویتامین D",
-            "روی",
-            "آهن"
-          ],
-          "reportedForm": "قطره خوراکی",
-          "reportedPack": {
-            "value": 30,
-            "unit": "mL"
-          },
-          "sources": [
-            "https://digionlinepharmacy.com/product/zadiron/"
-          ]
-        }
-      }
-    },
-    {
       "productKey": "family:aras-co-night-60",
       "group": "cough",
       "name": "شربت کو نایت ارس — 60 میلی‌لیتر",
@@ -3231,15 +3118,11 @@
   "lastEvidenceBatch": {
     "date": "2026-12-03",
     "reviewedProductKeys": [
-      "base:multi-sanostol",
-      "base:sanostol-plus-iron",
-      "base:sanostol-plus-zinc",
-      "base:eurhovital-zinc-plus",
-      "base:eurhovital-omega3-plus",
-      "base:eurhovital-osteo-juice"
+      "base:biogaia-drops",
+      "family:zadiron-30"
     ],
-    "newLinked": 6,
-    "reason": "Exact reported identity linked for review only; no local label or executable dose approval."
+    "newLinked": 2,
+    "reason": "Official brand confirms core reported identities; local quantitative label and clinical approval remain blocked."
   },
   "completedIdentityLinks": [
     {
@@ -3685,6 +3568,91 @@
         ],
         "clinicalNote": "Assess dietary intake, renal disease, cumulative calcium/D and medication interactions (e.g. levothyroxine and selected antibiotics); supplement is not a treatment for unexplained growth failure.",
         "directDualSourceVerification": "not established"
+      }
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "profileId": "biogaia-protectis-dsm17938-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://www.biogaia.com/products/protectis-baby-drops",
+      "priorQueueStatus": "NEEDS_STRUCTURED_IDENTITY",
+      "identityEvidenceReview": {
+        "publisher": "BioGaia",
+        "url": "https://uk.biogaia.com/collections/probiotics-for-babies/products/protectis-baby-drops",
+        "reportedForm": "oral drops",
+        "reportedPack": "5 mL",
+        "reportedComposition": "Limosilactobacillus reuteri DSM 17938; standard formulation, not the added vitamin D version.",
+        "note": "Manufacturer page distinguishes the standard and D3 products. Existing local retail and official package references support candidate identification. Confirm actual Iranian pack, viable CFU and storage before clinical approval. Manufacturer Germany identifies standard 5/10 mL oil drops separately from vitamin-D variant; US page explicitly excludes preterm infants. International label does not establish Iranian-market lot, viable CFU or storage instructions.",
+        "clinicalReferences": [
+          "https://doi.org/10.1097/MPG.0000000000003633",
+          "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants"
+        ],
+        "integrationBlocker": "Core reported identity linked for pharmacist review only; local physical label, quantitative basis and independent clinical sign-off still outstanding.",
+        "accessed": "2026-12-03",
+        "status": "REPORTED_NOT_VERIFIED",
+        "clinicalNote": "Manufacturer-reported identity is not proof of clinical benefit or local label verification. No dose, clinical approval or family-facing publication.",
+        "additionalUrls": [
+          "https://www.biogaia.com/products/protectis-baby-drops",
+          "https://bigaia.de/pages/pflichttexte",
+          "https://www.biogaia.com/products/protectis-baby-drops-vitamin-d"
+        ],
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "L. reuteri"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 5,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://nidomarket.com/product/biogaia-protectis-drops/"
+          ]
+        }
+      }
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "profileId": "zadiron-iron-zinc-ad-review",
+      "status": "REPORTED_NOT_VERIFIED",
+      "source": "https://www.eurho-vital.com/produkte/eurho-vital-zadiron/",
+      "priorQueueStatus": "NEEDS_STRUCTURED_IDENTITY",
+      "identityEvidenceReview": {
+        "publisher": "Iranian pharmacy references; not manufacturer verified",
+        "url": "https://digionlinepharmacy.com/product/zadiron/",
+        "additionalUrls": [
+          "https://asamdaroo.com/product/eurho-vital-zadiron-oral-drops-30-ml/",
+          "https://www.eurho-vital.com/produkte/eurho-vital-zadiron/"
+        ],
+        "reportedComposition": "Retail per mL table reports A 1500 IU/450 mcg, D 600 IU/10 mcg (inconsistent), zinc 5 mg, iron 15 mg; iron pyrophosphate and zinc gluconate mentioned.",
+        "note": "10 mcg vitamin D equals 400 IU, not 600. Do not select either quantity. Confirm elemental iron/zinc, vitamin A chemical form, actual label and manufacturer/authorization holder. Accidental iron ingestion warrants urgent individualized toxicology assessment. Official brand confirms 30 mL and iron/zinc/A/D, but rendered numerical table has no interpretable units; original vitamin D discrepancy remains unresolved.",
+        "clinicalReferences": [
+          "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
+        ],
+        "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
+        "integrationBlocker": "Core reported identity linked for pharmacist review only; local physical label, quantitative basis and independent clinical sign-off still outstanding.",
+        "status": "REPORTED_NOT_VERIFIED",
+        "accessed": "2026-12-03",
+        "iranMarketDraft": {
+          "reportedComponents": [
+            "ویتامین A",
+            "ویتامین D",
+            "روی",
+            "آهن"
+          ],
+          "reportedForm": "قطره خوراکی",
+          "reportedPack": {
+            "value": 30,
+            "unit": "mL"
+          },
+          "sources": [
+            "https://digionlinepharmacy.com/product/zadiron/"
+          ]
+        }
       }
     }
   ],
