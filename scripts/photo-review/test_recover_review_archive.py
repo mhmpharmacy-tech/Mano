@@ -102,4 +102,48 @@ class RecoverTest(unittest.TestCase):
             self.assertEqual(json.loads((dest/'photo-approvals.json').read_text())['approved'],[])
 
 
+    def test_reconstruction_reference_bytes_and_approval_flags(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog = root/'catalog.json'
+            catalog.write_text(json.dumps(dict(categories=[dict(id='medicine',products=[dict(id='sample')])])))
+            data = b'RIFF' + b'0'*4 + b'WEBP' + b'image'*10
+            reference = b'RIFF' + b'0'*4 + b'WEBP' + b'reference'*10
+            row = dict(category='medicine',id='sample',sha256=hashlib.sha256(data).hexdigest(),
+                       imageOrigin='reference_reconstruction',referenceSha256=hashlib.sha256(reference).hexdigest(),
+                       referenceUrl='https://example.org/photo',visualReview='candidate_only')
+            audit = dict(row,status='visual_candidate',source=row['referenceUrl'],
+                         path='candidate-photos/medicine/sample.webp',photoApproved=False,
+                         clinicalApproved=False,productionDisplayAllowed=False)
+            archive = root/'review.zip'
+            ref_path = 'references/medicine/sample.webp'
+            def write(ref):
+                with zipfile.ZipFile(archive,'w') as z:
+                    z.writestr(m.PREFIX+'photo-candidates.json',json.dumps(dict(schemaVersion=1,status='visual_review_only',candidates=[row])))
+                    z.writestr('audit.json',json.dumps([audit]))
+                    z.writestr(m.PREFIX+audit['path'],data)
+                    z.writestr(ref_path,ref)
+            write(reference)
+            output=root/'valid'
+            self.assertEqual(m.recover(archive,output,catalog),1)
+            self.assertEqual((output/ref_path).read_bytes(),reference)
+            dest=root/'checkout';dest.mkdir()
+            for filename,field in (('photo-candidates.json','candidates'),('photo-approvals.json','approved'),
+                                   ('family-photo-candidates.json','candidates'),('family-photo-library.json','entries')):
+                (dest/filename).write_text(json.dumps({field:[]}))
+            evidence=root/'evidence.json'
+            evidence.write_text(json.dumps(dict(products=[dict(id='sample',categoryId='medicine',
+                        photoStatus='front_match_candidate',photoReference=row['referenceUrl'])])))
+            self.assertEqual(m.stage_candidates(output,dest,evidence)['approved'],0)
+            self.assertFalse((dest/'references').exists())
+            self.assertEqual(json.loads((dest/'photo-candidates.json').read_text())['candidates'],[row])
+            write(reference+b'bad')
+            with self.assertRaisesRegex(ValueError,'reference bytes'):
+                m.recover(archive,root/'tampered',catalog)
+            audit['clinicalApproved']=True;write(reference)
+            with self.assertRaisesRegex(ValueError,'cannot grant approval'):
+                m.recover(archive,root/'approved',catalog)
+            self.assertFalse((root/'approved').exists())
+
+
 if __name__ == '__main__': unittest.main()
