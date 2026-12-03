@@ -392,8 +392,9 @@ fun PharmacistStaffPanelContent(
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
       ClinicalRuleReviewDeskNative()
     }
-    if (staffAccess.isVerifiedPharmacist) {
-      if (inboxCases.isEmpty() && !isLoadingInbox) {
+    if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
+      val visibleCases = inboxCases.filter { it.pharmacyId == staffAccess.pharmacyId }
+      if (visibleCases.isEmpty() && !isLoadingInbox) {
         SectionCard {
           Text("پرونده‌ای در این فیلتر یافت نشد", style = MaterialTheme.typography.titleSmall)
           Text(
@@ -403,10 +404,11 @@ fun PharmacistStaffPanelContent(
           )
         }
       } else {
-        inboxCases.forEach { item ->
+        visibleCases.forEach { item ->
+          androidx.compose.runtime.key(currentUser.uid, item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) {
           StaffInboxCaseCard(
             item = item,
-            isBusy = inFlightCaseId == item.caseId,
+            isBusy = inFlightCaseId != null || isLoadingInbox,
             connectAccent = connectAccent,
             sageAccent = sageAccent,
             isDark = isDark,
@@ -416,6 +418,7 @@ fun PharmacistStaffPanelContent(
             },
             onOpenCareCards = onOpenCareCards,
           )
+          }
         }
       }
     }
@@ -434,9 +437,9 @@ private fun StaffInboxCaseCard(
   onSubmitReview: (internalNote: String?, parentReply: String, pharmacistAttestation: Boolean) -> Unit,
   onOpenCareCards: () -> Unit = {},
 ) {
-  var internalNoteInput by remember(item.caseId, item.status) { mutableStateOf("") }
-  var parentReplyInput by remember(item.caseId, item.status) { mutableStateOf("") }
-  var attested by remember(item.caseId, item.status) { mutableStateOf(false) }
+  var internalNoteInput by remember(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { mutableStateOf("") }
+  var parentReplyInput by remember(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { mutableStateOf("") }
+  var attested by remember(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { mutableStateOf(false) }
 
   SectionCard(modifier = Modifier.testTag("staff_case_card_${item.caseId}")) {
     Row(
@@ -495,7 +498,8 @@ private fun StaffInboxCaseCard(
       ConsultationStatus.PENDING -> {
         OutlinedTextField(
           value = internalNoteInput,
-          onValueChange = { internalNoteInput = it; attested = false },
+          onValueChange = { internalNoteInput = it.take(1000); attested = false },
+          enabled = !isBusy,
           label = { Text("یادداشت داخلی پذیرش (اختیاری — محرمانه برای کادر داروخانه)") },
           minLines = 2,
           modifier = Modifier.fillMaxWidth().testTag("staff_internal_note_${item.caseId}"),
@@ -523,10 +527,11 @@ private fun StaffInboxCaseCard(
       }
 
       ConsultationStatus.RECEIVED -> {
-        androidx.compose.runtime.key(item.caseId) { LabRangeWorksheetNative(onEdit = { attested = false }) }
+        if (!isBusy) androidx.compose.runtime.key(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { LabRangeWorksheetNative(onEdit = { attested = false }) }
         OutlinedTextField(
           value = internalNoteInput,
-          onValueChange = { internalNoteInput = it; attested = false },
+          onValueChange = { internalNoteInput = it.take(1000); attested = false },
+          enabled = !isBusy,
           label = { Text("یادداشت داخلی کادر درمان (اختیاری — به والد نمایش داده نمی‌شود)") },
           minLines = 2,
           modifier = Modifier.fillMaxWidth().testTag("staff_internal_note_${item.caseId}"),
@@ -551,17 +556,19 @@ private fun StaffInboxCaseCard(
               label = chipLabel,
               selected = parentReplyInput.contains(snippetFa),
               onClick = {
+                if (isBusy) return@SymptomChip
                 attested = false
                 parentReplyInput =
                   if (parentReplyInput.isBlank()) snippetFa
-                  else "${parentReplyInput.trim()} $snippetFa"
+                  else "${parentReplyInput.trim()} $snippetFa".take(2000)
               },
             )
           }
         }
         OutlinedTextField(
           value = parentReplyInput,
-          onValueChange = { parentReplyInput = it; attested = false },
+          onValueChange = { parentReplyInput = it.take(2000); attested = false },
+          enabled = !isBusy,
           label = { Text("پاسخ علمی غیرتشخیصی برای والد (حداقل ۱۰ کاراکتر)") },
           minLines = 3,
           modifier = Modifier.fillMaxWidth().testTag("staff_parent_reply_${item.caseId}"),
@@ -573,6 +580,7 @@ private fun StaffInboxCaseCard(
           Checkbox(
             checked = attested,
             onCheckedChange = { attested = it },
+            enabled = !isBusy,
             modifier = Modifier.testTag("staff_attest_checkbox_${item.caseId}"),
           )
           Text(
@@ -582,9 +590,9 @@ private fun StaffInboxCaseCard(
           )
         }
         val canSubmitReply =
-          !isBusy && attested && parentReplyInput.trim().length >= ConsultationPayloadMapper.MIN_PARENT_REPLY_LENGTH
+          !isBusy && attested && parentReplyInput.trim().length in ConsultationPayloadMapper.MIN_PARENT_REPLY_LENGTH..2000 && internalNoteInput.trim().length <= 1000
         Button(
-          onClick = { onSubmitReview(internalNoteInput, parentReplyInput, attested) },
+          onClick = { if (canSubmitReply) { attested = false; onSubmitReview(internalNoteInput, parentReplyInput, true) } },
           enabled = canSubmitReply,
           colors =
             ButtonDefaults.buttonColors(
