@@ -3,11 +3,11 @@
   "reviewDate": "2026-12-03",
   "mode": "reference_supported_core_safety_review_only",
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
-  "registryCommit": "f135c56cc171402a62b66bd9ba28b1ba41c8f3ce",
+  "registryCommit": "1939f8d170158ccef9b463a1402fb927b48e6fd3",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 6,
-  "coreSafetyPending": 132,
-  "linkedProductsInReviewedProfiles": 33,
+  "coreSafetyReviewed": 15,
+  "coreSafetyPending": 123,
+  "linkedProductsInReviewedProfiles": 78,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -233,6 +233,321 @@
       ],
       "remaining": [
         "Complete claim-by-claim monograph validation including interactions, indication/formulation-specific age, renal/hepatic adjustment and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "amoxicillin-oral-suspension",
+      "active": "آموکسی‌سیلین",
+      "productKeys": [
+        "family:amoxicillin-kowsar",
+        "family:amoxicillin-farabi",
+        "family:amoxicillin-loghman",
+        "family:amorax-dana",
+        "family:afamox-afachemi",
+        "family:amoxil-jaber",
+        "family:amorax-dana-125",
+        "family:amoxicillin-tehranchemie-125",
+        "family:amoxicillin-loghman-125",
+        "family:faramox-bd-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=575f97d5-ea44-481f-977d-7a28300b2a5f",
+          "section": "Sections 5.1–5.4, revised labeling; DIES",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html",
+          "section": "Acute otitis media",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "section": "Testing and antibiotic options",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "DIES and severe allergic reactions; AOM and confirmed GAS treatment selection.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "amoxicillin-clavulanate-oral-suspension",
+      "active": "آموکسی‌سیلین + کلاوولانات",
+      "productKeys": [
+        "family:clavicillin-kowsar",
+        "family:clavonate-arad",
+        "family:coamoxiclav-jaber",
+        "family:coamoxiclav-tehranchemie-125",
+        "family:coamoxiclav-shafa-125",
+        "family:coamoxiclav-afachemi-125"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+          "section": "Sections 2.3–2.6, 4, 5.1–5.6, 7",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html",
+          "section": "Acute otitis media",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Previous combination-associated hepatic dysfunction, serious beta-lactam hypersensitivity, DIES, renal/young infant assessment, indication selection and interactions. The cited label is revised May 2024; the separate 2026 substitution reference was not revalidated.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "azithromycin-oral-suspension",
+      "active": "آزیترومایسین",
+      "productKeys": [
+        "family:zimexir-exir",
+        "family:azithromycin-toliddaru",
+        "family:azithromycin-farabi"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "section": "Sections 5.3–5.4 and 5.7–5.9",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "section": "Other antibiotic options and resistance",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "QT and torsades risk, pyloric stenosis after neonatal exposure, myasthenia and antibiotic stewardship.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "cefixime-oral-suspension",
+      "active": "سفیکسیم",
+      "productKeys": [
+        "family:cefixime-tehranchemie",
+        "family:afaxim-afachemi",
+        "family:loprax-exir",
+        "family:cefixigen-behestan"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",
+          "section": "Sections 1.1–1.3, 2.2–2.3; otitis suspension substitution",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Age >=6 months in US label, renal assessment, non-interchangeability of solid and liquid formulations for otitis, no first-line claim.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "cephalexin-oral-suspension",
+      "active": "سفالکسین",
+      "productKeys": [
+        "family:cephalexin-dana-125",
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-loghman-125",
+        "family:cephalexin-loghman-250",
+        "family:cephalexin-kowsar-125",
+        "family:cephalexin-kowsar-250"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5858b90a-a80d-40b4-9275-b89e9121ea42",
+          "section": "Sections 5.4–5.5; seizure risk and prothrombin time",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+          "section": "Other options for penicillin allergy",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Avoid cephalexin for GAS in immediate penicillin hypersensitivity; seizure and coagulation risk in renal impairment and other risk groups.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "metronidazole-suspension",
+      "active": "مترونیدازول",
+      "productKeys": [
+        "family:metronidazole-emad",
+        "family:metronidazole-pakdaru",
+        "family:metromax-tehranchemie",
+        "family:metronidazole-alhavi"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3ef765c-b531-4aaa-a86d-e32b7254ca48",
+          "section": "Contraindications; warnings (SCAR, CNS and peripheral neuropathy, Cockayne syndrome); precautions and drug interactions",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Systemic active-ingredient neurologic, cutaneous and hepatic safety and specific interaction warnings from US tablet label; no Iranian suspension dosing validation.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "oseltamivir-oral-capsule",
+      "active": "اسلتامیویر (به صورت فسفات)",
+      "productKeys": [
+        "family:asflu-dorna-75",
+        "family:influvir-fakhr-75",
+        "family:tamiflu-roche-75",
+        "family:mahbaflu-75",
+        "family:tamiflu-rojin-30",
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
+          "section": "March 10 2026; priority groups; table 2 footnotes 1–4",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Treatment without delaying for laboratory confirmation in priority groups; approved and off-label age boundaries and distinction of treatment/prevention; AAP 9–11 month dose difference noted by CDC. AAP 2026–27 season document and capsule-specific label not independently revalidated this batch.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "oseltamivir-oral-liquid",
+      "active": "اسلتامیویر (به صورت فسفات)",
+      "productKeys": [
+        "family:oseltamivir-mahhakim-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
+          "section": "March 10 2026; priority groups; table 2 footnotes 1–4",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Same ingredient-level age/indication evidence as capsule; local solution/suspension concentration, preparation, sorbitol and excipients not verified.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "acyclovir-oral-suspension",
+      "active": "آسیکلوویر",
+      "productKeys": [
+        "family:cloviraz-razan-120",
+        "family:zoviramin-amin-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+          "section": "Treatment recommendations; severe varicella",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bdcf22-51f3-4c81-9bd4-a2dc48bec580",
+          "section": "Warnings: renal failure and TTP/HUS",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "No routine oral antiviral for typical uncomplicated varicella in otherwise healthy children; specialist treatment of severe/high-risk cases; renal and immunocompromised safety.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation including unreviewed legacy statements, interactions and indication-specific renal/hepatic adjustment.",
         "Current Iranian label and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
