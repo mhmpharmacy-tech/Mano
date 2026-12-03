@@ -2246,6 +2246,55 @@
           "sources": [
             "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+              "access": "direct readable retailer composition table",
+              "reportedSpecies": "Lactobacillus reuteri",
+              "reportedCFU": {
+                "operator": ">",
+                "value": 1000000000,
+                "basis": {
+                  "value": 5,
+                  "unit": "drops"
+                }
+              },
+              "reportedPackMl": 15
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
+              "access": "direct readable retailer page",
+              "reportedSpecies": "Lactobacillus reuteri",
+              "reportedCFU": {
+                "operator": ">",
+                "value": 1000000000,
+                "basis": {
+                  "value": 5,
+                  "unit": "drops"
+                }
+              },
+              "reportedPackMl": 15
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://doi.org/10.1097/MPG.0000000000003633",
+              "access": "direct readable ESPGHAN position paper",
+              "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
+            }
+          ],
+          "note": "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots."
         }
       }
     },
@@ -2295,6 +2344,45 @@
           "sources": [
             "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/",
+              "access": "direct readable retailer composition section",
+              "reportedOrganisms": [
+                "Lactobacillus acidophilus",
+                "Lactobacillus rhamnosus",
+                "Bifidobacterium bifidum",
+                "Bifidobacterium lactis"
+              ],
+              "reportedPackSachets": 10,
+              "reportedCFU": null
+            },
+            {
+              "url": "https://hivaj.com/brands/%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/",
+              "access": "indexed brand listing",
+              "reportedPackSachets": 10,
+              "reportedSachetMassG": 1
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://doi.org/10.1097/MPG.0000000000003633",
+              "access": "direct readable ESPGHAN position paper",
+              "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
+            }
+          ],
+          "note": "Four reported organism names, not four authenticated strains. Distinct from capsule and drop; no CFU or clinical efficacy imported from either. Sachet mass is not viable count."
         }
       }
     },
@@ -2345,6 +2433,43 @@
           "sources": [
             "https://hivaj.com/brands/%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/",
+              "access": "direct readable retailer page",
+              "reportedSpecies": "Lactobacillus rhamnosus",
+              "reportedPackMl": 15,
+              "reportedCFUText": "1*1Billion CFU<",
+              "reportedCompositionBasis": "5 mL",
+              "reportedDirectionBasis": "5 drops",
+              "reportedFormConflict": "drop in heading; syrup in description"
+            },
+            {
+              "url": "https://hivaj.com/brands/%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/",
+              "access": "indexed retailer brand listing",
+              "reportedSpecies": "Lactobacillus rhamnosus",
+              "reportedPackMl": 15
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://doi.org/10.1097/MPG.0000000000003633",
+              "access": "direct readable ESPGHAN position paper",
+              "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
+            }
+          ],
+          "note": "Species-level concordance only. Ambiguous CFU inequality and conflicting volume/drops basis remain unresolved; do not convert or infer LGG. Do not copy respiratory infection prevention, universal safety, or storage claims."
         }
       }
     },
@@ -2423,6 +2548,60 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://asamdaroo.com/product/irenic-yomogi-20-caps/",
+              "access": "direct readable Iranian retailer page",
+              "reportedSpecies": "Saccharomyces boulardii",
+              "reportedMassMgPerCapsule": 250,
+              "reportedPackCapsules": 20,
+              "reportedManufacturer": "Mim Darou",
+              "reportedAuthorizationHolder": "Irianic",
+              "reportedLicensor": "Lifew Health Canada",
+              "reportedCFU": null
+            },
+            {
+              "url": "https://www.yomogi.com.au/",
+              "access": "direct readable Australian brand product information",
+              "market": "Australia",
+              "reportedStrainAliases": [
+                "HANSEN CBS 5926",
+                "CNCM I-745"
+              ],
+              "reportedMassMgPerCapsule": 250,
+              "reportedMinimumCFUPerCapsuleAtBatchRelease": 2500000000
+            },
+            {
+              "url": "https://www.ardeypharm.de/produkte-und-anwendungsgebiete/darmgesundheit/yomogi/",
+              "access": "direct readable German manufacturer product information",
+              "market": "Germany",
+              "reportedStrain": "HANSEN CBS 5926"
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://doi.org/10.1097/MPG.0000000000003633",
+              "access": "direct readable ESPGHAN position paper",
+              "scope": "Recommendations are strain and indication specific; species identification alone is insufficient to adopt trial regimens."
+            },
+            {
+              "url": "https://info-patient.de/yomogi-191327/zusammenfassende-informationen",
+              "access": "direct readable reproduction of German SmPC sections 4.4, 4.5, 4.8",
+              "scope": "Fungemia/sepsis risk in critically ill, immunosuppressed or catheter patients; antifungals may impair effect; possible blood pressure elevation with MAO inhibitors; ORS remains central."
+            }
+          ],
+          "note": "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU."
         }
       }
     },
