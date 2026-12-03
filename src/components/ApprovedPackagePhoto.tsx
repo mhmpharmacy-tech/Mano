@@ -11,7 +11,7 @@ const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) a
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 import { candidateFiles, familyApprovedFiles, familyFiles } from './reviewPhotoAssets.ts';
-type Entry = {category: string; id: string; sha256: string; imageOrigin?: 'real_photograph' | 'processed_photograph'};
+type Entry = {category: string; id: string; sha256: string; imageOrigin?: 'real_photograph' | 'processed_photograph' | 'reference_reconstruction'};
 const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
 const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e => e.category + '/' + e.id) : []);
 
@@ -31,6 +31,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const approvedPath = family ? (import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && familyApproved.has(key) ? familyApprovedFiles['../data/catalog-review/family-photos/' + key + '.webp'] : undefined) : (approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined);
   const candidatePath = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? (family ? (familyCandidates.has(key) ? familyFiles['../data/catalog-review/family-candidate-photos/' + key + '.webp'] : undefined) : (candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined)) : undefined;
   const path = approvedPath ?? candidatePath;
+  const reconstructed = Boolean(!approvedPath && candidatePath && (family ? familyRegistry : candidateRegistry).candidates.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'reference_reconstruction');
   const processed = Boolean(family && approvedPath && familyLibrary.entries.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'processed_photograph');
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;
   const atlasStyle = region ? {width:84*region[2]/region[3],height:84,backgroundImage:'url('+atlasUrl+')',backgroundSize:(atlas.width/region[2]*100)+'% '+(atlas.height/region[3]*100)+'%',backgroundPosition:(region[0]/(atlas.width-region[2])*100)+'% '+(region[1]/(atlas.height-region[3])*100)+'%'} : undefined;
@@ -46,7 +47,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5C58]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
         <img src={path} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={() => setFailedUrl(path)} />
       </button>
-      <p className="mt-1 text-center text-[10px] leading-4 font-normal text-[#476260] dark:text-[#A4BEB9]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده')}</p>
+      <p className="mt-1 text-center text-[10px] leading-4 font-normal text-[#476260] dark:text-[#A4BEB9]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
       {opened && <AccessibleDialog id={dialogId} label={label} describedBy={dialogId + '-note'} initialFocusRef={titleRef}
         fallbackFocusId="mano-main-content" onClose={() => setOpened(false)} closeOnBackdrop
         backdropClassName="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-[12px]"
@@ -55,7 +56,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
           <h2 ref={titleRef} tabIndex={-1} className="min-w-0 flex-1 font-display-fa text-sm font-bold [overflow-wrap:anywhere]">{representative ? representative.name : name}</h2>
           <button type="button" aria-label="بستن تصویر" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full" onClick={() => setOpened(false)}><X aria-hidden="true" className="h-[22px] w-[22px]"/></button>
         </div>
-        <p id={dialogId + '-note'} dir="rtl" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست. {representative && 'عکس نماینده است؛ برند و حجم بسته ممکن است با محصول انتخاب‌شده تفاوت داشته باشد.'}</p>
+        <p id={dialogId + '-note'} dir="rtl" className="text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]">مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست. {reconstructed && 'این تصویر بازسازی شده و برای خواندن اطلاعات برچسب معتبر نیست. '} {representative && 'عکس نماینده است؛ برند و حجم بسته ممکن است با محصول انتخاب‌شده تفاوت داشته باشد.'}</p>
         <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(z => !z)} className="min-h-[44px] rounded-[12px] border border-[#E5E0D5] px-3 text-xs font-bold dark:border-[#264148]">{zoomed ? 'نمایش متناسب با صفحه' : 'بزرگ‌نمایی جزئیات'}</button>
         <div dir="ltr" tabIndex={0} aria-label="ناحیه قابل پیمایش تصویر" className="min-h-[120px] max-h-[60dvh] overflow-auto rounded-[12px] bg-white">
           <img src={path} alt={label} className={zoomed ? 'block h-auto w-[640px] max-w-none' : 'mx-auto block h-auto max-h-[55dvh] max-w-full object-contain'} onError={() => { setOpened(false); setFailedUrl(path); }}/>
