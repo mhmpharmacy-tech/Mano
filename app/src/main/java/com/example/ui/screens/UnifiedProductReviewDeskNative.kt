@@ -118,7 +118,7 @@ import org.json.JSONObject
       HistoricalRecallPanel(key)
       QuantitativeEvidenceNative(key)
       IngredientReferenceNative(p)
-      CounselingReviewDeskNative(productName = p.getString("name"))
+      androidx.compose.runtime.key(key) { CounselingReviewDeskNative(productName = p.getString("name")) }
      }
      HorizontalDivider()
     }
