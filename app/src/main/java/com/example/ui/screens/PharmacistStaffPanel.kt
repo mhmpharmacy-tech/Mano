@@ -442,9 +442,8 @@ private fun StaffInboxCaseCard(
 ) {
   var internalNoteInput by remember(item) { mutableStateOf("") }
   var parentReplyInput by remember(item) { mutableStateOf("") }
-  var attested by remember(item) { mutableStateOf(false) }
-  // The worksheet is removed while busy; any previous confirmation is no longer current.
-  androidx.compose.runtime.LaunchedEffect(isBusy) { if (isBusy) attested = false }
+  // The worksheet is removed while busy; synchronously discard confirmation on either transition.
+  var attested by remember(item, isBusy) { mutableStateOf(false) }
 
   SectionCard(modifier = Modifier.testTag("staff_case_card_${item.caseId}")) {
     Row(
