@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 95,
-  "coreSafetyPending": 43,
-  "linkedProductsInReviewedProfiles": 275,
+  "coreSafetyReviewed": 105,
+  "coreSafetyPending": 33,
+  "linkedProductsInReviewedProfiles": 286,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -3372,6 +3372,432 @@
       "remaining": [
         "Verify actual Iranian label, strain identifier, viable CFU, formulation and all product-specific claims; no efficacy inferred for unidentified strains.",
         "Full UpToDate and Medscape texts and independent clinical audit pending; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-1",
+      "active": "کلسیم + ویتامین D3 + ویتامین K2",
+      "productKeys": [
+        "family:eurhovital-calcikid-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+          "section": "Interactions with medications: warfarin and related anticoagulants",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-k.html",
+          "section": "AAP newborn intramuscular prophylaxis; oral supplementation is not a substitute",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Vitamin K can alter effects of vitamin K antagonist anticoagulants. K2-containing bone supplements are not substitutes for standard neonatal vitamin K prophylaxis."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-2",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "productKeys": [
+        "family:alltone-albone-150",
+        "family:vanda-bonizom-plus-150"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "section": "Health risks from excessive magnesium; Table 3; interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Magnesium upper intake limit applies to supplemental and medicinal magnesium rather than naturally occurring dietary magnesium. Impaired renal clearance increases toxicity risk; magnesium can interact with certain tetracyclines, quinolones and oral bisphosphonates.",
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-3",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "productKeys": [
+        "family:vitane-calcisure-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "section": "Health risks from excessive magnesium; Table 3; interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Magnesium upper intake limit applies to supplemental and medicinal magnesium rather than naturally occurring dietary magnesium. Impaired renal clearance increases toxicity risk; magnesium can interact with certain tetracyclines, quinolones and oral bisphosphonates.",
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-4",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+      "productKeys": [
+        "family:kharazmi-calcicare-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "section": "Health risks from excessive magnesium; Table 3; interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Magnesium upper intake limit applies to supplemental and medicinal magnesium rather than naturally occurring dietary magnesium. Impaired renal clearance increases toxicity risk; magnesium can interact with certain tetracyclines, quinolones and oral bisphosphonates.",
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-5",
+      "active": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+      "productKeys": [
+        "family:arian-calcipower-300"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Other mineral constituents are not confirmed and have not been attributed to this formulation."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-6",
+      "active": "کلسیم + منیزیم + زینک + ویتامین D",
+      "productKeys": [
+        "family:apovital-calcium-saft-150"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "section": "Health risks from excessive magnesium; Table 3; interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Magnesium upper intake limit applies to supplemental and medicinal magnesium rather than naturally occurring dietary magnesium. Impaired renal clearance increases toxicity risk; magnesium can interact with certain tetracyclines, quinolones and oral bisphosphonates.",
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-bone-7",
+      "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+      "productKeys": [
+        "family:coral-calcium-d-citrate-180"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Calcium citrate mass must not be interpreted as elemental calcium; no conversion from an unverified formulation."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "sanostol-zinc-carton-review",
+      "active": "مولتی‌ویتامین + روی",
+      "productKeys": [
+        "base:sanostol-plus-zinc"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified.",
+        "Only zinc-related core safety reviewed in this batch; other vitamins, retail serving claims and full label require separate verification."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "eurhovital-zinc-plus-oral-review",
+      "active": "روی + ویتامین C + ویتامین‌های گروه B",
+      "productKeys": [
+        "base:eurhovital-zinc-plus"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified.",
+        "Only zinc-related core safety reviewed in this batch; other vitamins, retail serving claims and full label require separate verification."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "eurhovital-osteo-juice-oral-review",
+      "active": "کلسیم + منیزیم + روی + ویتامین D",
+      "productKeys": [
+        "base:eurhovital-osteo-juice"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium and salt forms",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; thiazide diuretics",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "section": "Health risks from excessive magnesium; Table 3; interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc; Table 3",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Calcium exposure must be based on elemental calcium, not salt mass. Product-specific quantities and serving size require verification. Excess vitamin D may produce hypercalcemia, hypercalciuria and renal injury; thiazides can increase hypercalcemia risk. Nutritional upper limits are age-specific and not treatment doses.",
+        "Magnesium upper intake limit applies to supplemental and medicinal magnesium rather than naturally occurring dietary magnesium. Impaired renal clearance increases toxicity risk; magnesium can interact with certain tetracyclines, quinolones and oral bisphosphonates.",
+        "Excessive sustained zinc intake may impair copper status; zinc nutritional upper limits are age-specific and include food and supplemental exposure. Product-specific elemental zinc and total exposure remain unverified."
+      ],
+      "remaining": [
+        "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
+        "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
