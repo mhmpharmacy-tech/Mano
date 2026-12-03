@@ -27,7 +27,7 @@ Internal pharmacist evidence review only. The international labels below are com
 | family:amoxil-jaber | آموکسیل — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-i6sn) | Exact local storage label not verified |
 | family:cefixime-tehranchemie | سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-csf6) | Exact local storage label not verified |
 | family:afaxim-afachemi | آفاکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-5auk) | Exact local storage label not verified |
-| family:loprax-exir | لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-29kk) | Exact local storage label not verified |
+| family:loprax-exir | لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-29kk) | Export label and Iranian pharmacy evidence agree; local leaflet pending |
 | family:cefixigen-behestan | سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-wxp4) | Exact local storage label not verified |
 | family:clavicillin-kowsar | کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-g30o) | Exact local storage label not verified |
 | family:clavonate-arad | کلاوونات — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-f53m) | Exact local storage label not verified |
@@ -63,3 +63,7 @@ Internal pharmacist evidence review only. The international labels below are com
 - Keep strength, dosage form, and manufacturer distinct, even when a representative photograph is shared.
 - Preserve individual supplement brands and never inherit storage conditions from another brand.
 - Unknown is not a negative finding and never establishes room-temperature stability.
+
+## Loprax — evidence reconciliation
+
+- [Loprax Exir 100 mg/5 mL, Ukraine registered leaflet UA/8191/01/01](https://mozdocs.kiev.ua/likiview.php?id=46470): 50 or 100 mL, original package up to 30°C; after preparation 7 days at up to 25°C or 14 days at 2–8°C, do not freeze. [Iranian pharmacy report](https://darunet.com/drugs/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/) corroborates the time limits. Iranian package leaflet remains unverified. No transfer to other cefixime brands.
