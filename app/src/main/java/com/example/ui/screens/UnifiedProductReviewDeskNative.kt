@@ -291,23 +291,60 @@ internal fun relatedReportedMedicineBrands(p:JSONObject, rows:List<JSONObject>):
  }
 }
 
+internal fun nativeReportedBrandGroup(p:JSONObject,rows:List<JSONObject>,registry:JSONObject?):List<JSONObject>{
+ if(registry?.optInt("schemaVersion")!=1||registry.optString("mode")!="review_only")return emptyList()
+ val groups=registry.optJSONArray("brandGroups")?:return emptyList()
+ val g=(0 until groups.length()).mapNotNull{groups.optJSONObject(it)}.firstOrNull{group->
+  val keys=group.optJSONArray("keys")?:return@firstOrNull false
+  (0 until keys.length()).any{keys.optString(it)==p.optString("key")}
+ }?:return emptyList()
+ val array=g.optJSONArray("keys")?:return emptyList()
+ val keys=(0 until array.length()).map{array.optString(it)}
+ if(keys.firstOrNull()!=g.optString("representativeKey")||keys.distinct().size!=keys.size)return emptyList()
+ val identity=p.optJSONObject("reportedIdentity")?:return emptyList()
+ val fields=listOf("active","strength","form")
+ if(fields.any{(identity.opt(it) as? String).isNullOrBlank()})return emptyList()
+ val special=Regex("فورت|پلاس|گات|forte|plus|\\\\bgut\\\\b|retard|آهسته|extended",RegexOption.IGNORE_CASE)
+ val members=keys.map{key->rows.find{it.optString("key")==key}?:return emptyList()}
+ if(members.any{q->val i=q.optJSONObject("reportedIdentity");q.optString("group")!="medicine"||q.optString("sourceCategory")!="medicine"||q.optString("sourceStatus")=="conflict"||(q.opt("company") as? String).isNullOrBlank()||special.containsMatchIn(q.optString("name"))||i==null||fields.any{i.opt(it)!=identity.opt(it)}})return emptyList()
+ return if(members.map{it.optString("company")}.distinct().size>1)members else emptyList()
+}
+internal fun nativeStorageEvidence(key:String,registry:JSONObject?):JSONObject?{
+ if(registry?.optInt("schemaVersion")!=1||registry.optString("mode")!="review_only")return null
+ val rows=registry.optJSONArray("storage")?:return null
+ val record=(0 until rows.length()).mapNotNull{rows.optJSONObject(it)}.filter{it.optString("key")==key}.singleOrNull()?:return null
+ val refs=record.optJSONArray("sources")?:return null
+ return record.takeIf{listOf("before","after","discard").all{k->!(record.opt(k) as? String).isNullOrBlank()}&&refs.length()>0&&(0 until refs.length()).all{i->refs.optString(i).startsWith("https://")}}
+}
+
 @Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
  Text(p.optString("name"),fontWeight=FontWeight.Bold)
- ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
- val related=relatedReportedMedicineBrands(p,items)
- if(related.isNotEmpty()){
+ val context=LocalContext.current
+ val registry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
+ val representative=related.firstOrNull()?:p
+ val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
+ ApprovedPackagePhoto(category=representative.optString("sourceCategory"),productId=representative.optString("id"),name=representative.optString("name"),family=representative.optString("origin")=="family",identity=representative.optJSONObject("reportedIdentity"))
+ if(related.size>1){
+  Text("نماینده تصویری گروه: "+representative.optString("name"),fontWeight=FontWeight.Bold)
   Text("سایر نام‌های تجاری و شرکت‌های گزارش‌شده",fontWeight=FontWeight.Bold)
-  related.forEach{q->Text(q.optString("name")+" · "+q.optString("company"),style=MaterialTheme.typography.bodySmall)}
-  Text("تصویر فقط مربوط به فرآوردهٔ انتخاب‌شده است؛ یکسان بودن مشخصات گزارش‌شده به معنی قابلیت جایگزینی نیست.",style=MaterialTheme.typography.bodySmall)
+  related.drop(1).forEach{q->Text(q.optString("name")+" · "+q.optString("company"),style=MaterialTheme.typography.bodySmall)}
+  Text("فقط گروه‌بندی نمایشی؛ نه تأیید قابلیت جایگزینی یا شرایط نگهداری مشترک.",style=MaterialTheme.typography.bodySmall)
  }
  if(p.optString("group") in setOf("medicine","supplement","cough")){
-  Text("شرایط نگهداری اختصاصی فرآورده",fontWeight=FontWeight.Bold)
-  Text("پیش از باز کردن یا آماده‌سازی: هنوز از برچسب همین فرآورده تأیید نشده.",style=MaterialTheme.typography.bodySmall)
-  Text("پس از باز کردن یا آماده‌سازی (در صورت کاربرد): دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
-  Text("دستور نگهداری یک برند را به برند دیگر تعمیم ندهید؛ بروشور همان بسته بررسی شود.",style=MaterialTheme.typography.bodySmall)
+  Text("شرایط نگهداری اختصاصی فرآورده انتخاب‌شده",fontWeight=FontWeight.Bold)
+  Text("پیش از باز کردن یا آماده‌سازی: "+(storage?.optString("before")?:"هنوز از برچسب همین فرآورده تأیید نشده."),style=MaterialTheme.typography.bodySmall)
+  Text("پس از باز کردن یا آماده‌سازی: "+(storage?.optString("after")?:"دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند."),style=MaterialTheme.typography.bodySmall)
+  Text("مهلت مصرف یا دورریزی: "+(storage?.optString("discard")?:"نامعلوم؛ برچسب همین بسته بررسی شود."),style=MaterialTheme.typography.bodySmall)
+  if(storage!=null){
+   Text("گزارش اولیه داروخانه؛ برچسب ایران هنوز تأیید نشده.",style=MaterialTheme.typography.bodySmall)
+   val refs=storage.getJSONArray("sources")
+   SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall)}}
+  }
+  Text("دستور نگهداری یک برند را به برند دیگر تعمیم ندهید.",style=MaterialTheme.typography.bodySmall)
  }
  Text("نام تجاری یا شرکت درج‌شده در منبع: "+value("company"))
  val identity = p.optJSONObject("reportedIdentity")
