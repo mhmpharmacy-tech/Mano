@@ -120,6 +120,8 @@ test('Arta formulation conflict blocks transfer of preparation and storage instr
  const a=productStorageEvidence('family:arta-baby-synbiotic-30');
  assert.ok(a);
  assert.match(a.before,/تعارض هویت.*نامعلوم/);
+ assert.match(a.before,/بالای ۱۲ سال/);
+ assert.match(a.after,/نوزاد یا کودک کم‌سن/);
  assert.match(a.after,/تعارض فرمولاسیون/);
  assert.match(a.discard,/نامعلوم/);
  const protect=productStorageEvidence('base:gmp-protect-pouya');
@@ -127,4 +129,15 @@ test('Arta formulation conflict blocks transfer of preparation and storage instr
  assert.match(protect.discard,/مشخص نشده/);
  assert.notEqual(protect.discard,productStorageEvidence('base:gmp-prokid-drops')?.discard);
  assert.match(productStorageEvidence('base:yomogi-capsule')?.after??'',/مشخص نشده/);
+});
+
+test('cephalexin monograph comparators never establish brand-specific shelf life',()=>{
+ for(const brand of ['dana','jaber','loghman','kowsar'])for(const strength of [125,250]){
+  const p=productStorageEvidence('family:cephalexin-'+brand+'-'+strength);
+  assert.ok(p);
+  assert.match(p.before,/مشخص نشده/);
+  assert.match(p.after,/متن عمومی/);
+  assert.match(p.discard,/۱۴ روز.*نه مهلت تأییدشده/);
+  assert.equal(p.sources.length,1);
+ }
 });
