@@ -170,6 +170,71 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
   HorizontalDivider()
  }
  Text("تطبیق هویت و برچسب هر دو بسته در انتظار بررسی داروساز است. IRC و GTIN اختیاری‌اند. این مقایسه مبنای جایگزینی دارو یا شیرخشک نیست.", style = MaterialTheme.typography.bodySmall)
+ NativeQuantitativeComparison(pair)
+}
+
+@Composable private fun NativeQuantitativeComparison(pair:List<JSONObject>){
+ if(pair.size!=2)return
+ val context=LocalContext.current
+ val evidence=remember(context){runCatching{JSONObject(context.assets.open("quantitative-evidence-display.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val index=remember(context){runCatching{JSONObject(context.assets.open("quantitative-comparison-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ if(index==null||index.opt("schemaVersion")!=1||index.opt("mode")!="exact_reported_quantity_comparison_review_only")return
+ val first=pair[0].optString("key")
+ val second=pair[1].optString("key")
+ val left=remember(evidence,first){quantitativeEvidenceRows(evidence,first)}
+ val right=remember(evidence,second){quantitativeEvidenceRows(evidence,second)}
+ if(left==null||right==null||(left.isEmpty()&&right.isEmpty()))return
+ val allowed=index.optJSONArray("allowedComponents")?:return
+ val allow=(0 until allowed.length()).map{allowed.optString(it)}.toSet()
+ val mappings=index.optJSONArray("pairs")?:return
+ val number=Regex("""^\d+(?:\.\d+)? (mg|mcg|IU|mcg RE|mg NE|mg alpha-TE)$""")
+ val volume=Regex("""^\d+(?:\.\d+)? mL$""")
+ val scopes=setOf("source_reported_not_verified","pictured_carton_transcription")
+ val sections=buildList<Triple<JSONObject,JSONObject,List<Triple<String,String,String>>>>{
+  for(i in 0 until mappings.length()){
+   val m=mappings.optJSONObject(i)?:continue
+   val reversed=m.optString("leftKey")==second&&m.optString("rightKey")==first
+   if(!reversed&&!(m.optString("leftKey")==first&&m.optString("rightKey")==second))continue
+   val l=left.find{it.optString("id")==m.optString(if(reversed)"rightId" else "leftId")}?:continue
+   val r=right.find{it.optString("id")==m.optString(if(reversed)"leftId" else "rightId")}?:continue
+   if(l.optString("scope") !in scopes||l.optString("scope")!=r.optString("scope"))continue
+   val a=l.optJSONArray("entries")?:continue
+   val b=r.optJSONArray("entries")?:continue
+   val matches=m.optJSONArray("matches")?:continue
+   val entries=buildList<Triple<String,String,String>>{
+    for(j in 0 until matches.length()){
+     val x=matches.optJSONObject(j)?:continue
+     val u=a.optJSONObject(x.optInt(if(reversed)"rightEntry" else "leftEntry",-1))?:continue
+     val v=b.optJSONObject(x.optInt(if(reversed)"leftEntry" else "rightEntry",-1))?:continue
+     val unit1=number.matchEntire(u.optString("valueText"))?.groupValues?.get(1)
+     val unit2=number.matchEntire(v.optString("valueText"))?.groupValues?.get(1)
+     if(u.optString("component")!=v.optString("component")||u.optString("component") !in allow||!u.has("detail")||!v.has("detail")||!u.isNull("detail")||!v.isNull("detail")||!volume.matches(u.optString("basisText"))||u.optString("basisText")!=v.optString("basisText")||unit1==null||unit1!=unit2)continue
+     add(Triple(u.optString("componentFa")+" ("+u.optString("component")+") · "+u.optString("basisText"),u.optString("valueText"),v.optString("valueText")))
+    }
+   }
+   if(entries.isNotEmpty())add(Triple(l,r,entries))
+  }
+ }
+ Text("مقایسه مقادیر گزارش‌شده",fontWeight=FontWeight.Bold)
+ Text("فقط نام ثبت‌شده، واحد و حجم مبنای یکسان. شکل شیمیایی و برچسب ممکن است متفاوت باشد؛ این جدول معادل بودن، دوز، برتری یا جایگزینی را نشان نمی‌دهد. مقادیر محاسبه یا تبدیل نشده‌اند.",style=MaterialTheme.typography.bodySmall)
+ if(sections.isEmpty())Text("جفت داده کمی قابل کنارهم‌گذاری با معیارهای فعلی وجود ندارد؛ جدول منابع هر محصول را جداگانه بررسی کنید.",style=MaterialTheme.typography.bodySmall)
+ val handler=LocalUriHandler.current
+ var linkError by remember(first,second){mutableStateOf(false)}
+ sections.forEachIndexed{i,section->
+  HorizontalDivider()
+  Text("جفت منبع "+(i+1)+" · "+quantitativeScopeLabels[section.first.optString("scope")],fontWeight=FontWeight.Bold)
+  Row(Modifier.fillMaxWidth()){Text(pair[0].optString("name"),Modifier.weight(1f),style=MaterialTheme.typography.bodySmall);Text(pair[1].optString("name"),Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)}
+  section.third.forEach{(label,a,b)->
+   Text(label,fontWeight=FontWeight.Medium,style=MaterialTheme.typography.bodySmall)
+   Row(Modifier.fillMaxWidth()){Text(a,Modifier.weight(1f));Text(b,Modifier.weight(1f))}
+  }
+  listOf(section.first,section.second).forEachIndexed{j,r->
+   Text(pair[j].optString("name"),style=MaterialTheme.typography.bodySmall)
+   TextButton(onClick={linkError=runCatching{handler.openUri(r.optString("sourceUrl"))}.isFailure}){Text(r.optString("sourceUrl"),style=MaterialTheme.typography.bodySmall)}
+   r.optJSONArray("notes")?.let{a->for(k in 0 until a.length())Text(a.optString(k),style=MaterialTheme.typography.bodySmall)}
+  }
+ }
+ if(linkError)Text("باز کردن منبع ممکن نبود.",style=MaterialTheme.typography.bodySmall)
 }
 
 @Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?){
