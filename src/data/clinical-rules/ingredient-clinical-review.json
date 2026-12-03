@@ -1369,14 +1369,15 @@
       "scope": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود.",
       "warnings": [
         "از اشتراک ابزار بینی اجتناب شود؛ در نوزاد از فشار زیاد اجتناب شود.",
-        "FDA سالین بینی و تخلیه ملایم ترشحات با پوآر را از اقدامات حمایتی کودک معرفی می‌کند؛ غلظت، استریلیتی و روش مصرف هر بسته جداگانه بررسی شوند. رژیم حجمی واحد برای تمام اسپری‌ها و قطره‌ها تعیین نشود."
+        "FDA سالین بینی و تخلیه ملایم ترشحات با پوآر را از اقدامات حمایتی کودک معرفی می‌کند؛ غلظت، استریلیتی و روش مصرف هر بسته جداگانه بررسی شوند. رژیم حجمی واحد برای تمام اسپری‌ها و قطره‌ها تعیین نشود.",
+        "برای شست‌وشوی بینی با وسیله قابل پر کردن، تنها آب استریل، مقطر یا جوشانده و سردشده استفاده شود؛ آب لوله‌کشی مستقیم حتی اگر آشامیدنی باشد مناسب نیست. این توصیه جایگزین بررسی استریلیتی بسته آماده نیست."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
-      "administration": "غلظت، استریل بودن و روش مصرف طبق بسته بررسی شود.",
+      "administration": "غلظت، استریل بودن و روش مصرف طبق بسته بررسی شود. در شیرخوار، سالین و تخلیه ملایم ترشحات پیش از تغذیه می‌تواند به باز شدن بینی کمک کند؛ از مکش شدید خودداری شود.",
       "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
-      "sourceSection": "Supportive measures for children",
+      "sourceSection": "Supportive measures for children; CDC safe water: https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html; AAP cold care: https://www.healthychildren.org/English/health-issues/conditions/flu/Pages/Caring-for-Your-Childs-Cold-or-Flu.aspx; UpToDate patient illustration: https://www.uptodate.com/contents/image?imageKey=PI%2F67982",
       "dose": null,
       "productKeys": [
         "family:saline-ani-spray-065",
@@ -1406,14 +1407,16 @@
       "scope": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون.",
       "warnings": [
         "اپیستاکسی، تحریک مخاط؛ در مصرف طولانی رشد کودک پایش شود.",
-        "برچسب OTC آمریکا برای اسپری بینی 50 mcg/spray در سن ۲ تا ۱۱ سال رژیم مشخص دارد؛ غلظت 0.05% به تنهایی مقدار تحویلی هر پاف را تعیین نمی‌کند. دستگاه و برچسب ایرانی باید بررسی شوند."
+        "برچسب OTC آمریکا برای اسپری بینی 50 mcg/spray در سن ۲ تا ۱۱ سال رژیم مشخص دارد؛ غلظت 0.05% به تنهایی مقدار تحویلی هر پاف را تعیین نمی‌کند. دستگاه و برچسب ایرانی باید بررسی شوند.",
+        "برچسب نسخه‌ای منتخب آمریکا در سال ۲۰۲۶ برای پیشگیری از علائم رینیت آلرژیک فصلی از ۱۲ سالگی و درمان پولیپ بینی در بزرگسالان است؛ این محدودیت با برچسب OTC تسکین علائم آلرژی یکسان نیست و نباید به همه برندها منتقل شود.",
+        "زخم بینی، عفونت موضعی، اختلال ترمیم و سوراخ شدن تیغه بینی از هشدارهای برچسب هستند؛ پس از آسیب یا جراحی اخیر تا ترمیم از مصرف اجتناب شود. رشد در مصرف اطفال پایش شود."
       ],
       "interactions": [
         "فهرست جامع تداخلات نیازمند بررسی مستقل است."
       ],
       "administration": "نازل به سمت دیواره خارجی بینی هدایت شود؛ آماده سازی طبق بسته.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48ba8c52-73b6-4ee9-ba13-756a645a9183",
-      "sourceSection": "Drug Facts: Directions (indexed excerpt)",
+      "sourceSection": "Drug Facts: Directions (indexed excerpt); US 2026 prescription label sections 1, 5, 8.4: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89873693-186b-4db0-9f33-6ad33eeeb0f6",
       "dose": null,
       "productKeys": [
         "family:momenix-jaber-nasal-15",
@@ -2129,14 +2132,15 @@
       "warnings": [
         "در مرجع EMA مصرف زیر دو سال منع شده است؛ این حد سنی مجوز مصرف محصول ایرانی نیست.",
         "احتمال تهوع، استفراغ، اسهال و حساسیت؛ تنگی نفس یا تب نیازمند ارزیابی است.",
-        "EMA مصرف عشقه زیر دو سال را به علت خطر تشدید علائم تنفسی منع می‌کند. نوع عصاره، نسبت استخراج و مقدار ماده خشک فرآورده ایرانی باید بررسی شوند؛ دوز یک عصاره به عصاره دیگر منتقل نشود."
+        "EMA مصرف عشقه زیر دو سال را به علت خطر تشدید علائم تنفسی منع می‌کند. نوع عصاره، نسبت استخراج و مقدار ماده خشک فرآورده ایرانی باید بررسی شوند؛ دوز یک عصاره به عصاره دیگر منتقل نشود.",
+        "EMA عصاره برگ عشقه را برای سرفه خلط‌دار معرفی می‌کند؛ در صورت تشدید یا تداوم علائم بیش از یک هفته حین مصرف، ارزیابی پزشک یا داروساز لازم است. تنگی نفس یا علائم شدید نیازمند ارزیابی زودتر است."
       ],
       "interactions": [
         "فهرست تداخلات اختصاصی نیازمند بررسی برچسب و منبع است."
       ],
       "administration": "تا تطبیق گونه گیاه، عصاره، غلظت و برچسب هیچ دوزی ارائه نشود.",
       "source": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
-      "sourceSection": "HMPC public summary; indications and risks",
+      "sourceSection": "HMPC public summary; indications and risks; EMA public summary, indications and risks: https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
       "dose": null,
       "productKeys": [
         "family:behestan-prospan-cherry-100",
@@ -3183,14 +3187,17 @@
       "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
       "warnings": [
         "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود.",
-        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است."
+        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است.",
+        "مقدار EPA و DHA به تفکیک در هر وعده از برچسب تأیید شود؛ وزن کل روغن یا ادعای لیپوزومال بودن معادل مقدار ماده مؤثره یا برتری بالینی نیست.",
+        "طبق NICE NG87 مکمل اسیدهای چرب برای درمان ADHD کودکان و نوجوانان توصیه نمی‌شود؛ مرور Cochrane نشان می‌دهد بیشتر شواهد بهبود علائم اصلی را تأیید نمی‌کنند. این یافته نفی نقش تغذیه‌ای امگا ۳ نیست.",
+        "در فرآورده دارای ویتامین‌های همراه، دریافت تجمعی هر ویتامین و شکل ویتامین A در صورت وجود بررسی شود؛ در کودک مصرف‌کننده ضدانعقاد ارزیابی اختصاصی لازم است."
       ],
       "interactions": [
         "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS professional fact sheet: https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/; NICE NG87: https://www.nice.org.uk/guidance/ng87/chapter/recommendations; Cochrane review: https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children; UpToDate linked abstract (not full topic): https://www.uptodate.com/contents/attention-deficit-hyperactivity-disorder-in-children-and-adolescents-overview-of-treatment-and-prognosis/abstract/6%2C132",
       "dose": null,
       "productKeys": [
         "family:apovital-omega3-150",
@@ -3211,14 +3218,17 @@
       "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
       "warnings": [
         "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود.",
-        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است."
+        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است.",
+        "مقدار EPA و DHA به تفکیک در هر وعده از برچسب تأیید شود؛ وزن کل روغن یا ادعای لیپوزومال بودن معادل مقدار ماده مؤثره یا برتری بالینی نیست.",
+        "طبق NICE NG87 مکمل اسیدهای چرب برای درمان ADHD کودکان و نوجوانان توصیه نمی‌شود؛ مرور Cochrane نشان می‌دهد بیشتر شواهد بهبود علائم اصلی را تأیید نمی‌کنند. این یافته نفی نقش تغذیه‌ای امگا ۳ نیست.",
+        "در فرآورده دارای ویتامین‌های همراه، دریافت تجمعی هر ویتامین و شکل ویتامین A در صورت وجود بررسی شود؛ در کودک مصرف‌کننده ضدانعقاد ارزیابی اختصاصی لازم است."
       ],
       "interactions": [
         "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS professional fact sheet: https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/; NICE NG87: https://www.nice.org.uk/guidance/ng87/chapter/recommendations; Cochrane review: https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children; UpToDate linked abstract (not full topic): https://www.uptodate.com/contents/attention-deficit-hyperactivity-disorder-in-children-and-adolescents-overview-of-treatment-and-prognosis/abstract/6%2C132",
       "dose": null,
       "productKeys": [
         "family:dana-omega3-plus-kids-100"
@@ -3237,14 +3247,17 @@
       "scope": "بررسی اولیه ایمنی ترکیبات گزارش‌شده؛ اندیکاسیون و مقدار اختصاصی محصول تایید نشده است.",
       "warnings": [
         "مقدار جداگانه EPA و DHA، منبع روغن، آلرژن‌ها و ویتامین‌های همراه بررسی شود.",
-        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است."
+        "در اختلال خونریزی یا مصرف ضدانعقاد ارزیابی اختصاصی لازم است.",
+        "مقدار EPA و DHA به تفکیک در هر وعده از برچسب تأیید شود؛ وزن کل روغن یا ادعای لیپوزومال بودن معادل مقدار ماده مؤثره یا برتری بالینی نیست.",
+        "طبق NICE NG87 مکمل اسیدهای چرب برای درمان ADHD کودکان و نوجوانان توصیه نمی‌شود؛ مرور Cochrane نشان می‌دهد بیشتر شواهد بهبود علائم اصلی را تأیید نمی‌کنند. این یافته نفی نقش تغذیه‌ای امگا ۳ نیست.",
+        "در فرآورده دارای ویتامین‌های همراه، دریافت تجمعی هر ویتامین و شکل ویتامین A در صورت وجود بررسی شود؛ در کودک مصرف‌کننده ضدانعقاد ارزیابی اختصاصی لازم است."
       ],
       "interactions": [
         "مصرف همزمان ضدانعقادها و مکمل‌های حاوی ویتامین A و D بررسی شود."
       ],
       "administration": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS professional fact sheet: https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/; NICE NG87: https://www.nice.org.uk/guidance/ng87/chapter/recommendations; Cochrane review: https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children; UpToDate linked abstract (not full topic): https://www.uptodate.com/contents/attention-deficit-hyperactivity-disorder-in-children-and-adolescents-overview-of-treatment-and-prognosis/abstract/6%2C132",
       "dose": null,
       "productKeys": [
         "family:nova-liposomag-omega3-120"
@@ -3434,17 +3447,18 @@
         "قطره خوراکی"
       ],
       "className": "مکمل ویتامین و مینرال ترکیبی",
-      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است. تأمین نیاز تغذیه‌ای یا اصلاح کمبود با پیشگیری یا درمان عفونت یکسان نیست؛ در نبود کمبود، افزایش دریافت مکمل‌ها معمولاً سود اثبات‌شده عمومی برای جلوگیری از عفونت ندارد.",
       "warnings": [
         "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
-        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود.",
+        "شواهد اثر هر ریزمغذی در شرایط خاص به ترکیب تجاری یا همه کودکان تعمیم داده نشود. مقدار هر ماده، سن، دریافت از غذا و مکمل‌های دیگر و حدود بالای وابسته به سن بررسی شوند."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS immune function professional and consumer fact sheets: https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/; https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
       "dose": null,
       "productKeys": [
         "family:shayegan-quatrekids-zinc-30"
@@ -3460,18 +3474,19 @@
         "قطره خوراکی"
       ],
       "className": "مکمل ویتامین و مینرال ترکیبی",
-      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است. تأمین نیاز تغذیه‌ای یا اصلاح کمبود با پیشگیری یا درمان عفونت یکسان نیست؛ در نبود کمبود، افزایش دریافت مکمل‌ها معمولاً سود اثبات‌شده عمومی برای جلوگیری از عفونت ندارد.",
       "warnings": [
         "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
         "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود.",
-        "مستند سازنده برای family:bsk-adzofer-30: per mL: vitamin A 1500 IU; D3 400 IU; liposomal iron 15 mg; zinc gluconate 5 mg. Elemental iron and zinc basis not confirmed; physical label pending. https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/"
+        "مستند سازنده برای family:bsk-adzofer-30: per mL: vitamin A 1500 IU; D3 400 IU; liposomal iron 15 mg; zinc gluconate 5 mg. Elemental iron and zinc basis not confirmed; physical label pending. https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/",
+        "شواهد اثر هر ریزمغذی در شرایط خاص به ترکیب تجاری یا همه کودکان تعمیم داده نشود. مقدار هر ماده، سن، دریافت از غذا و مکمل‌های دیگر و حدود بالای وابسته به سن بررسی شوند."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS immune function professional and consumer fact sheets: https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/; https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
       "dose": null,
       "productKeys": [
         "family:bsk-adzofer-30"
@@ -3487,17 +3502,18 @@
         "قطره خوراکی"
       ],
       "className": "مکمل ویتامین و مینرال ترکیبی",
-      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است. تأمین نیاز تغذیه‌ای یا اصلاح کمبود با پیشگیری یا درمان عفونت یکسان نیست؛ در نبود کمبود، افزایش دریافت مکمل‌ها معمولاً سود اثبات‌شده عمومی برای جلوگیری از عفونت ندارد.",
       "warnings": [
         "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
-        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود.",
+        "شواهد اثر هر ریزمغذی در شرایط خاص به ترکیب تجاری یا همه کودکان تعمیم داده نشود. مقدار هر ماده، سن، دریافت از غذا و مکمل‌های دیگر و حدود بالای وابسته به سن بررسی شوند."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS immune function professional and consumer fact sheets: https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/; https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
       "dose": null,
       "productKeys": [
         "family:vitane-kids-plus-drops-30"
@@ -3513,17 +3529,18 @@
         "قطره خوراکی"
       ],
       "className": "مکمل ویتامین و مینرال ترکیبی",
-      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
+      "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است. تأمین نیاز تغذیه‌ای یا اصلاح کمبود با پیشگیری یا درمان عفونت یکسان نیست؛ در نبود کمبود، افزایش دریافت مکمل‌ها معمولاً سود اثبات‌شده عمومی برای جلوگیری از عفونت ندارد.",
       "warnings": [
         "ادعای پیشگیری یا درمان عفونت بدون شواهد اختصاصی تایید نشود.",
-        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود."
+        "دریافت تجمعی روی، ویتامین A و D و آهن در صورت وجود بررسی شود.",
+        "شواهد اثر هر ریزمغذی در شرایط خاص به ترکیب تجاری یا همه کودکان تعمیم داده نشود. مقدار هر ماده، سن، دریافت از غذا و مکمل‌های دیگر و حدود بالای وابسته به سن بررسی شوند."
       ],
       "interactions": [
         "تداخلات وابسته به ترکیب، خصوصا مینرال‌ها و داروهای همزمان بررسی شود."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS immune function professional and consumer fact sheets: https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/; https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
       "dose": null,
       "productKeys": [
         "family:vitane-immusense-30"
@@ -3541,14 +3558,17 @@
       "className": "امگا ۳ همراه ویتامین",
       "scope": "بررسی اولیه ترکیب گزارش‌شده؛ ادعای اثربخشی، سن و مقدار محصول تایید نشده است.",
       "warnings": [
-        "مقدار EPA و DHA و ویتامین‌های همراه، آلرژن‌ها و دریافت تجمعی بررسی شود."
+        "مقدار EPA و DHA و ویتامین‌های همراه، آلرژن‌ها و دریافت تجمعی بررسی شود.",
+        "مقدار EPA و DHA به تفکیک در هر وعده از برچسب تأیید شود؛ وزن کل روغن یا ادعای لیپوزومال بودن معادل مقدار ماده مؤثره یا برتری بالینی نیست.",
+        "طبق NICE NG87 مکمل اسیدهای چرب برای درمان ADHD کودکان و نوجوانان توصیه نمی‌شود؛ مرور Cochrane نشان می‌دهد بیشتر شواهد بهبود علائم اصلی را تأیید نمی‌کنند. این یافته نفی نقش تغذیه‌ای امگا ۳ نیست.",
+        "در فرآورده دارای ویتامین‌های همراه، دریافت تجمعی هر ویتامین و شکل ویتامین A در صورت وجود بررسی شود؛ در کودک مصرف‌کننده ضدانعقاد ارزیابی اختصاصی لازم است."
       ],
       "interactions": [
         "مصرف ضدانعقادها و سایر مکمل‌ها بررسی شود."
       ],
       "administration": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
-      "sourceSection": "Candidate reference; verification pending",
+      "sourceSection": "NIH ODS professional fact sheet: https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/; NICE NG87: https://www.nice.org.uk/guidance/ng87/chapter/recommendations; Cochrane review: https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children; UpToDate linked abstract (not full topic): https://www.uptodate.com/contents/attention-deficit-hyperactivity-disorder-in-children-and-adolescents-overview-of-treatment-and-prognosis/abstract/6%2C132",
       "dose": null,
       "productKeys": [
         "family:vitabiotics-ultra-omega-d-250"
