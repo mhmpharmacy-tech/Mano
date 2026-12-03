@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-03.8",
-    "family": "2026-12-03.43"
+    "family": "2026-12-03.44"
   },
   "groups": {
     "medicine": "دارو",
@@ -6593,7 +6593,7 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
+        "active": "مولتی‌ویتامین",
         "form": "شربت",
         "strength": null,
         "pack": "150 میلی‌لیتر",
