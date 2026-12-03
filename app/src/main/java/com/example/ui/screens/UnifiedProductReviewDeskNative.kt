@@ -153,7 +153,7 @@ internal fun nativeClinicalReviewGaps(items:List<JSONObject>,registry:JSONObject
  }
  val labels=registry.optJSONObject("labels")?:return
  val rows=registry.optJSONArray("rows")?:return
- val all=(0 until rows.length()).mapNotNull{rows.optJSONObject(it)}
+ val all=(0 until rows.length()).map{rows.optJSONObject(it)?:run{Text("رجیستر هم‌پوشانی معتبر نیست.");return}}
  val records=pair.map{p->all.filter{it.optString("productKey")==p.optString("key")}}
  if(records.any{it.size>1}){Text("رجیستر هم‌پوشانی معتبر نیست.");return}
  val sets=mutableListOf<Set<String>>()
@@ -165,14 +165,16 @@ internal fun nativeClinicalReviewGaps(items:List<JSONObject>,registry:JSONObject
    Text("رجیستر هم‌پوشانی معتبر نیست.");return
   }
   val values=(0 until m.length()).map{m.optString(it)}.toSet()
-  if(values.any{!labels.has(it)}){Text("رجیستر هم‌پوشانی معتبر نیست.");return}
+  if(values.isEmpty()||values.size!=m.length()||values.any{!labels.has(it)}){Text("رجیستر هم‌پوشانی معتبر نیست.");return}
   sets.add(values)
  }
  val shared=sets[0].intersect(sets[1]).sorted()
  Text("بازبینی محدود مواد مشترک",fontWeight=FontWeight.Bold,modifier=Modifier.testTag("ingredient_overlap_review"))
  Text(pair.joinToString(" / "){it.optString("name")},style=MaterialTheme.typography.bodySmall)
+ val missing=pair.filterIndexed{i,_->records[i].isEmpty()}.map{it.optString("name")}
+ if(missing.isNotEmpty())Text("پوشش داده ناکافی: "+missing.joinToString("، ")+"؛ نتیجه منفی قابل تفسیر نیست.",fontWeight=FontWeight.Bold)
  if(shared.isNotEmpty())Text("ماده مشترک گزارش‌شده: "+shared.joinToString("، "){labels.optString(it)}+"؛ ترکیبات و مصرف هم‌زمان بررسی شود.",fontWeight=FontWeight.Bold)
- else Text("در داده محدود موجود، هم‌پوشانی شناسایی نشد؛ این نتیجه به معنای نبود ماده مشترک یا ایمن بودن مصرف هم‌زمان نیست.")
+ else if(missing.isEmpty())Text("در داده محدود موجود، هم‌پوشانی شناسایی نشد؛ این نتیجه به معنای نبود ماده مشترک یا ایمن بودن مصرف هم‌زمان نیست.")
  Text("فقط ۱۱ نشانگر منتخب از هویت گزارش‌شده و بسته تصویری؛ مقادیر و برچسب تأیید نشده‌اند. همه داروها، مکمل‌ها و منابع غذایی بررسی نشده‌اند. نه بررسی کامل تداخل و نه محاسبه دوز تجمعی.",style=MaterialTheme.typography.bodySmall)
 }
 
