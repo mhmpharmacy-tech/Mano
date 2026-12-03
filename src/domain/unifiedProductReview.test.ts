@@ -1,5 +1,5 @@
 import {ingredientReviewFor} from './ingredientClinicalReview.ts';
-import {productEvidenceLinks} from './unifiedProductReview.ts';
+import {productEvidenceLinks,relatedReportedMedicineBrands} from './unifiedProductReview.ts';
 import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -389,4 +389,16 @@ test('clinical review gaps separate absent references from missing reported stre
  const eligible=d.items.filter(p=>['medicine','supplement','cough'].includes(p.group));
  assert.deepEqual(unlinked.map(p=>p.key).sort(),eligible.filter(p=>ingredientReviewFor(p)===null).map(p=>p.key).sort());
  assert.deepEqual(missing.map(p=>p.key).sort(),eligible.filter(p=>ingredientReviewFor(p)!==null&&!p.reportedIdentity?.strength?.trim()).map(p=>p.key).sort());
+});
+
+test('related brands preserve reported formulation boundaries and unapproved status',()=>{
+ const p=d.items.find(x=>x.key==='family:tylofen-exir')!;
+ const related=relatedReportedMedicineBrands(p);
+ assert.ok(related.some(x=>x.key==='family:acetaminophen-soha'));
+ assert.ok(!related.some(x=>x.key==='family:minophen-minoo'));
+ assert.ok(related.every(x=>x.key!==p.key&&x.company!==p.company&&!x.clinicalApproved&&!x.labelVerified));
+ assert.deepEqual(relatedReportedMedicineBrands({...p,reportedIdentity:null}),[]);
+ assert.deepEqual(relatedReportedMedicineBrands({...p,sourceStatus:'conflict'}),[]);
+ const amox=d.items.find(x=>x.key==='family:amorax-dana')!;
+ assert.ok(!relatedReportedMedicineBrands(amox).some(x=>x.key==='family:amorax-dana-125'));
 });
