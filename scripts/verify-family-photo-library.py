@@ -12,7 +12,7 @@ CATALOG = ROOT / 'src/data/clinical-rules/family-care-intake.json'
 SAFE = re.compile(r'^[a-z0-9][a-z0-9_-]*$')
 
 
-def verify(data=DATA, catalog_path=CATALOG):
+def verify(data=DATA, catalog_path=CATALOG, exclusions_path=DATA / 'photo-exclusions.json'):
     library = json.loads((data / 'family-photo-library.json').read_text(encoding='utf8'))
     catalog = json.loads(catalog_path.read_text(encoding='utf8'))
     if library.get('schemaVersion') != 1 or not isinstance(library.get('entries'), list) or not isinstance(library.get('representatives'), dict):
@@ -20,13 +20,19 @@ def verify(data=DATA, catalog_path=CATALOG):
     products = {p['id']: p for p in catalog['products']}
     if len(products) != len(catalog['products']):
         raise ValueError('Duplicate product ID')
+    exclusions = json.loads(exclusions_path.read_text(encoding='utf8'))
+    if exclusions.get('schemaVersion') != 1 or not isinstance(exclusions.get('blocked'), list):
+        raise ValueError('Invalid photo exclusion registry')
+    blocked = {entry['sha256'] for entry in exclusions['blocked']}
+    if any(not isinstance(h, str) or not re.fullmatch(r'[0-9a-f]{64}', h) for h in blocked):
+        raise ValueError('Invalid excluded image checksum')
     groups, expected_files, hashes = {}, set(), set()
     for e in library['entries']:
         category, pid = e['category'], e['id']
         if not all(isinstance(s, str) and SAFE.fullmatch(s) for s in (category, pid)):
             raise ValueError('Unsafe photo key')
         product = products.get(pid)
-        if not product or category != 'medicine' or product['category'] != category:
+        if not product or product['category'] != category:
             raise ValueError('Photo product identity mismatch')
         reported = product.get('reportedIdentity') or {}
         identity = e['packagingIdentity']
@@ -53,6 +59,8 @@ def verify(data=DATA, catalog_path=CATALOG):
         digest = hashlib.sha256(b).hexdigest()
         if len(b) <= 20 or len(b) > 1024 * 1024 or b[:4] != b'RIFF' or b[8:12] != b'WEBP' or digest != e['sha256'] or digest in hashes:
             raise ValueError('Invalid or duplicate image bytes')
+        if digest in blocked:
+            raise ValueError('Known unsuitable photo must be replaced')
         hashes.add(digest)
         if category == 'medicine':
             group = tuple(identity[f] for f in ('active', 'form', 'strength'))
