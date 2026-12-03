@@ -126,10 +126,22 @@ def recover(archive, output, catalog=CATALOG):
     return len(keys)
 
 
-def stage_candidates(source, destination, evidence_path, allow_subset=False):
+# Exact private archive metadata pinned after the 2026-12-03 visual screening.
+# This does not certify the underlying third-party photo or its reuse permission.
+REVIEWED_ARCHIVE_DIGESTS = {
+    ('b2cc64a07881beb469c02cfc7984c0533ddf1084104db6a474bda5a9c65425bb',
+     'fe7ab582d49112fa24bcb3ae37b0b7be3a922f6b7fd5b944fca7f1b9d24e841c'),
+}
+
+
+def stage_candidates(source, destination, evidence_path, allow_subset=False, reviewed_archive=False):
     """Populate an empty disposable checkout with current photo references."""
-    manifest = json.loads((source / 'photo-candidates.json').read_text(encoding='utf8'))
-    audit = json.loads((source / 'audit.json').read_text(encoding='utf8'))
+    manifest_bytes = (source / 'photo-candidates.json').read_bytes()
+    audit_bytes = (source / 'audit.json').read_bytes()
+    if reviewed_archive and (hashlib.sha256(audit_bytes).hexdigest(), hashlib.sha256(manifest_bytes).hexdigest()) not in REVIEWED_ARCHIVE_DIGESTS:
+        raise ValueError('Private visual archive was not screened at this exact digest')
+    manifest = json.loads(manifest_bytes)
+    audit = json.loads(audit_bytes)
     evidence = json.loads(evidence_path.read_text(encoding='utf8'))
     products = {(p['categoryId'], p['id']): p for p in evidence['products']}
     blocked = json.loads((source / 'known-photo-issues.json').read_text(encoding='utf8'))['flagged']
@@ -173,10 +185,18 @@ def stage_candidates(source, destination, evidence_path, allow_subset=False):
         if ref_path:
             verify_reference_bytes((source / ref_path).read_bytes(), record['referenceSha256'])
         product = products.get(key)
+        # A screened archive can supply a private recognition candidate for a
+        # product with no current photo reference, but never override a conflicting
+        # product or an already recorded source. All approval flags stay false.
+        archived_match = bool(reviewed_archive and product
+            and product.get('status') in ('retail_reference', 'manufacturer_reference')
+            and product.get('photoStatus') == 'not_matched'
+            and product.get('photoReference') is None
+            and all(item.get(field) is False for field in ('photoApproved', 'clinicalApproved', 'productionDisplayAllowed')))
         reason = None
         if digest in blocked_hashes or (ref_path and record['referenceSha256'] in blocked_hashes):
             reason = 'marked for replacement'
-        elif (not product or product.get('photoStatus') != 'front_match_candidate'
+        elif not archived_match and (not product or product.get('photoStatus') != 'front_match_candidate'
                 or product.get('photoReference') != item['source']):
             reason = 'Photo source does not match the current product reference'
         elif key in approved_ids or digest in reserved_hashes:
@@ -218,7 +238,11 @@ if __name__ == '__main__':
                         help='stage matched photos in the current disposable checkout')
     parser.add_argument('--allow-subset', action='store_true',
                         help='explicitly quarantine blocked, unmatched or duplicate candidates; never approves photos')
+    parser.add_argument('--reviewed-archive', action='store_true',
+                        help='allow pinned private visual-review sources only for records without a current photo reference')
     args = parser.parse_args()
+    if args.reviewed_archive and not args.stage_candidates:
+        parser.error('--reviewed-archive requires --stage-candidates')
     if args.allow_subset and not args.stage_candidates:
         parser.error('--allow-subset requires --stage-candidates')
     if args.stage_candidates:
@@ -227,7 +251,7 @@ if __name__ == '__main__':
         with tempfile.TemporaryDirectory(prefix='mano-photo-review-') as folder:
             recovered = Path(folder) / 'recovered'
             recover(args.archive, recovered)
-            stage_candidates(recovered, ROOT / PREFIX, ROOT / 'src/data/clinical-rules/iran-product-evidence.json', args.allow_subset)
+            stage_candidates(recovered, ROOT / PREFIX, ROOT / 'src/data/clinical-rules/iran-product-evidence.json', args.allow_subset, args.reviewed_archive)
     elif args.output:
         recover(args.archive, args.output)
     else:
