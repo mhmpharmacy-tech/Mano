@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "registryVersion": "2026-12-03.1",
+  "policy": {
+    "noHotlinks": true,
+    "noWatermarkOrOverlayTextOnImage": true,
+    "imageNeverSoleBasisForIdentification": true,
+    "representativeImageDoesNotImplyTherapeuticEquivalence": true,
+    "formulaReconstructionsRequireExactLabelVerification": true
+  },
+  "assets": [
+    {
+      "productId": "var_iron_sideral",
+      "displayNameFa": "قطره آهن سیدرال گوچه (SiderAL Gocce INT.)",
+      "category": "iron",
+      "webPath": "/assets/images/products/sideral-gocce.webp",
+      "androidAssetPath": null,
+      "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": null
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "var_iron_ferrofort",
+      "displayNameFa": "قطره آهن فروفورت کودکان (FerroFort — دکتر عبیدی)",
+      "category": "iron",
+      "webPath": "/assets/images/products/ferro-fort-children.webp",
+      "androidAssetPath": null,
+      "sha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": null
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "var_iron_pediabest",
+      "displayNameFa": "قطره آهن پدیابست (PediaBest Iron)",
+      "category": "iron",
+      "webPath": "/assets/images/products/pediabest-iron.webp",
+      "androidAssetPath": null,
+      "sha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": null
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "guide_abdominal_pain",
+      "displayNameFa": "راهنمای مصور دل‌درد و علائم هشدار کودکان",
+      "category": "clinical_guide",
+      "webPath": "/assets/images/img_guide_abdominal_pain.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_guide_abdominal_pain.jpg",
+      "sha256": "b5eac9e6bb963f97e117eab79ce56eb0dcd05e5b948caad2d392630d4d505325",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid internal parent-friendly medical illustration (synced Web + Android)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی کمک‌کننده برای درک علائم؛ جایگزین معاینه پزشک نیست."
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "guide_skin_glass_test",
+      "displayNameFa": "راهنمای مصور آزمون شیشه برای بثورات پوستی",
+      "category": "clinical_guide",
+      "webPath": "/assets/images/img_guide_skin_glass_test.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_guide_skin_glass_test.jpg",
+      "sha256": "73a7e5a87191d6545f07b0b01752daa137c483c32d48a0e5c96018b6daa3d648",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid internal parent-friendly medical illustration (synced Web + Android)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی آزمون شیشه؛ در صورت شک به بثورات خطرناک فوراً ۱۱۵/اورژانس."
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "guide_skin_eczema",
+      "displayNameFa": "راهنمای مصور اگزمای آتوپیک و خشکی پوست کودک",
+      "category": "clinical_guide",
+      "webPath": "/assets/images/img_guide_skin_eczema.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_guide_skin_eczema.jpg",
+      "sha256": "7621df2046ff2a4b5c38fd90d85a787f15c8c46366bd08dfd086c0a8c25ef5e8",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid internal parent-friendly medical illustration (synced Web + Android)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی مراقبت پوستی؛ برای تشخیص قطعی با پزشک مشورت شود."
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "guide_skin_hives_heat",
+      "displayNameFa": "راهنمای مصور کهیر آلرژیک و عرق‌سوز کودک",
+      "category": "clinical_guide",
+      "webPath": "/assets/images/img_guide_skin_hives_heat.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_guide_skin_hives_heat.jpg",
+      "sha256": "925d983f1705867bff5a8d78321aa75f17dc65497c6a790c8008651156c9328d",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid internal parent-friendly medical illustration (synced Web + Android)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی؛ کهیر همراه تورم لب یا تنگی نفس اورژانس فوری ۱۱۵ است."
+      },
+      "reviewVersion": "2026-12-01.1",
+      "reviewedAt": "2026-12-01",
+      "displayAllowed": true
+    },
+    {
+      "productId": "biogaia-protectis-baby",
+      "displayNameFa": "قطره پروبیوتیک بایوگایا پروتکتیس بیبی (BioGaia Protectis Baby)",
+      "category": "probiotics",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Awaiting archive sync from MANO_four_packshot_review_20261203.zip (not present in AI Studio snapshot)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": null
+      },
+      "reviewVersion": "2026-12-03.pending",
+      "reviewedAt": null,
+      "displayAllowed": false
+    },
+    {
+      "productId": "bebelac-3",
+      "displayNameFa": "شیرخشک ببلاک ۳ (Bebelac 3)",
+      "category": "infant_formula",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Retained as reference-only; reconstructed label blocked due to text accuracy errors on infant formula packaging (Protocol Section 6)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "جایگزینی تصویر شیرخشک با بازسازی دارای خطای متنی ممنوع است."
+      },
+      "reviewVersion": "2026-12-03.pending",
+      "reviewedAt": null,
+      "displayAllowed": false
+    },
+    {
+      "productId": "supramil-2",
+      "displayNameFa": "شیرخشک سوپرامیل ۲ (Supramil 2)",
+      "category": "infant_formula",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Retained as reference-only; reconstructed label blocked due to text accuracy errors on infant formula packaging (Protocol Section 6)",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "جایگزینی تصویر شیرخشک با بازسازی دارای خطای متنی ممنوع است."
+      },
+      "reviewVersion": "2026-12-03.pending",
+      "reviewedAt": null,
+      "displayAllowed": false
+    }
+  ]
+}

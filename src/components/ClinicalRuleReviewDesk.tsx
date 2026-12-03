@@ -1,4 +1,5 @@
 import {IranProductEvidenceDesk} from './IranProductEvidenceDesk.tsx';
+import {PharmacotherapyKbDesk} from './PharmacotherapyKbDesk.tsx';
 import {useState} from 'react';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {AntibioticLabelDesk} from './AntibioticLabelDesk.tsx';
@@ -49,5 +50,6 @@ export function ClinicalRuleReviewDesk() {
     <AntibioticLabelDesk />
     <CounselingReviewDesk />
     <IranProductEvidenceDesk />
+    <PharmacotherapyKbDesk />
   </section>;
 }

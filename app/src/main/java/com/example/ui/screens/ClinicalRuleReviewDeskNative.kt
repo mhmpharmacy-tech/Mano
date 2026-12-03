@@ -60,5 +60,5 @@ fun ClinicalRuleReviewDeskNative() {
   AntibioticLabelDeskNative()
   CounselingReviewDeskNative()
   IranProductEvidenceDeskNative()
-
+  PharmacotherapyKbDeskNative()
 }
