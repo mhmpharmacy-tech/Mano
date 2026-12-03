@@ -1,0 +1,1754 @@
+{
+  "schemaVersion": 1,
+  "mode": "coverage_reconciliation_review_only",
+  "reviewDate": "2026-12-03",
+  "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
+  "counts": {
+    "catalog": 520,
+    "profiles": 122,
+    "linked": 305,
+    "pending": 79
+  },
+  "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
+  "items": [
+    {
+      "productKey": "base:multi-sanostol",
+      "group": "supplement",
+      "name": "شربت مولتی سانستول (ساده)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین C",
+        "ویتامین E",
+        "ویتامین D3",
+        "ویتامین‌های گروه B",
+        "کلسیم گلوکونات",
+        "کلسیم فسفولاکتات"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://darunex.com/product/sunstol-simple-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "group": "supplement",
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "مولتی‌ویتامین",
+        "آهن"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
+        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:sanostol-plus-zinc",
+      "group": "supplement",
+      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "مولتی‌ویتامین",
+        "روی"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/sanostol-multi-vitamin-plus-zinc-syrup-155ml/",
+        "https://ebneyamin.ir/Store/multi-sanostol-plus-zinc-syrup-155-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vivakids-multivitamin-liquid",
+      "group": "supplement",
+      "name": "لیکوئید مولتی ویتامین ویواکیدز",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "مولتی‌ویتامین",
+        "مواد معدنی",
+        "عصاره دانه انگور"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/multivitamin-liquid/",
+        "https://darunex.com/product/vivakids-multivitamin-syrup/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "group": "supplement",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "مولتی‌ویتامین",
+        "روی"
+      ],
+      "sourceStatus": "conflict",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/"
+      ],
+      "duplicateCandidates": [],
+      "status": "SOURCE_CONFLICT",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "group": "supplement",
+      "name": "قطره مولتی ویتامین بیبی جویس یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین E",
+        "ویتامین K",
+        "ویتامین C",
+        "ویتامین‌های گروه B"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/بیبی-جویس/comment-page-1/",
+        "https://digionlinepharmacy.com/product/baby-juice/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "group": "supplement",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D3",
+        "ویتامین E",
+        "ویتامین C",
+        "ویتامین B1",
+        "ویتامین B2",
+        "ویتامین B6",
+        "ویتامین B12",
+        "نیکوتین‌آمید"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/alhavi-vitokid/",
+        "https://www.davacenter.com/product/alhavi-vitokid-drop-15ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:meyer-mim-drops",
+      "group": "supplement",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین‌ها",
+        "مواد معدنی",
+        "آهن"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+        "https://digionlinepharmacy.com/product/mim-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:meyer-mim-syrup",
+      "group": "supplement",
+      "name": "شربت مولتی ویتامین میم اورنج میر",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین‌های گروه B",
+        "آهن",
+        "روی",
+        "مس"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
+        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:sandrous-multivitamin-zinc",
+      "group": "supplement",
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "مولتی‌ویتامین",
+        "روی"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "group": "supplement",
+      "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن لیپوزومال — 7 mg/mL"
+      ],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": {
+        "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+        "note": "Manufacturer confirms liposomal iron; confirm elemental basis, package, and exact identity before linking."
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:pharmanutra-sideral-gocce",
+      "group": "supplement",
+      "name": "قطره آهن سیدرال گوچه فارمانوترا (۳۰ میلی‌لیتر همراه ساشه)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن سوکروزومیال"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/sideral-gocce/",
+        "https://hivaj.com/product/kimia-salamat-sideral-gocce-iron-drop-30-ml/",
+        "https://drugkade.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D8%B3%DB%8C%D8%AF%D8%B1%D8%A7%D9%84-%DA%AF%D9%88%DA%86%D9%87/",
+        "https://www.pharmanutra.it/en/products/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "group": "supplement",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن پیروفسفات میکروکپسوله — 10 mg/mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/فرو-كيدز/",
+        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "group": "supplement",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن نانولیپوزومال"
+      ],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-forte/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "group": "supplement",
+      "name": "قطره آهن فروفورت کودکان عبیدی",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن لیپوزومال — 15 mg/mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "group": "supplement",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن لیپوزومال"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://fefolfamily.com/",
+        "https://darunet.com/product/interpharm-fefol-kids-drops/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:freshmorning-lipoferrous",
+      "group": "supplement",
+      "name": "قطره آهن لیپوفروس فرش مورنینگ",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://witalife.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D9%81%D8%B1%D9%88%D8%B3/",
+        "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_30126210/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D9%81%D8%B1%D9%88%D8%B3-%D9%81%D8%B1%D8%B4-%D9%85%D9%88%D8%B1%D9%86%DB%8C%D9%86%DA%AF-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "group": "supplement",
+      "name": "شربت آهن فروسیس لیپوزومال ویوا کیدز",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "آهن لیپوزومال",
+        "ویتامین B12",
+        "اسید فولیک"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "group": "supplement",
+      "name": "شربت زینک پلاس یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "روی",
+        "ویتامین C",
+        "ویتامین‌های گروه B"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+        "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vivakids-zinc-plus",
+      "group": "supplement",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "روی",
+        "ویتامین‌های گروه B",
+        "کولین"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://darunex.com/product/vivakids-zinc-plus-syrup/",
+        "https://mer30daru.com/product/382014/vivakids-zinc-plus-liquid-200ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "group": "supplement",
+      "name": "شربت نئوزینک الحاوی",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "روی به فرم گلوکونات — 5 mg/5 mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/neo-zinc/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:alborzdarou-zinc-sulfate",
+      "group": "supplement",
+      "name": "شربت زینک سولفات البرز دارو (۱۲۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "زینک سولفات"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://sabads.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "group": "supplement",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم رازک",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "روی به فرم سولفات — 5 mg/5 mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+        "https://multikade.ir/product/%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "group": "supplement",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم رازک",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "زینک سولفات"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
+        "https://daroomaroo.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:abyan-liqo-zinc",
+      "group": "supplement",
+      "name": "شربت لیکو زینک ابیان فارمد",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "روی"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/abian-pharmed-liqo-zinc/",
+        "https://daroozhi.com/product/abian-pharmed-liqo-zinc-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:hihealth-zinc-sulfate-drops",
+      "group": "supplement",
+      "name": "قطره زینک سولفات ۳۰ میلی‌لیتر های هلث",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "زینک سولفات"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://mer30daru.com/product/113566/hi-health-zinc-sulfate-30ml-drop/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د آدوکید الحاوی",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+        "https://darunex.com/product/drops-of-adokide-vitamin-a-d/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "group": "supplement",
+      "name": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A — 1500 IU/mL",
+        "ویتامین D — 400 IU/mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/eurho-vital-a-d-drops-30ml/",
+        "https://darunex.com/product/eurovital-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A — 1500 IU/mL",
+        "ویتامین D — 400 IU/mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/viva-kids-vitamin-a-d/",
+        "https://mer30daru.com/product-category/nutrition-supplements/vitamins/vitamin-a/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د پدیابست",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:hihealth-camvit-ad",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د کامویت های هلث",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%DA%A9%D8%A7%D9%85%D9%88%DB%8C%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30ml/",
+        "https://darunex.com/product/30-ml-drops-of-health-kamvits/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:hegmatan-ad-drops",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-30-%D9%85%DB%8C%D9%84%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:kharazmi-adsol",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "https://daroomaroo.com/product/%D8%A2%D8%AF-%D9%88%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "group": "supplement",
+      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "group": "supplement",
+      "name": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "Lactobacillus reuteri",
+        "Lactobacillus rhamnosus",
+        "Bifidobacterium infantis",
+        "FOS"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/pedilact/",
+        "https://www.daroosazi.com/drug-brands/pedilact-15ml-oral-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "group": "supplement",
+      "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "Lactobacillus reuteri",
+        "Lactobacillus rhamnosus",
+        "Bifidobacterium infantis",
+        "FOS"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "group": "supplement",
+      "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "پروبیوتیک",
+        "روی"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "group": "supplement",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "Streptococcus salivarius K12",
+        "سوربیتول"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/",
+        "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "group": "supplement",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://nidomarket.com/product/biogaia-protectis-drops/",
+        "https://uk.biogaia.com/pages/compare-our-products",
+        "https://www.biogaia.com/products/protectis-baby-drops"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "group": "supplement",
+      "name": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88-%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "group": "supplement",
+      "name": "پودر پروبیوتیک بایوکید تک ژن فارما",
+      "reportedIdentity": null,
+      "reportedIngredients": [],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
+        "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "group": "supplement",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "Lactobacillus reuteri"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/gostaresh-milad-pharmed-prokid-oral-drops-15ml/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "group": "supplement",
+      "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+      "reportedIdentity": null,
+      "reportedIngredients": [],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroozhi.com/brand/gostaresh-milad-pharmed/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "group": "supplement",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "Lactobacillus spp."
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "group": "supplement",
+      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+      "reportedIdentity": null,
+      "reportedIngredients": [],
+      "sourceStatus": "manufacturer_reference",
+      "sourceUrls": [
+        "https://www.parsilact.com/product/life5/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "group": "supplement",
+      "name": "کپسول پروبیوتیک یوموگی آیریانیک",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "Saccharomyces boulardii"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://darunex.com/product/yomogi-irianic-capsule/",
+        "https://asamdaroo.com/product/irenic-yomogi-20-caps/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "group": "supplement",
+      "name": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "EPA",
+        "DHA",
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین E"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+        "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "group": "supplement",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "EPA",
+        "DHA",
+        "روی",
+        "ویتامین D",
+        "ویتامین C",
+        "ویتامین E",
+        "ویتامین B6"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "group": "supplement",
+      "name": "شربت سانستول امگا ۳",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "EPA",
+        "DHA",
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین C",
+        "ویتامین K",
+        "ویتامین E",
+        "ویتامین B6"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://darunex.com/product/sunstol-omega3-syrup/",
+        "https://shafacenter.com/product/syrup-amga-3-sanostol/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:pediabest-omega3",
+      "group": "supplement",
+      "name": "شربت امگا ۳ پدیابست (طعم لیمو)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "EPA",
+        "DHA"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/",
+        "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eternivit-omega3",
+      "group": "supplement",
+      "name": "شربت امگا ۳ اترنیویت",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "EPA",
+        "DHA"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "group": "supplement",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "group": "supplement",
+      "name": "شربت استئو جویس یوروویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
+        "https://genesabz.com/product/14916/eurovital-osteojuice"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "group": "supplement",
+      "name": "شربت کلسی کر خوارزمی",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/kharazmi-calcicare/",
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C-%DA%A9%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%84%D8%B3%DB%8C%D9%85%D8%8C-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85%D8%8C-%D8%B2%DB%8C%D9%86%DA%A9-%D9%88/"
+      ],
+      "duplicateCandidates": [
+        "family:kharazmi-calcicare-200"
+      ],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "group": "supplement",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "sourceStatus": "conflict",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/"
+      ],
+      "duplicateCandidates": [],
+      "status": "SOURCE_CONFLICT",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "group": "supplement",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "کلسیم",
+        "ویتامین D3",
+        "ویتامین K2-7"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:pediabest-sleep",
+      "group": "supplement",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ملاتونین",
+        "بادرنجبویه",
+        "گل ساعتی",
+        "ویتامین B1",
+        "ویتامین B6",
+        "روی"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/pedia-best-sleep-syrup-150-ml/",
+        "https://shafacenter.com/product/syrup-pdyabst-aslyp-volume-150-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "group": "supplement",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "گل ساعتی",
+        "بابونه",
+        "بادرنجبویه",
+        "ویتامین B1",
+        "ویتامین B6",
+        "فسفر",
+        "منیزیم"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/baby-sleep/",
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A2%D8%B1%D8%B4%D8%A7%D9%85-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-120-%D9%85%DB%8C%D9%84-%D9%84%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "group": "supplement",
+      "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ملاتونین",
+        "ویتامین B6"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/kharazmi-melatonin-vitamin-b6/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3%D8%8C-%D8%AE%D9%88%D8%A7%D8%A8-%D8%A2%D9%88%D8%B1-meldax-30-ml-drop/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:amivital-melatonin-25",
+      "group": "supplement",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ملاتونین — 2.5 mg/mL"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "group": "supplement",
+      "name": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "reportedIngredients": [
+        "ملاتونین"
+      ],
+      "sourceStatus": "retail_reference",
+      "sourceUrls": [
+        "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%D8%A7%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%88%DB%8C%D9%88%D8%A7-melatonight-vitaviva-drop/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pelargin-kids",
+      "group": "cough",
+      "name": "شربت پلارژین کیدز ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "group": "cough",
+      "name": "شربت کاف پدیابست",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://hivaj.com/product/pediabest-cough-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "group": "supplement",
+      "name": "قطره آهن پدیابست",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://hivaj.com/product/pediabest-iron-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "group": "cough",
+      "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "group": "cough",
+      "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/goldaru-children-tussian-cough/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "group": "cough",
+      "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "group": "cough",
+      "name": "قطره پلارژین ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "group": "cough",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "group": "cough",
+      "name": "پماد ب ب کلد ۳۰ گرم",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پماد",
+        "strength": null,
+        "pack": "30 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "group": "cough",
+      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pedi-cough-dineh",
+      "group": "cough",
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/dineh-pedi-cough-herbal-syrup-60-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "group": "cough",
+      "name": "شربت رسپوویت ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:pediabest-multivitamin",
+      "group": "supplement",
+      "name": "شربت مولتی ویتامین پدیابست ۱۵۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/pedia-best-multivitamin/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "group": "supplement",
+      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/zadiron/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:liposofer-multi",
+      "group": "supplement",
+      "name": "قطره لیپوزوفر مولتی",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "additionalEvidence": {
+        "url": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+        "note": "Manufacturer confirms drops as distinct from syrup; full composition and elemental iron basis require reconciliation with source intake."
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:aras-co-night-60",
+      "group": "cough",
+      "name": "شربت کو نایت ارس — 60 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آویشن؛ ترکیبات کامل و مقدار نیازمند برچسب",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "group": "cough",
+      "name": "شربت آویشن سلامت گستر آرتیمان — 120 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره آویشن شیرازی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/%D8%A2%D9%88%DB%8C%D8%B4%D9%86-120%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86-%D8%B4/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "group": "cough",
+      "name": "شربت آوی پکت دینه — 120 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره مایع سرشاخه‌های گلدار آویشن",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D9%88%DB%8C-%D9%BE%DA%A9%D8%AA-%D8%AF%DB%8C%D9%86%D9%87-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    }
+  ]
+}
