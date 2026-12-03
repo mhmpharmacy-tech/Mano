@@ -25,26 +25,26 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
       fallbackFocusId="mano-main-content"
       onClose={dismissHighFeverAlert}
       closeOnEscape={false}
-      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1618]/75 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[#F2C9BE] bg-[#FFFFFF] p-5 shadow-2xl outline-none dark:border-[#6B3934] dark:bg-[#122226] sm:p-6"
+      backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/75 p-4 backdrop-blur-sm"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-5 shadow-2xl outline-none sm:p-6"
     >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FCECE7] text-[#B84231] dark:bg-[#3A201E] dark:text-[#F49586]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]">
               <ShieldAlert className="h-6 w-6" />
             </span>
             <div>
-              <h2 ref={titleRef} tabIndex={-1} className="text-base font-extrabold text-[#B84231] outline-none dark:text-[#F49586]">
+              <h2 ref={titleRef} tabIndex={-1} className="text-base font-extrabold text-[var(--mano-danger)] outline-none">
                 ثبت دمای بالا ({formatTempC(activeHighFeverAlert.tempCelsius)})
               </h2>
-              <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+              <p className="text-xs text-[var(--mano-muted)]">
                 پایش هوشیاری، تنفس و آبرسانی کودک در اولویت است
               </p>
             </div>
           </div>
         </div>
 
-        <div id="mano-urgent-fever-description" className="mt-4 space-y-3 rounded-2xl bg-[#FCECE7] p-4 text-sm leading-6 text-[#8E2B1E] dark:bg-[#3A201E] dark:text-[#FCECE7]">
+        <div id="mano-urgent-fever-description" className="mt-4 space-y-3 rounded-2xl bg-[var(--mano-danger-soft)] p-4 text-sm leading-6 text-[var(--mano-danger-ink)]">
           {isYoungInfant ? (
             <p className="font-bold">
               هشدار اورژانس نوزاد زیر ۳ ماه: هر تب ۳۸٫۰ درجه یا بالاتر در نوزاد زیر ۳ ماه نیازمند معاینه فوری حضوری در اورژانس است. بدون نظر پزشک هیچ دارویی ندهید.
@@ -61,7 +61,7 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <a
             href="tel:115"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#B84231] px-4 text-sm font-bold text-white hover:bg-[#993527]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--mano-danger-solid)] px-4 text-sm font-bold text-[var(--mano-on-danger)] hover:bg-[var(--mano-danger-solid-hover)]"
           >
             <PhoneCall className="h-4 w-4" />
             <span>تماس با اورژانس ۱۱۵</span>
@@ -73,7 +73,7 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
               dismissHighFeverAlert();
               navigate({ name: 'symptoms', initialFlowId: 'fever' });
             }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#0F5C58] px-4 text-sm font-bold text-[#0F5C58] hover:bg-[#E1F3F0] dark:border-[#66DFD1] dark:text-[#66DFD1] dark:hover:bg-[#192F34]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
           >
             <Stethoscope className="h-4 w-4" />
             <span>بررسی علائم خطر تب</span>
@@ -86,7 +86,7 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
                 dismissHighFeverAlert();
                 navigate({ name: 'fever-dose' });
               }}
-              className="sm:col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="sm:col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
               <Calculator className="h-4 w-4" />
               <span>نمایش آموزشی حجم دارو</span>
@@ -96,7 +96,7 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
         <button
           type="button"
           onClick={dismissHighFeverAlert}
-          className="mt-3 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] px-4 text-sm font-bold text-[#476260] hover:bg-[#F1F7F5] dark:border-[#264148] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
+          className="mt-3 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] px-4 text-sm font-bold text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
         >
           متوجه شدم
         </button>

@@ -6,28 +6,20 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,6 +39,7 @@ import com.example.ui.theme.DarkGold
 import com.example.ui.theme.DarkPrimary
 import com.example.ui.theme.DarkSage
 import com.example.ui.theme.DeepTeal
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.manoSemanticAccent
 
@@ -112,6 +105,8 @@ fun HighFeverUrgentAlertDialog(
 
   AlertDialog(
     onDismissRequest = onDismiss,
+    shape = ManoComponentDefaults.CardShape,
+    containerColor = ManoTheme.colors.card,
     icon = {
       Icon(
         imageVector = Icons.Rounded.WarningAmber,
@@ -149,50 +144,49 @@ fun HighFeverUrgentAlertDialog(
           style = MaterialTheme.typography.bodyMedium,
         )
         if (alert.isNewbornEmergency) {
-          Button(
+          ManoButton(
+            text = "تماس فوری با اورژانس ۱۱۵",
             onClick = {
               runCatching {
                 context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:115")))
               }
             },
-            colors = ButtonDefaults.buttonColors(containerColor = dangerAccent),
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("high_fever_call_115_btn"),
-          ) {
-            Icon(Icons.Rounded.Call, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("تماس فوری با اورژانس ۱۱۵")
-          }
+            variant = ManoButtonVariant.Destructive,
+            fullWidth = true,
+            leadingIcon = Icons.Rounded.Call,
+            testTag = "high_fever_call_115_btn",
+          )
         }
         if (canRequestSystemNotifications) {
-          OutlinedButton(
+          ManoButton(
+            text = "فعال‌سازی اعلان هشدار سیستم",
             onClick = onRequestSystemNotifications,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("high_fever_enable_notif_btn"),
-          ) {
-            Icon(Icons.Rounded.NotificationsActive, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("فعال‌سازی اعلان هشدار سیستم")
-          }
+            variant = ManoButtonVariant.Outlined,
+            fullWidth = true,
+            leadingIcon = Icons.Rounded.NotificationsActive,
+            testTag = "high_fever_enable_notif_btn",
+          )
         }
       }
     },
     confirmButton = {
-      Button(
+      ManoButton(
+        text = "راهنمای مراجعه فوری به پزشک",
         onClick = {
           onDismiss()
           onOpenWhenToSeeDoctor()
         },
-        modifier = Modifier.minimumInteractiveComponentSize().testTag("high_fever_doctor_guide_btn"),
-      ) {
-        Text("راهنمای مراجعه فوری به پزشک")
-      }
+        variant = ManoButtonVariant.Primary,
+        testTag = "high_fever_doctor_guide_btn",
+      )
     },
     dismissButton = {
-      TextButton(
+      ManoButton(
+        text = "متوجه شدم",
         onClick = onDismiss,
-        modifier = Modifier.minimumInteractiveComponentSize().testTag("high_fever_dismiss_btn"),
-      ) {
-        Text("متوجه شدم")
-      }
+        variant = ManoButtonVariant.Outlined,
+        testTag = "high_fever_dismiss_btn",
+      )
     },
   )
 }

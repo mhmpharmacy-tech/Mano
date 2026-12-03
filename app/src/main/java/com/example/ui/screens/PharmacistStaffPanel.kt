@@ -17,20 +17,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import com.example.ui.components.ManoCircularProgressSize
-import com.example.ui.components.ManoHealthRingTone
-import com.example.ui.components.ManoTurquoiseLoadingRing
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoInput
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,12 +54,10 @@ import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.SourceBadge
 import com.example.ui.components.SymptomChip
-import com.example.ui.theme.DarkBackground
 import com.example.ui.theme.DarkPlum
 import com.example.ui.theme.DarkSage
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.PlumCare
-import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.SuccessSurface
 import com.example.ui.theme.manoBorderColor
@@ -90,6 +83,7 @@ fun PharmacistStaffPanelContent(
 ) {
   val context = LocalContext.current
   var statusFilter by rememberSaveable(currentUser?.uid, staffAccess.pharmacyId) { mutableStateOf<ConsultationStatus?>(null) }
+  var priorityFilter by rememberSaveable(currentUser?.uid, staffAccess.pharmacyId) { mutableStateOf("ALL") }
   val isDark = LocalManoDarkTheme.current
   val connectAccent = if (isDark) DarkPlum else PlumCare
   val sageAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
@@ -107,7 +101,8 @@ fun PharmacistStaffPanelContent(
         "برای معرفی آموزش‌های عمومی به خانواده‌ها نیازی به ورود اطلاعات کودک یا مدیریت پیام نیست. متن راهنما را می‌توان از طریق برنامه‌های گوشی ارسال یا برای چاپ آماده کرد.",
         style = MaterialTheme.typography.bodySmall,
       )
-      OutlinedButton(
+      ManoButton(
+        text = "ارسال یا آماده‌سازی راهنمای عمومی برای چاپ",
         onClick = {
           val intro = """
             مانوکید | همراه آموزشی خانواده و کودک
@@ -121,10 +116,10 @@ fun PharmacistStaffPanelContent(
           val res = ManoLinkShareHelper.shareTextWithLink(context, "راهنمای عمومی مانوکید", intro)
           if (res.isFailure) onShowFeedback("ارسال راهنما در این دستگاه انجام نشد.")
         },
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("pharmacy_generic_guide_share"),
-      ) {
-        Text("ارسال یا آماده‌سازی راهنمای عمومی برای چاپ")
-      }
+        variant = ManoButtonVariant.Secondary,
+        fullWidth = true,
+        testTag = "pharmacy_generic_guide_share",
+      )
       val pharmacyId = staffAccess.pharmacyId
       val invitation = pharmacyId?.takeIf { currentUser != null && staffAccess.isVerifiedPharmacist }?.let {
         ManoDomainLinks.pharmacyInvitationUrl(it)
@@ -144,7 +139,8 @@ fun PharmacistStaffPanelContent(
             contentDescription = "کد QR معرفی همین داروخانه در مانوکید",
             modifier = Modifier.size(192.dp).align(Alignment.CenterHorizontally).testTag("pharmacy_invite_qr"),
           )
-          OutlinedButton(
+          ManoButton(
+            text = "چاپ یا ذخیره کارت معرفی در PDF",
             onClick = {
               val result = PharmacyQrCard.printStarterCard(
                 context,
@@ -153,8 +149,10 @@ fun PharmacistStaffPanelContent(
               )
               if (result.isFailure) onShowFeedback("امکان باز کردن چاپگر یا ساخت کارت PDF وجود ندارد.")
             },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("pharmacy_invite_print"),
-          ) { Text("چاپ یا ذخیره کارت معرفی در PDF") }
+            variant = ManoButtonVariant.Secondary,
+            fullWidth = true,
+            testTag = "pharmacy_invite_print",
+          )
         }
         LtrText(text = invitation)
         Text(
@@ -163,14 +161,18 @@ fun PharmacistStaffPanelContent(
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-          OutlinedButton(
+          ManoButton(
+            text = "کپی لینک",
             onClick = {
               val copied = ManoLinkShareHelper.copyToClipboard(context, "MANOKID pharmacy invitation", invitation)
               onShowFeedback(if (copied) "پیوند داروخانه کپی شد." else "کپی پیوند ممکن نشد.")
             },
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("pharmacy_invite_copy"),
-          ) { Text("کپی لینک") }
-          Button(
+            variant = ManoButtonVariant.Secondary,
+            modifier = Modifier.weight(1f),
+            testTag = "pharmacy_invite_copy",
+          )
+          ManoButton(
+            text = "ارسال به والد",
             onClick = {
               val text = ManoDomainLinks.buildPharmacyIntroductionText(
                 pharmacyId!!,
@@ -179,8 +181,9 @@ fun PharmacistStaffPanelContent(
               val result = text?.let { ManoLinkShareHelper.shareTextWithLink(context, "معرفی داروخانه در مانوکید", it) }
               if (result == null || result.isFailure) onShowFeedback("اشتراک‌گذاری لینک داروخانه انجام نشد.")
             },
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("pharmacy_invite_share"),
-          ) { Text("ارسال به والد") }
+            modifier = Modifier.weight(1f),
+            testTag = "pharmacy_invite_share",
+          )
         }
       } else {
         Text(
@@ -246,15 +249,15 @@ fun PharmacistStaffPanelContent(
           style = MaterialTheme.typography.labelMedium,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        OutlinedButton(
+        ManoButton(
+          text = "بازخوانی مجوز و توکن داروساز از سرور",
           onClick = { onRefreshStaffInbox(true, statusFilter) },
+          variant = ManoButtonVariant.Secondary,
           enabled = !isLoadingInbox,
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("refresh_staff_claims_btn"),
-        ) {
-          Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-          Spacer(Modifier.width(8.dp))
-          Text("بازخوانی مجوز و توکن داروساز از سرور")
-        }
+          leadingIcon = Icons.Rounded.Refresh,
+          fullWidth = true,
+          testTag = "refresh_staff_claims_btn",
+        )
       } else {
         Surface(
           color = manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.72f, darkAlpha = 0.16f),
@@ -361,24 +364,15 @@ fun PharmacistStaffPanelContent(
           }
         }
 
-        OutlinedButton(
+        ManoButton(
+          text = if (isLoadingInbox) "در حال دریافت صندوق داروخانه..." else "به‌روزرسانی صندوق پرونده‌ها",
           onClick = { onRefreshStaffInbox(true, statusFilter) },
-          enabled = !isLoadingInbox,
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("staff_refresh_inbox_btn"),
-        ) {
-          if (isLoadingInbox) {
-            ManoTurquoiseLoadingRing(
-              size = ManoCircularProgressSize.COMPACT,
-              contentDescriptionFa = "در حال دریافت صندوق داروخانه",
-            )
-            Spacer(Modifier.width(8.dp))
-            Text("در حال دریافت صندوق داروخانه...")
-          } else {
-            Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("به‌روزرسانی صندوق پرونده‌ها")
-          }
-        }
+          variant = ManoButtonVariant.Secondary,
+          loading = isLoadingInbox,
+          leadingIcon = Icons.Rounded.Refresh,
+          fullWidth = true,
+          testTag = "staff_refresh_inbox_btn",
+        )
       }
 
       if (staffErrorFa != null) {
@@ -397,7 +391,52 @@ fun PharmacistStaffPanelContent(
     }
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
       val visibleCases = inboxCases.filter { it.pharmacyId == staffAccess.pharmacyId }
-      if (visibleCases.isEmpty() && !isLoadingInbox) {
+      val isCaseUrgent: (StaffConsultationCase) -> Boolean = { c ->
+        val txt = "${c.questionSummaryFa} ${c.symptomFlowId}"
+        txt.contains("فوری") || txt.contains("اورژانس") || txt.contains("هشدار") || txt.contains("بدتر") || txt.contains("URGENT")
+      }
+      val prioritizedCases =
+        visibleCases
+          .filter { item ->
+            when (priorityFilter) {
+              "URGENT" -> isCaseUrgent(item)
+              "FOLLOWUP" -> item.questionSummaryFa.contains("پیگیری") || item.symptomFlowId.contains("followup", ignoreCase = true)
+              "OPEN" -> item.status != ConsultationStatus.REVIEWED
+              else -> true
+            }
+          }
+          .sortedWith(
+            compareByDescending<StaffConsultationCase> { isCaseUrgent(it) }
+              .thenBy {
+                when (it.status) {
+                  ConsultationStatus.PENDING -> 0
+                  ConsultationStatus.RECEIVED -> 1
+                  ConsultationStatus.REVIEWED -> 2
+                }
+              },
+          )
+
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().testTag("staff_priority_filter_row"),
+      ) {
+        listOf(
+          "ALL" to "همه اولویت‌ها (${visibleCases.size})",
+          "URGENT" to "فوری / اولویت بالا (${visibleCases.count(isCaseUrgent)})",
+          "FOLLOWUP" to "پیگیری خانواده",
+          "OPEN" to "باز / در انتظار پاسخ",
+        ).forEach { (key, label) ->
+          SymptomChip(
+            label = label,
+            selected = priorityFilter == key,
+            onClick = { priorityFilter = key },
+            modifier = Modifier.testTag("staff_priority_$key"),
+          )
+        }
+      }
+
+      if (prioritizedCases.isEmpty() && !isLoadingInbox) {
         SectionCard {
           Text("پرونده‌ای در این فیلتر یافت نشد", style = MaterialTheme.typography.titleSmall)
           Text(
@@ -407,9 +446,9 @@ fun PharmacistStaffPanelContent(
           )
         }
       } else {
-        visibleCases.forEach { item ->
+        prioritizedCases.forEach { item ->
           androidx.compose.runtime.key(currentUser.uid, item) {
-          StaffInboxCaseCard(
+            StaffInboxCaseCard(
             item = item,
             isBusy = inFlightCaseId != null || isLoadingInbox,
             connectAccent = connectAccent,
@@ -500,45 +539,33 @@ private fun StaffInboxCaseCard(
 
     when (item.status) {
       ConsultationStatus.PENDING -> {
-        OutlinedTextField(
+        ManoInput(
           value = internalNoteInput,
           onValueChange = { internalNoteInput = it.take(1000); attested = false },
           enabled = !isBusy,
-          label = { Text("یادداشت داخلی پذیرش (اختیاری — محرمانه برای کادر داروخانه)") },
-          minLines = 2,
-          modifier = Modifier.fillMaxWidth().testTag("staff_internal_note_${item.caseId}"),
+          label = "یادداشت داخلی پذیرش (اختیاری — محرمانه برای کادر داروخانه)",
+          singleLine = false,
+          testTag = "staff_internal_note_${item.caseId}",
         )
-        Button(
+        ManoButton(
+          text = "پذیرش پرونده و ثبت وضعیت «دریافت شده»",
           onClick = { onAcknowledgeReceived(internalNoteInput) },
-          enabled = !isBusy,
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = connectAccent,
-              contentColor = if (isDark) DarkBackground else PureWhite,
-            ),
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("staff_receive_btn_${item.caseId}"),
-        ) {
-          if (isBusy) {
-            ManoTurquoiseLoadingRing(
-              size = ManoCircularProgressSize.COMPACT,
-              tone = ManoHealthRingTone.ON_PRIMARY,
-              contentDescriptionFa = "در حال پذیرش پرونده",
-            )
-            Spacer(Modifier.width(8.dp))
-          }
-          Text("پذیرش پرونده و ثبت وضعیت «دریافت شده»")
-        }
+          variant = ManoButtonVariant.Tonal,
+          loading = isBusy,
+          fullWidth = true,
+          testTag = "staff_receive_btn_${item.caseId}",
+        )
       }
 
       ConsultationStatus.RECEIVED -> {
         if (!isBusy) androidx.compose.runtime.key(item.pharmacyId, item.caseId, item.status, item.questionSummaryFa) { LabRangeWorksheetNative(onEdit = { attested = false }) }
-        OutlinedTextField(
+        ManoInput(
           value = internalNoteInput,
           onValueChange = { internalNoteInput = it.take(1000); attested = false },
           enabled = !isBusy,
-          label = { Text("یادداشت داخلی کادر درمان (اختیاری — به والد نمایش داده نمی‌شود)") },
-          minLines = 2,
-          modifier = Modifier.fillMaxWidth().testTag("staff_internal_note_${item.caseId}"),
+          label = "یادداشت داخلی کادر درمان (اختیاری — به والد نمایش داده نمی‌شود)",
+          singleLine = false,
+          testTag = "staff_internal_note_${item.caseId}",
         )
         Text(
           text = "الگوهای آماده پاسخ علمی داروساز:",
@@ -569,13 +596,13 @@ private fun StaffInboxCaseCard(
             )
           }
         }
-        OutlinedTextField(
+        ManoInput(
           value = parentReplyInput,
           onValueChange = { parentReplyInput = it.take(2000); attested = false },
           enabled = !isBusy,
-          label = { Text("پاسخ علمی غیرتشخیصی برای والد (حداقل ۱۰ کاراکتر)") },
-          minLines = 3,
-          modifier = Modifier.fillMaxWidth().testTag("staff_parent_reply_${item.caseId}"),
+          label = "پاسخ علمی غیرتشخیصی برای والد (حداقل ۱۰ کاراکتر)",
+          singleLine = false,
+          testTag = "staff_parent_reply_${item.caseId}",
         )
         Row(
           verticalAlignment = Alignment.CenterVertically,
@@ -595,26 +622,19 @@ private fun StaffInboxCaseCard(
         }
         val canSubmitReply =
           !isBusy && attested && parentReplyInput.trim().length in ConsultationPayloadMapper.MIN_PARENT_REPLY_LENGTH..2000 && internalNoteInput.trim().length <= 1000
-        Button(
-          onClick = { if (canSubmitReply) { attested = false; onSubmitReview(internalNoteInput, parentReplyInput, true) } },
+        ManoButton(
+          text = "ثبت پاسخ نهایی و قفل کردن پرونده",
+          onClick = {
+            if (canSubmitReply) {
+              attested = false
+              onSubmitReview(internalNoteInput, parentReplyInput, true)
+            }
+          },
           enabled = canSubmitReply,
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = sageAccent,
-              contentColor = if (isDark) DarkBackground else PureWhite,
-            ),
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("staff_review_submit_btn_${item.caseId}"),
-        ) {
-          if (isBusy) {
-            ManoTurquoiseLoadingRing(
-              size = ManoCircularProgressSize.COMPACT,
-              tone = ManoHealthRingTone.ON_PRIMARY,
-              contentDescriptionFa = "در حال ثبت پاسخ نهایی",
-            )
-            Spacer(Modifier.width(8.dp))
-          }
-          Text("ثبت پاسخ نهایی و قفل کردن پرونده")
-        }
+          loading = isBusy,
+          fullWidth = true,
+          testTag = "staff_review_submit_btn_${item.caseId}",
+        )
       }
 
       ConsultationStatus.REVIEWED -> {
@@ -657,12 +677,13 @@ private fun StaffInboxCaseCard(
                 )
               }
             }
-            OutlinedButton(
+            ManoButton(
+              text = if (item.careCard != null) "بازنگری / مدیریت کارت مراقبت" else "مدیریت / صدور کارت مراقبت",
               onClick = onOpenCareCards,
-              modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("staff_care_card_btn_${item.caseId}"),
-            ) {
-              Text(if (item.careCard != null) "بازنگری / مدیریت کارت مراقبت" else "مدیریت / صدور کارت مراقبت")
-            }
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              testTag = "staff_care_card_btn_${item.caseId}",
+            )
           }
         }
       }

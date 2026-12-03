@@ -448,8 +448,8 @@ data class ManoComponentShapes(
   val compactCard: RoundedCornerShape = RoundedCornerShape(16.dp),
   val card: RoundedCornerShape = RoundedCornerShape(18.dp),
   val featuredCard: RoundedCornerShape = RoundedCornerShape(20.dp),
-  val heroCard: RoundedCornerShape = RoundedCornerShape(24.dp),
-  val floatingDock: RoundedCornerShape = RoundedCornerShape(22.dp),
+  val heroCard: RoundedCornerShape = RoundedCornerShape(20.dp),
+  val floatingDock: RoundedCornerShape = RoundedCornerShape(18.dp),
   val pill: RoundedCornerShape = RoundedCornerShape(50),
 )
 
@@ -459,8 +459,8 @@ val LocalManoComponentShapes = staticCompositionLocalOf { DefaultManoComponentSh
 val ManoShapes = Shapes(
   small = RoundedCornerShape(12.dp),
   medium = RoundedCornerShape(18.dp),
-  large = RoundedCornerShape(22.dp),
-  extraLarge = RoundedCornerShape(26.dp),
+  large = RoundedCornerShape(20.dp),
+  extraLarge = RoundedCornerShape(20.dp),
 )
 
 @Immutable

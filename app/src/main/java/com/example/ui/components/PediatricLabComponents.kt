@@ -25,20 +25,14 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.DeviceThermostat
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material.icons.rounded.ViewInAr
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
@@ -54,7 +48,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -239,15 +232,21 @@ fun InteractiveOralSyringeLabCard(
         }
       }
 
-      androidx.compose.material3.OutlinedTextField(
-        value = ageText, onValueChange = { ageText = it.take(16) },
-        label = { Text("سن به ماه کامل (۰ تا ۱۴۴)") }, singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("syringe_age_input"),
+      ManoInput(
+        value = ageText,
+        onValueChange = { ageText = it.take(16) },
+        label = "سن به ماه کامل (۰ تا ۱۴۴)",
+        singleLine = true,
+        forceLtrValue = true,
+        testTag = "syringe_age_input",
       )
-      androidx.compose.material3.OutlinedTextField(
-        value = weightText, onValueChange = { weightText = it.take(16) },
-        label = { Text("وزن اندازه‌گیری‌شده به کیلوگرم (۳ تا ۴۰)") }, singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("syringe_weight_input"),
+      ManoInput(
+        value = weightText,
+        onValueChange = { weightText = it.take(16) },
+        label = "وزن اندازه‌گیری‌شده به کیلوگرم (۳ تا ۴۰)",
+        singleLine = true,
+        forceLtrValue = true,
+        testTag = "syringe_weight_input",
       )
       Row(verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.material3.Checkbox(checked = labelConfirmed, onCheckedChange = { labelConfirmed = it },
@@ -510,20 +509,19 @@ fun InteractiveOralSyringeLabCard(
       }
 
       if (onLogRecommendedDose != null && !doseResult.isBlocked && doseResult.recommendedMl > 0f) {
-        OutlinedButton(
+        ManoButton(
+          text = "ثبت این مقدار (${LiquidDoseVisualizerEngine.formatMl(doseResult.recommendedMl)}) در دفترچه مصرف",
           onClick = {
             onLogRecommendedDose(
               selectedFormulation.titleFa,
               LiquidDoseVisualizerEngine.formatMl(doseResult.recommendedMl),
             )
           },
-          colors = ButtonDefaults.outlinedButtonColors(contentColor = primaryAccent),
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("syringe_send_to_logbook_btn"),
-        ) {
-          Icon(Icons.Rounded.EditNote, contentDescription = null, modifier = Modifier.size(18.dp))
-          Spacer(Modifier.width(6.dp))
-          Text("ثبت این مقدار (${LiquidDoseVisualizerEngine.formatMl(doseResult.recommendedMl)}) در دفترچه مصرف")
-        }
+          variant = ManoButtonVariant.Outlined,
+          fullWidth = true,
+          leadingIcon = Icons.Rounded.EditNote,
+          testTag = "syringe_send_to_logbook_btn",
+        )
       }
 
       Surface(
@@ -559,7 +557,7 @@ fun InteractiveThermometerLabCard(
   val successAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
   val coralAccent = manoSemanticAccent(CoralCare, DarkCoral)
 
-  val shape = RoundedCornerShape(24.dp)
+  val shape = RoundedCornerShape(20.dp)
   val statusTint: Color
   val statusBg: Color
   val statusTitle: String

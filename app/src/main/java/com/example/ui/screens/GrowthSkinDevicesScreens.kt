@@ -26,11 +26,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -43,8 +41,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.TextButton
 import com.example.domain.model.GrowthMeasurement
 import com.example.domain.util.ClinicalNumberInput
 import kotlinx.coroutines.launch
@@ -69,11 +65,15 @@ import com.example.ui.components.InteractiveOralSyringeLabCard
 import com.example.ui.components.InteractiveThermometerLabCard
 import com.example.ui.components.LtrText
 import com.example.ui.components.ManoBannerFrame
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCircularProgressSize
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoFramedIllustration
 import com.example.ui.components.ManoHealthRingTone
 import com.example.ui.components.ManoCarePageIntro
 import com.example.ui.components.ManoHealthStatusRingCard
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoPoseAvatar
 import com.example.ui.components.PharmacistCtaCard
 import com.example.ui.components.SectionCard
@@ -141,41 +141,62 @@ fun GrowthScreen(
           }
           Text("وزن، قد یا هر دو را از روی اندازه‌گیری امروز وارد کنید.", style = MaterialTheme.typography.bodySmall)
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(value = weight, onValueChange = { weight = it; saveMessage = null },
-              label = { Text("وزن (کیلوگرم)") }, singleLine = true, enabled = !saving, isError = invalidWeight,
+            ManoInput(
+              value = weight,
+              onValueChange = { weight = it; saveMessage = null },
+              label = "وزن (کیلوگرم)",
+              enabled = !saving,
+              forceLtrValue = true,
+              errorText = if (invalidWeight) "باید عدد مثبت باشد." else null,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-              modifier = Modifier.weight(1f).testTag("growth_new_weight"))
-            OutlinedTextField(value = height, onValueChange = { height = it; saveMessage = null },
-              label = { Text("قد (سانتی‌متر)") }, singleLine = true, enabled = !saving, isError = invalidHeight,
+              modifier = Modifier.weight(1f),
+              testTag = "growth_new_weight",
+            )
+            ManoInput(
+              value = height,
+              onValueChange = { height = it; saveMessage = null },
+              label = "قد (سانتی‌متر)",
+              enabled = !saving,
+              forceLtrValue = true,
+              errorText = if (invalidHeight) "باید عدد مثبت باشد." else null,
               keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-              modifier = Modifier.weight(1f).testTag("growth_new_height"))
+              modifier = Modifier.weight(1f),
+              testTag = "growth_new_height",
+            )
           }
-          if (invalidWeight || invalidHeight) Text("اندازه باید یک عدد مثبت باشد.", color = MaterialTheme.colorScheme.error)
-          Button(onClick = {
-            if (!saving) {
-              saving = true
-              scope.launch {
-                try {
-                  onSaveMeasurement(kg, cm)
-                  weight = ""
-                  height = ""
-                  showHistory = true
-                  saveMessage = "اندازه امروز ذخیره شد."
-                } catch (e: java.io.IOException) {
-                  saveMessage = "ذخیره انجام نشد. دوباره تلاش کنید."
-                } finally {
-                  saving = false
+          ManoButton(
+            text = if (saving) "در حال ذخیره..." else "ذخیره اندازه روی این دستگاه",
+            onClick = {
+              if (!saving) {
+                saving = true
+                scope.launch {
+                  try {
+                    onSaveMeasurement(kg, cm)
+                    weight = ""
+                    height = ""
+                    showHistory = true
+                    saveMessage = "اندازه امروز ذخیره شد."
+                  } catch (e: java.io.IOException) {
+                    saveMessage = "ذخیره انجام نشد. دوباره تلاش کنید."
+                  } finally {
+                    saving = false
+                  }
                 }
               }
-            }
-          }, enabled = !saving && !invalidWeight && !invalidHeight && (kg != null || cm != null),
-            modifier = Modifier.fillMaxWidth().testTag("growth_save_measurement")) {
-            Text("ذخیره اندازه روی این دستگاه")
-          }
+            },
+            variant = ManoButtonVariant.Primary,
+            enabled = !saving && !invalidWeight && !invalidHeight && (kg != null || cm != null),
+            loading = saving,
+            fullWidth = true,
+            testTag = "growth_save_measurement",
+          )
           saveMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-          TextButton(onClick = { showHistory = !showHistory }, modifier = Modifier.testTag("growth_toggle_history")) {
-            Text(if (showHistory) "بستن سابقه اندازه‌ها" else "دیدن روند وزن و قد")
-          }
+          ManoButton(
+            text = if (showHistory) "بستن سابقه اندازه‌ها" else "دیدن روند وزن و قد",
+            onClick = { showHistory = !showHistory },
+            variant = ManoButtonVariant.Outlined,
+            testTag = "growth_toggle_history",
+          )
         }
       }
       if (showHistory) {
@@ -210,7 +231,11 @@ fun GrowthScreen(
             tone = if (milestoneProgress >= 1f && milestones.isNotEmpty()) ManoHealthRingTone.EMERALD else ManoHealthRingTone.TURQUOISE,
             modifier = Modifier.testTag("growth_milestones_progress_ring"),
           )
-          TextButton(onClick = onOpenGrowthArticle) { Text("دربارهٔ رشد و تکامل") }
+          ManoButton(
+            text = "دربارهٔ رشد و تکامل",
+            onClick = onOpenGrowthArticle,
+            variant = ManoButtonVariant.Outlined,
+          )
         }
       }
 
@@ -258,14 +283,14 @@ fun GrowthScreen(
               )
             }
           }
-          Button(
+          ManoButton(
+            text = "مدیریت برنامه واکسیناسیون",
             onClick = onOpenVaccinesSchedule,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("growth_open_vaccines_btn"),
-          ) {
-            Icon(Icons.Rounded.Vaccines, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("مدیریت برنامه واکسیناسیون")
-          }
+            variant = ManoButtonVariant.Primary,
+            leadingIcon = Icons.Rounded.Vaccines,
+            fullWidth = true,
+            testTag = "growth_open_vaccines_btn",
+          )
         }
       }
 
@@ -273,7 +298,7 @@ fun GrowthScreen(
         val checked = item.id in checkedMilestoneIds
         Surface(
           color = manoCardSurface(),
-          shape = RoundedCornerShape(18.dp),
+          shape = ManoComponentDefaults.CardShape,
           border = BorderStroke(1.dp, if (checked) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f) else manoBorderColor()),
           modifier =
             Modifier
@@ -409,18 +434,24 @@ fun SkinScreen(
             }
           }
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            Button(
+            ManoButton(
+              text = "ارزیابی بثورات پوستی",
               onClick = onNavigateSymptomSkinRash,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("skin_triage_rash_btn"),
-            ) {
-              Text("ارزیابی بثورات پوستی")
-            }
-            OutlinedButton(
+              variant = ManoButtonVariant.Primary,
+              fullWidth = true,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "skin_triage_rash_btn",
+            )
+            ManoButton(
+              text = "بررسی پوشک",
               onClick = onNavigateSymptomDiaper,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("skin_triage_diaper_btn"),
-            ) {
-              Text("بررسی پوشک")
-            }
+              variant = ManoButtonVariant.Secondary,
+              fullWidth = true,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "skin_triage_diaper_btn",
+            )
           }
         }
       }
@@ -435,7 +466,7 @@ fun SkinScreen(
               Modifier
                 .fillMaxWidth()
                 .aspectRatio(4f / 3f)
-                .clip(RoundedCornerShape(16.dp)),
+                .clip(ManoComponentDefaults.CardShape),
           )
           Row(
             modifier = Modifier.fillMaxWidth(),
@@ -469,22 +500,23 @@ fun SkinScreen(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
           )
-          OutlinedButton(
+          ManoButton(
+            text = if (guide.isDiaperFlow) "بررسی نشانه‌های خطر پوشک" else "بررسی نشانه‌های خطر پوستی",
             onClick = if (guide.isDiaperFlow) onNavigateSymptomDiaper else onNavigateSymptomSkinRash,
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-          ) {
-            Text(if (guide.isDiaperFlow) "بررسی نشانه‌های خطر پوشک" else "بررسی نشانه‌های خطر پوستی")
-          }
+            variant = ManoButtonVariant.Secondary,
+            fullWidth = true,
+          )
         }
       }
 
       item {
-        OutlinedButton(
+        ManoButton(
+          text = "مطالعه مقاله کامل مراقبت پوشک",
           onClick = onOpenDiaperArticle,
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("skin_diaper_article_btn"),
-        ) {
-          Text("مطالعه مقاله کامل مراقبت پوشک")
-        }
+          variant = ManoButtonVariant.Secondary,
+          fullWidth = true,
+          testTag = "skin_diaper_article_btn",
+        )
       }
 
       item {
@@ -596,12 +628,12 @@ fun DevicesScreen(
       }
 
       item {
-        OutlinedButton(
+        ManoButton(
+          text = "رفتن به هدایتگر علائم کودک",
           onClick = onNavigateSymptoms,
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-        ) {
-          Text("رفتن به هدایتگر علائم کودک")
-        }
+          variant = ManoButtonVariant.Secondary,
+          fullWidth = true,
+        )
       }
     }
   }

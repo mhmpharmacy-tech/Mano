@@ -212,4 +212,5 @@ CREATE POLICY replacement_create ON case_replacements FOR INSERT WITH CHECK (
 REVOKE ALL ON case_replacements FROM PUBLIC;
 GRANT SELECT ON case_replacements TO mano_care_app;
 GRANT INSERT(previous_case_id,next_case_id) ON case_replacements TO mano_care_app;
+
 COMMIT;

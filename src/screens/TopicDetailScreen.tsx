@@ -45,7 +45,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         <button
           type="button"
           onClick={() => navigate({ name: 'topics' })}
-          className="min-h-[44px] rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white dark:bg-[#4CC9B8] dark:text-[#0B1618]"
+          className="min-h-[44px] rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
         >
           بازگشت به کتابخانه
         </button>
@@ -61,12 +61,12 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <article className="space-y-6" data-testid="topic-detail-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#EAD19E]/80 bg-gradient-to-l from-[#FBF1DC] via-[#FBF9F4] to-white p-4 shadow-xs dark:border-[#5C4624]/80 dark:from-[#332714]/70 dark:via-[#122226] dark:to-[#122226]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-gold-border)]/80 bg-gradient-to-l from-[var(--mano-gold-soft)] via-[var(--mano-bg)] to-[var(--mano-surface)] p-4 shadow-xs dark:border-[var(--mano-gold-border)]/80 dark:from-[var(--mano-gold-soft)]/70 dark:via-[var(--mano-surface)] dark:to-[var(--mano-surface)]">
         <div>
-          <div className="text-xs font-semibold text-[#74450A] dark:text-[#F0C674]">
+          <div className="text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
             {article.categoryFa} · {article.ageRelevanceFa} · {toPersianDigits(article.readingTimeMin)} دقیقه
           </div>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
             {article.titleFa}
           </h1>
         </div>
@@ -76,17 +76,17 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
             onClick={() => toggleBookmark(article.slug)}
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition-colors ${
               bookmarked
-                ? 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
-                : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]'
+                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
             }`}
           >
-            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" /> : <Bookmark className="h-4 w-4" />}
+            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[var(--mano-primary)]" /> : <Bookmark className="h-4 w-4" />}
             <span>{bookmarked ? 'نشان‌شده' : 'ذخیره'}</span>
           </button>
           <button
             type="button"
             onClick={() => navigate({ name: 'topics' })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>مقالات</span>
@@ -104,14 +104,14 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         {article.sections.map((sec, idx) => (
           <section
             key={idx}
-            className="space-y-2.5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+            className="space-y-2.5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
           >
-            <h2 className="font-display-fa text-base font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+            <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-primary)]">
               {sec.headingFa}
             </h2>
-            <p className="text-sm leading-7 text-[#122B2A] dark:text-[#F6F4EE]">{sec.bodyFa}</p>
+            <p className="text-sm leading-7 text-[var(--mano-ink)]">{sec.bodyFa}</p>
             {sec.bulletsFa && sec.bulletsFa.length > 0 ? (
-              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[var(--mano-ink)]">
                 {sec.bulletsFa.map((b, bIdx) => (
                   <li key={bIdx}>{b}</li>
                 ))}
@@ -145,7 +145,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           type="button"
           onClick={() => navigate(nextStepRoute)}
           data-testid="topic-detail-next-cta"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#0F5C58] px-5 text-sm font-extrabold text-white shadow-xs transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[16px] bg-[var(--mano-primary)] px-5 text-sm font-extrabold text-[var(--mano-on-primary)] shadow-xs transition-colors hover:bg-[var(--mano-primary-hover)]"
         >
           <span>{article.nextStepCtaLabelFa}</span>
           <ArrowLeft className="h-4 w-4 shrink-0" />
@@ -156,9 +156,9 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         <section
           aria-labelledby="topic-related-heading"
           data-testid="topic-detail-related"
-          className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+          className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
         >
-          <h2 id="topic-related-heading" className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h2 id="topic-related-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
             مطالب مرتبط
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -168,16 +168,16 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
                 type="button"
                 onClick={() => navigate({ name: 'topic-detail', slug: rel.slug })}
                 data-testid={`topic-related-${rel.slug}`}
-                className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[#E5E0D5] bg-[#FBF9F4] p-4 text-right transition-colors hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34] dark:hover:border-[#66DFD1]"
+                className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-4 text-right transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
               >
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--mano-primary)]">
                   <BookOpen className="h-3.5 w-3.5 shrink-0" />
                   <span>{rel.categoryFa}</span>
                 </div>
-                <div className="font-display-fa text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)]">
                   {rel.titleFa}
                 </div>
-                <p className="line-clamp-2 text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">
+                <p className="line-clamp-2 text-[11px] leading-5 text-[var(--mano-muted)]">
                   {rel.subtitleFa}
                 </p>
               </button>

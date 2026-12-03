@@ -9,13 +9,10 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -32,16 +29,10 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -61,7 +52,11 @@ import com.example.ui.components.ArticleCard
 import com.example.ui.components.ClinicalBulletList
 import com.example.ui.components.ClinicalNote
 import com.example.ui.components.EmptyState
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.SourceBadge
@@ -109,24 +104,22 @@ fun TopicsScreen(
       }
 
       item {
-        OutlinedTextField(
+        ManoInput(
           value = query,
           onValueChange = onQueryChange,
-          label = { Text("جست‌وجو در مقالات (تب، واکسن، تغذیه، پوشک...)") },
-          leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+          label = "جست‌وجو در مقالات (تب، واکسن، تغذیه، پوشک...)",
+          leadingIcon = Icons.Rounded.Search,
           trailingIcon = {
             if (query.isNotEmpty()) {
-              IconButton(
+              ManoIconButton(
+                icon = Icons.Rounded.Close,
+                contentDescription = "پاک‌کردن جست‌وجو",
                 onClick = { onQueryChange("") },
-                modifier = Modifier.minimumInteractiveComponentSize(),
-              ) {
-                Icon(Icons.Rounded.Close, contentDescription = "پاک‌کردن جست‌وجو")
-              }
+                testTag = "topics_search_clear",
+              )
             }
           },
-          singleLine = true,
-          shape = RoundedCornerShape(16.dp),
-          modifier = Modifier.fillMaxWidth().testTag("topics_search_input"),
+          testTag = "topics_search_input",
         )
       }
 
@@ -193,21 +186,27 @@ fun TopicsScreen(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
           verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          OutlinedButton(onClick = onNavigateSkin, modifier = Modifier.minimumInteractiveComponentSize()) {
-            Icon(Icons.Rounded.Spa, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text("پوست و پوشک")
-          }
-          OutlinedButton(onClick = onNavigateDevices, modifier = Modifier.minimumInteractiveComponentSize()) {
-            Icon(Icons.Rounded.Devices, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text("کار با دماسنج و سرنگ")
-          }
-          OutlinedButton(onClick = onNavigate3DStudio, modifier = Modifier.minimumInteractiveComponentSize()) {
-            Icon(Icons.Rounded.WbSunny, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text("مکمل‌ها و بهداشت")
-          }
+          ManoButton(
+            text = "پوست و پوشک",
+            onClick = onNavigateSkin,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Spa,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+          )
+          ManoButton(
+            text = "کار با دماسنج و سرنگ",
+            onClick = onNavigateDevices,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Devices,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+          )
+          ManoButton(
+            text = "مکمل‌ها و بهداشت",
+            onClick = onNavigate3DStudio,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.WbSunny,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+          )
         }
       }
     }
@@ -254,35 +253,34 @@ fun TopicDetailScreen(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          TextButton(onClick = onBack, modifier = Modifier.minimumInteractiveComponentSize()) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "بازگشت", modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(4.dp))
-            Text("بازگشت")
-          }
+          ManoButton(
+            text = "بازگشت",
+            onClick = onBack,
+            variant = ManoButtonVariant.Outlined,
+            leadingIcon = Icons.AutoMirrored.Rounded.ArrowBack,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+          )
           Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            IconButton(
+            ManoIconButton(
+              icon = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+              contentDescription = if (isBookmarked) "حذف نشان مقاله" else "نشان‌کردن مقاله",
               onClick = {
                 onToggleBookmark()
                 onShowFeedback(if (isBookmarked) "نشان مقاله برداشته شد." else "مقاله نشان شد.")
               },
-              modifier = Modifier.minimumInteractiveComponentSize(),
-            ) {
-              Icon(
-                imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
-                contentDescription = if (isBookmarked) "حذف نشان مقاله" else "نشان‌کردن مقاله",
-                tint = tealAccent,
-              )
-            }
-            IconButton(
+              selected = isBookmarked,
+              tint = tealAccent,
+            )
+            ManoIconButton(
+              icon = Icons.Rounded.Share,
+              contentDescription = "اشتراک‌گذاری مقاله",
               onClick = {
                 val url = ManoDomainLinks.topicUrl(article.slug)
                 val body = "${article.titleFa}\n${article.shortAnswerFa}\n$url"
                 ManoLinkShareHelper.shareTextWithLink(context, article.titleFa, body)
               },
-              modifier = Modifier.minimumInteractiveComponentSize(),
-            ) {
-              Icon(Icons.Rounded.Share, contentDescription = "اشتراک‌گذاری مقاله", tint = tealAccent)
-            }
+              tint = tealAccent,
+            )
           }
         }
       }
@@ -361,12 +359,13 @@ fun TopicDetailScreen(
       }
 
       item {
-        Button(
+        ManoButton(
+          text = article.nextStepCtaLabelFa,
           onClick = { onNextStepCta(article.nextStepRouteKey) },
-          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("topic_detail_next_cta"),
-        ) {
-          Text(article.nextStepCtaLabelFa)
-        }
+          variant = ManoButtonVariant.Primary,
+          fullWidth = true,
+          testTag = "topic_detail_next_cta",
+        )
       }
 
       if (relatedArticles.isNotEmpty()) {

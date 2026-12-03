@@ -49,21 +49,14 @@ import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -609,9 +602,9 @@ fun SupplementsHygieneRecommendedCard(
 
   Surface(
     color = palette.surface,
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, palette.border),
-    shadowElevation = 2.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("supplements_hygiene_recommended_card"),
   ) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -670,33 +663,25 @@ fun SupplementsHygieneRecommendedCard(
             overflow = TextOverflow.Ellipsis,
           )
         }
-        IconButton(
+        ManoIconButton(
+          icon = if (searchExpanded) Icons.Rounded.Close else Icons.Rounded.Search,
+          contentDescription = if (searchExpanded) "بستن جست‌وجو" else "جست‌وجوی مکمل و بهداشت",
           onClick = {
             searchExpanded = !searchExpanded
             if (!searchExpanded) searchQuery = ""
           },
-          modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_card_search_toggle"),
-        ) {
-          Icon(
-            imageVector = if (searchExpanded) Icons.Rounded.Close else Icons.Rounded.Search,
-            contentDescription = if (searchExpanded) "بستن جست‌وجو" else "جست‌وجوی مکمل و بهداشت",
-            tint = palette.forest,
-            modifier = Modifier.size(20.dp),
-          )
-        }
+          selected = searchExpanded,
+          tint = palette.forest,
+          testTag = "recommended_card_search_toggle",
+        )
         if (onOpenAllGuides != null) {
-          TextButton(
+          ManoButton(
+            text = "همه راهنماها",
             onClick = onOpenAllGuides,
-            modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_card_view_all_btn"),
-          ) {
-            Text(
-              text = "همه راهنماها",
-              style = MaterialTheme.typography.labelMedium,
-              fontWeight = FontWeight.Bold,
-              color = palette.forest,
-              maxLines = 1,
-            )
-          }
+            variant = ManoButtonVariant.Outlined,
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+            testTag = "recommended_card_view_all_btn",
+          )
         }
       }
 
@@ -724,7 +709,7 @@ fun SupplementsHygieneRecommendedCard(
               color = if (isSelected) palette.segmentedActiveBg else Color.Transparent,
               shape = RoundedCornerShape(13.dp),
               border = if (isSelected) BorderStroke(1.dp, palette.border) else null,
-              shadowElevation = if (isSelected) 1.dp else 0.dp,
+              shadowElevation = 0.dp,
               modifier =
                 Modifier
                   .weight(1f)
@@ -817,34 +802,24 @@ fun SupplementsHygieneRecommendedCard(
 
       // 2C. Expandable Search Input (collapsed by default to preserve compact Home footprint)
       AnimatedVisibility(visible = searchExpanded) {
-        OutlinedTextField(
+        ManoInput(
           value = searchQuery,
           onValueChange = { searchQuery = it },
-          placeholder = {
-            Text(
-              text = "جست‌وجو: پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین...",
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-            )
-          },
-          leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
+          label = "جست‌وجوی مکمل یا بهداشت",
+          placeholder = "پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین...",
+          leadingIcon = Icons.Rounded.Search,
           trailingIcon = {
             if (searchQuery.isNotEmpty()) {
-              IconButton(
+              ManoIconButton(
+                icon = Icons.Rounded.Close,
+                contentDescription = "پاک کردن جست‌وجو",
                 onClick = { searchQuery = "" },
-                modifier = Modifier.minimumInteractiveComponentSize(),
-              ) {
-                Icon(Icons.Rounded.Close, contentDescription = "پاک کردن جست‌وجو", modifier = Modifier.size(18.dp))
-              }
+                testTag = "recommended_search_clear_btn",
+              )
             }
           },
-          singleLine = true,
-          shape = RoundedCornerShape(14.dp),
-          modifier =
-            Modifier
-              .fillMaxWidth()
-              .padding(horizontal = 13.dp, vertical = 6.dp)
-              .testTag("recommended_search_input"),
+          modifier = Modifier.padding(horizontal = 13.dp, vertical = 6.dp),
+          testTag = "recommended_search_input",
         )
       }
 
@@ -883,15 +858,15 @@ fun SupplementsHygieneRecommendedCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.muted,
               )
-              TextButton(
+              ManoButton(
+                text = "نمایش همه موارد",
                 onClick = {
                   searchQuery = ""
                   selectedAgeFilterId = ChildCareAgeFilter.ALL.id
                 },
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_reset_filters_btn"),
-              ) {
-                Text("نمایش همه موارد", fontWeight = FontWeight.Bold, color = palette.forest)
-              }
+                variant = ManoButtonVariant.Secondary,
+                testTag = "recommended_reset_filters_btn",
+              )
             }
           }
         } else {
@@ -985,27 +960,13 @@ fun SupplementsHygieneRecommendedCard(
                   }
                 }
 
-                FilledTonalButton(
+                ManoButton(
+                  text = "اطلاعات بیشتر",
                   onClick = { selectedProduct = product },
-                  shape = RoundedCornerShape(11.dp),
-                  colors =
-                    ButtonDefaults.filledTonalButtonColors(
-                      containerColor = palette.sageChip,
-                      contentColor = palette.forest,
-                    ),
-                  contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 9.dp, vertical = 5.dp),
-                  modifier =
-                    Modifier
-                      .minimumInteractiveComponentSize()
-                      .testTag("recommended_more_info_btn_${product.id}"),
-                ) {
-                  Text(
-                    text = "اطلاعات بیشتر",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                  )
-                }
+                  variant = ManoButtonVariant.Secondary,
+                  contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                  testTag = "recommended_more_info_btn_${product.id}",
+                )
               }
 
               if (index < products.lastIndex) {
@@ -1077,26 +1038,26 @@ fun SupplementsHygieneRecommendedCard(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           if (onNavigateSkinCare != null) {
-            OutlinedButton(
+            ManoButton(
+              text = "پوست و پوشک",
               onClick = onNavigateSkinCare,
-              shape = RoundedCornerShape(13.dp),
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("recommended_open_skin_btn"),
-            ) {
-              Icon(Icons.Rounded.Spa, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(5.dp))
-              Text("پوست و پوشک", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = Icons.Rounded.Spa,
+              contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "recommended_open_skin_btn",
+            )
           }
           if (onNavigateNutrition != null) {
-            OutlinedButton(
+            ManoButton(
+              text = "تغذیه کودک",
               onClick = onNavigateNutrition,
-              shape = RoundedCornerShape(13.dp),
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("recommended_open_nutrition_btn"),
-            ) {
-              Icon(Icons.Rounded.Restaurant, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(5.dp))
-              Text("تغذیه کودک", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = Icons.Rounded.Restaurant,
+              contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "recommended_open_nutrition_btn",
+            )
           }
         }
       }
@@ -1108,33 +1069,14 @@ fun SupplementsHygieneRecommendedCard(
             .fillMaxWidth()
             .padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 14.dp),
       ) {
-        Button(
+        ManoButton(
+          text = "پرسش از داروساز",
           onClick = { onAskPharmacist(activeGroup.defaultPharmacistCategory) },
-          shape = RoundedCornerShape(15.dp),
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = palette.forest,
-              contentColor = palette.onForest,
-            ),
-          modifier =
-            Modifier
-              .fillMaxWidth()
-              .heightIn(min = 50.dp)
-              .minimumInteractiveComponentSize()
-              .testTag("recommended_card_ask_pharmacist_btn"),
-        ) {
-          Icon(
-            imageVector = Icons.Rounded.LocalPharmacy,
-            contentDescription = null,
-            modifier = Modifier.size(19.dp),
-          )
-          Spacer(Modifier.width(8.dp))
-          Text(
-            text = "پرسش از داروساز",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.ExtraBold,
-          )
-        }
+          variant = ManoButtonVariant.Primary,
+          fullWidth = true,
+          leadingIcon = Icons.Rounded.LocalPharmacy,
+          testTag = "recommended_card_ask_pharmacist_btn",
+        )
       }
     }
   }
@@ -1199,12 +1141,13 @@ fun SupplementsHygieneRecommendedCard(
               }
             }
           }
-          IconButton(
+          ManoIconButton(
+            icon = Icons.Rounded.Close,
+            contentDescription = "بستن",
             onClick = { selectedProduct = null },
-            modifier = Modifier.minimumInteractiveComponentSize().testTag("recommended_sheet_close_btn"),
-          ) {
-            Icon(Icons.Rounded.Close, contentDescription = "بستن", tint = palette.muted)
-          }
+            tint = palette.muted,
+            testTag = "recommended_sheet_close_btn",
+          )
         }
 
         Column(
@@ -1476,33 +1419,18 @@ fun SupplementsHygieneRecommendedCard(
           }
         }
 
-        Button(
+        ManoButton(
+          text = "پرسش از داروساز درباره این محصول",
           onClick = {
             val category = product.pharmacistCategoryId
             selectedProduct = null
             onAskPharmacist(category)
           },
-          shape = RoundedCornerShape(15.dp),
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = palette.forest,
-              contentColor = palette.onForest,
-            ),
-          modifier =
-            Modifier
-              .fillMaxWidth()
-              .heightIn(min = 50.dp)
-              .minimumInteractiveComponentSize()
-              .testTag("recommended_sheet_ask_pharmacist_btn"),
-        ) {
-          Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(19.dp))
-          Spacer(Modifier.width(8.dp))
-          Text(
-            text = "پرسش از داروساز درباره این محصول",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.ExtraBold,
-          )
-        }
+          variant = ManoButtonVariant.Primary,
+          fullWidth = true,
+          leadingIcon = Icons.Rounded.LocalPharmacy,
+          testTag = "recommended_sheet_ask_pharmacist_btn",
+        )
 
         Spacer(Modifier.height(14.dp))
       }
@@ -1542,15 +1470,16 @@ fun SupplementsHygieneRecommendedCard(
           )
         }
       }
-      OutlinedButton(
+      ManoButton(
+        text = "پرسش از داروساز درباره برنامه روزانه مکمل",
         onClick = {
           showChecklistSheet = false
           onAskPharmacist("supplement")
         },
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-      ) {
-        Text("پرسش از داروساز درباره برنامه روزانه مکمل")
-      }
+        variant = ManoButtonVariant.Outlined,
+        fullWidth = true,
+        testTag = "recommended_checklist_ask_pharmacist_btn",
+      )
     }
   }
 }

@@ -55,7 +55,7 @@ fun ManoCarePageIntro(
     color = colors.card,
     shape = cardShape,
     border = BorderStroke(1.dp, borderColor),
-    shadowElevation = 2.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth(),
   ) {
     Box(

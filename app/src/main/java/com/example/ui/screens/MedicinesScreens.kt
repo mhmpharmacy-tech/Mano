@@ -45,18 +45,18 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCircularProgressSize
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Surface
@@ -95,7 +95,9 @@ import com.example.domain.util.parseActualDoseTimeMs
 import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.ManoDomainLinks
+import com.example.domain.util.DosageFormFilter
 import com.example.domain.util.MedicationOverlapEngine
+import com.example.domain.util.ProductDisambiguation
 import com.example.ui.auth.CloudSyncAuthCard
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.components.AlertSeverity
@@ -187,6 +189,20 @@ fun MedicinesScreen(
 ) {
   val checklistProgress = remember(checkedMedSafetyIds) { MedicationSafetyChecklistCatalog.evaluateProgress(checkedMedSafetyIds) }
   var focusTemperatureEntry by rememberSaveable { mutableStateOf(openTemperatureEntry) }
+  var selectedDosageFormId by rememberSaveable { mutableStateOf(DosageFormFilter.ALL.id) }
+  val selectedDosageForm = remember(selectedDosageFormId) {
+    DosageFormFilter.entries.firstOrNull { it.id == selectedDosageFormId } ?: DosageFormFilter.ALL
+  }
+  val formFilteredMedications = remember(medications, selectedDosageForm) {
+    if (selectedDosageForm == DosageFormFilter.ALL) {
+      medications
+    } else {
+      medications.filter { med ->
+        val haystack = "${med.nameFa} ${med.genericNameEn} ${med.dosageFormAlertFa} ${med.treatsFa} ${med.aliasesSearchTermsFa.joinToString(" ")}"
+        ProductDisambiguation.matchesDosageFormFilter(haystack, selectedDosageForm)
+      }
+    }
+  }
   var activeSubTab by rememberSaveable {
     mutableStateOf(
       when {
@@ -293,42 +309,24 @@ fun MedicinesScreen(
               }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-              OutlinedButton(
+              ManoButton(
+                text = "چک‌لیست ایمنی (${checklistProgress.checkedCount}/${checklistProgress.totalCount})",
                 onClick = { activeSubTab = MedicinesSubTab.SAFETY_CHECKLIST },
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("medicines_open_checklist_btn"),
-              ) {
-                Icon(
-                  imageVector = if (checklistProgress.isAllCriticalReady) Icons.Rounded.CheckCircle else Icons.Rounded.Checklist,
-                  contentDescription = null,
-                  tint = if (checklistProgress.isAllCriticalReady) successAccent else MaterialTheme.colorScheme.primary,
-                  modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                  text = "چک‌لیست ایمنی (${checklistProgress.checkedCount}/${checklistProgress.totalCount})",
-                  fontWeight = FontWeight.SemiBold,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
-              OutlinedButton(
+                variant = ManoButtonVariant.Secondary,
+                leadingIcon = if (checklistProgress.isAllCriticalReady) Icons.Rounded.CheckCircle else Icons.Rounded.Checklist,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                modifier = Modifier.weight(1f),
+                testTag = "medicines_open_checklist_btn",
+              )
+              ManoButton(
+                text = "مقایسه علمی محصولات",
                 onClick = { activeSubTab = MedicinesSubTab.PRODUCT_COMPARISON },
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("medicines_open_comparison_btn"),
-              ) {
-                Icon(
-                  imageVector = Icons.AutoMirrored.Rounded.CompareArrows,
-                  contentDescription = null,
-                  tint = MaterialTheme.colorScheme.primary,
-                  modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                  text = "مقایسه علمی محصولات",
-                  fontWeight = FontWeight.SemiBold,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
+                variant = ManoButtonVariant.Secondary,
+                leadingIcon = Icons.AutoMirrored.Rounded.CompareArrows,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                modifier = Modifier.weight(1f),
+                testTag = "medicines_open_comparison_btn",
+              )
             }
           }
 
@@ -381,24 +379,23 @@ fun MedicinesScreen(
 
           item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-              OutlinedTextField(
+              ManoInput(
                 value = query,
                 onValueChange = onQueryChange,
-                label = { Text("جست‌وجوی نام دارو (مثلاً استامینوفن، آموکسی‌سیلین، آهن)") },
-                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                label = "جست‌وجوی نام دارو (مثلاً استامینوفن، آموکسی‌سیلین، آهن)",
+                leadingIcon = Icons.Rounded.Search,
                 trailingIcon = {
                   if (query.isNotEmpty()) {
-                    IconButton(
+                    ManoIconButton(
+                      icon = Icons.Rounded.Close,
+                      contentDescription = "پاک کردن جست‌وجو",
                       onClick = { onQueryChange("") },
-                      modifier = Modifier.minimumInteractiveComponentSize().testTag("medicines_search_clear"),
-                    ) {
-                      Icon(Icons.Rounded.Close, contentDescription = "پاک کردن جست‌وجو")
-                    }
+                      testTag = "medicines_search_clear",
+                    )
                   }
                 },
                 singleLine = true,
-                shape = RoundedCornerShape(18.dp),
-                modifier = Modifier.fillMaxWidth().testTag("medicines_search_input"),
+                testTag = "medicines_search_input",
               )
 
               LazyRow(
@@ -440,12 +437,27 @@ fun MedicinesScreen(
                 }
               }
 
+              LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().testTag("medicines_dosage_form_chips"),
+              ) {
+                items(DosageFormFilter.entries) { form ->
+                  FilterChip(
+                    selected = selectedDosageForm == form,
+                    onClick = { selectedDosageFormId = form.id },
+                    label = { Text(form.labelFa, style = MaterialTheme.typography.labelMedium) },
+                    colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
+                    modifier = Modifier.testTag("med_form_${form.id}"),
+                  )
+                }
+              }
+
               Text(
                 text =
-                  if (query.isBlank() && selectedCategory == null) {
-                    "${medications.size} راهنمای ایمنی دارو در پایگاه دانش"
+                  if (query.isBlank() && selectedCategory == null && selectedDosageForm == DosageFormFilter.ALL) {
+                    "${formFilteredMedications.size} راهنمای ایمنی دارو در پایگاه دانش"
                   } else {
-                    "${medications.size} نتیجه یافت شد"
+                    "${formFilteredMedications.size} نتیجه یافت شد"
                   },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -453,27 +465,28 @@ fun MedicinesScreen(
             }
           }
 
-          if (medications.isEmpty()) {
+          if (formFilteredMedications.isEmpty()) {
             item {
               com.example.ui.components.ManoSectionEmptyStateCard(
                 domain = com.example.ui.components.ManoEmptyStateDomain.MEDICINES,
                 titleFa = "دارویی با این عبارت پیدا نشد",
-                subtitleFa = "عبارت جست‌وجو یا فیلتر دسته‌بندی را پاک کنید یا سوال دارویی خود را برای داروساز بفرستید.",
+                subtitleFa = "عبارت جست‌وجو یا فیلتر دسته‌بندی و شکل دارویی را پاک کنید یا سوال دارویی خود را برای داروساز بفرستید.",
                 nextStepsFa = listOf(
-                  "فیلتر جست‌وجو را پاک کنید تا همه راهنماهای دارویی نمایش داده شوند.",
+                  "فیلتر جست‌وجو و شکل دارویی را پاک کنید تا همه راهنماهای دارویی نمایش داده شوند.",
                   "نام ماده مؤثر (مثل استامینوفن یا ایبوپروفن) را امتحان کنید یا از داروساز بپرسید.",
                 ),
                 primaryActionLabelFa = "نمایش همه داروها",
                 onPrimaryAction = {
                   onQueryChange("")
                   onCategorySelect(null)
+                  selectedDosageFormId = DosageFormFilter.ALL.id
                 },
                 secondaryActionLabelFa = "پرسش از داروساز",
                 onSecondaryAction = onNavigateAskPharmacist,
               )
             }
           } else {
-            items(medications, key = { it.slug }) { med ->
+            items(formFilteredMedications, key = { it.slug }) { med ->
               MedicineCard(medication = med, onOpen = { onOpenMedication(med.slug) })
             }
           }
@@ -515,12 +528,13 @@ fun MedicinesScreen(
                       color = cautionAccent,
                     )
                   }
-                  OutlinedButton(
+                  ManoButton(
+                    text = "بررسی چک‌لیست",
                     onClick = { activeSubTab = MedicinesSubTab.SAFETY_CHECKLIST },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("syringe_open_checklist_btn"),
-                  ) {
-                    Text("بررسی چک‌لیست", maxLines = 2)
-                  }
+                    variant = ManoButtonVariant.Secondary,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    testTag = "syringe_open_checklist_btn",
+                  )
                 }
               }
             }
@@ -670,33 +684,37 @@ fun MedicinesScreen(
                 }
               }
 
-              OutlinedTextField(
+              ManoInput(
                 value = volumeMlInput,
                 onValueChange = {
                   volumeMlInput = it
                   labelConfirmed = false
                   logFormError = null
                 },
-                label = { Text("مقدار داده‌شده توسط والد (مثلاً 2.5 mL یا ۱۰ قطره)") },
+                label = "مقدار داده‌شده توسط والد (مثلاً 2.5 mL یا ۱۰ قطره)",
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("dose_log_volume_input"),
+                forceLtrValue = true,
+                testTag = "dose_log_volume_input",
               )
 
               Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
+                ManoInput(
                   value = dosageFormInput,
                   onValueChange = { dosageFormInput = it; labelConfirmed = false },
-                  label = { Text("شکل دارو") },
+                  label = "شکل دارو",
                   singleLine = true,
-                  modifier = Modifier.weight(1f).testTag("dose_log_form_input"),
+                  modifier = Modifier.weight(1f),
+                  testTag = "dose_log_form_input",
                 )
-                OutlinedTextField(
+                ManoInput(
                   value = timeLabelInput,
                   onValueChange = { timeLabelInput = it; weightAtDose = "" },
-                  label = { Text("تاریخ و ساعت واقعی") },
-                  placeholder = { Text("2026-12-02 08:30") },
+                  label = "تاریخ و ساعت واقعی",
+                  placeholder = "2026-12-02 08:30",
                   singleLine = true,
-                  modifier = Modifier.weight(1f).testTag("dose_log_time_input"),
+                  forceLtrValue = true,
+                  modifier = Modifier.weight(1f),
+                  testTag = "dose_log_time_input",
                 )
               }
 
@@ -704,13 +722,34 @@ fun MedicinesScreen(
               if (ingredient.isNotEmpty()) {
                 Text("غلظت روی برچسب همین فرآورده (اختیاری)", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Text("اگر نامطمئن هستید خالی بگذارید؛ مقدار میلی‌گرم نامعلوم می‌ماند. شکل را دقیقاً قطره، شربت یا سوسپانسیون وارد کنید.", style = MaterialTheme.typography.bodySmall)
-                OutlinedTextField(value = reportedMg, onValueChange = { reportedMg = it; labelConfirmed = false }, label = { Text("مقدار ماده مؤثره (mg)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("native_label_mg"))
-                OutlinedTextField(value = reportedMl, onValueChange = { reportedMl = it; labelConfirmed = false }, label = { Text("حجم متناظر (mL)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("native_label_ml"))
+                ManoInput(
+                  value = reportedMg,
+                  onValueChange = { reportedMg = it; labelConfirmed = false },
+                  label = "مقدار ماده مؤثره (mg)",
+                  singleLine = true,
+                  forceLtrValue = true,
+                  testTag = "native_label_mg",
+                )
+                ManoInput(
+                  value = reportedMl,
+                  onValueChange = { reportedMl = it; labelConfirmed = false },
+                  label = "حجم متناظر (mL)",
+                  singleLine = true,
+                  forceLtrValue = true,
+                  testTag = "native_label_ml",
+                )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                   Checkbox(checked = labelConfirmed, onCheckedChange = { labelConfirmed = it }, modifier = Modifier.testTag("native_label_confirm"))
                   Text("برچسب را خوانده‌ام؛ فقط ماده مؤثره انتخاب‌شده را دارد. این تأیید خانواده است، نه تأیید داروساز.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                 }
-                OutlinedTextField(value = weightAtDose, onValueChange = { weightAtDose = it }, label = { Text("وزن اندازه‌گیری‌شده همین نوبت (kg، اختیاری)") }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("native_weight_at_dose"))
+                ManoInput(
+                  value = weightAtDose,
+                  onValueChange = { weightAtDose = it },
+                  label = "وزن اندازه‌گیری‌شده همین نوبت (kg، اختیاری)",
+                  singleLine = true,
+                  forceLtrValue = true,
+                  testTag = "native_weight_at_dose",
+                )
                 Text("وزن فعلی پرونده جایگزین وزن زمان مصرف نمی‌شود. محدوده محاسباتی: ۳ تا ۴۰ کیلوگرم؛ وزن خارج از محدوده برای محاسبه وزنی استفاده نمی‌شود.", style = MaterialTheme.typography.bodySmall)
                 if (labelConfirmed && parseReportedLiquidLabel(ingredient, reportedMg, reportedMl, true).provenance != "caregiver-reported") Text("غلظت ناقص یا نامعتبر؛ مقدار نامعلوم است.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
               }
@@ -728,12 +767,12 @@ fun MedicinesScreen(
                 }
               }
 
-              OutlinedTextField(
+              ManoInput(
                 value = logNoteInput,
                 onValueChange = { logNoteInput = it },
-                label = { Text("توضیح کوتاه (مثلاً پس از غذا با سرنگ مدرج)") },
+                label = "توضیح کوتاه (مثلاً پس از غذا با سرنگ مدرج)",
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("dose_log_note_input"),
+                testTag = "dose_log_note_input",
               )
 
               val formCooldownWarning =
@@ -798,16 +837,18 @@ fun MedicinesScreen(
                       color = if (checklistProgress.isAllCriticalReady) successAccent else cautionAccent,
                     )
                   }
-                  OutlinedButton(
+                  ManoButton(
+                    text = if (checklistProgress.isAllCriticalReady) "مرور" else "بررسی چک‌لیست",
                     onClick = { activeSubTab = MedicinesSubTab.SAFETY_CHECKLIST },
-                    modifier = Modifier.minimumInteractiveComponentSize().testTag("dose_log_open_checklist_btn"),
-                  ) {
-                    Text(if (checklistProgress.isAllCriticalReady) "مرور" else "بررسی چک‌لیست", maxLines = 2)
-                  }
+                    variant = ManoButtonVariant.Secondary,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                    testTag = "dose_log_open_checklist_btn",
+                  )
                 }
               }
 
-              Button(
+              ManoButton(
+                text = if (currentUser != null) "ثبت نوبت و همگام‌سازی ابری" else "ثبت نوبت در خط زمانی نشست",
                 onClick = {
                   val vol = volumeMlInput.trim()
                   if (selectedMed == null || dosageFormInput.isBlank() || !isRecordedDoseAmountValid(vol)) {
@@ -831,12 +872,10 @@ fun MedicinesScreen(
                     }
                   }
                 },
-                modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("dose_log_save_btn"),
-              ) {
-                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(if (currentUser != null) "ثبت نوبت و همگام‌سازی ابری" else "ثبت نوبت در خط زمانی نشست")
-              }
+                fullWidth = true,
+                leadingIcon = Icons.Rounded.Add,
+                testTag = "dose_log_save_btn",
+              )
             }
           }
 
@@ -894,12 +933,12 @@ fun MedicinesScreen(
                         Text(log.noteFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                       }
                     }
-                    IconButton(
+                    ManoIconButton(
+                      icon = Icons.Rounded.DeleteOutline,
+                      contentDescription = "حذف رکورد مصرف",
                       onClick = { onDeleteDoseLog(log.id, log.isSyncedCloud) },
-                      modifier = Modifier.minimumInteractiveComponentSize(),
-                    ) {
-                      Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف رکورد مصرف", tint = MaterialTheme.colorScheme.error)
-                    }
+                      tint = MaterialTheme.colorScheme.error,
+                    )
                   }
                 }
               }
@@ -1002,11 +1041,13 @@ fun MedicineDetailScreen(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          OutlinedButton(onClick = onBack, modifier = Modifier.minimumInteractiveComponentSize()) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("بازگشت")
-          }
+          ManoButton(
+            text = "بازگشت",
+            onClick = onBack,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.AutoMirrored.Rounded.ArrowBack,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+          )
           Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(
               color = MaterialTheme.colorScheme.primaryContainer,
@@ -1020,7 +1061,9 @@ fun MedicineDetailScreen(
               )
             }
             SourceBadge(reviewStatus = medication.review.status)
-            IconButton(
+            ManoIconButton(
+              icon = Icons.Rounded.Share,
+              contentDescription = "اشتراک‌گذاری لینک دارو",
               onClick = {
                 val shareBody = ManoDomainLinks.buildMedicineShareText(medication)
                 ManoLinkShareHelper.shareTextWithLink(context, medication.nameFa, shareBody)
@@ -1029,14 +1072,8 @@ fun MedicineDetailScreen(
                     onShowFeedback("لینک کارت دارو در حافظه کپی شد.")
                   }
               },
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("medicine_share_button"),
-            ) {
-              Icon(
-                imageVector = Icons.Rounded.Share,
-                contentDescription = "اشتراک‌گذاری لینک دارو",
-                tint = MaterialTheme.colorScheme.primary,
-              )
-            }
+              testTag = "medicine_share_button",
+            )
           }
         }
       }

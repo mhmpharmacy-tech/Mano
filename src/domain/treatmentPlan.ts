@@ -45,6 +45,7 @@ export interface PediatricTreatmentPlan {
   medications: TreatmentMedicationItem[];
   /** Old bundled examples are retained for inspection, never as active instructions. */
   legacyUnreviewedMedications?: TreatmentMedicationItem[];
+  clinicalReviewSignatureSha256?: string | null;
 }
 
 export function defaultPediatricTreatmentMedications(): TreatmentMedicationItem[] {

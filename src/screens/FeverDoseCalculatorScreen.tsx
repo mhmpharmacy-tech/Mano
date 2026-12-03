@@ -111,8 +111,8 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       />
 
       {/* Step 1: Select Formulation */}
-      <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-        <h2 className="font-display-fa text-sm font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+      <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
+        <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -130,12 +130,12 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
                 }}
                 className={`rounded-2xl border p-3.5 text-right transition-colors ${
                   active
-                    ? 'border-[#0F5C58] bg-[#E1F3F0] dark:border-[#66DFD1] dark:bg-[#192F34]'
-                    : 'border-[#E5E0D5] bg-[#FBF9F4]/60 hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#192F34]'
+                    ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-bg)]/60 hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                 }`}
               >
-                <div className="text-sm font-bold text-[#122B2A] dark:text-[#F6F4EE]">{item.shortLabelFa}</div>
-                <div className="mt-1 text-xs font-semibold text-[#0F5C58] dark:text-[#66DFD1]">
+                <div className="text-sm font-bold text-[var(--mano-ink)]">{item.shortLabelFa}</div>
+                <div className="mt-1 text-xs font-semibold text-[var(--mano-primary)]">
                   {item.concentrationLabelFa}
                 </div>
               </button>
@@ -151,10 +151,10 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
         </SeverityAlert>
       ) : null}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+        <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
           <div className="flex items-center justify-between">
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">۲. سن دقیق کودک (به ماه)</h2>
-            <span data-testid="dose-age-display" className="tabular-nums text-sm font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۲. سن دقیق کودک (به ماه)</h2>
+            <span data-testid="dose-age-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
               {formatAgeFa(ageMonths)}
             </span>
           </div>
@@ -167,7 +167,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (ageMonths !== null) updateAge(String(Math.max(0, ageMonths - 1)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -182,7 +182,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               aria-describedby="dose-age-help"
               placeholder="سن به ماه"
               onChange={(e) => updateAge(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-center tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
+              className="min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-center tabular-nums"
             />
             <button
               type="button"
@@ -192,21 +192,21 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (ageMonths !== null) updateAge(String(Math.min(144, ageMonths + 1)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
-          <p id="dose-age-help" className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p id="dose-age-help" className="text-xs text-[var(--mano-muted)]">
             {profileAge.status === 'known' ? 'سن از پرونده کودک خوانده می‌شود؛ برای تغییر سن، ابتدا پرونده را اصلاح کنید.' : 'سن واقعی کودک را از ۰ تا ۱۴۴ ماه وارد کنید. تا ثبت سن، محاسبه دوز قفل است.'}
           </p>
           {profileAge.status === 'known' ? <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] text-xs font-bold underline">اصلاح سن در پرونده کودک</button> : null}
         </div>
 
-        <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+        <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
           <div className="flex items-center justify-between">
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">۳. وزن واقعی کودک (کیلوگرم)</h2>
-            <span data-testid="dose-weight-display" className="tabular-nums text-sm font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۳. وزن واقعی کودک (کیلوگرم)</h2>
+            <span data-testid="dose-weight-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
               {formatKg(weightKg)}
             </span>
           </div>
@@ -219,7 +219,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (weightKg !== null) updateWeight(String(Math.max(3.0, Math.round((weightKg - 0.5) * 10) / 10)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -233,7 +233,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               aria-describedby="dose-weight-help"
               placeholder="وزن به کیلوگرم"
               onChange={(e) => updateWeight(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-center tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
+              className="min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-center tabular-nums"
             />
             <button
               type="button"
@@ -243,12 +243,12 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (weightKg !== null) updateWeight(String(Math.min(40.0, Math.round((weightKg + 0.5) * 10) / 10)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#264148] dark:bg-[#192F34]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="h-4 w-4" />
             </button>
           </div>
-          <p id="dose-weight-help" className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p id="dose-weight-help" className="text-xs text-[var(--mano-muted)]">
             وزن اندازه‌گیری‌شده از ۳ تا ۴۰ کیلوگرم را وارد کنید. در صورت نبود ترازو، وزن را حدس نزنید و به داروخانه یا مرکز بهداشت مراجعه کنید.
           </p>
         </div>
@@ -263,8 +263,8 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
           testId="dose-blocked-alert"
         />
       ) : (
-        <section className="rounded-[20px] border border-[#EAD19E] bg-[#FBF1DC] p-5 dark:border-[#5C4624] dark:bg-[#332714]">
-          <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-[#74450A] dark:text-[#F8E3B8]">
+        <section className="rounded-[20px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-5">
+          <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-[var(--mano-gold-ink)]">
             <input
               type="checkbox"
               data-testid="dose-label-confirm-checkbox"
@@ -273,7 +273,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
                 setLabelConfirmed(e.target.checked);
                 setAdministeredConfirmed(false);
               }}
-              className="mt-1 h-5 w-5 shrink-0 accent-[#0F5C58]"
+              className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
             />
             <span>
               برچسب روی بطری دارو را خوانده‌ام و مطمئن هستم دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
@@ -292,21 +292,21 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       {canRevealDose ? (
         <section
           data-testid="dose-calculated-result"
-          className="rounded-[20px] border border-[#C4E0C7] bg-[#E7F3E8] p-5 space-y-4 dark:border-[#2B5C41] dark:bg-[#173224]"
+          className="rounded-[20px] border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-5 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#266B45] dark:text-[#7ED4A3]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
                 <ShieldCheck className="h-4 w-4" />
                 <span>{result.alertTitleFa}</span>
               </div>
-              <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-ink)]">
                 {toPersianDigits(result.recommendedMl.toFixed(1))} mL{' '}
-                <span className="text-sm font-semibold text-[#476260] dark:text-[#A4BEB9]">
+                <span className="text-sm font-semibold text-[var(--mano-muted)]">
                   (معادل {toPersianDigits(Math.round(result.recommendedMg))} میلی‌گرم)
                 </span>
               </div>
-              <div className="mt-1 text-xs text-[#1D5436] dark:text-[#E7F3E8]">
+              <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
                 بازه مجاز بر پایه وزن: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
                 {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
               </div>
@@ -318,7 +318,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
                 data-testid="dose-save-timeline-btn"
                 disabled={!administeredConfirmed}
                 onClick={handleSaveToTimeline}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] disabled:opacity-40 dark:bg-[#66DFD1] dark:text-[#0B1618]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-40"
               >
                 <Save className="h-4 w-4" />
                 <span>ثبت این نوبت در خط زمانی ۲۴س</span>
@@ -326,7 +326,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               <button
                 type="button"
                 onClick={handleCopyCaregiverShare}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#0F5C58] px-4 text-xs font-bold text-[#0F5C58] dark:border-[#66DFD1] dark:text-[#66DFD1]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-primary)]"
               >
                 <ClipboardCopy className="h-4 w-4" />
                 <span>کپی برای مراقب / همسر</span>
@@ -335,11 +335,11 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
           </div>
 
           <label className="flex items-start gap-2 text-xs font-bold leading-6">
-            <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[#0F5C58]" />
+            <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
             <span>این مقدار همین اکنون به کودک داده شده است؛ فقط مصرف انجام‌شده در خط زمانی ثبت شود.</span>
           </label>
 
-          <p className="text-xs leading-5 text-[#1D5436] dark:text-[#E7F3E8]">
+          <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
             <CheckSquare className="ml-1 inline h-3.5 w-3.5" />
             {result.alertBodyFa}
           </p>

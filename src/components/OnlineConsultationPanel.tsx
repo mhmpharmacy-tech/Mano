@@ -8,8 +8,8 @@ import { buildOnlineTriageInput, ONLINE_FLOWS, OnlineIntakeError, onlineRedFlags
 import { ONLINE_CONSENT_VERSION, requestConsentedTriage, submitConsentedCase, type IssuedTriage, type ParentCase, type PharmacyOption } from '../online/contracts.ts';
 import { parseAcceptingPharmacies, parseParentCases } from '../online/responses.ts';
 
-const inputClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 py-2 text-sm dark:border-[#264148] dark:bg-[#192F34]';
-const buttonClass = 'min-h-[44px] rounded-xl border border-[#E5E0D5] px-3 py-2 text-sm font-bold disabled:opacity-50 dark:border-[#264148]';
+const inputClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 py-2 text-sm';
+const buttonClass = 'min-h-[44px] rounded-xl border border-[var(--mano-border)] px-3 py-2 text-sm font-bold disabled:opacity-50';
 const CATEGORY_LABELS = { SYMPTOMS: 'علائم', OTC: 'داروی بدون نسخه', SKIN: 'پوست', SCALP_HAIR: 'پوست سر و مو', SUPPLEMENT: 'مکمل' };
 const CASE_STATUS_LABELS = { PENDING: 'در انتظار دریافت', RECEIVED: 'دریافت‌شده', REVIEWED: 'بررسی‌شده توسط داروساز' };
 
@@ -67,15 +67,15 @@ const ConsultationForm: React.FC = () => {
         {selectedFlow?.asksTemperature && <label className="block text-xs font-bold">دمای اندازه‌گیری‌شده، درجهٔ سانتی‌گراد<input className={inputClass} value={draft.temperature} inputMode="decimal" required maxLength={12} disabled={busy} onChange={e => change({ temperature: e.target.value })} /></label>}
         {selectedFlow?.asksDuration && <label className="block text-xs font-bold">مدت واقعی علائم، ساعت کامل<input className={inputClass} value={draft.duration} inputMode="numeric" required maxLength={8} disabled={busy} onChange={e => change({ duration: e.target.value })} /></label>}
       </div>
-      {selectedFlow && <fieldset className="space-y-2 rounded-2xl border border-[#F2C9BE] p-3 dark:border-[#6B3934]">
+      {selectedFlow && <fieldset className="space-y-2 rounded-2xl border border-[var(--mano-danger-border)] p-3">
         <legend className="px-1 text-sm font-bold">نشانه‌های هشدار را مرور کنید</legend>
         {onlineRedFlags(draft.flowId).map(flag => <label key={flag.id} className="flex min-h-[44px] items-start gap-2 text-xs leading-6"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={draft.selectedFlags.includes(flag.id)} disabled={busy} onChange={e => change({ selectedFlags: e.target.checked ? [...draft.selectedFlags, flag.id] : draft.selectedFlags.filter(id => id !== flag.id), flagsReviewed: false })} /><span>{flag.labelFa}</span></label>)}
-        <label className="flex min-h-[44px] items-start gap-2 border-t border-[#F2C9BE] pt-2 text-xs leading-6 dark:border-[#6B3934]"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={draft.flagsReviewed} required disabled={busy} onChange={e => change({ flagsReviewed: e.target.checked })} />فهرست را مرور کرده‌ام و نشانه‌های مشاهده‌شده را مشخص کرده‌ام. این فهرست جایگزین معاینه نیست.</label>
+        <label className="flex min-h-[44px] items-start gap-2 border-t border-[var(--mano-danger-border)] pt-2 text-xs leading-6"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={draft.flagsReviewed} required disabled={busy} onChange={e => change({ flagsReviewed: e.target.checked })} />فهرست را مرور کرده‌ام و نشانه‌های مشاهده‌شده را مشخص کرده‌ام. این فهرست جایگزین معاینه نیست.</label>
       </fieldset>}
       <label className="block text-xs font-bold">شرح پرسش، ۸ تا ۶۰۰ نویسه<textarea className={`${inputClass} min-h-28`} value={draft.question} required minLength={8} maxLength={600} disabled={busy} onChange={e => change({ question: e.target.value })} placeholder="فقط اطلاعات لازم؛ نام، کد ملی، نشانی یا تصویر کودک را وارد نکنید." /></label>
       <label className="flex min-h-[44px] items-start gap-2 text-xs leading-6"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" checked={consent} required disabled={busy} onChange={e => { setConsent(e.target.checked); if (!e.target.checked) setIssued(null); }} /><span>رضایت می‌دهم سن/ردهٔ سنی، دما و مدت واردشده، نشانه‌ها و متن همین پرسش با شناسهٔ حساب، ابتدا برای بررسی مقدماتی به سرور و سپس با اقدام جداگانهٔ من به داروخانهٔ انتخاب‌شده ارسال شود. سیاست رضایت: {ONLINE_CONSENT_VERSION}. داده‌های محلی دیگری ضمیمه نمی‌شوند.</span></label>
-      <button type="submit" className={`${buttonClass} bg-[#0F5C58] text-white dark:bg-[#66DFD1] dark:text-[#0B1618]`} disabled={busy || !consent || !pharmacy || !category}>{busy ? 'در حال بررسی…' : 'ارسال همین اطلاعات برای بررسی مقدماتی'}</button>
-      {issued && <div role={issued.decision.outcome === 'NONURGENT' ? 'status' : 'alert'} className="space-y-2 rounded-2xl border border-[#F2C9BE] p-3 text-xs leading-6 dark:border-[#6B3934]">
+      <button type="submit" className={`${buttonClass} bg-[var(--mano-primary)] text-[var(--mano-on-primary)]`} disabled={busy || !consent || !pharmacy || !category}>{busy ? 'در حال بررسی…' : 'ارسال همین اطلاعات برای بررسی مقدماتی'}</button>
+      {issued && <div role={issued.decision.outcome === 'NONURGENT' ? 'status' : 'alert'} className="space-y-2 rounded-2xl border border-[var(--mano-danger-border)] p-3 text-xs leading-6">
         <p className="font-bold">{issued.decision.titleFa}</p><p>{issued.decision.summaryFa}</p>
         {issued.decision.emergencyActionsFa.map((action, index) => <p key={index}>{action}</p>)}
         {issued.decision.outcome !== 'NONURGENT' && <a href="tel:115" className="inline-flex min-h-[44px] items-center font-bold underline">تماس با اورژانس ۱۱۵ در وضعیت فوری</a>}
@@ -87,9 +87,9 @@ const ConsultationForm: React.FC = () => {
         })}>ارسال نهایی پرسش به داروخانهٔ انتخاب‌شده</button>}
       </div>}
     </form>
-    {error && <p role="alert" className="text-xs leading-6 text-[#B84231] dark:text-[#F49586]">{error}</p>}
+    {error && <p role="alert" className="text-xs leading-6 text-[var(--mano-danger)]">{error}</p>}
     {notice && <p role="status" className="text-xs leading-6">{notice}</p>}
-    {cases.length > 0 && <div className="space-y-3"><h3 className="text-sm font-bold">سوابق آنلاین همین حساب</h3>{cases.map(item => <article key={`${item.pharmacyId}-${item.caseId}`} className="space-y-2 rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]"><p>{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>{item.parentResponse ? <p className="whitespace-pre-wrap break-words">پاسخ داروساز: {item.parentResponse.replyTextFa}</p> : <p>هنوز پاسخی برای مراقب منتشر نشده است.</p>}</article>)}</div>}
+    {cases.length > 0 && <div className="space-y-3"><h3 className="text-sm font-bold">سوابق آنلاین همین حساب</h3>{cases.map(item => <article key={`${item.pharmacyId}-${item.caseId}`} className="space-y-2 rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6"><p>{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>{item.parentResponse ? <p className="whitespace-pre-wrap break-words">پاسخ داروساز: {item.parentResponse.replyTextFa}</p> : <p>هنوز پاسخی برای مراقب منتشر نشده است.</p>}</article>)}</div>}
   </div>;
 };
 
@@ -140,7 +140,7 @@ const PharmacistDesk: React.FC = () => {
       if (isCurrent()) { setCases(rows); setSelected(''); setReply(''); setNote(''); setAttested(false); if (rows.length === 0) setNotice('در فهرست فعلی پرسشی وجود ندارد.'); }
     })}>دریافت درخواست‌های داروخانهٔ من</button>
     <ClinicalRuleReviewDesk />
-    <div className="space-y-3">{cases.map(item => <article key={staffCaseDraftKey(item)} className="space-y-3 rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
+    <div className="space-y-3">{cases.map(item => <article key={staffCaseDraftKey(item)} className="space-y-3 rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
       <p className="font-bold">{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>
       {item.status === 'PENDING' && <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => updateCase(item, false))}>ثبت دریافت این پرسش</button>}
       {item.status === 'RECEIVED' && selected !== staffCaseDraftKey(item) && <button type="button" className={buttonClass} disabled={busy} onClick={() => { setSelected(staffCaseDraftKey(item)); setReply(''); setNote(''); setAttested(false); }}>نوشتن پاسخ برای این پرسش</button>}
@@ -153,14 +153,14 @@ const PharmacistDesk: React.FC = () => {
       </form>}
       {item.parentResponse && <p className="whitespace-pre-wrap break-words">پاسخ منتشرشده: {item.parentResponse.replyTextFa}</p>}
     </article>)}</div>
-    {error && <p role="alert" className="text-xs leading-6 text-[#B84231] dark:text-[#F49586]">{error}</p>}
+    {error && <p role="alert" className="text-xs leading-6 text-[var(--mano-danger)]">{error}</p>}
     {notice && <p role="status" className="text-xs leading-6">{notice}</p>}
   </div>;
 };
 
 export const OnlineConsultationPanel: React.FC = () => {
   const { enabled, session } = useOnline();
-  return <section className="space-y-3 rounded-[18px] border border-[#E5E0D5] bg-white p-5 dark:border-[#264148] dark:bg-[#122226]" data-testid="online-consultation-panel">
+  return <section className="space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5" data-testid="online-consultation-panel">
     <h2 className="text-base font-extrabold">پرسش آنلاین غیرفوری</h2>
     {!enabled ? <p className="text-xs leading-6">ارسال آنلاین در این نسخه فعال نیست؛ یادداشت محلیِ پایین برای مراجعهٔ حضوری است و برای داروساز ارسال نمی‌شود.</p> : session.pending ? <p role="status" className="text-xs leading-6">در حال بررسی دسترسی حساب؛ پرونده‌های قبلی نمایش داده نمی‌شوند.</p> : !session.user ? <p className="text-xs leading-6">برای استفاده از این بخش، از «پرونده کودک» وارد حساب آنلاین شوید. اطلاعات محلی به‌صورت خودکار ارسال نمی‌شود.</p> : !session.user.emailVerified ? <p className="text-xs leading-6">ایمیل را در بخش حساب تأیید کنید و وضعیت را تازه کنید. تا آن زمان اطلاعات مراقبتی ارسال نمی‌شود.</p> : session.user.staffRole ? session.user.staffRole === 'pharmacist' && session.user.staffVerified && session.user.pharmacyId ? <PharmacistDesk key={JSON.stringify([session.generation,session.user.uid,session.user.pharmacyId])} /> : <p className="text-xs leading-6">دسترسی بالینی این حساب کارکنان تأیید نشده است. حساب مدیریتی نیز نمی‌تواند پاسخ بالینی را تأیید کند.</p> : <ConsultationForm key={session.generation} />}
   </section>;

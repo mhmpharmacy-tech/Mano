@@ -4,24 +4,19 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AssignmentTurnedIn
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -194,7 +189,7 @@ fun PharmacyClinicSummaryCard(
 
   Surface(
     color = colors.sky.container.copy(alpha = 0.36f),
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, colors.sky.border),
     modifier = modifier.fillMaxWidth().testTag("pharmacy_clinic_summary_card"),
   ) {
@@ -352,7 +347,8 @@ fun PharmacyClinicSummaryCard(
         }
       }
 
-      Button(
+      ManoButton(
+        text = if (copied) "کپی شد!" else "کپی کارت برای داروخانه / پزشک",
         onClick = {
           val ok =
             ManoLinkShareHelper.copyToClipboard(
@@ -367,18 +363,11 @@ fun PharmacyClinicSummaryCard(
             else "امکان کپی خودکار نبود؛ متن خلاصه روی صفحه قابل مشاهده است."
           )
         },
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-        shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("pharmacy_clinic_copy_btn"),
-      ) {
-        Icon(
-          imageVector = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
-          contentDescription = null,
-          modifier = Modifier.size(16.dp),
-        )
-        Spacer(Modifier.width(6.dp))
-        Text(if (copied) "کپی شد!" else "کپی کارت برای داروخانه / پزشک")
-      }
+        variant = ManoButtonVariant.Primary,
+        fullWidth = true,
+        leadingIcon = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
+        testTag = "pharmacy_clinic_copy_btn",
+      )
     }
   }
 }

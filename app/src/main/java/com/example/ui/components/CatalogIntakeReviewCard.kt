@@ -9,12 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -169,14 +166,18 @@ fun CatalogIntakeReviewCard(
   var query by rememberSaveable { mutableStateOf("") }
   var visibleCount by rememberSaveable { mutableStateOf(20) }
   Surface(
-    color = manoCardSurface(), shape = RoundedCornerShape(20.dp),
+    color = manoCardSurface(),
+    shape = ManoComponentDefaults.CardShape,
     border = BorderStroke(1.dp, manoBorderColor()),
     modifier = Modifier.fillMaxWidth().testTag("catalog_intake_review"),
   ) {
     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      OutlinedButton(onClick = { opened = !opened }, modifier = Modifier.fillMaxWidth()) {
-        Text("کاتالوگ محصولات کودک — بازبینی", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-      }
+      ManoButton(
+        text = "کاتالوگ محصولات کودک — بازبینی",
+        onClick = { opened = !opened },
+        variant = ManoButtonVariant.Outlined,
+        fullWidth = true,
+      )
       if (opened) {
         val totalProducts = categories?.sumOf { it.products.size } ?: 97
         val totalCategories = categories?.size ?: 10
@@ -256,14 +257,20 @@ fun CatalogIntakeReviewCard(
               }
             }
           }
-          OutlinedTextField(
-            value = query, onValueChange = { query = it; visibleCount = 20 }, label = { Text("جستجو در " + (category?.titleFa ?: "همه محصولات"), style = MaterialTheme.typography.labelMedium) },
-            singleLine = true, textStyle = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.fillMaxWidth().testTag("intake_search"),
+          ManoInput(
+            value = query,
+            onValueChange = { query = it; visibleCount = 20 },
+            label = "جستجو در " + (category?.titleFa ?: "همه محصولات"),
+            singleLine = true,
+            testTag = "intake_search",
           )
           if (query.isNotEmpty() || category != null) {
-            OutlinedButton(onClick = { query = ""; categoryId = "all"; formulaFilterId = IntakeFormulaSubFilter.ALL.id; visibleCount = 20 },
-              modifier = Modifier.testTag("intake_reset")) { Text("پاک کردن جستجو و فیلتر") }
+            ManoButton(
+              text = "پاک کردن جستجو و فیلتر",
+              onClick = { query = ""; categoryId = "all"; formulaFilterId = IntakeFormulaSubFilter.ALL.id; visibleCount = 20 },
+              variant = ManoButtonVariant.Outlined,
+              testTag = "intake_reset",
+            )
           }
           Text(category?.titleFa ?: "همه محصولات", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
           Text(intakeDigits(items.size) + " از " + intakeDigits(total), style = MaterialTheme.typography.labelMedium)
@@ -286,9 +293,13 @@ fun CatalogIntakeReviewCard(
               }
             }
             if (visibleCount < items.size) {
-              OutlinedButton(onClick = { visibleCount += 20 }, modifier = Modifier.fillMaxWidth().testTag("intake_more")) {
-                Text("نمایش محصولات بیشتر (" + intakeDigits(visibleCount.coerceAtMost(items.size)) + " از " + intakeDigits(items.size) + ")")
-              }
+              ManoButton(
+                text = "نمایش محصولات بیشتر (" + intakeDigits(visibleCount.coerceAtMost(items.size)) + " از " + intakeDigits(items.size) + ")",
+                onClick = { visibleCount += 20 },
+                variant = ManoButtonVariant.Outlined,
+                fullWidth = true,
+                testTag = "intake_more",
+              )
             }
           }
         }

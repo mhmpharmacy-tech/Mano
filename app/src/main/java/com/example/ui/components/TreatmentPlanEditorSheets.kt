@@ -11,17 +11,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -72,12 +67,12 @@ fun TreatmentMedicationEditorSheet(
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold,
       )
-      OutlinedTextField(
+      ManoInput(
         value = name,
         onValueChange = { name = it; errorFa = null },
-        label = { Text("نام دارو و غلظت طبق برچسب داروخانه") },
+        label = "نام دارو و غلظت طبق برچسب داروخانه",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("rx_med_name_input"),
+        testTag = "rx_med_name_input",
       )
       Text("شکل دارویی:", style = MaterialTheme.typography.labelLarge)
       FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -89,26 +84,25 @@ fun TreatmentMedicationEditorSheet(
           )
         }
       }
-      OutlinedTextField(
+      ManoInput(
         value = doseAmount,
         onValueChange = { doseAmount = it; errorFa = null },
-        label = { Text("مقدار مصرف هر نوبت (مثلاً ۲.۵ میلی‌لیتر طبق دستور)") },
+        label = "مقدار مصرف هر نوبت (مثلاً ۲.۵ میلی‌لیتر طبق دستور)",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("rx_med_dose_input"),
+        testTag = "rx_med_dose_input",
       )
-      OutlinedTextField(
+      ManoInput(
         value = scheduleLabel,
         onValueChange = { scheduleLabel = it; errorFa = null },
-        label = { Text("زمان‌بندی (مثلاً هر ۸ ساعت یا فقط در صورت تب)") },
+        label = "زمان‌بندی (مثلاً هر ۸ ساعت یا فقط در صورت تب)",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("rx_med_schedule_input"),
+        testTag = "rx_med_schedule_input",
       )
-      OutlinedTextField(
+      ManoInput(
         value = foodRelation,
         onValueChange = { foodRelation = it },
-        label = { Text("ارتباط با غذا / شیر") },
+        label = "ارتباط با غذا / شیر",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
       )
       Text("تعداد نوبت روزانه:", style = MaterialTheme.typography.labelLarge)
       FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -120,11 +114,11 @@ fun TreatmentMedicationEditorSheet(
           )
         }
       }
-      OutlinedTextField(
+      ManoInput(
         value = note,
         onValueChange = { note = it },
-        label = { Text("توضیح یا هشدار داروساز روی برچسب") },
-        modifier = Modifier.fillMaxWidth(),
+        label = "توضیح یا هشدار داروساز روی برچسب",
+        singleLine = false,
       )
       Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(checked = isWarning, onCheckedChange = { isWarning = it })
@@ -134,13 +128,14 @@ fun TreatmentMedicationEditorSheet(
         Text(errorFa!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
       }
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(
+        ManoButton(
+          text = "انصراف",
           onClick = onDismiss,
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-        ) {
-          Text("انصراف")
-        }
-        Button(
+          variant = ManoButtonVariant.Outlined,
+          modifier = Modifier.weight(1f),
+        )
+        ManoButton(
+          text = "ذخیره دارو",
           onClick = {
             if (name.isBlank() || doseAmount.isBlank() || scheduleLabel.isBlank()) {
               errorFa = "نام دارو، مقدار مصرف و زمان‌بندی را کامل وارد کنید."
@@ -161,10 +156,9 @@ fun TreatmentMedicationEditorSheet(
               )
             }
           },
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("rx_med_save_btn"),
-        ) {
-          Text("ذخیره دارو")
-        }
+          modifier = Modifier.weight(1f),
+          testTag = "rx_med_save_btn",
+        )
       }
       Spacer(Modifier.height(20.dp))
     }
@@ -199,59 +193,58 @@ fun TreatmentHeaderEditorSheet(
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.Bold,
       )
-      OutlinedTextField(
+      ManoInput(
         value = pharmacyName,
         onValueChange = { pharmacyName = it },
-        label = { Text("نام داروخانه یا کلینیک") },
+        label = "نام داروخانه یا کلینیک",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("rx_header_pharmacy_input"),
+        testTag = "rx_header_pharmacy_input",
       )
-      OutlinedTextField(
+      ManoInput(
         value = pharmacistBadge,
         onValueChange = { pharmacistBadge = it },
-        label = { Text("عنوان مراقبت / داروساز") },
+        label = "عنوان مراقبت / داروساز",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
       )
-      OutlinedTextField(
+      ManoInput(
         value = prescriptionDate,
         onValueChange = { prescriptionDate = it },
-        label = { Text("تاریخ نسخه") },
+        label = "تاریخ نسخه",
         singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
       )
-      OutlinedTextField(
+      ManoInput(
         value = storageInstruction,
         onValueChange = { storageInstruction = it },
-        label = { Text("شرایط نگهداری داروها") },
-        modifier = Modifier.fillMaxWidth(),
+        label = "شرایط نگهداری داروها",
+        singleLine = false,
       )
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(
+        ManoButton(
+          text = "بستن",
           onClick = onDismiss,
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-        ) {
-          Text("بستن")
-        }
-        Button(
+          variant = ManoButtonVariant.Outlined,
+          modifier = Modifier.weight(1f),
+        )
+        ManoButton(
+          text = "ذخیره سربرگ",
           onClick = {
             onSave(pharmacyName, pharmacistBadge, prescriptionDate, storageInstruction)
             onDismiss()
           },
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("rx_header_save_btn"),
-        ) {
-          Text("ذخیره سربرگ")
-        }
+          modifier = Modifier.weight(1f),
+          testTag = "rx_header_save_btn",
+        )
       }
-      TextButton(
+      ManoButton(
+        text = "بازنشانی به نمونه پایه",
         onClick = {
           onResetToSample()
           onDismiss()
         },
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("rx_header_reset_btn"),
-      ) {
-        Text("بازنشانی به نمونه پایه")
-      }
+        variant = ManoButtonVariant.Outlined,
+        fullWidth = true,
+        testTag = "rx_header_reset_btn",
+      )
       Spacer(Modifier.height(20.dp))
     }
   }

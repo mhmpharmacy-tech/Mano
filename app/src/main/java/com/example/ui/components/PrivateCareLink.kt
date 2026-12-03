@@ -13,7 +13,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -60,7 +59,8 @@ private fun PrivateCareLink(destination: PrivateCareDestination) {
     if (url == null) {
       Text("نشانی سرور خصوصی هنوز تنظیم نشده است.")
     } else {
-      OutlinedButton(
+      ManoButton(
+        text = destination.label,
         onClick = {
           // Select browsers rather than app-link handlers; never open a WebView.
           val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
@@ -75,8 +75,10 @@ private fun PrivateCareLink(destination: PrivateCareDestination) {
             Toast.makeText(context, "بازکردن مرورگر ممکن نیست.", Toast.LENGTH_SHORT).show()
           }
         },
-        modifier = Modifier.fillMaxWidth().testTag("private_care_link_${destination.path}"),
-      ) { Text(destination.label) }
+        variant = ManoButtonVariant.Outlined,
+        fullWidth = true,
+        testTag = "private_care_link_${destination.path}",
+      )
     }
   }
 }

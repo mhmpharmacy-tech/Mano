@@ -8,35 +8,25 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,8 +47,13 @@ import com.example.domain.model.VaccineScheduleSummary
 import com.example.domain.model.VaccineStatus
 import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.VaccinationScheduleEngine
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoEmptyStateDomain
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoSectionEmptyStateCard
 import com.example.ui.components.SectionCard
 import com.example.ui.theme.CautionAmber
@@ -144,20 +139,19 @@ fun VaccinesScreen(
       item {
         SectionCard(modifier = Modifier.testTag("vaccine_birthdate_card")) {
           Text("ثبت یا ویرایش تاریخ تولد کودک", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-          OutlinedTextField(
+          ManoInput(
             value = birthInput,
             onValueChange = {
               birthInput = it
               birthErrorFa = null
             },
-            label = { Text("تاریخ تولد (مثلاً 1403/10/12 یا 2025/01/01)") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth().testTag("vaccine_birthdate_input"),
+            label = "تاریخ تولد (مثلاً 1403/10/12 یا 2025/01/01)",
+            errorText = birthErrorFa,
+            forceLtrValue = true,
+            testTag = "vaccine_birthdate_input",
           )
-          if (birthErrorFa != null) {
-            Text(birthErrorFa!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-          }
-          Button(
+          ManoButton(
+            text = "ذخیره تاریخ تولد و محاسبه تقویم",
             onClick = {
               val parsed = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(birthInput)
               if (parsed == null) {
@@ -167,10 +161,10 @@ fun VaccinesScreen(
                 onFeedback("تاریخ تولد ثبت شد و برنامه واکسن به‌روز شد.")
               }
             },
-            modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("vaccine_save_birthdate_btn"),
-          ) {
-            Text("ذخیره تاریخ تولد و محاسبه تقویم")
-          }
+            variant = ManoButtonVariant.Primary,
+            fullWidth = true,
+            testTag = "vaccine_save_birthdate_btn",
+          )
         }
       }
 
@@ -196,21 +190,25 @@ fun VaccinesScreen(
           }
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!hasNotificationPermission) {
-              OutlinedButton(
+              ManoButton(
+                text = "فعال‌سازی مجوز اعلان",
                 onClick = onRequestNotificationPermission,
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-              ) {
-                Text("فعال‌سازی مجوز اعلان", maxLines = 1)
-              }
+                variant = ManoButtonVariant.Secondary,
+                fullWidth = true,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                modifier = Modifier.weight(1f),
+              )
             }
-            OutlinedButton(
+            ManoButton(
+              text = "ارسال اعلان آزمایشی",
               onClick = onSendPreviewReminder,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("vaccine_preview_reminder_btn"),
-            ) {
-              Icon(Icons.Rounded.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp))
-              Spacer(Modifier.width(4.dp))
-              Text("ارسال اعلان آزمایشی", maxLines = 1)
-            }
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.NotificationsActive,
+              fullWidth = true,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "vaccine_preview_reminder_btn",
+            )
           }
         }
       }
@@ -256,7 +254,7 @@ fun VaccinesScreen(
 
           Surface(
             color = manoCardSurface(),
-            shape = RoundedCornerShape(16.dp),
+            shape = ManoComponentDefaults.CardShape,
             border = BorderStroke(1.dp, manoBorderColor()),
             modifier = Modifier.fillMaxWidth().testTag("vaccine_item_${item.definition.id}"),
           ) {
@@ -282,12 +280,13 @@ fun VaccinesScreen(
                   }
                 }
                 if (item.record != null) {
-                  IconButton(
+                  ManoIconButton(
+                    icon = Icons.Rounded.DeleteOutline,
+                    contentDescription = "حذف سابقه واکسن",
                     onClick = { onDeleteVaccineRecord(item.definition.id) },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف سابقه واکسن", tint = MaterialTheme.colorScheme.error)
-                  }
+                    tint = MaterialTheme.colorScheme.error,
+                    testTag = "vaccine_delete_${item.definition.id}",
+                  )
                 }
               }
 
@@ -299,7 +298,8 @@ fun VaccinesScreen(
 
               FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val isAdmin = item.status == VaccineStatus.ADMINISTERED
-                Button(
+                ManoButton(
+                  text = if (isAdmin) "ثبت‌شده" else "ثبت تزریق امروز",
                   onClick = {
                     val now = System.currentTimeMillis()
                     onSaveVaccineRecord(
@@ -312,15 +312,14 @@ fun VaccinesScreen(
                       ),
                     )
                   },
+                  variant = ManoButtonVariant.Primary,
                   enabled = !isAdmin,
-                  modifier = Modifier.minimumInteractiveComponentSize(),
-                ) {
-                  Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text(if (isAdmin) "ثبت‌شده" else "ثبت تزریق امروز")
-                }
+                  leadingIcon = Icons.Rounded.CheckCircle,
+                  contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                )
                 if (!isAdmin) {
-                  OutlinedButton(
+                  ManoButton(
+                    text = if (item.record?.isDeferred == true) "رفع تعویق" else "معوق با نظر پزشک",
                     onClick = {
                       val now = System.currentTimeMillis()
                       onSaveVaccineRecord(
@@ -333,12 +332,10 @@ fun VaccinesScreen(
                         ),
                       )
                     },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Icon(Icons.Rounded.Schedule, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text(if (item.record?.isDeferred == true) "رفع تعویق" else "معوق با نظر پزشک")
-                  }
+                    variant = ManoButtonVariant.Secondary,
+                    leadingIcon = Icons.Rounded.Schedule,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                  )
                 }
               }
             }

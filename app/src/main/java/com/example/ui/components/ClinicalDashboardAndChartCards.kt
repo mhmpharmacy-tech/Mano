@@ -8,13 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -25,17 +23,11 @@ import androidx.compose.material.icons.rounded.DeviceThermostat
 import androidx.compose.material.icons.rounded.LocalHospital
 import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material.icons.rounded.Summarize
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -285,12 +277,12 @@ fun WhoGrowthChartCard(
       }
     }
 
-    TextButton(
+    ManoButton(
+      text = "آموزش اصولی توزین، مکمل و مراقبت رشد",
       onClick = onOpen3DWeighingGuide,
-      modifier = Modifier.minimumInteractiveComponentSize(),
-    ) {
-      Text("آموزش اصولی توزین، مکمل و مراقبت رشد")
-    }
+      variant = ManoButtonVariant.Outlined,
+      fullWidth = true,
+    )
   }
 }
 
@@ -443,30 +435,27 @@ fun FeverDoseTimelineCard(
         body = "در نوزاد زیر ۳ ماه یا تب بالای ۳۹ درجه یا وجود بی‌حالی، فوراً راهنمای مراجعه به پزشک را ببینید.",
         showCautionMascot = true,
       )
-      OutlinedButton(
+      ManoButton(
+        text = "خواندن علائم هشدار و زمان مراجعه به پزشک",
         onClick = onOpenUrgentDoctorGuide,
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
-      ) {
-        Icon(Icons.Rounded.LocalHospital, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text("خواندن علائم هشدار و زمان مراجعه به پزشک")
-      }
+        variant = ManoButtonVariant.Outlined,
+        fullWidth = true,
+        leadingIcon = Icons.Rounded.LocalHospital,
+      )
     }
 
-    OutlinedTextField(
+    ManoInput(
       value = tempText,
       onValueChange = {
         tempText = it
         errorFa = null
       },
-      label = { Text("دمای کودک به سانتی‌گراد (مثلاً 38.2)") },
+      label = "دمای کودک به سانتی‌گراد (مثلاً 38.2)",
       singleLine = true,
+      forceLtrValue = true,
       keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-      modifier =
-        Modifier
-          .fillMaxWidth()
-          .focusRequester(tempFocusRequester)
-          .testTag("timeline_temp_input"),
+      inputModifier = Modifier.focusRequester(tempFocusRequester),
+      testTag = "timeline_temp_input",
     )
 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -480,17 +469,17 @@ fun FeverDoseTimelineCard(
     }
 
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-      OutlinedTextField(
+      ManoInput(
         value = caregiverText,
         onValueChange = { caregiverText = it },
-        label = { Text("ثبت‌کننده") },
+        label = "ثبت‌کننده",
         singleLine = true,
         modifier = Modifier.weight(1f),
       )
-      OutlinedTextField(
+      ManoInput(
         value = noteText,
         onValueChange = { noteText = it },
-        label = { Text("توضیح کوتاه") },
+        label = "توضیح کوتاه",
         singleLine = true,
         modifier = Modifier.weight(1f),
       )
@@ -500,7 +489,8 @@ fun FeverDoseTimelineCard(
       Text(errorFa!!, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
     }
 
-    Button(
+    ManoButton(
+      text = if (isCloudSynced) "ثبت دما و همگام‌سازی ابری" else "ثبت دمای جدید در خط زمانی",
       onClick = {
         val parsed = ClinicalNumberInput.decimal(tempText)?.toFloat()
         if (parsed == null || parsed < 34.0f || parsed > 43.0f) {
@@ -519,12 +509,11 @@ fun FeverDoseTimelineCard(
           }
         }
       },
-      modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("timeline_save_temp_btn"),
-    ) {
-      Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-      Spacer(Modifier.width(6.dp))
-      Text(if (isCloudSynced) "ثبت دما و همگام‌سازی ابری" else "ثبت دمای جدید در خط زمانی")
-    }
+      variant = ManoButtonVariant.Primary,
+      fullWidth = true,
+      leadingIcon = Icons.Rounded.Add,
+      testTag = "timeline_save_temp_btn",
+    )
 
     if (snapshot.tempPoints.isNotEmpty()) {
       Text("اندازه‌های تب ثبت‌شده:", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
@@ -540,24 +529,24 @@ fun FeverDoseTimelineCard(
             color = if (point.tempCelsius >= 38.5f) dangerAccent else tealAccent,
             modifier = Modifier.weight(1f),
           )
-          IconButton(
+          ManoIconButton(
+            icon = Icons.Rounded.DeleteOutline,
+            contentDescription = "حذف دمای ثبت‌شده",
             onClick = { onDeleteTempLog(point.id, point.isSyncedCloud) },
-            modifier = Modifier.minimumInteractiveComponentSize(),
-          ) {
-            Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف دمای ثبت‌شده", tint = MaterialTheme.colorScheme.error)
-          }
+            tint = MaterialTheme.colorScheme.error,
+          )
         }
       }
     }
 
-    OutlinedButton(
+    ManoButton(
+      text = "آماده‌سازی خلاصه ویزیت پزشک (${PersianNormalizer.toPersianDigits(savedVisitDraftsCount.toString())} پیش‌نویس)",
       onClick = onOpenVisitDraftStudio,
-      modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("timeline_open_visit_draft_btn"),
-    ) {
-      Icon(Icons.Rounded.Summarize, contentDescription = null, modifier = Modifier.size(18.dp))
-      Spacer(Modifier.width(6.dp))
-      Text("آماده‌سازی خلاصه ویزیت پزشک (${PersianNormalizer.toPersianDigits(savedVisitDraftsCount.toString())} پیش‌نویس)")
-    }
+      variant = ManoButtonVariant.Outlined,
+      fullWidth = true,
+      leadingIcon = Icons.Rounded.Summarize,
+      testTag = "timeline_open_visit_draft_btn",
+    )
   }
 }
 

@@ -102,3 +102,42 @@ test('seven proposed product additions remain separate from clinical catalog unt
   assert.equal(pending.find(r=>r.id==='candidate_multi_avifer').category,'multivitamin-iron-zinc');
   assert.ok(pending.every(r=>r.publicCatalogEnabled===false && r.status==='clinical-review-required'));
 });
+
+test('preview entry avoids innerHTML and dangerous DOM string sinks', () => {
+  assert.doesNotMatch(previewCode, /\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write\(/);
+  assert.match(previewCode, /createElementNS/);
+  assert.match(previewCode, /textContent/);
+});
+
+test('my child profile exposes privacy notice, local backup, visit drafts, scan counters, and quick navigation actions', async () => {
+  const myChild = await readFile(new URL('../src/screens/MyChildScreen.tsx', import.meta.url), 'utf8');
+  assert.match(myChild, /data-testid="my-child-screen"/);
+  assert.match(myChild, /<LocalBackupPanel\b/);
+  assert.match(myChild, /<OnlineAccountPanel\b/);
+  assert.match(myChild, /toPersianDigits\(savedVisitDrafts\.length\)/);
+  assert.match(myChild, /toPersianDigits\(nutritionPlans\.length\)/);
+  assert.match(myChild, /toPersianDigits\(savedSyrupScans\.length\)/);
+  assert.match(myChild, /navigate\(\{\s*name:\s*'nutrition'\s*\}\)/);
+  assert.match(myChild, /navigate\(\{\s*name:\s*'syrup-scanner'\s*\}\)/);
+  assert.match(myChild, /clearAllSavedLocalData\(\)/);
+});
+
+test('private care account uses ManoPageHeader, semantic badges, lab summaries, and printable view', async () => {
+  const account = await readFile(new URL('../src/screens/IndependentAccount.tsx', import.meta.url), 'utf8');
+  assert.match(account, /<ManoPageHeader\b/);
+  assert.match(account, /getLabUrgencyBadgeClass/);
+  assert.match(account, /getTrendBadgeClass/);
+  assert.match(account, /getActionBadgeClass/);
+  assert.match(account, /data-testid="private-care-labs-followups"/);
+  assert.match(account, /send\(e,\s*'labs'\)/);
+  assert.match(account, /send\(e,\s*'followups'\)/);
+  assert.match(account, /window\.print\(\)/);
+});
+
+test('unapproved product photos render branded dosage-form emblem cards instead of plain gray text', async () => {
+  const photo = await readFile(new URL('../src/components/VerifiedProductPhoto.tsx', import.meta.url), 'utf8');
+  assert.match(photo, /getDosageVisualStyle/);
+  assert.match(photo, /variant\.brandMakerFa/);
+  assert.match(photo, /data-testid="product-photo-unavailable"/);
+  assert.match(photo, /data-testid="product-photo-approved"/);
+});

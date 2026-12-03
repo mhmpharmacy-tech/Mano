@@ -18,30 +18,30 @@ const STYLE_MAP: Record<
 > = {
   danger: {
     container:
-      'bg-[#FCECE7] dark:bg-[#3A201E] border-[#F2C9BE] dark:border-[#6B3934] text-[#8E2B1E] dark:text-[#FCECE7]',
-    title: 'text-[#B84231] dark:text-[#F49586]',
-    iconWrap: 'bg-[#F9DDD4] dark:bg-[#522A27] text-[#B84231] dark:text-[#F49586]',
+      'bg-[var(--mano-danger-soft)] border-[var(--mano-danger-border)] text-[var(--mano-danger-ink)]',
+    title: 'text-[var(--mano-danger)]',
+    iconWrap: 'bg-[var(--mano-danger-soft-hover)] text-[var(--mano-danger)]',
     Icon: ShieldAlert,
   },
   caution: {
     container:
-      'bg-[#FBF1DC] dark:bg-[#332714] border-[#EAD19E] dark:border-[#5C4624] text-[#6B410B] dark:text-[#F8E3B8]',
-    title: 'text-[#74450A] dark:text-[#F0C674]',
-    iconWrap: 'bg-[#F5E3BE] dark:bg-[#49371D] text-[#74450A] dark:text-[#F0C674]',
+      'bg-[var(--mano-gold-soft)] border-[var(--mano-gold-border)] text-[var(--mano-banner-ink)]',
+    title: 'text-[var(--mano-gold-ink)]',
+    iconWrap: 'bg-[var(--mano-gold-soft-hover)] text-[var(--mano-gold-ink)]',
     Icon: AlertTriangle,
   },
   success: {
     container:
-      'bg-[#E7F3E8] dark:bg-[#173224] border-[#C4E0C7] dark:border-[#2B5C41] text-[#1D5436] dark:text-[#E7F3E8]',
-    title: 'text-[#266B45] dark:text-[#7ED4A3]',
-    iconWrap: 'bg-[#D6ECDA] dark:bg-[#224734] text-[#266B45] dark:text-[#7ED4A3]',
+      'bg-[var(--mano-success-soft)] border-[var(--mano-success-border)] text-[var(--mano-success-ink)]',
+    title: 'text-[var(--mano-success)]',
+    iconWrap: 'bg-[var(--mano-success-soft-hover)] text-[var(--mano-success)]',
     Icon: CheckCircle2,
   },
   info: {
     container:
-      'bg-[#E1F1F7] dark:bg-[#142E3D] border-[#BCDCE9] dark:border-[#28536B] text-[#124C66] dark:text-[#D8F1FC]',
-    title: 'text-[#124C66] dark:text-[#75C9EE]',
-    iconWrap: 'bg-[#CEE7F1] dark:bg-[#1E4155] text-[#165E7D] dark:text-[#75C9EE]',
+      'bg-[var(--mano-info-soft)] border-[var(--mano-info-border)] text-[var(--mano-info-ink)]',
+    title: 'text-[var(--mano-info-ink)]',
+    iconWrap: 'bg-[var(--mano-info-soft-hover)] text-[var(--mano-info)]',
     Icon: Info,
   },
 };

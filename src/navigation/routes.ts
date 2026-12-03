@@ -17,6 +17,7 @@ export type AppRoute =
   | { name: 'devices' }
   | { name: 'ask-pharmacist'; initialTopic?: string }
   | { name: 'care-cards' }
+  | { name: 'labs' }
   | { name: 'my-child' };
 
 export function routeToHash(route: AppRoute): string {
@@ -112,6 +113,8 @@ export function parseHashToRoute(hash: string): AppRoute {
         return { name: 'ask-pharmacist', initialTopic: query.get('topic') || undefined };
       case 'care-cards':
         return { name: 'care-cards' };
+      case 'labs':
+        return { name: 'labs' };
       case 'my-child':
         return { name: 'my-child' };
       default:

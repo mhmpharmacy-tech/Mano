@@ -45,19 +45,14 @@ import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Vaccines
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -243,16 +238,12 @@ fun ManoOnboardingOverlay(
               ManoBrandCrest(size = 34.dp, isDark = isDark)
               ManoKidWordmark(isDark = isDark, fontSize = 17.sp)
             }
-            TextButton(
+            ManoButton(
+              text = "فعلاً رد کن",
               onClick = onSkip,
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("onboarding_skip_btn"),
-            ) {
-              Text(
-                text = "فعلاً رد کن",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-              )
-            }
+              variant = ManoButtonVariant.Outlined,
+              testTag = "onboarding_skip_btn",
+            )
           }
 
           Row(
@@ -346,7 +337,7 @@ fun ManoOnboardingOverlay(
 
                 Surface(
                   color = cardSurface,
-                  shape = RoundedCornerShape(20.dp),
+                  shape = ManoComponentDefaults.CardShape,
                   border = BorderStroke(1.dp, borderColor),
                   modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -360,17 +351,16 @@ fun ManoOnboardingOverlay(
                       fontWeight = FontWeight.Bold,
                       color = MaterialTheme.colorScheme.primary,
                     )
-                    OutlinedTextField(
+                    ManoInput(
                       value = aliasFa,
                       onValueChange = {
                         aliasFa = it
                         validationErrorFa = null
                       },
-                      label = { Text("مثلاً: آراد، باران یا کوچولوی من") },
-                      leadingIcon = { Icon(Icons.Rounded.ChildCare, contentDescription = null) },
+                      label = "مثلاً: آراد، باران یا کوچولوی من",
+                      leadingIcon = Icons.Rounded.ChildCare,
                       singleLine = true,
-                      shape = RoundedCornerShape(14.dp),
-                      modifier = Modifier.fillMaxWidth().testTag("onboarding_alias_input"),
+                      testTag = "onboarding_alias_input",
                     )
                     FlowRow(
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -415,7 +405,7 @@ fun ManoOnboardingOverlay(
                 // Step 2: Birth Date (Jalali) + Weight (kg) + Optional Height (cm)
                 Surface(
                   color = cardSurface,
-                  shape = RoundedCornerShape(20.dp),
+                  shape = ManoComponentDefaults.CardShape,
                   border = BorderStroke(1.dp, borderColor),
                   modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -440,7 +430,7 @@ fun ManoOnboardingOverlay(
                       style = MaterialTheme.typography.bodySmall,
                       color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    OutlinedTextField(
+                    ManoInput(
                       value = birthDateInput,
                       onValueChange = { value ->
                         birthDateInput = value
@@ -449,11 +439,11 @@ fun ManoOnboardingOverlay(
                           selectedAgeBand = deriveAgeBandFromBirthDate(epoch)
                         }
                       },
-                      label = { Text("مثلاً 1403/06/15 (اختیاری)") },
-                      leadingIcon = { Icon(Icons.Rounded.Vaccines, contentDescription = null) },
+                      label = "مثلاً 1403/06/15 (اختیاری)",
+                      leadingIcon = Icons.Rounded.Vaccines,
                       singleLine = true,
-                      shape = RoundedCornerShape(14.dp),
-                      modifier = Modifier.fillMaxWidth().testTag("onboarding_birthdate_input"),
+                      forceLtrValue = true,
+                      testTag = "onboarding_birthdate_input",
                     )
 
                     Text(
@@ -509,7 +499,7 @@ fun ManoOnboardingOverlay(
 
                 Surface(
                   color = cardSurface,
-                  shape = RoundedCornerShape(20.dp),
+                  shape = ManoComponentDefaults.CardShape,
                   border = BorderStroke(1.dp, borderColor),
                   modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -533,32 +523,34 @@ fun ManoOnboardingOverlay(
                       modifier = Modifier.fillMaxWidth(),
                       horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                      OutlinedTextField(
+                      ManoInput(
                         value = weightKgInput,
                         onValueChange = {
                           weightKgInput = it
                           validationErrorFa = null
                         },
-                        label = { Text("وزن (کیلوگرم)") },
-                        placeholder = { Text("مثلاً 9.5") },
+                        label = "وزن (کیلوگرم)",
+                        placeholder = "مثلاً 9.5",
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.weight(1f).testTag("onboarding_weight_input"),
+                        forceLtrValue = true,
+                        modifier = Modifier.weight(1f),
+                        testTag = "onboarding_weight_input",
                       )
-                      OutlinedTextField(
+                      ManoInput(
                         value = heightCmInput,
                         onValueChange = {
                           heightCmInput = it
                           validationErrorFa = null
                         },
-                        label = { Text("قد cm (اختیاری)") },
-                        placeholder = { Text("مثلاً 74") },
-                        leadingIcon = { Icon(Icons.Rounded.Straighten, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        label = "قد cm (اختیاری)",
+                        placeholder = "مثلاً 74",
+                        leadingIcon = Icons.Rounded.Straighten,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.weight(1f).testTag("onboarding_height_input"),
+                        forceLtrValue = true,
+                        modifier = Modifier.weight(1f),
+                        testTag = "onboarding_height_input",
                       )
                     }
                   }
@@ -682,21 +674,25 @@ fun ManoOnboardingOverlay(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           if (step > 0) {
-            OutlinedButton(
+            ManoButton(
+              text = "قبلی",
               onClick = {
                 validationErrorFa = null
                 step--
               },
-              shape = RoundedCornerShape(16.dp),
-              modifier = Modifier.minimumInteractiveComponentSize().testTag("onboarding_back_btn"),
-            ) {
-              Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(6.dp))
-              Text("قبلی")
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = Icons.AutoMirrored.Rounded.ArrowForward,
+              testTag = "onboarding_back_btn",
+            )
           }
 
-          Button(
+          ManoButton(
+            text =
+              when (step) {
+                0 -> "ادامه (تولد و وزن)"
+                1 -> "مشاهده پیش‌نمایش شخصی‌سازی"
+                else -> "ذخیره و شروع با مانو کید"
+              },
             onClick = {
               when (step) {
                 0 -> {
@@ -709,20 +705,20 @@ fun ManoOnboardingOverlay(
                 1 -> {
                   if (birthDateInput.isNotBlank() && (parsedBirthDateMs == null || parsedBirthDateMs > System.currentTimeMillis())) {
                     validationErrorFa = "فرمت تاریخ تولد معتبر نیست (مثلاً 1403/05/15 وارد کنید یا از دکمه‌های سریع استفاده کنید)."
-                    return@Button
+                    return@ManoButton
                   }
                   if (weightKgInput.isNotBlank()) {
                     val w = parsedWeightKg
                     if (w == null || w < 1.5f || w > 60f) {
                       validationErrorFa = "لطفاً وزن معتبر کودک را بین ۱.۵ تا ۶۰ کیلوگرم وارد کنید."
-                      return@Button
+                      return@ManoButton
                     }
                   }
                   if (heightCmInput.isNotBlank()) {
                     val h = parsedHeightCm
                     if (h == null || h < 35f || h > 175f) {
                       validationErrorFa = "لطفاً قد معتبر کودک را بین ۳۵ تا ۱۷۵ سانتی‌متر وارد کنید."
-                      return@Button
+                      return@ManoButton
                     }
                   }
                   validationErrorFa = null
@@ -731,7 +727,7 @@ fun ManoOnboardingOverlay(
                 else -> {
                   if (!consentAccepted) {
                     validationErrorFa = "برای ذخیره پروفایل کودک، لطفاً تیک تأیید والد را فعال کنید."
-                    return@Button
+                    return@ManoButton
                   }
                   onComplete(
                     aliasFa.trim().ifBlank { "کوچولوی من" },
@@ -743,34 +739,11 @@ fun ManoOnboardingOverlay(
                 }
               }
             },
-            shape = RoundedCornerShape(16.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = if (isDark) TealGlow else DeepTeal,
-                contentColor = if (isDark) DarkOnPrimary else PureWhite,
-              ),
-            modifier =
-              Modifier
-                .weight(1f)
-                .height(52.dp)
-                .minimumInteractiveComponentSize()
-                .testTag(if (step < 2) "onboarding_next_btn" else "onboarding_finish_btn"),
-          ) {
-            Text(
-              text =
-                when (step) {
-                  0 -> "ادامه (تولد و وزن)"
-                  1 -> "مشاهده پیش‌نمایش شخصی‌سازی"
-                  else -> "ذخیره و شروع با مانو کید"
-                },
-              style = MaterialTheme.typography.titleSmall,
-              fontWeight = FontWeight.Bold,
-            )
-            if (step < 2) {
-              Spacer(Modifier.width(6.dp))
-              Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-            }
-          }
+            variant = ManoButtonVariant.Primary,
+            trailingIcon = if (step < 2) Icons.AutoMirrored.Rounded.ArrowBack else null,
+            modifier = Modifier.weight(1f),
+            testTag = if (step < 2) "onboarding_next_btn" else "onboarding_finish_btn",
+          )
         }
       }
     }

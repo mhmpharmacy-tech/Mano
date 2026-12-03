@@ -14,46 +14,46 @@ const TONE_MAP: Record<
   }
 > = {
   emerald: {
-    borderClass: 'border-[#BCE2DC]/80 dark:border-[#265553]',
-    gradientClass: 'bg-gradient-to-l from-[#E1F3F0]/80 via-white to-white dark:from-[#143232]/75 dark:via-[#122226] dark:to-[#122226]',
-    barClass: 'bg-[#0F5C58] dark:bg-[#66DFD1]',
-    eyebrowClass: 'text-[#0F5C58] dark:text-[#66DFD1]',
-    mascotBoxClass: 'border-[#BCE2DC] bg-[#E1F3F0]/65 dark:border-[#265553] dark:bg-[#143232]',
+    borderClass: 'border-[var(--mano-primary-border)]/80',
+    gradientClass: 'bg-gradient-to-l from-[var(--mano-primary-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
+    barClass: 'bg-[var(--mano-primary)]',
+    eyebrowClass: 'text-[var(--mano-primary)]',
+    mascotBoxClass: 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/65',
   },
   coral: {
-    borderClass: 'border-[#F2C9BE]/85 dark:border-[#6B3934]',
-    gradientClass: 'bg-gradient-to-l from-[#FCECE7]/80 via-white to-white dark:from-[#3A201E]/65 dark:via-[#122226] dark:to-[#122226]',
-    barClass: 'bg-[#B84231] dark:bg-[#F49586]',
-    eyebrowClass: 'text-[#B84231] dark:text-[#F49586]',
-    mascotBoxClass: 'border-[#F2C9BE] bg-[#FCECE7]/65 dark:border-[#6B3934] dark:bg-[#3A201E]',
+    borderClass: 'border-[var(--mano-danger-border)]/85',
+    gradientClass: 'bg-gradient-to-l from-[var(--mano-danger-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
+    barClass: 'bg-[var(--mano-danger)]',
+    eyebrowClass: 'text-[var(--mano-danger)]',
+    mascotBoxClass: 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/65',
   },
   sky: {
-    borderClass: 'border-[#BCDCE9]/85 dark:border-[#28536B]',
-    gradientClass: 'bg-gradient-to-l from-[#E1F1F7]/80 via-white to-white dark:from-[#142E3D]/70 dark:via-[#122226] dark:to-[#122226]',
-    barClass: 'bg-[#124C66] dark:bg-[#75C9EE]',
-    eyebrowClass: 'text-[#124C66] dark:text-[#75C9EE]',
-    mascotBoxClass: 'border-[#BCDCE9] bg-[#E1F1F7]/65 dark:border-[#28536B] dark:bg-[#142E3D]',
+    borderClass: 'border-[var(--mano-info-border)]/85',
+    gradientClass: 'bg-gradient-to-l from-[var(--mano-info-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
+    barClass: 'bg-[var(--mano-info-ink)]',
+    eyebrowClass: 'text-[var(--mano-info-ink)]',
+    mascotBoxClass: 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/65',
   },
   lavender: {
-    borderClass: 'border-[#D5CBEA]/85 dark:border-[#4B3F6E]',
-    gradientClass: 'bg-gradient-to-l from-[#EFEBF8]/80 via-white to-white dark:from-[#27213B]/75 dark:via-[#122226] dark:to-[#122226]',
-    barClass: 'bg-[#5B458B] dark:bg-[#C4B3F0]',
-    eyebrowClass: 'text-[#5B458B] dark:text-[#C4B3F0]',
-    mascotBoxClass: 'border-[#D5CBEA] bg-[#EFEBF8]/65 dark:border-[#4B3F6E] dark:bg-[#27213B]',
+    borderClass: 'border-[var(--mano-plum-border)]/85',
+    gradientClass: 'bg-gradient-to-l from-[var(--mano-plum-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
+    barClass: 'bg-[var(--mano-plum)]',
+    eyebrowClass: 'text-[var(--mano-plum)]',
+    mascotBoxClass: 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/65',
   },
   olive: {
-    borderClass: 'border-[#C4E0C7]/85 dark:border-[#2B5C41]',
-    gradientClass: 'bg-gradient-to-l from-[#E7F3E8]/80 via-white to-white dark:from-[#173224]/70 dark:via-[#122226] dark:to-[#122226]',
-    barClass: 'bg-[#266B45] dark:bg-[#7ED4A3]',
-    eyebrowClass: 'text-[#266B45] dark:text-[#7ED4A3]',
-    mascotBoxClass: 'border-[#C4E0C7] bg-[#E7F3E8]/65 dark:border-[#2B5C41] dark:bg-[#173224]',
+    borderClass: 'border-[var(--mano-success-border)]/85',
+    gradientClass: 'bg-gradient-to-l from-[var(--mano-success-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
+    barClass: 'bg-[var(--mano-success)]',
+    eyebrowClass: 'text-[var(--mano-success)]',
+    mascotBoxClass: 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/65',
   },
   gold: {
-    borderClass: 'border-[#EAD19E]/85 dark:border-[#5C4624]',
-    gradientClass: 'bg-gradient-to-l from-[#FBF1DC]/80 via-white to-white dark:from-[#332714]/70 dark:via-[#122226] dark:to-[#122226]',
-    barClass: 'bg-[#945B10] dark:bg-[#F0C674]',
-    eyebrowClass: 'text-[#945B10] dark:text-[#F0C674]',
-    mascotBoxClass: 'border-[#EAD19E] bg-[#FBF1DC]/65 dark:border-[#5C4624] dark:bg-[#332714]',
+    borderClass: 'border-[var(--mano-gold-border)]/85',
+    gradientClass: 'bg-gradient-to-l from-[var(--mano-gold-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
+    barClass: 'bg-[var(--mano-gold)]',
+    eyebrowClass: 'text-[var(--mano-gold)]',
+    mascotBoxClass: 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/65',
   },
 };
 
@@ -111,10 +111,10 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
             {eyebrowFa ? (
               <div className={`text-[11px] font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</div>
             ) : null}
-            <h1 className="font-display-fa text-lg font-extrabold text-[#122B2A] dark:text-[#F6F4EE] sm:text-xl">
+            <h1 className="font-display-fa text-lg font-extrabold text-[var(--mano-ink)] sm:text-xl">
               {titleFa}
             </h1>
-            <p className="mt-1 text-xs leading-5 text-[#476260] dark:text-[#A4BEB9]">{descriptionFa}</p>
+            <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">{descriptionFa}</p>
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[#E5E0D5] bg-white px-3.5 text-xs font-bold text-[#122B2A] transition-colors hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:bg-[var(--mano-surface-soft)]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>{backLabelFa}</span>

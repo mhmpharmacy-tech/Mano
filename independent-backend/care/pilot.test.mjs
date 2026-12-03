@@ -20,6 +20,8 @@ const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
 let server,browser;
 try{
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
+  await assert.rejects(verifyDatabase(pool));
+  await admin.query(readFileSync(new URL('history-records.sql',import.meta.url),'utf8'));
   assert.deepEqual(await verifyDatabase(pool),{databaseTls:true});
   // Only the disposable PostgreSQL fixture is used here. Production configuration
   // is never read, and operator access has a separate explicit opt-in.
@@ -248,7 +250,7 @@ try{
   const retryRequest=f.waitForRequest(req=>req.url().endsWith('/api/care/children')&&req.method()==='POST');
   await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
   assert.equal((await retryRequest).postDataJSON().id,lostId);
-  await profile.getByText(/کودک نمونه ·/).waitFor();
+  await profile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
   console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
@@ -271,7 +273,6 @@ try{
     return {role:actor.role,session:session.status,workspace:response.status,cases:data.cases.length,children:data.children.length,denied:denied.status,cache:response.headers.get('cache-control')};
   },activeCaseId);
   assert.deepEqual(staffIsolation,{role:'pharmacist',session:200,workspace:200,cases:0,children:0,denied:404,cache:'no-store'});
-  await otherStaffPage.close();
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
   const issueForm=desk.getByTestId('private-care-issue-form');
@@ -297,6 +298,43 @@ try{
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('نمونه instructions',{exact:true}).waitFor();
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
+  const history = cards.getByTestId('private-care-labs-followups');
+  await history.getByTestId('private-lab-toggle-btn').click();
+  const labForm = history.getByTestId('private-lab-form');
+  await labForm.locator('[name=panelLabel]').fill('خلاصه آزمایش ساختگی');
+  await labForm.locator('[name=measuredDate]').fill('۱۴۰۵/۰۹/۱۳');
+  await labForm.locator('[name=urgency]').selectOption('physician_review');
+  await labForm.locator('[name=summaryText]').fill('مقدار آزمایشی ثبت‌شده');
+  await labForm.getByRole('button', { name: 'ذخیره خلاصه آزمایش' }).click();
+  await history.getByText('مقدار آزمایشی ثبت‌شده', { exact: true }).waitFor();
+
+  for (const [caseId, note] of [[activeCaseId, 'پیگیری ساختگی مشترک'], ['', 'پیگیری ساختگی خصوصی']]) {
+    await history.getByTestId('private-followup-toggle-btn').click();
+    const form = history.getByTestId('private-followup-form');
+    await form.locator('[name=caseId]').selectOption(caseId);
+    await form.locator('[name=symptomTrend]').selectOption('unchanged');
+    await form.locator('[name=adherence]').selectOption('as_directed');
+    await form.locator('[name=actionLevel]').selectOption('pharmacist_review');
+    await form.locator('[name=noteText]').fill(note);
+    await form.getByRole('button', { name: 'ثبت پیگیری منزل' }).click();
+    await history.getByText(note, { exact: true }).waitFor();
+  }
+  async function historyFrom(page) {
+    return page.evaluate(async () => {
+      const headers = { 'x-mano-care': '1' };
+      const { context } = await fetch('/api/care/session', { headers }).then(response => response.json());
+      const { labs, followups } = await fetch('/api/care/workspace', {
+        headers: { ...headers, 'x-mano-context': context },
+      }).then(response => response.json());
+      return { labs: labs.map(row => row.summaryText), followups: followups.map(row => row.noteText).sort() };
+    });
+  }
+  await admin.query(readFileSync(new URL('history-records.sql', import.meta.url), 'utf8'));
+  assert.deepEqual(await historyFrom(f), { labs: ['مقدار آزمایشی ثبت‌شده'], followups: ['پیگیری ساختگی خصوصی', 'پیگیری ساختگی مشترک'] });
+  assert.deepEqual(await historyFrom(s), { labs: [], followups: ['پیگیری ساختگی مشترک'] });
+  assert.deepEqual(await historyFrom(otherStaffPage), { labs: [], followups: [] });
+  await otherStaffPage.close();
+  console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
   await cards.getByText(/خانواده · پیگیری آزمایشی/).waitFor();await refresh(desk);await desk.getByText(/خانواده · پیگیری آزمایشی/).waitFor();
   await desk.locator('[name=text]').fill('پاسخ آزمایشی');await desk.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
@@ -378,6 +416,8 @@ try{
   const reviewRows=(await admin.query("SELECT review->>'mode' AS mode,review->>'version' AS version FROM mano_care.cards ORDER BY issued_at")).rows;
   assert.deepEqual(reviewRows,[{mode:'liquid',version:'review-v1'},{mode:'other',version:'review-v1'}]);
   f.once('dialog',d=>d.accept());await oldCard.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await oldCard.getByText('دسترسی داروخانه لغو شده است.').waitFor();
+  assert.deepEqual(await historyFrom(s), { labs: [], followups: [] });
+  assert.deepEqual(await historyFrom(f), { labs: ['مقدار آزمایشی ثبت‌شده'], followups: ['پیگیری ساختگی خصوصی', 'پیگیری ساختگی مشترک'] });
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
   // Withdrawal of a non-recalled, issued card must not expose directions as current.
   const issued=cards.locator('article').filter({has:f.getByText('درخواست اصلاح آزمایشی',{exact:true})});
@@ -429,7 +469,7 @@ try{
   assert.equal((await oldAssertion).status(),401);
   const fresh=await account(recovered.invitation,true);
   const freshProfile=fresh.getByTestId('private-care-profile');
-  await freshProfile.getByText(/کودک نمونه ·/).waitFor();
+  await freshProfile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
   await freshProfile.locator('[name=alias]').fill('کودک دوم آزمایشی');
   await freshProfile.locator('[name=ageMonths]').fill('48');
   await freshProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();

@@ -69,10 +69,10 @@ export const VaccinesScreen: React.FC = () => {
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <form
           onSubmit={handleApplyBirthDate}
-          className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs lg:col-span-5 dark:border-[#264148] dark:bg-[#122226]"
+          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs lg:col-span-5"
         >
           <label htmlFor="vaccine-birthdate-input" className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-            <Calendar className="h-4 w-4 text-[#266B45] dark:text-[#7ED4A3]" />
+            <Calendar className="h-4 w-4 text-[var(--mano-success)]" />
             <span>تاریخ تولد کودک (شمسی یا میلادی)</span>
           </label>
           <div className="flex gap-2">
@@ -83,23 +83,23 @@ export const VaccinesScreen: React.FC = () => {
               value={birthDateInput}
               onChange={(e) => setBirthDateInput(e.target.value)}
               placeholder="مثال: 1403/06/15"
-              className="min-h-[44px] flex-1 rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
+              className="min-h-[44px] flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
             />
             <button
               type="submit"
               data-testid="vaccine-birthdate-apply-btn"
-              className="min-h-[44px] rounded-xl bg-[#0F5C58] px-4 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="min-h-[44px] rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
               تنظیم تاریخ
             </button>
           </div>
           {vaccineBirthDateEpochMs ? (
-            <p className="text-xs text-[#266B45] dark:text-[#7ED4A3]">
+            <p className="text-xs text-[var(--mano-success)]">
               تاریخ تولد فعال: {formatPersianDate(vaccineBirthDateEpochMs)}
             </p>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E0D5] pt-3 text-xs dark:border-[#264148]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--mano-border)] pt-3 text-xs">
             <label className="flex items-center gap-2 font-bold">
               <input
                 type="checkbox"
@@ -107,9 +107,9 @@ export const VaccinesScreen: React.FC = () => {
                 onChange={(e) =>
                   setVaccineReminders({ ...vaccineReminders, enabled: e.target.checked })
                 }
-                className="h-4 w-4 accent-[#0F5C58]"
+                className="h-4 w-4 accent-[var(--mano-primary)]"
               />
-              <Bell className="h-3.5 w-3.5 text-[#0F5C58] dark:text-[#66DFD1]" />
+              <Bell className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
               <span>یادآوری پیش از موعد</span>
             </label>
             <select
@@ -118,7 +118,7 @@ export const VaccinesScreen: React.FC = () => {
                 setVaccineReminders({ ...vaccineReminders, leadDaysBefore: Number(e.target.value) })
               }
               aria-label="تعداد روز یادآور پیش از موعد"
-              className="rounded-lg border border-[#E5E0D5] bg-[#F1F7F5] px-2 py-1 text-xs dark:border-[#264148] dark:bg-[#192F34]"
+              className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-2 py-1 text-xs"
             >
               <option value={1}>۱ روز قبل</option>
               <option value={3}>۳ روز قبل</option>
@@ -128,27 +128,27 @@ export const VaccinesScreen: React.FC = () => {
         </form>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
-          <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">تزریق‌شده</div>
-            <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[#266B45] dark:text-[#7ED4A3]">
+          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs">
+            <div className="text-xs text-[var(--mano-muted)]">تزریق‌شده</div>
+            <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-success)]">
               {toPersianDigits(vaccineSummary.administeredCoreCount)} / {toPersianDigits(vaccineSummary.totalCoreCount)}
             </div>
           </div>
-          <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">نزدیک موعد</div>
-            <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[#74450A] dark:text-[#F0C674]">
+          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs">
+            <div className="text-xs text-[var(--mano-muted)]">نزدیک موعد</div>
+            <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-gold-ink)]">
               {toPersianDigits(vaccineSummary.dueSoonCount)}
             </div>
           </div>
-          <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">عقب‌افتاده</div>
-            <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[#B84231] dark:text-[#F49586]">
+          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs">
+            <div className="text-xs text-[var(--mano-muted)]">عقب‌افتاده</div>
+            <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-danger)]">
               {toPersianDigits(vaccineSummary.overdueCount)}
             </div>
           </div>
-          <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-            <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">نوبت بعدی</div>
-            <div className="mt-1 text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs">
+            <div className="text-xs text-[var(--mano-muted)]">نوبت بعدی</div>
+            <div className="mt-1 text-xs font-extrabold text-[var(--mano-ink)]">
               {vaccineSummary.nextUpcoming ? vaccineSummary.nextUpcoming.definition.titleFa : 'کامل / نامشخص'}
             </div>
           </div>
@@ -164,8 +164,8 @@ export const VaccinesScreen: React.FC = () => {
             onClick={() => setFilter(opt.id)}
             className={`min-h-[40px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
               filter === opt.id
-                ? 'border-[#266B45] bg-[#E7F3E8] text-[#266B45] dark:border-[#7ED4A3] dark:bg-[#173224] dark:text-[#7ED4A3]'
-                : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]'
+                ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
             }`}
           >
             {opt.labelFa}
@@ -178,12 +178,12 @@ export const VaccinesScreen: React.FC = () => {
         {filteredItems.map((item) => {
           const badgeColors =
             item.status === 'ADMINISTERED'
-              ? 'text-[#266B45] dark:text-[#7ED4A3]'
+              ? 'text-[var(--mano-success)]'
               : item.status === 'OVERDUE'
-                ? 'text-[#B84231] dark:text-[#F49586]'
+                ? 'text-[var(--mano-danger)]'
                 : item.status === 'DUE_SOON'
-                  ? 'text-[#74450A] dark:text-[#F0C674]'
-                  : 'text-[#476260] dark:text-[#A4BEB9]';
+                  ? 'text-[var(--mano-gold-ink)]'
+                  : 'text-[var(--mano-muted)]';
 
           const statusText =
             item.status === 'ADMINISTERED'
@@ -202,21 +202,21 @@ export const VaccinesScreen: React.FC = () => {
             <article
               key={item.definition.id}
               data-testid={`vaccine-card-${item.definition.id}`}
-              className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-3 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+              className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-semibold text-[#476260] dark:text-[#A4BEB9]">
+                  <div className="text-xs font-semibold text-[var(--mano-muted)]">
                     {item.definition.milestoneLabelFa}
                     {item.effectiveDueDateEpochMs
                       ? ` · موعد: ${formatPersianDate(item.effectiveDueDateEpochMs)}`
                       : ''}
                   </div>
-                  <h2 className="font-display-fa mt-1 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                  <h2 className="font-display-fa mt-1 text-base font-extrabold text-[var(--mano-ink)]">
                     {item.definition.titleFa}
                   </h2>
                 </div>
-                <Syringe className="h-5 w-5 shrink-0 text-[#266B45] dark:text-[#7ED4A3]" />
+                <Syringe className="h-5 w-5 shrink-0 text-[var(--mano-success)]" />
               </div>
 
               <div className={`flex items-center gap-1.5 text-xs font-bold ${badgeColors}`}>
@@ -228,12 +228,12 @@ export const VaccinesScreen: React.FC = () => {
                 <span>{statusText}</span>
               </div>
 
-              <div className="rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
+              <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
                 <div className="font-bold">واکسن‌های شامل‌شده: {item.definition.vaccinesIncludedFa}</div>
-                <div className="mt-1 text-[#476260] dark:text-[#A4BEB9]">
+                <div className="mt-1 text-[var(--mano-muted)]">
                   روش تجویز: {item.definition.administrationMethodFa}
                 </div>
-                <p className="mt-1 text-[#476260] dark:text-[#A4BEB9]">{item.definition.careNotesFa}</p>
+                <p className="mt-1 text-[var(--mano-muted)]">{item.definition.careNotesFa}</p>
               </div>
 
               <div className="flex flex-wrap gap-2 pt-1">
@@ -242,7 +242,7 @@ export const VaccinesScreen: React.FC = () => {
                     type="button"
                     data-testid={`vaccine-mark-${item.definition.id}`}
                     onClick={() => markVaccineAdministered(item.definition.id, Date.now())}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0F5C58] px-3.5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     <span>ثبت تزریق امروز</span>
@@ -251,7 +251,7 @@ export const VaccinesScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => clearVaccineRecord(item.definition.id)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>بازگردانی وضعیت</span>
@@ -262,7 +262,7 @@ export const VaccinesScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => toggleVaccineDeferred(item.definition.id)}
-                    className="inline-flex min-h-[40px] items-center rounded-xl border border-[#E5E0D5] px-3 text-xs font-semibold text-[#476260] hover:bg-[#F1F7F5] dark:border-[#264148] dark:text-[#A4BEB9] dark:hover:bg-[#192F34]"
+                    className="inline-flex min-h-[40px] items-center rounded-xl border border-[var(--mano-border)] px-3 text-xs font-semibold text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
                   >
                     {item.record?.isDeferred ? 'رفع تعویق' : 'تعویق موقت با نظر پزشک'}
                   </button>

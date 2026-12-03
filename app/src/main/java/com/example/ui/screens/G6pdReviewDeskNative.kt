@@ -1,19 +1,18 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import com.example.domain.util.G6pdReview
 import com.example.domain.util.G6PD_UNKNOWN_FA
-import com.example.ui.components.SectionCard
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoCard
+import com.example.ui.components.ManoInput
 
 @Composable
 fun G6pdReviewDeskNative(){
@@ -23,13 +22,12 @@ fun G6pdReviewDeskNative(){
   var expanded by remember{mutableStateOf(false)}
   val risks=mapOf("HIGH" to "پرخطر","MEDIUM" to "ریسک متوسط","LOW_TO_NO" to "ریسک افزوده کم تا ناچیز")
   val strengths=mapOf("STRONG" to "قوی","MODERATE" to "متوسط","OPTIONAL" to "اختیاری")
-  SectionCard(modifier=Modifier.testTag("g6pd_review_desk")){
-    Text("فاویسم | بازبینی علمی G6PD",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+  ManoCard(title = "فاویسم | بازبینی علمی G6PD", testTag = "g6pd_review_desk"){
     if(data==null){Text("رجیستر قابل اعتبارسنجی نیست؛ بررسی متوقف است.",color=MaterialTheme.colorScheme.error)}
     else{
       Text("نسخه ${data.revision} • ${data.entries.size} ماده منتخب • فقط بررسی داروساز؛ بدون مجوز مصرف.",style=MaterialTheme.typography.bodySmall)
       SelectionContainer{Text("CPIC 2023 — جدول ۲\n${data.source.url}",style=MaterialTheme.typography.bodySmall)}
-      OutlinedTextField(value=query,onValueChange={query=it.take(100)},label={Text("نام دقیق ماده مؤثره (فارسی یا انگلیسی)")},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("g6pd_ingredient_search"))
+      ManoInput(value=query,onValueChange={query=it.take(100)},label="نام دقیق ماده مؤثره (فارسی یا انگلیسی)",testTag="g6pd_ingredient_search")
       if(query.isNotBlank()){
         val found=G6pdReview.find(data,query)
         if(found==null)Text(G6PD_UNKNOWN_FA,style=MaterialTheme.typography.bodySmall)
@@ -38,8 +36,8 @@ fun G6pdReviewDeskNative(){
           Text("قوت توصیه CPIC: ${strengths[found.strength]}؛ نیازمند بررسی بالینی. این نتیجه ایمنی مصرف را تأیید نمی‌کند.",style=MaterialTheme.typography.bodySmall)
         }
       }
-      OutlinedButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text(if(expanded)"بستن فهرست مواد" else "مواد بررسی‌شده در این نسخه")}
-      if(expanded)data.entries.forEach{e->OutlinedButton(onClick={query=e.ingredient},modifier=Modifier.fillMaxWidth()){Text("${e.fa} — ${risks[e.risk]}")}}
+      ManoButton(text = if(expanded)"بستن فهرست مواد" else "مواد بررسی‌شده در این نسخه", onClick={expanded=!expanded}, variant=ManoButtonVariant.Outlined, fullWidth=true)
+      if(expanded)data.entries.forEach{e->ManoButton(text="${e.fa} — ${risks[e.risk]}", onClick={query=e.ingredient}, variant=ManoButtonVariant.Outlined, fullWidth=true)}
       data.limitationsFa.forEach{Text("• $it",style=MaterialTheme.typography.bodySmall)}
     }
   }

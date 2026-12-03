@@ -213,13 +213,13 @@ export const SyrupScannerScreen: React.FC = () => {
 
       {/* Image Upload & Calibrated Quick Presets */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="space-y-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs lg:col-span-6 dark:border-[#264148] dark:bg-[#122226]">
-          <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
+        <div className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs lg:col-span-6">
+          <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
             <Camera className="h-4 w-4" />
             <span>۱. بارگذاری تصویر برچسب دارو یا انتخاب سریع فرمولاسیون</span>
           </h2>
 
-          <label className="flex min-h-[110px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#BCDCE9] bg-[#E1F1F7]/50 p-4 text-center transition-colors hover:border-[#165E7D] dark:border-[#28536B] dark:bg-[#142E3D]/50">
+          <label className="flex min-h-[110px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/50 p-4 text-center transition-colors hover:border-[var(--mano-info)]">
             <input
               type="file"
               accept="image/*"
@@ -227,17 +227,17 @@ export const SyrupScannerScreen: React.FC = () => {
               className="sr-only"
             />
             {scanning ? (
-              <div className="flex items-center gap-2 text-xs font-bold text-[#165E7D] dark:text-[#75C9EE]">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-info)]">
                 <Loader2 className="h-5 w-5 animate-spin" />
                 <span>در حال خواندن غلظت روی برچسب...</span>
               </div>
             ) : (
               <>
-                <ScanLine className="h-7 w-7 text-[#165E7D] dark:text-[#75C9EE]" />
-                <span className="mt-2 text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+                <ScanLine className="h-7 w-7 text-[var(--mano-info)]" />
+                <span className="mt-2 text-xs font-bold text-[var(--mano-ink)]">
                   انتخاب عکس برچسب شربت یا قطره (تحلیل با هوش مصنوعی)
                 </span>
-                <span className="mt-0.5 text-[11px] text-[#476260] dark:text-[#A4BEB9]">
+                <span className="mt-0.5 text-[11px] text-[var(--mano-muted)]">
                   یا در پایین از دکمه‌های فرمولاسیون استاندارد استفاده کنید
                 </span>
               </>
@@ -248,7 +248,7 @@ export const SyrupScannerScreen: React.FC = () => {
             <button
               type="button"
               onClick={handleCancelScan}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#F2C9BE] bg-[#FCECE7] px-3.5 text-xs font-bold text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
             >
               <XCircle className="h-4 w-4" />
               <span>لغو اسکن تصویر</span>
@@ -259,7 +259,7 @@ export const SyrupScannerScreen: React.FC = () => {
             <img
               src={previewUrl}
               alt="پیش‌نمایش برچسب شربت"
-              className="max-h-48 w-full rounded-2xl border border-[#E5E0D5] object-contain dark:border-[#264148]"
+              className="max-h-48 w-full rounded-2xl border border-[var(--mano-border)] object-contain"
             />
           ) : null}
 
@@ -267,7 +267,7 @@ export const SyrupScannerScreen: React.FC = () => {
           {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
 
           <div>
-            <div className="mb-2 text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+            <div className="mb-2 text-xs font-bold text-[var(--mano-ink)]">
               فرمولاسیون‌های استاندارد رایج (برای تطبیق فوری):
             </div>
             <div className="flex flex-wrap gap-2">
@@ -279,8 +279,8 @@ export const SyrupScannerScreen: React.FC = () => {
                   onClick={() => applyPreset(f)}
                   className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold ${
                     presetOverride?.id === f.id
-                      ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
-                      : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                      ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                   }`}
                 >
                   {f.shortLabelFa}
@@ -290,7 +290,7 @@ export const SyrupScannerScreen: React.FC = () => {
           </div>
 
           {/* Editable Verification Fields — editing any resets parentVerified */}
-          <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[#E5E0D5] sm:grid-cols-2 dark:border-[#264148]">
+          <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[var(--mano-border)] sm:grid-cols-2">
             <div>
               <label className="block text-xs font-bold">مقدار ماده مؤثره (mg)</label>
               <input
@@ -301,7 +301,7 @@ export const SyrupScannerScreen: React.FC = () => {
                   setPresetOverride(null);
                   setParentVerified(false);
                 }}
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
               />
             </div>
             <div>
@@ -314,7 +314,7 @@ export const SyrupScannerScreen: React.FC = () => {
                   setPresetOverride(null);
                   setParentVerified(false);
                 }}
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm tabular-nums dark:border-[#264148] dark:bg-[#192F34]"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
               />
             </div>
           </div>
@@ -322,12 +322,12 @@ export const SyrupScannerScreen: React.FC = () => {
 
         {/* Verification & Preview Column */}
         <div className="space-y-4 lg:col-span-6">
-          <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-5 space-y-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-4 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+              <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 {reconciled.drugNameFa}
               </h2>
-              <span className="tabular-nums text-xs font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
+              <span className="tabular-nums text-xs font-extrabold text-[var(--mano-info)]">
                 {reconciled.concentrationDisplayFa}
               </span>
             </div>
@@ -341,13 +341,13 @@ export const SyrupScannerScreen: React.FC = () => {
             ) : null}
 
             {/* Mandatory Unchecked Verification Checkbox */}
-            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#EAD19E] bg-[#FBF1DC] p-4 text-xs font-bold leading-5 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-xs font-bold leading-5 text-[var(--mano-gold-ink)]">
               <input
                 type="checkbox"
                 data-testid="scanner-parent-verify-checkbox"
                 checked={parentVerified}
                 onChange={(e) => setParentVerified(e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[#0F5C58]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
               />
               <span>
                 من والد کودک با نگاه مستقیم به بطری و جعبه دارو تأیید می‌کنم که نام ماده مؤثره و غلظت ({reconciled.concentrationDisplayFa}) دقیقاً با برچسب واقعی مطابقت دارد.
@@ -377,7 +377,7 @@ export const SyrupScannerScreen: React.FC = () => {
               data-testid="scanner-forward-calculator-btn"
               disabled={!parentVerified || !reconciled.matchedFormulation}
               onClick={handleOpenCalculator}
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0F5C58] px-4 text-sm font-bold text-white hover:bg-[#0B4643] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Calculator className="h-4 w-4" />
               <span>انتقال به محاسبه‌گر دوز و ثبت نوبت</span>
@@ -385,14 +385,14 @@ export const SyrupScannerScreen: React.FC = () => {
           </div>
 
           {savedSyrupScans.length > 0 ? (
-            <section className="rounded-[20px] border border-[#E5E0D5] bg-white p-4 space-y-2 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-              <h3 className="text-xs font-extrabold text-[#476260] dark:text-[#A4BEB9]">
+            <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 space-y-2 shadow-xs">
+              <h3 className="text-xs font-extrabold text-[var(--mano-muted)]">
                 آخرین بطری‌های بررسی‌شده
               </h3>
               {savedSyrupScans.slice(0, 3).map((s) => (
                 <div key={s.id} className="flex items-center justify-between text-xs py-1">
                   <span className="font-bold">{s.detectedDrugNameFa}</span>
-                  <span className="tabular-nums text-[#476260] dark:text-[#A4BEB9]">
+                  <span className="tabular-nums text-[var(--mano-muted)]">
                     {s.mgAmount}mg / {s.perMlAmount}mL
                   </span>
                 </div>
@@ -402,8 +402,8 @@ export const SyrupScannerScreen: React.FC = () => {
         </div>
       </section>
 
-      <div className="rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-xs text-[#476260] flex items-center gap-2 dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]">
-        <ShieldAlert className="h-4 w-4 shrink-0 text-[#945B10] dark:text-[#F0C674]" />
+      <div className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-xs text-[var(--mano-muted)] flex items-center gap-2">
+        <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--mano-gold)]" />
         <span>هیچ تصویر اسکن‌شده‌ای جایگزین خواندن مستقیم برچسب دارو توسط والد یا داروساز نیست.</span>
       </div>
 

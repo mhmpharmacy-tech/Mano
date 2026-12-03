@@ -69,7 +69,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                 setEditorOpen(true);
               }}
               data-testid="treatment-add-med-btn"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[#0F5C58] px-3.5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>افزودن دارو</span>
@@ -77,7 +77,7 @@ export const TreatmentPlanScreen: React.FC = () => {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
             >
               <ClipboardCopy className="h-4 w-4" />
               <span>کپی برنامه</span>
@@ -85,7 +85,7 @@ export const TreatmentPlanScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
             >
               <Printer className="h-4 w-4" />
               <span>چاپ</span>
@@ -95,7 +95,7 @@ export const TreatmentPlanScreen: React.FC = () => {
       />
 
       {legacyRows.length > 0 ? (
-        <aside data-testid="treatment-legacy-notice" className="rounded-2xl border border-[#EAD19E] bg-[#FBF1DC] p-4 text-xs leading-6 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
+        <aside data-testid="treatment-legacy-notice" className="rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-xs leading-6 text-[var(--mano-gold-ink)]">
           <p className="font-bold">نمونه‌های دارویی قدیمی از برنامه فعال کنار گذاشته شدند.</p>
           <p>این موارد دستور مصرف شما یا نسخه تأییدشده نیستند. اطلاعات قبلی برای بازبینی نگهداری شده و در نوبت‌های امروز محاسبه نمی‌شود.</p>
           <details className="mt-2">
@@ -142,7 +142,7 @@ export const TreatmentPlanScreen: React.FC = () => {
               type="checkbox"
               checked={false}
               disabled
-              className="h-4 w-4 accent-[#0F5C58]"
+              className="h-4 w-4 accent-[var(--mano-primary)]"
             />
             <Bell className="h-4 w-4" />
             <span>یادآور خودکار در دسترس نیست؛ ثبت نوبت‌ها دستی است.</span>
@@ -160,7 +160,7 @@ export const TreatmentPlanScreen: React.FC = () => {
         {/* Medications List */}
         <div className="space-y-4">
           {treatmentPlan.medications.length === 0 ? (
-            <div data-testid="treatment-empty-state" className="rounded-2xl border border-dashed border-[#E5E0D5] bg-white/75 p-6 text-center dark:border-[#264148] dark:bg-[#192F34]">
+            <div data-testid="treatment-empty-state" className="rounded-2xl border border-dashed border-[var(--mano-border)] bg-[var(--mano-surface)]/75 p-6 text-center dark:bg-[var(--mano-surface-soft)]">
               <h3 className="font-display-fa text-base font-extrabold">هنوز دارویی ثبت نکرده‌اید</h3>
               <p className="mt-2 text-sm leading-7 opacity-80">پس از دریافت دستور مکتوب پزشک یا برچسب داروخانه، اطلاعات دارو را خودتان وارد کنید.</p>
               <p className="mt-1 text-xs leading-6 opacity-80">این یادداشت محلی، نسخه یا پیشنهاد درمان نیست.</p>
@@ -174,13 +174,13 @@ export const TreatmentPlanScreen: React.FC = () => {
               <article
                 key={med.id}
                 data-testid={`treatment-med-${med.id}`}
-                className="rounded-2xl border border-[#E5E0D5] bg-white/90 p-4 space-y-3 dark:border-[#264148] dark:bg-[#192F34]"
+                className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)]/90 p-4 space-y-3 dark:bg-[var(--mano-surface-soft)]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <span className="text-xs font-bold opacity-75">{formLabel} · {med.scheduleLabelFa}</span>
                     <h3 className="font-display-fa text-base font-extrabold">{med.nameWithStrengthFa}</h3>
-                    <div className="mt-1 text-sm font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+                    <div className="mt-1 text-sm font-bold text-[var(--mano-primary)]">
                       مقدار مصرف: {med.doseAmountFa}
                     </div>
                     {med.foodRelationFa ? <div className="text-xs opacity-80">دستور ثبت‌شده درباره غذا: {med.foodRelationFa}</div> : null}
@@ -194,7 +194,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                         setEditorOpen(true);
                       }}
                       aria-label={`ویرایش ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#E5E0D5] dark:border-[#264148]"
+                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[var(--mano-border)]"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -202,7 +202,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                       type="button"
                       onClick={() => deleteTreatmentMedication(med.id)}
                       aria-label={`حذف ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[#E5E0D5] text-[#B84231] dark:border-[#264148] dark:text-[#F49586]"
+                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[var(--mano-border)] text-[var(--mano-danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -210,7 +210,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                 </div>
 
                 {med.counselingNoteFa ? (
-                  <p className="rounded-xl border border-[#EAD19E]/60 bg-[#FBF1DC] p-3 text-xs leading-5 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F8E3B8]">
+                  <p className="rounded-xl border border-[var(--mano-gold-border)]/60 bg-[var(--mano-gold-soft)] p-3 text-xs leading-5 text-[var(--mano-gold-ink)] dark:border-[var(--mano-gold-border)]">
                     {med.counselingNoteFa}
                   </p>
                 ) : null}
@@ -228,8 +228,8 @@ export const TreatmentPlanScreen: React.FC = () => {
                         onClick={() => toggleTreatmentSlot(med.id, slotNum)}
                         className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold tabular-nums transition-colors ${
                           doneTime
-                            ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
-                            : 'border-[#E5E0D5] bg-white text-[#122B2A] hover:border-[#0F5C58] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
+                            ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                            : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] hover:border-[var(--mano-primary)]'
                         }`}
                       >
                         <CheckCircle2 className="h-4 w-4" />
@@ -247,7 +247,7 @@ export const TreatmentPlanScreen: React.FC = () => {
         </div>
 
         {treatmentPlan.storageInstructionFa ? (
-          <div className="rounded-2xl border border-[#E5E0D5]/70 bg-white/70 p-4 text-xs leading-6 dark:border-[#264148] dark:bg-[#122226]/70">
+          <div className="rounded-2xl border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/70 p-4 text-xs leading-6 dark:border-[var(--mano-border)]">
             <span className="font-bold">شرایط نگهداری ثبت‌شده: </span>
             {treatmentPlan.storageInstructionFa}
           </div>

@@ -37,17 +37,11 @@ import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -69,8 +63,12 @@ import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
 import com.example.ui.components.AlertSeverity
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
 import com.example.ui.components.ManoCircularProgressSize
+import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
@@ -177,24 +175,25 @@ fun SyrupScannerScreen(
         SectionCard(modifier = Modifier.testTag("syrup_scanner_actions_card")) {
           Text("۱. انتخاب تصویر برچسب یا ورود مستقیم اطلاعات بطری", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
           Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(
+            ManoButton(
+              text = "انتخاب عکس برچسب",
               onClick = {
                 photoPickerLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
               },
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_pick_photo_btn"),
-            ) {
-              Icon(Icons.Rounded.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(6.dp))
-              Text("انتخاب عکس برچسب")
-            }
-            OutlinedButton(
+              leadingIcon = Icons.Rounded.PhotoLibrary,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "scanner_pick_photo_btn",
+            )
+            ManoButton(
+              text = "ورود دستی برچسب",
               onClick = onStartManualFallback,
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_manual_btn"),
-            ) {
-              Icon(Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
-              Spacer(Modifier.width(6.dp))
-              Text("ورود دستی برچسب")
-            }
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.Edit,
+              contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+              modifier = Modifier.weight(1f),
+              testTag = "scanner_manual_btn",
+            )
           }
 
           Text("یا انتخاب فرآورده استاندارد کالیبره‌شده:", style = MaterialTheme.typography.labelMedium)
@@ -273,19 +272,21 @@ fun SyrupScannerScreen(
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 Text("۲. بررسی و ویرایش مقادیر برچسب", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                TextButton(onClick = onResetScanner, modifier = Modifier.minimumInteractiveComponentSize()) {
-                  Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text("پاک‌کردن")
-                }
+                ManoButton(
+                  text = "پاک‌کردن",
+                  onClick = onResetScanner,
+                  variant = ManoButtonVariant.Outlined,
+                  leadingIcon = Icons.Rounded.Refresh,
+                  contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                )
               }
 
-              OutlinedTextField(
+              ManoInput(
                 value = if (analysis.drugNameFa == "UNKNOWN") "" else analysis.drugNameFa,
                 onValueChange = onEditDrugName,
-                label = { Text("نام دارو (یا UNKNOWN در صورت ناخوانا بودن)") },
+                label = "نام دارو (یا UNKNOWN در صورت ناخوانا بودن)",
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("scanner_drug_name_input"),
+                testTag = "scanner_drug_name_input",
               )
 
               Text("ماده مؤثر و شکل دارو:", style = MaterialTheme.typography.labelLarge)
@@ -307,7 +308,7 @@ fun SyrupScannerScreen(
               }
 
               Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
+                ManoInput(
                   value = mgInput,
                   onValueChange = { raw ->
                     mgInput = raw
@@ -315,12 +316,14 @@ fun SyrupScannerScreen(
                     val parsedPerMl = ClinicalNumberInput.decimal(perMlInput)
                     onAdjustStrength(parsedMg, parsedPerMl)
                   },
-                  label = { Text("مقدار mg (مثلاً 120)") },
+                  label = "مقدار mg (مثلاً 120)",
                   singleLine = true,
+                  forceLtrValue = true,
                   keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                  modifier = Modifier.weight(1f).testTag("scanner_mg_input"),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_mg_input",
                 )
-                OutlinedTextField(
+                ManoInput(
                   value = perMlInput,
                   onValueChange = { raw ->
                     perMlInput = raw
@@ -328,10 +331,12 @@ fun SyrupScannerScreen(
                     val parsedPerMl = ClinicalNumberInput.decimal(raw)
                     onAdjustStrength(parsedMg, parsedPerMl)
                   },
-                  label = { Text("در چند mL (مثلاً 5)") },
+                  label = "در چند mL (مثلاً 5)",
                   singleLine = true,
+                  forceLtrValue = true,
                   keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                  modifier = Modifier.weight(1f).testTag("scanner_perml_input"),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_perml_input",
                 )
               }
 
@@ -377,27 +382,28 @@ fun SyrupScannerScreen(
 
               val canSave = analysis.parentVerified && analysis.mgPerMl != null && analysis.mgPerMl > 0.0
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
+                ManoButton(
+                  text = if (isCloudSignedIn) "ذخیره ابری" else "ذخیره محلی",
                   onClick = onConfirmSaveOnly,
+                  variant = ManoButtonVariant.Secondary,
                   enabled = canSave,
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_save_only_btn"),
-                ) {
-                  Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text(if (isCloudSignedIn) "ذخیره ابری" else "ذخیره محلی")
-                }
-                Button(
+                  leadingIcon = Icons.Rounded.Save,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_save_only_btn",
+                )
+                ManoButton(
+                  text = "تایید و محاسبه سرنگ",
                   onClick = {
-                    val mgPerMl = analysis.mgPerMl ?: return@Button
+                    val mgPerMl = analysis.mgPerMl ?: return@ManoButton
                     onConfirmSaveAndOpen3D(analysis.matchedFormulationId, analysis.drugNameFa, mgPerMl)
                   },
                   enabled = canSave,
-                  modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("scanner_open_dose_btn"),
-                ) {
-                  Icon(Icons.Rounded.Medication, contentDescription = null, modifier = Modifier.size(16.dp))
-                  Spacer(Modifier.width(4.dp))
-                  Text("تایید و محاسبه سرنگ")
-                }
+                  leadingIcon = Icons.Rounded.Medication,
+                  contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                  modifier = Modifier.weight(1f),
+                  testTag = "scanner_open_dose_btn",
+                )
               }
             }
           }
@@ -424,12 +430,18 @@ fun SyrupScannerScreen(
                 Text(scan.drugNameFa, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text("${scan.concentrationDisplayFa} • ${scan.confidenceLevel}", style = MaterialTheme.typography.bodySmall, color = tealAccent)
               }
-              TextButton(onClick = { onLoadSavedScan(scan) }, modifier = Modifier.minimumInteractiveComponentSize()) {
-                Text("بازبینی")
-              }
-              IconButton(onClick = { onDeleteSavedScan(scan) }, modifier = Modifier.minimumInteractiveComponentSize()) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف برچسب ذخیره‌شده", tint = MaterialTheme.colorScheme.error)
-              }
+              ManoButton(
+                text = "بازبینی",
+                onClick = { onLoadSavedScan(scan) },
+                variant = ManoButtonVariant.Outlined,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+              )
+              ManoIconButton(
+                icon = Icons.Rounded.DeleteOutline,
+                contentDescription = "حذف برچسب ذخیره‌شده",
+                onClick = { onDeleteSavedScan(scan) },
+                tint = MaterialTheme.colorScheme.error,
+              )
             }
           }
         }
@@ -437,17 +449,28 @@ fun SyrupScannerScreen(
 
       item {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          OutlinedButton(onClick = onOpenMyChildProfile, modifier = Modifier.weight(1f).minimumInteractiveComponentSize()) {
-            Text("پرونده کودک", maxLines = 1)
-          }
-          OutlinedButton(onClick = onOpenMedicinesSyringe, modifier = Modifier.weight(1f).minimumInteractiveComponentSize()) {
-            Text("سرنگ آموزشی", maxLines = 1)
-          }
-          OutlinedButton(onClick = onOpenAskPharmacist, modifier = Modifier.weight(1f).minimumInteractiveComponentSize()) {
-            Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(4.dp))
-            Text("داروساز", maxLines = 1)
-          }
+          ManoButton(
+            text = "پرونده کودک",
+            onClick = onOpenMyChildProfile,
+            variant = ManoButtonVariant.Secondary,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
+          ManoButton(
+            text = "سرنگ آموزشی",
+            onClick = onOpenMedicinesSyringe,
+            variant = ManoButtonVariant.Secondary,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
+          ManoButton(
+            text = "داروساز",
+            onClick = onOpenAskPharmacist,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.LocalPharmacy,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f),
+          )
         }
       }
     }
