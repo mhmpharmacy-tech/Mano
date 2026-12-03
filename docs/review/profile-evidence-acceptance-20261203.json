@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 56,
-  "coreSafetyPending": 82,
-  "linkedProductsInReviewedProfiles": 204,
+  "coreSafetyReviewed": 59,
+  "coreSafetyPending": 79,
+  "linkedProductsInReviewedProfiles": 210,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -1956,6 +1956,102 @@
       "verifiedScope": "General cerumenolytic safety boundary below age 3 and nonintact tympanic membrane only; no direct confirmation of phenol-glycerin formulation or pediatric safety.",
       "remaining": [
         "Complete claim-by-claim monograph validation, interactions, formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "pimecrolimus-skin",
+      "active": "پیمکرولیموس",
+      "productKeys": [
+        "family:exidel-aburaihan-cream-30",
+        "family:pimoderm-tehranchemie-cream-15",
+        "family:pimoderm-tehranchemie-cream-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6601e43e-ce7d-446a-8568-8e7b24b86f06",
+          "section": "Sections 1, 2 and boxed warning: indication, age and intermittent use",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US 1% cream: second-line mild-to-moderate atopic dermatitis in non-immunocompromised patients aged 2 years or older when other prescription topical therapy is inadequate or inadvisable; avoid continuous long-term use and occlusive dressings. This is label-specific, not Iranian authorization."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "tacrolimus-skin",
+      "active": "تاکرولیموس",
+      "productKeys": [
+        "family:tacril-tehranchemie-003-30",
+        "family:tacril-tehranchemie-01-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c2d2e3a1-f346-4245-b445-6dd44e371180",
+          "section": "Indications and Usage, Boxed Warning, Pediatric Use (March 2025)",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US label: second-line moderate-to-severe atopic dermatitis; only 0.03% indicated for ages 2–15; neither strength indicated below age 2. Avoid continuous long-term use and occlusion; malignancy reports do not establish causality."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "clotrimazole-betamethasone-skin",
+      "active": "کلوتریمازول + بتامتازون دی‌پروپیونات",
+      "productKeys": [
+        "family:clotrimazole-betamethasone-caspian-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e947a6be-90ae-40d8-b9dd-afa14a66bb9d",
+          "section": "Indications and Usage; Pediatric Use; adrenal suppression and diaper dermatitis",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "section": "Key points and Overview (2026-10-21): avoid steroid creams in suspected ringworm",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "US combination cream indicated for selected inflammatory dermatophytoses from age 17; avoid in younger patients, diaper dermatitis and occlusion. Pediatric adrenal suppression documented. CDC advises against steroid self-treatment of suspected ringworm."
+      ],
+      "remaining": [
+        "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
         "Current Iranian label and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
