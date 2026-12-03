@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.6",
+    "base": "2026-12-03.7",
     "family": "2026-12-03.43"
   },
   "groups": {
@@ -1081,11 +1081,12 @@
         "ویتامین D"
       ],
       "sources": [
+        "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
         "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "manufacturer_reference",
       "photoReference": null,
-      "note": "هویت و وزن حجمی گزارش فروشگاه؛ مقدار و تولیدکننده دقیق برچسب نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص.",
+      "note": "هویت و وزن حجمی گزارش فروشگاه؛ مقدار و تولیدکننده دقیق برچسب نامشخص. هویت اولیه؛ IRC، برچسب، موجودی و تأیید بالینی نامشخص. صفحه رسمی برند برای نسخه بین‌المللی 1500 IU ویتامین A و 400 IU ویتامین D3 در هر mL گزارش می‌کند؛ غلظت، شکل شیمیایی ویتامین A، تولیدکننده و دستور مصرف برچسب ایرانی هنوز تأیید نشده‌اند. بسته 30 mL گزارش بازار ایران است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1095,7 +1096,14 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      }
     },
     {
       "key": "base:zisttakhmir-pedilact",
