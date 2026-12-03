@@ -33,8 +33,8 @@ test('every registry group remains stable and disjoint',()=>{
  }
  assert.equal(seen.size,206);
 });
-test('all seven storage records reference actual catalog keys and remain distinct',()=>{
- assert.equal(registry.storage.length,7);
+test('all eight storage records reference actual catalog keys and remain distinct',()=>{
+ assert.equal(registry.storage.length,8);
  for(const row of registry.storage){
   assert.ok(data.items.some(p=>p.key===row.key));
   assert.deepEqual(productStorageEvidence(row.key),row);
@@ -50,4 +50,14 @@ test('supplements and all other non-medicine products always keep their own iden
  for(const row of other)assert.deepEqual(reportedBrandGroup(row),[]);
  const groupedKeys=new Set(registry.brandGroups.flatMap(g=>g.keys));
  for(const row of other)assert.ok(!groupedKeys.has(row.key),row.key);
+});
+
+test('partial manufacturer storage statement must not infer the constituted suspension lifetime',()=>{
+ const p=productStorageEvidence('family:nystatin-kimazi');
+ assert.ok(p);
+ assert.match(p.before,/مرحله نگهداری.*تفکیک نشده/);
+ assert.match(p.after,/مشخص نشده/);
+ assert.match(p.discard,/مشخص نشده/);
+ assert.equal(productStorageEvidence('family:nystat-jaber'),undefined);
+ assert.equal(productStorageEvidence('family:nystatin-emad'),undefined);
 });
