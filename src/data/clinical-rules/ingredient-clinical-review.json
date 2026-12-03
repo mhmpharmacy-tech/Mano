@@ -3939,6 +3939,33 @@
       "status": "NEEDS_CLINICAL_REVIEW",
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "id": "supplement-pediabest-multivitamin-syrup-review",
+      "active": "مولتی‌ویتامین",
+      "forms": [
+        "شربت"
+      ],
+      "className": "مولتی‌ویتامین خوراکی؛ مرجع اولیه",
+      "scope": "بررسی دریافت تغذیه‌ای و نیاز واقعی؛ مولتی‌ویتامین جایگزین رژیم متعادل یا درمان کمبود مشخص نیست. اثربخشی اختصاصی این محصول در افزایش اشتها، رشد، ایمنی یا کم‌خونی تأیید نشده است.",
+      "warnings": [
+        "صفحه رسمی بین‌المللی نشان +2 سال دارد اما در احتیاطات حد زیر یک سال ذکر شده است؛ مرجع ایرانی طعم پرتقال و دستور متفاوت گزارش می‌کند. هیچ سن، مقدار یا طعم از نسخه خارجی به برچسب ایران منتقل نشود.",
+        "در جدول فروشگاهی ایرانی آهن و روی ذکر نشده‌اند؛ از متن تبلیغاتی نتیجه وجود یا عدم وجود قطعی آن‌ها نگیرید. نسخه آهن و زینک و قطره مولتی‌ویتامین جدا هستند.",
+        "دریافت تجمعی ویتامین A و D، شکل ویتامین A، واحد هر ماده و حدود بالای وابسته به سن بررسی شوند."
+      ],
+      "interactions": [
+        "ترکیب کامل، مکمل‌های همزمان و داروها باید بررسی شوند؛ فهرست تداخلات کامل نیست."
+      ],
+      "administration": "برچسب جاری ایران، سن، واحد وعده و شرایط نگهداری پس از بازکردن تأیید شود؛ دوز ارائه نشود.",
+      "source": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "sourceSection": "NIH ODS MVM; AAP nutrition guidance: https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx?form=HealthyChildren; international brand identity (not Iranian label): https://www.pediabest.com/multivitamin/; Iranian retail composition: https://darunex.com/product/pediabest-multivitamin-syrup/; original market reference: https://sabads.com/product/pedia-best-multivitamin/",
+      "dose": null,
+      "productKeys": [
+        "family:pediabest-multivitamin"
+      ],
+      "status": "NEEDS_CLINICAL_REVIEW",
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
