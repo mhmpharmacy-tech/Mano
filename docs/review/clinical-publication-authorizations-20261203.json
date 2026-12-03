@@ -76,7 +76,8 @@
     "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
     "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations.",
     "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable.",
-    "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization."
+    "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization.",
+    "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization."
   ],
   "pendingClaims": [
     {
@@ -448,6 +449,81 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
+    },
+    {
+      "id": "infant-colic-simethicone-evidence",
+      "profileId": "simethicone-drops",
+      "textFa": "در کارآزمایی کنترل‌شده، سایمتیکون نسبت به دارونما برای کولیک شیرخوار برتری نشان نداده است؛ درمان علامتی گاز معادل درمان کولیک نیست.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Infantile colic: Management and outcome, linked trial abstract",
+          "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/64%2C84%2C85",
+          "type": "linked research abstract",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
+    },
+    {
+      "id": "constipation-laxative-selection-2026",
+      "profileId": "lactulose-syrup",
+      "textFa": "در یبوست عملکردی کودکان، راهنمای ۲۰۲۶ برای PEG توصیه قوی ارائه می‌کند و لاکتولوز نیز جایگاه درمانی دارد؛ انتخاب بر اساس وضعیت کودک انجام شود.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN/NASPGHAN",
+          "title": "Guideline 2026",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "What's new in pediatrics",
+          "url": "https://www.uptodate.com/contents/2841",
+          "type": "indexed excerpt",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
+    },
+    {
+      "id": "mebendazole-metronidazole-safety",
+      "profileId": "metronidazole-suspension",
+      "textFa": "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود.",
+      "evidence": [
+        {
+          "publisher": "DailyMed",
+          "title": "EMVERM prescribing information",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+          "type": "US drug label",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
+    },
+    {
+      "id": "varicella-acyclovir-not-routine",
+      "profileId": "acyclovir-oral-suspension",
+      "textFa": "آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم به‌صورت روتین توصیه نمی‌شود؛ کودک پرخطر یا بیماری شدید نیازمند ارزیابی تخصصی است.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Clinical guidance for people at risk for severe varicella",
+          "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+          "type": "clinical guidance citing AAP",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
     }
   ]
 }
