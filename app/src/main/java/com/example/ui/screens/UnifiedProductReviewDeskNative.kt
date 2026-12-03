@@ -285,7 +285,9 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
   if(origin=="base"){
    val category=p.optString("categoryId")
    val overrideGroup = p.opt("reviewGroup")
-   if (overrideGroup != null && (category != "calcium_growth" || overrideGroup != "supplement")) return emptyList()
+   if (overrideGroup != null &&
+       !(category == "calcium_growth" && overrideGroup == "supplement") &&
+       !(category == "infant_formula" && overrideGroup == "special_formula")) return emptyList()
    val group = overrideGroup ?: mapping[category] ?: return emptyList()
    if(x.opt("group")!=group||x.opt("sourceCategory")!=category||!x.has("drugGroup")||!x.isNull("drugGroup")||x.opt("name")!=p.opt("nameFa"))return emptyList()
   }else if(x.opt("group")!=p.opt("category")||x.opt("sourceCategory")!=p.opt("category")||x.opt("drugGroup")!=p.opt("drugGroup")||x.opt("name")!=p.opt("name"))return emptyList()

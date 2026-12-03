@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.2",
+    "base": "2026-12-03.3",
     "family": "2026-12-03.40"
   },
   "groups": {
@@ -2463,7 +2463,7 @@
       "id": "aptamil-pepti-1",
       "origin": "base",
       "name": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)",
-      "group": "formula",
+      "group": "special_formula",
       "sourceCategory": "infant_formula",
       "company": null,
       "pack": "400 g",
@@ -2474,8 +2474,8 @@
         "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/"
       ],
       "sourceStatus": "retail_reference",
-      "photoReference": null,
-      "note": "فرمول تخصصی مرحله ۱ طبق منبع؛ با پپتی ۲ و جونیور یکسان فرض نشود. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده.",
+      "photoReference": "https://payadaroo.com/wp-content/uploads/2022/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1-Nutricia-Aptamil-Pepti-1-Milk-Powder-400g.jpg",
+      "note": "نمای جعبه در مرجع داروخانه ایرانی «Pepti 1 Allergy Care» است. روی نمای قوطی در این مرجع عبارت SYNEO دیده نمی‌شود. تصویر آرشیوی نشان SYNEO دارد. عکس جدید برای مقایسه برچسب ثبت شده و نشان داروخانه روی آن دیده می‌شود. وزن ۴۰۰ گرم طبق صفحه محصول است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -2729,8 +2729,8 @@
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-3-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1-%D8%B3%D8%A7%D9%84%DA%AF%DB%8C-%D8%A8/"
       ],
       "sourceStatus": "retail_reference",
-      "photoReference": null,
-      "note": "مرحله ۳؛ نسخه بالای یک سال. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده.",
+      "photoReference": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8a8d8a8d984d8a7daa9-3-d985db8cd984d988d9bed8a7-d985d986d8a7d8b3d8a8-d8a7d8b2-dbb1-d8b3d8a7d984daafdb8c-d8a8_655807f1cebac.jpeg",
+      "note": "نمای فارسی بسته میلوپا و عبارت «از یک سالگی به بعد» با رکورد مرحله ۳ سازگار است. وزن ۴۰۰ گرم طبق صفحه داروخانه است. عکس جلوی بسته برای بازبینی ثبت شد.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -2949,8 +2949,8 @@
         "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/"
       ],
       "sourceStatus": "retail_reference",
-      "photoReference": null,
-      "note": "مرحله ۲؛ قوطی ۴۰۰ گرم. داده اولیه هویت، نه توصیه انتخاب یا آماده‌سازی؛ IRC، برچسب و موجودی فعلی تأیید نشده.",
+      "photoReference": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8b3d988d9bed8b1d8a7d985db8cd984-dbb2-d981d8a7d8b3daa9d8a7-d8a7d8b2-dbb6-d8aad8a7-dbb1dbb2-d985d8a7d987-dbb4_655175e82b00f.jpeg",
+      "note": "شماره ۲ و نام سوپرامیل روی نمای فارسی قوطی خواناست. وزن ۴۰۰ گرم طبق صفحه داروخانه است. عکس جلوی بسته برای بازبینی ثبت شد.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,

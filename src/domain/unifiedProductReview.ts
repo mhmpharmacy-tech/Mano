@@ -1,5 +1,6 @@
 import data from '../data/clinical-rules/unified-product-review.json';
 import base from '../data/clinical-rules/iran-product-evidence.json';
+import { validReviewGroup } from './iranProductEvidence.ts';
 import family from '../data/clinical-rules/family-care-intake.json';
 type CatalogRow = typeof data.items[number];
 type ReportedIdentity = Record<keyof NonNullable<CatalogRow['reportedIdentity']>, string | null>;
@@ -21,7 +22,7 @@ export function validateUnifiedProductReview(input:unknown=data):boolean{
   if(x.origin==='base'){
    const p=base.products.find(p=>p.id===x.id);
    if(!p||!Object.hasOwn(baseGroups,p.categoryId))return false;
-   if(p.reviewGroup!==undefined&&(p.categoryId!=='calcium_growth'||p.reviewGroup!=='supplement'))return false;
+   if(!validReviewGroup(p.categoryId,p.reviewGroup))return false;
    if(x.group!==(p.reviewGroup??baseGroups[p.categoryId])||x.drugGroup!==null||x.reportedIdentity!==null||x.name!==p.nameFa||x.company!==p.manufacturer||x.pack!==p.pack||x.sourceCategory!==p.categoryId||x.sourceStatus!==p.status||x.photoReference!==p.photoReference||x.note!==p.note||JSON.stringify(x.sources)!==JSON.stringify(p.sources)||JSON.stringify(x.ingredients)!==JSON.stringify(p.ingredients))return false;
   }else{
    const p=family.products.find(p=>p.id===x.id);

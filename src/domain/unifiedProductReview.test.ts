@@ -30,7 +30,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":437,"missing_pack":42,"missing_manufacturer":460,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":434,"missing_pack":42,"missing_manufacturer":460,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -263,6 +263,20 @@ test('new child-care products preserve measured package units and review-only st
  const p=d.items.find(p=>p.key==='family:seagull-babyfirst-shampoo-250g');assert.ok(p);assert.equal(p.reportedIdentity?.pack,'250 گرم');
  const s=d.items.find(p=>p.key==='family:ardene-solaris-newgen-kids-100');assert.ok(s);assert.equal(s.reportedIdentity?.strength,'SPF50+');assert.equal(s.clinicalApproved,false);assert.equal(s.labelVerified,false);
  const c=d.items.find(p=>p.key==='family:sina-icough-kids-60');assert.ok(c);assert.equal(c.reportedIdentity?.strength,null);assert.equal(c.irc,null);
+});
+
+test('Iranian formula photos keep package stages separate and unapproved',()=>{
+ const apt=search('aptamil-pepti-1','special_formula','retail_reference','linked')[0];
+ assert.ok(apt);
+ assert.match(apt.note??'',/Allergy Care/);
+ assert.equal(apt.photoApproved,false);
+ assert.equal(compare([apt.key,'family:aptamil-pepti-junior-400']),null);
+ for(const id of ['bebelac-3','supramil-2']){
+  const product=search(id,'formula','retail_reference','linked')[0];
+  assert.ok(product);
+  assert.equal(product.pack,'400 g');
+  assert.equal(product.photoApproved,false);
+ }
 });
 
 test('legacy product classification cannot be altered to bypass formula comparison restriction',()=>{

@@ -9,6 +9,10 @@ const text = (x:unknown): x is string => typeof x==='string' && x.trim().length>
 const optional = (x:unknown) => x===null || text(x);
 const list = (x:unknown): x is string[] => Array.isArray(x) && x.every(text);
 const link = (x:unknown) => text(x) && /^https:\/\/[^\s/]+/u.test(x);
+export function validReviewGroup(category: string, group: unknown): boolean {
+ return group===undefined || (category==='calcium_growth' && group==='supplement') ||
+  (category==='infant_formula' && group==='special_formula');
+}
 export function readProductEvidence(input:unknown=ledger):typeof ledger|null {
  if(!input||typeof input!=='object')return null;
  const d=input as typeof ledger;
@@ -20,7 +24,7 @@ export function readProductEvidence(input:unknown=ledger):typeof ledger|null {
   if(p.clinicalApproval!==null||p.irc!==null||p.gtin!==null||p.photoRights!=='not_cleared'||p.stock!=='unknown')return null;
   if(p.status==='pending'&&p.sources.length!==0)return null;
   if(p.status!=='pending'&&p.sources.length===0)return null;
-  if(p.reviewGroup!==undefined&&(p.categoryId!=='calcium_growth'||p.reviewGroup!=='supplement'))return null;
+  if(!validReviewGroup(p.categoryId,p.reviewGroup))return null;
   if(p.photoStatus==='not_matched'&&p.photoReference!==null)return null;
   if(p.photoStatus!=='not_matched'&&(p.photoStatus!=='front_match_candidate'||!link(p.photoReference)))return null;
   ids.add(p.id);
