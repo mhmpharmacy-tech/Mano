@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.10",
+    "base": "2026-12-03.11",
     "family": "2026-12-03.45"
   },
   "groups": {
@@ -590,6 +590,7 @@
         "آهن لیپوزومال"
       ],
       "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
         "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
         "https://fefolfamily.com/",
         "https://darunet.com/product/interpharm-fefol-kids-drops/",
@@ -597,7 +598,7 @@
       ],
       "sourceStatus": "manufacturer_reference",
       "photoReference": null,
-      "note": "برند دو قدرت ۷ و ۱۴ میلی‌گرم و طعم‌های مختلف گزارش کرده؛ رکورد فعلی فاقد تعیین قدرت و طعم است. هیچ غلظت عددی به آن منتسب نشود؛ برخی فهرست‌ها منقضی‌اند. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "در تصویر گروهی، رنگ جعبه‌ها نشان‌دهنده طعم‌هاست. جدول جعبه ارسالی: آهن لیپوزومال ۷ میلی‌گرم در هر ۱ میلی‌لیتر، ۱۵ وعده در بسته. برند برای دو قدرت ۷ و ۱۴ میلی‌گرم طعم‌های مشترک دارد. طعم‌های مدل ۷ میلی‌گرمی: وانیل، توت‌فرنگی، بدون طعم، بستنی، پشمک، پرتقال و شکلات. مقدار آهن هر بسته از جدول همان بسته خوانده شود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,

@@ -733,6 +733,7 @@
       ],
       "sourceStatus": "manufacturer_reference",
       "sourceUrls": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
         "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
         "https://fefolfamily.com/",
         "https://darunet.com/product/interpharm-fefol-kids-drops/",
@@ -747,10 +748,10 @@
       "identityEvidenceReview": {
         "publisher": "Fefol Family / Ofogh Pharma official brand",
         "url": "https://fefolfamily.com/fefol-kids/",
-        "reportedComposition": "Official brand lists liposomal iron drops in 7 mg and 14 mg strengths, different flavor options; page does not specify volume denominator for the strength.",
+        "reportedComposition": "The supplied supplement facts panel lists 7 mg liposomal iron per 1 mL, with 15 servings per container. The brand also markets a 14 mg presentation.",
         "reportedPack": "15 mL drops; distinct 120 mL Immuniner syrup",
-        "note": "Existing record does not identify strength or flavor. Do not assign either strength, infer mg/mL, duplicate the ambiguous SKU or conflate syrup with drops.",
-        "integrationBlocker": "Both marketed strengths share the same reported iron, form and pack. An Iranian pack identifying the specific strength and its volume denominator is needed to reconcile this unspecific entry.",
+        "note": "Flavors share one product record. The seven front panels illustrate flavors; the separate supplement facts panel does not identify its flavor. Flavor alone cannot assign iron concentration.",
+        "integrationBlocker": "The supplied panel resolves the 7 mg/mL presentation. The volume basis of the separately listed 14 mg presentation remains unverified. Keep the unspecific parent strength unset.",
         "status": "REPORTED_NOT_VERIFIED",
         "accessed": "2026-12-03",
         "clinicalReferences": [
@@ -762,6 +763,7 @@
         ],
         "clinicalNote": "AAP June 22 2026 supports ferrous sulfate as initial treatment for nutritional IDA in young children. Newer encapsulated formulations may offer tolerability benefits, but pediatric comparative evidence is mixed and formulation-specific. Prevention, confirmed IDA treatment and dietary supplementation are distinct; dose requires verified elemental basis and clinical assessment. Accidental ingestion needs prompt medical/poison-center assessment; no executable dose. Direct UpToDate topic returned no readable text; relevant pediatric Medscape monograph not retrieved.",
         "additionalUrls": [
+          "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
           "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
         ]
       }

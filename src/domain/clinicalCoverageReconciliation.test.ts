@@ -160,3 +160,23 @@ test('Sanostol carton variants retain distinct nutrient panels per 5 mL', () => 
    panel.composition.map(row => `${row.amount} ${row.unit} / 5 mL`));
  }
 });
+
+test('Fefol Kids flavors share a catalog record while strength stays presentation-specific', () => {
+ const panel = JSON.parse(readFileSync(new URL('../../docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json', import.meta.url), 'utf8'));
+ const rows = unifiedProductReview.items.filter(p => p.id === 'intrapharm-fefol-kids');
+ assert.equal(rows.length, 1);
+ assert.equal(rows[0].reportedIdentity?.strength, null);
+ assert.equal(panel.productKey, rows[0].key);
+ assert.deepEqual(panel.picturedPanel.compositionBasis, {value: 1, unit: 'mL'});
+ assert.equal(panel.picturedPanel.amount, 7);
+ assert.equal(panel.picturedPanel.unit, 'mg');
+ assert.equal(panel.picturedPanel.servingsPerContainer, 15);
+ assert.equal(panel.picturedPanel.flavor, null);
+ const [seven, fourteen] = panel.brandPresentations;
+ assert.equal(seven.amount, 7);
+ assert.equal(new Set(seven.flavorsFa).size, 7);
+ assert.equal(fourteen.amount, 14);
+ assert.equal(fourteen.volumeBasisFromPicturedPanelMl, null);
+ assert.ok(fourteen.flavorsFa.includes('پرتقال') && seven.flavorsFa.includes('پرتقال'));
+ assert.ok(rows[0].note?.includes('۷ میلی‌گرم در هر ۱ میلی‌لیتر'));
+});
