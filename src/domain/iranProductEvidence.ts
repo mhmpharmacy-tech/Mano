@@ -25,6 +25,7 @@ export function readProductEvidence(input:unknown=ledger):typeof ledger|null {
   if(p.status==='pending'&&p.sources.length!==0)return null;
   if(p.status!=='pending'&&p.sources.length===0)return null;
   if(!validReviewGroup(p.categoryId,p.reviewGroup))return null;
+  if(!baseReportedIdentity(p).valid)return null;
   if(p.photoStatus==='not_matched'&&p.photoReference!==null)return null;
   if(p.photoStatus!=='not_matched'&&(p.photoStatus!=='front_match_candidate'||!link(p.photoReference)))return null;
   ids.add(p.id);
@@ -52,4 +53,33 @@ export function buildProductCounselingWorksheet(id:string,input:unknown=ledger):
  'NEEDS_CLINICAL_REVIEW — انتشار ممنوع',
  'بدون اطلاعات بیمار؛ هیچ امضا یا تأیید رسمی ثبت نمی‌شود.'
  ].join('\n');
+}
+
+
+type BaseReportedIdentity = {
+ active:string; form:string; strength:string|null; pack:string|null;
+ manufacturer:string|null; authorizationHolder:string|null;
+};
+type BaseIdentityResult = {valid:true;identity:BaseReportedIdentity|null}|{valid:false;identity:null};
+const identityFields=['active','form','strength','pack','manufacturer','authorizationHolder'] as const;
+
+/** Optional manufacturer-reported identity on a legacy source row.
+ * It is not a verified label, a dose, or clinical approval. Missing evidence
+ * keeps the original null identity; malformed evidence fails closed.
+ */
+export function baseReportedIdentity(input:unknown):BaseIdentityResult {
+ const bad={valid:false,identity:null} as const;
+ if(!input||typeof input!=='object'||Array.isArray(input))return bad;
+ const p=input as Record<string,unknown>;
+ if(!Object.hasOwn(p,'reportedIdentityEvidence'))return {valid:true,identity:null};
+ if(p.status!=='manufacturer_reference'||!['iron','multivitamin','zinc','vitamin_ad','probiotics','omega3','calcium_growth'].includes(String(p.categoryId)))return bad;
+ const raw=p.reportedIdentityEvidence;
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return bad;
+ const e=raw as Record<string,unknown>;
+ if(Object.keys(e).length!==4||e.status!=='REPORTED_NOT_VERIFIED'||typeof e.accessed!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.accessed)||typeof e.source!=='string'||!Array.isArray(p.sources)||!p.sources.includes(e.source))return bad;
+ try{const u=new URL(e.source);if(u.protocol!=='https:'||!u.hostname||u.username||u.password)return bad;}catch{return bad;}
+ if(!e.identity||typeof e.identity!=='object'||Array.isArray(e.identity))return bad;
+ const i=e.identity as Record<string,unknown>;
+ if(Object.keys(i).length!==identityFields.length||!identityFields.every(k=>Object.hasOwn(i,k)&&optional(i[k]))||!text(i.active)||!text(i.form))return bad;
+ return {valid:true,identity:{active:i.active,form:i.form,strength:i.strength as string|null,pack:i.pack as string|null,manufacturer:i.manufacturer as string|null,authorizationHolder:i.authorizationHolder as string|null}};
 }
