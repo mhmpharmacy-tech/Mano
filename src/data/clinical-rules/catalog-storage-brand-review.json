@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "checkedOn": "2026-12-04",
+  "brandGroups": [
+    {
+      "representativeKey": "family:tylofen-exir",
+      "keys": [
+        "family:tylofen-exir",
+        "family:acetaminophen-soha",
+        "family:acetaminophen-emad",
+        "family:acetaminophen-kharazmi-susp",
+        "family:sasfen-pharmachemi",
+        "family:novafen-children-alhavi",
+        "family:acetaminophen-hakim"
+      ]
+    },
+    {
+      "representativeKey": "family:minophen-minoo",
+      "keys": [
+        "family:minophen-minoo",
+        "family:volotil-kharazmi",
+        "family:acetaminophen-shafa"
+      ]
+    },
+    {
+      "representativeKey": "family:adwikid-alhavi",
+      "keys": [
+        "family:adwikid-alhavi",
+        "family:ibukim-hakim",
+        "family:ibuprofen-kharazmi",
+        "family:ibuprofen-daroupakhsh"
+      ]
+    },
+    {
+      "representativeKey": "family:cetirizine-amin",
+      "keys": [
+        "family:cetirizine-amin",
+        "family:cetirizine-daroupakhsh",
+        "family:cetirizine-nixada",
+        "family:cetirizine-abidi-60"
+      ]
+    },
+    {
+      "representativeKey": "family:ketotifen-alborz",
+      "keys": [
+        "family:ketotifen-alborz",
+        "family:amiten-amin",
+        "family:ketotifen-kharazmi-60",
+        "family:ketotifen-abidi",
+        "family:zadikid-alhavi",
+        "family:ketof-behestan"
+      ]
+    },
+    {
+      "representativeKey": "family:amoxicillin-kowsar",
+      "keys": [
+        "family:amoxicillin-kowsar",
+        "family:amoxicillin-farabi",
+        "family:amoxicillin-loghman",
+        "family:amorax-dana",
+        "family:afamox-afachemi",
+        "family:amoxil-jaber"
+      ]
+    },
+    {
+      "representativeKey": "family:cefixime-tehranchemie",
+      "keys": [
+        "family:cefixime-tehranchemie",
+        "family:afaxim-afachemi",
+        "family:loprax-exir",
+        "family:cefixigen-behestan"
+      ]
+    },
+    {
+      "representativeKey": "family:clavicillin-kowsar",
+      "keys": [
+        "family:clavicillin-kowsar",
+        "family:clavonate-arad",
+        "family:coamoxiclav-jaber"
+      ]
+    },
+    {
+      "representativeKey": "family:zimexir-exir",
+      "keys": [
+        "family:zimexir-exir",
+        "family:azithromycin-toliddaru",
+        "family:azithromycin-farabi"
+      ]
+    },
+    {
+      "representativeKey": "family:ondansetron-exir",
+      "keys": [
+        "family:ondansetron-exir",
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh"
+      ]
+    },
+    {
+      "representativeKey": "family:simethicone-amin",
+      "keys": [
+        "family:simethicone-amin",
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:salinal-sehat"
+      ]
+    },
+    {
+      "representativeKey": "family:lactulose-exir",
+      "keys": [
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:lactulose-yarateb",
+        "family:lactulose-razak",
+        "family:lactulose-asa",
+        "family:lactulose-alborz",
+        "family:lactulose-ramo",
+        "family:lactulose-kimazi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:metronidazole-emad",
+      "keys": [
+        "family:metronidazole-emad",
+        "family:metronidazole-pakdaru",
+        "family:metromax-tehranchemie",
+        "family:metronidazole-alhavi"
+      ]
+    },
+    {
+      "representativeKey": "family:nystat-jaber",
+      "keys": [
+        "family:nystat-jaber",
+        "family:nystatin-emad",
+        "family:nystatin-kimazi"
+      ]
+    },
+    {
+      "representativeKey": "family:saline-ani-spray-065",
+      "keys": [
+        "family:saline-ani-spray-065",
+        "family:normonix-jaber",
+        "family:soloride-kharazmi",
+        "family:db-saline-spray",
+        "family:rhinop-spray-065"
+      ]
+    },
+    {
+      "representativeKey": "family:saline-ramo-drop-065",
+      "keys": [
+        "family:saline-ramo-drop-065",
+        "family:rhinop-drop-065",
+        "family:saline-toliddaru-drop",
+        "family:saline-amin-drop",
+        "family:rinosaltin-sina"
+      ]
+    },
+    {
+      "representativeKey": "family:saline-ani-spray-09",
+      "keys": [
+        "family:saline-ani-spray-09",
+        "family:rhinop-spray-09"
+      ]
+    },
+    {
+      "representativeKey": "family:amorax-dana-125",
+      "keys": [
+        "family:amorax-dana-125",
+        "family:amoxicillin-tehranchemie-125",
+        "family:amoxicillin-loghman-125"
+      ]
+    },
+    {
+      "representativeKey": "family:coamoxiclav-tehranchemie-125",
+      "keys": [
+        "family:coamoxiclav-tehranchemie-125",
+        "family:coamoxiclav-shafa-125",
+        "family:coamoxiclav-afachemi-125"
+      ]
+    },
+    {
+      "representativeKey": "family:fexofenadine-shayegan-120",
+      "keys": [
+        "family:fexofenadine-shayegan-120",
+        "family:fexofenadine-kharazmi-120",
+        "family:fexofenadine-amin-120",
+        "family:kidofast-alhavi-120",
+        "family:allerband-darudarman-120",
+        "family:allegrax-omid-100"
+      ]
+    },
+    {
+      "representativeKey": "family:dezokid-alhavi-120",
+      "keys": [
+        "family:dezokid-alhavi-120",
+        "family:desloratadine-asa-60",
+        "family:neotadine-abidi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:loratadine-tehranchemie-60",
+      "keys": [
+        "family:loratadine-tehranchemie-60",
+        "family:loratadine-nixada-60"
+      ]
+    },
+    {
+      "representativeKey": "family:domperidone-sinapishgam-120",
+      "keys": [
+        "family:domperidone-sinapishgam-120",
+        "family:domperidone-nona-100",
+        "family:motilomid-omid-100",
+        "family:domperidone-ofogh-200"
+      ]
+    },
+    {
+      "representativeKey": "family:metoclopramide-daroupakhsh-15",
+      "keys": [
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-hakim-15",
+        "family:plazilin-zahravi-15"
+      ]
+    },
+    {
+      "representativeKey": "family:picolaxin-behsa-15",
+      "keys": [
+        "family:picolaxin-behsa-15",
+        "family:picodrop-nona-15"
+      ]
+    },
+    {
+      "representativeKey": "family:salbutamol-daroupakhsh-120",
+      "keys": [
+        "family:salbutamol-daroupakhsh-120",
+        "family:salbutamol-kharazmi-120",
+        "family:salbudic-caspian-120",
+        "family:salbutamol-emad-120"
+      ]
+    },
+    {
+      "representativeKey": "family:bromhexine-kharazmi-60",
+      "keys": [
+        "family:bromhexine-kharazmi-60",
+        "family:bromhexine-kharazmi-120",
+        "family:bromhexine-ramo-60",
+        "family:mucolin-toliddaru-60",
+        "family:bromosil-daroupakhsh-60"
+      ]
+    },
+    {
+      "representativeKey": "family:dextromethorphan-exir-60",
+      "keys": [
+        "family:dextromethorphan-exir-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-amin-60",
+        "family:dex-debet-alhavi-60",
+        "family:dex-debet-alhavi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:guaiaphax-kharazmi-60",
+      "keys": [
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-amin-60",
+        "family:guaifenesin-ramo-60",
+        "family:guaifenesin-shahrdaru-60"
+      ]
+    },
+    {
+      "representativeKey": "family:stadin-g-raha-200",
+      "keys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ]
+    },
+    {
+      "representativeKey": "family:salbutamol-jaber-mdi-200",
+      "keys": [
+        "family:salbutamol-jaber-mdi-200",
+        "family:asmasol-arang-mdi-200",
+        "family:starix-pars-mdi-200"
+      ]
+    },
+    {
+      "representativeKey": "family:salbutamol-ghazi-neb-2p5",
+      "keys": [
+        "family:salbutamol-ghazi-neb-2p5",
+        "family:astalin-rayan-neb-2p5"
+      ]
+    },
+    {
+      "representativeKey": "family:pulmicort-cobel-neb-05",
+      "keys": [
+        "family:pulmicort-cobel-neb-05",
+        "family:budecort-koushan-neb-05"
+      ]
+    },
+    {
+      "representativeKey": "family:iprasal-sina-neb-2p5",
+      "keys": [
+        "family:iprasal-sina-neb-2p5",
+        "family:combiprasal-pars-neb-2p5"
+      ]
+    },
+    {
+      "representativeKey": "family:stadin-dc-raha-200",
+      "keys": [
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:fourcold-tidi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:loterix-kimazi-4-gran",
+      "keys": [
+        "family:loterix-kimazi-4-gran",
+        "family:actolukast-4-gran"
+      ]
+    },
+    {
+      "representativeKey": "family:montelukast-daroupakhsh-5-chew",
+      "keys": [
+        "family:montelukast-daroupakhsh-5-chew",
+        "family:montex-aburaihan-5-chew",
+        "family:actolukast-5-chew",
+        "family:airokast-abidi-5-chew"
+      ]
+    },
+    {
+      "representativeKey": "family:momenix-jaber-nasal-15",
+      "keys": [
+        "family:momenix-jaber-nasal-15",
+        "family:mometomax-nasal-20",
+        "family:megacort-nasal-15",
+        "family:ravizone-raha-nasal-20",
+        "family:restanex-sina-nasal-20"
+      ]
+    },
+    {
+      "representativeKey": "family:fluticomax-nasal-200",
+      "keys": [
+        "family:fluticomax-nasal-200",
+        "family:apo-fluticasone-osveh-nasal-120"
+      ]
+    },
+    {
+      "representativeKey": "family:ciplex-sina-5",
+      "keys": [
+        "family:ciplex-sina-5",
+        "family:ciplex-sina-10",
+        "family:ciprofloxacin-dana-unitdose-05"
+      ]
+    },
+    {
+      "representativeKey": "family:ketoftalmic-sina-5",
+      "keys": [
+        "family:ketoftalmic-sina-5",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5"
+      ]
+    },
+    {
+      "representativeKey": "family:combistil-sinapishgam-5",
+      "keys": [
+        "family:combistil-sinapishgam-5",
+        "family:tobradex-reza-5"
+      ]
+    },
+    {
+      "representativeKey": "family:phenolglycerin-kimiagar-10",
+      "keys": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ]
+    },
+    {
+      "representativeKey": "family:hydrocortisone-irandarou-cream-15",
+      "keys": [
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:hydrocortisone-jaber-oint-15",
+      "keys": [
+        "family:hydrocortisone-jaber-oint-15",
+        "family:hydrocortisone-irandarou-oint-15",
+        "family:hydrocortisone-kharazmi-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:betamethasone-aburaihan-cream-15",
+      "keys": [
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betamethasone-behsa-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:betazone-caspian-oint-15",
+      "keys": [
+        "family:betazone-caspian-oint-15",
+        "family:betamethasone-behsa-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:triamcinolone-irandarou-oint-15",
+      "keys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:clotrimazole-tehranchemie-cream-15",
+      "keys": [
+        "family:clotrimazole-tehranchemie-cream-15",
+        "family:clotrimazole-parsdaru-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:afirocin-oint-15",
+      "keys": [
+        "family:afirocin-oint-15",
+        "family:mupirocin-daroupakhsh-oint-15",
+        "family:mupirocin-najo-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:fusidin-behestan-cream-15",
+      "keys": [
+        "family:fusidin-behestan-cream-15",
+        "family:fusicid-tehranchemie-cream-15",
+        "family:fusirem-irandarou-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:zinc-irandarou-oint-30",
+      "keys": [
+        "family:zinc-irandarou-oint-30",
+        "family:zinc-sobhan-oint-30",
+        "family:behzinc-behvazan-oint-30"
+      ]
+    },
+    {
+      "representativeKey": "family:exidel-aburaihan-cream-30",
+      "keys": [
+        "family:exidel-aburaihan-cream-30",
+        "family:pimoderm-tehranchemie-cream-15",
+        "family:pimoderm-tehranchemie-cream-30"
+      ]
+    },
+    {
+      "representativeKey": "family:mebendazole-mehr-100",
+      "keys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100"
+      ]
+    },
+    {
+      "representativeKey": "family:albendazole-cipla-400",
+      "keys": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ]
+    },
+    {
+      "representativeKey": "family:asflu-dorna-75",
+      "keys": [
+        "family:asflu-dorna-75",
+        "family:influvir-fakhr-75",
+        "family:tamiflu-roche-75",
+        "family:mahbaflu-75"
+      ]
+    },
+    {
+      "representativeKey": "family:tamiflu-rojin-30",
+      "keys": [
+        "family:tamiflu-rojin-30",
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30"
+      ]
+    },
+    {
+      "representativeKey": "family:cephalexin-dana-125",
+      "keys": [
+        "family:cephalexin-dana-125",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-loghman-125",
+        "family:cephalexin-kowsar-125"
+      ]
+    },
+    {
+      "representativeKey": "family:cephalexin-dana-250",
+      "keys": [
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-loghman-250",
+        "family:cephalexin-kowsar-250"
+      ]
+    }
+  ],
+  "storage": [
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "before": "نگهداری ترجیحی در یخچال، ۲ تا ۸ درجه سانتی‌گراد، طبق گزارش داروخانه.",
+      "after": "طبق گزارش داروخانه، پس از باز شدن تا ۲ ماه در یخچال؛ برچسب همین بسته بررسی شود.",
+      "discard": "حداکثر ۲ ماه پس از باز شدن طبق گزارش منبع؛ نه تأیید برچسب.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/pedilact/",
+        "https://ebneyamin.ir/Store/قطره-پدی-لاکت-زیست-تخمیر-15-میلی-لیتر/"
+      ]
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "before": "نگهداری ترجیحی در یخچال، ۲ تا ۸ درجه سانتی‌گراد، برای ساشه بسته.",
+      "after": "مدت نگهداری مخلوط آماده در منابع بررسی‌شده مشخص نیست.",
+      "discard": "برای مخلوط آماده تعیین نشده؛ مطابق برچسب همان بسته بررسی شود.",
+      "sources": [
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/"
+      ]
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "before": "نگهداری ترجیحی در یخچال، ۲ تا ۸ درجه سانتی‌گراد، طبق گزارش داروخانه.",
+      "after": "شرایط و مهلت نگهداری مخلوط آماده تأیید نشده است.",
+      "discard": "نامعلوم؛ نیازمند برچسب همین فرآورده.",
+      "sources": [
+        "https://digitandorost.com/product/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/"
+      ]
+    }
+  ]
+}
