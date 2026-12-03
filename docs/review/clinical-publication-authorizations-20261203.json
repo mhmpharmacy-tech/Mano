@@ -72,6 +72,126 @@
   ],
   "limitations": [
     "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
-    "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched."
+    "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
+    "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release."
+  ],
+  "pendingClaims": [
+    {
+      "id": "gastroenteritis-ors-first-line",
+      "profileId": "ondansetron-oral",
+      "textFa": "در کودک مبتلا به اسهال حاد و کم‌آبی خفیف تا متوسط که قادر به نوشیدن است، ORS درمان اولیه جبران آب و الکترولیت است. کم‌آبی شدید یا اختلال گردش خون نیازمند ارزیابی فوری است.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Patient education: Acute diarrhea in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/print",
+          "type": "accessible patient education",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Diagnostic approach to diarrhea in children in resource-abundant settings",
+          "url": "https://www.uptodate.com/contents/6456",
+          "type": "indexed professional topic excerpt",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "IDSA",
+          "title": "Clinical Practice Guidelines for Infectious Diarrhea",
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "type": "professional guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_medscape_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+    },
+    {
+      "id": "gastroenteritis-ondansetron-adjunct",
+      "profileId": "ondansetron-oral",
+      "textFa": "اندانسترون برای همه کودکان مبتلا به گاستروانتریت لازم نیست؛ پزشک ممکن است در موارد منتخب استفراغ مداوم که مانع ORS می‌شود از آن کمک بگیرد. این دارو جایگزین جبران مایعات نیست.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Patient education: Acute diarrhea in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/print",
+          "type": "accessible patient education",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Canadian Paediatric Society",
+          "title": "Emergency department use of oral ondansetron for acute gastroenteritis-related vomiting",
+          "url": "https://cps.ca/en/documents/position/oral-ondansetron",
+          "type": "professional position statement",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "IDSA",
+          "title": "Clinical Practice Guidelines for Infectious Diarrhea",
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "type": "professional guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_medscape_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+    },
+    {
+      "id": "gastroenteritis-antidiarrheals",
+      "profileId": null,
+      "textFa": "در اسهال حاد کودکان، لوپرامید برای خوددرمانی توصیه نمی‌شود؛ درمان باید بر جبران مایعات و ارزیابی علت متمرکز باشد.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Patient education: Acute diarrhea in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/print",
+          "type": "accessible patient education",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "IDSA",
+          "title": "Clinical Practice Guidelines for Infectious Diarrhea",
+          "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+          "type": "professional guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_medscape_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+    },
+    {
+      "id": "cold-otc-efficacy-limits",
+      "profileId": "dextromethorphan-syrup",
+      "textFa": "شواهد سود بالینی داروهای بدون نسخه سرفه و سرماخوردگی در کودکان محدود است و این داروها طول دوره معمول سرماخوردگی را کاهش نمی‌دهند.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "The common cold in children: Management and prevention — linked systematic review abstracts",
+          "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention/abstract/35%2C37%2C38%2C67",
+          "type": "accessible linked abstracts, not full professional topic",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "FDA",
+          "title": "Should You Give Kids Medicine for Coughs and Colds?",
+          "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+          "type": "regulatory consumer guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Review",
+          "title": "The Use and Safety of Cough and Cold Medications in the Pediatric Population",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11809541/",
+          "type": "peer-reviewed review",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_medscape_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+    }
   ]
 }
