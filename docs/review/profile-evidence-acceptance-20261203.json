@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 70,
-  "coreSafetyPending": 68,
-  "linkedProductsInReviewedProfiles": 240,
+  "coreSafetyReviewed": 81,
+  "coreSafetyPending": 57,
+  "linkedProductsInReviewedProfiles": 261,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -2409,6 +2409,479 @@
       "remaining": [
         "Complete claim-by-claim monograph validation, including interactions, indication/formulation-specific age and any unreviewed legacy statements.",
         "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-1",
+      "active": "آهن + فولیک اسید + ویتامین C + B12",
+      "productKeys": [
+        "family:vivakids-ferosis-drops-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-2",
+      "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+      "productKeys": [
+        "family:kimazi-lipiferr-drops-30",
+        "base:kimiakala-lipiferr-forte"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-3",
+      "active": "آهن لیپوزومال",
+      "productKeys": [
+        "family:hihealth-felip-fort-30",
+        "family:hihealth-felip-30",
+        "family:simorgh-ferrosomal-30",
+        "family:vitabiotics-wellbaby-iron-30",
+        "base:bsk-liposofer"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-4",
+      "active": "آهن + ویتامین B12 + فولیک اسید",
+      "productKeys": [
+        "family:vitane-vitaglobin-drops-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-5",
+      "active": "آهن میکروکپسوله",
+      "productKeys": [
+        "family:eadeh-sunactin-forte-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-6",
+      "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+      "productKeys": [
+        "family:vitabiotics-wellkid-liposomal-iron-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-d3-1",
+      "active": "ویتامین D3",
+      "productKeys": [
+        "family:pediabest-d3-30",
+        "family:vitabiotics-ultra-d3-30",
+        "family:bsk-kid3-15",
+        "family:bsk-kid3-fort-15",
+        "family:vitane-d-trol-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; table 4; interactions with thiazides",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html",
+          "section": "July 21, 2026: breastfed and partially breastfed infants; prevention from first days of life",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Excess vitamin D can cause hypercalcemia, hypercalciuria and renal injury; thiazides may increase hypercalcemia risk. Age-specific dietary UL is not a deficiency-treatment dose. CDC July 2026 supports prevention from first days of life in breastfed and mixed-fed infants; retain unresolved Kid3 Forte drop/mL and Medscape timing discrepancies. No Iranian regimen inferred."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-d3-gummy-review",
+      "active": "ویتامین D3",
+      "productKeys": [
+        "family:bsk-dear-bear-d3-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; table 4; interactions with thiazides",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP HealthyChildren",
+          "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
+          "section": "General choking hazard in babies and toddlers; not a gummy-specific age label",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Excess vitamin D can cause hypercalcemia, hypercalciuria and renal injury; thiazides may increase hypercalcemia risk. Age-specific dietary UL is not a deficiency-treatment dose. General choking risk supports assessing safe chewing; no gummy-specific minimum age or per-piece quantity inferred."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-iron-multivitamin-drops-review",
+      "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+      "productKeys": [
+        "family:liposofer-multi"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Preformed vitamin A and provitamin A; age-dependent UL table 3",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; table 4; interactions with thiazides",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product. Preformed vitamin A and provitamin A carotenoids have different toxicological interpretation; preformed vitamin A UL includes food and supplemental exposure. Chemical form and amounts must be verified. Excess vitamin D can cause hypercalcemia, hypercalciuria and renal injury; thiazides may increase hypercalcemia risk. Age-specific dietary UL is not a deficiency-treatment dose. No equivalence of drops and syrup."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-vitamin-ad-drops-review",
+      "active": "ویتامین A + ویتامین D3",
+      "productKeys": [
+        "base:dayonix-kidssi-ad",
+        "base:vivakids-ad-drops"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Preformed vitamin A and provitamin A; age-dependent UL table 3",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; table 4; interactions with thiazides",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Preformed vitamin A and provitamin A carotenoids have different toxicological interpretation; preformed vitamin A UL includes food and supplemental exposure. Chemical form and amounts must be verified. Excess vitamin D can cause hypercalcemia, hypercalciuria and renal injury; thiazides may increase hypercalcemia risk. Age-specific dietary UL is not a deficiency-treatment dose. No product-specific dose or national prevention schedule inferred."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "zadiron-iron-zinc-ad-review",
+      "active": "آهن + روی + ویتامین A + ویتامین D",
+      "productKeys": [
+        "family:zadiron-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "section": "Assessing iron status; interactions with levothyroxine and proton pump inhibitors",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "section": "Investigations: ferritin and inflammation; pediatric management",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Key points and children requiring assessment: elemental iron, unknown ingestion, latent toxicity",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Preformed vitamin A and provitamin A; age-dependent UL table 3",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D; table 4; interactions with thiazides",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Table 3; interactions with quinolones, tetracyclines and penicillamine",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Elemental iron, not total salt or carrier mass, determines exposure and poisoning risk; ferritin interpretation must account for inflammation; unknown accidental ingestion requires prompt toxicology assessment, and early improvement does not exclude serious poisoning. Some levothyroxine labels specify four-hour separation. These sources do not establish liposomal/microencapsulated therapeutic equivalence, exact AAP/ASH 2026 thresholds or a dose for this product. Preformed vitamin A and provitamin A carotenoids have different toxicological interpretation; preformed vitamin A UL includes food and supplemental exposure. Chemical form and amounts must be verified. Excess vitamin D can cause hypercalcemia, hypercalciuria and renal injury; thiazides may increase hypercalcemia risk. Age-specific dietary UL is not a deficiency-treatment dose. Zinc may interact with specific quinolones and tetracyclines. Retain the reported inconsistent vitamin D quantities; no amount chosen."
+      ],
+      "remaining": [
+        "Complete claim-level validation of all nutrients, interactions, prevention versus treatment, and all legacy claims; full UpToDate and Medscape texts were not verified in this batch.",
+        "Verify current Iranian label, chemical forms, quantitative composition, serving/dropper basis, age and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
