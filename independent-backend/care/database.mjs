@@ -3,12 +3,9 @@ import { checkServerIdentity } from 'node:tls';
 import pg from 'pg';
 import { digest } from '../policy.mjs';
 
-export class CareError extends Error {
-  constructor(status, code) { super(code); this.status = status; this.code = code; }
-}
-export function requireValue(condition, status = 400, code = 'INVALID_INPUT') {
-  if (!condition) throw new CareError(status, code);
-}
+import { CareError, requireValue } from './errors.mjs';
+
+export { CareError, requireValue };
 // Default is authenticated TLS. Runtime and operator private-network exceptions
 // are separate explicit settings; neither encrypts traffic or falls back automatically.
 const transportByPool = new WeakMap();
