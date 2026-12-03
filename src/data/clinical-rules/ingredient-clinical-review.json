@@ -3883,14 +3883,16 @@
       "warnings": [
         "به شیرخوار زیر ۱۲ ماه فرآورده حاوی عسل داده نشود؛ خطر بوتولیسم شیرخوار.",
         "سن مجاز و مدت مصرف به نوع عصاره و برچسب وابسته است؛ گزارش فروشگاهی سن مجاز یا دوز معتبر محسوب نمی‌شود.",
-        "تنگی نفس، علائم شدید یا تشدید بیماری نیازمند ارزیابی پزشکی است؛ جایگزین درمان عفونت تشخیص‌داده‌شده نیست."
+        "تنگی نفس، علائم شدید یا تشدید بیماری نیازمند ارزیابی پزشکی است؛ جایگزین درمان عفونت تشخیص‌داده‌شده نیست.",
+        "مونوگراف نهایی EMA، بازنگری ۲ (۲۹ مه ۲۰۲۴)، مصرف خوراکی پلارگونیوم زیر ۳ سال را توصیه نمی‌کند؛ برای عصاره‌های مشخص، در سن ۳ تا ۵ سال فقط شکل مایع مطرح است. این مرجع مجوز مصرف شربت ترکیبی ایرانی نیست.",
+        "موارد هپاتوتوکسیسیته و هپاتیت گزارش شده است؛ در صورت بروز علائم آسیب کبدی مصرف قطع و ارزیابی پزشکی انجام شود."
       ],
       "interactions": [
         "تداخلات دارویی اختصاصی عصاره و فرمولاسیون باید با مرجع معتبر و برچسب بررسی شود؛ نبود تداخل اثبات نشده است."
       ],
       "administration": "گونه گیاه، نوع و نسبت استخراج، مقدار عصاره و وجود عسل از بسته واقعی بررسی شود؛ دوز یا جایگزینی با قطره ارائه نشود.",
       "source": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
-      "sourceSection": "EMA revision 2 landing page; CDC honey safety: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html; retail identity: https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/; additional retail report: https://digionlinepharmacy.com/product/pelargin-syrup-kids/",
+      "sourceSection": "EMA revision 2 landing page; CDC honey safety: https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html; retail identity: https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/; additional retail report: https://digionlinepharmacy.com/product/pelargin-syrup-kids/; EMA final revision 2, sections 4.2 and 4.4 (29 May 2024): https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-pelargonium-sidoides-dc-pelargonium-reniforme-curt-radix-revision-2_en.pdf",
       "productKeys": [
         "family:pelargin-kids"
       ],

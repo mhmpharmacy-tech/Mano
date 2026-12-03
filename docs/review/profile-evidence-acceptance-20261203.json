@@ -5115,10 +5115,16 @@
           "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
           "section": "2026-04-14; honey before 12 months",
           "access": "direct readable text"
+        },
+        {
+          "publisher": "EMA HMPC",
+          "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-pelargonium-sidoides-dc-pelargonium-reniforme-curt-radix-revision-2_en.pdf",
+          "section": "Final revision 2, sections 4.2 and 4.4; pages 5–6",
+          "access": "direct PDF text and page screenshots reviewed"
         }
       ],
       "verifiedScope": [
-        "EMA public summary describes traditional use of specified pelargonium root extracts for common cold symptoms from age 6; consult if worsening or persistent beyond one week. This summary excludes combinations and does not establish a licensed age for the Iranian syrup.",
+        "The 2018 public summary gives age 6 and above; the newer final revision 2 (29 May 2024) describes specified extracts from age 3, with liquid form only below age 6, and advises against oral use under 3. Hepatotoxicity/hepatitis warnings and cessation with medical evaluation are included. No local combination age or dose inferred. Worsening symptoms or persistence beyond one week warrant clinical consultation.",
         "CDC advises no honey before 12 months because of infant botulism risk; no honey-containing product recommendation for that age."
       ],
       "remaining": [

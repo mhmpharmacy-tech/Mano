@@ -2832,6 +2832,22 @@
             "https://ebneyamin.ir/Store/pedia-best-cough-syrup-150-ml/",
             "https://baladdaroo.com/product/pedia-best-cough/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://limoeepharmacy.com/product/pediabest-cough/",
+            "https://baladdaroo.com/product/pedia-best-cough/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+          ],
+          "note": "Retail age claims conflict (over three versus over one); honey, ivy, vitamin C and zinc reported but exact local formulation remains unverified.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -2942,6 +2958,22 @@
           "sources": [
             "https://mer30daru.com/product/29308/salamat-gostar-artiman-zingavish-syrup-120ml/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://darumika.com/product/%D8%B2%DB%8C%D9%86%DA%AF%D8%A7%D9%88%DB%8C%D8%B4-zingavish/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "note": "Retail reports marshmallow, ivy, honey and vitamin C; full botanical composition and marker denominator remain unresolved.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -2989,6 +3021,22 @@
           "sources": [
             "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%D9%88%D8%B3%DB%8C%D8%A7%D9%86-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AD%D8%AC%D9%85-60-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://sabads.com/product/goldaru-children-tussian-cough/",
+            "https://telemoon.app/channel/goldaruco"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "note": "Separate pediatric and adult presentations. Thyme species and extract parameters not established; manufacturer website inaccessible.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3042,6 +3090,22 @@
           "sources": [
             "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+            "https://darumika.com/product/%D8%A8%D8%B1%D9%88%D9%86%DA%A9%D9%88%D8%AA%DB%8C%D8%AF%DB%8C-broncho-t-d/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "note": "Two retail sources report Zataria multiflora, outside EMA Thymus vulgaris/zygis species scope; pertussis claims not accepted.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3087,6 +3151,22 @@
           "sources": [
             "https://medicib.com/product/2207/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%D8%B1%D9%85%D8%A7%D8%AE%D9%88%D8%B1%D8%AF%DA%AF%DB%8C-%D9%88-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%BE%D9%84%D8%A7%D8%B1%DA%98%DB%8C%D9%86"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://medicib.com/product/2207/%D9%82%D8%B7%D8%B1%D9%87-%D8%B3%D8%B1%D9%85%D8%A7%D8%AE%D9%88%D8%B1%D8%AF%DA%AF%DB%8C-%D9%88-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%BE%D9%84%D8%A7%D8%B1%DA%98%DB%8C%D9%86",
+            "https://shafacenter.com/product/drops-plarzhyn-pars-gyta-dar-and-30-ml/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-pelargonium-sidoides-dc-pelargonium-reniforme-curt-radix-revision-2_en.pdf"
+          ],
+          "note": "Same retail page contradicts itself about use under one year. EMA revision 2 (29 May 2024) does not recommend oral use under 3; specified preparations may be used at ages 3–5 in liquid form only. Hepatotoxicity/hepatitis reports require cessation and medical consultation if signs occur. No age or dose transferred to Iranian drops.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3145,6 +3225,20 @@
             "https://darunex.com/product/vitabiotics-asmavit-syrup/",
             "https://sabads.com/product/vitabiotics-asmavit-suspension/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://darunex.com/product/vitabiotics-asmavit-syrup/",
+            "https://sabads.com/product/vitabiotics-asmavit-suspension/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [],
+          "note": "Reported multivitamin/mineral, lysine and bioflavonoid product; syrup vs suspension conflict. Candidate for supplement classification after label review; not asthma rescue/controller.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3190,6 +3284,22 @@
           "sources": [
             "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_60057574/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-%C2%A028-%DA%AF%D8%B1%D9%85/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://ebneyamin.ir/Store/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-28-%DA%AF%D8%B1%D9%85/",
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-eucalyptus-globulus-labill-eucalyptus-polybractea-rt-baker-eucalyptus-smithii-rt-baker-aetheroleum-revision-1_en.pdf"
+          ],
+          "note": "28 versus 30 g pack conflict; eucalyptus, thyme oils and menthol reported. EMA final revision 1 adopted 20 Nov 2024, published 28 Feb 2025, supersedes older public summary: under 24 months contraindicated; cutaneous use age 2 to under 3 not recommended; seizure history contraindication. No permission for combination or local infant use.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3246,6 +3356,20 @@
           "sources": [
             "https://darunex.com/product/respovit-vitan-syrup/"
           ]
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://darunex.com/product/respovit-vitan-syrup/",
+            "https://ebneyamin.ir/Store/vitane-respovit-oral-liquid-%DB%B2%DB%B0%DB%B0-ml/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [],
+          "note": "Retail nutrient lists differ on vitamin C. Ivy extract specification and full nutrient label unresolved; no asthma treatment claim.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3290,7 +3414,23 @@
         ],
         "clinicalNote": "No melatonin, sedative or sleep-disorder indication inferred. Review as cough combination only; no dose.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "note": "Reported thyme, marshmallow, chamomile and honey. Not a melatonin/sedative product; no insomnia claim. Honey under 12 months prohibited; no combination age derived.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
+        }
       }
     },
     {
@@ -3356,6 +3496,22 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://baladdaroo.com/product/salamat-gostar-artiman-avishan-syrup/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "note": "Direct retail page reports Zataria, fig extract, red sugar and honey; incomplete legacy active field. No Thymus monograph equivalence.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -3396,7 +3552,23 @@
         "clinicalNote": "Review-only evidence; no therapeutic dose or local label approval. Claim-specific UpToDate and Medscape direct confirmation not established.",
         "integrationBlocker": "Current local manufacturer label, exact identity and quantitative formulation required before clinical integration.",
         "status": "REPORTED_NOT_VERIFIED",
-        "accessed": "2026-12-03"
+        "accessed": "2026-12-03",
+        "coughSafetyReconciliation": {
+          "reviewedOn": "2026-12-03",
+          "marketReferences": [
+            "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D9%88%DB%8C-%D9%BE%DA%A9%D8%AA-%D8%AF%DB%8C%D9%86%D9%87-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+            "https://darunex.com/product/dina-packet-avi-syrup/"
+          ],
+          "marketAccess": "search-returned text; Artiman page directly opened; no local manufacturer label verified",
+          "clinicalReferences": [
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "note": "Retail thyme extract; species, DER, solvent and ethanol unresolved. Keep separate from Pedi Cough and Diapect.",
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
+        }
       }
     }
   ],
