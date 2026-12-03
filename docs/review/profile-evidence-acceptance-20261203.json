@@ -3,11 +3,11 @@
   "reviewDate": "2026-12-03",
   "mode": "reference_supported_core_safety_review_only",
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
-  "registryCommit": "522b6445ef1af2fa6700e5f104a39c1883fd539c",
+  "registryCommit": "d306cee6ff87045bb3d8b036bc5d81a7efbf49fc",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 39,
-  "coreSafetyPending": 99,
-  "linkedProductsInReviewedProfiles": 161,
+  "coreSafetyReviewed": 46,
+  "coreSafetyPending": 92,
+  "linkedProductsInReviewedProfiles": 188,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -1382,6 +1382,251 @@
       "remaining": [
         "Complete claim-by-claim monograph validation, other interactions, device-specific and indication-specific details, unreviewed legacy statements.",
         "Current Iranian label, delivered dose/concentration, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "famotidine-oral-suspension",
+      "active": "فاموتیدین",
+      "productKeys": [
+        "family:famotidine-shayegan"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c013654e-9cad-4c59-8fea-b00ae1567c18",
+          "section": "July 2026 label, sections 2.3, 5.1, 7.1–7.2, 8.4–8.6, 17",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NASPGHAN/ESPGHAN",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958910/",
+          "section": "2018 guideline, recommendations 5.2–5.9",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "GERD versus physiologic infant reflux; selected H2RA use in erosive disease; renal CNS/QT risk and lack of pediatric renal dosing; tizanidine and pH-dependent interactions.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "simethicone-drops",
+      "active": "سایمتیکون",
+      "productKeys": [
+        "family:simethicone-amin",
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:dicolic-gut-kharazmi",
+        "family:salinal-sehat"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+          "section": "2016 systematic review, results and evidence quality",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Trials found no demonstrated benefit over placebo for infantile colic; limited quality. Selected product dose and frequency not revalidated here.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "sodium-picosulfate-drops",
+      "active": "سدیم پیکوسولفات",
+      "productKeys": [
+        "family:picolaxin-behsa-15",
+        "family:picodrop-nona-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Medicines for Children",
+          "url": "https://www.medicinesforchildren.org.uk/medicines/sodium-picosulfate-for-constipation/",
+          "section": "Pediatric leaflet, onset, overdose, side effects, osmotic laxative first",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Constipation/",
+          "section": "Red flags and medication selection",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Onset usually 6–12 hours; overdose, dehydration and muscle/heart symptoms; evaluation of constipation red flags. NICE page inaccessible, no new verification of legacy NICE claim.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "lactulose-syrup",
+      "active": "لاکتولوز",
+      "productKeys": [
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:lactulose-yarateb",
+        "family:lactulose-razak",
+        "family:lactulose-asa",
+        "family:lactulose-alborz",
+        "family:lactulose-ramo",
+        "family:lactulose-kimazi-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Medicines for Children",
+          "url": "https://www.medicinesforchildren.org.uk/medicines/lactulose-for-constipation/",
+          "section": "Pediatric leaflet, onset, reassessment after 2–3 days",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Constipation/",
+          "section": "Red flags and medication selection",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Delayed onset, clinical reassessment, infant laxative options and red flags; 2026 ESPGHAN/NASPGHAN legacy citation not revalidated in this batch.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "nystatin-oral-powder",
+      "active": "نیستاتین",
+      "productKeys": [
+        "family:nystat-jaber",
+        "family:nystatin-emad",
+        "family:nystatin-kimazi"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "Medicines for Children",
+          "url": "https://www.medicinesforchildren.org.uk/medicines/nystatin-for-candida-infections/",
+          "section": "Liquid suspension administration and completing prescribed course",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
+          "section": "Oral suspension, precautions: systemic mycoses and sensitization",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Mucosal contact, treatment course, no systemic fungal infection use; reconstitution and concentration of Iranian powder not inferred.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "mebendazole-chewable",
+      "active": "مبندازول",
+      "productKeys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+          "section": "Feb 20 2024, treatment and recovery, age and pregnancy precautions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+          "section": "EMVERM label sections 1, 5.1–5.3, 8.4",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Pinworm-specific repeat treatment and age risk; US label age ≥2, convulsion reports below 1 year, avoidance with metronidazole and blood count monitoring for prolonged/high-dose treatment.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "albendazole-chewable",
+      "active": "آلبندازول",
+      "productKeys": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+          "section": "Feb 20 2024, treatment and recovery, age and pregnancy precautions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "DailyMed",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=62a3f663-9e76-47f6-b089-54e4db01f697&type=display",
+          "section": "ALBENZA tablets and chewable tablets, sections 2, 4, 5, 7",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": "Pinworm fasting versus tissue disease with food, repeat-treatment boundary; marrow and liver monitoring during tissue disease regimens, fetal risk and indication-specific neurologic/retinal assessment.",
+      "remaining": [
+        "Complete claim-by-claim monograph validation, interactions, indication-specific dosing and unreviewed legacy statements.",
+        "Current Iranian label and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
