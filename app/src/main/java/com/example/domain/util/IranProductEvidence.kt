@@ -1,14 +1,19 @@
 package com.example.domain.util
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import org.json.JSONObject
 
 val iranEvidenceStatus = mapOf("pending" to "بررسی نشده","manufacturer_reference" to "مرجع سازنده؛ اولیه","retail_reference" to "مرجع فروشگاهی؛ اولیه","conflict" to "تعارض اطلاعات")
-@Serializable data class IranEvidenceProduct(val id:String,val nameFa:String,val categoryId:String,val status:String,val manufacturer:String?,val manufacturerSku:String?,val pack:String?,val ingredients:List<String>,val sources:List<String>,val photoStatus:String,val photoReference:String?,val note:String,val irc:String?,val gtin:String?,val clinicalApproval:String?,val photoRights:String,val stock:String,val reviewGroup:String? = null)
+@Serializable data class IranEvidenceProduct(val id:String,val nameFa:String,val categoryId:String,val status:String,val manufacturer:String?,val manufacturerSku:String?,val pack:String?,val ingredients:List<String>,val sources:List<String>,val photoStatus:String,val photoReference:String?,val note:String,val irc:String?,val gtin:String?,val clinicalApproval:String?,val photoRights:String,val stock:String,val reviewGroup:String? = null,val reportedIdentityEvidence:JsonObject? = null)
 @Serializable data class IranEvidenceLedger(val schemaVersion:Int,val revision:String,val mode:String,val retrievedOn:String,val products:List<IranEvidenceProduct>)
 object IranProductEvidence {
  private fun link(s:String)=Regex("^https://[^\\s/]+.*$").matches(s)
  fun read(raw:String?):IranEvidenceLedger?=runCatching {
-  val d=Json.decodeFromString<IranEvidenceLedger>(requireNotNull(raw))
+  val input=requireNotNull(raw)
+  val d=Json.decodeFromString<IranEvidenceLedger>(input)
+  val rows=JSONObject(input).getJSONArray("products")
+  require((0 until rows.length()).all{validateBaseReportedIdentity(rows.getJSONObject(it)).first})
   require(d.schemaVersion==1&&d.mode=="review_only"&&d.revision.isNotBlank()&&d.products.size==97)
   require(d.products.map{it.id}.toSet().size==d.products.size)
   require(d.products.all{p->
@@ -48,4 +53,20 @@ fun buildProductCounselingWorksheet(raw:String?,id:String):String? {
  )+p.sources.ifEmpty{listOf("نامعلوم")}+fields.map{"□ $it: …"}+listOf(
  "NEEDS_CLINICAL_REVIEW — انتشار ممنوع","بدون اطلاعات بیمار؛ هیچ امضا یا تأیید رسمی ثبت نمی‌شود."
  )).joinToString("\n")
+}
+
+internal fun validateBaseReportedIdentity(p:JSONObject):Pair<Boolean,JSONObject?>{
+ if(!p.has("reportedIdentityEvidence"))return true to null
+ if(p.opt("status")!="manufacturer_reference"||p.optString("categoryId") !in setOf("iron","multivitamin","zinc","vitamin_ad","probiotics","omega3","calcium_growth"))return false to null
+ val e=p.optJSONObject("reportedIdentityEvidence")?:return false to null
+ val source=e.opt("source") as? String?:return false to null
+ val accessed=e.opt("accessed") as? String?:return false to null
+ val sources=p.optJSONArray("sources")?:return false to null
+ if(e.length()!=4||e.opt("status")!="REPORTED_NOT_VERIFIED"||!Regex("""\d{4}-\d{2}-\d{2}""").matches(accessed)||!(0 until sources.length()).any{sources.opt(it)==source})return false to null
+ val uri=runCatching{java.net.URI(source)}.getOrNull()?:return false to null
+ if(uri.scheme!="https"||uri.host.isNullOrBlank()||uri.userInfo!=null)return false to null
+ val identity=e.optJSONObject("identity")?:return false to null
+ val keys=listOf("active","form","strength","pack","manufacturer","authorizationHolder")
+ if(identity.length()!=keys.size||keys.any{!identity.has(it)||(!identity.isNull(it)&&(identity.opt(it) as? String).isNullOrBlank())}||listOf("active","form").any{(identity.opt(it) as? String).isNullOrBlank()})return false to null
+ return true to identity
 }
