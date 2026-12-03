@@ -281,10 +281,12 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
   if(origin !in setOf("base","family")||key!="$origin:$id"||!keys.add(key)||x.opt("name") !is String||x.opt("identityStatus")!="needs_exact_irc_match"||listOf("irc","gtin").any{!x.has(it)||!x.isNull(it)}||listOf("labelVerified","clinicalApproved","photoApproved").any{x.opt(it)!=false}||x.opt("stock")!="unknown")return emptyList()
   val p = sourceRows[key] ?: return emptyList()
   val photo = p.optJSONObject("photoReference")
+  val (identityValid, baseIdentity)=if(origin=="base")baseReportedIdentityNative(p) else true to null
+  if(!identityValid)return emptyList()
   val fields = if (origin == "base") mapOf(
    "company" to p.opt("manufacturer"), "pack" to p.opt("pack"), "ingredients" to p.opt("ingredients"),
    "sources" to p.opt("sources"), "sourceStatus" to p.opt("status"), "note" to p.opt("note"),
-   "photoReference" to p.opt("photoReference"), "reportedIdentity" to JSONObject.NULL
+   "photoReference" to p.opt("photoReference"), "reportedIdentity" to (baseIdentity ?: JSONObject.NULL)
   ) else mapOf(
    "company" to p.opt("brand"), "pack" to JSONObject.NULL, "ingredients" to JSONArray(),
    "sources" to JSONArray().put((p.opt("source") as? String ?: return emptyList())), "sourceStatus" to "market_reference",
@@ -304,4 +306,22 @@ internal fun validatedNativeProductRows(data:JSONObject?,base:JSONObject?,family
   rows.add(x)
  }
  return rows
+}
+
+
+/** Optional manufacturer-reported legacy identity, never a verified label. */
+internal fun baseReportedIdentityNative(p:JSONObject):Pair<Boolean,JSONObject?>{
+ if(!p.has("reportedIdentityEvidence"))return true to null
+ if(p.opt("status")!="manufacturer_reference"||p.optString("categoryId") !in setOf("iron","multivitamin","zinc","vitamin_ad","probiotics","omega3","calcium_growth"))return false to null
+ val e=p.optJSONObject("reportedIdentityEvidence")?:return false to null
+ val source=e.opt("source") as? String?:return false to null
+ val accessed=e.opt("accessed") as? String?:return false to null
+ val sources=p.optJSONArray("sources")?:return false to null
+ if(e.length()!=4||e.opt("status")!="REPORTED_NOT_VERIFIED"||!Regex("""\d{4}-\d{2}-\d{2}""").matches(accessed)||!(0 until sources.length()).any{sources.opt(it)==source})return false to null
+ val uri=runCatching{java.net.URI(source)}.getOrNull()?:return false to null
+ if(uri.scheme!="https"||uri.host.isNullOrBlank()||uri.userInfo!=null)return false to null
+ val identity=e.optJSONObject("identity")?:return false to null
+ val keys=listOf("active","form","strength","pack","manufacturer","authorizationHolder")
+ if(identity.length()!=keys.size||keys.any{!identity.has(it)||(!identity.isNull(it)&&(identity.opt(it) as? String).isNullOrBlank())}||listOf("active","form").any{(identity.opt(it) as? String).isNullOrBlank()})return false to null
+ return true to identity
 }
