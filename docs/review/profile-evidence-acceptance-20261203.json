@@ -5,9 +5,9 @@
   "policy": "Owner permits authoritative-source initial evidence acceptance; not full product approval. No independent clinician sign-off, executable dosing or public release.",
   "registryCommit": "df63d04524a45c79a8f404b4fe865117a99737c4",
   "totalProfiles": 138,
-  "coreSafetyReviewed": 105,
-  "coreSafetyPending": 33,
-  "linkedProductsInReviewedProfiles": 286,
+  "coreSafetyReviewed": 123,
+  "coreSafetyPending": 15,
+  "linkedProductsInReviewedProfiles": 308,
   "entries": [
     {
       "profileId": "acetaminophen-oral",
@@ -3798,6 +3798,884 @@
       "remaining": [
         "Complete claim-level validation, including full interactions and evidence for any additional nutrients or efficacy claims; full UpToDate and Medscape not verified in this batch.",
         "Verify current Iranian label, elemental amounts, chemical forms, serving size, age and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-1",
+      "active": "مولتی‌ویتامین",
+      "productKeys": [
+        "family:pediabest-multivitamin-drops-30",
+        "family:apovital-multivitamin-tropfen-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-2",
+      "active": "مولتی‌ویتامین + روی",
+      "productKeys": [
+        "family:alhavi-zitokid-15"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc and copper status",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Sustained excessive zinc can impair copper status; elemental amount and age-specific total exposure require verification."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-3",
+      "active": "روی + مولتی‌ویتامین",
+      "productKeys": [
+        "family:pediabest-zinc-plus-multi-150"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc and copper status",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Sustained excessive zinc can impair copper status; elemental amount and age-specific total exposure require verification."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-4",
+      "active": "مولتی‌ویتامین + آهن + روی",
+      "productKeys": [
+        "family:vitane-multi-iron-zinc-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Background; children requiring assessment",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc and copper status",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Elemental iron, not salt mass, determines poisoning exposure. Suspected unknown or excessive accidental ingestion needs urgent toxicology assessment.",
+        "Sustained excessive zinc can impair copper status; elemental amount and age-specific total exposure require verification."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-5",
+      "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+      "productKeys": [
+        "family:magnum-immumax-200",
+        "family:vitalogic-immune-wellchild-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Additional choline, carnitine or botanical ingredient claims, where reported, require separate evidence and label verification."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-6",
+      "active": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+      "productKeys": [
+        "family:meyer-kidicare-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Background; children requiring assessment",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+          "section": "Health risks from excessive zinc and copper status",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "section": "Health risks from excessive magnesium; renal impairment",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Elemental iron, not salt mass, determines poisoning exposure. Suspected unknown or excessive accidental ingestion needs urgent toxicology assessment.",
+        "Sustained excessive zinc can impair copper status; elemental amount and age-specific total exposure require verification.",
+        "Impaired renal clearance raises magnesium toxicity risk."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multi-7",
+      "active": "مولتی‌ویتامین و مواد معدنی؛ جدول کامل نیازمند تطبیق",
+      "productKeys": [
+        "family:supplex-multivitamin-mineral-300"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-omega-1",
+      "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "productKeys": [
+        "family:apovital-omega3-150",
+        "family:bioformula-megakid-200",
+        "family:eurhovital-omega3-max-200"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "section": "Dietary supplements; safety; warfarin interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "section": "2023 review, main results and authors' conclusions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+          "section": "Anticoagulant and antiplatelet interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EPA and DHA quantities must be distinguished from total oil mass; formulations vary. High-dose fish oil can affect platelet function; clinically significant bleeding is not consistently demonstrated, but anticoagulant use warrants individualized assessment. No pediatric dose inferred.",
+        "Cochrane 2023 found high-certainty evidence of no difference in parent-rated total ADHD symptoms versus placebo, alongside low-certainty evidence for a possible improvement outcome. These findings do not establish routine ADHD treatment or general cognitive enhancement; nutrition and disease treatment are distinct. NICE indexed recommendation is consistent but its full guideline was not directly retrieved today. A newer 2026 review was indexed but full abstract could not be retrieved; reassess before definitive efficacy claims.",
+        "For reported accompanying vitamins, verify cumulative exposure and product amounts; high supplemental vitamin E with anticoagulants may increase bleeding risk.",
+        "Preformed vitamin A and carotenoids have different safety interpretation."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-omega-2",
+      "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+      "productKeys": [
+        "family:dana-omega3-plus-kids-100"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "section": "Dietary supplements; safety; warfarin interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "section": "2023 review, main results and authors' conclusions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+          "section": "Anticoagulant and antiplatelet interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EPA and DHA quantities must be distinguished from total oil mass; formulations vary. High-dose fish oil can affect platelet function; clinically significant bleeding is not consistently demonstrated, but anticoagulant use warrants individualized assessment. No pediatric dose inferred.",
+        "Cochrane 2023 found high-certainty evidence of no difference in parent-rated total ADHD symptoms versus placebo, alongside low-certainty evidence for a possible improvement outcome. These findings do not establish routine ADHD treatment or general cognitive enhancement; nutrition and disease treatment are distinct. NICE indexed recommendation is consistent but its full guideline was not directly retrieved today. A newer 2026 review was indexed but full abstract could not be retrieved; reassess before definitive efficacy claims.",
+        "For reported accompanying vitamins, verify cumulative exposure and product amounts; high supplemental vitamin E with anticoagulants may increase bleeding risk.",
+        "Preformed vitamin A and carotenoids have different safety interpretation."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-omega-3",
+      "active": "امگا ۳ لیپوزومال؛ EPA و DHA",
+      "productKeys": [
+        "family:nova-liposomag-omega3-120"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "section": "Dietary supplements; safety; warfarin interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "section": "2023 review, main results and authors' conclusions",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EPA and DHA quantities must be distinguished from total oil mass; formulations vary. High-dose fish oil can affect platelet function; clinically significant bleeding is not consistently demonstrated, but anticoagulant use warrants individualized assessment. No pediatric dose inferred.",
+        "Cochrane 2023 found high-certainty evidence of no difference in parent-rated total ADHD symptoms versus placebo, alongside low-certainty evidence for a possible improvement outcome. These findings do not establish routine ADHD treatment or general cognitive enhancement; nutrition and disease treatment are distinct. NICE indexed recommendation is consistent but its full guideline was not directly retrieved today. A newer 2026 review was indexed but full abstract could not be retrieved; reassess before definitive efficacy claims."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-omega-extra-1",
+      "active": "EPA + DHA + ویتامین D و E",
+      "productKeys": [
+        "family:vitabiotics-ultra-omega-d-250"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "section": "Dietary supplements; safety; warfarin interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "section": "2023 review, main results and authors' conclusions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+          "section": "Anticoagulant and antiplatelet interactions",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EPA and DHA quantities must be distinguished from total oil mass; formulations vary. High-dose fish oil can affect platelet function; clinically significant bleeding is not consistently demonstrated, but anticoagulant use warrants individualized assessment. No pediatric dose inferred.",
+        "Cochrane 2023 found high-certainty evidence of no difference in parent-rated total ADHD symptoms versus placebo, alongside low-certainty evidence for a possible improvement outcome. These findings do not establish routine ADHD treatment or general cognitive enhancement; nutrition and disease treatment are distinct. NICE indexed recommendation is consistent but its full guideline was not directly retrieved today. A newer 2026 review was indexed but full abstract could not be retrieved; reassess before definitive efficacy claims.",
+        "For reported accompanying vitamins, verify cumulative exposure and product amounts; high supplemental vitamin E with anticoagulants may increase bleeding risk."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-dha-ade-drops-review",
+      "active": "DHA + ویتامین A + D3 + E",
+      "productKeys": [
+        "family:bsk-klevikids-30"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "section": "Dietary supplements; safety; warfarin interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "section": "2023 review, main results and authors' conclusions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+          "section": "Anticoagulant and antiplatelet interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EPA and DHA quantities must be distinguished from total oil mass; formulations vary. High-dose fish oil can affect platelet function; clinically significant bleeding is not consistently demonstrated, but anticoagulant use warrants individualized assessment. No pediatric dose inferred.",
+        "Cochrane 2023 found high-certainty evidence of no difference in parent-rated total ADHD symptoms versus placebo, alongside low-certainty evidence for a possible improvement outcome. These findings do not establish routine ADHD treatment or general cognitive enhancement; nutrition and disease treatment are distinct. NICE indexed recommendation is consistent but its full guideline was not directly retrieved today. A newer 2026 review was indexed but full abstract could not be retrieved; reassess before definitive efficacy claims.",
+        "For reported accompanying vitamins, verify cumulative exposure and product amounts; high supplemental vitamin E with anticoagulants may increase bleeding risk.",
+        "Preformed vitamin A and carotenoids have different safety interpretation."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-multivitamin-gummy-review",
+      "active": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+      "productKeys": [
+        "family:bsk-dear-bear-multi-60"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "AAP HealthyChildren",
+          "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
+          "section": "General choking prevention for infants and toddlers",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "General choking guidance supports assessing safe chewing; no product-specific gummy age established. Retain unresolved per-sachet versus per-piece quantity."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-vivakids-multivitamin-mineral-review",
+      "active": "مولتی‌ویتامین + مواد معدنی + عصاره انگور",
+      "productKeys": [
+        "base:vivakids-multivitamin-liquid"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Additional choline, carnitine or botanical ingredient claims, where reported, require separate evidence and label verification."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "supplement-pediabest-multivitamin-syrup-review",
+      "active": "مولتی‌ویتامین",
+      "productKeys": [
+        "family:pediabest-multivitamin"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Existing age, flavor, and formulation discrepancies between local and international product descriptions remain unresolved."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "sanostol-multivitamin-carton-review",
+      "active": "مولتی‌ویتامین",
+      "productKeys": [
+        "base:multi-sanostol"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "sanostol-iron-carton-review",
+      "active": "مولتی‌ویتامین + کلسیم + آهن",
+      "productKeys": [
+        "base:sanostol-plus-iron"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+          "section": "Introduction: formulation variability, DV/RDA/AI/UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "section": "Background; children requiring assessment",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+          "section": "Dietary supplements: elemental calcium",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "Multivitamin formulations and quantities vary; DV is not an individualized pediatric requirement or UL. Verify all chemical forms, amounts and combined exposure from foods and supplements. If present, preformed vitamin A must be distinguished from beta-carotene; excess vitamin D may produce hypercalcemia. No efficacy or universal need for the product inferred.",
+        "Elemental iron, not salt mass, determines poisoning exposure. Suspected unknown or excessive accidental ingestion needs urgent toxicology assessment.",
+        "Use verified elemental calcium rather than calcium salt mass."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
+      ],
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "independentClinicalReview": false
+    },
+    {
+      "profileId": "eurhovital-omega3-plus-oral-review",
+      "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+      "productKeys": [
+        "base:eurhovital-omega3-plus"
+      ],
+      "status": "CORE_SAFETY_EVIDENCE_ACCEPTED",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "reviewedOn": "2026-12-03",
+      "references": [
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+          "section": "Dietary supplements; safety; warfarin interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "Cochrane",
+          "url": "https://www.cochrane.org/evidence/CD007986_polyunsaturated-fatty-acids-pufa-supplements-attention-deficit-hyperactivity-disorder-adhd-children",
+          "section": "2023 review, main results and authors' conclusions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+          "section": "Health risks from excessive vitamin D",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+          "section": "Anticoagulant and antiplatelet interactions",
+          "access": "direct readable text"
+        },
+        {
+          "publisher": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+          "section": "Dietary supplements; Table 3 preformed vitamin A UL",
+          "access": "direct readable text"
+        }
+      ],
+      "verifiedScope": [
+        "EPA and DHA quantities must be distinguished from total oil mass; formulations vary. High-dose fish oil can affect platelet function; clinically significant bleeding is not consistently demonstrated, but anticoagulant use warrants individualized assessment. No pediatric dose inferred.",
+        "Cochrane 2023 found high-certainty evidence of no difference in parent-rated total ADHD symptoms versus placebo, alongside low-certainty evidence for a possible improvement outcome. These findings do not establish routine ADHD treatment or general cognitive enhancement; nutrition and disease treatment are distinct. NICE indexed recommendation is consistent but its full guideline was not directly retrieved today. A newer 2026 review was indexed but full abstract could not be retrieved; reassess before definitive efficacy claims.",
+        "For reported accompanying vitamins, verify cumulative exposure and product amounts; high supplemental vitamin E with anticoagulants may increase bleeding risk.",
+        "Preformed vitamin A and carotenoids have different safety interpretation."
+      ],
+      "remaining": [
+        "Full claim-level validation, additional ingredients, product-specific efficacy and interactions; full UpToDate and Medscape texts not verified in this batch.",
+        "Verify current Iranian label, chemical forms, amounts, age, serving size, allergens, and independent clinical audit; executable dose remains null."
       ],
       "clinicalApproved": false,
       "labelVerified": false,
