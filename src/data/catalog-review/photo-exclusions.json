@@ -9,6 +9,27 @@
       "status": "replace_photo",
       "replacementReference": "https://www.biogaia.com/products/protectis-baby-drops",
       "replacementNote": "Manufacturer reference only; confirm exact variant, strength, pack and image reuse before replacing."
+    },
+    {
+      "sha256": "e0470bdc785abbf8747ac299b1043188cb0917ae0c158f67fc79da7189e25b14",
+      "category": "infant_formula",
+      "id": "aptamil-pepti-1",
+      "reason": "Product is too small within the image to reliably inspect packaging details.",
+      "status": "replace_photo"
+    },
+    {
+      "sha256": "903ddd2f9df64013b3415b6e4052caefa5ec6b2caa49fef1c079908c92858df8",
+      "category": "infant_formula",
+      "id": "bebelac-3",
+      "reason": "An unrelated pharmacy logo is visible above the package; only the product should be shown.",
+      "status": "replace_photo"
+    },
+    {
+      "sha256": "e77fa09cafdbe60a90d9ae4f0d6351cc2abad15a3a044569fa9d2ddb479dc4c0",
+      "category": "infant_formula",
+      "id": "supramil-2",
+      "reason": "An unrelated blue graphic is visible outside the product packaging.",
+      "status": "replace_photo"
     }
   ]
 }
