@@ -2687,6 +2687,50 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://digionlinepharmacy.com/product/omega-plus-zink-kids/",
+              "access": "direct readable retail table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "omega3Mg": 570,
+                "epaMg": 288,
+                "dhaMg": 175,
+                "zincMg": 3,
+                "b6Mg": 1,
+                "d3Mcg": 10,
+                "cMg": 12,
+                "eMg": 3
+              },
+              "reportedManufacturer": "Hegmatan Darou Gharb",
+              "reportedAuthorizationHolder": "Hakiman Teb Kar"
+            },
+            {
+              "url": "https://darunet.com/product/امگا3-پلاس-زینک-کیدز-یوروویتال/",
+              "access": "direct readable retail table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "omega3Mg": 570,
+                "epaMg": 288,
+                "dhaMg": 175,
+                "zincMg": 3,
+                "b6Mg": 1,
+                "d3Mcg": 10,
+                "cMg": 12,
+                "eMg": 3
+              }
+            }
+          ],
+          "note": "Concordant local retail tables, not independent manufacturer label confirmation. Zinc elemental basis not explicitly established. Omega-3 total is not EPA+DHA. Retail age statements inconsistent. No dosing or clinical efficacy imported."
         }
       }
     },
@@ -2746,6 +2790,46 @@
           "sources": [
             "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://daroohome.com/p/شربت-امگا-3-سانستول-155-میلی-لیتر/",
+              "access": "direct readable retail composition table",
+              "basisMl": null,
+              "reportedAmounts": {
+                "fishOilMg": 2000,
+                "omega3Mg": 600,
+                "epaMg": 100,
+                "dhaMg": 500,
+                "vitaminAIU": 1000,
+                "vitaminD3IU": 800,
+                "vitaminCMg": 150,
+                "vitaminEIU": 18,
+                "vitaminB6Mg": 2,
+                "vitaminK1Mcg": 30
+              },
+              "reportedFishSource": "tuna"
+            },
+            {
+              "url": "https://digionlinepharmacy.com/product/sanostol-omega-3/",
+              "access": "indexed retail text",
+              "reportedConflict": "6000 mg omega-3 total and duplicate DHA label"
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/sanostol-omega-۳-syrup-۱۵۵-ml/",
+              "access": "search-returned retail text",
+              "note": "10 mL daily direction is not explicit confirmation of composition table denominator."
+            }
+          ],
+          "note": "Retain table amounts with null volume basis; do not infer 10 mL denominator from directions, normalize conflicting totals or copy values from other Sanostol variants. New details are reported only."
         }
       }
     },
@@ -2850,6 +2934,40 @@
           "sources": [
             "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://eternivit.com/product/omega-3/",
+              "access": "direct readable official brand supplement facts",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "omega3Mg": 700,
+                "epaMg": 360,
+                "dhaMg": 240
+              }
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/شربت-امگا-3-اترنیویت-150-میلی-لیتری/",
+              "access": "direct readable Iranian retailer table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "omega3Mg": 700,
+                "epaMg": 360,
+                "dhaMg": 240
+              },
+              "reportedPackMl": 150,
+              "reportedFlavor": "orange"
+            }
+          ],
+          "note": "Brand and local retailer agree on all three quantities and denominator. Exact Iranian label and lot provenance remain unverified; no clinical regimen, advertising claims, or assumed source of oil."
         }
       }
     },
