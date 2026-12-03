@@ -25,6 +25,14 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
+        // Use Google's Maven Central mirror for the large, pinned Robolectric test runtime.
+        maven {
+            name = "RobolectricCentralMirror"
+            url = uri("https://storage-download.googleapis.com/maven-central/maven2/")
+            content {
+                includeVersion("org.robolectric", "nativeruntime-dist-compat", "1.0.16")
+            }
+        }
         mavenCentral()
     }
 }

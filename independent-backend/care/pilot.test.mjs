@@ -308,15 +308,50 @@ try{
   await labForm.getByRole('button', { name: 'ذخیره خلاصه آزمایش' }).click();
   await history.getByText('مقدار آزمایشی ثبت‌شده', { exact: true }).waitFor();
 
+  await f.goto(site.origin+'/?autostart=1#/my-child');
+  await profile.locator('[name=alias]').fill('کودک دوم آزمایشی');
+  await profile.locator('[name=ageMonths]').fill('48');
+  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await profile.getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت', {exact:true}).waitFor();
+  const secondChildId = (await admin.query('SELECT id FROM mano_care.children WHERE family_id=$1 AND alias=$2',
+    [family.accountId, 'کودک دوم آزمایشی'])).rows[0].id;
+  await profile.getByRole('button',{name:'مشاهده کارت‌ها و پیگیری'}).click();
+
+  const rejectedSibling = await f.evaluate(async ({ caseId, childId }) => {
+    const headers = { 'x-mano-care': '1' };
+    const { context } = await fetch('/api/care/session', { headers }).then(response => response.json());
+    return (await fetch('/api/care/followups', {
+      method: 'POST', headers: { ...headers, 'x-mano-context': context, 'content-type': 'application/json' },
+      body: JSON.stringify({ id: crypto.randomUUID(), caseId, childId, symptomTrend: 'unchanged',
+        adherence: 'as_directed', actionLevel: 'pharmacist_review', noteText: 'پیگیری ساختگی ناسازگار' }),
+    })).status;
+  }, { caseId: activeCaseId, childId: secondChildId });
+  assert.equal(rejectedSibling, 409);
+
+  const followupToggle = history.getByTestId('private-followup-toggle-btn');
+  const followupForm = history.getByTestId('private-followup-form');
+  await followupToggle.click();
+  assert.equal(await followupForm.locator('[name=childId]').inputValue(), '');
+  assert.equal(await followupForm.locator('[name=caseId]').isDisabled(), true);
+  await followupForm.locator('[name=childId]').selectOption(lostId);
+  await followupForm.locator('[name=caseId]').selectOption(activeCaseId);
+  await followupForm.getByText('پرسش پروندهٔ انتخاب‌شده: پرسش آزمایشی', {exact:true}).waitFor();
+  await followupForm.locator('[name=noteText]').fill('پیش‌نویس کودک اول');
+  await followupForm.locator('[name=childId]').selectOption(secondChildId);
+  assert.equal(await followupForm.locator('[name=caseId] option').count(), 1);
+  assert.equal(await followupForm.locator('[name=caseId]').inputValue(), '');
+  assert.equal(await followupForm.locator('[name=noteText]').inputValue(), '');
+  await followupToggle.click();
+
   for (const [caseId, note] of [[activeCaseId, 'پیگیری ساختگی مشترک'], ['', 'پیگیری ساختگی خصوصی']]) {
-    await history.getByTestId('private-followup-toggle-btn').click();
-    const form = history.getByTestId('private-followup-form');
-    await form.locator('[name=caseId]').selectOption(caseId);
-    await form.locator('[name=symptomTrend]').selectOption('unchanged');
-    await form.locator('[name=adherence]').selectOption('as_directed');
-    await form.locator('[name=actionLevel]').selectOption('pharmacist_review');
-    await form.locator('[name=noteText]').fill(note);
-    await form.getByRole('button', { name: 'ثبت پیگیری منزل' }).click();
+    await followupToggle.click();
+    await followupForm.locator('[name=childId]').selectOption(lostId);
+    await followupForm.locator('[name=caseId]').selectOption(caseId);
+    await followupForm.locator('[name=symptomTrend]').selectOption('unchanged');
+    await followupForm.locator('[name=adherence]').selectOption('as_directed');
+    await followupForm.locator('[name=actionLevel]').selectOption('pharmacist_review');
+    await followupForm.locator('[name=noteText]').fill(note);
+    await followupForm.getByRole('button', { name: 'ثبت پیگیری منزل' }).click();
     await history.getByText(note, { exact: true }).waitFor();
   }
   async function historyFrom(page) {
@@ -415,7 +450,18 @@ try{
   assert.deepEqual(counts,{cards:2,recalls:1});
   const reviewRows=(await admin.query("SELECT review->>'mode' AS mode,review->>'version' AS version FROM mano_care.cards ORDER BY issued_at")).rows;
   assert.deepEqual(reviewRows,[{mode:'liquid',version:'review-v1'},{mode:'other',version:'review-v1'}]);
+  await followupToggle.click();
+  await followupForm.locator('[name=childId]').selectOption(lostId);
+  await followupForm.locator('[name=caseId]').selectOption(activeCaseId);
+  await followupForm.locator('[name=noteText]').fill('پیش‌نویس آزمایشی پس از لغو دسترسی');
   f.once('dialog',d=>d.accept());await oldCard.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();await oldCard.getByText('دسترسی داروخانه لغو شده است.').waitFor();
+  await followupForm.getByRole('status').waitFor();
+  assert.equal(await followupForm.getByRole('button', {name:'ثبت پیگیری منزل'}).isDisabled(), true);
+  assert.equal(await followupForm.locator('[name=noteText]').inputValue(), 'پیش‌نویس آزمایشی پس از لغو دسترسی');
+  await followupForm.locator('[name=caseId]').selectOption('');
+  assert.equal(await followupForm.getByRole('button', {name:'ثبت پیگیری منزل'}).isDisabled(), false);
+  await followupToggle.click();
+  console.log('PASS: child switching clears drafts and revoked case selections require a new destination');
   assert.deepEqual(await historyFrom(s), { labs: [], followups: [] });
   assert.deepEqual(await historyFrom(f), { labs: ['مقدار آزمایشی ثبت‌شده'], followups: ['پیگیری ساختگی خصوصی', 'پیگیری ساختگی مشترک'] });
   await refresh(desk);await desk.getByText('پرسش آزمایشی',{exact:true}).waitFor({state:'hidden'});
@@ -470,10 +516,7 @@ try{
   const fresh=await account(recovered.invitation,true);
   const freshProfile=fresh.getByTestId('private-care-profile');
   await freshProfile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
-  await freshProfile.locator('[name=alias]').fill('کودک دوم آزمایشی');
-  await freshProfile.locator('[name=ageMonths]').fill('48');
-  await freshProfile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
-  await freshProfile.getByText(/کودک دوم آزمایشی ·/).waitFor();
+  await freshProfile.getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت', {exact:true}).waitFor();
   await freshProfile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   const freshDesk=fresh.getByTestId('private-care-desk');
   await freshDesk.locator('[name=childId]').waitFor();

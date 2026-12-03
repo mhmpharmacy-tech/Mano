@@ -73,7 +73,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  const facts=manufacturerEvidenceFor(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
- <ApprovedPackagePhoto key={p.key} category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
+ <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
  {p.reportedIdentity && Object.entries({active:'مادهٔ مؤثره',form:'شکل فرآورده',strength:'قدرت یا غلظت',manufacturer:'تولیدکننده',authorizationHolder:'صاحب پروانه'} as const).map(([key,label])=><div key={key}><dt className="font-bold">{label}</dt><dd><bdi>{p.reportedIdentity?.[key as keyof NonNullable<UnifiedProduct['reportedIdentity']>]??missing}</bdi></dd></div>)}<dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">سن، دوز و برچسب</dt><dd>{missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
  {p.note&&<p>{p.note}</p>}
@@ -87,10 +87,10 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  <ul>{facts.amounts.map(a=><li key={a.ingredient}>{a.ingredient} <bdi>{a.value} {a.unit}</bdi></li>)}</ul></>}
  <p>{facts.note}</p><p className="text-xs">تاریخ بررسی سازنده: {facts.checkedOn}</p>
  </section>}
- <RecallReview key={p.key} productKey={p.key}/>
+ <RecallReview productKey={p.key}/>
  <QuantitativeEvidenceReview productKey={p.key}/>
  <IngredientReference p={p}/>
- <CounselingReviewDesk key={p.key} productName={p.name}/>
+ <CounselingReviewDesk productName={p.name}/>
  </div>;
 }
 function QuantitativeComparison({pair}:{pair:UnifiedProduct[]}){
@@ -186,7 +186,7 @@ export function UnifiedProductReviewDesk(){
  {selected.length>0&&<div className="space-y-1 text-xs"><p>انتخاب فعلی: {selected.map(k=>data.items.find(p=>p.key===k)?.name??k).join(' / ')}</p><button type="button" className="min-h-[44px] underline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>}
  <IngredientOverlapReview keys={selected}/>
  {selected.length===2 && (pair?<EvidenceComparison pair={pair}/>:<p role="status">مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.</p>)}
- <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={selected.length>=2&&!selected.includes(p.key)} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence p={p}/>}</article>)}</div>
+ <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={selected.length>=2&&!selected.includes(p.key)} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
  <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="min-h-[44px] rounded-lg border px-3" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
  </>}
  </details>;

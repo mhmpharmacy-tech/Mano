@@ -22,7 +22,7 @@ type Account = { role: 'family' | 'pharmacist'; label: string; context: string }
 type Child = { id: string; alias: string; ageMonths: number };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
-  id: string; alias: string; ageMonths: number; pharmacy: string; question: string; withdrawn: boolean;
+  id: string; childId: string; alias: string; ageMonths: number; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
@@ -100,6 +100,72 @@ function Field({ name, max, placeholder }: { name: keyof typeof labels; max: num
       <input name={name} required maxLength={max} placeholder={placeholder} type={name === 'ageMonths' ? 'number' : 'text'}
         min={name === 'ageMonths' ? 0 : undefined} max={name === 'ageMonths' ? 215 : undefined} className={inputStyle} />}
   </label>;
+}
+
+function FollowupRecordForm({ children, cases, onSubmit }: {
+  children: Child[];
+  cases: Row[];
+  onSubmit: React.FormEventHandler<HTMLFormElement>;
+}) {
+  const [childId, setChildId] = useState(children.length === 1 ? children[0].id : '');
+  const [caseId, setCaseId] = useState('');
+  const selectedChild = children.find((child) => child.id === childId);
+  const shareableCases = selectedChild ? cases.filter((row) => row.childId === childId && !row.withdrawn) : [];
+  const selectedCase = shareableCases.find((row) => row.id === caseId);
+  const unavailableCase = Boolean(caseId && !selectedCase);
+
+  return <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(event) => {
+    if (!selectedChild || unavailableCase) {
+      event.preventDefault();
+      return;
+    }
+    onSubmit(event);
+  }}>
+    <h4 className="text-xs font-extrabold">ثبت پیگیری منزل</h4>
+    <label className="block text-sm">کودک
+      <select required name="childId" value={selectedChild?.id ?? ''} className={inputStyle} onChange={(event) => {
+        setChildId(event.target.value);
+        setCaseId('');
+      }}>
+        <option value="">انتخاب کودک</option>
+        {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+      </select>
+    </label>
+    {children.length > 1 && <p className="text-xs text-[var(--mano-muted)]">تغییر کودک، پیش‌نویس این فرم را پاک می‌کند.</p>}
+    <fieldset key={childId} disabled={!selectedChild} className="space-y-3">
+      <label className="block text-sm">اشتراک این پیگیری با داروخانهٔ پرونده (اختیاری)
+        <select name="caseId" value={caseId} className={inputStyle} onChange={(event) => setCaseId(event.target.value)}>
+          <option value="">خصوصی در حساب خانواده</option>
+          {unavailableCase && <option value={caseId} disabled>پروندهٔ انتخاب‌شده در دسترس نیست</option>}
+          {shareableCases.map((row) => <option key={row.id} value={row.id}>
+            {row.pharmacy} · {dateFormat.format(new Date(row.sharedAt))}
+          </option>)}
+        </select>
+      </label>
+      {selectedCase && <p className="break-words text-xs text-[var(--mano-muted)]">پرسش پروندهٔ انتخاب‌شده: {selectedCase.question}</p>}
+      {unavailableCase && <p role="status" className="text-xs text-[var(--mano-danger-ink)]">دسترسی به پروندهٔ انتخاب‌شده برقرار نیست. مقصد دیگری انتخاب کنید.</p>}
+      <label className="block text-sm">روند علائم
+        <select required name="symptomTrend" defaultValue="" className={inputStyle}>
+          <option value="">انتخاب کنید</option>
+          {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm">وضعیت مصرف دستور فعلی
+        <select required name="adherence" defaultValue="" className={inputStyle}>
+          <option value="">انتخاب کنید</option>
+          {Object.entries(adherenceLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <label className="block text-sm">اقدام بعدی والد
+        <select required name="actionLevel" defaultValue="" className={inputStyle}>
+          <option value="">انتخاب کنید</option>
+          {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </label>
+      <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
+      <button className={button} disabled={unavailableCase}>ثبت پیگیری منزل</button>
+    </fieldset>
+  </form>;
 }
 
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
@@ -477,43 +543,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </form>
             )}
 
-            {family && data.children.length > 0 && showFollowupForm && (
-              <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(e) => send(e, 'followups')}>
-                <h4 className="text-xs font-extrabold">ثبت پیگیری ساختارمند وضعیت در منزل</h4>
-                <label className="block text-sm">کودک
-                  <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
-                    <option value="">انتخاب کودک</option>
-                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">اشتراک این پیگیری با داروخانهٔ پرونده (اختیاری)
-                  <select name="caseId" defaultValue="" className={inputStyle}>
-                    <option value="">خصوصی در حساب خانواده</option>
-                    {data.cases.filter((cs) => !cs.withdrawn).map((cs) => <option key={cs.id} value={cs.id}>{cs.alias} · {cs.pharmacy}</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">روند علائم
-                  <select required name="symptomTrend" defaultValue="" className={inputStyle}>
-                    <option value="">انتخاب کنید</option>
-                    {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">وضعیت مصرف دستور فعلی
-                  <select required name="adherence" defaultValue="" className={inputStyle}>
-                    <option value="">انتخاب کنید</option>
-                    {Object.entries(adherenceLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
-                </label>
-                <label className="block text-sm">اقدام بعدی والد
-                  <select required name="actionLevel" defaultValue="" className={inputStyle}>
-                    <option value="">انتخاب کنید</option>
-                    {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
-                </label>
-                <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
-                <button className={button}>ثبت پیگیری منزل</button>
-              </form>
-            )}
+            {family && data.children.length > 0 && showFollowupForm &&
+              <FollowupRecordForm children={data.children} cases={data.cases} onSubmit={(e) => send(e, 'followups')} />}
 
             <div className={family ? "grid gap-3 md:grid-cols-2" : "grid gap-3"}>
               {family && <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
