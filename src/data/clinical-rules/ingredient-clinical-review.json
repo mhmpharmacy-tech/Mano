@@ -276,7 +276,9 @@
         "واکنش پوستی شدید یا اسهال شدید پس از مصرف نیازمند ارزیابی است.",
         "در مونونوکلئوز از مصرف اجتناب شود.",
         "دوز وزنی بر اساس جزء آموکسی‌سیلین محاسبه می‌شود؛ نسبت کلاوولانات و فاصله مصرف باید با همان فرمولاسیون تطبیق داشته باشد. در سن کمتر از ۱۲ هفته و اختلال کلیوی ارزیابی جداگانه ضروری است.",
-        "برچسب آمریکا در بازبینی ۲۰۲۶ بر تطابق نسبت دو جزء هنگام جایگزینی تأکید دارد؛ قدرت اسمی یا مقدار آموکسی‌سیلین به‌تنهایی برای جایگزینی کافی نیست."
+        "برچسب آمریکا در بازبینی ۲۰۲۶ بر تطابق نسبت دو جزء هنگام جایگزینی تأکید دارد؛ قدرت اسمی یا مقدار آموکسی‌سیلین به‌تنهایی برای جایگزینی کافی نیست.",
+        "انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود.",
+        "در اختلال کبدی، پایش عملکرد کبد طبق مرجع لازم است؛ بروز علائم هپاتیت یا زردی نیازمند قطع دارو و ارزیابی فوری است."
       ],
       "interactions": [
         "پروبنسید؛ مصرف همزمان توصیه نمی‌شود.",
@@ -285,7 +287,7 @@
       ],
       "administration": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
-      "sourceSection": "Dosage and Administration; Contraindications; CDC AOM: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html; US formulation substitution: https://dailymed.awsprod.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3ae0c95f-7ffa-4317-9fea-4d07b86bee72&type=display",
+      "sourceSection": "Dosage and Administration; Contraindications; CDC AOM: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html; US formulation substitution: https://dailymed.awsprod.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3ae0c95f-7ffa-4317-9fea-4d07b86bee72&type=display; Direct core safety review 2026-12-03: DailyMed, Sections 2.3–2.6, 4, 5.1–5.6, 7: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=04a31a42-d79e-bbb4-e063-6394a90a63ee; CDC, Acute otitis media: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html",
       "dose": null,
       "productKeys": [
         "family:clavicillin-kowsar",
@@ -312,7 +314,8 @@
         "آنافیلاکسی، واکنش پوستی شدید و انتروکولیت ناشی از دارو نیازمند ارزیابی فوری‌اند.",
         "اسهال شدید یا پایدار می‌تواند نشانه عفونت C. difficile باشد.",
         "در مونونوکلئوز خطر راش افزایش می‌یابد.",
-        "در فارنژیت استرپتوکوکی تأییدشده، CDC رژیم اختصاصی ۱۰ روزه را ذکر می‌کند؛ برای فارنژیت ویروسی آنتی‌بیوتیک استفاده نشود. دوز نوزاد و اختلال کلیوی جداگانه ارزیابی شود."
+        "در فارنژیت استرپتوکوکی تأییدشده، CDC رژیم اختصاصی ۱۰ روزه را ذکر می‌کند؛ برای فارنژیت ویروسی آنتی‌بیوتیک استفاده نشود. دوز نوزاد و اختلال کلیوی جداگانه ارزیابی شود.",
+        "انتروکولیت ناشی از دارو (DIES) ممکن است با استفراغ طولانی ۱ تا ۴ ساعت پس از مصرف، حتی بدون راش یا علائم تنفسی، همراه باشد. رنگ‌پریدگی، بی‌حالی یا افت فشار نیازمند ارزیابی فوری است؛ در شک به DIES دارو قطع و ارزیابی پزشکی انجام شود."
       ],
       "interactions": [
         "پروبنسید دفع کلیوی آموکسی‌سیلین را کاهش می‌دهد؛ مصرف همزمان توصیه نمی‌شود.",
@@ -321,7 +324,7 @@
       ],
       "administration": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است.",
       "source": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
-      "sourceSection": "Testing and diagnosis; Recommended antibiotics; GAS-specific guideline; additional label references in evidence batch 03; CDC pediatric outpatient AOM: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html",
+      "sourceSection": "Testing and diagnosis; Recommended antibiotics; GAS-specific guideline; additional label references in evidence batch 03; CDC pediatric outpatient AOM: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html; Direct core safety review 2026-12-03: DailyMed, Sections 5.1–5.4, revised labeling; DIES: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=575f97d5-ea44-481f-977d-7a28300b2a5f; CDC, Acute otitis media: https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html; CDC, Testing and antibiotic options: https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
       "dose": null,
       "productKeys": [
         "family:amoxicillin-kowsar",
@@ -352,7 +355,9 @@
         "خطر طولانی شدن QT و آریتمی؛ سابقه آریتمی و اختلال الکترولیت بررسی شود.",
         "آسیب کبدی، واکنش حساسیتی شدید و اسهال مرتبط با C. difficile نیازمند ارزیابی هستند.",
         "در نوزادان احتمال تنگی هیپرتروفیک پیلور گزارش شده است؛ استفراغ یا بی‌قراری هنگام تغذیه نیازمند ارزیابی پزشکی است.",
-        "رژیم فارنژیت در راهنمای CDC با برچسب Zithromax متفاوت است؛ این دو رژیم نباید ادغام شوند. مقاومت ماکرولیدی وابسته به منطقه است. برچسب آمریکا برای اوتیت و پنومونی از ۶ ماه و فارنژیت از ۲ سال است."
+        "رژیم فارنژیت در راهنمای CDC با برچسب Zithromax متفاوت است؛ این دو رژیم نباید ادغام شوند. مقاومت ماکرولیدی وابسته به منطقه است. برچسب آمریکا برای اوتیت و پنومونی از ۶ ماه و فارنژیت از ۲ سال است.",
+        "در برچسب آمریکا، تنگی هیپرتروفیک پیلور پس از مواجهه تا ۴۲ روزگی گزارش شده است؛ این محدوده گزارش عارضه است، نه حد مجاز مصرف.",
+        "آزیترومایسین ممکن است ضعف عضلانی ناشی از میاستنی گراویس را تشدید کند؛ ضعف جدید یا اختلال تنفس نیازمند ارزیابی فوری است."
       ],
       "interactions": [
         "داروهای طولانی‌کننده QT؛ بررسی خطر آریتمی.",
@@ -361,7 +366,7 @@
       ],
       "administration": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
-      "sourceSection": "Sections 1.2, 2.2, 2.3, 5, 8.4; separate CDC regimen in evidence batch 03",
+      "sourceSection": "Sections 1.2, 2.2, 2.3, 5, 8.4; separate CDC regimen in evidence batch 03; Direct core safety review 2026-12-03: DailyMed, Sections 5.3–5.4 and 5.7–5.9: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45; CDC, Other antibiotic options and resistance: https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
       "dose": null,
       "productKeys": [
         "family:zimexir-exir",
@@ -386,7 +391,8 @@
         "اسهال شدید یا پایدار نیازمند بررسی C. difficile است.",
         "اختلال کلیوی و خطر خونریزی نیازمند ارزیابی پیش از تجویز هستند.",
         "مرجع آمریکا سن ۶ ماه به بالا را پوشش می‌دهد؛ غلظت 100 mg/5 mL با 200 mg/5 mL از نظر حجم مصرف متفاوت است. تنظیم کلیوی باید به‌صورت اختصاصی بررسی شود.",
-        "در درمان اوتیت میانی، طبق برچسب آمریکا قرص یا کپسول سفیکسیم نباید جایگزین سوسپانسیون شود؛ مواجهه دارویی شکل‌ها متفاوت است. این هشدار به‌معنای انتخاب سفیکسیم به‌عنوان خط اول اوتیت نیست."
+        "در درمان اوتیت میانی، طبق برچسب آمریکا قرص یا کپسول سفیکسیم نباید جایگزین سوسپانسیون شود؛ مواجهه دارویی شکل‌ها متفاوت است. این هشدار به‌معنای انتخاب سفیکسیم به‌عنوان خط اول اوتیت نیست.",
+        "جدول تنظیم دوز کلیوی مرجع برای بزرگسالان است؛ نباید مستقیماً برای کودک اعمال شود."
       ],
       "interactions": [
         "کاربامازپین؛ احتمال افزایش غلظت پلاسمایی.",
@@ -395,7 +401,7 @@
       ],
       "administration": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",
-      "sourceSection": "Sections 2.2, 2.3, 3; suspension and capsule label; US cefixime label section 12.3: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
+      "sourceSection": "Sections 2.2, 2.3, 3; suspension and capsule label; US cefixime label section 12.3: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec; Direct core safety review 2026-12-03: DailyMed, Sections 1.1–1.3, 2.2–2.3; otitis suspension substitution: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",
       "dose": null,
       "productKeys": [
         "family:cefixime-tehranchemie",
@@ -420,7 +426,8 @@
         "واکنش حساسیتی شدید و اسهال مرتبط با C. difficile نیازمند ارزیابی هستند.",
         "کم‌خونی جدید نیازمند بررسی همولیز دارویی است.",
         "اختلال کلیوی خطر تجمع و تشنج را افزایش می‌دهد.",
-        "در فارنژیت استرپتوکوکی، CDC در حساسیت فوری به پنی‌سیلین از سفالکسین اجتناب می‌کند؛ رژیم اختصاصی این اندیکاسیون با رژیم عفونت‌های دیگر تفاوت دارد."
+        "در فارنژیت استرپتوکوکی، CDC در حساسیت فوری به پنی‌سیلین از سفالکسین اجتناب می‌کند؛ رژیم اختصاصی این اندیکاسیون با رژیم عفونت‌های دیگر تفاوت دارد.",
+        "در سوءتغذیه، اختلال کلیه یا کبد، درمان طولانی یا مصرف ضدانعقاد، خطر طولانی‌شدن زمان پروترومبین نیازمند بررسی و پایش اختصاصی است."
       ],
       "interactions": [
         "متفورمین؛ افزایش مواجهه و نیاز به پایش.",
@@ -429,7 +436,7 @@
       ],
       "administration": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5858b90a-a80d-40b4-9275-b89e9121ea42",
-      "sourceSection": "Sections 1, 2, 3, 4, 5, 7, 8.6; CDC GAS clinical guidance: https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
+      "sourceSection": "Sections 1, 2, 3, 4, 5, 7, 8.6; CDC GAS clinical guidance: https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html; Direct core safety review 2026-12-03: DailyMed, Sections 5.4–5.5; seizure risk and prothrombin time: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5858b90a-a80d-40b4-9275-b89e9121ea42; CDC, Other options for penicillin allergy: https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html",
       "dose": null,
       "productKeys": [
         "family:cephalexin-dana-125",
@@ -460,14 +467,15 @@
         "اختلال کلیوی نیازمند بررسی دوز اختصاصی است.",
         "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.",
         "CDC/AAP درمان شیرخوار کمتر از ۱۴ روز و پیشگیری در سن ۳ تا کمتر از ۱۲ ماه را خارج از برچسب FDA توصیه می‌کنند؛ در زیر ۳ ماه پیشگیری معمول توصیه نمی‌شود. سن بارداری و پس از قاعدگی در نوزاد نارس جداگانه بررسی شود.",
-        "اختلاف مرجع: AAP فصل ۲۰۲۶–۲۰۲۷ برای شیرخوار ۹ تا ۱۱ ماه رژیم متفاوتی از جدول عمومی CDC/FDA دارد. برای پیشگیری پس از تماس نیز AAP هفت روز پس از آخرین مواجهه را ذکر می‌کند، در حالی که برچسب آمریکایی کپسول ۱۰ روز پس از تماس نزدیک ذکر کرده است؛ رژیم‌ها و شرایط طغیان نباید ادغام شوند."
+        "اختلاف مرجع: AAP فصل ۲۰۲۶–۲۰۲۷ برای شیرخوار ۹ تا ۱۱ ماه رژیم متفاوتی از جدول عمومی CDC/FDA دارد. برای پیشگیری پس از تماس نیز AAP هفت روز پس از آخرین مواجهه را ذکر می‌کند، در حالی که برچسب آمریکایی کپسول ۱۰ روز پس از تماس نزدیک ذکر کرده است؛ رژیم‌ها و شرایط طغیان نباید ادغام شوند.",
+        "در گروه‌های اولویت‌دار، آغاز درمان آنفلوانزای مشکوک نباید در انتظار نتیجه آزمایش به تأخیر افتد."
       ],
       "interactions": [
         "واکسن زنده داخل بینی آنفلوانزا؛ فاصله زمانی و ضرورت مصرف همزمان بررسی شود."
       ],
       "administration": "قدرت کپسول و توانایی بلع بررسی شود؛ آماده‌سازی مایع از کپسول تنها طبق دستور معتبر و با نظارت داروساز.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b015d73a-f3b6-4258-8972-6fc4a043aed8",
-      "sourceSection": "Sections 2, 4, 5, 7; CDC https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html; AAP 2026–2027 https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2026-078778/208572/Recommendations-for-Prevention-and-Control-of; US capsule label October 2026 https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b015d73a-f3b6-4258-8972-6fc4a043aed8",
+      "sourceSection": "Sections 2, 4, 5, 7; CDC https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html; AAP 2026–2027 https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2026-078778/208572/Recommendations-for-Prevention-and-Control-of; US capsule label October 2026 https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b015d73a-f3b6-4258-8972-6fc4a043aed8; Direct core safety review 2026-12-03: CDC, March 10 2026; priority groups; table 2 footnotes 1–4: https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
       "dose": null,
       "productKeys": [
         "family:asflu-dorna-75",
@@ -496,14 +504,15 @@
         "خطر آسیب کلیوی؛ وضعیت آب بدن و عملکرد کلیه بررسی شود.",
         "راش شدید یا درگیری مخاط نیازمند قطع دارو و ارزیابی فوری است.",
         "در بیماران دچار نقص ایمنی خطر TTP/HUS گزارش شده است.",
-        "رژیم خوراکی آبله‌مرغان در برچسب آمریکا از دو سالگی و در مطالعات با شروع درمان طی ۲۴ ساعت از بروز بثورات بررسی شده است. این رژیم برای هر کودک مبتلا به آبله‌مرغان، HSV نوزادی یا زونا قابل تعمیم نیست."
+        "رژیم خوراکی آبله‌مرغان در برچسب آمریکا از دو سالگی و در مطالعات با شروع درمان طی ۲۴ ساعت از بروز بثورات بررسی شده است. این رژیم برای هر کودک مبتلا به آبله‌مرغان، HSV نوزادی یا زونا قابل تعمیم نیست.",
+        "در آبله‌مرغان شدید یا در بیمار دچار نقص ایمنی، CDC درمان وریدی آسیکلوویر را در شرایط مشخص توصیه می‌کند؛ سوسپانسیون خوراکی نباید جایگزین خودکار درمان بیمارستانی شود."
       ],
       "interactions": [
         "داروهای بالقوه نفروتوکسیک؛ احتمال افزایش خطر آسیب کلیوی و علائم عصبی."
       ],
       "administration": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود.",
       "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bdcf22-51f3-4c81-9bd4-a2dc48bec580",
-      "sourceSection": "Clinical Trials: Chickenpox; Dosage and Administration; CDC/AAP varicella guidance: https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+      "sourceSection": "Clinical Trials: Chickenpox; Dosage and Administration; CDC/AAP varicella guidance: https://www.cdc.gov/chickenpox/hcp/clinical-guidance/; Direct core safety review 2026-12-03: CDC, Treatment recommendations; severe varicella: https://www.cdc.gov/chickenpox/hcp/clinical-guidance/; DailyMed, Warnings: renal failure and TTP/HUS: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62bdcf22-51f3-4c81-9bd4-a2dc48bec580",
       "dose": null,
       "productKeys": [
         "family:cloviraz-razan-120",
@@ -529,14 +538,15 @@
         "در عدم تحمل ارثی فروکتوز وجود سوربیتول در بسته واقعی بررسی شود.",
         "در CDC، درمان و پیشگیری آنفلوانزا فاصله و مدت متفاوت دارند؛ دوز شیرخوار نارس براساس سن پس از قاعدگی نیازمند مرجع جداگانه است. پیشگیری زیر ۳ ماه جز وضعیت بحرانی توصیه نمی‌شود.",
         "CDC/AAP درمان شیرخوار کمتر از ۱۴ روز و پیشگیری در سن ۳ تا کمتر از ۱۲ ماه را خارج از برچسب FDA توصیه می‌کنند؛ در زیر ۳ ماه پیشگیری معمول توصیه نمی‌شود. سن بارداری و پس از قاعدگی در نوزاد نارس جداگانه بررسی شود.",
-        "اختلاف مرجع: AAP فصل ۲۰۲۶–۲۰۲۷ برای شیرخوار ۹ تا ۱۱ ماه رژیم متفاوتی از جدول عمومی CDC/FDA دارد. برای پیشگیری پس از تماس نیز AAP هفت روز پس از آخرین مواجهه را ذکر می‌کند، در حالی که برچسب آمریکایی کپسول ۱۰ روز پس از تماس نزدیک ذکر کرده است؛ رژیم‌ها و شرایط طغیان نباید ادغام شوند."
+        "اختلاف مرجع: AAP فصل ۲۰۲۶–۲۰۲۷ برای شیرخوار ۹ تا ۱۱ ماه رژیم متفاوتی از جدول عمومی CDC/FDA دارد. برای پیشگیری پس از تماس نیز AAP هفت روز پس از آخرین مواجهه را ذکر می‌کند، در حالی که برچسب آمریکایی کپسول ۱۰ روز پس از تماس نزدیک ذکر کرده است؛ رژیم‌ها و شرایط طغیان نباید ادغام شوند.",
+        "در گروه‌های اولویت‌دار، آغاز درمان آنفلوانزای مشکوک نباید در انتظار نتیجه آزمایش به تأخیر افتد."
       ],
       "interactions": [
         "واکسن زنده داخل بینی آنفلوانزا: طبق مرجع از دو هفته پیش تا ۴۸ ساعت پس از درمان اجتناب شود مگر با اندیکاسیون پزشکی."
       ],
       "administration": "مرجع خارجی سوسپانسیون است و شکل ثبت‌شده ایرانی محلول گزارش شده؛ حجم آب، غلظت نهایی، اجزای غیرفعال و شرایط نگهداری فقط از برچسب همان بسته استخراج شوند.",
       "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=247fb507-b3a1-4005-abb9-d17774fa2996",
-      "sourceSection": "Sections 1, 2, 4, 5, 7, 8.6; CDC https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html; AAP 2026–2027 https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2026-078778/208572/Recommendations-for-Prevention-and-Control-of; US capsule label October 2026 https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b015d73a-f3b6-4258-8972-6fc4a043aed8",
+      "sourceSection": "Sections 1, 2, 4, 5, 7, 8.6; CDC https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html; AAP 2026–2027 https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2026-078778/208572/Recommendations-for-Prevention-and-Control-of; US capsule label October 2026 https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b015d73a-f3b6-4258-8972-6fc4a043aed8; Direct core safety review 2026-12-03: CDC, March 10 2026; priority groups; table 2 footnotes 1–4: https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html",
       "dose": null,
       "productKeys": [
         "family:oseltamivir-mahhakim-60"
@@ -1314,15 +1324,21 @@
         "تهوع، درد شکم، اسهال و طعم فلزی ممکن است رخ دهند.",
         "اسهال شدید یا خونی نیازمند ارزیابی است.",
         "رژیم آمیبیاز در برچسب قرص آمریکا برای عفونت‌های دیگر قابل تعمیم نیست. اختلال شدید کبدی و انتخاب درمان تکمیلی آمیبیاز نیازمند بازبینی پزشک و داروساز است؛ غلظت و شکل سوسپانسیون ایران باید مستقلاً تأیید شود.",
-        "بروز تاول، ضایعات مخاطی یا راش شدید هنگام درمان نیازمند قطع دارو و ارزیابی فوری است."
+        "بروز تاول، ضایعات مخاطی یا راش شدید هنگام درمان نیازمند قطع دارو و ارزیابی فوری است.",
+        "در علائم جدید عصبی مانند آتاکسی، اختلال تکلم، گزگز یا تشنج، ادامه درمان نیازمند ارزیابی فوری است.",
+        "در سندرم Cockayne خطر آسیب شدید و کشنده کبدی گزارش شده است؛ مطابق برچسب مرجع فقط در نبود جایگزین و با ارزیابی تخصصی و پایش دقیق کبد مطرح می‌شود؛ برچسب‌های دیگر ممکن است محدودیت شدیدتری داشته باشند."
       ],
       "interactions": [
         "مرجع آموزشی بر بررسی همه داروهای همزمان تاکید دارد؛ فهرست تداخلات اختصاصی هنوز تکمیل نشده.",
-        "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود."
+        "از مصرف همزمان مبندازول و مترونیدازول به علت گزارش واکنش‌های شدید پوستی SJS/TEN اجتناب شود.",
+        "وارفارین و سایر ضدانعقادهای کومارینی: افزایش اثر ضدانعقادی و نیاز به پایش INR.",
+        "لیتیوم: احتمال افزایش غلظت و سمیت؛ بررسی سطح لیتیوم و عملکرد کلیه.",
+        "بوسولفان: خطر افزایش مواجهه و سمیت جدی؛ از همزمانی جز با ارزیابی تخصصی اجتناب شود.",
+        "طبق برچسب قرص مرجع آمریکا، دی‌سولفیرام در دو هفته اخیر منع مصرف است و مصرف الکل یا فرآورده‌های حاوی پروپیلن‌گلیکول در طول درمان و حداقل سه روز پس از آن باید اجتناب شود؛ ترکیبات جانبی و برچسب مایع ایرانی جداگانه بررسی شوند."
       ],
       "administration": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود.",
       "source": "https://www.medicinesforchildren.org.uk/medicines/metronidazole-for-bacterial-infections/",
-      "sourceSection": "Administration; side effects; other medicines; US EMVERM warning: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d; metronidazole tablet label SCAR warning: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3ef765c-b531-4aaa-a86d-e32b7254ca48",
+      "sourceSection": "Administration; side effects; other medicines; US EMVERM warning: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d; metronidazole tablet label SCAR warning: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3ef765c-b531-4aaa-a86d-e32b7254ca48; Direct core safety review 2026-12-03: DailyMed, Contraindications; warnings (SCAR, CNS and peripheral neuropathy, Cockayne syndrome); precautions and drug interactions: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f3ef765c-b531-4aaa-a86d-e32b7254ca48",
       "dose": null,
       "productKeys": [
         "family:metronidazole-emad",
