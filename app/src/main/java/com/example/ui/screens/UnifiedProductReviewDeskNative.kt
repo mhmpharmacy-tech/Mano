@@ -115,7 +115,7 @@ import org.json.JSONObject
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
      Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
-      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"))
+      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),items)
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
       HistoricalRecallPanel(key)
       QuantitativeEvidenceNative(key)
@@ -278,12 +278,37 @@ private val reportedFields = mapOf("active" to "مادهٔ مؤثره", "strengt
  if(linkError)Text("باز کردن منبع ممکن نبود.",style=MaterialTheme.typography.bodySmall)
 }
 
-@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?){
+/** Display candidates only; this is not an interchangeability or substitution decision. */
+internal fun relatedReportedMedicineBrands(p:JSONObject, rows:List<JSONObject>):List<JSONObject>{
+ val i=p.optJSONObject("reportedIdentity")?:return emptyList()
+ val company=p.opt("company") as? String ?: return emptyList()
+ val keys=listOf("active","strength","form")
+ if(p.optString("group")!="medicine"||p.optString("sourceStatus")=="conflict"||company.isBlank()||keys.any{(i.opt(it) as? String).isNullOrBlank()})return emptyList()
+ return rows.filter{q->
+  val j=q.optJSONObject("reportedIdentity")
+  val other=q.opt("company") as? String
+  q.optString("key")!=p.optString("key")&&q.optString("group")=="medicine"&&q.optString("sourceStatus")!="conflict"&&!other.isNullOrBlank()&&other!=company&&j!=null&&keys.all{j.opt(it)==i.opt(it)}
+ }
+}
+
+@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
  Text(p.optString("name"),fontWeight=FontWeight.Bold)
  ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
+ val related=relatedReportedMedicineBrands(p,items)
+ if(related.isNotEmpty()){
+  Text("سایر نام‌های تجاری و شرکت‌های گزارش‌شده",fontWeight=FontWeight.Bold)
+  related.forEach{q->Text(q.optString("name")+" · "+q.optString("company"),style=MaterialTheme.typography.bodySmall)}
+  Text("تصویر فقط مربوط به فرآوردهٔ انتخاب‌شده است؛ یکسان بودن مشخصات گزارش‌شده به معنی قابلیت جایگزینی نیست.",style=MaterialTheme.typography.bodySmall)
+ }
+ if(p.optString("group") in setOf("medicine","supplement","cough")){
+  Text("شرایط نگهداری اختصاصی فرآورده",fontWeight=FontWeight.Bold)
+  Text("پیش از باز کردن یا آماده‌سازی: هنوز از برچسب همین فرآورده تأیید نشده.",style=MaterialTheme.typography.bodySmall)
+  Text("پس از باز کردن یا آماده‌سازی (در صورت کاربرد): دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند.",style=MaterialTheme.typography.bodySmall)
+  Text("دستور نگهداری یک برند را به برند دیگر تعمیم ندهید؛ بروشور همان بسته بررسی شود.",style=MaterialTheme.typography.bodySmall)
+ }
  Text("نام تجاری یا شرکت درج‌شده در منبع: "+value("company"))
  val identity = p.optJSONObject("reportedIdentity")
  Text("مقدار بسته در منبع: "+((identity?.opt("pack") as? String) ?: value("pack")))
