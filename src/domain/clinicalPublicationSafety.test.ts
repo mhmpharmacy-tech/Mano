@@ -46,3 +46,21 @@ test('publication candidates cannot be mistaken for a clinical release',()=>{
   assert.notEqual(p.labelVerified,true,p.key);
  }
 });
+
+
+test('source-verified educational claims have explicit evidence and do not enable clinical release',()=>{
+ const review=JSON.parse(readFileSync(new URL('../../docs/review/clinical-publication-authorizations-20261203.json',import.meta.url),'utf8'));
+ for(const c of review.claims){
+  assert.equal(c.status,'evidence_verified_owner_authorized_education',c.id);
+  assert.equal(c.ownerAuthorization,'2026-12-03_up_to_date_or_reliable_reference',c.id);
+  const v=c.evidenceVerification;
+  assert.equal(v?.status,'supported_by_directly_reviewed_authoritative_source',c.id);
+  assert.ok(v.publisher&&v.date&&v.section&&v.support&&v.reviewedBy,c.id);
+  assert.ok(c.evidence.some((e:{url:string})=>e.url===v.url),c.id);
+  assert.equal(c.releaseStatus,'not_authorized_for_release',c.id);
+ }
+ for(const c of review.pendingClaims){
+  assert.notEqual(c.evidenceVerification?.status,'supported_by_directly_reviewed_authoritative_source',c.id);
+  assert.equal(c.releaseStatus,'not_authorized_for_release',c.id);
+ }
+});
