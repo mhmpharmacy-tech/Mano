@@ -1708,6 +1708,131 @@
       "releaseBlockers": [
         "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
       ]
+    },
+    {
+      "id": "asthma-ics-containing-management-age-6-11",
+      "profileId": "salbutamol-mdi",
+      "textFa": "طبق GINA، برنامه درمانی آسم تشخیص‌داده‌شده در کودکان ۶ تا ۱۱ سال باید حاوی کورتیکواستروئید استنشاقی باشد؛ استفاده صرف از SABA برای کنترل آسم توصیه نمی‌شود.",
+      "evidence": [
+        {
+          "publisher": "GINA",
+          "title": "2026 executive summary and key changes",
+          "url": "https://academic.oup.com/ajrccm/article/212/12/2919/8885525",
+          "type": "indexed guideline executive summary",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "GINA",
+          "title": "2026 summary guide",
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=28",
+          "type": "directly reviewed guideline text and page image",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; not complete UpToDate/Medscape verification or product/dose authorization.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "GINA",
+        "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=28",
+        "section": "2026 Summary Guide, printed page 28, Starting asthma treatment",
+        "support": "Direct text and page image confirm ICS-containing treatment for diagnosed asthma ages 6–11; SABA alone not recommended. No specific regimen or dose authorized."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "conjunctivitis-avoid-indiscriminate-antibiotics-steroids",
+      "profileId": "tobramycin-dexamethasone-eye",
+      "textFa": "برای قرمزی چشم بدون تشخیص، آنتی‌بیوتیک و کورتون چشمی خودسرانه استفاده نشود؛ آنتی‌بیوتیک در عفونت ویروسی مؤثر نیست.",
+      "evidence": [
+        {
+          "publisher": "AAO",
+          "title": "Conjunctivitis Preferred Practice Pattern 2024",
+          "url": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
+          "type": "clinical practice guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAO",
+          "title": "Conjunctivitis Preferred Practice Pattern 2024, highlights, printed page P144",
+          "url": "https://www.aao.org/Assets/76c4baa7-869e-42ad-9ffc-215781185a7b/638434228319430000/conjunctivitis-ppp-pdf#page=11",
+          "type": "directly reviewed authoritative guideline text",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "title": "How to Treat Pink Eye",
+          "url": "https://www.cdc.gov/conjunctivitis/treatment/",
+          "type": "directly reviewed public health guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; not complete UpToDate/Medscape verification or product/dose authorization.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAO",
+        "url": "https://www.aao.org/Assets/76c4baa7-869e-42ad-9ffc-215781185a7b/638434228319430000/conjunctivitis-ppp-pdf#page=11",
+        "section": "Conjunctivitis Preferred Practice Pattern 2024, highlights, printed page P144",
+        "support": "Direct parsed guideline text discourages indiscriminate topical antibiotics and corticosteroids; viral conjunctivitis does not respond to antibacterial agents. CDC treatment guidance independently confirms viral distinction. PDF page image retrieval failed; parsed text was available."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-ferrous-sulfate-initial-treatment-2026",
+      "textFa": "در کم‌خونی فقر آهن تغذیه‌ای کودک کم‌سن، گزارش بالینی AAP سال ۲۰۲۶ فروس سولفات را درمان اولیه می‌داند؛ انتخاب جایگزین باید بر اساس شرایط بالینی، تحمل و پاسخ درمانی انجام شود.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
+          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "type": "clinical report June 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Narrative review",
+          "title": "Pediatric Oral Iron Therapy: Choosing the Right Product for Your Patient",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "type": "indexed abstract",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "AAP",
+          "title": "Clinical report June 22 2026, summary recommendation 5 and follow-up recommendations 6–8, page 12",
+          "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-077414/1941198/pediatrics.2026077414.pdf#page=12",
+          "type": "directly reviewed authoritative guideline text",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific authoritative source support; not complete UpToDate/Medscape verification or product/dose authorization.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://publications.aap.org/pediatrics/article-pdf/doi/10.1542/peds.2026-077414/1941198/pediatrics.2026077414.pdf#page=12",
+        "section": "Clinical report June 22 2026, summary recommendation 5 and follow-up recommendations 6–8, page 12",
+        "support": "Direct parsed report text identifies ferrous sulfate as initial therapy for young children with iron deficiency anemia; address etiology and assess response and barriers. No executable dose or substitution authorized. PDF page image retrieval failed; parsed text was available."
+      },
+      "releaseBlockers": [
+        "Public clinical release remains blocked pending independent clinical audit and exact-head CI; controlled code integration may precede independent review. Integrate exact supported wording with visible references. No product label, dose or deployment authorization."
+      ]
     }
   ],
   "limitations": [
@@ -1729,73 +1854,8 @@
     "Owner broadened evidence standard on 2026-12-03; 17 claims directly source-reviewed and eligible educational wording authorized, but not released. Remaining claims require direct verification.",
     "Second direct-source batch: four additional claims; cumulative 21 source-verified, 24 pending, all release-blocked.",
     "Nine additional claims directly verified 2026-12-03; omega-3 and immune wording narrowed to directly supported evidence. Other claims remain pending. No public release or executable dose.",
-    "2026-12-03: twelve more claim-specific evidence acceptances; eight wordings narrowed to sources actually accessible. K12 2026 trial, AAP 2026 initial iron treatment, GINA 2026 and AAO full guideline claims are not implied by the verified alternative references. Three claims remain pending."
+    "2026-12-03: twelve more claim-specific evidence acceptances; eight wordings narrowed to sources actually accessible. K12 2026 trial, AAP 2026 initial iron treatment, GINA 2026 and AAO full guideline claims are not implied by the verified alternative references. Three claims remain pending.",
+    "2026-12-03: final three educational claims accepted against direct GINA 2026, AAO 2024 and AAP 2026 text. GINA page image reviewed; AAO and AAP screenshot retrieval failed but full parsed relevant text was available. 45/45 reference-supported educational claims; no independent clinical sign-off or release."
   ],
-  "pendingClaims": [
-    {
-      "id": "asthma-ics-containing-management-age-6-11",
-      "profileId": "salbutamol-mdi",
-      "textFa": "طبق GINA، برنامه درمانی آسم تشخیص‌داده‌شده در کودکان ۶ تا ۱۱ سال باید حاوی کورتیکواستروئید استنشاقی باشد؛ استفاده صرف از SABA برای کنترل آسم توصیه نمی‌شود.",
-      "evidence": [
-        {
-          "publisher": "GINA",
-          "title": "2026 executive summary and key changes",
-          "url": "https://academic.oup.com/ajrccm/article/212/12/2919/8885525",
-          "type": "indexed guideline executive summary",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "GINA",
-          "title": "2026 summary guide",
-          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=28",
-          "type": "indexed guideline excerpt",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
-    },
-    {
-      "id": "conjunctivitis-avoid-indiscriminate-antibiotics-steroids",
-      "profileId": "tobramycin-dexamethasone-eye",
-      "textFa": "برای قرمزی چشم بدون تشخیص، آنتی‌بیوتیک و کورتون چشمی خودسرانه استفاده نشود؛ آنتی‌بیوتیک در عفونت ویروسی مؤثر نیست.",
-      "evidence": [
-        {
-          "publisher": "AAO",
-          "title": "Conjunctivitis Preferred Practice Pattern 2024",
-          "url": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
-          "type": "clinical practice guideline",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
-    },
-    {
-      "id": "iron-ferrous-sulfate-initial-treatment-2026",
-      "textFa": "در کم‌خونی فقر آهن تغذیه‌ای کودک کم‌سن، گزارش بالینی AAP سال ۲۰۲۶ فروس سولفات را درمان اولیه می‌داند؛ انتخاب جایگزین باید بر اساس شرایط بالینی، تحمل و پاسخ درمانی انجام شود.",
-      "evidence": [
-        {
-          "publisher": "AAP",
-          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
-          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
-          "type": "clinical report June 22 2026",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "Narrative review",
-          "title": "Pediatric Oral Iron Therapy: Choosing the Right Product for Your Patient",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/41874103/",
-          "type": "indexed abstract",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "profileId": null,
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "UpToDate professional topic not readable; no relevant pediatric Medscape monograph retrieved. No product label, dose or clinical approval."
-    }
-  ]
+  "pendingClaims": []
 }
