@@ -141,7 +141,11 @@ test('Sanostol carton variants retain distinct nutrient panels per 5 mL', () => 
   assert.equal(product.ingredients.length, panel.composition.length);
   assert.equal(product.clinicalApproved, false);
   assert.equal(product.labelVerified, false);
-  assert.equal(ingredientReviewFor(product), null);
+  const profile = ingredientReviewFor(product);
+  assert.ok(profile, panel.productKey);
+  assert.equal(profile.dose, null);
+  assert.equal(profile.clinicalApproved, false);
+  assert.equal(profile.labelVerified, false);
   const nutrient = (key: string) => panel.composition.find(row => row.nutrient === key);
   assert.equal(nutrient('D3')?.amount, d3);
   assert.equal(nutrient('D3')?.unit, 'IU');
