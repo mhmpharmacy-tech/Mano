@@ -63,6 +63,61 @@
           "localVitaminK": null,
           "note": "Do not adopt foreign formula or infer local absence from supplier comment without exact label.",
           "eligibleForClinicalMapping": false
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/",
+              "access": "direct readable official foreign-market table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "cMg": 40,
+                "niacinMgNE": 6,
+                "aMcgRE": 450,
+                "b5Mg": 2,
+                "b2Mg": 0.5,
+                "b1Mg": 0.5,
+                "b6Mg": 0.5,
+                "folicAcidMcg": 200,
+                "b12Mcg": 1.2,
+                "biotinMcg": 8,
+                "dMcg": 10,
+                "zincMg": 5,
+                "eMgAlphaTE": 4.6,
+                "kMcg": 15
+              }
+            },
+            {
+              "url": "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/",
+              "access": "direct readable Iranian retail table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "cMg": 40,
+                "niacinMgNE": 6,
+                "aMcgRE": 450,
+                "b5Mg": 2,
+                "b2Mg": 0.5,
+                "b1Mg": 0.5,
+                "b6Mg": 0.5,
+                "folicAcidMcg": 200,
+                "b12Mcg": 1.2,
+                "biotinMcg": 8,
+                "dMcg": 10,
+                "zincMg": 5,
+                "eMgAlphaTE": 4.9,
+                "kMcg": null
+              },
+              "note": "Vitamin K named in ingredient narrative but omitted from quantitative table."
+            }
+          ],
+          "note": "Tables differ in vitamin E and vitamin K reporting. Missing K row does not establish zero. Existing Iranian supplier comment and local label conflict remain unresolved; no foreign formula adopted."
         }
       }
     },
@@ -205,6 +260,52 @@
           "sources": [
             "https://sabads.com/product/alhavi-vitokid/"
           ]
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://darunet.com/product/قطره-ویتوکید-الحاوی-15-میلی-لیتری/",
+              "access": "direct readable retail table",
+              "basisMl": 1,
+              "reportedAmounts": {
+                "aIU": 1500,
+                "d3IU": 400,
+                "eIU": 5,
+                "b1Mg": 0.5,
+                "b2Mg": 0.6,
+                "b6Mg": 0.4,
+                "b12Mcg": 1.5,
+                "cMg": 35,
+                "nicotinamideMg": 8,
+                "folicAcidMcg": 100
+              }
+            },
+            {
+              "url": "https://sabads.com/product/alhavi-vitokid/",
+              "access": "direct readable retail narrative and table",
+              "basisMl": 1,
+              "reportedAmounts": {
+                "aIU": 1500,
+                "d3IU": 400,
+                "eIU": 5,
+                "b1Mg": 0.5,
+                "b2Mg": 0.6,
+                "b6Mg": 0.4,
+                "b12Mcg": 1.5,
+                "cMg": 35,
+                "nicotinamideMg": 8
+              },
+              "note": "Folic acid absent from table; age metadata says birth but narrative says above six months."
+            }
+          ],
+          "note": "Nine listed nutrients agree; folic acid 100 mcg appears only in first table. Do not equate omission with absence. Manufacturer, age and exact local label unresolved; distinguish Zitokid."
         }
       }
     },
@@ -310,6 +411,65 @@
           "sources": [
             "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/"
           ]
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://darunet.com/product/شربت-میم-اورنج-میر-ویتابیوتیکس-200-میلی-ل/",
+              "access": "direct readable retail table",
+              "basisMl": 10,
+              "reportedAmounts": {
+                "b1Mg": 4.5,
+                "b2Mg": 2.5,
+                "b6Mg": 1.5,
+                "b12Mcg": 5,
+                "ironMg": 18,
+                "zincMg": 7.5,
+                "iodineMcg": 75,
+                "copperMg": 0.45,
+                "seleniumMcg": 40
+              }
+            },
+            {
+              "url": "https://digionlinepharmacy.com/product/mimorange-liquid/",
+              "access": "search-returned table and product information",
+              "basisMl": null,
+              "reportedAmounts": {
+                "b1Mg": 4.5,
+                "b2Mg": 2.5,
+                "b6Mg": 1.5,
+                "b12Mcg": 5,
+                "ironMg": 18,
+                "zincMg": 7.5,
+                "iodineMcg": 75,
+                "copperMg": 0.45,
+                "seleniumMcg": 40
+              },
+              "reportedManufacturer": "Vita Arya",
+              "reportedPackMl": 200
+            },
+            {
+              "url": "https://digitandorost.com/product/شربت-میم-اورنج-میر-ویتابیوتیکس/",
+              "access": "indexed table only; direct open failed",
+              "basisMl": null,
+              "reportedAmounts": {
+                "ironMg": 87.8,
+                "zincMg": 33,
+                "potassiumMg": 98.12,
+                "copperMg": 1.77,
+                "sodiumSelenateMcg": 40
+              },
+              "note": "Salt versus elemental basis unclear; do not reconcile by assuming equivalence."
+            }
+          ],
+          "note": "First table supplies 10 mL denominator, second corroborates numbers without explicit denominator. Third differs materially; iodine/potassium attribution and salt/elemental basis require carton. No automatic iron dose or age regimen."
         }
       }
     },
