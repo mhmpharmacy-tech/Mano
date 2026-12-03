@@ -109,21 +109,17 @@ test('preview entry avoids innerHTML and dangerous DOM string sinks', () => {
   assert.match(previewCode, /textContent/);
 });
 
-test('my child profile exposes unified archive summary card, drill-down drawer, and quick navigation actions', async () => {
+test('my child profile exposes privacy notice, local backup, visit drafts, scan counters, and quick navigation actions', async () => {
   const myChild = await readFile(new URL('../src/screens/MyChildScreen.tsx', import.meta.url), 'utf8');
-  assert.match(myChild, /data-testid="child-archive-summary-card"/);
-  assert.match(myChild, /data-testid="archive-count-drafts"/);
-  assert.match(myChild, /data-testid="archive-count-scans"/);
-  assert.match(myChild, /data-testid="archive-count-followups"/);
-  assert.match(myChild, /data-testid="archive-count-reminders"/);
-  assert.match(myChild, /data-testid="archive-toggle-details-btn"/);
-  assert.match(myChild, /data-testid="archive-details-drawer"/);
-  assert.match(myChild, /data-testid="archive-quick-drafts-btn"/);
-  assert.match(myChild, /data-testid="archive-quick-fever-btn"/);
-  assert.match(myChild, /data-testid="archive-quick-growth-btn"/);
-  assert.match(myChild, /data-testid="archive-quick-scanner-btn"/);
-  assert.match(myChild, /data-testid="archive-quick-followup-btn"/);
-  assert.match(myChild, /data-testid="archive-quick-reminders-btn"/);
+  assert.match(myChild, /data-testid="my-child-screen"/);
+  assert.match(myChild, /<LocalBackupPanel\b/);
+  assert.match(myChild, /<OnlineAccountPanel\b/);
+  assert.match(myChild, /toPersianDigits\(savedVisitDrafts\.length\)/);
+  assert.match(myChild, /toPersianDigits\(nutritionPlans\.length\)/);
+  assert.match(myChild, /toPersianDigits\(savedSyrupScans\.length\)/);
+  assert.match(myChild, /navigate\(\{\s*name:\s*'nutrition'\s*\}\)/);
+  assert.match(myChild, /navigate\(\{\s*name:\s*'syrup-scanner'\s*\}\)/);
+  assert.match(myChild, /clearAllSavedLocalData\(\)/);
 });
 
 test('private care account uses ManoPageHeader, semantic badges, lab summaries, and printable view', async () => {

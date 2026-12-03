@@ -31,16 +31,12 @@ import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -67,9 +63,12 @@ import com.example.domain.util.PediatricLabBriefContext
 import com.example.domain.util.PediatricLabPanelId
 import com.example.domain.util.PediatricLabReview
 import com.example.ui.components.AlertSeverity
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoClinicalAlert
 import com.example.ui.components.ManoCompactScreenHeader
+import com.example.ui.components.ManoInput
 import com.example.ui.components.SectionCard
-import com.example.ui.components.SeverityAlert
 import com.example.ui.theme.CautionAmber
 import com.example.ui.theme.CautionSurface
 import com.example.ui.theme.DangerCrimson
@@ -203,10 +202,10 @@ fun LabsScreen(
   val summaryAndHistoryContent: @Composable () -> Unit = {
     Column(verticalArrangement = Arrangement.spacedBy(spacing.sectionGap)) {
       SectionCard(modifier = Modifier.testTag("labs_result_card")) {
-        SeverityAlert(
+        ManoClinicalAlert(
           severity = alertSeverity,
           title = reviewResult.headlineFa,
-          body = buildString {
+          message = buildString {
             append(reviewResult.actionGuidanceFa)
             panel.pharmacistPreparationTipsFa.forEach { tip ->
               append("\n• ")
@@ -230,45 +229,44 @@ fun LabsScreen(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-          Button(
+          ManoButton(
+            text = "ذخیره در پرونده",
             onClick = saveCurrentRecord,
-            colors = ButtonDefaults.buttonColors(containerColor = DeepForest, contentColor = PureWhite),
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("labs_save_history_btn"),
-          ) {
-            Icon(Icons.Rounded.BookmarkAdded, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("ذخیره در پرونده")
-          }
-          OutlinedButton(
+            variant = ManoButtonVariant.Primary,
+            leadingIcon = Icons.Rounded.BookmarkAdded,
+            modifier = Modifier.weight(1f),
+            testTag = "labs_save_history_btn",
+          )
+          ManoButton(
+            text = "خروجی PDF",
             onClick = { exportPdf("گزارش آزمایش ${panel.titleFa}", briefText) },
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("labs_export_pdf_btn"),
-          ) {
-            Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("خروجی PDF")
-          }
+            variant = ManoButtonVariant.Outlined,
+            leadingIcon = Icons.Rounded.PictureAsPdf,
+            modifier = Modifier.weight(1f),
+            testTag = "labs_export_pdf_btn",
+          )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-          OutlinedButton(
+          ManoButton(
+            text = "کپی خلاصه",
             onClick = {
               val copied = ManoLinkShareHelper.copyToClipboard(context, "MANO Pediatric Lab Brief", briefText, sensitive = true)
               onShowFeedback(if (copied) "خلاصه ساختاریافته آزمایش کپی شد." else "امکان کپی خلاصه فراهم نشد.")
             },
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("labs_copy_brief_btn"),
-          ) {
-            Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("کپی خلاصه")
-          }
-          OutlinedButton(
+            variant = ManoButtonVariant.Outlined,
+            leadingIcon = Icons.Rounded.ContentCopy,
+            modifier = Modifier.weight(1f),
+            testTag = "labs_copy_brief_btn",
+          )
+          ManoButton(
+            text = "سؤال از داروساز",
             onClick = onNavigateAskPharmacist,
-            modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("labs_ask_pharmacist_btn"),
-          ) {
-            Icon(Icons.Rounded.LocalPharmacy, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("سؤال از داروساز")
-          }
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.LocalPharmacy,
+            modifier = Modifier.weight(1f),
+            testTag = "labs_ask_pharmacist_btn",
+          )
         }
       }
 
@@ -319,25 +317,21 @@ fun LabsScreen(
                 }
                 Text(record.headlineFa, style = MaterialTheme.typography.bodySmall, color = colors.ink)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                  OutlinedButton(
+                  ManoButton(
+                    text = "PDF",
                     onClick = { exportPdf("گزارش آزمایش ${record.panelTitleFa}", record.summaryTextFa) },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("PDF")
-                  }
-                  OutlinedButton(
+                    variant = ManoButtonVariant.Outlined,
+                    leadingIcon = Icons.Rounded.PictureAsPdf,
+                  )
+                  ManoButton(
+                    text = "کپی",
                     onClick = {
                       val copied = ManoLinkShareHelper.copyToClipboard(context, "MANO Lab History", record.summaryTextFa, sensitive = true)
                       onShowFeedback(if (copied) "خلاصه آزمایش از تاریخچه کپی شد." else "امکان کپی فراهم نشد.")
                     },
-                    modifier = Modifier.minimumInteractiveComponentSize(),
-                  ) {
-                    Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("کپی")
-                  }
+                    variant = ManoButtonVariant.Outlined,
+                    leadingIcon = Icons.Rounded.ContentCopy,
+                  )
                 }
               }
             }
@@ -368,10 +362,10 @@ fun LabsScreen(
       }
 
       item {
-        SeverityAlert(
+        ManoClinicalAlert(
           severity = AlertSeverity.CAUTION,
           title = "ابزار سازمان‌دهی — جایگزین تفسیر پزشک نیست",
-          body = PediatricLabReview.NON_DIAGNOSTIC_DISCLAIMER_FA,
+          message = PediatricLabReview.NON_DIAGNOSTIC_DISCLAIMER_FA,
         )
       }
 
@@ -393,7 +387,8 @@ fun LabsScreen(
                   color = colors.ink,
                 )
               }
-              OutlinedButton(
+              ManoButton(
+                text = "پاک کردن",
                 onClick = {
                   entryInputs.clear()
                   panel.parameters.forEach { param ->
@@ -403,12 +398,10 @@ fun LabsScreen(
                   labDateFa = ""
                   samplingOrNotesFa = ""
                 },
-                modifier = Modifier.minimumInteractiveComponentSize().testTag("labs_reset_btn"),
-              ) {
-                Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(4.dp))
-                Text("پاک کردن")
-              }
+                variant = ManoButtonVariant.Outlined,
+                leadingIcon = Icons.Rounded.Refresh,
+                testTag = "labs_reset_btn",
+              )
             }
 
             FlowRow(
@@ -506,18 +499,16 @@ fun LabsScreen(
               color = colors.ink,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-              OutlinedTextField(
+              ManoInput(
                 value = labDateFa,
                 onValueChange = { labDateFa = it },
-                label = { Text("تاریخ آزمایش (اختیاری)") },
-                singleLine = true,
+                label = "تاریخ آزمایش (اختیاری)",
                 modifier = Modifier.weight(1f),
               )
-              OutlinedTextField(
+              ManoInput(
                 value = samplingOrNotesFa,
                 onValueChange = { samplingOrNotesFa = it },
-                label = { Text("یادداشت / روش نمونه") },
-                singleLine = true,
+                label = "یادداشت / روش نمونه",
                 modifier = Modifier.weight(1f),
               )
             }
@@ -588,26 +579,29 @@ fun LabsScreen(
                   }
 
                   Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                    OutlinedTextField(
+                    ManoInput(
                       value = current.measuredValueText,
                       onValueChange = { entryInputs[param.id] = current.copy(measuredValueText = it) },
-                      label = { Text("نتیجه (${current.unitText})") },
-                      singleLine = true,
-                      modifier = Modifier.weight(1f).testTag("lab_val_${param.id}"),
+                      label = "نتیجه (${current.unitText})",
+                      forceLtrValue = true,
+                      modifier = Modifier.weight(1f),
+                      testTag = "lab_val_${param.id}",
                     )
-                    OutlinedTextField(
+                    ManoInput(
                       value = current.refMinText,
                       onValueChange = { entryInputs[param.id] = current.copy(refMinText = it) },
-                      label = { Text("حداقل مرجع") },
-                      singleLine = true,
-                      modifier = Modifier.weight(1f).testTag("lab_min_${param.id}"),
+                      label = "حداقل مرجع",
+                      forceLtrValue = true,
+                      modifier = Modifier.weight(1f),
+                      testTag = "lab_min_${param.id}",
                     )
-                    OutlinedTextField(
+                    ManoInput(
                       value = current.refMaxText,
                       onValueChange = { entryInputs[param.id] = current.copy(refMaxText = it) },
-                      label = { Text("حداکثر مرجع") },
-                      singleLine = true,
-                      modifier = Modifier.weight(1f).testTag("lab_max_${param.id}"),
+                      label = "حداکثر مرجع",
+                      forceLtrValue = true,
+                      modifier = Modifier.weight(1f),
+                      testTag = "lab_max_${param.id}",
                     )
                   }
 

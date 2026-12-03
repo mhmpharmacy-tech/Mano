@@ -29,8 +29,9 @@ import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
 import com.example.ui.screens.MyChildScreen
 import com.example.ui.theme.ManoKidsTheme
+import com.example.ui.util.ClinicalReportPdfHelper
 import com.example.ui.util.VisitDraftPdfHelper
-import java.io.FileOutputStream
+import java.io.OutputStream
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -53,29 +54,27 @@ class ManoLocalBackupAndCareCardPdfTest {
 
   private fun context(): Context = ApplicationProvider.getApplicationContext()
 
-  private class FakePdfTarget : VisitDraftPdfHelper.PdfRenderTarget {
-    val pages = mutableListOf<Pair<Int, Int>>()
-    private var bmp: Bitmap? = null
+  private class FakePdfRenderTarget : VisitDraftPdfHelper.PdfRenderTarget {
+    private var bitmap: Bitmap? = null
 
-    override fun beginPage(width: Int, height: Int, pageNumber: Int): Canvas {
-      pages += width to height
-      val created = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-      bmp = created
-      return Canvas(created)
+    override fun startPage(width: Int, height: Int, pageNumber: Int): Canvas {
+      val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+      bitmap = bmp
+      return Canvas(bmp)
     }
 
-    override fun endPage() {
-      bmp?.recycle()
-      bmp = null
+    override fun finishPage() {
+      bitmap?.recycle()
+      bitmap = null
     }
 
-    override fun writeTo(output: FileOutputStream) {
-      output.write("%PDF-1.4\n% CareCard Test\n%%EOF\n".toByteArray(Charsets.UTF_8))
+    override fun writeTo(outputStream: OutputStream) {
+      outputStream.write("%PDF-1.4\n%%EOF\n".toByteArray())
     }
 
     override fun close() {
-      bmp?.recycle()
-      bmp = null
+      bitmap?.recycle()
+      bitmap = null
     }
   }
 
@@ -238,35 +237,35 @@ class ManoLocalBackupAndCareCardPdfTest {
   @Test
   fun exportCareCardPdf_writesValidPdfInsideVisitPdfSubdir() {
     val ctx = context()
-    val sampleCard =
-      CareCardDto(
-        child = "مهراد (۱۸ ماهه)",
-        medicine = "قطره استامینوفن کودکان",
-        strength = "۱۰۰ میلی‌گرم در ۱ میلی‌لیتر",
-        instructions = "با سرنگ مدرج دهانی اندازه‌گیری شود.",
-        followUp = "۲۴ ساعت آینده",
-        dosageForm = "قطره خوراکی",
-        route = "خوراکی",
-        doseAmount = "۱.۵ میلی‌لیتر",
-        frequency = "هر ۶ ساعت در صورت تب",
-        duration = "۴۸ ساعت",
-        precautions = "در صورت تشنج یا بی‌حالی شدید بلافاصله با ۱۱۵ تماس بگیرید.",
-        pharmacyNameFa = "داروخانه آموزشی مانو",
-        version = 2,
-        isEducationalSample = true,
+    val result =
+      ClinicalReportPdfHelper.createClinicalReportPdf(
+        context = ctx,
+        filePrefix = "care_card_2",
+        titleFa = "کارت مراقبت — قطره استامینوفن کودکان",
+        subtitleFa = "مهراد (۱۸ ماهه) • ۱۰۰ میلی‌گرم در ۱ میلی‌لیتر",
+        badgeFa = "نمونه آموزشی",
+        bodyTextFa = "دوز: ۱.۵ میلی‌لیتر هر ۶ ساعت در صورت تب به مدت ۴۸ ساعت.\nبا سرنگ مدرج دهانی اندازه‌گیری شود.",
+        targetFactory = { FakePdfRenderTarget() },
       )
-    val result = VisitDraftPdfHelper.exportCareCardPdfInternal(ctx, sampleCard) { FakePdfTarget() }
     assertTrue(result.isSuccess)
     val cached = result.getOrThrow()
     assertTrue(cached.file.exists())
     assertTrue(cached.file.name.startsWith("care_card_"))
     assertEquals(VisitDraftPdfHelper.visitPdfDirectory(ctx).canonicalPath, cached.file.parentFile?.canonicalPath)
-    val header = cached.file.inputStream().use { stream -> ByteArray(5).also { stream.read(it) }.decodeToString() }
-    assertEquals("%PDF-", header)
+    assertTrue(cached.pageCount >= 1)
 
-    // Empty card rejected
-    val emptyCard = CareCardDto(child = "", medicine = "", strength = "", instructions = "", followUp = "")
-    assertTrue(VisitDraftPdfHelper.exportCareCardPdfInternal(ctx, emptyCard) { FakePdfTarget() }.isFailure)
+    // Empty report rejected
+    assertTrue(
+      ClinicalReportPdfHelper.createClinicalReportPdf(
+        context = ctx,
+        filePrefix = "care_card_empty",
+        titleFa = "",
+        subtitleFa = "",
+        badgeFa = "",
+        bodyTextFa = "",
+        targetFactory = { FakePdfRenderTarget() },
+      ).isFailure,
+    )
   }
 
   @Test

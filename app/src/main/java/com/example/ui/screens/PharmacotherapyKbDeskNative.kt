@@ -6,27 +6,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -47,12 +41,15 @@ import com.example.domain.util.ClinicalSignOffRecord
 import com.example.domain.util.PHARMACOTHERAPY_UNKNOWN_FA
 import com.example.domain.util.PharmacotherapyKb
 import com.example.domain.util.RegimenAlertSeverity
-import com.example.ui.components.SectionCard
+import com.example.ui.components.AlertSeverity
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoCard
+import com.example.ui.components.ManoClinicalAlert
+import com.example.ui.components.ManoInput
 import com.example.ui.theme.CautionAmber
 import com.example.ui.theme.DarkGold
 import com.example.ui.theme.DarkSage
-import com.example.ui.theme.DeepForest
-import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoSemanticAccent
@@ -91,12 +88,10 @@ fun PharmacotherapyKbDeskNative(
   val sageAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
   val cautionAccent = manoSemanticAccent(CautionAmber, DarkGold)
 
-  SectionCard(modifier = Modifier.testTag("pharmacotherapy_kb_desk")) {
-    Text(
-      text = "بانک علمی فارماکوتراپی اطفال (۳۰ داروی اولویت‌دار)",
-      style = MaterialTheme.typography.titleMedium,
-      fontWeight = FontWeight.Bold,
-    )
+  ManoCard(
+    title = "بانک علمی فارماکوتراپی اطفال (۳۰ داروی اولویت‌دار)",
+    testTag = "pharmacotherapy_kb_desk",
+  ) {
     if (data == null) {
       Text(
         text = "رجیستر فارماکوتراپی اطفال قابل اعتبارسنجی نیست؛ نمایش متوقف است.",
@@ -155,41 +150,12 @@ fun PharmacotherapyKbDeskNative(
             )
           } else {
             regimenCheck.alerts.forEach { alert ->
-              Card(
-                modifier = Modifier.fillMaxWidth().testTag("regimen_alert_${alert.code}"),
-                colors = CardDefaults.cardColors(
-                  containerColor = if (alert.severity == RegimenAlertSeverity.HIGH) {
-                    MaterialTheme.colorScheme.errorContainer
-                  } else {
-                    MaterialTheme.colorScheme.tertiaryContainer
-                  },
-                ),
-              ) {
-                Column(
-                  modifier = Modifier.padding(10.dp),
-                  verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                  Text(
-                    text = "${alert.titleFa} (${if (alert.severity == RegimenAlertSeverity.HIGH) "هشدار بالا" else "احتیاط بالینی"})",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (alert.severity == RegimenAlertSeverity.HIGH) {
-                      MaterialTheme.colorScheme.onErrorContainer
-                    } else {
-                      MaterialTheme.colorScheme.onTertiaryContainer
-                    },
-                  )
-                  Text(
-                    text = alert.detailFa,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (alert.severity == RegimenAlertSeverity.HIGH) {
-                      MaterialTheme.colorScheme.onErrorContainer
-                    } else {
-                      MaterialTheme.colorScheme.onTertiaryContainer
-                    },
-                  )
-                }
-              }
+              ManoClinicalAlert(
+                title = "${alert.titleFa} (${if (alert.severity == RegimenAlertSeverity.HIGH) "هشدار بالا" else "احتیاط بالینی"})",
+                message = alert.detailFa,
+                severity = if (alert.severity == RegimenAlertSeverity.HIGH) AlertSeverity.DANGER else AlertSeverity.CAUTION,
+                testTag = "regimen_alert_${alert.code}",
+              )
             }
           }
 
@@ -201,12 +167,11 @@ fun PharmacotherapyKbDeskNative(
         }
       }
 
-      OutlinedTextField(
+      ManoInput(
         value = query,
         onValueChange = { query = it.take(80) },
-        label = { Text("جست‌وجوی نام ژنریک (فارسی یا انگلیسی)") },
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth().testTag("pharmacotherapy_kb_search"),
+        label = "جست‌وجوی نام ژنریک (فارسی یا انگلیسی)",
+        testTag = "pharmacotherapy_kb_search",
       )
 
       val results = PharmacotherapyKb.search(data, query)
@@ -224,12 +189,13 @@ fun PharmacotherapyKbDeskNative(
               horizontalArrangement = Arrangement.spacedBy(8.dp),
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              OutlinedButton(
+              ManoButton(
+                text = "${entry.genericNameFa} (${entry.genericName})${if (isCurrentSignOff) " ✓" else ""}",
                 onClick = { selectedId = if (isSelected) "" else entry.id },
-                modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("pharmacotherapy_drug_${entry.id}"),
-              ) {
-                Text("${entry.genericNameFa} (${entry.genericName})${if (isCurrentSignOff) " ✓" else ""}")
-              }
+                variant = if (isSelected) ManoButtonVariant.Secondary else ManoButtonVariant.Outlined,
+                modifier = Modifier.weight(1f),
+                testTag = "pharmacotherapy_drug_${entry.id}",
+              )
               FilterChip(
                 selected = inRegimen,
                 onClick = {
@@ -307,26 +273,24 @@ fun PharmacotherapyKbDeskNative(
                     color = if (isCurrentSignOff) sageAccent else cautionAccent,
                   )
 
-                  OutlinedTextField(
+                  ManoInput(
                     value = reviewerNameFa,
                     onValueChange = { reviewerNameFa = it.take(80) },
-                    label = { Text("نام و نام خانوادگی بازبین بالینی *") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("signoff_reviewer_name_${entry.id}"),
+                    label = "نام و نام خانوادگی بازبین بالینی *",
+                    testTag = "signoff_reviewer_name_${entry.id}",
                   )
                   Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    OutlinedTextField(
+                    ManoInput(
                       value = reviewerRoleFa,
                       onValueChange = { reviewerRoleFa = it.take(60) },
-                      label = { Text("سمت / تخصص") },
-                      singleLine = true,
+                      label = "سمت / تخصص",
                       modifier = Modifier.weight(1f),
                     )
-                    OutlinedTextField(
+                    ManoInput(
                       value = reviewerLicenseId,
                       onValueChange = { reviewerLicenseId = it.take(32) },
-                      label = { Text("شماره نظام (اختیاری)") },
-                      singleLine = true,
+                      label = "شماره نظام (اختیاری)",
+                      forceLtrValue = true,
                       modifier = Modifier.weight(1f),
                     )
                   }
@@ -344,15 +308,14 @@ fun PharmacotherapyKbDeskNative(
                       modifier = Modifier.minimumInteractiveComponentSize(),
                     )
                   }
-                  OutlinedTextField(
+                  ManoInput(
                     value = signOffNoteFa,
                     onValueChange = { signOffNoteFa = it.take(240) },
-                    label = { Text("یادداشت بازبینی بالینی (اختیاری)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    label = "یادداشت بازبینی بالینی (اختیاری)",
                   )
 
-                  Button(
+                  ManoButton(
+                    text = "ثبت امضای ممیزی و قفل نسخه (SHA-256)",
                     enabled = reviewerNameFa.trim().length >= 3,
                     onClick = {
                       val now = Date()
@@ -375,27 +338,26 @@ fun PharmacotherapyKbDeskNative(
                       onSaveClinicalSignOff(record)
                       onShowFeedback("امضای ممیزی نسخه برای ${entry.genericNameFa} ثبت شد (بدون انتشار خودکار به خانواده).")
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = DeepForest, contentColor = PureWhite),
-                    modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("signoff_submit_btn_${entry.id}"),
-                  ) {
-                    Text("ثبت امضای ممیزی و قفل نسخه (SHA-256)")
-                  }
+                    variant = ManoButtonVariant.Primary,
+                    fullWidth = true,
+                    testTag = "signoff_submit_btn_${entry.id}",
+                  )
 
                   if (existingSignOff != null) {
                     val auditText = PharmacotherapyKb.buildSignOffAuditText(entry, existingSignOff, data.revision)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                      OutlinedButton(
+                      ManoButton(
+                        text = "کپی ممیزی",
                         onClick = {
                           val copied = ManoLinkShareHelper.copyToClipboard(context, "MANO Clinical Sign-Off Audit", auditText)
                           onShowFeedback(if (copied) "برگه ممیزی امضا کپی شد." else "امکان کپی فراهم نشد.")
                         },
-                        modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-                      ) {
-                        Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("کپی ممیزی")
-                      }
-                      OutlinedButton(
+                        variant = ManoButtonVariant.Outlined,
+                        leadingIcon = Icons.Rounded.ContentCopy,
+                        modifier = Modifier.weight(1f),
+                      )
+                      ManoButton(
+                        text = "PDF ممیزی",
                         onClick = {
                           val res =
                             ClinicalReportPdfHelper.generateAndSharePdf(
@@ -408,12 +370,10 @@ fun PharmacotherapyKbDeskNative(
                             )
                           if (res.isFailure) onShowFeedback("امکان ساخت PDF ممیزی فراهم نشد.")
                         },
-                        modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
-                      ) {
-                        Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("PDF ممیزی")
-                      }
+                        variant = ManoButtonVariant.Outlined,
+                        leadingIcon = Icons.Rounded.PictureAsPdf,
+                        modifier = Modifier.weight(1f),
+                      )
                     }
                   }
                   Text(

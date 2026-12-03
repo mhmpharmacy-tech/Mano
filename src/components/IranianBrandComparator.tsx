@@ -75,23 +75,23 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
     <section
       id="mano-iranian-brand-comparator"
       data-testid="iranian-brand-comparator"
-      className="space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"
+      className="space-y-4 rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#E1F3F0] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
             <ArrowLeftRight className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
               مقایسه برندهای ایرانی مکمل و محصولات بهداشتی
             </h2>
-            <p className="mt-0.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
+            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
               مقایسه ترکیبات بر اساس واحد درج‌شده، شرایط نگهداری و هشدارهای هم‌پوشانی
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F3E8] px-2.5 py-1 text-[11px] font-bold text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-success-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-success)]">
           <Verified className="h-3.5 w-3.5" />
           <span>مقایسه علمی غیرتجاری</span>
         </span>
@@ -111,9 +111,9 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
               className={`min-h-[44px] rounded-full border px-3 text-xs font-bold transition-colors ${
                 selected
                   ? cat.isHygiene
-                    ? 'border-[#266B45] bg-[#E7F3E8] text-[#266B45] dark:border-[#7ED4A3] dark:bg-[#173224] dark:text-[#7ED4A3]'
-                    : 'border-[#0F5C58] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]'
-                  : 'border-[#E5E0D5] bg-[#FBF9F4] text-[#476260] hover:text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                    ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                    : 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                  : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] hover:text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
               }`}
             >
               {cat.labelFa}
@@ -124,8 +124,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
 
       {/* Brand Selectors */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="space-y-1.5 rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] p-3 dark:border-[#264148] dark:bg-[#0F1D21]">
-          <div className="text-[11px] font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]">
+          <div className="text-[11px] font-extrabold text-[var(--mano-primary)]">
             انتخاب برند اول (ستون راست):
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -146,8 +146,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                   }}
                   className={`min-h-[44px] rounded-full border px-2.5 text-xs font-bold transition-colors ${
                     selected
-                      ? 'border-[#0F5C58] bg-[#0F5C58] text-white dark:border-[#66DFD1] dark:bg-[#66DFD1] dark:text-[#0B1618]'
-                      : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
+                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                      : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
                   }`}
                 >
                   {v.nameFa.split(' (')[0]}
@@ -157,8 +157,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
           </div>
         </div>
 
-        <div className="space-y-1.5 rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] p-3 dark:border-[#264148] dark:bg-[#0F1D21]">
-          <div className="text-[11px] font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
+        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]">
+          <div className="text-[11px] font-extrabold text-[var(--mano-info)]">
             انتخاب برند دوم (ستون چپ):
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -179,8 +179,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                   }}
                   className={`min-h-[44px] rounded-full border px-2.5 text-xs font-bold transition-colors ${
                     selected
-                      ? 'border-[#165E7D] bg-[#165E7D] text-white dark:border-[#75C9EE] dark:bg-[#75C9EE] dark:text-[#0B1618]'
-                      : 'border-[#E5E0D5] bg-white text-[#122B2A] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]'
+                      ? 'border-[var(--mano-info)] bg-[var(--mano-info)] text-[var(--mano-on-primary)]'
+                      : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
                   }`}
                 >
                   {v.nameFa.split(' (')[0]}
@@ -191,11 +191,11 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         </div>
       </div>
 
-      <p className="border-s-2 border-[#82B6AF] ps-3 text-xs leading-6 text-[#476260] dark:text-[#A4BEB9]" data-testid="compare-serving-basis-note">
+      <p className="border-s-2 border-[var(--mano-primary-border)] ps-3 text-xs leading-6 text-[var(--mano-muted)]" data-testid="compare-serving-basis-note">
         مقادیر هر محصول بر اساس واحد درج‌شده در جدول همان محصول است. یک میلی‌لیتر، یک قطره یا یک پیمانه لزوماً معادل هم نیستند؛ از روی این جدول دوز را تبدیل یا جایگزین نکنید.
       </p>
       {concentrationMismatchFa ? (
-        <div role="alert" data-testid="compare-concentration-mismatch" className="flex items-start gap-2 rounded-[10px] border border-[#EAD19E] bg-[#FBF1DC] px-3 py-2 text-xs font-bold leading-6 text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]">
+        <div role="alert" data-testid="compare-concentration-mismatch" className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3 py-2 text-xs font-bold leading-6 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{concentrationMismatchFa}</span>
         </div>
@@ -203,37 +203,37 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
       {/* Side-by-Side Comparison Panels */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {[
-          { variant: leftVariant, accentBorder: 'border-[#0F5C58]/35 dark:border-[#66DFD1]/35', label: 'برند اول' },
-          { variant: rightVariant, accentBorder: 'border-[#165E7D]/35 dark:border-[#75C9EE]/35', label: 'برند دوم' },
+          { variant: leftVariant, accentBorder: 'border-[var(--mano-primary)]/35', label: 'برند اول' },
+          { variant: rightVariant, accentBorder: 'border-[var(--mano-info)]/35', label: 'برند دوم' },
         ].map(({ variant, accentBorder, label }) => (
           <div
             key={`${label}-${variant.id}`}
-            className={`space-y-3 rounded-[16px] border ${accentBorder} bg-[#FBF9F4] p-4 dark:bg-[#0F1D21]`}
+            className={`space-y-3 rounded-[16px] border ${accentBorder} bg-[var(--mano-bg)] p-4 dark:bg-[var(--mano-surface-soft)]`}
           >
             <div className="flex items-start gap-3">
               <VerifiedProductPhoto variant={variant} />
               <div className="min-w-0 flex-1 space-y-1">
-                <div className="text-[11px] font-bold text-[#0F5C58] dark:text-[#66DFD1]">{variant.brandMakerFa}</div>
-                <h3 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                <div className="text-[11px] font-bold text-[var(--mano-primary)]">{variant.brandMakerFa}</div>
+                <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {variant.nameFa}
                 </h3>
-                <div className="text-[11px] font-semibold text-[#476260] dark:text-[#A4BEB9]">
+                <div className="text-[11px] font-semibold text-[var(--mano-muted)]">
                   {variant.dosageFormFa} · {variant.ageRangeFa}
                 </div>
               </div>
             </div>
 
             {/* Per-Dose Ingredient Table */}
-            <div className="overflow-hidden rounded-[12px] border border-[#E5E0D5] bg-white dark:border-[#264148] dark:bg-[#122226]">
-              <div className="flex items-center gap-1.5 border-b border-[#E5E0D5] bg-[#E1F1F7]/80 px-3 py-1.5 text-[11px] font-extrabold text-[#124C66] dark:border-[#264148] dark:bg-[#142E3D] dark:text-[#75C9EE]">
+            <div className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)]">
+              <div className="flex items-center gap-1.5 border-b border-[var(--mano-border)] bg-[var(--mano-info-soft)]/80 px-3 py-1.5 text-[11px] font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                 <FlaskConical className="h-3.5 w-3.5 shrink-0" />
                 <span>{variant.servingUnitFa}</span>
               </div>
-              <div className="divide-y divide-[#E5E0D5]/70 dark:divide-[#264148]/70">
+              <div className="divide-y divide-[var(--mano-border)]/70">
                 {variant.ingredients.map((ing, idx) => (
                   <div key={idx} className="flex flex-wrap items-start justify-between gap-2 px-3 py-2 text-xs">
-                    <span className="font-semibold text-[#122B2A] dark:text-[#F6F4EE]">{ing.nameFa}</span>
-                    <span className="max-w-full break-words font-extrabold tabular-nums text-[#0F5C58] dark:text-[#66DFD1]">
+                    <span className="font-semibold text-[var(--mano-ink)]">{ing.nameFa}</span>
+                    <span className="max-w-full break-words font-extrabold tabular-nums text-[var(--mano-primary)]">
                       {ing.amountPerDoseFa}
                     </span>
                   </div>
@@ -242,19 +242,19 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
             </div>
 
             {/* Timing & Storage */}
-            <div className="space-y-1.5 rounded-[12px] border border-[#E5E0D5] bg-white p-3 text-xs leading-5 dark:border-[#264148] dark:bg-[#122226]">
-              <p className="text-[#122B2A] dark:text-[#F6F4EE]">
-                <strong className="font-bold text-[#0F5C58] dark:text-[#66DFD1]">زمان مصرف: </strong>
+            <div className="space-y-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-xs leading-5">
+              <p className="text-[var(--mano-ink)]">
+                <strong className="font-bold text-[var(--mano-primary)]">زمان مصرف: </strong>
                 {variant.timingFa}
               </p>
-              <p className="text-[#476260] dark:text-[#A4BEB9]">
-                <strong className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">نگهداری: </strong>
+              <p className="text-[var(--mano-muted)]">
+                <strong className="font-bold text-[var(--mano-ink)]">نگهداری: </strong>
                 {variant.storageOrSafetyNoteFa}
               </p>
             </div>
 
             {variant.overlapWarningFa ? (
-              <div className="flex items-start gap-2 rounded-[10px] border border-[#F2C9BE] bg-[#FCECE7] p-2.5 text-[11px] font-bold leading-5 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
+              <div className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-2.5 text-[11px] font-bold leading-5 text-[var(--mano-danger)]">
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{variant.overlapWarningFa}</span>
               </div>
@@ -263,7 +263,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         ))}
       </div>
 
-      <p className="text-[11px] leading-5 text-[#476260] dark:text-[#A4BEB9]">
+      <p className="text-[11px] leading-5 text-[var(--mano-muted)]">
         این مقایسه صرفاً جهت شناخت دقیق‌تر ترکیبات و جلوگیری از هم‌پوشانی دوز است؛ برچسب سری ساخت روی جعبه و نظر داروساز یا پزشک کودک ملاک نهایی مصرف است.
       </p>
     </section>

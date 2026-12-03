@@ -23,18 +23,18 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
   return (
     <section
       data-testid="pediatric-suspension-reference-card"
-      className="space-y-4 rounded-[22px] border border-[#E5E0D5] bg-white p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] dark:border-[#264148] dark:bg-[#122226]"
+      className="space-y-4 rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[#D5CBEA] bg-[#EFEBF8] text-[#5B458B] dark:border-[#4B3F6E] dark:bg-[#27213B] dark:text-[#C4B3F0]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
             <FlaskConical className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="font-display-fa text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
               مرجع سوسپانسیون‌های رایج اطفال و عمر یخچالی
             </h2>
-            <p className="mt-0.5 text-xs text-[#476260] dark:text-[#A4BEB9]">
+            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
               نمونه غلظت و برچسب مرجع؛ دستور فرآورده ایرانی باید جداگانه بررسی شود.
             </p>
           </div>
@@ -42,21 +42,21 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
       </div>
 
       <div className="relative">
-        <Search className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 text-[#476260]" />
+        <Search className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           data-testid="suspension-reference-search"
           placeholder="جست‌وجو: آموکسی‌سیلین، کوآموکسی‌کلاو، آزیترومایسین، سفیکسیم، ستیریزین..."
-          className="min-h-[44px] w-full rounded-[14px] border border-[#E5E0D5] bg-[#FBF9F4] pr-10 pl-9 text-xs text-[#122B2A] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]"
+          className="min-h-[44px] w-full rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] pr-10 pl-9 text-xs text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
         />
         {query ? (
           <button
             type="button"
             onClick={() => setQuery('')}
             aria-label="پاک کردن جست‌وجو"
-            className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg text-[#476260] hover:bg-[#E1F3F0] dark:text-[#A4BEB9]"
+            className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-primary-soft)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -68,20 +68,20 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
           <article
             key={item.id}
             data-testid={`suspension-guide-${item.id}`}
-            className="flex flex-col justify-between space-y-3 rounded-[16px] border border-[#E5E0D5] bg-[#FBF9F4]/65 p-4 dark:border-[#264148] dark:bg-[#192F34]/50"
+            className="flex flex-col justify-between space-y-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/65 p-4 dark:bg-[var(--mano-surface-soft)]/50"
           >
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                  <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                     {item.nameFa}
                   </h3>
-                  <div dir="ltr" className="text-left text-[11px] font-medium text-[#476260] dark:text-[#A4BEB9]">
+                  <div dir="ltr" className="text-left text-[11px] font-medium text-[var(--mano-muted)]">
                     {item.genericNameEn}
                   </div>
                 </div>
                 {item.requiresPrescription ? (
-                  <span className="shrink-0 rounded-[8px] bg-[#EFEBF8] px-2 py-0.5 text-[11px] font-bold text-[#483572] dark:bg-[#27213B] dark:text-[#C4B3F0]">
+                  <span className="shrink-0 rounded-[8px] bg-[var(--mano-plum-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-plum-ink)]">
                     نیازمند نسخه
                   </span>
                 ) : null}
@@ -91,7 +91,7 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
                 {item.concentrationsFa.map((conc, idx) => (
                   <span
                     key={idx}
-                    className="rounded-[8px] bg-[#E1F1F7] px-2.5 py-1 text-[11px] font-bold text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]"
+                    className="rounded-[8px] bg-[var(--mano-info-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-info-ink)]"
                   >
                     {conc}
                   </span>
@@ -100,24 +100,24 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
 
               <div
                 data-testid={`suspension-shelf-life-${item.id}`}
-                className="flex items-center gap-2 rounded-[10px] border border-[#EAD19E] bg-[#FBF1DC] px-3 py-1.5 text-[11px] font-extrabold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]"
+                className="flex items-center gap-2 rounded-[10px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3 py-1.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)]"
               >
                 <Clock className="h-3.5 w-3.5 shrink-0" />
                 <span>{item.openedShelfLifeFa}</span>
               </div>
 
-              <div className="flex items-start gap-2 rounded-[10px] border border-[#F2C9BE] bg-[#FCECE7] px-3 py-2 text-[11px] font-semibold leading-5 text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
+              <div className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 py-2 text-[11px] font-semibold leading-5 text-[var(--mano-danger)]">
                 <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>{item.concentrationAlertFa}</span>
               </div>
             </div>
 
-            <div className="space-y-1 border-t border-[#E5E0D5]/80 pt-2.5 text-xs leading-6 text-[#122B2A] dark:border-[#264148] dark:text-[#F6F4EE]">
+            <div className="space-y-1 border-t border-[var(--mano-border)]/80 pt-2.5 text-xs leading-6 text-[var(--mano-ink)]">
               <p>
                 <strong className="font-bold">آماده‌سازی و مصرف: </strong>
                 {item.reconstitutionFa} ({item.measurementGuidanceFa})
               </p>
-              <p className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">
+              <p className="text-[11px] text-[var(--mano-muted)]">
                 <strong className="font-bold">هشدار نگهداری: </strong>
                 {item.criticalDonTsFa}
               </p>

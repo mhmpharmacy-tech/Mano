@@ -44,9 +44,9 @@ const surfaceDescriptions: Record<CareSurface, string> = {
   desk: 'ثبت درخواست غیرفوری، بررسی ایمنی غلظت داروساز و پیگیری پاسخ',
   cards: 'مرور کارت‌های مراقبت صادرشده، خلاصه آزمایش‌ها و پیگیری ساختارمند منزل',
 };
-const button = 'inline-flex items-center justify-center gap-1.5 min-h-11 rounded-xl border border-[#0F5C58] bg-[#E1F3F0] px-3.5 text-sm font-bold text-[#0F5C58] transition-colors hover:bg-[#BCE2DC]/60 dark:border-[#66DFD1] dark:bg-[#192F34] dark:text-[#66DFD1]';
-const section = 'space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-4 shadow-xs dark:border-[#264148] dark:bg-[#122226]';
-const inputStyle = 'mt-1 block w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] p-2.5 text-sm text-[#122B2A] focus:border-[#0F5C58] focus:outline-none dark:border-[#264148] dark:bg-[#192F34] dark:text-[#F6F4EE]';
+const button = 'inline-flex items-center justify-center gap-1.5 min-h-11 rounded-xl border border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] px-3.5 text-sm font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]';
+const section = 'space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs';
+const inputStyle = 'mt-1 block w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2.5 text-sm text-[var(--mano-ink)] focus:border-[var(--mano-primary)] focus:outline-none';
 const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی', panelLabel: 'عنوان آزمایش یا پنل', measuredDate: 'تاریخ انجام آزمایش', summaryText: 'خلاصه مقادیر و مشاهده والد', noteText: 'یادداشت پیگیری در منزل' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
 const labPanelLabels: Record<LabRecord['panelId'], string> = { cbc: 'CBC / خون‌شناسی', crp: 'CRP / التهاب', urine: 'آزمایش و کشت ادرار', electrolytes: 'الکترولیت‌ها', bilirubin: 'بیلی‌روبین نوزاد', thyroid: 'تیروئید (TSH/T4)', other: 'سایر آزمایش‌ها' };
@@ -59,35 +59,35 @@ const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeSt
 function getLabUrgencyBadgeClass(urgency: LabRecord['urgency']): string {
   switch (urgency) {
     case 'urgent_115':
-      return 'border-[#F2C9BE] bg-[#FCECE7] text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]';
+      return 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]';
     case 'physician_review':
-      return 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+      return 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
     default:
-      return 'border-[#BCE2DC] bg-[#E1F3F0] text-[#0F5C58] dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]';
+      return 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]';
   }
 }
 
 function getTrendBadgeClass(trend: FollowupRecord['symptomTrend']): string {
   switch (trend) {
     case 'worsening':
-      return 'border-[#F2C9BE] bg-[#FCECE7] text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]';
+      return 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]';
     case 'unchanged':
-      return 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+      return 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
     default:
-      return 'border-[#C4E0C7] bg-[#E7F3E8] text-[#266B45] dark:border-[#2B5C41] dark:bg-[#173224] dark:text-[#7ED4A3]';
+      return 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]';
   }
 }
 
 function getActionBadgeClass(action: FollowupRecord['actionLevel']): string {
   switch (action) {
     case 'emergency_115':
-      return 'border-[#F2C9BE] bg-[#FCECE7] text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]';
+      return 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]';
     case 'physician_today':
-      return 'border-[#EAD19E] bg-[#FBF1DC] text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]';
+      return 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
     case 'pharmacist_review':
-      return 'border-[#D5CBEA] bg-[#EFEBF8] text-[#5B458B] dark:border-[#4B3F6E] dark:bg-[#27213B] dark:text-[#C4B3F0]';
+      return 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]';
     default:
-      return 'border-[#BCDCE9] bg-[#E1F1F7] text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]';
+      return 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]';
   }
 }
 
@@ -291,8 +291,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       className="no-print"
     />
     <div className={section}>
-    <p className="no-print flex items-start gap-2 rounded-xl border border-[#EAD19E] bg-[#FBF1DC] px-3 py-2 text-xs font-semibold text-[#74450A] dark:border-[#5C4624] dark:bg-[#332714] dark:text-[#F0C674]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</span></p>
-    {notice && <p role="status" className="no-print rounded-xl border border-[#BCDCE9] bg-[#E1F1F7] px-3 py-2 text-xs font-bold text-[#124C66] dark:border-[#28536B] dark:bg-[#142E3D] dark:text-[#75C9EE]">{notice}</p>}
+    <p className="no-print flex items-start gap-2 rounded-xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3 py-2 text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</span></p>
+    {notice && <p role="status" className="no-print rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
         <button type="button" className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
@@ -336,7 +336,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           {data.cases.map(c => <article className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
-            {c.recall ? <div role="alert" className="rounded-xl border border-[#F2C9BE] bg-[#FCECE7] p-3 text-[#8E2B1E] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]">
+            {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
               <p>{c.recall.reason}</p>
               <time dateTime={c.recall.recalledAt}>{dateFormat.format(new Date(c.recall.recalledAt))}</time>
@@ -402,18 +402,18 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display-fa flex items-center gap-1.5 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-                    <FlaskConical className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+                  <h3 className="font-display-fa flex items-center gap-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
+                    <FlaskConical className="h-4 w-4 text-[var(--mano-primary)]" />
                     <span>خلاصه آزمایش‌ها و پیگیری ساختارمند منزل</span>
                   </h3>
-                  <span className="rounded-full border border-[#BCE2DC] bg-[#E1F3F0] px-2.5 py-0.5 text-[11px] font-bold text-[#0F5C58] tabular-nums dark:border-[#265553] dark:bg-[#143232] dark:text-[#66DFD1]">
+                  <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] tabular-nums">
                     {labs.length.toLocaleString('fa-IR')} آزمایش
                   </span>
-                  <span className="rounded-full border border-[#D5CBEA] bg-[#EFEBF8] px-2.5 py-0.5 text-[11px] font-bold text-[#5B458B] tabular-nums dark:border-[#4B3F6E] dark:bg-[#27213B] dark:text-[#C4B3F0]">
+                  <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-plum)] tabular-nums">
                     {followups.length.toLocaleString('fa-IR')} پیگیری
                   </span>
                 </div>
-                <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+                <p className="text-xs text-[var(--mano-muted)]">
                   سازمان‌دهی خلاصه‌های آزمایش و روند مراقبت خانگی؛ جایگزین تفسیر پزشک، آزمایشگاه یا اورژانس ۱۱۵ نیست.
                 </p>
               </div>
@@ -499,22 +499,22 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             )}
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div className="space-y-2 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3 dark:border-[#264148] dark:bg-[#192F34]/60">
+              <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
-                  <FlaskConical className="h-3.5 w-3.5 text-[#0F5C58] dark:text-[#66DFD1]" />
+                  <FlaskConical className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
                   <span>سوابق آزمایش ({labs.length.toLocaleString('fa-IR')})</span>
                 </h4>
                 {labs.length === 0 ? (
-                  <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">هنوز خلاصه آزمایشی ثبت نشده است.</p>
+                  <p className="text-xs text-[var(--mano-muted)]">هنوز خلاصه آزمایشی ثبت نشده است.</p>
                 ) : labs.map((lab) => (
-                  <article key={lab.id} className="space-y-1.5 rounded-xl border border-[#E5E0D5] bg-white p-2.5 text-xs dark:border-[#264148] dark:bg-[#122226]">
+                  <article key={lab.id} className="space-y-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{lab.alias} · {lab.panelLabel}</span>
-                      <span className="rounded-full bg-[#F1F7F5] px-2 py-0.5 text-[11px] text-[#0F5C58] dark:bg-[#192F34] dark:text-[#66DFD1]">{labPanelLabels[lab.panelId]}</span>
+                      <span className="rounded-full bg-[var(--mano-surface-soft)] px-2 py-0.5 text-[11px] text-[var(--mano-primary)]">{labPanelLabels[lab.panelId]}</span>
                     </div>
                     <p className="leading-5">{lab.summaryText}</p>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                      <span className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">تاریخ برگه: {lab.measuredDate}</span>
+                      <span className="text-[11px] text-[var(--mano-muted)]">تاریخ برگه: {lab.measuredDate}</span>
                       <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getLabUrgencyBadgeClass(lab.urgency)}`}>
                         {lab.urgency === 'urgent_115' ? (
                           <AlertTriangle className="h-3 w-3" />
@@ -530,15 +530,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 ))}
               </div>
 
-              <div className="space-y-2 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3 dark:border-[#264148] dark:bg-[#192F34]/60">
+              <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
-                  <ClipboardCheck className="h-3.5 w-3.5 text-[#5B458B] dark:text-[#C4B3F0]" />
+                  <ClipboardCheck className="h-3.5 w-3.5 text-[var(--mano-plum)]" />
                   <span>پیگیری‌های منزل ({followups.length.toLocaleString('fa-IR')})</span>
                 </h4>
                 {followups.length === 0 ? (
-                  <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">هنوز پیگیری ساختارمندی ثبت نشده است.</p>
+                  <p className="text-xs text-[var(--mano-muted)]">هنوز پیگیری ساختارمندی ثبت نشده است.</p>
                 ) : followups.map((item) => (
-                  <article key={item.id} className="space-y-1.5 rounded-xl border border-[#E5E0D5] bg-white p-2.5 text-xs dark:border-[#264148] dark:bg-[#122226]">
+                  <article key={item.id} className="space-y-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{item.alias}</span>
                       <div className="flex flex-wrap items-center gap-1">
@@ -552,9 +552,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                         </span>
                       </div>
                     </div>
-                    <p className="text-[#476260] dark:text-[#A4BEB9]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
+                    <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
-                    <time className="block text-[11px] text-[#476260] dark:text-[#A4BEB9]" dateTime={item.createdAt}>
+                    <time className="block text-[11px] text-[var(--mano-muted)]" dateTime={item.createdAt}>
                       {dateFormat.format(new Date(item.createdAt))}
                     </time>
                   </article>

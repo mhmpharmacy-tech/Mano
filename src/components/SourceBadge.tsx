@@ -25,8 +25,8 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
 
   if (compact) {
     return (
-      <div className={`flex flex-wrap items-center gap-2 text-xs text-[#476260] dark:text-[#A4BEB9] ${className}`}>
-        <BookOpenCheck className="h-3.5 w-3.5 text-[#0F5C58] dark:text-[#66DFD1]" />
+      <div className={`flex flex-wrap items-center gap-2 text-xs text-[var(--mano-muted)] ${className}`}>
+        <BookOpenCheck className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
         <span>{sources.length > 0 ? sources.map((s) => s.organization).join(' · ') : 'منابع استاندارد اطفال'}</span>
         <span aria-hidden="true">·</span>
         <span>{statusText}</span>
@@ -37,14 +37,14 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
   return (
     <section
       aria-label="منابع علمی و وضعیت بررسی"
-      className={`rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-4 dark:border-[#264148] dark:bg-[#192F34] ${className}`}
+      className={`rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-4 ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#E5E0D5] dark:border-[#264148]">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#0F5C58] dark:text-[#66DFD1]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-border)] pb-2">
+        <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
           <BookOpenCheck className="h-4 w-4 shrink-0" />
           <span>منابع علمی و شفافیت بالینی</span>
         </div>
-        <span className="text-xs text-[#476260] dark:text-[#A4BEB9]">{statusText}</span>
+        <span className="text-xs text-[var(--mano-muted)]">{statusText}</span>
       </div>
 
       {sources.length > 0 ? (
@@ -52,12 +52,12 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
           {sources.map((src) => (
             <li
               key={src.id}
-              className="flex flex-wrap items-center justify-between gap-2 text-xs leading-5 text-[#122B2A] dark:text-[#F6F4EE]"
+              className="flex flex-wrap items-center justify-between gap-2 text-xs leading-5 text-[var(--mano-ink)]"
             >
               <div>
                 <span className="font-semibold">{src.titleFa}</span>
-                <span className="mx-1.5 text-[#476260] dark:text-[#A4BEB9]">·</span>
-                <span className="text-[#476260] dark:text-[#A4BEB9]">
+                <span className="mx-1.5 text-[var(--mano-muted)]">·</span>
+                <span className="text-[var(--mano-muted)]">
                   {src.organization} ({src.year})
                 </span>
               </div>
@@ -66,7 +66,7 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#0F5C58] underline-offset-4 hover:underline dark:text-[#66DFD1]"
+                  className="inline-flex items-center gap-1 font-medium text-[var(--mano-primary)] underline-offset-4 hover:underline"
                 >
                   <span>مشاهده مرجع</span>
                   <ExternalLink className="h-3 w-3" />
@@ -76,7 +76,7 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-xs text-[#476260] dark:text-[#A4BEB9]">
+        <p className="mt-2 text-xs text-[var(--mano-muted)]">
           بر پایه دستورالعمل‌های بالینی AAP، WHO، NICE و کتب مرجع Nelson / Applied Therapeutics.
         </p>
       )}

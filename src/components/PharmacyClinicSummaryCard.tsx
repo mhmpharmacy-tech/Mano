@@ -37,20 +37,20 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
   return (
     <section
       data-testid="pharmacy-clinic-summary-card"
-      className={`rounded-[18px] border border-[#BCDCE9]/85 bg-[#F1F7F5]/70 dark:border-[#28536B] dark:bg-[#142E3D]/55 ${
+      className={`rounded-[18px] border border-[var(--mano-info-border)]/85 bg-[var(--mano-surface-soft)]/70 dark:bg-[var(--mano-info-soft)]/55 ${
         compact ? 'mano-compact-summary space-y-2.5 p-3.5' : 'space-y-3 p-4 shadow-[0_4px_18px_rgba(18,43,42,0.04)] sm:p-5'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[#E1F1F7] text-[#124C66] dark:bg-[#142E3D] dark:text-[#75C9EE]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
             <ClipboardList className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+            <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               کارت آماده تحویل به داروخانه و مطب
             </h3>
-            <p className="mt-0.5 text-[11px] text-[#476260] dark:text-[#A4BEB9]">
+            <p className="mt-0.5 text-[11px] text-[var(--mano-muted)]">
               خلاصه یک‌نگاه سن، وزن، حساسیت و تب/داروی ۲۴س (قطعی و بدون نیاز به اینترنت)
             </p>
           </div>
@@ -60,7 +60,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
           type="button"
           onClick={handleCopy}
           data-testid="pharmacy-clinic-copy-btn"
-          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] bg-[#0F5C58] px-3.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618] dark:hover:bg-[#4CC9B8]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] shadow-xs transition-colors hover:bg-[var(--mano-primary-hover)]"
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           <span>{copied ? 'کپی شد!' : 'کپی کارت برای داروخانه / پزشک'}</span>
@@ -70,7 +70,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
       {summary.redFlagNoticeFa ? (
         <div
           data-testid="pharmacy-clinic-redflag"
-          className="flex items-start gap-2 rounded-[12px] border border-[#F2C9BE] bg-[#FCECE7] px-3 py-2 text-xs font-extrabold text-[#B84231] dark:border-[#6B3934] dark:bg-[#3A201E] dark:text-[#F49586]"
+          className="flex items-start gap-2 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 py-2 text-xs font-extrabold text-[var(--mano-danger)]"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{summary.redFlagNoticeFa}</span>
@@ -78,52 +78,52 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
       ) : null}
 
       <div className="grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-2">
-        <div className="rounded-[12px] border border-[#E5E0D5]/70 bg-white/95 px-3 py-2 dark:border-[#264148] dark:bg-[#122226]">
-          <div className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">کودک و سن</div>
-          <div className="mt-0.5 text-xs font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+        <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
+          <div className="text-[11px] text-[var(--mano-muted)]">کودک و سن</div>
+          <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-ink)]">
             {summary.childAliasFa} · {summary.ageLabelFa}
           </div>
         </div>
-        <div className="rounded-[12px] border border-[#E5E0D5]/70 bg-white/95 px-3 py-2 dark:border-[#264148] dark:bg-[#122226]">
-          <div className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">وزن ثبت‌شده</div>
-          <div className="mt-0.5 text-xs font-extrabold text-[#0F5C58] dark:text-[#66DFD1]">
+        <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
+          <div className="text-[11px] text-[var(--mano-muted)]">وزن ثبت‌شده</div>
+          <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-primary)]">
             {summary.weightLabelFa}
           </div>
         </div>
-        <div className="rounded-[12px] border border-[#E5E0D5]/70 bg-white/95 px-3 py-2 dark:border-[#264148] dark:bg-[#122226]">
-          <div className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">حساسیت دارویی</div>
-          <div className="mt-0.5 text-xs font-bold text-[#122B2A] dark:text-[#F6F4EE]">
+        <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
+          <div className="text-[11px] text-[var(--mano-muted)]">حساسیت دارویی</div>
+          <div className="mt-0.5 text-xs font-bold text-[var(--mano-ink)]">
             {summary.allergiesFa}
           </div>
         </div>
       </div>
 
-      <div className="space-y-1.5 rounded-[12px] border border-[#E5E0D5]/70 bg-white/95 p-3 text-xs leading-6 dark:border-[#264148] dark:bg-[#122226]">
+      <div className="space-y-1.5 rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 p-3 text-xs leading-6">
         <div>
-          <strong className="font-bold text-[#124C66] dark:text-[#75C9EE]">داروهای فعلی: </strong>
-          <span className="text-[#122B2A] dark:text-[#F6F4EE]">{summary.currentMedsFa}</span>
+          <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">داروهای فعلی: </strong>
+          <span className="text-[var(--mano-ink)]">{summary.currentMedsFa}</span>
         </div>
         <div>
-          <strong className="font-bold text-[#124C66] dark:text-[#75C9EE]">تب ۲۴ ساعت اخیر: </strong>
-          <span className="text-[#122B2A] dark:text-[#F6F4EE]">
+          <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">تب ۲۴ ساعت اخیر: </strong>
+          <span className="text-[var(--mano-ink)]">
             {summary.latestFeverLabelFa}
             {summary.peakFeverLabelFa ? ` (بیشینه: ${summary.peakFeverLabelFa})` : ''}
           </span>
         </div>
         <div>
-          <strong className="font-bold text-[#124C66] dark:text-[#75C9EE]">تب‌برهای ۲۴س: </strong>
+          <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">تب‌برهای ۲۴س: </strong>
           {summary.recentDosesSummaryFa.length > 0 ? (
-            <ul className="mt-1 space-y-0.5 text-[11px] text-[#476260] dark:text-[#A4BEB9]">
+            <ul className="mt-1 space-y-0.5 text-[11px] text-[var(--mano-muted)]">
               {summary.recentDosesSummaryFa.map((line, i) => (
                 <li key={i}>• {line}</li>
               ))}
             </ul>
           ) : (
-            <span className="text-[#476260] dark:text-[#A4BEB9]">در ۲۴ ساعت اخیر ثبت نشده</span>
+            <span className="text-[var(--mano-muted)]">در ۲۴ ساعت اخیر ثبت نشده</span>
           )}
         </div>
         {summary.nextSafeDoseLinesFa.length > 0 ? (
-          <div className="border-t border-[#E5E0D5]/70 pt-1.5 text-[11px] font-bold text-[#0F5C58] dark:border-[#264148] dark:text-[#66DFD1]">
+          <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-[11px] font-bold text-[var(--mano-primary)]">
             {summary.nextSafeDoseLinesFa.map((line, idx) => (
               <div key={idx}>{line}</div>
             ))}

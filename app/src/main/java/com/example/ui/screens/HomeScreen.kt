@@ -81,7 +81,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -167,7 +166,6 @@ import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.MetallicSilver
 import com.example.ui.theme.PureWhite
 import com.example.ui.theme.SeaGreen
-import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.SkyCare
 import com.example.ui.theme.SkySurface
 import com.example.ui.theme.SoftMintHalo
@@ -1066,12 +1064,6 @@ fun OrbitalMenu(
               .zIndex(2f)
               .scale(mascotBreathScale * mascotTapScale.value)
               .rotate(mascotGentleTiltDeg)
-              .shadow(
-                elevation = (if (isDark) 12f + 5f * breathLuminescence else 5f + 2f * breathLuminescence).dp,
-                shape = CircleShape,
-                ambientColor = SeaGreen.copy(alpha = if (isDark) 0.42f else 0.16f),
-                spotColor = SkyCare.copy(alpha = if (isDark) 0.36f else 0.12f),
-              )
               .clip(CircleShape)
               .background(
                 Brush.radialGradient(
@@ -1166,7 +1158,7 @@ fun OrbitalMenu(
         color = if (isDark) DarkSurfaceHigh.copy(alpha = 0.94f) else PureWhite.copy(alpha = 0.95f),
         shape = RoundedCornerShape(16.dp),
         border = BorderStroke(1.dp, TealGlow.copy(alpha = 0.55f)),
-        shadowElevation = 6.dp,
+        shadowElevation = 0.dp,
         modifier = Modifier.testTag("mano_mascot_greeting_bubble"),
       ) {
         Text(
@@ -1242,15 +1234,7 @@ private fun OrbitalCareNode(
         color = orbSurface,
         shape = CircleShape,
         border = BorderStroke(1.dp, orbBorderColor),
-        modifier =
-          Modifier
-            .size(medallionSize)
-            .shadow(
-              elevation = if (isDark) 5.dp else 4.dp,
-              shape = CircleShape,
-              ambientColor = accentColor.copy(alpha = if (isDark) 0.20f else 0.10f),
-              spotColor = ShadowSlate.copy(alpha = if (isDark) 0.18f else 0.08f),
-            ),
+        modifier = Modifier.size(medallionSize),
       ) {
         Box(
           contentAlignment = Alignment.Center,

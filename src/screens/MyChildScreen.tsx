@@ -89,19 +89,19 @@ const LegacyMyChildScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="my-child-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#EFEBF8]/80 via-transparent to-transparent p-4 dark:from-[#27213B]/70 dark:via-transparent dark:to-transparent">
+      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-plum-soft)]/80 via-transparent to-transparent p-4">
         <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
             پرونده سلامت کودک و آرشیو ذخیره‌شده
           </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs text-[var(--mano-muted)]">
             تنها مشخصات واقعی کودک را ثبت کنید؛ اطلاعات دقیق سن، وزن و حساسیت برای ایمنی تمام محاسبات استفاده می‌شوند.
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -122,14 +122,14 @@ const LegacyMyChildScreen: React.FC = () => {
       {/* Profile Editor */}
       <form
         onSubmit={handleSaveProfile}
-        className="space-y-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+        className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[#5B458B] dark:text-[#C4B3F0]">
+          <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-plum)]">
             <Baby className="h-5 w-5" />
             <span>مشخصات پایه کودک</span>
           </h2>
-          <span className="text-xs text-[#476260] dark:text-[#A4BEB9]">{childProfile.updatedAtLabelFa}</span>
+          <span className="text-xs text-[var(--mano-muted)]">{childProfile.updatedAtLabelFa}</span>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -142,7 +142,7 @@ const LegacyMyChildScreen: React.FC = () => {
               type="text"
               value={aliasFa}
               onChange={(e) => setAliasFa(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
             />
           </div>
 
@@ -154,7 +154,7 @@ const LegacyMyChildScreen: React.FC = () => {
               id="child-age-band"
               value={derivedBand ?? ''}
               disabled
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
             >
               <option value="">سن ثبت نشده یا نیازمند اصلاح است</option>
               {AGE_BANDS.map((b) => (
@@ -179,7 +179,7 @@ const LegacyMyChildScreen: React.FC = () => {
                 setAgeError(null);
               }}
               placeholder="مثلاً ۱۸"
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
             />
           </div>
 
@@ -191,7 +191,7 @@ const LegacyMyChildScreen: React.FC = () => {
               id="child-sex"
               value={sex}
               onChange={(e) => setSex(e.target.value as 'boy' | 'girl' | 'unset')}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
             >
               <option value="unset">انتخاب‌نشده</option>
               <option value="girl">دختر</option>
@@ -210,7 +210,7 @@ const LegacyMyChildScreen: React.FC = () => {
               value={weightKgText}
               onChange={(e) => setWeightKgText(e.target.value)}
               placeholder="مثلاً ۱۱٫۵"
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
             />
           </div>
 
@@ -224,16 +224,16 @@ const LegacyMyChildScreen: React.FC = () => {
               value={allergiesFa}
               onChange={(e) => setAllergiesFa(e.target.value)}
               placeholder="مثلاً حساسیت به پروتئین گاوی یا فاقد حساسیت"
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
             />
           </div>
         </div>
 
         {hasBirthDate ? (
-          <div className="space-y-2 rounded-2xl border border-[#E5E0D5] p-3 text-xs leading-6 dark:border-[#264148]">
+          <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-3 text-xs leading-6">
             <p>تاریخ تولد در پرونده واکسیناسیون ثبت شده است. با نگه‌داشتن آن، سن از تاریخ تولد محاسبه می‌شود و سن عددی جداگانه ذخیره نمی‌شود.</p>
             <label className="flex items-start gap-2">
-              <input type="checkbox" data-testid="child-clear-birthdate" checked={clearBirthDate} onChange={(e) => { setClearBirthDate(e.target.checked); setAgeError(null); }} className="mt-1 h-5 w-5 accent-[#0F5C58]" />
+              <input type="checkbox" data-testid="child-clear-birthdate" checked={clearBirthDate} onChange={(e) => { setClearBirthDate(e.target.checked); setAgeError(null); }} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
               <span>حذف تاریخ تولد ثبت‌شده و استفاده از سن عددی را تأیید می‌کنم؛ زمان‌بندی واکسن تا ثبت دوباره تاریخ تولد غیرفعال می‌شود.</span>
             </label>
           </div>
@@ -242,7 +242,7 @@ const LegacyMyChildScreen: React.FC = () => {
 
         <button
           type="submit"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F5C58] px-5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
         >
           <Save className="h-4 w-4" />
           <span>ذخیره مشخصات کودک</span>
@@ -252,14 +252,14 @@ const LegacyMyChildScreen: React.FC = () => {
       <LocalBackupPanel />
 
       {/* Bookmarks */}
-      <section className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
-        <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-          <Bookmark className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+      <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+        <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
+          <Bookmark className="h-4 w-4 text-[var(--mano-primary)]" />
           <span>مطالب و داروهای نشان‌شده ({toPersianDigits(bookmarkedSlugs.length)})</span>
         </h2>
 
         {bookmarkedSlugs.length === 0 ? (
-          <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p className="text-xs text-[var(--mano-muted)]">
             هنوز مقاله‌ای را نشان نکرده‌اید. از کتابخانه مقالات یا دارونامه می‌توانید موارد مهم را ذخیره کنید.
           </p>
         ) : (
@@ -271,7 +271,7 @@ const LegacyMyChildScreen: React.FC = () => {
               return (
                 <div
                   key={slug}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] px-3.5 py-2.5 dark:border-[#264148] dark:bg-[#192F34]"
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 py-2.5"
                 >
                   <button
                     type="button"
@@ -282,7 +282,7 @@ const LegacyMyChildScreen: React.FC = () => {
                           ? navigate({ name: 'medicine-detail', slug })
                           : navigate({ name: 'topics' })
                     }
-                    className="flex items-center gap-2 text-xs font-bold text-[#0F5C58] hover:underline dark:text-[#66DFD1]"
+                    className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)] hover:underline"
                   >
                     {art ? <BookOpen className="h-4 w-4" /> : <Pill className="h-4 w-4" />}
                     <span>{label}</span>
@@ -291,7 +291,7 @@ const LegacyMyChildScreen: React.FC = () => {
                     type="button"
                     onClick={() => toggleBookmark(slug)}
                     aria-label="حذف نشان"
-                    className="text-xs text-[#B84231] dark:text-[#F49586]"
+                    className="text-xs text-[var(--mano-danger)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -304,13 +304,13 @@ const LegacyMyChildScreen: React.FC = () => {
 
       {/* Saved Visit Drafts & Nutrition Plans & Syrup Scans */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+        <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
           <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-            <FileText className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+            <FileText className="h-4 w-4 text-[var(--mano-primary)]" />
             <span>پیش‌نویس‌های ویزیت پزشک ({toPersianDigits(savedVisitDrafts.length)})</span>
           </h2>
           {savedVisitDrafts.length === 0 ? (
-            <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">
+            <p className="text-xs text-[var(--mano-muted)]">
               هنوز خلاصه ویزیتی ذخیره نشده است. از بالای بخش علائم یا داروها می‌توانید خلاصه ویزیت بسازید.
             </p>
           ) : (
@@ -318,7 +318,7 @@ const LegacyMyChildScreen: React.FC = () => {
               {savedVisitDrafts.map((d) => (
                 <div
                   key={d.id}
-                  className="rounded-2xl border border-[#E5E0D5] bg-[#F1F7F5] p-3 text-xs leading-5 dark:border-[#264148] dark:bg-[#192F34]"
+                  className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-xs leading-5"
                 >
                   <div className="flex items-center justify-between font-bold">
                     <span>{d.titleFa}</span>
@@ -326,29 +326,29 @@ const LegacyMyChildScreen: React.FC = () => {
                       type="button"
                       onClick={() => deleteVisitDraft(d.id)}
                       aria-label="حذف پیش‌نویس"
-                      className="text-[#B84231] dark:text-[#F49586]"
+                      className="text-[var(--mano-danger)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <p className="mt-1 whitespace-pre-line text-[#476260] dark:text-[#A4BEB9]">{d.draftTextFa}</p>
+                  <p className="mt-1 whitespace-pre-line text-[var(--mano-muted)]">{d.draftTextFa}</p>
                 </div>
               ))}
             </div>
           )}
         </section>
 
-        <section className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]">
+        <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
           <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-            <Utensils className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+            <Utensils className="h-4 w-4 text-[var(--mano-primary)]" />
             <span>تاریخچه تغذیه و اسکن شربت</span>
           </h2>
           <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between rounded-2xl bg-[#F1F7F5] p-3 dark:bg-[#192F34]">
+            <div className="flex items-center justify-between rounded-2xl bg-[var(--mano-surface-soft)] p-3">
               <span>برنامه‌های غذایی ذخیره‌شده:</span>
               <strong className="tabular-nums">{toPersianDigits(nutritionPlans.length)} مورد</strong>
             </div>
-            <div className="flex items-center justify-between rounded-2xl bg-[#F1F7F5] p-3 dark:bg-[#192F34]">
+            <div className="flex items-center justify-between rounded-2xl bg-[var(--mano-surface-soft)] p-3">
               <span>بطری‌های شربت اسکن‌شده و تاییدشده:</span>
               <strong className="tabular-nums">{toPersianDigits(savedSyrupScans.length)} مورد</strong>
             </div>
@@ -356,14 +356,14 @@ const LegacyMyChildScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate({ name: 'nutrition' })}
-                className="min-h-[38px] rounded-xl border border-[#E5E0D5] px-3 font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                className="min-h-[38px] rounded-xl border border-[var(--mano-border)] px-3 font-bold hover:bg-[var(--mano-surface-soft)]"
               >
                 مشاور تغذیه
               </button>
               <button
                 type="button"
                 onClick={() => navigate({ name: 'syrup-scanner' })}
-                className="min-h-[38px] rounded-xl border border-[#E5E0D5] px-3 font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                className="min-h-[38px] rounded-xl border border-[var(--mano-border)] px-3 font-bold hover:bg-[var(--mano-surface-soft)]"
               >
                 اسکنر شربت
               </button>
@@ -373,9 +373,9 @@ const LegacyMyChildScreen: React.FC = () => {
       </div>
 
       {/* Clear Local Data */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#F2C9BE] bg-[#FCECE7] p-5 dark:border-[#6B3934] dark:bg-[#3A201E]">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-5">
         <div className="flex items-center gap-2.5 text-xs">
-          <ShieldCheck className="h-5 w-5 text-[#B84231] dark:text-[#F49586]" />
+          <ShieldCheck className="h-5 w-5 text-[var(--mano-danger)]" />
           <span>پاک‌سازی کامل داده‌های ذخیره‌شده کودک روی همین مرورگر</span>
         </div>
 
@@ -387,14 +387,14 @@ const LegacyMyChildScreen: React.FC = () => {
                 clearAllSavedLocalData();
                 setConfirmClear(false);
               }}
-              className="min-h-[40px] rounded-xl bg-[#B84231] px-4 text-xs font-bold text-white hover:bg-[#993527]"
+              className="min-h-[40px] rounded-xl bg-[var(--mano-danger-solid)] px-4 text-xs font-bold text-[var(--mano-on-danger)] hover:bg-[var(--mano-danger-solid-hover)]"
             >
               تایید حذف همه‌چیز
             </button>
             <button
               type="button"
               onClick={() => setConfirmClear(false)}
-              className="min-h-[40px] rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold dark:border-[#264148] dark:bg-[#122226]"
+              className="min-h-[40px] rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold"
             >
               انصراف
             </button>
@@ -403,7 +403,7 @@ const LegacyMyChildScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => setConfirmClear(true)}
-            className="min-h-[40px] rounded-xl border border-[#B84231] px-4 text-xs font-bold text-[#B84231] dark:border-[#F49586] dark:text-[#F49586]"
+            className="min-h-[40px] rounded-xl border border-[var(--mano-danger)] px-4 text-xs font-bold text-[var(--mano-danger)]"
           >
             پاک‌سازی کامل داده‌های محلی
           </button>

@@ -141,9 +141,9 @@ fun TreatmentPlanScreen(
       // Unified Luxury Pediatric Treatment Plan Card Container
       Surface(
           color = cardShellBg,
-          shape = RoundedCornerShape(28.dp),
+          shape = RoundedCornerShape(20.dp),
           border = BorderStroke(1.6.dp, cardShellBorder),
-          shadowElevation = if (isDark) 4.dp else 8.dp,
+          shadowElevation = if (isDark) 2.dp else 3.dp,
           modifier = Modifier.fillMaxWidth().testTag("treatment_plan_card"),
         ) {
           Column(modifier = Modifier.fillMaxWidth()) {

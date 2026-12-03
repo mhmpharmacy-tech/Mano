@@ -177,19 +177,19 @@ const LegacyCareCardsScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="care-cards-screen">
-      <div className="mano-page-intro no-print flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[#E1F1F7]/80 via-transparent to-transparent p-4 dark:from-[#142E3D]/70 dark:via-transparent dark:to-transparent">
+      <div className="mano-page-intro no-print flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-info-soft)]/80 via-transparent to-transparent p-4 dark:from-[var(--mano-info-soft)]/70 dark:via-transparent dark:to-transparent">
         <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+          <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
             کارت‌های مراقبت و تحویل کودک
           </h1>
-          <p className="mt-1 text-xs text-[#476260] dark:text-[#A4BEB9]">
+          <p className="mt-1 text-xs text-[var(--mano-muted)]">
             ساخت خلاصه یک‌صفحه‌ای و قابل چاپ از آخرین تب، دوز دارو و حساسیت کودک برای مراقب دوم، داروخانه یا مطب
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E5E0D5] bg-white px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>خانه</span>
@@ -225,9 +225,9 @@ const LegacyCareCardsScreen: React.FC = () => {
           {/* Card Builder */}
           <form
             onSubmit={handleGenerateCard}
-            className="no-print space-y-4 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+            className="no-print space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
           >
-            <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#165E7D] dark:text-[#75C9EE]">
+            <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
               <QrCode className="h-5 w-5" />
               <span>ساخت کارت مراقبت خودکار از پرونده فعلی</span>
             </div>
@@ -246,8 +246,8 @@ const LegacyCareCardsScreen: React.FC = () => {
                   onClick={() => setCardType(opt.id)}
                   className={`min-h-[48px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
                     cardType === opt.id
-                      ? 'border-[#165E7D] bg-[#E1F1F7] text-[#165E7D] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#75C9EE]'
-                      : 'border-[#E5E0D5] bg-[#F1F7F5] text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                      ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                   }`}
                 >
                   {opt.label}
@@ -266,7 +266,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
                   placeholder="مثلاً کارت مراقبت شبانه"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
                 />
               </div>
               <div>
@@ -279,14 +279,14 @@ const LegacyCareCardsScreen: React.FC = () => {
                   value={customNotes}
                   onChange={(e) => setCustomNotes(e.target.value)}
                   placeholder="مثلاً نوبت بعدی قطره ساعت ۱۸ است"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[#E5E0D5] bg-[#F1F7F5] px-3 text-sm dark:border-[#264148] dark:bg-[#192F34]"
+                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[#0F5C58] px-5 text-xs font-bold text-white hover:bg-[#0B4643] dark:bg-[#66DFD1] dark:text-[#0B1618]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
               <Plus className="h-4 w-4" />
               <span>ساخت و ذخیره کارت</span>
@@ -299,31 +299,31 @@ const LegacyCareCardsScreen: React.FC = () => {
           {/* Saved Cards */}
           <section className="space-y-4">
             {careCards.length === 0 ? (
-              <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-8 text-center text-xs text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]">
+              <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-8 text-center text-xs text-[var(--mano-muted)]">
                 هنوز کارتی ساخته نشده است. با دکمه «ساخت و ذخیره کارت» اولین کارت خلاصه مراقبت را بسازید.
               </div>
             ) : (
               careCards.map((card) => (
                 <article
                   key={card.id}
-                  className="space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+                  className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#E5E0D5] pb-3 dark:border-[#264148]">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--mano-border)] pb-3">
                     <div>
-                      <div className="text-xs font-bold text-[#165E7D] dark:text-[#75C9EE]">
+                      <div className="text-xs font-bold text-[var(--mano-info)]">
                         {card.badgeFa} · {card.createdAtLabelFa}
                       </div>
-                      <h2 className="font-display-fa mt-0.5 text-base font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                      <h2 className="font-display-fa mt-0.5 text-base font-extrabold text-[var(--mano-ink)]">
                         {card.titleFa}
                       </h2>
-                      <p className="text-xs text-[#476260] dark:text-[#A4BEB9]">{card.subtitleFa}</p>
+                      <p className="text-xs text-[var(--mano-muted)]">{card.subtitleFa}</p>
                     </div>
 
                     <div className="no-print flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleCopy(card)}
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#E5E0D5] px-3 text-xs font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:hover:bg-[#192F34]"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)]"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         <span>کپی</span>
@@ -332,7 +332,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         type="button"
                         data-testid={`care-card-print-${card.id}`}
                         onClick={() => handlePrintCard(card)}
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#165E7D] bg-[#E1F1F7] px-3 text-xs font-bold text-[#124C66] hover:bg-[#D1EAF4] dark:border-[#75C9EE] dark:bg-[#142E3D] dark:text-[#D8F1FC]"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
                       >
                         <Printer className="h-3.5 w-3.5" />
                         <span>چاپ / PDF</span>
@@ -341,20 +341,20 @@ const LegacyCareCardsScreen: React.FC = () => {
                         type="button"
                         onClick={() => deleteCareCard(card.id)}
                         aria-label="حذف کارت"
-                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#F2C9BE] text-[#B84231] dark:border-[#6B3934] dark:text-[#F49586]"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
 
-                  <ul className="space-y-1.5 text-xs leading-6 text-[#122B2A] dark:text-[#F6F4EE]">
+                  <ul className="space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]">
                     {card.summaryLinesFa.map((line, idx) => (
                       <li key={idx}>• {line}</li>
                     ))}
                   </ul>
 
-                  <div className="rounded-2xl bg-[#F1F7F5] p-3 text-[11px] font-semibold text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]">
+                  <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-[11px] font-semibold text-[var(--mano-muted)]">
                     {card.footerNoteFa}
                   </div>
                 </article>
@@ -365,15 +365,15 @@ const LegacyCareCardsScreen: React.FC = () => {
           {/* Persistent Care Follow-Up History */}
           <section
             data-testid="care-followup-history"
-            className="no-print space-y-3 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
+            className="no-print space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
           >
-            <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-              <History className="h-4 w-4 text-[#0F5C58] dark:text-[#66DFD1]" />
+            <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
+              <History className="h-4 w-4 text-[var(--mano-primary)]" />
               <span>تاریخچه پیگیری‌های منزل ({savedCareFollowUps.length})</span>
             </div>
 
             {savedCareFollowUps.length === 0 ? (
-              <p className="rounded-xl bg-[#F1F7F5] p-3 text-xs text-[#476260] dark:bg-[#192F34] dark:text-[#A4BEB9]">
+              <p className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs text-[var(--mano-muted)]">
                 هنوز گزارش پیگیری ذخیره نشده است. با ثبت پیگیری در بخش کنار، روند بهبود کودک برای بازبینی داروساز و پزشک محفوظ می‌ماند.
               </p>
             ) : (
@@ -382,24 +382,24 @@ const LegacyCareCardsScreen: React.FC = () => {
                   <article
                     key={rec.id}
                     data-testid={`saved-followup-item-${rec.id}`}
-                    className="space-y-2 rounded-2xl border border-[#E5E0D5] bg-[#FBF9F4] p-3.5 text-xs dark:border-[#264148] dark:bg-[#0F1D21]"
+                    className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <div className="font-bold text-[#122B2A] dark:text-[#F6F4EE]">{rec.headlineFa}</div>
-                        <div className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">
+                        <div className="font-bold text-[var(--mano-ink)]">{rec.headlineFa}</div>
+                        <div className="text-[11px] text-[var(--mano-muted)]">
                           {rec.careCardTitleFa} · {rec.createdAtLabelFa}
                         </div>
                       </div>
                       {rec.sentToPharmacistQueue ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EFEBF8] px-2 py-0.5 text-[11px] font-bold text-[#5B458B] dark:bg-[#27213B] dark:text-[#C4B3F0]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-plum-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-plum)]">
                           <CheckCircle2 className="h-3 w-3" />
                           <span>ارسال‌شده به صف داروساز</span>
                         </span>
                       ) : null}
                     </div>
                     {rec.parentNoteFa ? (
-                      <p className="text-[11px] text-[#476260] dark:text-[#A4BEB9]">یادداشت: {rec.parentNoteFa}</p>
+                      <p className="text-[11px] text-[var(--mano-muted)]">یادداشت: {rec.parentNoteFa}</p>
                     ) : null}
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -420,7 +420,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                             disclaimerFa: 'گزارش پیگیری ثبت‌شده در پرونده مانو کید — غیرتشخیصی.',
                           })
                         }
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[#E5E0D5] bg-white px-3 text-[11px] font-bold hover:bg-[#F1F7F5] dark:border-[#264148] dark:bg-[#192F34]"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-[11px] font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
                       >
                         <Printer className="h-3.5 w-3.5" />
                         <span>چاپ / PDF</span>
@@ -429,7 +429,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         type="button"
                         onClick={() => deleteCareFollowUp(rec.id)}
                         aria-label="حذف سابقه پیگیری"
-                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#F2C9BE] text-[#B84231] dark:border-[#6B3934] dark:text-[#F49586]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>

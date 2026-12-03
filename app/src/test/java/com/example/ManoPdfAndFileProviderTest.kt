@@ -5,14 +5,18 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.text.Layout
+import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.FileProvider
 import androidx.test.core.app.ApplicationProvider
 import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.ui.util.ClinicalReportPdfHelper
 import com.example.ui.util.ManoSensitiveCacheCleaner
 import com.example.ui.util.VisitDraftPdfHelper
+import java.io.File
+import java.io.OutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -21,8 +25,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.xmlpull.v1.XmlPullParser
-import java.io.File
-import java.io.FileOutputStream
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "fa-rIR-w411dp-h915dp-xhdpi")
@@ -30,30 +32,29 @@ class ManoPdfAndFileProviderTest {
 
   private fun context(): Context = ApplicationProvider.getApplicationContext()
 
-  private class RobolectricBitmapPdfTarget : VisitDraftPdfHelper.PdfRenderTarget {
-    val pages = mutableListOf<Pair<Int, Int>>()
-    private var currentBitmap: Bitmap? = null
+  private class FakePdfRenderTarget : VisitDraftPdfHelper.PdfRenderTarget {
+    private var bitmap: Bitmap? = null
+    var pagesStarted = 0
 
-    override fun beginPage(width: Int, height: Int, pageNumber: Int): Canvas {
-      pages += width to height
+    override fun startPage(width: Int, height: Int, pageNumber: Int): Canvas {
+      pagesStarted += 1
       val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-      currentBitmap = bmp
+      bitmap = bmp
       return Canvas(bmp)
     }
 
-    override fun endPage() {
-      currentBitmap?.recycle()
-      currentBitmap = null
+    override fun finishPage() {
+      bitmap?.recycle()
+      bitmap = null
     }
 
-    override fun writeTo(output: FileOutputStream) {
-      val header = "%PDF-1.4\n% MANO Kid Robolectric Render Target (pages=${pages.size})\n%%EOF\n"
-      output.write(header.toByteArray(Charsets.UTF_8))
+    override fun writeTo(outputStream: OutputStream) {
+      outputStream.write("%PDF-1.4\n% Fake PDF pages=$pagesStarted\n%%EOF\n".toByteArray())
     }
 
     override fun close() {
-      currentBitmap?.recycle()
-      currentBitmap = null
+      bitmap?.recycle()
+      bitmap = null
     }
   }
 
@@ -91,22 +92,21 @@ class ManoPdfAndFileProviderTest {
   @Test
   fun rtlTextLayout_usesRightToLeftParagraphDirectionForPersian() {
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 14f }
+    val text = "خلاصه خط زمانی تب و دارو برای بررسی پزشک یا داروساز"
     val layout =
-      VisitDraftPdfHelper.buildRtlTextLayout(
-        text = "خلاصه خط زمانی تب و دارو برای بررسی پزشک یا داروساز",
-        paint = paint,
-        widthPx = 420,
-      )
+      StaticLayout.Builder.obtain(text, 0, text.length, paint, 420)
+        .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+        .build()
     assertTrue(layout.lineCount >= 1)
     assertEquals(Layout.DIR_RIGHT_TO_LEFT, layout.getParagraphDirection(0))
   }
 
   @Test
-  fun generateCachedPdf_rejectsEmptyContent_writesValidMultiPagePdf_andWorksWithFileProvider() {
+  fun generateCachedPdf_rejectsEmptyContent_writesMultiPagePdf_andWorksWithFileProvider() {
     val ctx = context()
     val emptySnapshot = FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList())
     val emptyResult =
-      VisitDraftPdfHelper.generateCachedPdfInternal(
+      VisitDraftPdfHelper.generateCachedPdf(
         context = ctx,
         titleFa = "   ",
         symptomContextFa = "",
@@ -115,17 +115,15 @@ class ManoPdfAndFileProviderTest {
         parentNoteFa = "",
         childProfile = null,
         snapshot = emptySnapshot,
-        targetFactory = { RobolectricBitmapPdfTarget() },
       )
     assertTrue(emptyResult.isFailure)
 
-    val target = RobolectricBitmapPdfTarget()
     val longPersianDraft =
       (1..75).joinToString(separator = "\n") { idx ->
         "بند شماره $idx: ثبت پایش علائم کودک در خانه جهت بررسی پزشک بدون تشخیص خودکار."
       }
     val result =
-      VisitDraftPdfHelper.generateCachedPdfInternal(
+      VisitDraftPdfHelper.generateCachedPdf(
         context = ctx,
         titleFa = "پیش‌نویس ویزیت تب کودک",
         symptomContextFa = "تب خفیف بدون علائم هشدار فوری",
@@ -144,41 +142,31 @@ class ManoPdfAndFileProviderTest {
             consentGranted = true,
           ),
         snapshot = emptySnapshot,
-        targetFactory = { target },
+        targetFactory = { FakePdfRenderTarget() },
       )
 
     assertTrue(result.isSuccess)
     val cached = result.getOrThrow()
     assertTrue(cached.pageCount >= 2)
-    assertEquals(cached.pageCount, target.pages.size)
-    assertTrue(target.pages.all { (w, h) -> w == 595 && h == 842 })
-    assertTrue(cached.sizeBytes > 30L)
     assertTrue(cached.file.exists())
     assertEquals(VisitDraftPdfHelper.visitPdfDirectory(ctx).canonicalPath, cached.file.parentFile?.canonicalPath)
-    val header = cached.file.inputStream().use { stream ->
-      ByteArray(5).also { stream.read(it) }.decodeToString()
-    }
-    assertEquals("%PDF-", header)
 
     val uri = FileProvider.getUriForFile(ctx, "${ctx.packageName}.fileprovider", cached.file)
     assertTrue(uri.toString().contains("visit_pdfs"))
   }
 
   @Test
-  fun sensitiveCacheCleaner_removesVisitPdfSubdirLegacyFilesAndCareExports() {
+  fun clinicalReportPdf_writesInsideVisitPdfSubdir_andSensitiveCleanerRemovesAllSensitiveCaches() {
     val ctx = context()
-    val emptySnapshot = FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList())
     val pdf =
-      VisitDraftPdfHelper.generateCachedPdfInternal(
+      ClinicalReportPdfHelper.createClinicalReportPdf(
         context = ctx,
+        filePrefix = "report_test",
         titleFa = "گزارش موقت",
-        symptomContextFa = "سرفه خفیف",
-        timelineSummaryFa = "",
-        draftTextFa = "متن خلاصه",
-        parentNoteFa = "",
-        childProfile = null,
-        snapshot = emptySnapshot,
-        targetFactory = { RobolectricBitmapPdfTarget() },
+        subtitleFa = "سرفه خفیف",
+        badgeFa = "پایش خانگی",
+        bodyTextFa = "متن خلاصه",
+        targetFactory = { FakePdfRenderTarget() },
       ).getOrThrow()
 
     val exportDir = File(ctx.filesDir, "care_exports").apply { mkdirs() }

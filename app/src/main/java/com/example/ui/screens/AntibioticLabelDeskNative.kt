@@ -9,7 +9,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.util.AntibioticLabelReview
-import com.example.ui.components.SectionCard
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoCard
+import com.example.ui.components.ManoInput
 
 @Composable fun AntibioticLabelDeskNative(){
  val context=LocalContext.current
@@ -18,21 +21,34 @@ import com.example.ui.components.SectionCard
  var id by remember{mutableStateOf("")}
  var values by remember{mutableStateOf<Map<String,String>>(emptyMap())}
  var confirmed by remember{mutableStateOf(false)}
- SectionCard(modifier=Modifier.testTag("antibiotic_label_desk")){
-  Text("تطبیق برچسب آنتی‌بیوتیک اطفال",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
+ ManoCard(title="تطبیق برچسب آنتی‌بیوتیک اطفال",testTag="antibiotic_label_desk"){
   Text("فقط پیش‌نویس داروساز؛ حجم نهایی با حلال افزودنی متفاوت است. هیچ عددی پیش‌فرض نیست؛ اطلاعات بیمار وارد نکنید.",style=MaterialTheme.typography.bodySmall)
   if(d==null){Text("رجیستر معتبر نیست؛ بازبینی متوقف است.",color=MaterialTheme.colorScheme.error)}
   else{
-   OutlinedButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text(if(expanded)"بستن فرم" else "باز کردن فرم فرآورده واقعی")}
+   ManoButton(text=if(expanded)"بستن فرم" else "باز کردن فرم فرآورده واقعی",onClick={expanded=!expanded},variant=ManoButtonVariant.Outlined,fullWidth=true)
    if(expanded){
-    Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
-     d.drugs.forEach{drug->OutlinedButton(onClick={id=drug.id;values=emptyMap();confirmed=false},modifier=Modifier.fillMaxWidth().testTag("antibiotic_group_"+drug.id)){Text(drug.title)}}
+    Column(verticalArrangement=Arrangement.spacedBy(6.dp)){
+     d.drugs.forEach{drug->
+      ManoButton(
+       text=drug.title,
+       onClick={id=drug.id;values=emptyMap();confirmed=false},
+       variant=if(id==drug.id) ManoButtonVariant.Secondary else ManoButtonVariant.Outlined,
+       fullWidth=true,
+       testTag="antibiotic_group_"+drug.id,
+      )
+     }
      val drug=d.drugs.find{it.id==id}
      if(drug!=null){
       Text("مواد مورد بررسی: "+drug.ingredients.joinToString("، "),style=MaterialTheme.typography.bodySmall,fontWeight=FontWeight.Bold)
       d.fields.filter{it.id!="strength2"||drug.ingredients.size==2}.forEach{field->
        val title=field.label+when(field.id){"strength1"->" — "+drug.ingredients[0];"strength2"->" — "+drug.ingredients[1];else->""}
-       OutlinedTextField(value=values[field.id].orEmpty(),onValueChange={values=values+(field.id to it.take(if(field.id=="waterMl")30 else 1000));confirmed=false},label={Text(title)},modifier=Modifier.fillMaxWidth().testTag("antibiotic_label_"+field.id))
+       ManoInput(
+        value=values[field.id].orEmpty(),
+        onValueChange={values=values+(field.id to it.take(if(field.id=="waterMl")30 else 1000));confirmed=false},
+        label=title,
+        singleLine=field.id=="waterMl",
+        testTag="antibiotic_label_"+field.id,
+       )
       }
       Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){
        Checkbox(checked=confirmed,onCheckedChange={confirmed=it})

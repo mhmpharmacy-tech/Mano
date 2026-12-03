@@ -559,7 +559,7 @@ fun InteractiveThermometerLabCard(
   val successAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
   val coralAccent = manoSemanticAccent(CoralCare, DarkCoral)
 
-  val shape = RoundedCornerShape(24.dp)
+  val shape = RoundedCornerShape(20.dp)
   val statusTint: Color
   val statusBg: Color
   val statusTitle: String

@@ -71,7 +71,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -109,7 +108,6 @@ import com.example.ui.theme.LightMint
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.PureWhite
-import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.TealGlow
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
@@ -161,7 +159,7 @@ fun ManoOrbitalHeroStage(
   val hasDualRings = outerList.isNotEmpty()
 
   val isDark = LocalManoDarkTheme.current
-  val heroShape = RoundedCornerShape(28.dp)
+  val heroShape = RoundedCornerShape(20.dp)
   val primaryGlow = MaterialTheme.colorScheme.primary
   val goldAccent = ManoTheme.colors.gold.accent
   val skyAccent = manoSemanticAccent(DeepTeal, DarkSky)
@@ -463,12 +461,6 @@ fun ManoOrbitalHeroStage(
     modifier =
       modifier
         .fillMaxWidth()
-        .shadow(
-          elevation = 12.dp,
-          shape = heroShape,
-          ambientColor = if (isDark) animatedAccent.copy(alpha = 0.22f) else ShadowSlate.copy(alpha = 0.14f),
-          spotColor = if (isDark) animatedAccent.copy(alpha = 0.18f) else ShadowSlate.copy(alpha = 0.12f),
-        )
         .testTag("home_hero_card"),
   ) {
     Column(
@@ -863,12 +855,6 @@ fun ManoOrbitalHeroStage(
               modifier =
                 Modifier
                   .size(mascotSize)
-                  .shadow(
-                    elevation = 18.dp,
-                    shape = CircleShape,
-                    ambientColor = com.example.ui.theme.SeaGreen.copy(alpha = 0.36f),
-                    spotColor = com.example.ui.theme.SkyCare.copy(alpha = 0.32f),
-                  )
                   .clip(CircleShape)
                   .background(
                     Brush.radialGradient(
@@ -1092,10 +1078,7 @@ fun ManoOrbitalHeroStage(
         color = elevatedSurface,
         shape = RoundedCornerShape(20.dp),
         border = BorderStroke(1.dp, if (isDark) animatedAccent.copy(alpha = 0.42f) else borderColor),
-        modifier =
-          Modifier
-            .fillMaxWidth()
-            .shadow(4.dp, RoundedCornerShape(20.dp), ambientColor = ShadowSlate.copy(alpha = 0.10f)),
+        modifier = Modifier.fillMaxWidth(),
       ) {
         Row(
           modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
@@ -1269,12 +1252,6 @@ private fun GalacticSatelliteNode(
           Modifier.then(
             if (isCrownLocked) {
               Modifier
-                .shadow(
-                  elevation = 4.dp,
-                  shape = RoundedCornerShape(18.dp),
-                  ambientColor = itemAccent.copy(alpha = 0.18f),
-                  spotColor = itemAccent.copy(alpha = 0.18f),
-                )
                 .border(
                   width = 1.4.dp,
                   brush = Brush.linearGradient(listOf(goldAccent.copy(alpha = 0.7f), itemAccent)),

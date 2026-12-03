@@ -1,16 +1,18 @@
 :root {
-  --portal-bg: #f6f4ee;
-  --portal-surface: #ffffff;
-  --portal-ink: #122b2a;
-  --portal-muted: #476260;
-  --portal-border: #e5e0d5;
-  --portal-plum: #5b458b;
-  --portal-plum-dark: #45326d;
-  --portal-plum-soft: #efebf8;
-  --portal-teal: #0f5c58;
-  --portal-teal-soft: #e1f3f0;
-  --portal-danger: #b84231;
-  --portal-danger-soft: #fcece7;
+  --portal-bg: var(--mano-bg, #FBF9F4);
+  --portal-surface: var(--mano-surface, #FFFFFF);
+  --portal-ink: var(--mano-ink, #122B2A);
+  --portal-muted: var(--mano-muted, #476260);
+  --portal-border: var(--mano-border, #E5E0D5);
+  --portal-plum: var(--mano-plum, #5B458B);
+  --portal-plum-dark: var(--mano-lavender-ink, #483572);
+  --portal-plum-soft: var(--mano-soft-lavender, #EFEBF8);
+  --portal-teal: var(--mano-primary, #0F5C58);
+  --portal-teal-soft: var(--mano-soft-sage, #E1F3F0);
+  --portal-teal-border: #BCE2DC;
+  --portal-danger: var(--mano-danger, #B84231);
+  --portal-danger-soft: var(--mano-danger-bg, #FCECE7);
+  --portal-danger-border: var(--mano-danger-border, #F2C9BE);
 }
 
 * {
@@ -109,7 +111,7 @@ body {
 .portal-btn--secondary {
   background: var(--portal-teal-soft);
   color: var(--portal-teal);
-  border-color: #bce2dc;
+  border-color: var(--portal-teal-border);
 }
 
 .portal-btn--ghost {
@@ -173,7 +175,7 @@ body {
 }
 
 .status-tile {
-  background: #fbf9f4;
+  background: var(--portal-bg);
   border: 1px solid var(--portal-border);
   border-radius: 16px;
   padding: 14px;
@@ -200,7 +202,7 @@ body {
 
 .invitation-box {
   background: var(--portal-teal-soft);
-  border: 1px solid #bce2dc;
+  border: 1px solid var(--portal-teal-border);
   border-radius: 16px;
   padding: 16px;
 }
@@ -238,7 +240,7 @@ body {
 
 .alert-card {
   background: var(--portal-danger-soft);
-  border: 1px solid #f2c9be;
+  border: 1px solid var(--portal-danger-border);
   border-inline-start: 4px solid var(--portal-danger);
   border-radius: 16px;
   padding: 16px 18px;
@@ -282,7 +284,7 @@ body {
   gap: 10px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: #fbf9f4;
+  background: var(--portal-bg);
   border: 1px solid var(--portal-border);
   font-size: 12.5px;
   cursor: pointer;
@@ -312,7 +314,7 @@ body {
 .template-btn {
   text-align: right;
   font-family: inherit;
-  background: #fbf9f4;
+  background: var(--portal-bg);
   border: 1px solid var(--portal-border);
   border-radius: 14px;
   padding: 12px 14px;

@@ -31,7 +31,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -194,10 +193,10 @@ fun OfflineEmergencyDialog(
     properties = DialogProperties(usePlatformDefaultWidth = false),
   ) {
     Surface(
-      shape = RoundedCornerShape(24.dp),
+      shape = RoundedCornerShape(20.dp),
       color = manoCardSurface(),
       border = BorderStroke(2.dp, colors.coral.accent),
-      shadowElevation = 8.dp,
+      shadowElevation = 4.dp,
       modifier =
         Modifier
           .fillMaxWidth(0.95f)
@@ -312,7 +311,8 @@ fun OfflineEmergencyDialog(
               Text("تماس فوری ۱۱۵", fontWeight = FontWeight.ExtraBold)
             }
 
-            OutlinedButton(
+            ManoButton(
+              text = if (copied) "کپی شد!" else "کپی مشخصات کودک",
               onClick = {
                 val ok =
                   ManoLinkShareHelper.copyToClipboard(
@@ -327,17 +327,11 @@ fun OfflineEmergencyDialog(
                   else "امکان کپی خودکار نبود؛ خلاصه روی صفحه قابل مشاهده است."
                 )
               },
-              shape = RoundedCornerShape(14.dp),
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("emergency_copy_child_summary_btn"),
-            ) {
-              Icon(
-                imageVector = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-              )
-              Spacer(Modifier.width(6.dp))
-              Text(if (copied) "کپی شد!" else "کپی مشخصات کودک", fontWeight = FontWeight.Bold)
-            }
+              variant = ManoButtonVariant.Outlined,
+              leadingIcon = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
+              modifier = Modifier.weight(1f),
+              testTag = "emergency_copy_child_summary_btn",
+            )
           }
         }
 

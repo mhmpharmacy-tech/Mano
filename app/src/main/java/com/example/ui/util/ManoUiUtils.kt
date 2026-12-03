@@ -33,6 +33,7 @@ import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
 import java.io.File
 import java.io.FileOutputStream
+import java.io.OutputStream
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -134,6 +135,10 @@ object ManoSensitiveCacheCleaner {
   fun clear(context: Context): Boolean {
     var allClean = true
     runCatching {
+      val visitPdfs = File(context.cacheDir, "visit_pdfs")
+      if (visitPdfs.exists() && !visitPdfs.deleteRecursively()) allClean = false
+      val careExports = File(context.filesDir, "care_exports")
+      if (careExports.exists() && !careExports.deleteRecursively()) allClean = false
       val cacheDir = context.cacheDir
       cacheDir.listFiles()?.forEach { file ->
         if (file.name.endsWith(".pdf", ignoreCase = true) || file.name.startsWith("mano_")) {
@@ -200,7 +205,9 @@ object PharmacyQrCard {
       canvas.drawText("این کارت صرفاً معرفی ارتباط با داروخانه است و جایگزین اورژانس ۱۱۵ نیست.", 297.5f, 560f, bodyPaint)
       doc.finishPage(page)
 
-      val file = File(context.cacheDir, "mano_pharmacy_starter_card.pdf")
+      val outDir = VisitDraftPdfHelper.visitPdfDirectory(context)
+      val file = VisitDraftPdfHelper.resolvePdfOutputFile(context, "mano_pharmacy_starter_card.pdf")
+      outDir.mkdirs()
       FileOutputStream(file).use { doc.writeTo(it) }
       doc.close()
 
@@ -228,6 +235,54 @@ data class CachedVisitPdf(
 }
 
 object VisitDraftPdfHelper {
+  interface PdfRenderTarget {
+    fun startPage(width: Int, height: Int, pageNumber: Int): Canvas
+    fun finishPage()
+    fun writeTo(outputStream: OutputStream)
+    fun close()
+  }
+
+  class AndroidPdfRenderTarget : PdfRenderTarget {
+    private val doc = PdfDocument()
+    private var currentPage: PdfDocument.Page? = null
+
+    override fun startPage(width: Int, height: Int, pageNumber: Int): Canvas {
+      val pageInfo = PdfDocument.PageInfo.Builder(width, height, pageNumber).create()
+      val page = doc.startPage(pageInfo)
+      currentPage = page
+      return page.canvas
+    }
+
+    override fun finishPage() {
+      currentPage?.let { doc.finishPage(it) }
+      currentPage = null
+    }
+
+    override fun writeTo(outputStream: OutputStream) {
+      doc.writeTo(outputStream)
+    }
+
+    override fun close() {
+      doc.close()
+    }
+  }
+
+  fun visitPdfDirectory(context: Context): File =
+    File(context.cacheDir, "visit_pdfs").apply { mkdirs() }
+
+  fun resolvePdfOutputFile(context: Context, requestedName: String): File {
+    val dir = visitPdfDirectory(context)
+    val safeName =
+      File(requestedName).name
+        .replace(Regex("[^a-zA-Z0-9._-]"), "_")
+        .ifBlank { "mano_document_${System.currentTimeMillis()}.pdf" }
+    val candidate = File(dir, if (safeName.endsWith(".pdf", ignoreCase = true)) safeName else "$safeName.pdf")
+    require(candidate.canonicalPath.startsWith("${dir.canonicalPath}${File.separator}")) {
+      "Invalid PDF output path"
+    }
+    return candidate
+  }
+
   fun generateCachedPdf(
     context: Context,
     titleFa: String,
@@ -237,9 +292,17 @@ object VisitDraftPdfHelper {
     parentNoteFa: String,
     childProfile: ChildProfileDemo?,
     snapshot: FeverDoseTimelineSnapshot,
+    targetFactory: () -> PdfRenderTarget = { AndroidPdfRenderTarget() },
   ): Result<CachedVisitPdf> =
     runCatching {
-      val doc = PdfDocument()
+      require(
+        titleFa.isNotBlank() ||
+          symptomContextFa.isNotBlank() ||
+          timelineSummaryFa.isNotBlank() ||
+          draftTextFa.isNotBlank() ||
+          parentNoteFa.isNotBlank()
+      ) { "Empty visit draft cannot be exported as PDF" }
+      val doc = targetFactory()
       val pageWidth = 595
       val pageHeight = 842
       val margin = 44
@@ -302,45 +365,45 @@ object VisitDraftPdfHelper {
 
       var lineIdx = 0
       var pageNumber = 0
-      while (lineIdx < layout.lineCount) {
-        pageNumber += 1
-        val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create()
-        val page = doc.startPage(pageInfo)
-        val canvas: Canvas = page.canvas
-        var y = margin.toFloat()
-        if (pageNumber == 1) {
-          canvas.drawText(titleFa.ifBlank { "پیش‌نویس ویزیت مانو کید" }, margin.toFloat(), y + 16f, titlePaint)
-          y += 28f
-          val ts = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
-          canvas.drawText("MANO Kid Visit Draft • $ts", margin.toFloat(), y + 10f, metaPaint)
-          y += 22f
-        }
-        val maxY = pageHeight - margin
+      try {
         while (lineIdx < layout.lineCount) {
-          val lineTop = layout.getLineTop(lineIdx)
-          val lineBottom = layout.getLineBottom(lineIdx)
-          val lineHeight = (lineBottom - lineTop).toFloat()
-          if (y + lineHeight > maxY) break
-          val start = layout.getLineStart(lineIdx)
-          val end = layout.getLineEnd(lineIdx)
-          val lineText = fullContent.substring(start, end).trimEnd('\n', '\r')
-          canvas.drawText(lineText, margin.toFloat(), y + bodyPaint.textSize, bodyPaint)
-          y += lineHeight
-          lineIdx += 1
+          pageNumber += 1
+          val canvas: Canvas = doc.startPage(pageWidth, pageHeight, pageNumber)
+          var y = margin.toFloat()
+          if (pageNumber == 1) {
+            canvas.drawText(titleFa.ifBlank { "پیش‌نویس ویزیت مانو کید" }, margin.toFloat(), y + 16f, titlePaint)
+            y += 28f
+            val ts = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
+            canvas.drawText("MANO Kid Visit Draft • $ts", margin.toFloat(), y + 10f, metaPaint)
+            y += 22f
+          }
+          val maxY = pageHeight - margin
+          while (lineIdx < layout.lineCount) {
+            val lineTop = layout.getLineTop(lineIdx)
+            val lineBottom = layout.getLineBottom(lineIdx)
+            val lineHeight = (lineBottom - lineTop).toFloat()
+            if (y + lineHeight > maxY) break
+            val start = layout.getLineStart(lineIdx)
+            val end = layout.getLineEnd(lineIdx)
+            val lineText = fullContent.substring(start, end).trimEnd('\n', '\r')
+            canvas.drawText(lineText, margin.toFloat(), y + bodyPaint.textSize, bodyPaint)
+            y += lineHeight
+            lineIdx += 1
+          }
+          doc.finishPage()
         }
-        doc.finishPage(page)
+
+        val outFile = resolvePdfOutputFile(context, "mano_visit_draft_${System.currentTimeMillis()}.pdf")
+        FileOutputStream(outFile).use { doc.writeTo(it) }
+        CachedVisitPdf(
+          file = outFile,
+          fileName = outFile.name,
+          pageCount = pageNumber.coerceAtLeast(1),
+          sizeBytes = outFile.length(),
+        )
+      } finally {
+        doc.close()
       }
-
-      val outFile = File(context.cacheDir, "mano_visit_draft_${System.currentTimeMillis()}.pdf")
-      FileOutputStream(outFile).use { doc.writeTo(it) }
-      doc.close()
-
-      CachedVisitPdf(
-        file = outFile,
-        fileName = outFile.name,
-        pageCount = pageNumber.coerceAtLeast(1),
-        sizeBytes = outFile.length(),
-      )
     }
 
   private fun uriFor(context: Context, file: File): Uri =
@@ -439,13 +502,15 @@ object ClinicalReportPdfHelper {
     badgeFa: String,
     bodyTextFa: String,
     footerNoteFa: String = "مانو کید (MANO Kid) — ابزار کمکی مراقبت کودک؛ جایگزین تشخیص یا نسخه پزشک نیست.",
+    targetFactory: () -> VisitDraftPdfHelper.PdfRenderTarget = { VisitDraftPdfHelper.AndroidPdfRenderTarget() },
   ): Result<CachedVisitPdf> =
     runCatching {
+      require(titleFa.isNotBlank() || bodyTextFa.isNotBlank()) { "Empty clinical report cannot be exported as PDF" }
       val pageWidth = 595
       val pageHeight = 842
       val margin = 40
       val usableWidth = pageWidth - (margin * 2)
-      val doc = PdfDocument()
+      val doc = targetFactory()
 
       val titlePaint =
         TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -492,51 +557,51 @@ object ClinicalReportPdfHelper {
       val ts = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
       var lineIdx = 0
       var pageNumber = 0
-      while (lineIdx < layout.lineCount) {
-        pageNumber += 1
-        val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create()
-        val page = doc.startPage(pageInfo)
-        val canvas: Canvas = page.canvas
-        var y = margin.toFloat()
-        if (pageNumber == 1) {
-          canvas.drawText(titleFa.ifBlank { "گزارش مراقبت مانو کید" }, margin.toFloat(), y + 16f, titlePaint)
-          y += 26f
-          val metaLine = buildString {
-            append("MANO Kid")
-            if (badgeFa.isNotBlank()) append(" • ").append(badgeFa)
-            append(" • ").append(ts)
-          }
-          canvas.drawText(metaLine, margin.toFloat(), y + 10f, metaPaint)
-          y += 22f
-        }
-        val maxY = pageHeight - margin - 18
+      try {
         while (lineIdx < layout.lineCount) {
-          val lineTop = layout.getLineTop(lineIdx)
-          val lineBottom = layout.getLineBottom(lineIdx)
-          val lineHeight = (lineBottom - lineTop).toFloat()
-          if (y + lineHeight > maxY) break
-          val start = layout.getLineStart(lineIdx)
-          val end = layout.getLineEnd(lineIdx)
-          val lineText = fullContent.substring(start, end).trimEnd('\n', '\r')
-          canvas.drawText(lineText, margin.toFloat(), y + bodyPaint.textSize, bodyPaint)
-          y += lineHeight
-          lineIdx += 1
+          pageNumber += 1
+          val canvas: Canvas = doc.startPage(pageWidth, pageHeight, pageNumber)
+          var y = margin.toFloat()
+          if (pageNumber == 1) {
+            canvas.drawText(titleFa.ifBlank { "گزارش مراقبت مانو کید" }, margin.toFloat(), y + 16f, titlePaint)
+            y += 26f
+            val metaLine = buildString {
+              append("MANO Kid")
+              if (badgeFa.isNotBlank()) append(" • ").append(badgeFa)
+              append(" • ").append(ts)
+            }
+            canvas.drawText(metaLine, margin.toFloat(), y + 10f, metaPaint)
+            y += 22f
+          }
+          val maxY = pageHeight - margin - 18
+          while (lineIdx < layout.lineCount) {
+            val lineTop = layout.getLineTop(lineIdx)
+            val lineBottom = layout.getLineBottom(lineIdx)
+            val lineHeight = (lineBottom - lineTop).toFloat()
+            if (y + lineHeight > maxY) break
+            val start = layout.getLineStart(lineIdx)
+            val end = layout.getLineEnd(lineIdx)
+            val lineText = fullContent.substring(start, end).trimEnd('\n', '\r')
+            canvas.drawText(lineText, margin.toFloat(), y + bodyPaint.textSize, bodyPaint)
+            y += lineHeight
+            lineIdx += 1
+          }
+          canvas.drawText("صفحه $pageNumber • غیرتشخیصی", margin.toFloat(), (pageHeight - margin + 6).toFloat(), footerPaint)
+          doc.finishPage()
         }
-        canvas.drawText("صفحه $pageNumber • غیرتشخیصی", margin.toFloat(), (pageHeight - margin + 6).toFloat(), footerPaint)
-        doc.finishPage(page)
+
+        val safePrefix = filePrefix.replace(Regex("[^a-zA-Z0-9_-]"), "_").take(24).ifBlank { "mano_report" }
+        val outFile = VisitDraftPdfHelper.resolvePdfOutputFile(context, "${safePrefix}_${System.currentTimeMillis()}.pdf")
+        FileOutputStream(outFile).use { doc.writeTo(it) }
+        CachedVisitPdf(
+          file = outFile,
+          fileName = outFile.name,
+          pageCount = pageNumber.coerceAtLeast(1),
+          sizeBytes = outFile.length(),
+        )
+      } finally {
+        doc.close()
       }
-
-      val safePrefix = filePrefix.replace(Regex("[^a-zA-Z0-9_-]"), "_").take(24).ifBlank { "mano_report" }
-      val outFile = File(context.cacheDir, "${safePrefix}_${System.currentTimeMillis()}.pdf")
-      FileOutputStream(outFile).use { doc.writeTo(it) }
-      doc.close()
-
-      CachedVisitPdf(
-        file = outFile,
-        fileName = outFile.name,
-        pageCount = pageNumber.coerceAtLeast(1),
-        sizeBytes = outFile.length(),
-      )
     }
 
   fun generateAndSharePdf(

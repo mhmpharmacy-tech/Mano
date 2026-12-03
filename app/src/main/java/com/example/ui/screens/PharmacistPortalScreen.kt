@@ -5,22 +5,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,11 +29,14 @@ import com.example.domain.model.StaffConsultationCase
 import com.example.ui.auth.CloudSyncAuthCard
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.LtrText
+import com.example.ui.components.ManoButton
+import com.example.ui.components.ManoButtonVariant
+import com.example.ui.components.ManoCard
+import com.example.ui.components.ManoCardTone
 import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.ManoClinicalAlert
 import com.example.ui.components.PrivateCareDestination
 import com.example.ui.components.PrivateCareReviewScreen
-import com.example.ui.components.SectionCard
-import com.example.ui.components.SeverityAlert
 import com.example.ui.theme.DarkPlum
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.PlumCare
@@ -92,14 +89,13 @@ fun PharmacistPortalScreen(
           horizontalArrangement = Arrangement.SpaceBetween,
           verticalAlignment = Alignment.CenterVertically,
         ) {
-          OutlinedButton(
+          ManoButton(
+            text = "بازگشت به بخش خانواده",
             onClick = onBackToFamily,
-            modifier = Modifier.minimumInteractiveComponentSize().testTag("pharmacist_portal_back_family_btn"),
-          ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text("بازگشت به بخش خانواده")
-          }
+            variant = ManoButtonVariant.Outlined,
+            leadingIcon = Icons.AutoMirrored.Rounded.ArrowBack,
+            testTag = "pharmacist_portal_back_family_btn",
+          )
           LtrText(text = "MANO Pharmacy Portal", color = portalAccent)
         }
       }
@@ -115,12 +111,12 @@ fun PharmacistPortalScreen(
       }
 
       item {
-        SeverityAlert(
-          severity = AlertSeverity.CAUTION,
+        ManoClinicalAlert(
           title = "مرز ایمنی و احراز صلاحیت سروری",
-          body =
+          message =
             "این بخش ویژه مسئولان فنی و داروسازان تاییدشده است. نقش داروساز و مجوز دسترسی به پرونده‌ها صرفاً توسط سرور بررسی می‌شود و در شرایط اورژانسی پاسخ‌گویی متوقف و ارجاع فوری به ۱۱۵ الزامی است.",
-          modifier = Modifier.testTag("pharmacist_portal_boundary_alert"),
+          severity = AlertSeverity.CAUTION,
+          testTag = "pharmacist_portal_boundary_alert",
         )
       }
 
@@ -157,20 +153,16 @@ fun PharmacistPortalScreen(
       }
 
       item {
-        SectionCard(modifier = Modifier.testTag("pharmacist_portal_web_note")) {
-          Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-              text = "دسترسی دسکتاپ داروخانه",
-              style = MaterialTheme.typography.titleSmall,
-              fontWeight = FontWeight.Bold,
-              color = portalAccent,
-            )
-            Text(
-              text = "داروسازان روی رایانه داروخانه نیز می‌توانند از پرتال وب جداگانه به نشانی /pharmacist/ استفاده کنند.",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
+        ManoCard(
+          tone = ManoCardTone.Lavender,
+          title = "دسترسی دسکتاپ داروخانه",
+          testTag = "pharmacist_portal_web_note",
+        ) {
+          Text(
+            text = "داروسازان روی رایانه داروخانه نیز می‌توانند از پرتال وب جداگانه به نشانی /pharmacist/ استفاده کنند.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
         }
       }
     }
