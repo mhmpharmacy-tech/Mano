@@ -361,6 +361,63 @@
           "sources": [
             "https://mer30daru.com/product/10846/sandrous-multivitamin-zinc-syrup/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+              "access": "indexed professional NIH ODS fact sheet",
+              "scope": "Excess zinc may impair copper status; tetracycline and quinolone antibiotics may interact with zinc absorption. Review cumulative intake and drug-specific instructions."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://mer30daru.com/product/10846/sandrous-multivitamin-zinc-syrup/",
+              "access": "direct readable retail table",
+              "basisMl": null,
+              "reportedAmounts": {
+                "aIU": 1000,
+                "d3IU": 600,
+                "eIU": 14,
+                "b1Mg": 1,
+                "b6Mg": 1,
+                "cMg": 40,
+                "b12Mcg": 1,
+                "biotinMcg": 12,
+                "folicAcidMcg": 150,
+                "calciumAsGluconateMg": 5,
+                "zincAsGluconateMg": 5
+              }
+            },
+            {
+              "url": "https://asamdaroo.com/product/sandrous-zinc-200-ml/",
+              "access": "direct readable retail table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "aIU": 1000,
+                "d3IU": 100,
+                "eMg": 4,
+                "b1Mg": 1,
+                "b6Mg": 1,
+                "cMg": 40,
+                "biotinMcg": 200,
+                "folicAcidMcg": 150,
+                "calciumGluconateMg": 50,
+                "zincGluconateMg": 35
+              },
+              "ambiguousRow": "B1 repeated as 1 mcg",
+              "ironMentionedInProseNotTable": true,
+              "reportedManufacturer": "Fereshteh Jouyan"
+            }
+          ],
+          "note": "Disagreement is not limited to salt versus elemental mineral mass: vitamin D and biotin also differ; vitamin E units differ and iron is not listed in either table. Do not normalize these values or infer a verified composition."
         }
       }
     },
@@ -696,6 +753,62 @@
           "sources": [
             "https://darunex.com/product/vivakids-zinc-plus-syrup/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+              "access": "indexed professional NIH ODS fact sheet",
+              "scope": "Excess zinc may impair copper status; tetracycline and quinolone antibiotics may interact with zinc absorption. Review cumulative intake and drug-specific instructions."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/vivakids-zinc-plus-liquid-200-ml/",
+              "access": "direct readable retail composition table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "zincMg": 5,
+                "cholineMg": 50,
+                "cMg": 30,
+                "b1Mg": 0.5,
+                "b2Mg": 0.6,
+                "b3Mg": 6,
+                "b5Mg": 2,
+                "b6Mg": 0.5,
+                "b12Mcg": 1,
+                "folicAcidMcg": 150,
+                "biotinMcg": 10
+              },
+              "reportedPackMl": 200
+            },
+            {
+              "url": "https://mer30daru.com/product/382014/vivakids-zinc-plus-liquid-200ml/",
+              "access": "direct readable retail table",
+              "basisMl": null,
+              "reportedAmounts": {
+                "zincMg": 5,
+                "cholineMg": 50,
+                "cMg": 30,
+                "b1Mg": 0.5,
+                "b2Mg": 0.6,
+                "b3Mg": 6,
+                "b5Mg": 2,
+                "b6Mg": 0.5,
+                "b12Mcg": 1,
+                "folicAcidMcg": 150,
+                "biotinMcg": 10
+              }
+            }
+          ],
+          "note": "Tables agree on listed amounts; second source does not explicitly identify table denominator. Vitamin C and choline both reported. Zinc chemical form and elemental basis require current label. No clinical regimen or growth claim adopted."
         }
       }
     },
@@ -974,6 +1087,66 @@
           "sources": [
             "https://digionlinepharmacy.com/product/liqo-zinc/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+              "access": "indexed professional NIH ODS fact sheet",
+              "scope": "Excess zinc may impair copper status; tetracycline and quinolone antibiotics may interact with zinc absorption. Review cumulative intake and drug-specific instructions."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://fereshtesafaei.com/product/abian-pharmed-liqo-zinc-syrup",
+              "access": "direct readable retail table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "zincMg": 5,
+                "aIU": 1000,
+                "dIU": 400,
+                "eIU": 5,
+                "cMg": 40,
+                "b1Mg": 0.6,
+                "b2Mg": 0.6,
+                "b3Mg": 7,
+                "b5Mg": 2,
+                "b6Mg": 0.7,
+                "b12Mcg": 1.8,
+                "folicAcidMcg": 150,
+                "biotinMcg": 25
+              }
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/abian-pharmed-liqo-zinc-syrup-250-ml/",
+              "access": "direct readable retail table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "zincMg": 5,
+                "aIU": 1000,
+                "dIU": 400,
+                "eIU": 5,
+                "cMg": 40,
+                "b1Mg": 0.6,
+                "b2Mg": 0.6,
+                "b3Mg": 7,
+                "b5Mg": 2,
+                "b6Mg": 0.7,
+                "b12Mcg": 1.8,
+                "folicAcidMcg": 150,
+                "biotinMcg": 25
+              },
+              "reportedPackMl": 250
+            }
+          ],
+          "note": "Two tables agree including vitamin E 5 IU per 5 mL, but previous conflicting listings (10 and 100 IU) remain unresolved. Do not select as verified concentration or infer zinc salt, vitamin A form, or vitamin E chemical form. Keep distinct from Liqo Multi and Liqo Up."
         }
       }
     },
