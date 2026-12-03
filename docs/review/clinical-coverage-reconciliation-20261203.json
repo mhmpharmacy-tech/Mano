@@ -1677,6 +1677,46 @@
             "access": "directly read abstract",
             "scope": "ESPGHAN 2023 synbiotics position paper could not recommend for or against evaluated combinations across reviewed pediatric GI indications; this is not a claim that all products are ineffective."
           }
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://link.springer.com/article/10.1007/s44337-025-00375-w",
+              "access": "direct full text, sections 3 and abstract",
+              "studyYear": 2025,
+              "reportedCFUPerSachet": 5000000000,
+              "reportedOrganisms": [
+                "Lactobacillus rhamnosus",
+                "Lactobacillus reuteri",
+                "Bifidobacterium infantis",
+                "other unspecified strains"
+              ],
+              "participants": 165,
+              "reportedAADPercent": {
+                "zinc": 12.7,
+                "probiotics": 9.1,
+                "control": 10.9
+              },
+              "pValue": 0.829
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+              "access": "indexed abstract; direct PubMed open blocked",
+              "scope": "Strain- and indication-specific pediatric probiotic evidence; DSM 17938 and BB-12 cannot be inferred from species names."
+            }
+          ],
+          "note": "Historical study product reported 5 billion CFU per sachet, versus 1 billion CFU in another study protocol (different or unspecified denominator). Cannot establish current product concentration or prove formulation change. Separate zinc and probiotic arms; not combination-product evidence. No statistically significant group difference."
         }
       }
     },
@@ -1752,6 +1792,47 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+              "access": "search-returned readable retail text",
+              "reportedComponents": [
+                "probiotic blend",
+                "zinc"
+              ],
+              "reportedPackSachets": 15,
+              "reportedElementalZincMg": null
+            },
+            {
+              "url": "https://www.daroosazi.com/company/داروسازی-زیست-تخمیر/",
+              "access": "indexed directory listing",
+              "reportedVariant": "KidiLact Zinc listed separately from standard KidiLact"
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://www.who.int/publications/i/item/9789240103412",
+              "access": "indexed official publication summary",
+              "scope": "2024 WHO pediatric diarrhoea guideline changes zinc supplementation dose. No dose imported from summary."
+            },
+            {
+              "url": "https://link.springer.com/article/10.1007/s44337-025-00375-w",
+              "access": "direct full text",
+              "scope": "2025 Iranian RCT evaluated separate zinc and standard KidiLact arms, not KidiLact Zinc combination; no significant AAD difference among arms."
+            }
+          ],
+          "note": "Do not infer elemental zinc amount, strain count, or therapeutic equivalence to zinc-only regimens. Separate study arms are not evidence for the combination."
         }
       }
     },
@@ -1834,6 +1915,49 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://digionlinepharmacy.com/product/kidi-guard/",
+              "access": "direct readable composition table",
+              "reportedPerSachet": {
+                "organism": "Streptococcus salivarius K12",
+                "preparationMassMg": 250,
+                "cfu": 1000000000
+              }
+            },
+            {
+              "url": "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
+              "access": "direct readable retail page",
+              "reportedOrganism": "Streptococcus salivarius K12",
+              "reportedPreparationMassMg": 250,
+              "reportedMassBasis": "daily serving",
+              "reportedOther": "sorbitol"
+            },
+            {
+              "url": "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/",
+              "access": "indexed text",
+              "reportedStrainConflict": "K12 in table, K2 in prose"
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/37917062/",
+              "access": "direct abstract",
+              "scope": "Randomized trial did not demonstrate significant primary prevention of AOM."
+            }
+          ],
+          "note": "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention."
         }
       }
     },
@@ -1906,6 +2030,49 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://daroozhi.com/product/قطره-بایولاکت-تک-ژن-فارما-۱۵-میلی‌لیتر/",
+              "access": "direct readable retail page",
+              "reportedSpecies": "Lactobacillus reuteri",
+              "reportedExcipients": [
+                "sunflower oil",
+                "Aerosil"
+              ],
+              "reportedPackMl": 15,
+              "reportedCFU": 1000000000,
+              "reportedCFUBasis": null,
+              "reportedAfterOpeningStorage": "2–8 C; retailer statement only"
+            },
+            {
+              "url": "https://ebneyamin.ir/Store/takgene-pharma-bio-lact-drop-15-ml/",
+              "access": "search-returned retailer text",
+              "reportedSpecies": "Lactobacillus reuteri",
+              "reportedExcipients": [
+                "sunflower oil",
+                "Aerosil"
+              ]
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+              "access": "indexed abstract; direct PubMed open blocked",
+              "scope": "Strain- and indication-specific pediatric probiotic evidence; DSM 17938 and BB-12 cannot be inferred from species names."
+            }
+          ],
+          "note": "Retail CFU statement lacks a defined denominator; do not map to DSM 17938, import retailer dosing, or adopt after-opening storage as verified."
         }
       }
     },
@@ -1981,6 +2148,47 @@
           "labelVerified": false,
           "executableDose": null,
           "eligibleForClinicalMapping": false
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalStrain": null,
+          "verifiedLocalCFU": null,
+          "verifiedLocalStorage": null,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://digitandorost.com/product/ساشه-بایوکید-تک-ژن/",
+              "access": "direct readable retail page",
+              "reportedSpecies": "Bifidobacterium animalis subsp. lactis",
+              "reportedExcipients": [
+                "maltodextrin",
+                "magnesium stearate"
+              ],
+              "reportedCFU": null,
+              "reportedPackSachets": 15
+            },
+            {
+              "url": "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
+              "access": "search-returned retail text",
+              "reportedPackSachets": 15,
+              "reportedExcipients": [
+                "maltodextrin",
+                "magnesium stearate"
+              ]
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+              "access": "indexed abstract; direct PubMed open blocked",
+              "scope": "Strain- and indication-specific pediatric probiotic evidence; DSM 17938 and BB-12 cannot be inferred from species names."
+            }
+          ],
+          "note": "Retail composition table explicitly leaves quantity unspecified; no BB-12 identity or NEC efficacy may be inferred. No age or dose adopted."
         }
       }
     },
