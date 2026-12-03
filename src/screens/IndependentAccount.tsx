@@ -226,6 +226,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
         {surface === 'profile' && family && data && <>
           <LabRangeWorksheet key={user.context} />
+          <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت فقط لقب آزمایشی و سن هنگام ثبت را وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
           <form className={section} onSubmit={e => send(e, 'children')}>
             <Field name="alias" max={80} /><Field name="ageMonths" max={3} />
@@ -241,6 +242,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
             <Field name="question" max={600} />
+            <p className="text-xs leading-6">فقط پرسش و اطلاعات آزمایشی وارد کنید؛ لغو دسترسی در آینده سوابق ثبت‌شده را حذف نمی‌کند.</p>
             <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
             <button className={button}>ارسال درخواست مراقبت</button>
           </form>
@@ -304,8 +306,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
               <Field name="text" max={1000} /><button className={button}>ارسال پیام پیگیری</button>
             </form>}
-            {c.withdrawn ? <p>دسترسی داروخانه لغو شده است.</p> : family && <button className={button} onClick={() => {
-              if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟')) void run(async () => {
+            {c.withdrawn ? <><p>دسترسی داروخانه لغو شده است.</p><p className="text-xs">سوابق ثبت‌شده حذف نشده‌اند.</p></> : family && <button className={button} onClick={() => {
+              if (window.confirm('دسترسی این داروخانه به درخواست لغو شود؟ این اقدام سوابق ثبت‌شده را حذف نمی‌کند و به معنی قطع درمان نیست.')) void run(async () => {
                 await api('cases/' + c.id + '/withdraw', { confirmed: true });
                 await refresh();
               });

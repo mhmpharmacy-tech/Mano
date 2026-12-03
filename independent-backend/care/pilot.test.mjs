@@ -143,6 +143,10 @@ try{
   assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
   const desk=s.getByTestId('private-care-desk');
+  const privacy=profile.getByTestId('private-care-privacy-notice');
+  await privacy.locator('summary').click();
+  await privacy.getByText(/حذف دائمی داده، مدت نگهداری/).waitFor();
+  await privacy.getByText(/نام واقعی، کد ملی/).waitFor();
   const lab=profile.getByTestId('child-lab-worksheet');
   await lab.locator('summary').click();
   for (const [label,value] of [['نام آزمایش','نمونه'],['نتیجه عددی','۱۲٫۵'],['حد پایین چاپ‌شده','۱۰'],['حد بالای چاپ‌شده','۱۵'],['واحد کنار نتیجه','mg/L'],['واحد محدوده مرجع','mg/dL']]) {
@@ -365,6 +369,9 @@ try{
   });
   assert.equal(withdrawn.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
   assert.equal(withdrawn.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').withdrawn,true);
+  await issued.getByText('سوابق ثبت‌شده حذف نشده‌اند.',{exact:true}).waitFor();
+  const retained=(await admin.query('SELECT count(*)::int AS n FROM mano_care.cases WHERE family_id=$1 AND withdrawn_at IS NOT NULL',[family.accountId])).rows[0].n;
+  assert.equal(retained,2,'Withdrawal preserves history; it is not an erasure endpoint');
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,2);
   await refresh(desk);
   await desk.getByText('درخواست اصلاح آزمایشی',{exact:true}).waitFor({state:'hidden'});
