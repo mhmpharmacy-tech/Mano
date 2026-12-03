@@ -2,9 +2,9 @@
 
 ## Current inventory and scope
 
-The shared web/Android review-only registry contains 125 unique ingredient profiles linked to 310 of 520 product records (118 original profiles plus seven new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
+The shared web/Android review-only registry contains 127 unique ingredient profiles linked to 312 of 520 product records (118 original profiles plus nine new formulation-specific review drafts). Preliminary screening of the original 118 profiles is documented in [the clinical cross-reference audit](CLINICAL_CROSS_REFERENCE_AUDIT_2026-12-03.md); 113 profiles differ from the initial review baseline. This is an inventory and preliminary evidence-review milestone, not complete clinical validation.
 
-Matching is by explicit product key, reported active ingredient and dosage form. 210 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
+Matching is by explicit product key, reported active ingredient and dosage form. 208 catalog records are not linked to an ingredient profile; this count includes records outside the medicinal/supplement review scope and is not a count of missing drug monographs. Local product strength, label, age, dose and clinical approval remain unverified. Incomplete interaction lists are explicitly identified.
 
 ## Source display and release safety
 
@@ -23,9 +23,9 @@ The review-only clinical registry, product catalog and publication ledger are se
 
 ## Coverage extension — 2026-12-03
 
-All 240 medicine records are linked. Supplement coverage is 66/127 and cough coverage is 4/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
+All 240 medicine records are linked. Supplement coverage is 66/127 and cough coverage is 6/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
 
-The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 74 remaining supplement and cough records: 69 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
+The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 72 remaining supplement and cough records: 67 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
 
 ## Legacy identity pilot
 
@@ -46,3 +46,7 @@ The legacy identity pilot introduced `reportedIdentityEvidence` in the base evid
 Regression tests cover successful decoding of the actual ledger and rejection of altered source, status, extra dose field, explicit null identity and retail-only identity. These tests are added but not yet executed in full Android CI.
 
 The coverage queue now records manufacturer evidence for standard BioGaia Protectis Baby drops (DSM 17938, no added D3) and the international Osteocare Liquid composition. The 5 mL local BioGaia package and viable CFU still require label verification; Osteocare's international formulation must not be copied to the locally manufactured product without matching the local label. Ferrokids remains blocked by source/version uncertainty, not by the previously resolved legacy schema limitation. Inventory counts remain 125 profiles, 310 linked products, 74 outstanding supplement/cough records.
+
+## Herbal cough coverage extension
+
+Pedi Cough and Ivoramy Kids have retail-reported identities and separate non-executable review profiles, with EMA ingredient-specific references. Tussian and BB Cold remain in the reconciliation queue due to botanical/extract or package/age uncertainty. Counts: 127 profiles, 312 links, 72 outstanding supplement/cough records. No verified labels, executable doses or new publication authorizations. CI pending.
