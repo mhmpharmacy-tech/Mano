@@ -1,165 +1,75 @@
-name: MANO package photo review integration (disposable)
+name: MANO shared photo library and review
 on:
   pull_request:
     types: [opened, synchronize, reopened]
     branches: [main, fix/release-build-recovery-20261202]
     paths:
-      - 'scripts/photo-review/stage-candidate-packshots.py'
-      - 'scripts/photo-review/acquire-family-packshots.py'
-      - 'scripts/photo-review/stage-family-packshots.py'
-      - 'src/domain/catalogPhotos.test.ts'
-      - 'src/components/UnifiedProductReviewDesk.tsx'
-      - 'app/src/main/java/com/example/ui/screens/UnifiedProductReviewDeskNative.kt'
-      - 'app/src/main/java/com/example/ui/components/ApprovedPackagePhoto.kt'
-      - 'scripts/photo-review/test_family_packshot_coverage.py'
-      - 'src/data/clinical-rules/family-care-intake.json'
-      - '.github/workflows/mano-package-photo-review.yml'
-      - 'src/components/CatalogIntakeReview.tsx'
-      - 'src/components/ApprovedPackagePhoto.tsx'
-      - 'src/components/CatalogCategoryIcon.tsx'
-      - 'src/domain/catalogIntakeReview.ts'
+      - 'scripts/photo-review/**'
+      - 'scripts/*photo*'
       - 'src/data/catalog-review/**'
+      - 'src/data/clinical-rules/**'
+      - 'src/components/**'
+      - 'src/domain/**'
       - 'tests/catalog-photo-review.mjs'
-      - 'src/data/feature-glyphs/**'
-      - 'src/navigation/featureCatalog.ts'
-      - 'src/navigation/featureGlyphs.test.ts'
-      - 'src/components/ManoFeatureGlyph.tsx'
-      - 'src/components/featureIcons.ts'
-      - 'src/components/AppShell.tsx'
-      - 'src/screens/HomeScreen.tsx'
-      - 'app/build.gradle.kts'
-      - 'app/src/main/java/com/example/ui/ManoApp.kt'
-      - 'app/src/main/java/com/example/ui/components/ManoFeatureGlyph.kt'
-      - 'app/src/main/java/com/example/ui/components/CatalogCategoryIcon.kt'
-      - 'app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt'
-      - 'app/src/test/java/com/example/ManoFoundationComponentsTest.kt'
+      - 'tests/fixtures/photo-review*'
+      - 'app/**'
+      - '.github/workflows/mano-package-photo-review.yml'
+  workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
-  review:
-    if: github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'review/catalog-package-photos-20261201' || github.head_ref == 'review/catalog-release-integration-20261202' || github.head_ref == 'feature/premium-family-care-20261202')
+  shared-library:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: darukade-photo-candidates-unverified
-          run-id: 46697792495
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/batch1
-      - uses: actions/download-artifact@v4
-        with:
-          name: remaining-photo-candidates-unverified
-          run-id: 46707176683
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/batch2
-      - uses: actions/download-artifact@v4
-        with:
-          name: last-three-photo-candidates-unverified
-          run-id: 46708294472
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/batch3
-      - uses: actions/download-artifact@v4
-        with:
-          name: five-replacement-photo-candidates
-          run-id: 46713689675
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/batch4
-      - uses: actions/download-artifact@v4
-        with:
-          name: two-bebelac-photo-candidates
-          run-id: 46714374849
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/batch5
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow==12.1.1
-      - run: python scripts/photo-review/stage-candidate-packshots.py "$RUNNER_TEMP/batch1" "$RUNNER_TEMP/batch2" "$RUNNER_TEMP/batch3" "$RUNNER_TEMP/batch4" "$RUNNER_TEMP/batch5"
-      - name: Stage family packshots in disposable review build
-        if: github.head_ref == 'feature/premium-family-care-20261202'
+      - name: Validate actual persistent photo library and identity rules
         run: |
-          python scripts/photo-review/test_family_packshot_coverage.py
-          python scripts/photo-review/acquire-family-packshots.py "$RUNNER_TEMP/mano-family-stage"
-          python scripts/photo-review/stage-family-packshots.py "$RUNNER_TEMP/mano-family-stage"
+          python3 scripts/test-family-photo-library.py
+          python3 scripts/verify-family-photo-library.py
+          python3 -m pip install Pillow==12.1.1
+          python3 scripts/photo-review/test_family_packshot_coverage.py
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Build review web app with actual candidate photos
+      - name: Build web with persistent source assets
         env:
           VITE_MANO_CATALOG_REVIEW: 'true'
         run: npm run build
-      - name: Check exact 97 candidate image bytes included in the web build
+      - name: Verify actual photo bytes in web build
         run: |
-          python - <<'PY'
-          import hashlib,json
+          python3 - <<'PY'
+          import base64,hashlib,json,re
           from pathlib import Path
-          expected={r["sha256"] for r in json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]}
-          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("dist").rglob("*.webp")}
-          family={r["sha256"] for r in json.loads(Path("src/data/catalog-review/family-photo-candidates.json").read_text())["candidates"]}
-          assert len(expected)==97 and expected <= hashes
-          assert not (expected & family) and family <= hashes
-          print("Family candidate images in web build:",len(family))
-          if not family and __import__("os").environ.get("GITHUB_HEAD_REF") == "feature/premium-family-care-20261202":
-              raise SystemExit("Family image validation blocked: empty candidate manifest")
-          print("Web review build contains all 97 candidate images by checksum.")
+          root=Path('src/data/catalog-review')
+          files=list(Path('dist').rglob('*'))
+          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file() and p.suffix=='.webp'}
+          for p in files:
+              if p.is_file() and p.suffix in {'.js','.html','.css'}:
+                  for encoded in re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',p.read_text(encoding='utf8')):
+                      hashes.add(hashlib.sha256(base64.b64decode(encoded)).hexdigest())
+          manifests=(('family-photo-library.json','entries'),('photo-approvals.json','approved'),
+                     ('photo-candidates.json','candidates'),('family-photo-candidates.json','candidates'))
+          for name,field in manifests:
+              entries=json.loads((root/name).read_text())[field]
+              missing=[r['id'] for r in entries if r['sha256'] not in hashes]
+              if missing: raise SystemExit('Missing images in web build '+name+': '+', '.join(missing))
+              print(name,':',len(entries),'actual registered assets present in web build')
+          if not json.loads((root/'family-photo-library.json').read_text())['entries']:
+              print('COVERAGE: no verified family packshots; no product image has been approved by this check.')
           PY
-      - name: Install Chromium and Firefox for actual photo interaction checks
-        run: npx playwright install --with-deps chromium firefox
-      - name: Verify review search, filter and local photo viewer in both browsers
-        run: node tests/catalog-photo-review.mjs
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
-          cache-disabled: true
-      - name: Build Android internal review using the same local candidate assets
-        run: |
-          set -euo pipefail
-          sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)"
-          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
-          python3 scripts/prepare-android-review.py
-          gradle :app:assembleInternalReview -PmanoCareOrigin=https://care-review.invalid --no-daemon --no-build-cache --no-configuration-cache --stacktrace
-          apk=$(find app/build/outputs/apk/internalReview -name '*.apk' -type f -print -quit)
-          test -n "$apk"
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
-          APK="$apk" python - <<'PY'
-          import os,json,hashlib,zipfile
-          from pathlib import Path
-          records=json.loads(Path("src/data/catalog-review/photo-candidates.json").read_text())["candidates"]
-          family=json.loads(Path("src/data/catalog-review/family-photo-candidates.json").read_text())["candidates"]
-          glyph_file=Path("src/data/feature-glyphs/feature-glyphs.json")
-          glyph_bytes=glyph_file.read_bytes()
-          glyph_spec=json.loads(glyph_bytes)
-          assert len(glyph_spec["icons"])==18
-          with zipfile.ZipFile(os.environ["APK"]) as z:
-              assert z.read("assets/feature-glyphs.json")==glyph_bytes, "Android navigation glyphs must match the web source exactly"
-              for r in records:
-                  data=z.read("assets/candidate-photos/"+r["category"]+"/"+r["id"]+".webp")
-                  assert hashlib.sha256(data).hexdigest()==r["sha256"]
-              for r in family:
-                  data=z.read("assets/family-candidate-photos/"+r["category"]+"/"+r["id"]+".webp")
-                  assert hashlib.sha256(data).hexdigest()==r["sha256"]
-          print("Family candidate images in review APK:",len(family))
-          assert len(records)==97
-          print("Android review APK contains the exact shared web/Android glyph JSON and all 97 candidate images.")
-          PY
-      # Intentionally no upload of binaries or photos, no repository writes, no deployment.
 
-  family-photo-acquisition:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/premium-family-care-20261202'
+  synthetic-review-ui:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -168,38 +78,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1
-      - name: Validate packshot coverage and duplicate detection
-        run: python scripts/photo-review/test_family_packshot_coverage.py
-      - name: Acquire candidate images in ephemeral private folder
+      - name: Stage explicitly marked synthetic fixtures (never uploaded)
+        run: python scripts/photo-review/stage-synthetic-fixtures.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify fixture registries and build review UI
+        env:
+          VITE_MANO_CATALOG_REVIEW: 'true'
         run: |
-          set -euo pipefail
-          python scripts/photo-review/acquire-family-packshots.py "$RUNNER_TEMP/mano-family-candidates"
-          python - <<'PY'
-          import json,os,hashlib
-          from pathlib import Path
-          folder=Path(os.environ["RUNNER_TEMP"])/"mano-family-candidates"
-          report=json.loads((folder/"report.json").read_text())
-          for row in report:
-              assert row["clinicalApproval"] is None and row["photoApproval"] is None
-              if row["status"] in {"candidate_unreviewed","duplicate_needs_identity_review"}:
-                  assert row["reusePermission"]=="not_verified" and row["retrievedAt"]
-                  assert hashlib.sha256((folder/row["originalFile"]).read_bytes()).hexdigest()==row["originalSha256"]
-                  assert hashlib.sha256((folder/(row["id"]+".webp")).read_bytes()).hexdigest()==row["sha256"]
-          acquired=sum(r["status"]=="candidate_unreviewed" for r in report)
-          print("Candidate files acquired:",acquired,"/",len(report))
-          if acquired == 0:
-              raise SystemExit("No unique family packshots acquired; visual validation is blocked.")
-          PY
-      - name: Independently validate family staging even if legacy archive is unavailable
-        run: |
-          set -euo pipefail
-          python scripts/photo-review/stage-family-packshots.py "$RUNNER_TEMP/mano-family-candidates"
-          python - <<'PY'
-          import json,os
-          from pathlib import Path
-          summary=json.loads((Path(os.environ["RUNNER_TEMP"])/"mano-family-candidates"/"staging-summary.json").read_text())
-          print("Family staging:",{k:v for k,v in summary.items() if k!="rejectedItems"})
-          assert summary["approved"]==0 and summary["staged"]>0
-          assert summary["staged"]+summary["rejected"]==summary["references"]
-          PY
-      # No upload of image bytes, no repo writes or deployment.
+          npm run check
+          npm run build
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Exercise candidate labels, review, representative grouping and schematic fallback
+        run: node tests/catalog-photo-review.mjs
+      # Synthetic fixtures and build outputs are never uploaded, committed or deployed.

@@ -131,8 +131,9 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
       }
     }
   }
-    if (photo?.second == true) {
-      Text(if (representative != null) "عکس نماینده" else "در حال بازبینی", style = MaterialTheme.typography.labelSmall,
+    if (photo != null) {
+      val status = if (photo.second) { if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
+      Text(status, style = MaterialTheme.typography.labelSmall,
         textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
     }
   }
