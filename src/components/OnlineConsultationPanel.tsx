@@ -30,11 +30,14 @@ const ConsultationForm: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const selectedFlow = selectedOnlineFlow(draft.flowId);
   const change = (patch: Partial<OnlineIntakeDraft>) => { setDraft(previous => ({ ...previous, ...patch })); setConsent(false); setIssued(null); setNotice(''); setError(''); };
+  const operationInFlight = useRef(false);
   const perform = async (operation: () => Promise<void>) => {
+    if (operationInFlight.current || !isCurrent()) return;
+    operationInFlight.current = true;
     setBusy(true); setError(''); setNotice('');
     try { await operation(); }
     catch (err) { if (isCurrent()) setError(err instanceof OnlineIntakeError ? err.message : onlineErrorMessage(err)); }
-    finally { if (isCurrent()) setBusy(false); }
+    finally { operationInFlight.current = false; if (isCurrent()) setBusy(false); }
   };
   const refreshCases = async () => {
     const rows = parseParentCases(await controller.call<unknown>('listParentConsultations', { limit: 25 }, { clinical: true }));
@@ -104,14 +107,19 @@ const PharmacistDesk: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const operationInFlight = useRef(false);
   const perform = async (operation: () => Promise<void>) => {
+    if (operationInFlight.current || !isCurrent()) return;
+    operationInFlight.current = true;
     setBusy(true); setError(''); setNotice('');
     try { await operation(); }
     catch (err) { if (isCurrent()) setError(onlineErrorMessage(err)); }
-    finally { if (isCurrent()) setBusy(false); }
+    finally { operationInFlight.current = false; if (isCurrent()) setBusy(false); }
   };
   const updateCase = async (item: ParentCase, reviewed: boolean) => {
-    if (!pharmacyId || item.pharmacyId !== pharmacyId) return;
+    if (!isCurrent() || !pharmacyId || item.pharmacyId !== pharmacyId) return;
+    if (reviewed && (item.status !== 'RECEIVED' || selected !== item.caseId || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000)) return;
+    if (!reviewed && item.status !== 'PENDING') return;
     const result = await controller.call<unknown>('reviewConsultationCase', {
       pharmacyId, caseId: item.caseId, nextStatus: reviewed ? 'REVIEWED' : 'RECEIVED',
       ...(reviewed ? { parentReply: reply.trim(), internalNote: note.trim(), pharmacistAttestation: attested } : {}),
@@ -133,12 +141,12 @@ const PharmacistDesk: React.FC = () => {
       <p className="font-bold">{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>
       {item.status === 'PENDING' && <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => updateCase(item, false))}>ثبت دریافت این پرسش</button>}
       {item.status === 'RECEIVED' && selected !== item.caseId && <button type="button" className={buttonClass} disabled={busy} onClick={() => { setSelected(item.caseId); setReply(''); setNote(''); setAttested(false); }}>نوشتن پاسخ برای این پرسش</button>}
-      {selected === item.caseId && item.status === 'RECEIVED' && <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (!attested || reply.trim().length < 10 || reply.trim().length > 2000) return; void perform(() => updateCase(item, true)); }}>
-        <LabRangeWorksheet key={item.caseId} onEdit={()=>setAttested(false)} />
+      {selected === item.caseId && item.status === 'RECEIVED' && <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (busy || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000) return; void perform(() => updateCase(item, true)); }}>
+        <fieldset disabled={busy} className="min-w-0"><LabRangeWorksheet key={JSON.stringify([item.pharmacyId,item.caseId,item.status,item.questionSummaryFa])} onEdit={()=>setAttested(false)} /></fieldset>
         <label className="block text-xs font-bold">پاسخ قابل مشاهده برای مراقب<textarea className={`${inputClass} min-h-28`} minLength={10} maxLength={2000} required value={reply} disabled={busy} onChange={event => { setReply(event.target.value); setAttested(false); }} /></label>
         <label className="block text-xs font-bold">یادداشت داخلی اختیاری؛ برای مراقب منتشر نمی‌شود<textarea className={inputClass} maxLength={1000} value={note} disabled={busy} onChange={event => { setNote(event.target.value); setAttested(false); }} /></label>
         <label className="flex min-h-[44px] items-start gap-2 text-xs leading-6"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" required checked={attested} disabled={busy} onChange={event => setAttested(event.target.checked)} />این پرسش و متن پاسخ فعلی را شخصاً بررسی کرده‌ام و انتشار آن را با مسئولیت حرفه‌ای خود تأیید می‌کنم.</label>
-        <button type="submit" className={buttonClass} disabled={busy || !attested || reply.trim().length < 10}>ثبت بررسی و انتشار پاسخ برای مراقب</button>
+        <button type="submit" className={buttonClass} disabled={busy || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000}>ثبت بررسی و انتشار پاسخ برای مراقب</button>
       </form>}
       {item.parentResponse && <p className="whitespace-pre-wrap break-words">پاسخ منتشرشده: {item.parentResponse.replyTextFa}</p>}
     </article>)}</div>
@@ -151,6 +159,6 @@ export const OnlineConsultationPanel: React.FC = () => {
   const { enabled, session } = useOnline();
   return <section className="space-y-3 rounded-[18px] border border-[#E5E0D5] bg-white p-5 dark:border-[#264148] dark:bg-[#122226]" data-testid="online-consultation-panel">
     <h2 className="text-base font-extrabold">پرسش آنلاین غیرفوری</h2>
-    {!enabled ? <p className="text-xs leading-6">ارسال آنلاین در این نسخه فعال نیست؛ یادداشت محلیِ پایین برای مراجعهٔ حضوری است و برای داروساز ارسال نمی‌شود.</p> : !session.user ? <p className="text-xs leading-6">برای استفاده از این بخش، از «پرونده کودک» وارد حساب آنلاین شوید. اطلاعات محلی به‌صورت خودکار ارسال نمی‌شود.</p> : !session.user.emailVerified ? <p className="text-xs leading-6">ایمیل را در بخش حساب تأیید کنید و وضعیت را تازه کنید. تا آن زمان اطلاعات مراقبتی ارسال نمی‌شود.</p> : session.user.staffRole ? session.user.staffRole === 'pharmacist' && session.user.staffVerified && session.user.pharmacyId ? <PharmacistDesk key={session.generation} /> : <p className="text-xs leading-6">دسترسی بالینی این حساب کارکنان تأیید نشده است. حساب مدیریتی نیز نمی‌تواند پاسخ بالینی را تأیید کند.</p> : <ConsultationForm key={session.generation} />}
+    {!enabled ? <p className="text-xs leading-6">ارسال آنلاین در این نسخه فعال نیست؛ یادداشت محلیِ پایین برای مراجعهٔ حضوری است و برای داروساز ارسال نمی‌شود.</p> : !session.user ? <p className="text-xs leading-6">برای استفاده از این بخش، از «پرونده کودک» وارد حساب آنلاین شوید. اطلاعات محلی به‌صورت خودکار ارسال نمی‌شود.</p> : !session.user.emailVerified ? <p className="text-xs leading-6">ایمیل را در بخش حساب تأیید کنید و وضعیت را تازه کنید. تا آن زمان اطلاعات مراقبتی ارسال نمی‌شود.</p> : session.user.staffRole ? session.user.staffRole === 'pharmacist' && session.user.staffVerified && session.user.pharmacyId ? <PharmacistDesk key={JSON.stringify([session.generation,session.user.uid,session.user.pharmacyId])} /> : <p className="text-xs leading-6">دسترسی بالینی این حساب کارکنان تأیید نشده است. حساب مدیریتی نیز نمی‌تواند پاسخ بالینی را تأیید کند.</p> : <ConsultationForm key={session.generation} />}
   </section>;
 };
