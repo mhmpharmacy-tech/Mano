@@ -3041,6 +3041,44 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+              "access": "direct readable retailer table",
+              "basisMl": 10,
+              "reportedAmounts": {
+                "calciumMg": 500,
+                "magnesiumMg": 150,
+                "zincMg": 6,
+                "vitaminD3Mcg": 10,
+                "vitaminD3IU": 400
+              },
+              "reportedManufacturer": "Alborz Darou",
+              "reportedCommissioningCompany": "Vita Arya"
+            },
+            {
+              "url": "https://darumika.com/product/استئوکر-200-میلی-لیتری/",
+              "access": "direct readable retailer table",
+              "basisMl": 10,
+              "reportedAmounts": {
+                "calciumMg": 500,
+                "magnesiumMg": 150,
+                "zincMg": 6,
+                "vitaminD3Mcg": 10,
+                "vitaminD3IU": 400
+              }
+            }
+          ],
+          "note": "Two Iranian retail tables agree, but may share upstream text. Local manufacturer label, elemental basis and current lot not verified; no age-specific or height efficacy claims adopted."
         }
       }
     },
@@ -3100,6 +3138,43 @@
           "sources": [
             "https://shafacenter.com/product/syrup-klsy-care/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://darumika.com/product/شربت-کلسی-کر/",
+              "access": "direct readable retailer table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "calciumMg": 500,
+                "magnesiumMg": 150,
+                "zincMg": 4,
+                "vitaminDIU": null
+              },
+              "note": "Vitamin D row malformed."
+            },
+            {
+              "url": "https://darooshafa.com/product/شربت-200-میل-کلسی-کر/",
+              "access": "direct readable retailer table",
+              "basisMl": null,
+              "reportedAmounts": {
+                "calciumMg": 250,
+                "magnesiumMg": 75,
+                "zincMg": 2,
+                "vitaminDIU": 200
+              },
+              "reportedForm": "oral suspension",
+              "reportedPackMl": 200
+            }
+          ],
+          "note": "Reported mineral amounts differ by a factor of two; second table has no explicit serving basis. Do not reconcile by assuming a 5 or 10 mL denominator. Keep duplicate candidate family:kharazmi-calcicare-200 separate pending current label identity."
         }
       }
     },
@@ -3152,6 +3227,57 @@
           "sources": [
             "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://darunet.com/product/شربت-استئوکینون/",
+              "access": "direct readable retailer table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "calciumMg": 125,
+                "vitaminD3IU": 200,
+                "vitaminK2_7Mcg": 22.5
+              },
+              "reportedCalciumForm": "calcium carbonate",
+              "reportedPackMl": 300
+            },
+            {
+              "url": "https://shafacenter.com/product/osteokinon-syrup/",
+              "access": "direct readable retailer description",
+              "reportedComponents": [
+                "calcium carbonate",
+                "vitamin D3",
+                "menaquinone-7"
+              ]
+            },
+            {
+              "url": "https://mer30daru.com/product/28937/arian-salamat-sina-calci-power-syruo/",
+              "access": "indexed separate product listing",
+              "reportedProduct": "Calci Power syrup 300 mL",
+              "reportedComponents": [
+                "calcium",
+                "magnesium",
+                "zinc",
+                "vitamin D3"
+              ]
+            }
+          ],
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+              "access": "indexed NIH ODS professional fact sheet",
+              "scope": "Vitamin K can alter warfarin and related vitamin K antagonist effects; intake consistency and clinician review required."
+            }
+          ],
+          "note": "Confirm elemental calcium basis and actual pack identity; do not conflate Osteo Quinone syrup with Calci Power syrup or tablets. No infant-use, cardiovascular prevention or final-height claim imported."
         }
       }
     },
