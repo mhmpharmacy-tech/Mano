@@ -4563,6 +4563,33 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/shop-2/page/83/?per_page=15&shop_view=list&stock_status=onsale",
+              "access": "readable retailer catalog product entry",
+              "reportedPackMl": 120,
+              "basisMl": 5,
+              "reportedPhenolicsAsThymolMg": 0.85,
+              "reportedComponents": [
+                "thyme",
+                "ginger",
+                "ivy",
+                "marshmallow",
+                "honey",
+                "vitamin C"
+              ]
+            }
+          ],
+          "note": "New explicit marker denominator in product listing. Full extract quantities, species, DER, current label and age eligibility remain unverified. No dose imported; no honey under 12 months."
         }
       }
     },
@@ -4723,6 +4750,37 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+              "access": "indexed readable table",
+              "reportedSpecies": "Zataria multiflora",
+              "reportedThymolEquivalentMgRange": [
+                1,
+                1.5
+              ],
+              "basisMl": null
+            },
+            {
+              "url": "https://darumika.com/product/برونکوتیدی-broncho-t-d/",
+              "access": "indexed readable text",
+              "reportedThymolEquivalentMgRange": [
+                1,
+                1.5
+              ],
+              "basisMl": null
+            }
+          ],
+          "note": "Two retailer reports agree on marker range, not on confirmed volume basis. Do not convert into mg/mL or extrapolate Thymus evidence to Zataria."
         }
       }
     },
@@ -4784,6 +4842,31 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://darumika.com/product/قطره-سرماخوردگی-و-ضد-سرفه-پلارژین-pelargin-cold-care-and-co/",
+              "access": "indexed readable composition text",
+              "reportedExtractMg": 136.5,
+              "basisMl": null
+            },
+            {
+              "url": "https://shafacenter.com/product/drops-plarzhyn-pars-gyta-dar-and-30-ml/",
+              "access": "indexed readable retailer text",
+              "reportedExtractMg": 136.5,
+              "reportedBasis": "per bottle",
+              "reportedPackMl": 30
+            }
+          ],
+          "note": "One source explicitly attributes extract mass to bottle, not to a serving; second omits basis. No verified DER, solvent, honey status, concentration or age eligibility. Preserve EMA preparation-specific restriction; do not import neonatal directions."
         }
       }
     },
@@ -4856,6 +4939,69 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/شربت-آسماویت-ویتابیوتیکس-200-میلی-لیتر/",
+              "access": "direct readable table",
+              "basisMl": 10,
+              "reportedAmounts": {
+                "aIU": 1500,
+                "d3Mcg": 25,
+                "eMg": 10,
+                "b1Mg": 3,
+                "b6Mg": 1.5,
+                "b2Mg": 1,
+                "folicAcidMcg": 200,
+                "b12Mcg": 2.5,
+                "cMg": 40,
+                "niacinMg": 10,
+                "b5Mg": 5,
+                "ironMg": 5,
+                "magnesiumMg": 50,
+                "manganeseMg": 0.5,
+                "seleniumMcg": 40,
+                "lLysineMg": 25,
+                "citrusBioflavonoidsMg": 10
+              },
+              "reportedPackMl": 200
+            },
+            {
+              "url": "https://darunet.com/product/شربت-آسماویت-ویتابیوتیکس/",
+              "access": "direct readable table",
+              "basisMl": null,
+              "reportedBasis": "daily serving, unspecified volume",
+              "reportedAmounts": {
+                "aIU": 1500,
+                "d3Mcg": 25,
+                "eMg": 10,
+                "b1Mg": 3,
+                "b6Mg": 1.5,
+                "b2Mg": 1,
+                "folicAcidMcg": 200,
+                "b12Mcg": 2.5,
+                "cMg": 40,
+                "niacinMg": 10,
+                "b5Mg": 5,
+                "ironMg": 5,
+                "magnesiumMg": 50,
+                "manganeseMg": 0.5,
+                "seleniumMcg": 40,
+                "lLysineMg": 25,
+                "citrusBioflavonoidsMg": 10,
+                "zincMg": 5
+              }
+            }
+          ],
+          "note": "17 entries agree but second denominator unspecified. First table omits zinc despite narrative listing zinc. No inference of absent zinc or confirmed 5 mg/10 mL. Supplement classification candidate; not asthma therapy."
         }
       }
     },
@@ -4917,6 +5063,38 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://rx1.ir/product/پماد-ب-ب-کلد-گل-دارو/",
+              "access": "indexed readable product text",
+              "reportedPackG": 28,
+              "basisG": 1,
+              "reportedMarkerRangesMg": {
+                "cineole": [
+                  12,
+                  18
+                ],
+                "menthol": [
+                  11,
+                  16
+                ],
+                "thymol": [
+                  1.4,
+                  2.2
+                ]
+              }
+            }
+          ],
+          "note": "Per-gram basis newly documented. Preserve 28/30 g discrepancy and existing EMA age/seizure restrictions. Do not copy retailer infant-use claims."
         }
       }
     },
@@ -5213,6 +5391,32 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://ebneyamin.ir/Store/شربت-آوی-پکت-دینه-120-میلی-لیتر/",
+              "access": "readable retailer composition table",
+              "basisMl": 100,
+              "reportedLiquidThymeExtractMl": 50,
+              "reportedPlantPart": "flowering tops",
+              "reportedPackMl": 120
+            },
+            {
+              "url": "https://darunet.com/product/شربت-آوی-پکت-دینه-120-میلی-لیتری/",
+              "access": "readable indexed table",
+              "basisMl": 100,
+              "reportedExtractPercent": 50
+            }
+          ],
+          "note": "Explicit volume basis newly established in a retailer table; no verified plant species, DER, solvent, ethanol or age indication. No change to partial legacy identity or clinical hold."
         }
       }
     }
