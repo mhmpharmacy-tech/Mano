@@ -78,7 +78,8 @@
     "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable.",
     "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization.",
     "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization.",
-    "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization."
+    "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
+    "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization."
   ],
   "pendingClaims": [
     {
@@ -621,6 +622,116 @@
       "status": "pending_conflicting_sources",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Full UpToDate and pediatric Medscape confirmation not established; one timing conflict explicitly recorded. No automated diagnosis, product dose or release authorized."
+    },
+    {
+      "id": "probiotic-aad-strain-specific",
+      "profileId": "supplement-probiotic-2",
+      "textFa": "در کودکان دارای عوامل خطر اسهال مرتبط با آنتی‌بیوتیک، LGG و S. boulardii دارای شواهد اختصاصی پیشگیری هستند؛ این شواهد به هر محصول پروبیوتیک تعمیم داده نمی‌شود.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN",
+          "title": "Probiotics for the Management of Pediatric Gastrointestinal Disorders",
+          "url": "https://doi.org/10.1097/MPG.0000000000003633",
+          "type": "position paper",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Review",
+          "title": "An update on probiotics in paediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "type": "2026 review",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant pediatric strain-specific evidence unavailable. UpToDate indexed excerpts and linked abstracts do not constitute full topic confirmation. No Iranian product or dose approval."
+    },
+    {
+      "id": "probiotic-colic-breastfed-strains",
+      "profileId": "supplement-probiotic-5",
+      "textFa": "برای کولیک شیرخوار شیرمادرخوار، DSM 17938 یا BB-12 با توصیه مشروط مطرح هستند؛ شواهد برای شیرخشک‌خواران کافی نیست.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN",
+          "title": "Probiotics for the Management of Pediatric Gastrointestinal Disorders",
+          "url": "https://doi.org/10.1097/MPG.0000000000003633",
+          "type": "position paper",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Review",
+          "title": "An update on probiotics in paediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+          "type": "2026 review",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Infantile colic: linked trials",
+          "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/57%2C58",
+          "type": "linked abstracts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Infantile colic: linked broader negative trial",
+          "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60",
+          "type": "linked abstracts",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant pediatric strain-specific evidence unavailable. UpToDate indexed excerpts and linked abstracts do not constitute full topic confirmation. No Iranian product or dose approval."
+    },
+    {
+      "id": "probiotic-preterm-invasive-infection",
+      "profileId": "supplement-probiotic-4",
+      "textFa": "در نوزاد نارس، پروبیوتیک ممکن است موجب عفونت مهاجم و بالقوه کشنده شود؛ مصرف باید تنها با تصمیم تیم تخصصی انجام شود.",
+      "evidence": [
+        {
+          "publisher": "FDA",
+          "title": "FDA Raises Concerns About Probiotic Products Sold for Use in Hospitalized Preterm Infants",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+          "type": "regulatory safety communication",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant pediatric strain-specific evidence unavailable. UpToDate indexed excerpts and linked abstracts do not constitute full topic confirmation. No Iranian product or dose approval."
+    },
+    {
+      "id": "probiotic-gastroenteritis-not-ors-substitute",
+      "profileId": "supplement-probiotic-1",
+      "textFa": "نتایج پروبیوتیک‌ها در گاستروانتریت حاد کودکان یکسان نیستند؛ مصرف پروبیوتیک جایگزین جبران آب و الکترولیت نیست.",
+      "evidence": [
+        {
+          "publisher": "ESPGHAN",
+          "title": "Probiotics for the Management of Pediatric Gastrointestinal Disorders",
+          "url": "https://doi.org/10.1097/MPG.0000000000003633",
+          "type": "position paper",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Diagnostic approach to diarrhea in children",
+          "url": "https://www.uptodate.com/contents/6456",
+          "type": "indexed excerpt",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "UpToDate",
+          "title": "Acute diarrhea in children: linked trials",
+          "url": "https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
+          "type": "linked abstracts",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Medscape relevant pediatric strain-specific evidence unavailable. UpToDate indexed excerpts and linked abstracts do not constitute full topic confirmation. No Iranian product or dose approval."
     }
   ]
 }
