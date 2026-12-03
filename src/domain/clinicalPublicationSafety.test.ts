@@ -151,3 +151,31 @@ test('Fefol Kids ingredient link does not resolve or infer strength from flavor'
  assert.equal(profile.dose,null);
  assert.equal(profile.clinicalApproved,false);
 });
+
+test('conflicting FerroKids concentrations remain unverified and duplicate candidates are not merged by name',()=>{
+ const q=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8'));
+ const ferro=unifiedProductReview.items.find(p=>p.key==='base:eurhovital-ferrokids');
+ assert.ok(ferro);
+ assert.equal(ferro.sourceStatus,'conflict');
+ assert.equal(ferro.reportedIdentity,null);
+ assert.equal(ferro.clinicalApproved,false);
+ const pending=q.items.find((p:{productKey:string})=>p.productKey===ferro.key);
+ assert.ok(pending);
+ assert.equal(pending.status,'SOURCE_CONFLICT');
+ assert.equal(pending.identityEvidenceReview.bilingualSupplierReview.verifiedStrength,null);
+ assert.equal(pending.dose,null);
+ assert.ok(!ingredientReviewRegistry.profiles.some(p=>p.productKeys.includes(ferro.key)));
+ const reviewed=new Set<string>();
+ for(const g of q.duplicateCandidateReview.groups){
+  assert.equal(g.mergeAuthorized,false);
+  for(const key of g.keys as string[]){
+   assert.ok(!reviewed.has(key),key);
+   reviewed.add(key);
+   const item=unifiedProductReview.items.find(p=>p.key===key);
+   assert.ok(item,key);
+   assert.ok(item.duplicateCandidates.length>0,key);
+  }
+ }
+ assert.equal(reviewed.size,q.duplicateCandidateReview.reviewedCandidates);
+ assert.deepEqual([...reviewed].sort(),unifiedProductReview.items.filter(p=>p.duplicateCandidates.length>0).map(p=>p.key).sort());
+});

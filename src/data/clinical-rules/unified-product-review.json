@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "review_only",
   "sourceRevisions": {
-    "base": "2026-12-03.14",
+    "base": "2026-12-03.15",
     "family": "2026-12-03.46"
   },
   "groups": {
@@ -491,15 +491,17 @@
       "company": null,
       "pack": "30 mL",
       "ingredients": [
-        "آهن پیروفسفات میکروکپسوله — 10 mg/mL"
+        "آهن پیروفسفات میکروکپسوله — غلظت متعارض (۱۰ یا ۱۵ mg/mL گزارش منابع؛ تأیید نشده)"
       ],
       "sources": [
         "https://hakimanteb.com/products/فرو-كيدز/",
-        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/"
+        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+        "https://hakimanteb.com/en/products/ferrokids-drops/"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "conflict",
       "photoReference": null,
-      "note": "منبع صاحب برند/عرضه‌کننده و فروشگاه؛ فرمول گزارش‌شده در متن اصلی صفحه. پاسخ‌های قدیمی صفحه به فرمول دیگری اشاره دارند؛ تطبیق نسخه برچسب ضروری است. تولیدکننده دقیق و IRC نامعلوم.",
+      "note": "صفحه فارسی عرضه‌کننده آهن پیروفسفات میکروکپسوله ۱۰ میلی‌گرم در هر میلی‌لیتر و صفحه انگلیسی همان شرکت آهن ۱۵ میلی‌گرم در هر میلی‌لیتر گزارش می‌کند. نسخه و تاریخ فرمول، مبنای آهن عنصری و برچسب واقعی نامشخص است. هیچ‌یک از دو مقدار برای دوز یا محاسبه خودکار تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,

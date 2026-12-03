@@ -45,7 +45,25 @@
           "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
           "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
         ],
-        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose."
+        "clinicalNote": "Reported identity evidence only. No full direct dual-source clinical validation or dose.",
+        "marketVersionReview": {
+          "reviewedOn": "2026-12-03",
+          "sources": [
+            {
+              "url": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/",
+              "market": "German/international manufacturer",
+              "reportedVitaminKMcgPer5Ml": 15
+            },
+            {
+              "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%DB%8C%D9%86%D8%AF%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-new-kinder-multivitaminsaft/",
+              "market": "Iranian supplier",
+              "reportedVitaminK": "supplier comment 2025-09-30 states absent and packaging statement is printing error"
+            }
+          ],
+          "localVitaminK": null,
+          "note": "Do not adopt foreign formula or infer local absence from supplier comment without exact label.",
+          "eligibleForClinicalMapping": false
+        }
       }
     },
     {
@@ -105,6 +123,26 @@
           "sources": [
             "https://hakimanteb.com/products/%D8%A8%DB%8C%D8%A8%DB%8C-%D8%AC%D9%88%DB%8C%D8%B3/"
           ]
+        },
+        "bilingualSupplierReview": {
+          "reviewedOn": "2026-12-03",
+          "source": "https://hakimanteb.com/en/products/babyjuice-drops/",
+          "historicalSource": "https://hakimanteb.com/products/%D8%A8%DB%8C%D8%A8%DB%8C-%D8%AC%D9%88%DB%8C%D8%B3/comment-page-1/",
+          "reportedPerMl": {
+            "vitaminCMg": 40,
+            "vitaminEMg": 6,
+            "niacinMg": 4,
+            "pantothenicAcidMg": 1.8,
+            "vitaminB2Mg": 0.7,
+            "vitaminB1Mg": 0.6,
+            "vitaminB6Mg": 0.4,
+            "vitaminAMcg": 450,
+            "folicAcidMcg": 150,
+            "vitaminDMcg": 10,
+            "vitaminB12Mcg": 1
+          },
+          "note": "Supplier English table lists eleven vitamins. Historical Persian comments report a change in A/D and a different C value. Current local version and complete label not matched; no verified concentration or dosing.",
+          "eligibleForClinicalMapping": false
         }
       }
     },
@@ -386,15 +424,17 @@
       "name": "قطره آهن فروکیدز یوروویتال",
       "reportedIdentity": null,
       "reportedIngredients": [
-        "آهن پیروفسفات میکروکپسوله — 10 mg/mL"
+        "آهن پیروفسفات میکروکپسوله — غلظت متعارض (۱۰ یا ۱۵ mg/mL گزارش منابع؛ تأیید نشده)"
       ],
-      "sourceStatus": "retail_reference",
+      "sourceStatus": "conflict",
       "sourceUrls": [
         "https://hakimanteb.com/products/فرو-كيدز/",
-        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/"
+        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+        "https://hakimanteb.com/en/products/ferrokids-drops/"
       ],
       "duplicateCandidates": [],
-      "status": "NEEDS_STRUCTURED_IDENTITY",
+      "status": "SOURCE_CONFLICT",
       "additionalEvidence": null,
       "clinicalApproved": false,
       "labelVerified": false,
@@ -404,7 +444,7 @@
         "url": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
         "reportedForm": "oral drops",
         "reportedPack": null,
-        "reportedComposition": "The current supplier product description reports microencapsulated iron pyrophosphate and 10 mg per mL. Earlier comments describe other versions. The supplied Iranian batch has not been matched.",
+        "reportedComposition": "Persian supplier page reports 10 mg/mL microencapsulated iron pyrophosphate; English supplier page reports 15 mg iron/mL, with no matched batch/version.",
         "note": "Older comments describe other versions and different after-opening durations. Confirm current physical label, elemental basis and storage instructions; not a resolved source conflict.",
         "accessed": "2026-12-03",
         "status": "REPORTED_NOT_VERIFIED",
@@ -414,7 +454,7 @@
           "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than12-years-treatment"
         ],
         "clinicalNote": "Prevention and treatment differ; dosing uses confirmed elemental iron, not mass of salt or carrier. Accidental ingestion requires prompt toxicology/medical assessment. Manufacturer claims do not establish clinical superiority. Full direct UpToDate/Medscape pediatric product-specific validation not obtained.",
-        "integrationBlocker": "Legacy identity schema now supports same-row manufacturer references; this row remains retail_reference with version uncertainty, so it is ineligible until exact manufacturer evidence and current formula are reconciled.",
+        "integrationBlocker": "Contradictory supplier concentrations; physical current label and elemental iron basis required.",
         "iranMarketDraft": {
           "reportedComponents": [
             "آهن پیروفسفات میکروکپسوله"
@@ -427,6 +467,25 @@
           "sources": [
             "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/"
           ]
+        },
+        "bilingualSupplierReview": {
+          "reviewedOn": "2026-12-03",
+          "sources": [
+            {
+              "url": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+              "reportedMgPerMl": 10,
+              "language": "fa"
+            },
+            {
+              "url": "https://hakimanteb.com/en/products/ferrokids-drops/",
+              "reportedMgPerMl": 15,
+              "language": "en"
+            }
+          ],
+          "verifiedStrength": null,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
         }
       }
     },
@@ -4344,5 +4403,143 @@
         "directDualSourceVerification": "not established"
       }
     }
-  ]
+  ],
+  "duplicateCandidateReview": {
+    "reviewedOn": "2026-12-03",
+    "catalogCount": 520,
+    "reviewedCandidates": 14,
+    "groups": [
+      {
+        "keys": [
+          "base:kharazmi-calcicare",
+          "family:kharazmi-calcicare-200"
+        ],
+        "reportedBrands": [
+          {
+            "key": "base:kharazmi-calcicare",
+            "brand": "داروسازی خوارزمی"
+          },
+          {
+            "key": "family:kharazmi-calcicare-200",
+            "brand": "خوارزمی"
+          }
+        ],
+        "decision": "POSSIBLE_SAME_PRODUCT_KEEP_PENDING",
+        "reason": "Same reported brand, liquid form and 200 mL pack, but base structured identity missing; physical label and source reconciliation required.",
+        "verifiedDuplicate": false,
+        "mergeAuthorized": false
+      },
+      {
+        "keys": [
+          "family:ibuprofen-daroupakhsh",
+          "family:ibuprofen-kharazmi"
+        ],
+        "reportedBrands": [
+          {
+            "key": "family:ibuprofen-kharazmi",
+            "brand": "خوارزمی"
+          },
+          {
+            "key": "family:ibuprofen-daroupakhsh",
+            "brand": "داروپخش"
+          }
+        ],
+        "decision": "DISTINCT_REPORTED_BRANDS_KEEP_SEPARATE",
+        "reason": "Same generic name, form and strength do not establish identical commercial product; reported brands and source URLs differ.",
+        "verifiedDuplicate": false,
+        "mergeAuthorized": false
+      },
+      {
+        "keys": [
+          "family:cetirizine-amin",
+          "family:cetirizine-daroupakhsh"
+        ],
+        "reportedBrands": [
+          {
+            "key": "family:cetirizine-amin",
+            "brand": "امین"
+          },
+          {
+            "key": "family:cetirizine-daroupakhsh",
+            "brand": "داروپخش"
+          }
+        ],
+        "decision": "DISTINCT_REPORTED_BRANDS_KEEP_SEPARATE",
+        "reason": "Same generic name, form and strength do not establish identical commercial product; reported brands and source URLs differ.",
+        "verifiedDuplicate": false,
+        "mergeAuthorized": false
+      },
+      {
+        "keys": [
+          "family:amoxicillin-farabi",
+          "family:amoxicillin-kowsar",
+          "family:amoxicillin-loghman"
+        ],
+        "reportedBrands": [
+          {
+            "key": "family:amoxicillin-kowsar",
+            "brand": "کوثر"
+          },
+          {
+            "key": "family:amoxicillin-loghman",
+            "brand": "لقمان"
+          },
+          {
+            "key": "family:amoxicillin-farabi",
+            "brand": "فارابی"
+          }
+        ],
+        "decision": "DISTINCT_REPORTED_BRANDS_KEEP_SEPARATE",
+        "reason": "Same generic name, form and strength do not establish identical commercial product; reported brands and source URLs differ.",
+        "verifiedDuplicate": false,
+        "mergeAuthorized": false
+      },
+      {
+        "keys": [
+          "family:azithromycin-farabi",
+          "family:azithromycin-toliddaru"
+        ],
+        "reportedBrands": [
+          {
+            "key": "family:azithromycin-toliddaru",
+            "brand": "تولید دارو"
+          },
+          {
+            "key": "family:azithromycin-farabi",
+            "brand": "فارابی"
+          }
+        ],
+        "decision": "DISTINCT_REPORTED_BRANDS_KEEP_SEPARATE",
+        "reason": "Same generic name, form and strength do not establish identical commercial product; reported brands and source URLs differ.",
+        "verifiedDuplicate": false,
+        "mergeAuthorized": false
+      },
+      {
+        "keys": [
+          "family:ondansetron-asa",
+          "family:ondansetron-daroupakhsh",
+          "family:ondansetron-exir"
+        ],
+        "reportedBrands": [
+          {
+            "key": "family:ondansetron-exir",
+            "brand": "اکسیر"
+          },
+          {
+            "key": "family:ondansetron-daroupakhsh",
+            "brand": "داروپخش"
+          },
+          {
+            "key": "family:ondansetron-asa",
+            "brand": "آسا دارو طوس"
+          }
+        ],
+        "decision": "DISTINCT_REPORTED_BRANDS_KEEP_SEPARATE",
+        "reason": "Same generic name, form and strength do not establish identical commercial product; reported brands and source URLs differ.",
+        "verifiedDuplicate": false,
+        "mergeAuthorized": false
+      }
+    ],
+    "policy": "Never delete or merge a record based solely on shared ingredient, strength, normalized title, or flavor. Distinct reported brands stay separate; unresolved potential duplicate requires independent label/identity verification."
+  }
 }
