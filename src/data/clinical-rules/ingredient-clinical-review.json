@@ -2390,14 +2390,17 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "نام گونه L. rhamnosus برای اثبات هویت LGG کافی نیست."
+        "نام گونه L. rhamnosus برای اثبات هویت LGG کافی نیست.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "ESPGHAN در کودکان دارای عوامل خطر اسهال ناشی از آنتی‌بیوتیک، LGG یا S. boulardii را برای پیشگیری با شواهد با قطعیت متوسط مطرح می‌کند؛ این توصیه شامل همه فرآورده‌ها، همه سویه‌ها یا درمان اسهال ایجادشده نیست. هویت و مقدار واقعی این محصول هنوز تأیید نشده است."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:farabiotic-ramnoflor-drops-5"
@@ -2419,14 +2422,17 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "LGG گزارش‌شده باید با شناسه سویه و مقدار CFU تأیید شود؛ شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک به سایر سویه‌ها تعمیم داده نشود."
+        "LGG گزارش‌شده باید با شناسه سویه و مقدار CFU تأیید شود؛ شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک به سایر سویه‌ها تعمیم داده نشود.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "ESPGHAN در کودکان دارای عوامل خطر اسهال ناشی از آنتی‌بیوتیک، LGG یا S. boulardii را برای پیشگیری با شواهد با قطعیت متوسط مطرح می‌کند؛ این توصیه شامل همه فرآورده‌ها، همه سویه‌ها یا درمان اسهال ایجادشده نیست. هویت و مقدار واقعی این محصول هنوز تأیید نشده است."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:farabiotic-ramnoflor-sachet-10"
@@ -2448,14 +2454,16 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "ترکیب دو گونه به معنی اثربخشی هر سویه یا اثربخشی ترکیب مطالعه‌شده نیست."
+        "ترکیب دو گونه به معنی اثربخشی هر سویه یا اثربخشی ترکیب مطالعه‌شده نیست.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:farabiotic-atoflor-drops-5"
@@ -2477,14 +2485,18 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "برای S. boulardii شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک وجود دارد؛ هویت و مقدار فرآورده ایرانی و خطر عفونت مخمری نیازمند ارزیابی‌اند."
+        "برای S. boulardii شواهد پیشگیری اسهال مرتبط با آنتی‌بیوتیک وجود دارد؛ هویت و مقدار فرآورده ایرانی و خطر عفونت مخمری نیازمند ارزیابی‌اند.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "ESPGHAN در کودکان دارای عوامل خطر اسهال ناشی از آنتی‌بیوتیک، LGG یا S. boulardii را برای پیشگیری با شواهد با قطعیت متوسط مطرح می‌کند؛ این توصیه شامل همه فرآورده‌ها، همه سویه‌ها یا درمان اسهال ایجادشده نیست. هویت و مقدار واقعی این محصول هنوز تأیید نشده است.",
+        "در کودک دارای کاتتر وریدی مرکزی، نقص ایمنی یا بیماری بحرانی، خطر عفونت مهاجم با مخمر باید بررسی شود؛ توصیه خودکار S. boulardii مجاز نیست."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:farabiotic-sabular-sachet-10"
@@ -2506,14 +2518,17 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "شواهد کولیک شیرخوار شیرمادرخوار مربوط به L. reuteri DSM 17938 است، نه همه سویه‌های L. reuteri."
+        "شواهد کولیک شیرخوار شیرمادرخوار مربوط به L. reuteri DSM 17938 است، نه همه سویه‌های L. reuteri.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "ESPGHAN برای کولیک شیرخوار شیرمادرخوار، L. reuteri DSM 17938 یا B. lactis BB-12 را با توصیه ضعیف و قطعیت متوسط مطرح می‌کند؛ شواهد برای شیرخشک‌خواران کافی نیست. نتایج کارآزمایی‌ها یکسان نیستند و به سویه یا فرمول ترکیبی نامشخص تعمیم داده نمی‌شوند."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8; UpToDate linked colic trials: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/57%2C58; https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60",
       "dose": null,
       "productKeys": [
         "family:farabiotic-reuteflor-sachet-10"
@@ -2535,14 +2550,17 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "شواهد BB-12 در کولیک شیرخوار شیرمادرخوار به فرمول ترکیبی با FOS بدون تطبیق سویه و مقدار تعمیم داده نشود."
+        "شواهد BB-12 در کولیک شیرخوار شیرمادرخوار به فرمول ترکیبی با FOS بدون تطبیق سویه و مقدار تعمیم داده نشود.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "ESPGHAN برای کولیک شیرخوار شیرمادرخوار، L. reuteri DSM 17938 یا B. lactis BB-12 را با توصیه ضعیف و قطعیت متوسط مطرح می‌کند؛ شواهد برای شیرخشک‌خواران کافی نیست. نتایج کارآزمایی‌ها یکسان نیستند و به سویه یا فرمول ترکیبی نامشخص تعمیم داده نمی‌شوند."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8; UpToDate linked colic trials: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/57%2C58; https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60",
       "dose": null,
       "productKeys": [
         "family:arta-baby-synbiotic-30"
@@ -2564,14 +2582,16 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود."
+        "تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:zist-bbcare-15"
@@ -2593,14 +2613,17 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "شناسه DSM 17938 و مقدار ویتامین D از برچسب تأیید شوند؛ دریافت تجمعی ویتامین D بررسی شود."
+        "شناسه DSM 17938 و مقدار ویتامین D از برچسب تأیید شوند؛ دریافت تجمعی ویتامین D بررسی شود.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "ESPGHAN برای کولیک شیرخوار شیرمادرخوار، L. reuteri DSM 17938 یا B. lactis BB-12 را با توصیه ضعیف و قطعیت متوسط مطرح می‌کند؛ شواهد برای شیرخشک‌خواران کافی نیست. نتایج کارآزمایی‌ها یکسان نیستند و به سویه یا فرمول ترکیبی نامشخص تعمیم داده نمی‌شوند."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8; UpToDate linked colic trials: https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/57%2C58; https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60",
       "dose": null,
       "productKeys": [
         "family:zist-wellgut-d3-15"
@@ -2622,14 +2645,16 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود."
+        "تا تعیین سویه و مقدار هر جزء هیچ اندیکاسیون اختصاصی تعیین نشود.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:zist-wellgut-one-15"
@@ -2651,14 +2676,17 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "نام تجاری مرتبط با اگزما اثبات اثربخشی درمان اگزما نیست؛ سویه و شواهد همان فرمول بررسی شوند."
+        "نام تجاری مرتبط با اگزما اثبات اثربخشی درمان اگزما نیست؛ سویه و شواهد همان فرمول بررسی شوند.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست.",
+        "شواهد پروبیوتیک در اختلالات گوارشی نمی‌تواند به‌تنهایی ادعای درمان اگزما را تأیید کند؛ برای این اندیکاسیون به شواهد مستقل همین سویه یا ترکیب نیاز است."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:zist-wellgut-eczema-30"
@@ -2680,14 +2708,16 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "سن مجاز قرص جویدنی و توانایی جویدن بدون خطر خفگی بررسی شوند."
+        "سن مجاز قرص جویدنی و توانایی جویدن بدون خطر خفگی بررسی شوند.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:zist-wellgut-gum-gut-30"
@@ -2709,14 +2739,16 @@
         "شناسه سویه، CFU و شرایط نگهداری باید تطبیق داده شوند.",
         "اثربخشی وابسته به شناسه دقیق سویه و اندیکاسیون است؛ CFU هر سویه در پایان ماندگاری و اندازه وعده باید از برچسب تأیید شوند. CFU بیشتر یا تعداد سویه بیشتر به تنهایی دلیل اثربخشی بهتر نیست.",
         "در نوزاد نارس خطر عفونت مهاجم و بالقوه کشنده با پروبیوتیک طبق هشدار FDA وجود دارد؛ در نوزاد نارس، نقص ایمنی شدید، بیماری بحرانی یا کاتتر مرکزی توصیه خودکار مجاز نیست.",
-        "مقدار ویتامین و مواد معدنی به تفکیک از CFU بررسی شود؛ دریافت تجمعی ریزمغذی‌ها و سن مناسب قرص جویدنی تأیید شوند."
+        "مقدار ویتامین و مواد معدنی به تفکیک از CFU بررسی شود؛ دریافت تجمعی ریزمغذی‌ها و سن مناسب قرص جویدنی تأیید شوند.",
+        "پیشگیری از اسهال مرتبط با آنتی‌بیوتیک با درمان گاستروانتریت حاد یکسان نیست؛ مطالعات گاستروانتریت نتایج متناقض داشته‌اند. پروبیوتیک جایگزین جبران آب و الکترولیت یا ارزیابی کم‌آبی نیست.",
+        "توصیه‌های ESPGHAN برای سویه‌ها و اندیکاسیون‌های مشخص است؛ تطبیق ترکیب، مقدار زنده و شرایط نگهداری فرآورده ایرانی ضروری است و توصیه عمومی به همه کودکان مجاز نیست."
       ],
       "interactions": [
         "برای فرآورده‌های مخمری مصرف ضدقارچ و برای باکتریایی مصرف آنتی‌بیوتیک بررسی شود."
       ],
       "administration": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود.",
       "source": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
-      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12",
+      "sourceSection": "Health professional fact sheet: strain-specific effects, labeling, safety; ESPGHAN and FDA references in batch 12; ESPGHAN position paper 2023: https://doi.org/10.1097/MPG.0000000000003633; updated review 2026: https://pubmed.ncbi.nlm.nih.gov/41334956/; FDA preterm warning: https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants; UpToDate indexed diarrhea overview: https://www.uptodate.com/contents/6456; linked negative gastroenteritis trials: https://www.uptodate.com/contents/acute-diarrhea-in-children-beyond-the-basics/abstract/1-8",
       "dose": null,
       "productKeys": [
         "family:zist-wellgut-multi-kids-30"
