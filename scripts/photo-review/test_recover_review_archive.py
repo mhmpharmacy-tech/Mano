@@ -146,4 +146,41 @@ class RecoverTest(unittest.TestCase):
             self.assertFalse((root/'approved').exists())
 
 
+    def test_digest_pinned_archive_never_overrides_current_conflict_or_reference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);source=root/'source';source.mkdir()
+            rows=[];audit=[];products=[]
+            for pid in ('unlinked','conflict','changed'):
+                data=b'RIFF'+b'0'*4+b'WEBP'+pid.encode()*10
+                relative=f'candidate-photos/medicine/{pid}.webp'
+                path=source/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+                row=dict(category='medicine',id=pid,sha256=hashlib.sha256(data).hexdigest())
+                rows.append(row)
+                audit.append(dict(row,status='visual_candidate',path=relative,source='https://example.org/'+pid,
+                    photoApproved=False,clinicalApproved=False,productionDisplayAllowed=False))
+                products.append(dict(id=pid,categoryId='medicine',status='conflict' if pid=='conflict' else 'retail_reference',
+                    photoStatus='front_match_candidate' if pid=='changed' else 'not_matched',
+                    photoReference='https://example.org/different' if pid=='changed' else None))
+            mb=json.dumps(dict(schemaVersion=1,status='visual_review_only',candidates=rows)).encode()
+            ab=json.dumps(audit).encode()
+            (source/'photo-candidates.json').write_bytes(mb);(source/'audit.json').write_bytes(ab)
+            (source/'known-photo-issues.json').write_text(json.dumps(dict(flagged=[])))
+            dest=root/'checkout';dest.mkdir()
+            for filename,field in (('photo-candidates.json','candidates'),('photo-approvals.json','approved'),
+                                   ('family-photo-candidates.json','candidates'),('family-photo-library.json','entries')):
+                (dest/filename).write_text(json.dumps({field:[]}))
+            evidence=root/'evidence.json';evidence.write_text(json.dumps(dict(products=products)))
+            with self.assertRaisesRegex(ValueError,'exact digest'):
+                m.stage_candidates(source,dest,evidence,reviewed_archive=True)
+            from unittest.mock import patch
+            with patch.object(m,'REVIEWED_ARCHIVE_DIGESTS',{(hashlib.sha256(ab).hexdigest(),hashlib.sha256(mb).hexdigest())}):
+                with self.assertRaisesRegex(ValueError,'does not match'):
+                    m.stage_candidates(source,dest,evidence)
+                result=m.stage_candidates(source,dest,evidence,allow_subset=True,reviewed_archive=True)
+                self.assertEqual(result['staged'],1)
+                self.assertEqual(result['approved'],0)
+                self.assertEqual({x['id'] for x in result['excluded']},{'conflict','changed'})
+                self.assertEqual(json.loads((dest/'photo-candidates.json').read_text())['candidates'],[rows[0]])
+
+
 if __name__ == '__main__': unittest.main()
