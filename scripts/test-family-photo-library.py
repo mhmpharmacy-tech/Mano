@@ -50,4 +50,39 @@ class LibraryTest(unittest.TestCase):
             with self.assertRaises(ValueError): m.verify(root, catalog)
 
 
+    def test_non_medicine_exact_identity_and_exclusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ident = dict(active='nutrient', form='drops', strength='1 mg/ml', manufacturer='maker', pack='30 ml')
+            products = [dict(id=pid, category='supplement', name=pid, reportedIdentity=ident)
+                        for pid in ('first', 'second')]
+            catalog = root / 'catalog.json'
+            catalog.write_text(json.dumps(dict(products=products)))
+            exclusions = root / 'exclusions.json'
+            exclusions.write_text(json.dumps(dict(schemaVersion=1, blocked=[])))
+            entries = []
+            for p in products:
+                data = b'RIFF' + b'0'*4 + b'WEBP' + p['id'].encode()*8
+                image = root / 'family-photos/supplement' / (p['id'] + '.webp')
+                image.parent.mkdir(parents=True, exist_ok=True)
+                image.write_bytes(data)
+                entries.append(dict(category='supplement', id=p['id'], sha256=hashlib.sha256(data).hexdigest(),
+                    packagingIdentity=ident.copy(), imageOrigin='real_photograph', sourceImageUrl='https://example.org/'+p['id'],
+                    identityReview=dict(status='verified', sourceUrl='https://example.org/label', reviewedBy='reviewer', reviewedOn='2026-12-03'),
+                    reusePermission='verified'))
+            lib = dict(schemaVersion=1, entries=entries, representatives={})
+            manifest = root / 'family-photo-library.json'
+            def write(): manifest.write_text(json.dumps(lib))
+            write(); m.verify(root, catalog, exclusions)
+            # Supplement photos must not be shared merely because composition matches.
+            lib['representatives']['second'] = dict(id='first', name='first'); write()
+            with self.assertRaises(ValueError): m.verify(root, catalog, exclusions)
+            lib['representatives'] = {}; write()
+            exclusions.write_text(json.dumps(dict(schemaVersion=1, blocked=[dict(sha256=entries[0]['sha256'])])))
+            with self.assertRaisesRegex(ValueError, 'Known unsuitable'): m.verify(root, catalog, exclusions)
+            exclusions.write_text(json.dumps(dict(schemaVersion=1, blocked=[])))
+            entries[0]['packagingIdentity']['strength'] = '2 mg/ml'; write()
+            with self.assertRaisesRegex(ValueError, 'Packaging identity'): m.verify(root, catalog, exclusions)
+
+
 if __name__ == '__main__': unittest.main()
