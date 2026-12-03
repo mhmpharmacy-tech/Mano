@@ -14,6 +14,7 @@ REQUIRED = (
     'quantitative-comparison-review.json',
     'ingredient-overlap-review.json',
     'pediatric-pharmacotherapy-kb.json',
+    'pediatric-lab-review-index.json',
 )
 
 
