@@ -89,7 +89,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  <p>پیش از باز کردن یا آماده‌سازی: {storage?.before??'هنوز از برچسب همین فرآورده تأیید نشده.'}</p>
  <p>پس از باز کردن یا آماده‌سازی: {storage?.after??'دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند.'}</p>
  <p>مهلت مصرف یا دورریزی: {storage?.discard??'نامعلوم؛ برچسب همین بسته بررسی شود.'}</p>
- {storage&&<><p>گزارش اولیه داروخانه؛ برچسب ایران هنوز تأیید نشده.</p>{storage.sources.map(url=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع نگهداری</a>)}</>}
+ {storage&&<><p>اطلاعات اولیه منبع؛ برچسب همین بسته در ایران هنوز تأیید نشده.</p>{storage.sources.map(url=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع نگهداری</a>)}</>}
  <p>دستور نگهداری یک برند را به برند دیگر تعمیم ندهید.</p>
  </section>}
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
