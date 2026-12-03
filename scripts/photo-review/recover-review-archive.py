@@ -90,7 +90,7 @@ def recover(archive, output, catalog=CATALOG):
     return len(recovered)
 
 
-def stage_candidates(source, destination, evidence_path):
+def stage_candidates(source, destination, evidence_path, allow_subset=False):
     """Populate an empty disposable checkout with current photo references."""
     manifest = json.loads((source / 'photo-candidates.json').read_text(encoding='utf8'))
     audit = json.loads((source / 'audit.json').read_text(encoding='utf8'))
@@ -101,8 +101,11 @@ def stage_candidates(source, destination, evidence_path):
     target_photos = destination / 'candidate-photos'
     if target_photos.exists() or json.loads(target_manifest.read_text(encoding='utf8'))['candidates']:
         raise ValueError('Stage in a checkout with no existing base photo candidates')
-    if blocked:
+    if blocked and not allow_subset:
         raise ValueError('Archive contains photos marked for replacement')
+    blocked_hashes = {item['sha256'] for item in blocked}
+    exclusions = json.loads((ROOT / PREFIX / 'photo-exclusions.json').read_text(encoding='utf8'))
+    blocked_hashes.update(item['sha256'] for item in exclusions['blocked'])
     approved = json.loads((destination / 'photo-approvals.json').read_text(encoding='utf8'))['approved']
     approved_ids = {(item['category'], item['id']) for item in approved}
     reserved_hashes = {item['sha256'] for item in approved}
@@ -112,25 +115,60 @@ def stage_candidates(source, destination, evidence_path):
     ):
         registry = json.loads((destination / filename).read_text(encoding='utf8'))
         reserved_hashes.update(item['sha256'] for item in registry[field])
+    candidates = {(item['category'], item['id']): item for item in manifest['candidates']}
+    if len(candidates) != len(manifest['candidates']) or len(audit) != len(candidates):
+        raise ValueError('Invalid candidate/audit identity')
+    selected, excluded, seen = [], [], set()
     for item in audit:
         key = (item['category'], item['id'])
+        category, pid = key
+        if not all(isinstance(part, str) and SAFE.fullmatch(part) for part in key):
+            raise ValueError('Unsafe candidate identity')
+        relative = f'candidate-photos/{category}/{pid}.webp'
+        record = candidates.get(key)
+        if key in seen or not record or item['path'] != relative or item['sha256'] != record['sha256'] or item['status'] != 'visual_candidate':
+            raise ValueError('Candidate audit mismatch')
+        seen.add(key)
+        data = (source / relative).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if not 20 < len(data) <= 1024 * 1024 or data[:4] != b'RIFF' or data[8:12] != b'WEBP' or digest != item['sha256']:
+            raise ValueError('Invalid candidate bytes')
         product = products.get(key)
-        if (not product or product.get('photoStatus') != 'front_match_candidate'
+        reason = None
+        if digest in blocked_hashes:
+            reason = 'marked for replacement'
+        elif (not product or product.get('photoStatus') != 'front_match_candidate'
                 or product.get('photoReference') != item['source']):
-            raise ValueError(f'Photo source does not match the current product reference: {item["id"]}')
-        if key in approved_ids or item['sha256'] in reserved_hashes:
-            raise ValueError(f'Candidate duplicates an existing catalog photo: {item["id"]}')
+            reason = 'Photo source does not match the current product reference'
+        elif key in approved_ids or digest in reserved_hashes:
+            reason = 'Candidate duplicates an existing catalog photo'
+        if reason:
+            if not allow_subset:
+                raise ValueError(f'{reason}: {pid}')
+            excluded.append(dict(category=category, id=pid, reason=reason))
+            continue
+        reserved_hashes.add(digest)
+        selected.append((record, relative, data))
+    if not selected:
+        raise ValueError('No eligible visual candidates to stage')
+    staged_manifest = dict(schemaVersion=1, status='visual_review_only',
+                           candidates=[record for record, _, _ in selected])
     with tempfile.TemporaryDirectory(prefix='.mano-stage-', dir=destination) as folder:
         temporary = Path(folder)
-        shutil.copytree(source / 'candidate-photos', temporary / 'candidate-photos')
-        (temporary / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf8')
+        for _, relative, data in selected:
+            path = temporary / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        (temporary / 'manifest.json').write_text(json.dumps(staged_manifest, indent=2) + '\n', encoding='utf8')
         (temporary / 'candidate-photos').rename(target_photos)
         try:
             (temporary / 'manifest.json').replace(target_manifest)
         except OSError:
             shutil.rmtree(target_photos)
             raise
-    print(f'Staged {len(audit)} package photos for internal review.')
+    print(json.dumps(dict(staged=len(selected), excluded=excluded, approved=0), ensure_ascii=False))
+    return dict(staged=len(selected), excluded=excluded, approved=0)
+
 
 
 if __name__ == '__main__':
@@ -139,14 +177,18 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path, nargs='?')
     parser.add_argument('--stage-candidates', action='store_true',
                         help='stage matched photos in the current disposable checkout')
+    parser.add_argument('--allow-subset', action='store_true',
+                        help='explicitly quarantine blocked, unmatched or duplicate candidates; never approves photos')
     args = parser.parse_args()
+    if args.allow_subset and not args.stage_candidates:
+        parser.error('--allow-subset requires --stage-candidates')
     if args.stage_candidates:
         if args.output:
             parser.error('omit output when staging a review checkout')
         with tempfile.TemporaryDirectory(prefix='mano-photo-review-') as folder:
             recovered = Path(folder) / 'recovered'
             recover(args.archive, recovered)
-            stage_candidates(recovered, ROOT / PREFIX, ROOT / 'src/data/clinical-rules/iran-product-evidence.json')
+            stage_candidates(recovered, ROOT / PREFIX, ROOT / 'src/data/clinical-rules/iran-product-evidence.json', args.allow_subset)
     elif args.output:
         recover(args.archive, args.output)
     else:
