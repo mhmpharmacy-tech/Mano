@@ -1,5 +1,6 @@
 package com.example.domain.util
 
+import java.security.MessageDigest
 import java.util.Locale
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -123,10 +124,16 @@ object PharmacotherapyKb {
     data?.entries?.firstOrNull { it.id == id.trim() }
 
   const val REGIMEN_CHECK_DISCLAIMER_FA: String =
-    "نبود هشدار در این بررسی‌گر محدود ۲۰ دارویی به‌معنای نبود تداخل دارویی، تداخل با مکمل‌ها/فرآورده‌های ترکیبی یا ایمن بودن نسخه نیست؛ ارزیابی جامع بر عهده داروساز و پزشک است."
+    "نبود هشدار در این بررسی‌گر محدود ۳۰ دارویی به‌معنای نبود تداخل دارویی، تداخل با مکمل‌ها/فرآورده‌های ترکیبی یا ایمن بودن نسخه نیست؛ ارزیابی جامع بر عهده داروساز و پزشک است."
 
   private val SEDATING_OR_ANTICHOLINERGIC_IDS =
     setOf("diphenhydramine", "cetirizine", "ketotifen", "dicyclomine", "hyoscine-butylbromide")
+
+  private val NON_SEDATING_ANTIHISTAMINE_IDS =
+    setOf("cetirizine", "loratadine", "desloratadine")
+
+  private val BETA_LACTAM_IDS =
+    setOf("amoxicillin", "amoxicillin-clavulanate", "cefixime", "cephalexin")
 
   fun evaluateRegimenAlerts(selectedDrugIds: Collection<String>): PharmacotherapyRegimenCheckResult {
     val uniqueIds = selectedDrugIds.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
@@ -145,15 +152,47 @@ object PharmacotherapyKb {
       )
     }
 
-    if ("cefixime" in set && ("amoxicillin" in set || "amoxicillin-clavulanate" in set)) {
-      val partner = if ("amoxicillin-clavulanate" in set) "amoxicillin-clavulanate" else "amoxicillin"
+    val betaLactams = uniqueIds.filter { it in BETA_LACTAM_IDS }
+    val onlyAmoxPair = betaLactams.size == 2 && "amoxicillin" in set && "amoxicillin-clavulanate" in set
+    if (betaLactams.size >= 2 && !onlyAmoxPair) {
       alerts.add(
         PharmacotherapyRegimenAlert(
           code = "DUAL_BETA_LACTAM",
           severity = RegimenAlertSeverity.MODERATE,
-          involvedIds = listOf("cefixime", partner),
-          titleFa = "هم‌زمانی دو آنتی‌بیوتیک بتالاکتام (سفیکسیم + آموکسی‌سیلین/کوآموکسی‌کلاو)",
-          detailFa = "مصرف هم‌زمان دو آنتی‌بیوتیک بتالاکتام خوراکی معمولاً غیرضروری و نیازمند بازبینی فوری اندیکاسیون و نسخه توسط پزشک/داروساز است.",
+          involvedIds = betaLactams,
+          titleFa = "هم‌زمانی چند آنتی‌بیوتیک بتالاکتام خوراکی",
+          detailFa = "مصرف هم‌زمان بیش از یک آنتی‌بیوتیک بتالاکتام (آموکسی‌سیلین/کوآموکسی‌کلاو/سفیکسیم/سفالکسین) معمولاً غیرضروری و نیازمند بازبینی فوری نسخه توسط پزشک و داروساز است.",
+        ),
+      )
+    }
+
+    if ("budesonide-inhaled" in set && "fluticasone-propionate-inhaled" in set) {
+      alerts.add(
+        PharmacotherapyRegimenAlert(
+          code = "DUAL_INHALED_CORTICOSTEROID",
+          severity = RegimenAlertSeverity.HIGH,
+          involvedIds = listOf("budesonide-inhaled", "fluticasone-propionate-inhaled"),
+          titleFa = "هم‌پوشانی دو کورتون استنشاقی (بودزوناید + فلوتیکازون)",
+          detailFa = "تجویز هم‌زمان دو کورتیکواستروئید استنشاقی مجزا خطر برفک دهان، سرکوب محور آدرنال و اثر بر سرعت رشد قدی کودک را بالا می‌برد؛ نسخه را با پزشک بررسی کنید.",
+        ),
+      )
+    }
+
+    val nonSedatingAh = uniqueIds.filter { it in NON_SEDATING_ANTIHISTAMINE_IDS }
+    if (nonSedatingAh.size >= 2) {
+      val parentMetabolitePair = "loratadine" in set && "desloratadine" in set
+      alerts.add(
+        PharmacotherapyRegimenAlert(
+          code = "DUPLICATE_NONSEDATING_ANTIHISTAMINE",
+          severity = RegimenAlertSeverity.HIGH,
+          involvedIds = nonSedatingAh,
+          titleFa =
+            if (parentMetabolitePair) {
+              "تکرار مستقیم لوراتادین و دسلوراتادین (داروی مادر و متابولیت فعال)"
+            } else {
+              "هم‌پوشانی دو آنتی‌هیستامین نسل دوم (ستریزین / لوراتادین / دسلوراتادین)"
+            },
+          detailFa = "دسلوراتادین متابولیت فعال لوراتادین است و مصرف هم‌زمان بیش از یک آنتی‌هیستامین H1 نسل دوم تکرار درمانی غیرضروری محسوب می‌شود.",
         ),
       )
     }
@@ -220,11 +259,82 @@ object PharmacotherapyKb {
       )
     }
 
+    if ("montelukast" in set) {
+      alerts.add(
+        PharmacotherapyRegimenAlert(
+          code = "MONTELUKAST_NEUROPSYCHIATRIC_COUNSELING",
+          severity = RegimenAlertSeverity.MODERATE,
+          involvedIds = listOf("montelukast"),
+          titleFa = "یادآور مشاوره اجباری هشدار جعبه سیاه مونته‌لوکاست",
+          detailFa = "پیش از تحویل مونته‌لوکاست، به والدین درباره پایش کابوس شبانه، بدخوابی، بی‌قراری، پرخاشگری یا تغییر خلق کودک اطلاع‌رسانی شود (FDA Boxed Warning).",
+        ),
+      )
+    }
+
     return PharmacotherapyRegimenCheckResult(
       selectedIds = uniqueIds,
       alerts = alerts,
       disclaimerFa = REGIMEN_CHECK_DISCLAIMER_FA,
     )
+  }
+
+  fun computeEntryFingerprint(entry: PharmacotherapyEntry): String {
+    val canonical =
+      listOf(
+        entry.id,
+        entry.genericName,
+        entry.genericNameFa,
+        entry.pediatricDosing,
+        entry.weightBasedDosing,
+        entry.maximumSingleDose,
+        entry.maximumDailyDose,
+        entry.minimumAge,
+        entry.contraindications,
+        entry.drugInteractions,
+        entry.counseling,
+        entry.evidenceSource.publisher,
+        entry.evidenceSource.url,
+        entry.evidenceRevision,
+      ).joinToString("|")
+    val digest = MessageDigest.getInstance("SHA-256").digest(canonical.toByteArray(Charsets.UTF_8))
+    return digest.joinToString("") { "%02x".format(it) }
+  }
+
+  fun isSignOffCurrent(
+    record: ClinicalSignOffRecord?,
+    entry: PharmacotherapyEntry,
+    kbRevision: String,
+  ): Boolean {
+    if (record == null) return false
+    return record.drugId == entry.id &&
+      record.kbRevision == kbRevision &&
+      record.contentFingerprint == computeEntryFingerprint(entry)
+  }
+
+  fun buildSignOffAuditText(
+    entry: PharmacotherapyEntry,
+    record: ClinicalSignOffRecord,
+    kbRevision: String,
+  ): String {
+    val current = isSignOffCurrent(record, entry, kbRevision)
+    val decisionFa =
+      if (record.decision == ClinicalSignOffDecision.APPROVED_BY_CLINICIAN) {
+        "تأیید بالینی برای ارتقا به مرحله بعدی حاکمیت"
+      } else {
+        "نیازمند اصلاح پیش از تأیید"
+      }
+    val licenseSuffix = if (record.reviewerLicenseId.isNotBlank()) " · کد نظام: ${record.reviewerLicenseId}" else ""
+    return listOf(
+      "برگه ممیزی امضای بازبینی بالینی — مانو کید (مخصوص تیم داروسازی و حاکمیت بالینی)",
+      "دارو: ${entry.genericNameFa} (${entry.genericName}) [${entry.id}]",
+      "نسخه پایگاه دانش: ${record.kbRevision} | وضعیت اعتبار امضا: ${if (current) "معتبر برای همین نسخه" else "منقضی (محتوا تغییر کرده و نیازمند بازبینی مجدد است)"}",
+      "تصمیم بازبین: $decisionFa",
+      "بازبین: ${record.reviewerNameFa} (${record.reviewerRoleFa})$licenseSuffix",
+      "تاریخ ثبت امضا: ${record.signedAtLabelFa} (${record.signedAtIso})",
+      "اثرانگشت SHA-256 محتوا: ${record.contentFingerprint}",
+      "یادداشت بالینی بازبین: ${record.reviewNoteFa.ifBlank { "—" }}",
+      "یادداشت ایمنی: این امضا جهت قفل و ممیزی نسخه ثبت شده و به‌تنهایی باعث انتشار خودکار برای خانواده نمی‌شود.",
+    ).joinToString("\n")
   }
 }
 
@@ -245,5 +355,26 @@ data class PharmacotherapyRegimenCheckResult(
   val selectedIds: List<String>,
   val alerts: List<PharmacotherapyRegimenAlert>,
   val disclaimerFa: String,
+)
+
+@Serializable
+enum class ClinicalSignOffDecision {
+  APPROVED_BY_CLINICIAN,
+  CHANGES_REQUESTED,
+}
+
+@Serializable
+data class ClinicalSignOffRecord(
+  val id: String,
+  val drugId: String,
+  val kbRevision: String,
+  val contentFingerprint: String,
+  val reviewerNameFa: String,
+  val reviewerRoleFa: String,
+  val reviewerLicenseId: String = "",
+  val decision: ClinicalSignOffDecision,
+  val reviewNoteFa: String = "",
+  val signedAtIso: String,
+  val signedAtLabelFa: String,
 )
 

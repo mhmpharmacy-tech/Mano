@@ -23,7 +23,11 @@ import com.example.domain.util.buildClinicalReviewWorksheetText
 import com.example.ui.components.SectionCard
 
 @Composable
-fun ClinicalRuleReviewDeskNative() {
+fun ClinicalRuleReviewDeskNative(
+  clinicalSignOffs: List<com.example.domain.util.ClinicalSignOffRecord> = emptyList(),
+  onSaveClinicalSignOff: (com.example.domain.util.ClinicalSignOffRecord) -> Unit = {},
+  onShowFeedback: (String) -> Unit = {},
+) {
   val context = LocalContext.current
   val raw = remember(context) { runCatching { context.assets.open("fever-rule-review.json").bufferedReader().use { it.readText() } }.getOrNull() }
   val desk = remember(raw) { clinicalReviewWorksheet(raw) }
@@ -60,5 +64,9 @@ fun ClinicalRuleReviewDeskNative() {
   AntibioticLabelDeskNative()
   CounselingReviewDeskNative()
   IranProductEvidenceDeskNative()
-  PharmacotherapyKbDeskNative()
+  PharmacotherapyKbDeskNative(
+    clinicalSignOffs = clinicalSignOffs,
+    onSaveClinicalSignOff = onSaveClinicalSignOff,
+    onShowFeedback = onShowFeedback,
+  )
 }

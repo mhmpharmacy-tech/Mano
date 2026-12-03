@@ -157,4 +157,80 @@ class ManoCompletionMilestonesTest {
     assertTrue(summary.contains("کارت تب و استامینوفن"))
     assertTrue(summary.contains("جایگزین معاینه بالینی نیست"))
   }
+
+  @Test
+  fun careReminderSchedulerBuildsAccurateDoseAndFollowUpOffsets() {
+    val baseMs = 1_700_000_000_000L
+    val dose6h =
+      com.example.notifications.CareReminderScheduler.buildReminderRecord(
+        preset = com.example.notifications.CareReminderPreset.DOSE_6H,
+        careCardTitleFa = "قطره استامینوفن",
+        nowMs = baseMs,
+      )
+    assertEquals(baseMs + 6 * 60 * 60 * 1000L, dose6h.triggerAtMs)
+    assertEquals("mano_care_reminder_dose_6h", dose6h.workName)
+
+    val followUp24h =
+      com.example.notifications.CareReminderScheduler.buildReminderRecord(
+        preset = com.example.notifications.CareReminderPreset.FOLLOWUP_24H,
+        careCardTitleFa = "کارت مراقبت تب",
+        nowMs = baseMs,
+      )
+    assertEquals(baseMs + 24 * 60 * 60 * 1000L, followUp24h.triggerAtMs)
+    assertTrue(followUp24h.labelFa.contains("۲۴"))
+
+    val followUp48h =
+      com.example.notifications.CareReminderScheduler.buildReminderRecord(
+        preset = com.example.notifications.CareReminderPreset.FOLLOWUP_48H,
+        careCardTitleFa = "کارت مراقبت تب",
+        nowMs = baseMs,
+      )
+    assertEquals(baseMs + 48 * 60 * 60 * 1000L, followUp48h.triggerAtMs)
+  }
+
+  @Test
+  fun savedLabAndCareFollowUpRecordsRoundTripCleanlyWithJson() {
+    val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    val lab =
+      com.example.domain.model.SavedLabReviewRecord(
+        id = "lab_1",
+        panelId = "cbc",
+        panelTitleFa = "آزمایش خون کامل (CBC)",
+        urgency = "PHYSICIAN_REVIEW_RECOMMENDED",
+        headlineFa = "نیاز به مرور پزشک",
+        childAliasFa = "آراد",
+        labDateFa = "۱۴۰۵/۰۹/۱۲",
+        summaryTextFa = "خلاصه آزمایش",
+        activeRedFlagsFa = emptyList(),
+        createdAtMs = 1_700_000_000_000L,
+        createdAtLabelFa = "امروز ۱۰:۳۰",
+      )
+    val decodedLab = json.decodeFromString(
+      com.example.domain.model.SavedLabReviewRecord.serializer(),
+      json.encodeToString(com.example.domain.model.SavedLabReviewRecord.serializer(), lab),
+    )
+    assertEquals(lab, decodedLab)
+
+    val followUp =
+      com.example.domain.model.SavedCareFollowUpRecord(
+        id = "followup_1",
+        careCardTitleFa = "کارت استامینوفن",
+        symptomTrend = "SAME",
+        adherence = "TAKEN_AS_DIRECTED",
+        actionLevel = "PHARMACIST_REVIEW",
+        headlineFa = "نیازمند بازبینی داروساز",
+        adverseFlagsFa = listOf("vomiting_or_stomach_upset"),
+        parentNoteFa = "تب هنوز ادامه دارد",
+        handoffSummaryFa = "خلاصه پیگیری",
+        sentToPharmacistQueue = true,
+        createdAtMs = 1_700_000_000_000L,
+        createdAtLabelFa = "امروز ۱۲:۰۰",
+      )
+    val decodedFollowUp = json.decodeFromString(
+      com.example.domain.model.SavedCareFollowUpRecord.serializer(),
+      json.encodeToString(com.example.domain.model.SavedCareFollowUpRecord.serializer(), followUp),
+    )
+    assertEquals(followUp, decodedFollowUp)
+  }
 }
+

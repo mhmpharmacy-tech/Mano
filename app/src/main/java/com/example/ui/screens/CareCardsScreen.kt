@@ -4,12 +4,18 @@ import com.example.ui.components.PrivateCareDestination
 import com.example.ui.components.PrivateCareReviewScreen
 import com.example.BuildConfig
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -29,7 +35,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -39,6 +49,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -66,12 +77,17 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.example.R
 import com.example.data.ConsultationPayloadMapper
 import com.example.domain.model.CareCardDto
 import com.example.domain.model.CareCardEventDto
+import com.example.domain.model.SavedCareFollowUpRecord
+import com.example.domain.model.ScheduledCareReminder
 import com.example.domain.util.ContinueCareContext
 import com.example.domain.util.ManoDomainLinks
+import com.example.notifications.CareReminderPreset
+import com.example.notifications.CareReminderScheduler
 import com.example.ui.components.CareFollowUpCard
 import com.example.ui.components.LtrText
 import com.example.ui.components.ManoCircularProgressSize
@@ -96,6 +112,7 @@ import com.example.ui.theme.SuccessSurface
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoSemanticAccent
 import com.example.ui.theme.manoTintedSurface
+import com.example.ui.util.ClinicalReportPdfHelper
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.util.PharmacyQrCard
 import com.google.firebase.auth.FirebaseAuth
@@ -145,6 +162,13 @@ private fun buildEducationalSampleCareCard(): CareCardDto =
 @Composable
 fun CareCardsScreen(
   uid: String?,
+  savedCareFollowUps: List<SavedCareFollowUpRecord> = emptyList(),
+  onSaveCareFollowUp: (SavedCareFollowUpRecord) -> Unit = {},
+  onDeleteCareFollowUp: (String) -> Unit = {},
+  onSendFollowUpToPharmacistQueue: (SavedCareFollowUpRecord) -> Unit = {},
+  scheduledCareReminders: List<ScheduledCareReminder> = emptyList(),
+  onScheduleCareReminder: (CareReminderPreset, String) -> Unit = { _, _ -> },
+  onCancelCareReminder: (String) -> Unit = {},
   onAskPharmacist: () -> Unit = {},
   onShowFeedback: (String) -> Unit = {},
 ) {
@@ -155,6 +179,13 @@ fun CareCardsScreen(
   key(uid) {
     CareCardsContent(
       uid = uid,
+      savedCareFollowUps = savedCareFollowUps,
+      onSaveCareFollowUp = onSaveCareFollowUp,
+      onDeleteCareFollowUp = onDeleteCareFollowUp,
+      onSendFollowUpToPharmacistQueue = onSendFollowUpToPharmacistQueue,
+      scheduledCareReminders = scheduledCareReminders,
+      onScheduleCareReminder = onScheduleCareReminder,
+      onCancelCareReminder = onCancelCareReminder,
       onAskPharmacist = onAskPharmacist,
       onShowFeedback = onShowFeedback,
     )
@@ -165,6 +196,13 @@ fun CareCardsScreen(
 @Composable
 private fun CareCardsContent(
   uid: String?,
+  savedCareFollowUps: List<SavedCareFollowUpRecord>,
+  onSaveCareFollowUp: (SavedCareFollowUpRecord) -> Unit,
+  onDeleteCareFollowUp: (String) -> Unit,
+  onSendFollowUpToPharmacistQueue: (SavedCareFollowUpRecord) -> Unit,
+  scheduledCareReminders: List<ScheduledCareReminder>,
+  onScheduleCareReminder: (CareReminderPreset, String) -> Unit,
+  onCancelCareReminder: (String) -> Unit,
   onAskPharmacist: () -> Unit,
   onShowFeedback: (String) -> Unit,
 ) {
@@ -234,9 +272,10 @@ private fun CareCardsContent(
 
   val sampleCard = remember { buildEducationalSampleCareCard() }
 
-  Box(modifier = Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
+  BoxWithConstraints(modifier = Modifier.fillMaxSize().background(colors.background), contentAlignment = Alignment.TopCenter) {
+    val isWide = maxWidth >= 840.dp
     LazyColumn(
-      modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).testTag("care_cards_list"),
+      modifier = Modifier.fillMaxSize().widthIn(max = if (isWide) 1080.dp else 840.dp).testTag("care_cards_list"),
       contentPadding = PaddingValues(horizontal = spacing.screenHorizontal, vertical = 16.dp),
       verticalArrangement = Arrangement.spacedBy(spacing.sectionGap),
     ) {
@@ -402,6 +441,27 @@ private fun CareCardsContent(
               activeCareCardTitleFa = "${activeCard.medicine} (${activeCard.strength})",
             ),
           onAskPharmacist = onAskPharmacist,
+          onShowFeedback = onShowFeedback,
+          onSaveFollowUp = onSaveCareFollowUp,
+          onSendToPharmacistQueue = onSendFollowUpToPharmacistQueue,
+        )
+      }
+
+      item(key = "local_care_reminders_card") {
+        val activeCard = rows.firstOrNull { it.card != null }?.card ?: sampleCard
+        CareRemindersSectionCard(
+          activeCardTitleFa = "${activeCard.medicine} (${activeCard.strength})",
+          reminders = scheduledCareReminders,
+          onSchedule = onScheduleCareReminder,
+          onCancel = onCancelCareReminder,
+          onShowFeedback = onShowFeedback,
+        )
+      }
+
+      item(key = "saved_care_followup_history") {
+        SavedFollowUpHistorySectionCard(
+          records = savedCareFollowUps,
+          onDelete = onDeleteCareFollowUp,
           onShowFeedback = onShowFeedback,
         )
       }
@@ -782,6 +842,45 @@ private fun CareCardPresentation(
             Text("کپی خلاصه")
           }
         }
+        OutlinedButton(
+          onClick = {
+            val body =
+              buildString {
+                appendLine("کودک: ${card.child}")
+                appendLine("فرآورده: ${card.medicine} (${card.strength})")
+                if (card.dosageForm.isNotBlank()) appendLine("شکل دارویی: ${card.dosageForm}")
+                if (card.route.isNotBlank()) appendLine("روش مصرف: ${card.route}")
+                if (card.doseAmount.isNotBlank()) appendLine("مقدار هر نوبت: ${card.doseAmount}")
+                if (card.frequency.isNotBlank()) appendLine("فاصله تکرار: ${card.frequency}")
+                if (card.duration.isNotBlank()) appendLine("مدت دوره: ${card.duration}")
+                appendLine()
+                appendLine("دستور مصرف و مراقبت روزانه:")
+                appendLine(card.instructions)
+                appendLine()
+                appendLine("موعد پیگیری: ${card.followUp}")
+                if (card.precautions.isNotBlank()) {
+                  appendLine()
+                  appendLine("هشدارهای ایمنی:")
+                  appendLine(card.precautions)
+                }
+              }
+            val res =
+              ClinicalReportPdfHelper.generateAndSharePdf(
+                context = context,
+                filePrefix = "mano_care_card",
+                titleFa = if (card.isEducationalSample) "نمونه آموزشی کارت مراقبت مانو" else "کارت مراقبت مانو کید — ${card.medicine}",
+                subtitleFa = "نسخه ${card.version}${card.pharmacyNameFa.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()}",
+                badgeFa = if (card.isEducationalSample) "نمونه آموزشی" else "تأییدشده توسط داروساز",
+                bodyTextFa = body,
+              )
+            if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد.")
+          },
+          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("care_card_pdf_btn"),
+        ) {
+          Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+          Spacer(Modifier.width(6.dp))
+          Text("خروجی PDF آماده چاپ کارت مراقبت")
+        }
         if (showQrSharePreview) {
           val qrUrl = "${ManoDomainLinks.homeUrl()}/care-card/${card.shareToken}"
           val qrBitmap = remember(qrUrl) { PharmacyQrCard.createQrBitmap(qrUrl) }
@@ -1039,6 +1138,220 @@ private fun CareCardStaffComposer(
       modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
     ) {
       Text(submitLabelFa)
+    }
+  }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CareRemindersSectionCard(
+  activeCardTitleFa: String,
+  reminders: List<ScheduledCareReminder>,
+  onSchedule: (CareReminderPreset, String) -> Unit,
+  onCancel: (String) -> Unit,
+  onShowFeedback: (String) -> Unit,
+) {
+  val context = LocalContext.current
+  val colors = ManoTheme.colors
+  val borderColor = manoBorderColor()
+  val dangerAccent = manoSemanticAccent(DangerCrimson, DarkCoral)
+
+  var pendingPreset by remember { mutableStateOf<CareReminderPreset?>(null) }
+  var permissionDeniedNotice by remember { mutableStateOf(false) }
+
+  fun schedulePresetNow(preset: CareReminderPreset) {
+    onSchedule(preset, activeCardTitleFa)
+  }
+
+  val notificationPermissionLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+      val preset = pendingPreset
+      pendingPreset = null
+      if (granted && preset != null) {
+        permissionDeniedNotice = false
+        schedulePresetNow(preset)
+      } else {
+        permissionDeniedNotice = true
+        onShowFeedback("مجوز اعلان داده نشد؛ برای دریافت یادآور نوبت و پیگیری، اعلان مانو کید را در تنظیمات فعال کنید.")
+      }
+    }
+
+  fun requestAndSchedule(preset: CareReminderPreset) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      val granted =
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+          PackageManager.PERMISSION_GRANTED
+      if (!granted) {
+        pendingPreset = preset
+        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        return
+      }
+    }
+    permissionDeniedNotice = false
+    schedulePresetNow(preset)
+  }
+
+  SectionCard(modifier = Modifier.testTag("care_reminders_card")) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+      Column {
+        Text(
+          text = "یادآورهای زمان‌بندی‌شده محلی (نوبت و پیگیری ۲۴ تا ۴۸ ساعته)",
+          style = MaterialTheme.typography.titleSmall,
+          fontWeight = FontWeight.Bold,
+          color = colors.ink,
+        )
+        Text(
+          text = "اعلان محرمانه روی صفحه قفل (بدون نمایش نام دارو یا اطلاعات کودک روی قفل صفحه)",
+          style = MaterialTheme.typography.labelSmall,
+          color = colors.muted,
+        )
+      }
+    }
+
+    if (permissionDeniedNotice) {
+      Text(
+        text = "مجوز اعلان غیرفعال است؛ یادآورها تا زمان فعال‌سازی اعلان نمایش داده نمی‌شوند.",
+        style = MaterialTheme.typography.bodySmall,
+        color = dangerAccent,
+      )
+    }
+
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      CareReminderPreset.entries.forEach { preset ->
+        OutlinedButton(
+          onClick = { requestAndSchedule(preset) },
+          modifier = Modifier.minimumInteractiveComponentSize().testTag("care_reminder_preset_${preset.kind}"),
+        ) {
+          Text(preset.labelFa, style = MaterialTheme.typography.labelMedium)
+        }
+      }
+    }
+
+    if (reminders.isNotEmpty()) {
+      HorizontalDivider(color = borderColor)
+      Text(
+        text = "یادآورهای فعال (${reminders.size})",
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        color = colors.ink,
+      )
+      reminders.forEach { rem ->
+        Surface(
+          color = colors.background,
+          shape = RoundedCornerShape(12.dp),
+          border = BorderStroke(1.dp, borderColor),
+          modifier = Modifier.fillMaxWidth().testTag("care_reminder_item_${rem.id}"),
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text(rem.labelFa, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = colors.ink)
+              Text("${rem.careCardTitleFa} • موعد: ${rem.triggerAtLabelFa}", style = MaterialTheme.typography.labelSmall, color = colors.muted)
+            }
+            IconButton(
+              onClick = { onCancel(rem.workName) },
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("care_reminder_cancel_${rem.id}"),
+            ) {
+              Icon(Icons.Rounded.DeleteOutline, contentDescription = "لغو یادآور", tint = dangerAccent)
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun SavedFollowUpHistorySectionCard(
+  records: List<SavedCareFollowUpRecord>,
+  onDelete: (String) -> Unit,
+  onShowFeedback: (String) -> Unit,
+) {
+  val context = LocalContext.current
+  val colors = ManoTheme.colors
+  val borderColor = manoBorderColor()
+  val dangerAccent = manoSemanticAccent(DangerCrimson, DarkCoral)
+  val sageAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
+
+  SectionCard(modifier = Modifier.testTag("care_followup_history_card")) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      Icon(Icons.Rounded.History, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+      Text(
+        text = "تاریخچه پیگیری‌های ثبت‌شده (${records.size})",
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+        color = colors.ink,
+      )
+    }
+
+    if (records.isEmpty()) {
+      Text(
+        text = "هنوز پیگیری در پرونده ذخیره نشده است. با ثبت پیگیری در بخش بالا، تاریخچه مراقبت کودک اینجا نگهداری می‌شود.",
+        style = MaterialTheme.typography.bodySmall,
+        color = colors.muted,
+      )
+    } else {
+      records.forEach { rec ->
+        Surface(
+          color = colors.background,
+          shape = RoundedCornerShape(12.dp),
+          border = BorderStroke(1.dp, borderColor),
+          modifier = Modifier.fillMaxWidth().testTag("saved_followup_item_${rec.id}"),
+        ) {
+          Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(modifier = Modifier.weight(1f)) {
+                Text(rec.headlineFa, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = colors.ink)
+                Text("${rec.careCardTitleFa} • ${rec.createdAtLabelFa}", style = MaterialTheme.typography.labelSmall, color = colors.muted)
+              }
+              IconButton(
+                onClick = { onDelete(rec.id) },
+                modifier = Modifier.minimumInteractiveComponentSize(),
+              ) {
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = "حذف سابقه پیگیری", tint = dangerAccent)
+              }
+            }
+            if (rec.sentToPharmacistQueue) {
+              Text(
+                text = "✓ ارسال‌شده به صف بازبینی داروساز",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = sageAccent,
+              )
+            }
+            if (rec.parentNoteFa.isNotBlank()) {
+              Text("یادداشت: ${rec.parentNoteFa}", style = MaterialTheme.typography.bodySmall, color = colors.muted)
+            }
+            OutlinedButton(
+              onClick = {
+                val res =
+                  ClinicalReportPdfHelper.generateAndSharePdf(
+                    context = context,
+                    filePrefix = "mano_followup_history",
+                    titleFa = "سابقه پیگیری منزل کودک",
+                    subtitleFa = "${rec.careCardTitleFa} • ${rec.createdAtLabelFa}",
+                    badgeFa = rec.headlineFa,
+                    bodyTextFa = rec.handoffSummaryFa,
+                  )
+                if (res.isFailure) onShowFeedback("امکان ساخت PDF فراهم نشد.")
+              },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            ) {
+              Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+              Spacer(Modifier.width(4.dp))
+              Text("خروجی PDF")
+            }
+          }
+        }
+      }
     }
   }
 }

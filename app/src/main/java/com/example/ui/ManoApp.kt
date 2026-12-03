@@ -472,6 +472,10 @@ fun ManoApp(
       localChildProfile
     }
   val offlineQuestions by viewModel.offlineQuestions.collectAsStateWithLifecycle(initialValue = emptyList())
+  val savedLabReviews by viewModel.savedLabReviews.collectAsStateWithLifecycle(initialValue = emptyList())
+  val savedCareFollowUps by viewModel.savedCareFollowUps.collectAsStateWithLifecycle(initialValue = emptyList())
+  val scheduledCareReminders by viewModel.scheduledCareReminders.collectAsStateWithLifecycle(initialValue = emptyList())
+  val clinicalSignOffs by viewModel.clinicalSignOffs.collectAsStateWithLifecycle(initialValue = emptyList())
   val effectiveConsultations =
     if (currentUser != null) {
       val legacyList = (cloudConsultationsState as? CloudDataState.Success)?.data ?: emptyList()
@@ -1311,6 +1315,26 @@ fun ManoApp(
               composable<CareCardsRoute> {
                 CareCardsScreen(
                   uid = currentUser?.uid,
+                  savedCareFollowUps = savedCareFollowUps,
+                  onSaveCareFollowUp = viewModel::saveCareFollowUpRecord,
+                  onDeleteCareFollowUp = viewModel::deleteCareFollowUpRecord,
+                  onSendFollowUpToPharmacistQueue = { record ->
+                    viewModel.saveCareFollowUpRecord(record)
+                    viewModel.submitFollowUpToOfflinePharmacistQueue(
+                      com.example.domain.model.ConsultationRequestDemo(
+                        id = "followup_q_${record.id}",
+                        category = com.example.domain.model.ConsultationCategory.SYMPTOMS,
+                        childAgeBand = effectiveChildProfile?.ageBand ?: com.example.domain.model.AgeBand.TODDLER_1_3Y,
+                        questionSummaryFa = record.handoffSummaryFa,
+                        hasUrgentFlag = record.actionLevel == "URGENT_ESCALATION",
+                        status = com.example.domain.model.ConsultationStatus.PENDING,
+                        createdAtLabelFa = record.createdAtLabelFa,
+                      ),
+                    )
+                  },
+                  scheduledCareReminders = scheduledCareReminders,
+                  onScheduleCareReminder = viewModel::scheduleCareReminder,
+                  onCancelCareReminder = viewModel::cancelCareReminder,
                   onAskPharmacist = { navController.navigate(AskPharmacistRoute()) { launchSingleTop = true } },
                   onShowFeedback = viewModel::showToast,
                 )
@@ -2074,6 +2098,8 @@ fun ManoApp(
                   },
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
+                  clinicalSignOffs = clinicalSignOffs,
+                  onSaveClinicalSignOff = viewModel::saveClinicalSignOff,
                 )
               }
 
@@ -2188,6 +2214,9 @@ fun ManoApp(
               composable<LabsRoute> {
                 LabsScreen(
                   childProfile = effectiveChildProfile,
+                  savedLabReviews = savedLabReviews,
+                  onSaveLabReview = viewModel::saveLabReviewRecord,
+                  onDeleteLabReview = viewModel::deleteLabReviewRecord,
                   onNavigateAskPharmacist = {
                     navController.navigate(AskPharmacistRoute("symptoms")) { launchSingleTop = true }
                   },

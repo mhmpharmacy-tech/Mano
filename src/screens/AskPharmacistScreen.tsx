@@ -48,6 +48,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
     TOPIC_OPTIONS.find((t) => t.id === initialTopic || t.labelFa === initialTopic)?.labelFa ?? TOPIC_OPTIONS[0].labelFa;
 
   const [tab, setTab] = useState<'form' | 'history'>('form');
+  const [queueFilter, setQueueFilter] = useState<'ALL' | 'URGENT' | 'PENDING' | 'REPLIED'>('ALL');
   const [topicFa, setTopicFa] = useState(initialLabel);
   const [weightKgText, setWeightKgText] = useState(childProfile.weightKgText);
   const [questionTextFa, setQuestionTextFa] = useState('');
@@ -266,26 +267,86 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       {tab === 'history' ? (
         <div className="space-y-5">
           <section className="space-y-3">
-            <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
-              پرسش‌های ذخیره‌شده شما ({toPersianDigits(pharmacistConsultations.length)})
-            </h2>
-            {pharmacistConsultations.length === 0 ? (
-              <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-6 text-center text-xs text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]">
-                هنوز پرسشی روی این دستگاه ثبت نکرده‌اید.
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display-fa text-sm font-extrabold text-[#122B2A] dark:text-[#F6F4EE]">
+                صف پرسش‌ها و پیگیری‌های ذخیره‌شده ({toPersianDigits(pharmacistConsultations.length)})
+              </h2>
+              <div className="flex flex-wrap gap-1.5" data-testid="pharmacist-queue-filters">
+                {(
+                  [
+                    { id: 'ALL', label: 'همه' },
+                    { id: 'URGENT', label: 'فوری / اولویت بالا' },
+                    { id: 'PENDING', label: 'در انتظار پاسخ' },
+                    { id: 'REPLIED', label: 'پاسخ‌داده‌شده' },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    data-testid={`queue-filter-${f.id}`}
+                    onClick={() => setQueueFilter(f.id)}
+                    className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+                      queueFilter === f.id
+                        ? 'border-[#5B458B] bg-[#EFEBF8] text-[#5B458B] dark:border-[#C4B3F0] dark:bg-[#27213B] dark:text-[#C4B3F0]'
+                        : 'border-[#E5E0D5] bg-white text-[#476260] dark:border-[#264148] dark:bg-[#192F34] dark:text-[#A4BEB9]'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
               </div>
-            ) : (
-              pharmacistConsultations.map((c) => (
+            </div>
+            {(() => {
+              const rank = (u: ConsultationUrgencyLevel) =>
+                u === 'EMERGENCY_BYPASS' ? 0 : u === 'NEEDS_PHYSICIAN_TODAY' ? 1 : 2;
+              const filteredQueue = [...pharmacistConsultations]
+                .filter((c) => {
+                  if (queueFilter === 'URGENT') {
+                    return c.urgencyLevel === 'EMERGENCY_BYPASS' || c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY';
+                  }
+                  if (queueFilter === 'PENDING') return !c.pharmacistReplyFa;
+                  if (queueFilter === 'REPLIED') return Boolean(c.pharmacistReplyFa);
+                  return true;
+                })
+                .sort((a, b) => rank(a.urgencyLevel) - rank(b.urgencyLevel));
+
+              if (filteredQueue.length === 0) {
+                return (
+                  <div className="rounded-[20px] border border-[#E5E0D5] bg-white p-6 text-center text-xs text-[#476260] dark:border-[#264148] dark:bg-[#122226] dark:text-[#A4BEB9]">
+                    موردی در این فیلتر یافت نشد.
+                  </div>
+                );
+              }
+              return filteredQueue.map((c) => (
                 <article
                   key={c.id}
+                  data-testid={`queue-item-${c.id}`}
                   className="space-y-2.5 rounded-[20px] border border-[#E5E0D5] bg-white p-5 shadow-xs dark:border-[#264148] dark:bg-[#122226]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-extrabold text-[#5B458B] dark:text-[#C4B3F0]">{c.topicFa}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-extrabold text-[#5B458B] dark:text-[#C4B3F0]">{c.topicFa}</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                          c.urgencyLevel === 'EMERGENCY_BYPASS'
+                            ? 'bg-[#FCECE7] text-[#B84231] dark:bg-[#3A201E] dark:text-[#F49586]'
+                            : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
+                              ? 'bg-[#FBF1DC] text-[#74450A] dark:bg-[#332714] dark:text-[#F0C674]'
+                              : 'bg-[#E7F3E8] text-[#266B45] dark:bg-[#173224] dark:text-[#7ED4A3]'
+                        }`}
+                      >
+                        {c.urgencyLevel === 'EMERGENCY_BYPASS'
+                          ? 'فوری (اورژانس)'
+                          : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
+                            ? 'اولویت بالا'
+                            : 'روتین داروساز'}
+                      </span>
+                    </div>
                     <span className="text-[#476260] dark:text-[#A4BEB9]">
                       {c.createdAtLabelFa} · {c.statusFa}
                     </span>
                   </div>
-                  <p className="text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{c.questionTextFa}</p>
+                  <p className="whitespace-pre-wrap text-sm leading-6 text-[#122B2A] dark:text-[#F6F4EE]">{c.questionTextFa}</p>
                   <div className="text-xs text-[#476260] dark:text-[#A4BEB9]">
                     وزن: {c.weightKgText}
                     {c.symptomsSelectedFa.length > 0 ? ` · علائم: ${c.symptomsSelectedFa.join('، ')}` : ''}
@@ -297,8 +358,8 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                     </div>
                   ) : null}
                 </article>
-              ))
-            )}
+              ));
+            })()}
           </section>
 
           <section className="space-y-3">

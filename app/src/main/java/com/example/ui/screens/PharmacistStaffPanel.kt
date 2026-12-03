@@ -87,9 +87,12 @@ fun PharmacistStaffPanelContent(
   onShowFeedback: (String) -> Unit = {},
   pharmacyDisplayNameFa: String? = null,
   onOpenCareCards: () -> Unit = {},
+  clinicalSignOffs: List<com.example.domain.util.ClinicalSignOffRecord> = emptyList(),
+  onSaveClinicalSignOff: (com.example.domain.util.ClinicalSignOffRecord) -> Unit = {},
 ) {
   val context = LocalContext.current
   var statusFilter by rememberSaveable { mutableStateOf<ConsultationStatus?>(null) }
+  var priorityFilter by rememberSaveable { mutableStateOf("ALL") }
   val isDark = LocalManoDarkTheme.current
   val connectAccent = if (isDark) DarkPlum else PlumCare
   val sageAccent = manoSemanticAccent(SuccessEmerald, DarkSage)
@@ -390,10 +393,59 @@ fun PharmacistStaffPanelContent(
     }
 
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
-      ClinicalRuleReviewDeskNative()
+      ClinicalRuleReviewDeskNative(
+        clinicalSignOffs = clinicalSignOffs,
+        onSaveClinicalSignOff = onSaveClinicalSignOff,
+        onShowFeedback = onShowFeedback,
+      )
     }
     if (staffAccess.isVerifiedPharmacist) {
-      if (inboxCases.isEmpty() && !isLoadingInbox) {
+      val isCaseUrgent: (StaffConsultationCase) -> Boolean = { c ->
+        val txt = "${c.questionSummaryFa} ${c.symptomFlowId}"
+        txt.contains("فوری") || txt.contains("اورژانس") || txt.contains("هشدار") || txt.contains("بدتر") || txt.contains("URGENT")
+      }
+      val prioritizedCases =
+        inboxCases
+          .filter { item ->
+            when (priorityFilter) {
+              "URGENT" -> isCaseUrgent(item)
+              "FOLLOWUP" -> item.questionSummaryFa.contains("پیگیری") || item.symptomFlowId.contains("followup", ignoreCase = true)
+              "OPEN" -> item.status != ConsultationStatus.REVIEWED
+              else -> true
+            }
+          }
+          .sortedWith(
+            compareByDescending<StaffConsultationCase> { isCaseUrgent(it) }
+              .thenBy {
+                when (it.status) {
+                  ConsultationStatus.PENDING -> 0
+                  ConsultationStatus.RECEIVED -> 1
+                  ConsultationStatus.REVIEWED -> 2
+                }
+              },
+          )
+
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().testTag("staff_priority_filter_row"),
+      ) {
+        listOf(
+          "ALL" to "همه اولویت‌ها (${inboxCases.size})",
+          "URGENT" to "فوری / اولویت بالا (${inboxCases.count(isCaseUrgent)})",
+          "FOLLOWUP" to "پیگیری خانواده",
+          "OPEN" to "باز / در انتظار پاسخ",
+        ).forEach { (key, label) ->
+          SymptomChip(
+            label = label,
+            selected = priorityFilter == key,
+            onClick = { priorityFilter = key },
+            modifier = Modifier.testTag("staff_priority_$key"),
+          )
+        }
+      }
+
+      if (prioritizedCases.isEmpty() && !isLoadingInbox) {
         SectionCard {
           Text("پرونده‌ای در این فیلتر یافت نشد", style = MaterialTheme.typography.titleSmall)
           Text(
@@ -403,7 +455,7 @@ fun PharmacistStaffPanelContent(
           )
         }
       } else {
-        inboxCases.forEach { item ->
+        prioritizedCases.forEach { item ->
           StaffInboxCaseCard(
             item = item,
             isBusy = inFlightCaseId == item.caseId,

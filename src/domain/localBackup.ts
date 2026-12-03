@@ -6,6 +6,8 @@ import type {
   NutritionMealItem,
   NutritionPlan,
   PharmacistConsultation,
+  SavedCareFollowUpRecord,
+  SavedLabReviewRecord,
   SavedSyrupScan,
   SavedVisitDraft,
   TimelineDosePoint,
@@ -13,6 +15,7 @@ import type {
   VaccineRecord,
   VaccineReminderSettings,
 } from './models.ts';
+import type { ClinicalSignOffRecord } from './pharmacotherapyKb.ts';
 import type { PediatricTreatmentPlan, TreatmentMedicationItem } from './treatmentPlan.ts';
 
 /** Backup data never supplies the storage generation, a session, or a live alert. */
@@ -37,6 +40,9 @@ export interface LocalBackupSnapshot {
   savedSyrupScans: SavedSyrupScan[];
   pharmacistConsultations: PharmacistConsultation[];
   careCards: CareCardEntry[];
+  savedLabReviews?: SavedLabReviewRecord[];
+  savedCareFollowUps?: SavedCareFollowUpRecord[];
+  clinicalSignOffs?: ClinicalSignOffRecord[];
 }
 
 export const LOCAL_BACKUP_FORMAT = 'mano-local-backup';
@@ -390,6 +396,49 @@ const careCard = object<CareCardEntry>({
   shareUrl: optional(safeUrl),
 });
 
+const savedLabReview = object<SavedLabReviewRecord>({
+  id,
+  panelId: text(64, 1),
+  panelTitleFa: text(300, 1),
+  urgency: text(64, 1),
+  headlineFa: text(500, 1),
+  childAliasFa: text(120),
+  labDateFa: text(64),
+  summaryTextFa: text(10_000),
+  activeRedFlagsFa: list(text(500), 20),
+  createdAtMs: pastTimestamp,
+  createdAtLabelFa: text(256),
+});
+
+const savedCareFollowUp = object<SavedCareFollowUpRecord>({
+  id,
+  careCardTitleFa: text(400),
+  symptomTrend: text(64, 1),
+  adherence: text(64, 1),
+  actionLevel: text(64, 1),
+  headlineFa: text(500, 1),
+  adverseFlagsFa: list(text(500), 20),
+  parentNoteFa: text(2_000),
+  handoffSummaryFa: text(10_000),
+  sentToPharmacistQueue: bool,
+  createdAtMs: pastTimestamp,
+  createdAtLabelFa: text(256),
+});
+
+const clinicalSignOff = object<ClinicalSignOffRecord>({
+  id,
+  drugId: text(120, 1),
+  kbRevision: text(120, 1),
+  contentFingerprint: text(128, 1),
+  reviewerNameFa: text(200, 1),
+  reviewerRoleFa: text(200, 1),
+  reviewerLicenseId: text(80),
+  decision: enumeration(['APPROVED_BY_CLINICIAN', 'CHANGES_REQUESTED']),
+  reviewNoteFa: text(2_000),
+  signedAtIso: text(64, 1),
+  signedAtLabelFa: text(256),
+});
+
 const snapshot = object<LocalBackupSnapshot>({
   theme: enumeration(['light', 'dark']),
   homeViewStyle: enumeration(['calm', 'orbital']),
@@ -411,6 +460,9 @@ const snapshot = object<LocalBackupSnapshot>({
   savedSyrupScans: records(syrupScan, 500),
   pharmacistConsultations: records(consultation, 1_000),
   careCards: records(careCard, 1_000),
+  savedLabReviews: optional(records(savedLabReview, 500)),
+  savedCareFollowUps: optional(records(savedCareFollowUp, 500)),
+  clinicalSignOffs: optional(records(clinicalSignOff, 500)),
 });
 
 /** Strict JSON allowlist. Invalid values fail the whole backup; no records are truncated. */

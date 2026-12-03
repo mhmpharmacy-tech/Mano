@@ -19,9 +19,13 @@ import com.example.domain.model.DoctorVisitDraft
 import com.example.domain.model.GrowthMeasurement
 import com.example.domain.model.NutritionPlanResult
 import com.example.domain.model.PediatricTreatmentPlan
+import com.example.domain.model.SavedCareFollowUpRecord
+import com.example.domain.model.SavedLabReviewRecord
 import com.example.domain.model.SavedSyrupScan
+import com.example.domain.model.ScheduledCareReminder
 import com.example.domain.model.VaccineRecord
 import com.example.domain.model.VaccineReminderSettings
+import com.example.domain.util.ClinicalSignOffRecord
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
 import kotlinx.coroutines.flow.Flow
@@ -58,6 +62,10 @@ class ManoPreferencesRepository(private val context: Context) {
   private val keySavedSyrupScans = stringPreferencesKey("saved_syrup_scans")
   private val keyTreatmentPlan = stringPreferencesKey("treatment_plan")
   private val keyGalacticSelection = stringPreferencesKey("galactic_selection")
+  private val keySavedLabReviews = stringPreferencesKey("saved_lab_reviews")
+  private val keySavedCareFollowUps = stringPreferencesKey("saved_care_follow_ups")
+  private val keyClinicalSignOffs = stringPreferencesKey("clinical_sign_offs")
+  private val keyScheduledCareReminders = stringPreferencesKey("scheduled_care_reminders")
 
   private fun scopedKey(prefix: String, uid: String): Preferences.Key<String> =
     stringPreferencesKey("${prefix}_${uid.trim().ifBlank { "guest" }}")
@@ -157,6 +165,18 @@ class ManoPreferencesRepository(private val context: Context) {
         runCatching { json.decodeFromString<GalacticSelection>(raw) }.getOrNull()
       }
     }
+
+  val savedLabReviews: Flow<List<SavedLabReviewRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keySavedLabReviews]) }
+
+  val savedCareFollowUps: Flow<List<SavedCareFollowUpRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keySavedCareFollowUps]) }
+
+  val clinicalSignOffs: Flow<List<ClinicalSignOffRecord>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyClinicalSignOffs]) }
+
+  val scheduledCareReminders: Flow<List<ScheduledCareReminder>> =
+    context.manoDataStore.data.map { prefs -> decodeList(prefs[keyScheduledCareReminders]) }
 
   fun growthHistory(uid: String?): Flow<List<GrowthMeasurement>> =
     context.manoDataStore.data.map { prefs ->
@@ -426,6 +446,59 @@ class ManoPreferencesRepository(private val context: Context) {
     }
   }
 
+  suspend fun addSavedLabReview(record: SavedLabReviewRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedLabReviewRecord> = decodeList(prefs[keySavedLabReviews])
+      val updated = (listOf(record) + current.filterNot { it.id == record.id }).take(60)
+      prefs[keySavedLabReviews] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteSavedLabReview(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedLabReviewRecord> = decodeList(prefs[keySavedLabReviews])
+      prefs[keySavedLabReviews] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun addSavedCareFollowUp(record: SavedCareFollowUpRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedCareFollowUpRecord> = decodeList(prefs[keySavedCareFollowUps])
+      val updated = (listOf(record) + current.filterNot { it.id == record.id }).take(60)
+      prefs[keySavedCareFollowUps] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun deleteSavedCareFollowUp(id: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<SavedCareFollowUpRecord> = decodeList(prefs[keySavedCareFollowUps])
+      prefs[keySavedCareFollowUps] = json.encodeToString(current.filterNot { it.id == id })
+    }
+  }
+
+  suspend fun upsertClinicalSignOff(record: ClinicalSignOffRecord) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<ClinicalSignOffRecord> = decodeList(prefs[keyClinicalSignOffs])
+      val updated = (listOf(record) + current.filterNot { it.drugId == record.drugId }).take(100)
+      prefs[keyClinicalSignOffs] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun upsertScheduledCareReminder(reminder: ScheduledCareReminder) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<ScheduledCareReminder> = decodeList(prefs[keyScheduledCareReminders])
+      val updated = (listOf(reminder) + current.filterNot { it.workName == reminder.workName }).take(25)
+      prefs[keyScheduledCareReminders] = json.encodeToString(updated)
+    }
+  }
+
+  suspend fun removeScheduledCareReminder(workName: String) {
+    context.manoDataStore.edit { prefs ->
+      val current: List<ScheduledCareReminder> = decodeList(prefs[keyScheduledCareReminders])
+      prefs[keyScheduledCareReminders] = json.encodeToString(current.filterNot { it.workName == workName })
+    }
+  }
+
   suspend fun eraseAllLocalHealthData() {
     context.manoDataStore.edit { prefs ->
       prefs.remove(keyChildProfile)
@@ -442,6 +515,9 @@ class ManoPreferencesRepository(private val context: Context) {
       prefs.remove(keyCheckedMilestones)
       prefs.remove(keyCheckedMedSafety)
       prefs.remove(keyNotifiedVaccines)
+      prefs.remove(keySavedLabReviews)
+      prefs.remove(keySavedCareFollowUps)
+      prefs.remove(keyScheduledCareReminders)
     }
   }
 

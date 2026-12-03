@@ -125,6 +125,105 @@ export async function updateCase(client, actor, caseId, action, body) {
     WHERE id=$1 AND case_id=$2 AND author_id=$3 AND author_role=$4 AND body=$5`, values);
 }
 
+const LAB_PANELS = new Set(['cbc', 'urinalysis', 'inflammation', 'iron_vitd', 'neonatal_bilirubin_tsh']);
+const LAB_URGENCIES = new Set(['URGENT_PHYSICIAN_OR_115', 'PHYSICIAN_REVIEW_RECOMMENDED', 'NEEDS_REFERENCE_RANGE', 'DISCUSS_WITH_CLINICIAN']);
+const SYMPTOM_TRENDS = new Set(['IMPROVING', 'UNCHANGED', 'WORSENING']);
+const ADHERENCE_STATES = new Set(['TAKEN_AS_DIRECTED', 'REFUSAL_OR_MISSED', 'STOPPED_EARLY']);
+const FOLLOWUP_LEVELS = new Set(['URGENT_ESCALATION', 'PHARMACIST_REVIEW', 'CONTINUE_HOME_MONITORING']);
+
+function optionalTextField(value, max) {
+  requireValue(typeof value === 'string' && value.length <= max && !value.includes('\0'));
+  return value.trim();
+}
+
+function stringArrayField(value, maxItems, maxItemLen) {
+  requireValue(Array.isArray(value) && value.length <= maxItems);
+  return value.map((item) => textField(item, maxItemLen));
+}
+
+export async function addLabReview(client, actor, body) {
+  requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
+  fields(body, ['id', 'childId', 'panelId', 'urgency', 'headlineFa', 'labDateFa', 'summaryTextFa', 'redFlags']);
+  requireValue(LAB_PANELS.has(body.panelId) && LAB_URGENCIES.has(body.urgency));
+  const values = [
+    idField(body.id),
+    idField(body.childId),
+    actor.id,
+    body.panelId,
+    body.urgency,
+    textField(body.headlineFa, 300),
+    optionalTextField(body.labDateFa, 64),
+    textField(body.summaryTextFa, 4000),
+    JSON.stringify(stringArrayField(body.redFlags, 10, 200)),
+  ];
+  const inserted = await client.query(
+    `INSERT INTO mano_care.child_lab_reviews
+      (id, child_id, family_id, panel_id, urgency, headline_fa, lab_date_fa, summary_text_fa, red_flags)
+     SELECT $1, c.id, c.family_id, $4, $5, $6, $7, $8, $9::jsonb
+     FROM mano_care.children c
+     WHERE c.id = $2 AND c.family_id = $3
+     ON CONFLICT (id) DO NOTHING`,
+    values,
+  );
+  await matchesRetry(
+    client,
+    inserted,
+    `SELECT 1 FROM mano_care.child_lab_reviews
+     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND panel_id=$4 AND urgency=$5
+       AND headline_fa=$6 AND lab_date_fa=$7 AND summary_text_fa=$8 AND red_flags=$9::jsonb`,
+    values,
+  );
+}
+
+export async function addCareFollowUp(client, actor, body) {
+  requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
+  fields(body, ['id', 'childId', 'caseId', 'careCardTitleFa', 'symptomTrend', 'adherence', 'actionLevel', 'adverseFlags', 'parentNoteFa', 'handoffSummaryFa']);
+  requireValue(
+    SYMPTOM_TRENDS.has(body.symptomTrend) &&
+      ADHERENCE_STATES.has(body.adherence) &&
+      FOLLOWUP_LEVELS.has(body.actionLevel),
+  );
+  const caseId = body.caseId === null ? null : idField(body.caseId);
+  if (caseId) {
+    const owned = await client.query(
+      'SELECT 1 FROM mano_care.cases WHERE id=$1 AND child_id=$2 AND family_id=$3 AND withdrawn_at IS NULL',
+      [caseId, idField(body.childId), actor.id],
+    );
+    requireValue(owned.rowCount === 1, 404, 'NOT_FOUND');
+  }
+  const values = [
+    idField(body.id),
+    idField(body.childId),
+    actor.id,
+    caseId,
+    textField(body.careCardTitleFa, 300),
+    body.symptomTrend,
+    body.adherence,
+    body.actionLevel,
+    JSON.stringify(stringArrayField(body.adverseFlags, 10, 200)),
+    optionalTextField(body.parentNoteFa, 1200),
+    textField(body.handoffSummaryFa, 4000),
+  ];
+  const inserted = await client.query(
+    `INSERT INTO mano_care.care_follow_ups
+      (id, child_id, family_id, case_id, care_card_title_fa, symptom_trend, adherence, action_level, adverse_flags, parent_note_fa, handoff_summary_fa)
+     SELECT $1, c.id, c.family_id, $4, $5, $6, $7, $8, $9::jsonb, $10, $11
+     FROM mano_care.children c
+     WHERE c.id = $2 AND c.family_id = $3
+     ON CONFLICT (id) DO NOTHING`,
+    values,
+  );
+  await matchesRetry(
+    client,
+    inserted,
+    `SELECT 1 FROM mano_care.care_follow_ups
+     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND case_id IS NOT DISTINCT FROM $4
+       AND care_card_title_fa=$5 AND symptom_trend=$6 AND adherence=$7 AND action_level=$8
+       AND adverse_flags=$9::jsonb AND parent_note_fa=$10 AND handoff_summary_fa=$11`,
+    values,
+  );
+}
+
 export async function workspace(client, actor) {
   const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
@@ -146,5 +245,22 @@ export async function workspace(client, actor) {
     LEFT JOIN mano_care.case_replacements incoming ON incoming.next_case_id=c.id
     LEFT JOIN mano_care.case_replacements outgoing ON outgoing.previous_case_id=c.id
     ORDER BY (r.case_id IS NOT NULL AND rr.case_id IS NULL) DESC,c.consent_at DESC,c.id DESC LIMIT 30`);
-  return { children, pharmacies, cases };
+  const { rows: [tables] } = await client.query(
+    `SELECT to_regclass('mano_care.child_lab_reviews') IS NOT NULL AS labs,
+            to_regclass('mano_care.care_follow_ups') IS NOT NULL AS followups`,
+  );
+  const labReviews = tables?.labs
+    ? (await client.query(`SELECT id, child_id AS "childId", panel_id AS "panelId", urgency,
+        headline_fa AS "headlineFa", lab_date_fa AS "labDateFa", summary_text_fa AS "summaryTextFa",
+        red_flags AS "redFlags", recorded_at AS "recordedAt"
+        FROM mano_care.child_lab_reviews ORDER BY recorded_at DESC, id DESC LIMIT 40`)).rows
+    : [];
+  const followUps = tables?.followups
+    ? (await client.query(`SELECT id, child_id AS "childId", case_id AS "caseId",
+        care_card_title_fa AS "careCardTitleFa", symptom_trend AS "symptomTrend", adherence,
+        action_level AS "actionLevel", adverse_flags AS "adverseFlags", parent_note_fa AS "parentNoteFa",
+        handoff_summary_fa AS "handoffSummaryFa", recorded_at AS "recordedAt"
+        FROM mano_care.care_follow_ups ORDER BY recorded_at DESC, id DESC LIMIT 40`)).rows
+    : [];
+  return { children, pharmacies, cases, labReviews, followUps };
 }

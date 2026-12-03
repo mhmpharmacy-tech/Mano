@@ -24,10 +24,16 @@ import com.example.domain.model.MedicationSafetyCategory
 import com.example.domain.model.MilestoneItem
 import com.example.domain.model.NutritionPlanResult
 import com.example.domain.model.PediatricTreatmentPlan
+import com.example.domain.model.SavedCareFollowUpRecord
+import com.example.domain.model.SavedLabReviewRecord
 import com.example.domain.model.SavedSyrupScan
+import com.example.domain.model.ScheduledCareReminder
 import com.example.domain.model.SourceReference
 import com.example.domain.model.SymptomFlow
 import com.example.domain.model.SymptomReferral
+import com.example.domain.util.ClinicalSignOffRecord
+import com.example.notifications.CareReminderPreset
+import com.example.notifications.CareReminderScheduler
 import com.example.domain.model.TopicCategory
 import com.example.domain.model.TreatmentDosageForm
 import com.example.domain.model.TreatmentMedicationItem
@@ -159,6 +165,14 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     prefs.savedSyrupScans.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
   val treatmentPlan: StateFlow<PediatricTreatmentPlan> =
     prefs.treatmentPlan.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PediatricTreatmentPlan())
+  val savedLabReviews: StateFlow<List<SavedLabReviewRecord>> =
+    prefs.savedLabReviews.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+  val savedCareFollowUps: StateFlow<List<SavedCareFollowUpRecord>> =
+    prefs.savedCareFollowUps.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+  val clinicalSignOffs: StateFlow<List<ClinicalSignOffRecord>> =
+    prefs.clinicalSignOffs.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+  val scheduledCareReminders: StateFlow<List<ScheduledCareReminder>> =
+    prefs.scheduledCareReminders.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
   val offlineQuestions: Flow<List<ConsultationRequestDemo>> = prefs.offlineQuestions
 
@@ -328,6 +342,74 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
 
   fun saveGalacticOrbitSelection(ringName: String, topicId: String) {
     saveGalacticSelection(ringName, topicId)
+  }
+
+  fun saveLabReviewRecord(record: SavedLabReviewRecord) {
+    viewModelScope.launch {
+      prefs.addSavedLabReview(record)
+      showToast("گزارش ساختاریافته آزمایش در پرونده کودک ذخیره شد.")
+    }
+  }
+
+  fun deleteLabReviewRecord(id: String) {
+    viewModelScope.launch {
+      prefs.deleteSavedLabReview(id)
+      showToast("سابقه آزمایش حذف شد.")
+    }
+  }
+
+  fun saveCareFollowUpRecord(record: SavedCareFollowUpRecord) {
+    viewModelScope.launch {
+      prefs.addSavedCareFollowUp(record)
+      showToast(
+        if (record.sentToPharmacistQueue) {
+          "پیگیری ذخیره و به صف بازبینی داروساز ارسال شد."
+        } else {
+          "گزارش پیگیری در پرونده کودک ذخیره شد."
+        },
+      )
+    }
+  }
+
+  fun deleteCareFollowUpRecord(id: String) {
+    viewModelScope.launch {
+      prefs.deleteSavedCareFollowUp(id)
+      showToast("سابقه پیگیری حذف شد.")
+    }
+  }
+
+  fun saveClinicalSignOff(record: ClinicalSignOffRecord) {
+    viewModelScope.launch {
+      prefs.upsertClinicalSignOff(record)
+      showToast("امضای بازبینی بالینی در دفترچه ممیزی ثبت شد.")
+    }
+  }
+
+  fun scheduleCareReminder(preset: CareReminderPreset, careCardTitleFa: String) {
+    viewModelScope.launch {
+      CareReminderScheduler.schedule(getApplication(), preset, careCardTitleFa)
+        .onSuccess { record ->
+          prefs.upsertScheduledCareReminder(record)
+          showToast("${preset.labelFa} تنظیم شد.")
+        }
+        .onFailure {
+          showToast("زمان‌بندی یادآور در این دستگاه انجام نشد.")
+        }
+    }
+  }
+
+  fun cancelCareReminder(workName: String) {
+    viewModelScope.launch {
+      CareReminderScheduler.cancel(getApplication(), workName)
+      prefs.removeScheduledCareReminder(workName)
+      showToast("یادآور زمان‌بندی‌شده لغو شد.")
+    }
+  }
+
+  fun submitFollowUpToOfflinePharmacistQueue(request: ConsultationRequestDemo) {
+    viewModelScope.launch {
+      prefs.saveOfflineQuestion(request)
+    }
   }
 
   // ==================== Search & Filters ====================

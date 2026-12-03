@@ -423,3 +423,141 @@ object VisitDraftPdfHelper {
       }
     }
 }
+
+/**
+ * Generates clean, multi-page A4 PDF sheets for pediatric care cards, structured lab summaries,
+ * home follow-up handoffs, and pharmacist clinical sign-off audit records using Android PdfDocument
+ * and the existing FileProvider configuration (zero extra permissions).
+ */
+object ClinicalReportPdfHelper {
+
+  fun createClinicalReportPdf(
+    context: Context,
+    filePrefix: String,
+    titleFa: String,
+    subtitleFa: String,
+    badgeFa: String,
+    bodyTextFa: String,
+    footerNoteFa: String = "مانو کید (MANO Kid) — ابزار کمکی مراقبت کودک؛ جایگزین تشخیص یا نسخه پزشک نیست.",
+  ): Result<CachedVisitPdf> =
+    runCatching {
+      val pageWidth = 595
+      val pageHeight = 842
+      val margin = 40
+      val usableWidth = pageWidth - (margin * 2)
+      val doc = PdfDocument()
+
+      val titlePaint =
+        TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+          color = AndroidColor.rgb(15, 92, 88)
+          textSize = 17f
+          typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        }
+      val metaPaint =
+        TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+          color = AndroidColor.rgb(71, 98, 96)
+          textSize = 11.5f
+        }
+      val bodyPaint =
+        TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+          color = AndroidColor.rgb(18, 43, 42)
+          textSize = 12.5f
+        }
+      val footerPaint =
+        TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+          color = AndroidColor.rgb(138, 60, 26)
+          textSize = 10.5f
+        }
+
+      val fullContent =
+        buildString {
+          if (subtitleFa.isNotBlank()) {
+            appendLine(subtitleFa.trim())
+            appendLine()
+          }
+          appendLine(bodyTextFa.trim())
+          if (footerNoteFa.isNotBlank()) {
+            appendLine()
+            appendLine("—")
+            appendLine(footerNoteFa.trim())
+          }
+        }
+
+      val layout =
+        StaticLayout.Builder.obtain(fullContent, 0, fullContent.length, bodyPaint, usableWidth)
+          .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+          .setLineSpacing(4f, 1.25f)
+          .build()
+
+      val ts = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
+      var lineIdx = 0
+      var pageNumber = 0
+      while (lineIdx < layout.lineCount) {
+        pageNumber += 1
+        val pageInfo = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create()
+        val page = doc.startPage(pageInfo)
+        val canvas: Canvas = page.canvas
+        var y = margin.toFloat()
+        if (pageNumber == 1) {
+          canvas.drawText(titleFa.ifBlank { "گزارش مراقبت مانو کید" }, margin.toFloat(), y + 16f, titlePaint)
+          y += 26f
+          val metaLine = buildString {
+            append("MANO Kid")
+            if (badgeFa.isNotBlank()) append(" • ").append(badgeFa)
+            append(" • ").append(ts)
+          }
+          canvas.drawText(metaLine, margin.toFloat(), y + 10f, metaPaint)
+          y += 22f
+        }
+        val maxY = pageHeight - margin - 18
+        while (lineIdx < layout.lineCount) {
+          val lineTop = layout.getLineTop(lineIdx)
+          val lineBottom = layout.getLineBottom(lineIdx)
+          val lineHeight = (lineBottom - lineTop).toFloat()
+          if (y + lineHeight > maxY) break
+          val start = layout.getLineStart(lineIdx)
+          val end = layout.getLineEnd(lineIdx)
+          val lineText = fullContent.substring(start, end).trimEnd('\n', '\r')
+          canvas.drawText(lineText, margin.toFloat(), y + bodyPaint.textSize, bodyPaint)
+          y += lineHeight
+          lineIdx += 1
+        }
+        canvas.drawText("صفحه $pageNumber • غیرتشخیصی", margin.toFloat(), (pageHeight - margin + 6).toFloat(), footerPaint)
+        doc.finishPage(page)
+      }
+
+      val safePrefix = filePrefix.replace(Regex("[^a-zA-Z0-9_-]"), "_").take(24).ifBlank { "mano_report" }
+      val outFile = File(context.cacheDir, "${safePrefix}_${System.currentTimeMillis()}.pdf")
+      FileOutputStream(outFile).use { doc.writeTo(it) }
+      doc.close()
+
+      CachedVisitPdf(
+        file = outFile,
+        fileName = outFile.name,
+        pageCount = pageNumber.coerceAtLeast(1),
+        sizeBytes = outFile.length(),
+      )
+    }
+
+  fun generateAndSharePdf(
+    context: Context,
+    filePrefix: String,
+    titleFa: String,
+    subtitleFa: String,
+    badgeFa: String,
+    bodyTextFa: String,
+    footerNoteFa: String = "مانو کید (MANO Kid) — ابزار کمکی مراقبت کودک؛ جایگزین تشخیص یا نسخه پزشک نیست.",
+  ): Result<CachedVisitPdf> =
+    createClinicalReportPdf(
+      context = context,
+      filePrefix = filePrefix,
+      titleFa = titleFa,
+      subtitleFa = subtitleFa,
+      badgeFa = badgeFa,
+      bodyTextFa = bodyTextFa,
+      footerNoteFa = footerNoteFa,
+    ).onSuccess { cached ->
+      VisitDraftPdfHelper.shareCachedPdf(context, cached, titleFa)
+    }
+}
+

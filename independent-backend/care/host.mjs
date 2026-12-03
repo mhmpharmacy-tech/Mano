@@ -7,7 +7,7 @@ import { tokenPattern } from '../policy.mjs';
 import { connectDatabase, verifyDatabase, transaction, setSession, requireValue, CareError } from './database.mjs';
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
-import { addChild, requestCare, updateCase, workspace } from './records.mjs';
+import { addCareFollowUp, addChild, addLabReview, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 
 export function careApp(pool, site, dist) {
@@ -78,6 +78,8 @@ export function careApp(pool, site, dist) {
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
+      else if(req.path==='/lab-reviews') await addLabReview(client,actor,req.body);
+      else if(req.path==='/follow-ups') await addCareFollowUp(client,actor,req.body);
       else {
         const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');

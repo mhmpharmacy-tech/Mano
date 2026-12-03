@@ -9,6 +9,8 @@ import type {
   GrowthMeasurementEntry,
   NutritionPlan,
   PharmacistConsultation,
+  SavedCareFollowUpRecord,
+  SavedLabReviewRecord,
   SavedSyrupScan,
   SavedVisitDraft,
   TimelineDosePoint,
@@ -17,6 +19,7 @@ import type {
   VaccineRecord,
   VaccineReminderSettings,
 } from '../domain/models.ts';
+import type { ClinicalSignOffRecord } from '../domain/pharmacotherapyKb.ts';
 import {
   buildTimelineSnapshot,
   formatTempC,
@@ -116,6 +119,14 @@ interface ManoContextValue {
   careCards: CareCardEntry[];
   addCareCard: (card: CareCardEntry) => void;
   deleteCareCard: (id: string) => void;
+  savedLabReviews: SavedLabReviewRecord[];
+  saveLabReview: (record: SavedLabReviewRecord) => void;
+  deleteLabReview: (id: string) => void;
+  savedCareFollowUps: SavedCareFollowUpRecord[];
+  saveCareFollowUp: (record: SavedCareFollowUpRecord) => void;
+  deleteCareFollowUp: (id: string) => void;
+  clinicalSignOffs: ClinicalSignOffRecord[];
+  saveClinicalSignOff: (record: ClinicalSignOffRecord) => void;
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
   toasts: ToastMessage[];
@@ -683,6 +694,52 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setState((prev) => ({ ...prev, careCards: prev.careCards.filter((c) => c.id !== id) }));
   }, [setState]);
 
+  const saveLabReview = useCallback(
+    (record: SavedLabReviewRecord) => {
+      setState((prev) => ({
+        ...prev,
+        savedLabReviews: [record, ...prev.savedLabReviews.filter((r) => r.id !== record.id)].slice(0, 60),
+      }));
+      notify('گزارش ساختاریافته آزمایش در پرونده کودک ذخیره شد.', 'success');
+    },
+    [notify, setState],
+  );
+
+  const deleteLabReview = useCallback((id: string) => {
+    setState((prev) => ({ ...prev, savedLabReviews: prev.savedLabReviews.filter((r) => r.id !== id) }));
+  }, [setState]);
+
+  const saveCareFollowUp = useCallback(
+    (record: SavedCareFollowUpRecord) => {
+      setState((prev) => ({
+        ...prev,
+        savedCareFollowUps: [record, ...prev.savedCareFollowUps.filter((r) => r.id !== record.id)].slice(0, 60),
+      }));
+      notify(
+        record.sentToPharmacistQueue
+          ? 'پیگیری در پرونده کودک ذخیره و به صف بازبینی داروساز ارسال شد.'
+          : 'گزارش پیگیری در پرونده کودک ذخیره شد.',
+        'success',
+      );
+    },
+    [notify, setState],
+  );
+
+  const deleteCareFollowUp = useCallback((id: string) => {
+    setState((prev) => ({ ...prev, savedCareFollowUps: prev.savedCareFollowUps.filter((r) => r.id !== id) }));
+  }, [setState]);
+
+  const saveClinicalSignOff = useCallback(
+    (record: ClinicalSignOffRecord) => {
+      setState((prev) => ({
+        ...prev,
+        clinicalSignOffs: [record, ...prev.clinicalSignOffs.filter((r) => r.drugId !== record.drugId)].slice(0, 100),
+      }));
+      notify('امضای بازبینی بالینی در دفترچه ممیزی این نسخه ثبت شد.', 'success');
+    },
+    [notify, setState],
+  );
+
   const clearAllSavedLocalData = useCallback(async () => {
     try {
       const epoch = await clearLocalSnapshot(window.localStorage, browserStorageLock, crypto.randomUUID());
@@ -710,6 +767,9 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const reviewed = prepareLocalBackupForRestore(snapshot);
     const replacement: PersistedState = {
       ...reviewed,
+      savedLabReviews: reviewed.savedLabReviews ?? [],
+      savedCareFollowUps: reviewed.savedCareFollowUps ?? [],
+      clinicalSignOffs: reviewed.clinicalSignOffs ?? [],
       storageEpoch: crypto.randomUUID(),
       onboardingSeen: true,
       treatmentPlan: normalizePlanForToday(reviewed.treatmentPlan),
@@ -781,6 +841,14 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     careCards: state.careCards,
     addCareCard,
     deleteCareCard,
+    savedLabReviews: state.savedLabReviews,
+    saveLabReview,
+    deleteLabReview,
+    savedCareFollowUps: state.savedCareFollowUps,
+    saveCareFollowUp,
+    deleteCareFollowUp,
+    clinicalSignOffs: state.clinicalSignOffs,
+    saveClinicalSignOff,
     searchOpen,
     setSearchOpen,
     toasts,
@@ -798,3 +866,8 @@ export function useMano() {
   if (!ctx) throw new Error('useMano must be used inside ManoProvider');
   return ctx;
 }
+
+export function useOptionalMano() {
+  return useContext(ManoContext);
+}
+

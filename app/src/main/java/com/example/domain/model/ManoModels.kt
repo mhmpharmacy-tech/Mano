@@ -353,4 +353,47 @@ data class ProfileSyncDiagnostic(
   val updatedAtMs: Long? = null,
 )
 
+@Serializable
+data class SavedLabReviewRecord(
+  val id: String,
+  val panelId: String,
+  val panelTitleFa: String,
+  val urgency: String,
+  val headlineFa: String,
+  val childAliasFa: String = "",
+  val labDateFa: String = "",
+  val summaryTextFa: String,
+  val activeRedFlagsFa: List<String> = emptyList(),
+  val createdAtMs: Long,
+  val createdAtLabelFa: String,
+)
+
+@Serializable
+data class SavedCareFollowUpRecord(
+  val id: String,
+  val careCardTitleFa: String,
+  val symptomTrend: String,
+  val adherence: String,
+  val actionLevel: String,
+  val headlineFa: String,
+  val adverseFlagsFa: List<String> = emptyList(),
+  val parentNoteFa: String = "",
+  val handoffSummaryFa: String,
+  val sentToPharmacistQueue: Boolean = false,
+  val createdAtMs: Long,
+  val createdAtLabelFa: String,
+)
+
+@Serializable
+data class ScheduledCareReminder(
+  val id: String,
+  val workName: String,
+  val kind: String,
+  val labelFa: String,
+  val careCardTitleFa: String,
+  val scheduledAtMs: Long,
+  val triggerAtMs: Long,
+  val triggerAtLabelFa: String,
+)
+
 
