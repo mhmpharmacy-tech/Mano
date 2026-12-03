@@ -80,6 +80,16 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
         ?: readPhoto("photo-candidates.json", "candidates", "candidate-photos", true)
     }
   }
+  val processed = remember(context, category, imageProductId, family, photo?.second) {
+    if (!family || photo?.second != false) false else runCatching {
+      val registry = context.assets.open("family-photo-library.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      val entries = registry.getJSONArray("entries")
+      (0 until entries.length()).any { index ->
+        val entry = entries.getJSONObject(index)
+        entry.optString("category") == category && entry.optString("id") == imageProductId && entry.optString("imageOrigin") == "processed_photograph"
+      }
+    }.getOrDefault(false)
+  }
   val bitmap = photo?.first
   val active = identity?.opt("active") as? String
   val form = identity?.opt("form") as? String
@@ -132,7 +142,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
   }
     if (photo != null) {
-      val status = if (photo.second) { if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
+      val status = if (photo.second) { if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else if (processed) { if (representative != null) "عکس پردازش‌شده نماینده · تأییدشده" else "عکس پردازش‌شده · تأییدشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
       Text(status, style = MaterialTheme.typography.labelSmall,
         textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
     }
