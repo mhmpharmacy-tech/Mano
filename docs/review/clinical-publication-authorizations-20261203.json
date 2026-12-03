@@ -93,7 +93,8 @@
     "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
     "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
     "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied.",
-    "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization."
+    "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization.",
+    "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending."
   ],
   "pendingClaims": [
     {
@@ -1027,6 +1028,61 @@
       "status": "pending_dual_source_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "No product linked. UpToDate indexed excerpt only; Medscape indexed news is not a verified professional pediatric monograph. Direct dual-source verification and clinical review outstanding. No dose, age regimen or product approval."
+    },
+    {
+      "id": "iron-ferrous-sulfate-initial-treatment-2026",
+      "textFa": "در کم‌خونی فقر آهن تغذیه‌ای کودک کم‌سن، گزارش بالینی AAP سال ۲۰۲۶ فروس سولفات را درمان اولیه می‌داند؛ انتخاب جایگزین باید بر اساس شرایط بالینی، تحمل و پاسخ درمانی انجام شود.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
+          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "type": "clinical report June 22 2026",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Narrative review",
+          "title": "Pediatric Oral Iron Therapy: Choosing the Right Product for Your Patient",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "type": "indexed abstract",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "UpToDate professional topic not readable; no relevant pediatric Medscape monograph retrieved. No product label, dose or clinical approval."
+    },
+    {
+      "id": "iron-encapsulated-formulation-evidence-2026",
+      "textFa": "شواهد مقایسه آهن لیپوزومال با فرآورده‌های متداول در کودکان یکسان نیست. مطالعه یک برند یا فناوری به‌تنهایی برتری همه برندها یا امکان جایگزینی مستقیم دوز را ثابت نمی‌کند.",
+      "evidence": [
+        {
+          "publisher": "Journal of Comprehensive Pediatrics",
+          "title": "Liposomal Iron Versus Ferrous Sulfate Supplementation in Infants Aged 4–6 Months with Iron Deficiency Anemia",
+          "url": "https://brieflands.com/journals/jcp/articles/165482",
+          "type": "2026 randomized trial",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Cureus",
+          "title": "Liposomal Iron vs. Conventional Iron in the Treatment of Iron Deficiency Anemia in Children",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12718472/",
+          "type": "2025 randomized trial",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Narrative review",
+          "title": "Pediatric Oral Iron Therapy: Choosing the Right Product for Your Patient",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41874103/",
+          "type": "indexed abstract",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "profileId": null,
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "UpToDate professional topic not readable; no relevant pediatric Medscape monograph retrieved. No product label, dose or clinical approval."
     }
   ]
 }
