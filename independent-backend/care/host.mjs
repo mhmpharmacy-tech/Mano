@@ -7,6 +7,7 @@ import { tokenPattern } from '../policy.mjs';
 import { connectDatabase, verifyDatabase, transaction, setSession, requireValue, CareError } from './database.mjs';
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
+import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
 import { addChild, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 
@@ -14,12 +15,19 @@ export function careApp(pool, site, dist) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
+  // Process-local pilot limits: no tokens, request bodies or forwarded addresses are stored.
+  const allowCare = createAuthLimiter({perPeer:600,total:1800});
+  const allowReady = createAuthLimiter({perPeer:60,total:120});
+  const limited = res => res.set('Retry-After','60').status(429).json({code:'RATE_LIMIT'});
   app.use((req,res,next) => {
     if (req.headers.host !== site.host) return res.sendStatus(400);
     next();
   });
   app.use('/api/care', (req,res,next) => {
-    if (req.headers['x-mano-care'] !== '1' || (req.method !== 'GET' && (req.headers.origin !== site.origin || !req.is('application/json')))) return res.sendStatus(403);
+    if (!careRequestAllowed(req.method,req.headers,site.origin,Boolean(req.is('application/json')))) return res.status(403).json({code:'NOT_ALLOWED'});
+    const peer=req.socket.remoteAddress || 'unknown';
+    if (!allowCare(peer)) return limited(res);
+    if (req.path==='/ready' && !allowReady(peer)) return limited(res);
     next();
   });
   // Report only a boolean; validate the database actually used by this HTTP service.
@@ -34,7 +42,7 @@ export function careApp(pool, site, dist) {
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
-      return res.set('Retry-After','60').status(429).json({code:'RATE_LIMIT'});
+      return limited(res);
     }
     next();
   });
@@ -47,7 +55,8 @@ export function careApp(pool, site, dist) {
   app.post('/api/care/auth/:purpose/:step',async(req,res) => {
     const {purpose,step}=req.params;
     requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
-    requireValue(req.body && typeof req.body === 'object' && !Array.isArray(req.body),400,'INVALID_INPUT');
+    const fields=step==='finish'?['response']:purpose==='register'?['invitation']:[];
+    requireValue(exactBodyFields(req.body,fields),400,'INVALID_INPUT');
     const flow=cookie(req,'__Host-mano-flow');
     if(step==='begin') {
       const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow);
@@ -74,7 +83,7 @@ export function careApp(pool, site, dist) {
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
       if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
       requireValue(req.method==='POST',404,'NOT_FOUND');
-      if(req.path==='/logout') {await client.query('SELECT mano_care.logout()');return {ok:true};}
+      if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);
