@@ -44,7 +44,7 @@ Internal pharmacist evidence review only. The international labels below are com
 | family:amoxicillin-loghman-125 | آموکسی‌سیلین لقمان — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-ejo8) | Exact local storage label not verified |
 | family:coamoxiclav-shafa-125 | کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-1kf5) | Exact local storage label not verified |
 | family:coamoxiclav-afachemi-125 | کوآموکسی‌کلاو آفا شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-nped) | Exact local storage label not verified |
-| family:faramox-bd-200 | فاراموکس بی دی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 70 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-98oj) | Exact local storage label not verified |
+| family:faramox-bd-200 | فاراموکس بی دی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 70 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-98oj) | Product-specific secondary guide located; original leaflet pending |
 | family:zoviramin-amin-120 | زوویرامین — آسیکلوویر پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر؛ یک ساشه | [Source](https://pillix.ir/medicine/med-g8ss) | Exact local storage label not verified |
 | family:oseltamivir-mahhakim-60 | اسلتامیویر ماه داروی حکیم — اسلتامیویر (به صورت فسفات) پودر تهیه محلول خوراکی 30 mg/5 mL، 60 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-yo77) | Exact local storage label not verified |
 | family:cephalexin-dana-125 | سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر | [Source](https://pillix.ir/medicine/med-r99p) | Exact local storage label not verified |
@@ -67,3 +67,7 @@ Internal pharmacist evidence review only. The international labels below are com
 ## Loprax — evidence reconciliation
 
 - [Loprax Exir 100 mg/5 mL, Ukraine registered leaflet UA/8191/01/01](https://mozdocs.kiev.ua/likiview.php?id=46470): 50 or 100 mL, original package up to 30°C; after preparation 7 days at up to 25°C or 14 days at 2–8°C, do not freeze. [Iranian pharmacy report](https://darunet.com/drugs/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/) corroborates the time limits. Iranian package leaflet remains unverified. No transfer to other cefixime brands.
+
+## Faramox BD 200 mg/5 mL (70 mL)
+
+- [Product-specific secondary guide](https://www.yadbegir.com/new/?p=71747): dry storage below 30°C before preparation; after preparation 14 days refrigerated or 7 days at room temperature, protect from freezing. Exact numerical ranges for the constituted suspension are not stated. Original Farabi package leaflet remains pending; do not transfer to other amoxicillin products.
