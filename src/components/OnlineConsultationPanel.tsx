@@ -1,3 +1,4 @@
+import {isSameVerifiedStaffSession,staffCaseDraftKey,matchesStaffReviewTransition} from '../online/staffReviewIdentity.ts';
 import { LabRangeWorksheet } from './FamilyCareIntake.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { ClinicalRuleReviewDesk } from './ClinicalRuleReviewDesk.tsx';
@@ -98,16 +99,9 @@ const PharmacistDesk: React.FC = () => {
   const pharmacyId = session.user?.pharmacyId;
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  const isCurrent = () => {
-    const current=controller.getSession();
-    return alive.current && !current.pending && current.generation===generation &&
-      current.user?.uid===session.user?.uid && current.user?.emailVerified===true &&
-      current.user?.staffRole==='pharmacist' && current.user?.staffVerified===true &&
-      !!pharmacyId && current.user?.pharmacyId===pharmacyId;
-  };
+  const isCurrent = () => alive.current && isSameVerifiedStaffSession(session,controller.getSession());
   const [cases, setCases] = useState<ParentCase[]>([]);
   const [selected, setSelected] = useState('');
-  const caseKey=(item:ParentCase)=>JSON.stringify([item.pharmacyId,item.caseId,item.createdAt,item.status,item.questionSummaryFa]);
   const [reply, setReply] = useState('');
   const [note, setNote] = useState('');
   const [attested, setAttested] = useState(false);
@@ -120,12 +114,12 @@ const PharmacistDesk: React.FC = () => {
     operationInFlight.current = true;
     setBusy(true); setError(''); setNotice('');
     try { await operation(); }
-    catch (err) { if (isCurrent()) setError(onlineErrorMessage(err)); }
+    catch (err) { if (isCurrent()) { setCases([]); setSelected(''); setReply(''); setNote(''); setAttested(false); setError(onlineErrorMessage(err)+' وضعیت فعلی پرونده را دوباره از سرور دریافت کنید.'); } }
     finally { operationInFlight.current = false; if (isCurrent()) setBusy(false); }
   };
   const updateCase = async (item: ParentCase, reviewed: boolean) => {
     if (!isCurrent() || !pharmacyId || item.pharmacyId !== pharmacyId) return;
-    if (reviewed && (item.status !== 'RECEIVED' || selected !== caseKey(item) || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000)) return;
+    if (reviewed && (item.status !== 'RECEIVED' || selected !== staffCaseDraftKey(item) || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000)) return;
     if (!reviewed && item.status !== 'PENDING') return;
     if (reviewed) setAttested(false); // A failed or uncertain send must require fresh confirmation.
     const result = await controller.call<unknown>('reviewConsultationCase', {
@@ -133,7 +127,7 @@ const PharmacistDesk: React.FC = () => {
       ...(reviewed ? { parentReply: reply.trim(), internalNote: note.trim(), pharmacistAttestation: attested } : {}),
     }, { clinical: true, expectedGeneration: generation });
     const [row] = parseParentCases([result], pharmacyId);
-    if (row.caseId !== item.caseId || row.status !== (reviewed ? 'REVIEWED' : 'RECEIVED') || row.createdAt !== item.createdAt || row.questionSummaryFa !== item.questionSummaryFa) throw new Error('INVALID_RESPONSE');
+    if (!matchesStaffReviewTransition(item,row,reviewed)) throw new Error('INVALID_RESPONSE');
     if (isCurrent()) { setCases(previous => previous.map(current => current.caseId === row.caseId ? row : current)); setSelected(''); setReply(''); setNote(''); setAttested(false); setNotice(reviewed ? 'پاسخ داروساز ثبت و برای مراقب منتشر شد.' : 'دریافت پرسش ثبت شد؛ هنوز پاسخی منتشر نشده است.'); }
   };
   return <div className="space-y-4">
@@ -141,17 +135,17 @@ const PharmacistDesk: React.FC = () => {
     <p className="text-xs leading-6">این بخش فقط برای داروساز تأییدشده و عضو فعال داروخانهٔ حساب است. حساب مدیریتی، دسترسی بررسی بالینی ندارد. «دریافت پرسش» به معنی تأیید درمان نیست.</p>
     <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(async () => {
       if (!pharmacyId) return;
-      setSelected(''); setReply(''); setNote(''); setAttested(false);
+      setCases([]); setSelected(''); setReply(''); setNote(''); setAttested(false);
       const rows = parseParentCases(await controller.call<unknown>('getPharmacyInbox', { pharmacyId, limit: 30 }, { clinical: true, expectedGeneration: generation }), pharmacyId);
       if (isCurrent()) { setCases(rows); setSelected(''); setReply(''); setNote(''); setAttested(false); if (rows.length === 0) setNotice('در فهرست فعلی پرسشی وجود ندارد.'); }
     })}>دریافت درخواست‌های داروخانهٔ من</button>
     <ClinicalRuleReviewDesk />
-    <div className="space-y-3">{cases.map(item => <article key={caseKey(item)} className="space-y-3 rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
+    <div className="space-y-3">{cases.map(item => <article key={staffCaseDraftKey(item)} className="space-y-3 rounded-2xl bg-[#F1F7F5] p-3 text-xs leading-6 dark:bg-[#192F34]">
       <p className="font-bold">{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>
       {item.status === 'PENDING' && <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => updateCase(item, false))}>ثبت دریافت این پرسش</button>}
-      {item.status === 'RECEIVED' && selected !== caseKey(item) && <button type="button" className={buttonClass} disabled={busy} onClick={() => { setSelected(caseKey(item)); setReply(''); setNote(''); setAttested(false); }}>نوشتن پاسخ برای این پرسش</button>}
-      {selected === caseKey(item) && item.status === 'RECEIVED' && <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (busy || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000) return; void perform(() => updateCase(item, true)); }}>
-        <fieldset disabled={busy} className="min-w-0"><LabRangeWorksheet key={caseKey(item)} onEdit={()=>setAttested(false)} /></fieldset>
+      {item.status === 'RECEIVED' && selected !== staffCaseDraftKey(item) && <button type="button" className={buttonClass} disabled={busy} onClick={() => { setSelected(staffCaseDraftKey(item)); setReply(''); setNote(''); setAttested(false); }}>نوشتن پاسخ برای این پرسش</button>}
+      {selected === staffCaseDraftKey(item) && item.status === 'RECEIVED' && <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (busy || !attested || reply.trim().length < 10 || reply.trim().length > 2000 || note.trim().length > 1000) return; void perform(() => updateCase(item, true)); }}>
+        <fieldset disabled={busy} className="min-w-0"><LabRangeWorksheet key={staffCaseDraftKey(item)} onEdit={()=>setAttested(false)} /></fieldset>
         <label className="block text-xs font-bold">پاسخ قابل مشاهده برای مراقب<textarea className={`${inputClass} min-h-28`} minLength={10} maxLength={2000} required value={reply} disabled={busy} onChange={event => { setReply(event.target.value); setAttested(false); }} /></label>
         <label className="block text-xs font-bold">یادداشت داخلی اختیاری؛ برای مراقب منتشر نمی‌شود<textarea className={inputClass} maxLength={1000} value={note} disabled={busy} onChange={event => { setNote(event.target.value); setAttested(false); }} /></label>
         <label className="flex min-h-[44px] items-start gap-2 text-xs leading-6"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0" required checked={attested} disabled={busy} onChange={event => setAttested(event.target.checked)} />این پرسش و متن پاسخ فعلی را شخصاً بررسی کرده‌ام و انتشار آن را با مسئولیت حرفه‌ای خود تأیید می‌کنم.</label>
