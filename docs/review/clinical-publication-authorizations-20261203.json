@@ -3,17 +3,17 @@
   "date": "2026-12-03",
   "mode": "claim_level_editorial_authorization_review_only",
   "policy": {
-    "ownerAuthorization": "User authorizes clinical educational publication of content verified against UpToDate and Medscape with citations.",
+    "ownerAuthorization": "2026-12-03: user accepts UpToDate OR a relevant authoritative reference for claim-specific clinical educational approval.",
     "scope": "Individual claims only; no product-level clinical approval, local label verification, executable dose, or deployment authorization.",
-    "requirement": "Directly supported wording, exact source URL, source type and access date; incomplete or conflicting evidence remains pending. Indexed excerpts and linked abstracts must not be represented as full monographs.",
-    "releaseGate": "Conditional owner authorization is not release approval. Direct claim-specific verification of both requested sources, clinical review, separate web/Android integration, displayed citations and exact-head CI required before publication."
+    "requirement": "Directly read a claim-specific authoritative reference (e.g. UpToDate, FDA, EMA, CDC, AAP, professional guideline, official label or appropriate systematic review). Match population, intervention, scope and strength of evidence; indexed snippets alone insufficient. Retain historical sources without implying direct verification.",
+    "releaseGate": "Evidence verification and owner authorization of individual educational wording are separate from independent clinician review, product/local label approval, executable dose, UI integration, exact-head CI and deployment."
   },
   "claims": [
     {
       "id": "montelukast-allergic-rhinitis-restriction",
       "profileId": "montelukast-oral",
       "textFa": "در رینیت آلرژیک، مونته‌لوکاست برای مواردی در نظر گرفته می‌شود که درمان‌های جایگزین پاسخ کافی نداده‌اند یا قابل تحمل نیستند.",
-      "status": "claim_supported_publication_authorized_by_owner",
+      "status": "evidence_verified_owner_authorized_education",
       "releaseStatus": "not_authorized_for_release",
       "evidence": [
         {
@@ -40,16 +40,25 @@
         }
       ],
       "releaseBlockers": [
-        "Direct claim-specific UpToDate confirmation not established; indexed excerpts are insufficient for final verification.",
-        "Verify relevant Medscape evidence and citations, obtain clinical review and exact-head CI before release."
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
       ],
-      "ownerAuthorization": "conditional_on_verified_dual_source_evidence"
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "section": "Drug Safety Communication, March 4 2020",
+        "support": "Restriction to inadequate response or intolerance to alternatives."
+      },
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording."
     },
     {
       "id": "montelukast-neuropsychiatric-boxed-warning",
       "profileId": "montelukast-oral",
       "textFa": "مونته‌لوکاست دارای هشدار جعبه‌ای FDA درباره عوارض جدی روانی و رفتاری، از جمله افکار یا رفتار خودکشی است. در صورت بروز تغییرات رفتاری یا خلقی جدید، مصرف را متوقف کرده و فوراً با پزشک تماس بگیرید.",
-      "status": "claim_supported_publication_authorized_by_owner",
+      "status": "evidence_verified_owner_authorized_education",
       "releaseStatus": "not_authorized_for_release",
       "evidence": [
         {
@@ -74,30 +83,20 @@
         }
       ],
       "releaseBlockers": [
-        "Direct claim-specific UpToDate confirmation not established; indexed excerpts are insufficient for final verification.",
-        "Verify relevant Medscape evidence and citations, obtain clinical review and exact-head CI before release."
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
       ],
-      "ownerAuthorization": "conditional_on_verified_dual_source_evidence"
-    }
-  ],
-  "limitations": [
-    "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
-    "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
-    "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
-    "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations.",
-    "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable.",
-    "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization.",
-    "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization.",
-    "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
-    "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
-    "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
-    "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
-    "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied.",
-    "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization.",
-    "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending.",
-    "K12 evidence follow-up: one new non-product educational candidate; publication remains blocked."
-  ],
-  "pendingClaims": [
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+        "section": "Drug Safety Communication, March 4 2020",
+        "support": "Boxed warning and immediate stop/contact instructions."
+      },
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording."
+    },
     {
       "id": "gastroenteritis-ors-first-line",
       "profileId": "ondansetron-oral",
@@ -125,14 +124,27 @@
           "accessed": "2026-12-03"
         }
       ],
-      "status": "pending_medscape_verification",
+      "status": "evidence_verified_owner_authorized_education",
       "releaseStatus": "not_authorized_for_release",
-      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "IDSA",
+        "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+        "section": "Recommendations 39–41",
+        "support": "Reduced-osmolarity ORS first-line; severe dehydration or shock requires urgent assessment."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
     },
     {
       "id": "gastroenteritis-ondansetron-adjunct",
       "profileId": "ondansetron-oral",
-      "textFa": "اندانسترون برای همه کودکان مبتلا به گاستروانتریت لازم نیست؛ پزشک ممکن است در موارد منتخب استفراغ مداوم که مانع ORS می‌شود از آن کمک بگیرد. این دارو جایگزین جبران مایعات نیست.",
+      "textFa": "اندانسترون برای همه کودکان مبتلا به گاستروانتریت لازم نیست؛ پزشک در مرکز درمانی ممکن است برای کودک شش‌ماهه یا بزرگ‌تر با استفراغ و کم‌آبی خفیف تا متوسط یا عدم موفقیت ORS آن را در نظر بگیرد. این دارو جایگزین جبران مایعات نیست و توصیه خوددرمانی نیست.",
       "evidence": [
         {
           "publisher": "UpToDate",
@@ -156,9 +168,22 @@
           "accessed": "2026-12-03"
         }
       ],
-      "status": "pending_medscape_verification",
+      "status": "evidence_verified_owner_authorized_education",
       "releaseStatus": "not_authorized_for_release",
-      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "Canadian Paediatric Society",
+        "url": "https://cps.ca/en/documents/position/oral-ondansetron",
+        "section": "Conclusion and recommendations",
+        "support": "Selected ED patients six months or older with vomiting and mild/moderate dehydration or failed ORS; not routine home use."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
     },
     {
       "id": "gastroenteritis-antidiarrheals",
@@ -180,9 +205,22 @@
           "accessed": "2026-12-03"
         }
       ],
-      "status": "pending_medscape_verification",
+      "status": "evidence_verified_owner_authorized_education",
       "releaseStatus": "not_authorized_for_release",
-      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "IDSA",
+        "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/",
+        "section": "Recommendation 47",
+        "support": "Do not give loperamide to children under 18 with acute diarrhea."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
     },
     {
       "id": "cold-otc-efficacy-limits",
@@ -211,10 +249,415 @@
           "accessed": "2026-12-03"
         }
       ],
-      "status": "pending_medscape_verification",
+      "status": "evidence_verified_owner_authorized_education",
       "releaseStatus": "not_authorized_for_release",
-      "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+        "section": "Consumer update",
+        "support": "Cold medicine does not hasten recovery; adverse effects can be serious."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
     },
+    {
+      "id": "eczema-topical-steroid-potency",
+      "profileId": "hydrocortisone-skin",
+      "textFa": "قدرت کورتون موضعی در اگزمای کودکان به سن، شدت و محل ضایعه بستگی دارد؛ در صورت و نواحی حساس معمولاً قدرت پایین ترجیح دارد.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Corticosteroids for Atopic Dermatitis",
+          "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/",
+          "type": "guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NICE",
+          "title": "Atopic eczema in under 12s",
+          "url": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "AAP",
+        "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/",
+        "section": "Selecting a corticosteroid",
+        "support": "Age, site, flare and potency; low-potency on face and occluded areas."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "diaper-barrier-protection",
+      "profileId": "zinc-oxide-skin",
+      "textFa": "در درماتیت تحریکی پوشک، تعویض به‌موقع پوشک، پاک‌کردن ملایم پوست و استفاده از محافظ پوستی در هر تعویض اهمیت دارد.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Nappy rash",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+          "type": "clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
+        "section": "Treatment and prevention",
+        "support": "Gentle cleansing, frequent changes and barrier cream with each change."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "tinea-avoid-unsupervised-steroids",
+      "profileId": "clotrimazole-betamethasone-skin",
+      "textFa": "مصرف خودسرانه کورتون یا ترکیب ضدقارچ و کورتون برای ضایعه مشکوک به تینیا می‌تواند بیماری را بدتر کند یا تشخیص را دشوار سازد.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Treatment of ringworm",
+          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+          "type": "guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+        "section": "Key points and overview, October 21 2026",
+        "support": "Avoid steroid-containing creams on suspected ringworm; can worsen infection."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "red-eye-urgent-referral",
+      "profileId": "ketotifen-ophthalmic",
+      "textFa": "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ نیازمند ارزیابی فوری چشم‌پزشکی است.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Acute red eye",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+          "type": "pediatric clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
+        "section": "Key point 3",
+        "support": "Sight-threatening signs require ophthalmological assessment."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "varicella-acyclovir-not-routine",
+      "profileId": "acyclovir-oral-suspension",
+      "textFa": "آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم به‌صورت روتین توصیه نمی‌شود؛ کودک پرخطر یا بیماری شدید نیازمند ارزیابی تخصصی است.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Clinical guidance for people at risk for severe varicella",
+          "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+          "type": "clinical guidance citing AAP",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
+        "section": "Acyclovir treatment, citing AAP",
+        "support": "No routine oral acyclovir for typical uncomplicated varicella in otherwise healthy children; selected risk groups and severe disease differ."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-ferritin-inflammation-2026",
+      "profileId": "supplement-iron-1",
+      "textFa": "فریتین طبیعی در حضور التهاب یا عفونت لزوماً کمبود آهن کودک را رد نمی‌کند؛ آستانه تشخیصی با شرایط بالینی و راهنمای معتبر تفسیر شود.",
+      "evidence": [
+        {
+          "publisher": "AAP",
+          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
+          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
+          "type": "2026 clinical report, indexed detailed excerpts",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "ASH",
+          "title": "American Society of Hematology 2026 guidelines for diagnosis of iron deficiency",
+          "url": "https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for",
+          "type": "guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "RCH",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+          "title": "Investigations",
+          "type": "authoritative clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Iron_deficiency/",
+        "section": "Investigations",
+        "support": "Normal ferritin does not rule out iron deficiency with infection or inflammation; thresholds vary."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "iron-accidental-overdose-urgent",
+      "profileId": "supplement-iron-1",
+      "textFa": "در شک به مصرف اتفاقی بیش از مقدار تجویزشده آهن، به‌خصوص مقدار نامشخص، فوراً برای ارزیابی با مرکز مسمومیت یا خدمات درمانی تماس بگیرید؛ منتظر علائم نمانید.",
+      "evidence": [
+        {
+          "publisher": "RCH",
+          "title": "Iron poisoning",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+          "type": "clinical practice guideline",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "NIH ODS",
+          "title": "Iron fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+          "type": "professional fact sheet",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "RCH",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+        "section": "Key points and children requiring assessment",
+        "support": "Unknown ingestion and symptomatic children need assessment; latent period possible."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "vitamin-d-infant-prevention-timing",
+      "profileId": "supplement-d3-1",
+      "textFa": "در توصیه فعلی CDC، مکمل ویتامین D شیرخوار شیرمادرخوار از روزهای نخست تولد آغاز می‌شود؛ زمان شروع و مقدار دریافتی از شیرخشک باید با دستورالعمل محلی تطبیق داده شود.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Vitamin D and Breastfeeding",
+          "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html",
+          "type": "public health guidance",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "title": "Vitamin D Deficiency and Related Disorders",
+          "url": "https://emedicine.medscape.com/article/128762-overview",
+          "type": "indexed excerpt reporting two-month start; conflicting",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "CDC",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html",
+          "title": "When and how much / breastfed infants, April 14 2026",
+          "type": "authoritative clinical guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html",
+        "section": "When and how much / breastfed infants, April 14 2026",
+        "support": "Vitamin D from shortly after birth; local regimen not inferred."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "probiotic-preterm-invasive-infection",
+      "profileId": "supplement-probiotic-4",
+      "textFa": "در نوزاد نارس، پروبیوتیک ممکن است موجب عفونت مهاجم و بالقوه کشنده شود؛ مصرف باید تنها با تصمیم تیم تخصصی انجام شود.",
+      "evidence": [
+        {
+          "publisher": "FDA",
+          "title": "FDA Raises Concerns About Probiotic Products Sold for Use in Hospitalized Preterm Infants",
+          "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+          "type": "regulatory safety communication",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "FDA",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
+        "section": "Regulatory safety communication",
+        "support": "Potential invasive, fatal infection in hospitalized preterm infants. Specialist assessment essential."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "nasal-rinse-safe-water",
+      "profileId": "saline-nasal",
+      "textFa": "برای شست‌وشوی بینی با وسیله قابل پر کردن از آب استریل، مقطر یا جوشانده و سردشده استفاده شود، نه آب مستقیم لوله‌کشی.",
+      "evidence": [
+        {
+          "publisher": "CDC",
+          "title": "Preventing Waterborne Germs at Home",
+          "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
+          "type": "public health guidance",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "CDC",
+        "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
+        "section": "Neti pots or nasal rinses, November 10 2026",
+        "support": "Distilled, sterilized or boiled and cooled water; never straight tap water."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    },
+    {
+      "id": "ivy-extract-age-and-persistence",
+      "profileId": "ivy-dry-extract-syrup",
+      "textFa": "طبق EMA، فرآورده‌های تک‌جزئی برگ عشقه تحت پوشش مونوگراف برای کودک زیر دو سال منع مصرف دارند؛ تشدید یا تداوم علائم بیش از یک هفته هنگام مصرف نیازمند ارزیابی است. این مونوگراف ترکیبات چندگیاهی را پوشش نمی‌دهد.",
+      "evidence": [
+        {
+          "publisher": "EMA",
+          "title": "Hederae helicis folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+          "type": "public regulatory summary",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "evidence_verified_owner_authorized_education",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Claim-specific support from cited source; no assertion of complete UpToDate or Medscape verification. Scope limited to educational wording.",
+      "ownerAuthorization": "2026-12-03_up_to_date_or_reliable_reference",
+      "evidenceVerification": {
+        "status": "supported_by_directly_reviewed_authoritative_source",
+        "reviewedBy": "AI-assisted source comparison; not independent clinician sign-off",
+        "date": "2026-12-03",
+        "publisher": "EMA",
+        "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+        "section": "HMPC conclusions and risks",
+        "support": "Ivy leaf medicines not for children under two; worsening or persistence beyond one week warrants assessment; combinations excluded."
+      },
+      "releaseBlockers": [
+        "Separate clinician review and exact-head CI; integrate exact approved text and visible references in web/Android. No product label, dose or deployment authorization."
+      ]
+    }
+  ],
+  "limitations": [
+    "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
+    "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
+    "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
+    "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations.",
+    "Batch 06A: four topical educational candidates added. UpToDate index entries do not establish claim-level verification; relevant Medscape text unavailable.",
+    "Batch 07: four eye/ear educational claims pending direct dual-source verification; no new release authorization.",
+    "Batch 08: four educational candidates pending dual-source verification; no additional publication authorization.",
+    "Batch 09: four new educational candidates, including a Medscape/CDC timing conflict; no additional release authorization.",
+    "Batch 10: four probiotic claims pending direct dual-source verification; Medscape general commentary insufficient for strain-specific validation. No additional release authorization.",
+    "Batch 11: four education candidates; direct dual-source verification unavailable. No additional release authorization.",
+    "Batch 12: four educational candidates added; no additional release authorization. Preliminary screening complete, not clinical validation.",
+    "Release finalization: both montelukast candidates preserve conditional owner authorization but remain blocked from actual release until source verification and all release gates are satisfied.",
+    "Sleep extension: four non-product educational candidates pending dual-source confirmation; no new publication authorization.",
+    "Iron extension: two formulation-selection education candidates based on AAP and comparative trials; direct dual-source verification and release checks remain pending.",
+    "K12 evidence follow-up: one new non-product educational candidate; publication remains blocked.",
+    "Owner broadened evidence standard on 2026-12-03; 17 claims directly source-reviewed and eligible educational wording authorized, but not released. Remaining claims require direct verification."
+  ],
+  "pendingClaims": [
     {
       "id": "asthma-spacer-counseling",
       "profileId": "salbutamol-mdi",
@@ -312,64 +755,6 @@
       "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
     },
     {
-      "id": "eczema-topical-steroid-potency",
-      "profileId": "hydrocortisone-skin",
-      "textFa": "قدرت کورتون موضعی در اگزمای کودکان به سن، شدت و محل ضایعه بستگی دارد؛ در صورت و نواحی حساس معمولاً قدرت پایین ترجیح دارد.",
-      "evidence": [
-        {
-          "publisher": "AAP",
-          "title": "Corticosteroids for Atopic Dermatitis",
-          "url": "https://www.aap.org/en/patient-care/atopic-dermatitis/treatment-of-atopic-dermatitis/corticosteroids-for-atopic-dermatitis/",
-          "type": "guidance",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "NICE",
-          "title": "Atopic eczema in under 12s",
-          "url": "https://www.nice.org.uk/guidance/cg57/chapter/Recommendations",
-          "type": "guideline",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
-    },
-    {
-      "id": "diaper-barrier-protection",
-      "profileId": "zinc-oxide-skin",
-      "textFa": "در درماتیت تحریکی پوشک، تعویض به‌موقع پوشک، پاک‌کردن ملایم پوست و استفاده از محافظ پوستی در هر تعویض اهمیت دارد.",
-      "evidence": [
-        {
-          "publisher": "RCH",
-          "title": "Nappy rash",
-          "url": "https://www.rch.org.au/clinicalguide/guideline_index/nappy_rash/",
-          "type": "clinical guideline",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
-    },
-    {
-      "id": "tinea-avoid-unsupervised-steroids",
-      "profileId": "clotrimazole-betamethasone-skin",
-      "textFa": "مصرف خودسرانه کورتون یا ترکیب ضدقارچ و کورتون برای ضایعه مشکوک به تینیا می‌تواند بیماری را بدتر کند یا تشخیص را دشوار سازد.",
-      "evidence": [
-        {
-          "publisher": "CDC",
-          "title": "Treatment of ringworm",
-          "url": "https://www.cdc.gov/ringworm/treatment/index.html",
-          "type": "guidance",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "UpToDate direct text unavailable and relevant Medscape text not retrieved. No product label, dose or clinical release authorized."
-    },
-    {
       "id": "eczema-antibiotic-stewardship",
       "profileId": "fusidic-acid-skin",
       "textFa": "در عفونت ثانویه اگزما، اگر کودک بدحالی سیستمیک ندارد، آنتی‌بیوتیک موضعی یا خوراکی به‌صورت روتین توصیه نمی‌شود؛ شدت و گستردگی عفونت باید ارزیابی شود.",
@@ -396,23 +781,6 @@
           "title": "Conjunctivitis Preferred Practice Pattern 2024",
           "url": "https://www.aao.org/education/preferred-practice-pattern/conjunctivitis-ppp-2023",
           "type": "clinical practice guideline",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape treatment text not retrieved; UpToDate linked abstract only for otitis or indexed introduction for eye topics. No product or dose approval."
-    },
-    {
-      "id": "red-eye-urgent-referral",
-      "profileId": "ketotifen-ophthalmic",
-      "textFa": "درد شدید چشم، حساسیت به نور، کاهش دید یا احتمال آسیب نافذ نیازمند ارزیابی فوری چشم‌پزشکی است.",
-      "evidence": [
-        {
-          "publisher": "RCH",
-          "title": "Acute red eye",
-          "url": "https://www.rch.org.au/clinicalguide/guideline_index/acute_red_eye/",
-          "type": "pediatric clinical guideline",
           "accessed": "2026-12-03"
         }
       ],
@@ -527,47 +895,6 @@
       "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
     },
     {
-      "id": "varicella-acyclovir-not-routine",
-      "profileId": "acyclovir-oral-suspension",
-      "textFa": "آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم به‌صورت روتین توصیه نمی‌شود؛ کودک پرخطر یا بیماری شدید نیازمند ارزیابی تخصصی است.",
-      "evidence": [
-        {
-          "publisher": "CDC",
-          "title": "Clinical guidance for people at risk for severe varicella",
-          "url": "https://www.cdc.gov/chickenpox/hcp/clinical-guidance/",
-          "type": "clinical guidance citing AAP",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape pediatric evidence unavailable; full UpToDate verification not established. No product or dose approval."
-    },
-    {
-      "id": "iron-ferritin-inflammation-2026",
-      "profileId": "supplement-iron-1",
-      "textFa": "در تفسیر کمبود آهن کودک، فریتین طبیعی در حضور التهاب لزوماً کمبود آهن را رد نمی‌کند؛ آستانه‌های تشخیصی جدید باید با سن و وضعیت بالینی تفسیر شوند.",
-      "evidence": [
-        {
-          "publisher": "AAP",
-          "title": "Prevention, Screening, Diagnosis, and Treatment of Iron Deficiency and Iron Deficiency Anemia in Infants, Children, and Adolescents",
-          "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/",
-          "type": "2026 clinical report, indexed detailed excerpts",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "ASH",
-          "title": "American Society of Hematology 2026 guidelines for diagnosis of iron deficiency",
-          "url": "https://ashpublications.org/bloodadvances/article/10/21/7353/570502/American-Society-of-Hematology-2026-guidelines-for",
-          "type": "guideline",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Full UpToDate and pediatric Medscape confirmation not established; one timing conflict explicitly recorded. No automated diagnosis, product dose or release authorized."
-    },
-    {
       "id": "iron-formulation-elemental-content",
       "profileId": "supplement-iron-3",
       "textFa": "مقدار آهن عنصری مبنای مقایسه است؛ برابری مقدار به‌تنهایی برابری اثربخشی درمانی فرآورده‌ها را ثابت نمی‌کند.",
@@ -588,54 +915,6 @@
         }
       ],
       "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Full UpToDate and pediatric Medscape confirmation not established; one timing conflict explicitly recorded. No automated diagnosis, product dose or release authorized."
-    },
-    {
-      "id": "iron-accidental-overdose-urgent",
-      "profileId": "supplement-iron-1",
-      "textFa": "در شک به بلع اتفاقی آهن بیش از مقدار تجویزشده، فوراً با اورژانس یا مرکز مسمومیت تماس بگیرید؛ منتظر بروز علائم نمانید.",
-      "evidence": [
-        {
-          "publisher": "RCH",
-          "title": "Iron poisoning",
-          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
-          "type": "clinical practice guideline",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "NIH ODS",
-          "title": "Iron fact sheet",
-          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
-          "type": "professional fact sheet",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Full UpToDate and pediatric Medscape confirmation not established; one timing conflict explicitly recorded. No automated diagnosis, product dose or release authorized."
-    },
-    {
-      "id": "vitamin-d-infant-prevention-timing",
-      "profileId": "supplement-d3-1",
-      "textFa": "در توصیه فعلی CDC، مکمل ویتامین D شیرخوار شیرمادرخوار از روزهای نخست تولد آغاز می‌شود؛ زمان شروع و مقدار دریافتی از شیرخشک باید با دستورالعمل محلی تطبیق داده شود.",
-      "evidence": [
-        {
-          "publisher": "CDC",
-          "title": "Vitamin D and Breastfeeding",
-          "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html",
-          "type": "public health guidance",
-          "accessed": "2026-12-03"
-        },
-        {
-          "publisher": "Medscape",
-          "title": "Vitamin D Deficiency and Related Disorders",
-          "url": "https://emedicine.medscape.com/article/128762-overview",
-          "type": "indexed excerpt reporting two-month start; conflicting",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_conflicting_sources",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Full UpToDate and pediatric Medscape confirmation not established; one timing conflict explicitly recorded. No automated diagnosis, product dose or release authorized."
     },
@@ -694,23 +973,6 @@
           "title": "Infantile colic: linked broader negative trial",
           "url": "https://www.uptodate.com/contents/infantile-colic-management-and-outcome/abstract/53%2C60",
           "type": "linked abstracts",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Medscape relevant pediatric strain-specific evidence unavailable. UpToDate indexed excerpts and linked abstracts do not constitute full topic confirmation. No Iranian product or dose approval."
-    },
-    {
-      "id": "probiotic-preterm-invasive-infection",
-      "profileId": "supplement-probiotic-4",
-      "textFa": "در نوزاد نارس، پروبیوتیک ممکن است موجب عفونت مهاجم و بالقوه کشنده شود؛ مصرف باید تنها با تصمیم تیم تخصصی انجام شود.",
-      "evidence": [
-        {
-          "publisher": "FDA",
-          "title": "FDA Raises Concerns About Probiotic Products Sold for Use in Hospitalized Preterm Infants",
-          "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-use-hospitalized-preterm-infants",
-          "type": "regulatory safety communication",
           "accessed": "2026-12-03"
         }
       ],
@@ -886,40 +1148,6 @@
           "title": "Dietary Supplements for Immune Function and Infectious Diseases",
           "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-Consumer/",
           "type": "consumer guidance",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
-    },
-    {
-      "id": "nasal-rinse-safe-water",
-      "profileId": "saline-nasal",
-      "textFa": "برای شست‌وشوی بینی با وسیله قابل پر کردن از آب استریل، مقطر یا جوشانده و سردشده استفاده شود، نه آب مستقیم لوله‌کشی.",
-      "evidence": [
-        {
-          "publisher": "CDC",
-          "title": "Preventing Waterborne Germs at Home",
-          "url": "https://www.cdc.gov/drinking-water/prevention/preventing-waterborne-germs-at-home.html",
-          "type": "public health guidance",
-          "accessed": "2026-12-03"
-        }
-      ],
-      "status": "pending_dual_source_verification",
-      "releaseStatus": "not_authorized_for_release",
-      "limitations": "Relevant Medscape claim-level text not retrieved; UpToDate linked references do not establish full professional validation. No product or dose approval."
-    },
-    {
-      "id": "ivy-extract-age-and-persistence",
-      "profileId": "ivy-dry-extract-syrup",
-      "textFa": "طبق EMA عصاره برگ عشقه در کودکان زیر دو سال منع مصرف دارد؛ تشدید یا تداوم علائم بیش از یک هفته هنگام مصرف نیازمند ارزیابی است.",
-      "evidence": [
-        {
-          "publisher": "EMA",
-          "title": "Hederae helicis folium",
-          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
-          "type": "public regulatory summary",
           "accessed": "2026-12-03"
         }
       ],
