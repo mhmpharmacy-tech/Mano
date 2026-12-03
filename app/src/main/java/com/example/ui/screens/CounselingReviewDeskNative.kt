@@ -28,8 +28,8 @@ import com.example.ui.components.SectionCard
    OutlinedButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text(if(expanded)"بستن پرونده" else "تکمیل پرونده مستندات")}
    if(expanded){
     Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
-     OutlinedTextField(value=draft.product,onValueChange={change(draft.copy(product=it.take(1000),sections=emptyMap()))},label={Text("نام دقیق فرآورده و سازنده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-     OutlinedTextField(value=draft.identity,onValueChange={change(draft.copy(identity=it.take(1000),sections=emptyMap()))},label={Text("شناسه بسته، شکل و غلظت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+     OutlinedTextField(value=draft.product,onValueChange={change(draft.copy(product=it.take(1000),identity="",label="",sections=emptyMap()))},label={Text("نام دقیق فرآورده و سازنده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+     OutlinedTextField(value=draft.identity,onValueChange={change(draft.copy(identity=it.take(1000),label="",sections=emptyMap()))},label={Text("شناسه بسته، شکل و غلظت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
      OutlinedTextField(value=draft.label,onValueChange={change(draft.copy(label=it.take(1000),sections=emptyMap()))},label={Text("مرجع برچسب، نسخه و تاریخ")},modifier=Modifier.fillMaxWidth(),singleLine=true)
      registry.fields.forEach{f->
       val s=draft.sections[f.id]?:CounselingReviewSection()
