@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "mode": "claim_level_editorial_authorization_review_only",
+  "policy": {
+    "ownerAuthorization": "User authorizes clinical educational publication of content verified against UpToDate and Medscape with citations.",
+    "scope": "Individual claims only; no product-level clinical approval, local label verification, executable dose, or deployment authorization.",
+    "requirement": "Directly supported wording, exact source URL, source type and access date; incomplete or conflicting evidence remains pending. Indexed excerpts and linked abstracts must not be represented as full monographs.",
+    "releaseGate": "Separate web/Android integration, verification of displayed citations and exact-head CI required before publication."
+  },
+  "claims": [
+    {
+      "id": "montelukast-allergic-rhinitis-restriction",
+      "profileId": "montelukast-oral",
+      "textFa": "در رینیت آلرژیک، مونته‌لوکاست برای مواردی در نظر گرفته می‌شود که درمان‌های جایگزین پاسخ کافی نداده‌اند یا قابل تحمل نیستند.",
+      "status": "claim_supported_publication_authorized_by_owner",
+      "releaseStatus": "pending_integration_and_release_checks",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "type": "indexed excerpt of linked guideline abstract; direct page returned no readable text",
+          "title": "The relationship between IgE and allergic disease — reference 43",
+          "url": "https://www.uptodate.com/contents/the-relationship-between-ige-and-allergic-disease/abstract/43",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "type": "accessible safety news reporting",
+          "title": "FDA Adds Boxed Warning to Montelukast Over Mental Health Risks",
+          "url": "https://www.medscape.com/viewarticle/926271",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "FDA",
+          "type": "primary regulatory safety communication",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "montelukast-neuropsychiatric-boxed-warning",
+      "profileId": "montelukast-oral",
+      "textFa": "مونته‌لوکاست دارای هشدار جعبه‌ای FDA درباره عوارض جدی روانی و رفتاری، از جمله افکار یا رفتار خودکشی است. در صورت بروز تغییرات رفتاری یا خلقی جدید، مصرف را متوقف کرده و فوراً با پزشک تماس بگیرید.",
+      "status": "claim_supported_publication_authorized_by_owner",
+      "releaseStatus": "pending_integration_and_release_checks",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "type": "indexed professional topic excerpt (adolescents and adults); direct page returned no readable text; not used to infer pediatric dose",
+          "url": "https://www.uptodate.com/contents/initiating-asthma-therapy-and-monitoring-in-adolescents-and-adults/print",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "Medscape",
+          "type": "accessible safety news reporting",
+          "url": "https://www.medscape.com/viewarticle/926271",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "FDA",
+          "type": "primary regulatory warning including pediatric caregiver instructions",
+          "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+          "published": "2020-03-04",
+          "accessed": "2026-12-03"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
+    "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched."
+  ]
+}
