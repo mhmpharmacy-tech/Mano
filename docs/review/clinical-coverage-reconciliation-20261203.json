@@ -3910,6 +3910,45 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://www.kiansalamat.com/شربت-اسلیپ-پدیابست/",
+              "type": "Iranian brand/license holder page",
+              "access": "readable indexed page text",
+              "reportedPackMl": 150,
+              "reportedMinimumAgeYears": 3,
+              "reportedIngredients": [
+                "melatonin",
+                "lemon balm",
+                "passionflower"
+              ],
+              "note": "No readable quantitative table. Page also contains inconsistent 30 mL/under-2 metadata paired with the same syrup narrative; do not treat as separate verified SKU or infant recommendation. Local brand directions differ from retail directions for older children and international brand directions."
+            },
+            {
+              "url": "https://shafacenter.com/product/syrup-pdyabst-aslyp-volume-150-ml/",
+              "type": "retailer",
+              "access": "readable indexed table text",
+              "basisMl": 10,
+              "reportedAmounts": {
+                "melatoninMg": 1,
+                "melissaOfficinalisExtractMg": 250,
+                "passifloraIncarnataExtractMg": 200,
+                "thiaminMg": 1,
+                "pyridoxineMg": 1.2,
+                "zincMg": 5
+              }
+            }
+          ],
+          "note": "Retail quantities are not manufacturer-confirmed. Zinc elemental basis, plant part, extract ratios and solvents unresolved. No pediatric regimen, age eligibility or clinical efficacy imported; preserve SOURCE_CONFLICT."
         }
       }
     },
@@ -3975,6 +4014,33 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://digionlinepharmacy.com/product/baby-sleep/",
+              "type": "retailer",
+              "access": "readable indexed composition table",
+              "basisMl": 5,
+              "reportedAmounts": {
+                "melissaOfficinalisMg": 50,
+                "passifloraIncarnataMg": 50,
+                "chamomileAqueousExtractMg": 50,
+                "thiaminMg": 0.28,
+                "pyridoxineMg": 0.35,
+                "magnesiumMg": 22.5
+              },
+              "note": "Table does not list phosphorus or melatonin. Omission does not establish absence."
+            }
+          ],
+          "note": "Quantitative retail table newly documented. Plant parts, exact chamomile species, drug-extract ratios, magnesium salt/elemental basis and phosphorus status still unresolved. Retain formulation hold; no pediatric age or regimen adopted."
         }
       }
     },
@@ -4202,6 +4268,35 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            {
+              "url": "https://shafacenter.com/product/melatonight-melatonin-drop/",
+              "type": "retailer",
+              "access": "readable indexed text",
+              "basisMl": 1,
+              "reportedMelatoninMg": 1,
+              "reportedManufacturer": "Goldaru",
+              "note": "Uses inconsistent syrup/drop terminology."
+            },
+            {
+              "url": "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+              "type": "retailer",
+              "access": "readable indexed table",
+              "basisMl": 1,
+              "reportedMelatoninMg": 1,
+              "reportedPackMl": 30
+            }
+          ],
+          "note": "Additional retailer corroborates existing reported concentration; exact local manufacturer label still absent. Reject marketing assertion of no side effects; no clinical regimen adopted."
         }
       }
     },
