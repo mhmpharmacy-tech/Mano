@@ -16,11 +16,11 @@ Matching is by explicit product key, reported active ingredient and dosage form.
 
 Web and Android pharmacist review interfaces expose independent deduplicated HTTPS links parsed from existing source and sourceSection fields. The original source descriptions remain visible. A link is not proof of source access or clinical approval. No automatic recommendation or dosing has been enabled.
 
-The [publication review ledger](review/clinical-publication-authorizations-20261203.json) contains 44 educational candidates: 2 with conditional owner authorization and 42 in pending review. All 44 have releaseStatus not_authorized_for_release. Conditional authorization applies only after verification against both requested sources (UpToDate and Medscape), not to an entire product or dose. Full direct claim-specific confirmation is not established. The ledger is review documentation, not a family-facing publication feed.
+The [publication review ledger](review/clinical-publication-authorizations-20261203.json) contains 45 educational candidates: 21 with direct authoritative-reference evidence verification and owner authorization of the educational wording, and 24 pending review. All 45 have releaseStatus not_authorized_for_release. UpToDate OR another appropriate authoritative reference is accepted under the revised owner policy; source verification is not independent clinician sign-off or approval of an entire product or dose. The ledger is review documentation, not a family-facing publication feed.
 
 ## Remaining release gates
 
-- Direct evidence review of both requested references for each candidate, resolving conflicts and documenting exact citations.
+- Direct evidence review of at least one appropriate authoritative reference for each remaining candidate, resolving conflicts and documenting exact citations.
 - Pharmacist clinical review and reconciliation of Iranian product labels, strengths, dosage forms and age restrictions.
 - Verification of web/Android source rendering and access controls; exact-head CI and real-device checks. Added regression tests cover link deduplication and rejection of unsafe schemes or credentialed URLs. Tests are not declared passed until actual execution is recorded.
 - No deployment or merge into main as part of this review.
@@ -29,7 +29,7 @@ The review-only clinical registry, product catalog and publication ledger are se
 
 ## Coverage extension — 2026-12-03
 
-All 240 medicine records are linked. Supplement coverage is 70/127 and cough coverage is 6/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
+All 240 medicine records are linked. Supplement coverage at the current milestone is 76/127 and cough coverage is 6/17. Four new review-only profiles are linked by exact reported active ingredient and dosage form. Three use manufacturer information for reported identity and one uses a retail report; physical labels, doses and clinical approval remain unverified.
 
 The [coverage reconciliation queue](review/clinical-coverage-reconciliation-20261203.json) contains 68 remaining supplement and cough records: 63 need structured identity, 2 have source conflicts, and 3 require botanical/formulation reconciliation. No identity inferred from a product name. Source URL extraction is implemented in web and Android; static inspection is not equivalent to execution of the test suites or verification of live link availability.
 
@@ -99,4 +99,4 @@ The final 14 pending records were annotated, bringing review-only identity-evide
 
 ## Authoritative-reference policy and six review-only links
 
-On 2026-12-03 the owner authorized claim-specific evidence verification using UpToDate OR another appropriate authoritative reference. Seventeen educational claims have directly reviewed supporting references and owner authorization for the educational wording; 28 await review. None is deployed or independently signed off by a clinician. Six reported identities (three Sanostol carton variants and three Eurho Vital products) are now linked to separate review-only profiles. 136 profiles, 322 links, 62 outstanding supplement/cough records. No label approval, executable dose or deployment. Exact-head CI remains outstanding. Earlier dated inventory sections are historical.
+On 2026-12-03 the owner authorized claim-specific evidence verification using UpToDate OR another appropriate authoritative reference. Twenty-one educational claims have directly reviewed supporting references and owner authorization for the educational wording; 24 await review. None is deployed or independently signed off by a clinician. Six reported identities (three Sanostol carton variants and three Eurho Vital products) are now linked to separate review-only profiles. 136 profiles, 322 links, 62 outstanding supplement/cough records. No label approval, executable dose or deployment. Exact-head CI remains outstanding. Earlier dated inventory sections are historical.
