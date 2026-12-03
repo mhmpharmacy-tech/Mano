@@ -1333,6 +1333,33 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+              "access": "direct readable NIH ODS professional fact sheet",
+              "scope": "Vitamin D conversion 1 mcg = 40 IU; excessive intake safety and age-specific upper limits; not verification of local product."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://drahmadipharmacy.com/product/ghatre-adokid-alhavi/",
+              "access": "direct readable retailer table",
+              "basisMl": null,
+              "reportedBasis": "daily serving, unspecified volume",
+              "reportedVitaminAIU": 1500,
+              "reportedVitaminDIU": 400
+            }
+          ],
+          "note": "Do not interpret daily serving as 1 mL; 15/30 mL package discrepancy remains unresolved. No current manufacturer label, vitamin chemical forms, drop calibration, or storage instructions confirmed."
         }
       }
     },
@@ -1388,6 +1415,52 @@
           "sources": [
             "https://hakimanteb.com/products/%D9%82%D8%B7%D8%B1%D9%87-a-d-drops-a-d/"
           ]
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+              "access": "direct readable NIH ODS professional fact sheet",
+              "scope": "Vitamin D conversion 1 mcg = 40 IU; excessive intake safety and age-specific upper limits; not verification of local product."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.davacenter.com/product/eurho-vital-ad-drops-30-ml/",
+              "access": "direct readable text, product specification",
+              "basisMl": 1,
+              "reportedVitaminAIU": 1500,
+              "reportedVitaminD3IU": 400,
+              "reportedVitaminD3Mcg": 10,
+              "reportedPackMl": 30,
+              "reportedManufacturer": "Hakiman Teb Kar"
+            },
+            {
+              "url": "https://limoeepharmacy.com/product/قطره-ویتامین-آ-د-یورو-ویتال/",
+              "access": "direct readable text, internally contradictory",
+              "basisMl": 1,
+              "reportedVitaminAIU": 1500,
+              "reportedVitaminDIUCandidates": [
+                400,
+                600
+              ],
+              "reportedManufacturer": "Hegmatan Darou Gharb"
+            },
+            {
+              "url": "https://darumika.com/product/قطره-خوراکی-ویتامین-آ-د-یوروویتال-a-and-d-food-supplement-d/",
+              "access": "indexed text only",
+              "reportedVitaminAForm": "retinyl palmitate",
+              "reportedVitaminDForm": "cholecalciferol"
+            }
+          ],
+          "note": "Vitamin D and manufacturer attribution conflict. Do not select either strength or merge with Hegmatan record. Chemical form and excipients require actual label."
         }
       }
     },
@@ -1464,6 +1537,46 @@
           "clinicalApproved": false,
           "labelVerified": false,
           "dose": null
+        },
+        "supplementarySourceReview20261203": {
+          "reviewedOn": "2026-12-03",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "clinicalSources": [
+            {
+              "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+              "access": "direct readable NIH ODS professional fact sheet",
+              "scope": "Vitamin D conversion 1 mcg = 40 IU; excessive intake safety and age-specific upper limits; not verification of local product."
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.kiansalamat.com/قطره-ویتامین-آد-پدیابست/",
+              "access": "direct readable Iranian brand/license-holder page; composition quantities absent from text",
+              "reportedComponents": [
+                "vitamin A",
+                "vitamin D"
+              ]
+            },
+            {
+              "url": "https://digionlinepharmacy.com/product/pedia-best-a-plus-d/",
+              "access": "direct readable table and narrative",
+              "basisMl": 1,
+              "reportedVitaminAIU": 1500,
+              "reportedVitaminAForm": "palmitate",
+              "reportedVitaminD3IU": 400,
+              "reportedVitaminDForm": "cholecalciferol",
+              "reportedPackMl": 30,
+              "reportedManufacturer": "Alhavi",
+              "reportedAuthorizationHolder": "Kian Salamat Paydar",
+              "conflict": "Narrative mentions small amounts of C and E not in active ingredient table; narrative incorrectly states 400 IU D = 2.5 mcg"
+            }
+          ],
+          "note": "Correct arithmetic: 400 IU vitamin D = 10 mcg, not 2.5 mcg. This is a unit correction, not product label verification. Additional C/E status remains unconfirmed. No retailer regimen adopted."
         }
       }
     },
