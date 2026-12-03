@@ -16,26 +16,26 @@ import com.example.ui.components.SectionCard
 @Composable fun CounselingReviewDeskNative(productName: String = ""){
  val context=LocalContext.current
  val registry=remember(context){CounselingReview.read(runCatching{context.assets.open("counseling-review.json").bufferedReader().use{it.readText()}}.getOrNull())}
- var expanded by remember{mutableStateOf(false)}
- var draft by remember{mutableStateOf(CounselingReviewDraft(product=productName))}
- var confirmed by remember{mutableStateOf(false)}
+ var expanded by remember(productName){mutableStateOf(false)}
+ var draft by remember(productName){mutableStateOf(CounselingReviewDraft(product=productName))}
+ var confirmed by remember(productName){mutableStateOf(false)}
  fun change(d:CounselingReviewDraft){draft=d;confirmed=false}
  SectionCard(modifier=Modifier.testTag("counseling_review_desk")){
   Text("پرونده مشاوره اختصاصی فرآورده",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)
-  Text("مستندسازی عمومی فرآورده برای بازبینی مستقل، نه نسخه بیمار. اطلاعات شخصی کودک یا خانواده وارد نکنید.",style=MaterialTheme.typography.bodySmall)
+  Text("مستندسازی عمومی فرآورده برای بازبینی مستقل، نه نسخه بیمار. اطلاعات شخصی کودک یا خانواده وارد نکنید. تغییر نام، شناسه بسته یا مرجع برچسب، مستندات بخش‌ها را پاک می‌کند تا اطلاعات نسخه قبلی منتقل نشود.",style=MaterialTheme.typography.bodySmall)
   if(registry==null)Text("رجیستر معتبر نیست؛ بازبینی متوقف است.",color=MaterialTheme.colorScheme.error)
   else{
    OutlinedButton(onClick={expanded=!expanded},modifier=Modifier.fillMaxWidth()){Text(if(expanded)"بستن پرونده" else "تکمیل پرونده مستندات")}
    if(expanded){
     Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
-     OutlinedTextField(value=draft.product,onValueChange={change(draft.copy(product=it.take(1000)))},label={Text("نام دقیق فرآورده و سازنده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-     OutlinedTextField(value=draft.identity,onValueChange={change(draft.copy(identity=it.take(1000)))},label={Text("شناسه بسته، شکل و غلظت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
-     OutlinedTextField(value=draft.label,onValueChange={change(draft.copy(label=it.take(1000)))},label={Text("مرجع برچسب، نسخه و تاریخ")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+     OutlinedTextField(value=draft.product,onValueChange={change(draft.copy(product=it.take(1000),sections=emptyMap()))},label={Text("نام دقیق فرآورده و سازنده")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+     OutlinedTextField(value=draft.identity,onValueChange={change(draft.copy(identity=it.take(1000),sections=emptyMap()))},label={Text("شناسه بسته، شکل و غلظت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
+     OutlinedTextField(value=draft.label,onValueChange={change(draft.copy(label=it.take(1000),sections=emptyMap()))},label={Text("مرجع برچسب، نسخه و تاریخ")},modifier=Modifier.fillMaxWidth(),singleLine=true)
      registry.fields.forEach{f->
       val s=draft.sections[f.id]?:CounselingReviewSection()
       fun section(v:CounselingReviewSection){change(draft.copy(sections=draft.sections+(f.id to v)))}
       Text(f.title,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.bodySmall)
-      var menu by remember(f.id){mutableStateOf(false)}
+      var menu by remember(productName,f.id){mutableStateOf(false)}
       val statuses=mapOf("unknown" to "نامعلوم","documented" to "مستند اولیه","not_applicable" to "عدم کاربرد گزارش‌شده")
       OutlinedButton(onClick={menu=true},modifier=Modifier.fillMaxWidth().testTag("counseling_status_"+f.id)){Text(statuses[s.status].orEmpty())}
       DropdownMenu(expanded=menu,onDismissRequest={menu=false}){statuses.forEach{(id,title)->DropdownMenuItem(text={Text(title)},onClick={section(CounselingReviewSection(status=id));menu=false})}}
