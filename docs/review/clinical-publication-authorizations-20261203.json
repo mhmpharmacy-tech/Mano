@@ -73,7 +73,8 @@
   "limitations": [
     "UpToDate full professional monographs not retrieved; only indexed excerpts and linked references used. Claims are editorial candidates backed by primary FDA source, not independent human validation of a full pediatric monograph.",
     "No user-facing runtime changed. Existing clinicalApproved, labelVerified and dose fields untouched.",
-    "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release."
+    "2026-12-03 follow-up: searches for Medscape pediatric gastroenteritis and cough guidance did not return usable relevant text; direct ondansetron reference page inaccessible. Four candidate claims recorded separately; no additional release authorization. Existing montelukast candidates remain gated by indexed-only UpToDate access and direct verification before release.",
+    "Respiratory batch 05: four new pending educational claims. No further claim satisfies the dual-source release criterion; Medscape search results did not establish the specific recommendations."
   ],
   "pendingClaims": [
     {
@@ -192,6 +193,102 @@
       "status": "pending_medscape_verification",
       "releaseStatus": "not_authorized_for_release",
       "limitations": "Medscape relevant source text not recovered; no dual-source confirmation. Not a prescription, dosing rule or brand approval."
+    },
+    {
+      "id": "asthma-spacer-counseling",
+      "profileId": "salbutamol-mdi",
+      "textFa": "هنگام استفاده از اسپری سازگار با اسپیسر، هر پاف جداگانه داده شود و ماسک یا دهانی متناسب با توانایی کودک انتخاب شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Asthma inhaler techniques in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print",
+          "type": "indexed patient education excerpt; direct page unavailable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "MedlinePlus",
+          "title": "How to use an inhaler - with spacer",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000042.htm",
+          "type": "patient instructions",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
+    },
+    {
+      "id": "asthma-ics-mouth-rinsing",
+      "profileId": "budesonide-nebulizer",
+      "textFa": "پس از مصرف کورتیکواستروئید استنشاقی، کودکی که توانایی شستن دهان دارد، دهان را با آب بشوید و آب را بیرون بریزد. برای خردسالان روش مناسب با داروساز یا پزشک بررسی شود.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Asthma inhaler techniques in children (Beyond the Basics)",
+          "url": "https://www.uptodate.com/contents/asthma-inhaler-techniques-in-children-beyond-the-basics/print",
+          "type": "indexed patient education excerpt; direct page unavailable",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "DailyMed",
+          "title": "Pulmicort Respules",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33cd9834-76df-4f26-3fa2-aab6b9eee8f2",
+          "type": "US prescribing information",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
+    },
+    {
+      "id": "asthma-ipratropium-severe-exacerbation",
+      "profileId": "ipratropium-salbutamol-nebulizer",
+      "textFa": "در حمله شدید آسم کودک، ایپراتروپیوم نبولایزری ممکن است در مرکز درمانی به درمان اصلی افزوده شود؛ این توصیه مجوز خوددرمانی با ترکیب ثابت نیست.",
+      "evidence": [
+        {
+          "publisher": "UpToDate",
+          "title": "Asthma in children younger than 12 years: Quick-relief (rescue) treatment for acute symptoms",
+          "url": "https://www.uptodate.com/contents/asthma-in-children-younger-than-12-years-quick-relief-rescue-treatment-for-acute-symptoms",
+          "type": "indexed excerpt, general rescue agents",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "WHO",
+          "title": "Recommendations for the management of asthma in children and adolescents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK622554/",
+          "type": "2026 guideline",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
+    },
+    {
+      "id": "asthma-ics-containing-management-age-6-11",
+      "profileId": "salbutamol-mdi",
+      "textFa": "طبق GINA، برنامه درمانی آسم تشخیص‌داده‌شده در کودکان ۶ تا ۱۱ سال باید حاوی کورتیکواستروئید استنشاقی باشد؛ استفاده صرف از SABA برای کنترل آسم توصیه نمی‌شود.",
+      "evidence": [
+        {
+          "publisher": "GINA",
+          "title": "2026 executive summary and key changes",
+          "url": "https://academic.oup.com/ajrccm/article/212/12/2919/8885525",
+          "type": "indexed guideline executive summary",
+          "accessed": "2026-12-03"
+        },
+        {
+          "publisher": "GINA",
+          "title": "2026 summary guide",
+          "url": "https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=28",
+          "type": "indexed guideline excerpt",
+          "accessed": "2026-12-03"
+        }
+      ],
+      "status": "pending_dual_source_verification",
+      "releaseStatus": "not_authorized_for_release",
+      "limitations": "Relevant Medscape text not recovered; complete claim-specific UpToDate verification not established. No brand, dose or treatment algorithm authorized."
     }
   ]
 }
