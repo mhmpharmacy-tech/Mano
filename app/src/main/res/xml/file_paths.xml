@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="visit_pdfs" path="visit_pdfs/" />
+    <cache-path name="scanner_captures" path="scanner_captures/" />
     <files-path name="care_exports" path="care_exports/" />
 </paths>

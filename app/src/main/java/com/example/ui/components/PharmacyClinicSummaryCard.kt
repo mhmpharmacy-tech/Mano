@@ -12,6 +12,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AssignmentTurnedIn
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Print
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -187,6 +189,16 @@ fun PharmacyClinicSummaryCard(
     )
   }
 
+  val visitSheet = remember(summary) {
+    ClinicVisitSheetExporter.build(
+      summary = summary,
+      suspensions = SuspensionDiscardTrackerEngine.loadFromPreferences(context),
+      cabinetItems = HomeMedicineCabinetEngine.loadFromPreferences(context),
+      latestOrs = PediatricOrsEngine.loadLatestFromPreferences(context),
+      g6pdShieldEnabled = G6pdActiveShieldEngine.isEnabled(context),
+    )
+  }
+
   Surface(
     color = colors.sky.container.copy(alpha = 0.36f),
     shape = ManoComponentDefaults.CardShape,
@@ -222,10 +234,38 @@ fun PharmacyClinicSummaryCard(
             color = colors.ink,
           )
           Text(
-            text = "خلاصه یک‌نگاه سن، وزن، حساسیت و نوبت‌های ۲۴س (آفلاین و قطعی)",
+            text = "خلاصه یک‌نگاه سن، وزن، تب ۲۴س، سوسپانسیون‌ها، کمد خانگی و ORS (قابل چاپ/PDF)",
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
           )
+        }
+      }
+
+      if (visitSheet.g6pdWarningFa != null) {
+        Surface(
+          color = colors.coral.container,
+          shape = RoundedCornerShape(12.dp),
+          border = BorderStroke(1.dp, colors.coral.border),
+          modifier = Modifier.fillMaxWidth().testTag("pharmacy_clinic_g6pd_alert"),
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.WarningAmber,
+              contentDescription = null,
+              tint = colors.coral.accent,
+              modifier = Modifier.size(16.dp),
+            )
+            Text(
+              text = visitSheet.g6pdWarningFa,
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.ExtraBold,
+              color = colors.coral.accentInk,
+            )
+          }
         }
       }
 
@@ -334,6 +374,37 @@ fun PharmacyClinicSummaryCard(
               color = colors.muted,
             )
           }
+          if (visitSheet.suspensionLinesFa.isNotEmpty()) {
+            Text(
+              text = "سوسپانسیون‌های فعال:",
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.Bold,
+              color = colors.sky.accentInk,
+            )
+            visitSheet.suspensionLinesFa.forEach { suspLine ->
+              Text(
+                text = "• $suspLine",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.ink,
+              )
+            }
+          }
+          if (visitSheet.overlapWarningLinesFa.isNotEmpty()) {
+            Text(
+              text = "هشدار هم‌پوشانی کمد خانگی: ${visitSheet.overlapWarningLinesFa.first()}",
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.Bold,
+              color = colors.gold.accentInk,
+            )
+          }
+          if (visitSheet.orsStatusLineFa != null) {
+            Text(
+              text = "وضعیت کم‌آبی/ORS امروز: ${visitSheet.orsStatusLineFa}",
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.SemiBold,
+              color = colors.sky.accentInk,
+            )
+          }
           if (summary.nextSafeDoseLinesFa.isNotEmpty()) {
             summary.nextSafeDoseLinesFa.forEach { safeLine ->
               Text(
@@ -354,7 +425,7 @@ fun PharmacyClinicSummaryCard(
             ManoLinkShareHelper.copyToClipboard(
               context = context,
               label = "کارت خلاصه کودک مانو",
-              text = summary.plainTextFa,
+              text = visitSheet.fullPlainTextFa,
               sensitive = true,
             )
           copied = ok
@@ -368,6 +439,40 @@ fun PharmacyClinicSummaryCard(
         leadingIcon = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
         testTag = "pharmacy_clinic_copy_btn",
       )
+
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        ManoButton(
+          text = "اشتراک‌گذاری",
+          onClick = {
+            val ok = ClinicVisitSheetExporter.shareText(context, visitSheet.fullPlainTextFa)
+            onShowFeedback(
+              if (ok) "پنجره اشتراک‌گذاری خلاصه کودک باز شد."
+              else "امکان اشتراک‌گذاری مستقیم در دسترس نبود."
+            )
+          },
+          variant = ManoButtonVariant.Secondary,
+          modifier = Modifier.weight(1f),
+          leadingIcon = Icons.Rounded.Share,
+          testTag = "pharmacy_clinic_share_btn",
+        )
+        ManoButton(
+          text = "چاپ / PDF",
+          onClick = {
+            val ok = ClinicVisitSheetExporter.printHtmlAsPdf(context, visitSheet.printableHtmlFa)
+            onShowFeedback(
+              if (ok) "برگه راست‌به‌چپ برای چاپ یا ذخیره PDF آماده شد."
+              else "امکان باز کردن سرویس چاپ سیستم نبود."
+            )
+          },
+          variant = ManoButtonVariant.Outlined,
+          modifier = Modifier.weight(1f),
+          leadingIcon = Icons.Rounded.Print,
+          testTag = "pharmacy_clinic_print_btn",
+        )
+      }
     }
   }
 }

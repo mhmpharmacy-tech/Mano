@@ -531,6 +531,10 @@ fun SymptomNavigatorScreen(
           }
         }
 
+        item(key = "pediatric_ors_tracker") {
+          com.example.ui.components.PediatricOrsTrackerCard()
+        }
+
         if (wizard.validationErrorFa != null) {
           item {
             SeverityAlert(

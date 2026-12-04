@@ -327,6 +327,8 @@ fun PediatricSuspensionReferenceCard(modifier: Modifier = Modifier) {
         }
       }
 
+      SuspensionDiscardTrackerCard()
+
       ManoInput(
         value = query,
         onValueChange = { query = it },

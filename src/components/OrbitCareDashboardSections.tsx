@@ -1,0 +1,612 @@
+import React from 'react';
+import {
+  Activity,
+  AlertOctagon,
+  Apple,
+  BookOpen,
+  BriefcaseMedical,
+  Calculator,
+  CalendarClock,
+  Check,
+  CheckCircle2,
+  ChevronLeft,
+  ClipboardList,
+  Droplets,
+  FileHeart,
+  Flag,
+  FlaskConical,
+  FolderHeart,
+  LayoutGrid,
+  MessageCircleHeart,
+  Pill,
+  Plus,
+  Settings,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  Syringe,
+  Wind,
+  Zap,
+} from 'lucide-react';
+import type { AppRoute } from '../navigation/routes.ts';
+import { toPersianDigits } from '../domain/persianNormalizer.ts';
+
+export interface OrbitCareSidebarProps {
+  childAliasFa: string;
+  ageLabel: string;
+  weightKgText: string;
+  hasProfileDetails: boolean;
+  privateCareEnabled: boolean;
+  onNavigate: (route: AppRoute) => void;
+  onOpenSearch: () => void;
+}
+
+/**
+ * Desktop RTL-Right Child Profile & Quick-Navigation Sidebar inspired by MANO Orbit Care Plus.
+ * Placed at the RTL start (right edge) on xl+ viewports to preserve natural Persian eye-scan flow.
+ */
+export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
+  childAliasFa,
+  ageLabel,
+  weightKgText,
+  hasProfileDetails,
+  privateCareEnabled,
+  onNavigate,
+  onOpenSearch,
+}) => {
+  const navItems: Array<{
+    id: string;
+    labelFa: string;
+    active?: boolean;
+    icon: React.ReactNode;
+    onClick: () => void;
+  }> = [
+    {
+      id: 'summary',
+      labelFa: 'خلاصه مراقبت',
+      active: true,
+      icon: <FileHeart aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate({ name: 'home' }),
+    },
+    {
+      id: 'visits',
+      labelFa: privateCareEnabled ? 'کارت مراقبت و ویزیت' : 'برنامه و ویزیت‌ها',
+      icon: <ClipboardList aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate(privateCareEnabled ? { name: 'care-cards' } : { name: 'treatment-plan' }),
+    },
+    {
+      id: 'medicines',
+      labelFa: 'داروها و مکمل‌ها',
+      icon: <Pill aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate({ name: 'medicines' }),
+    },
+    {
+      id: 'labs',
+      labelFa: 'آزمایش‌ها و نتایج',
+      icon: <FlaskConical aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate({ name: 'labs' }),
+    },
+    {
+      id: 'growth',
+      labelFa: 'رشد و تغذیه',
+      icon: <Apple aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate({ name: 'growth' }),
+    },
+    {
+      id: 'settings',
+      labelFa: 'پرونده و تنظیمات',
+      icon: <Settings aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate({ name: 'my-child' }),
+    },
+  ];
+
+  return (
+    <aside
+      aria-label="پرونده‌های کودک و دسترسی سریع"
+      data-testid="orbit-care-sidebar"
+      className="sticky top-24 hidden space-y-4 rounded-[28px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/95 p-4 shadow-[var(--mano-shadow-card)] backdrop-blur-sm xl:block"
+    >
+      <div className="flex items-center justify-between gap-2 px-1">
+        <span className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پرونده‌های کودک</span>
+        <FolderHeart aria-hidden="true" className="h-5 w-5 text-[var(--mano-primary)]" />
+      </div>
+
+      {/* Active Child Profile Card */}
+      <button
+        type="button"
+        onClick={() => onNavigate({ name: 'my-child' })}
+        data-testid="orbit-sidebar-child-card"
+        className="flex min-h-[64px] w-full items-center gap-3 rounded-[20px] border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)]/70 p-3 text-right transition-all hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-white shadow-xs">
+          <Sparkles aria-hidden="true" className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="font-display-fa block truncate text-sm font-bold text-[var(--mano-ink)]">
+            {hasProfileDetails ? (childAliasFa.trim() || 'کودک من') : 'ثبت مشخصات کودک'}
+          </span>
+          <span className="mt-0.5 block truncate text-[11px] font-medium text-[var(--mano-muted)]">
+            {ageLabel}{weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}
+          </span>
+        </span>
+        <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+      </button>
+
+      {/* Edit / Add Child Profile Pill */}
+      <button
+        type="button"
+        onClick={() => onNavigate({ name: 'my-child' })}
+        data-testid="orbit-sidebar-edit-child"
+        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--mano-border)] bg-[var(--mano-bg)]/80 px-3 py-2 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-primary-soft)]/50 hover:text-[var(--mano-primary)]"
+      >
+        <Plus aria-hidden="true" className="h-4 w-4 text-[var(--mano-primary)]" />
+        <span>ویرایش و تکمیل پرونده کودک</span>
+      </button>
+
+      <hr className="border-[var(--mano-border)]/80" />
+
+      {/* Section Navigation */}
+      <nav aria-label="بخش‌های پنل مراقبت" className="space-y-1">
+        {navItems.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={item.onClick}
+            data-testid={`orbit-sidebar-nav-${item.id}`}
+            className={`flex min-h-[44px] w-full items-center gap-3 rounded-[15px] px-3 py-2 text-right text-xs font-bold transition-all ${
+              item.active
+                ? 'bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] shadow-2xs ring-1 ring-[var(--mano-primary-border)]/70'
+                : 'text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
+            }`}
+          >
+            <span className={item.active ? 'text-[var(--mano-primary)]' : 'text-[var(--mano-muted)]'}>
+              {item.icon}
+            </span>
+            <span className="flex-1 truncate">{item.labelFa}</span>
+            {item.active ? (
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
+            ) : null}
+          </button>
+        ))}
+      </nav>
+
+      <button
+        type="button"
+        onClick={onOpenSearch}
+        className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-[14px] border border-dashed border-[var(--mano-border)] px-3 py-2 text-[11px] font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:text-[var(--mano-primary)]"
+      >
+        <span>جست‌وجوی سریع دارو و علائم</span>
+        <ChevronLeft aria-hidden="true" className="h-3.5 w-3.5" />
+      </button>
+    </aside>
+  );
+};
+
+/**
+ * 3-Pill Clinical Trust Strip inside the Hero Banner (from Orbit Care Plus mockup).
+ */
+export const OrbitCareHeroTrustStrip: React.FC = () => (
+  <div
+    data-testid="orbit-hero-trust-strip"
+    className="inline-flex max-w-full flex-wrap items-center gap-y-1.5 rounded-[18px] border border-[var(--mano-primary-border)]/70 bg-white/80 px-3 py-2 text-[11px] font-bold text-[var(--mano-family-hero-ink)] shadow-2xs backdrop-blur-md dark:border-white/20 dark:bg-white/10"
+  >
+    <span className="inline-flex items-center gap-1.5 pl-2.5">
+      <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+      <span>ایمنی مصرف</span>
+    </span>
+    <span aria-hidden="true" className="hidden h-3.5 w-px bg-[var(--mano-border)] sm:inline-block dark:bg-white/25" />
+    <span className="inline-flex items-center gap-1.5 px-2.5">
+      <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+      <span>برپایه منابع معتبر</span>
+    </span>
+    <span aria-hidden="true" className="hidden h-3.5 w-px bg-[var(--mano-border)] sm:inline-block dark:bg-white/25" />
+    <span className="inline-flex items-center gap-1.5 pr-2.5">
+      <Zap aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+      <span>پاسخ سریع و مستند</span>
+    </span>
+  </div>
+);
+
+export interface OrbitCareFiveActionCardsProps {
+  onNavigate: (route: AppRoute) => void;
+}
+
+/**
+ * 5-Card Orbit Care Plus Core Action Strip.
+ * Features the signature deep-emerald hero action card #1 + 4 soft clinical cards with RTL left-pointing circular arrows.
+ */
+export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> = ({ onNavigate }) => {
+  const cards: Array<{
+    id: string;
+    titleFa: string;
+    subtitleFa: string;
+    featured?: boolean;
+    icon: React.ReactNode;
+    iconBgClass: string;
+    route: AppRoute;
+  }> = [
+    {
+      id: 'pharmacist',
+      titleFa: 'مشاوره با داروساز',
+      subtitleFa: 'آماده‌سازی و پیگیری پرسش دارویی',
+      featured: true,
+      icon: <MessageCircleHeart aria-hidden="true" className="h-6 w-6 text-white" />,
+      iconBgClass: 'bg-white/18 ring-1 ring-white/25',
+      route: { name: 'ask-pharmacist' },
+    },
+    {
+      id: 'fever-dose',
+      titleFa: 'محاسبه دوز و سرنگ',
+      subtitleFa: 'محاسبه ایمن بر اساس وزن کودک',
+      icon: <Calculator aria-hidden="true" className="h-6 w-6 text-[#0F6E63] dark:text-[#6EE7D8]" />,
+      iconBgClass: 'bg-[#E5F6F2] ring-1 ring-[#BFE6DC] dark:bg-[#103937] dark:ring-[#1E5C57]',
+      route: { name: 'fever-dose' },
+    },
+    {
+      id: 'medicines',
+      titleFa: 'راهنمای دارویی',
+      subtitleFa: 'دوزینگ، هشدارها و سوسپانسیون',
+      icon: <BookOpen aria-hidden="true" className="h-6 w-6 text-[#0E7490] dark:text-[#67E8F9]" />,
+      iconBgClass: 'bg-[#E6F6FA] ring-1 ring-[#BEE6F0] dark:bg-[#103542] dark:ring-[#1C5568]',
+      route: { name: 'medicines' },
+    },
+    {
+      id: 'interactions',
+      titleFa: 'تداخلات و فاویسم',
+      subtitleFa: 'هم‌پوشانی، کمد خانگی و G6PD',
+      icon: <Pill aria-hidden="true" className="h-6 w-6 text-[#15803D] dark:text-[#86EFAC]" />,
+      iconBgClass: 'bg-[#EAF8EE] ring-1 ring-[#C3E9CE] dark:bg-[#123824] dark:ring-[#1E5A3A]',
+      route: { name: 'medicines' },
+    },
+    {
+      id: 'reminders',
+      titleFa: 'پیگیری و یادآوری',
+      subtitleFa: 'مصرف، ارزیابی و ادامه مراقبت',
+      icon: <CalendarClock aria-hidden="true" className="h-6 w-6 text-[#0F766E] dark:text-[#5EEAD4]" />,
+      iconBgClass: 'bg-[#E7F7F5] ring-1 ring-[#C2E9E4] dark:bg-[#103A38] dark:ring-[#1D5F5B]',
+      route: { name: 'treatment-plan' },
+    },
+  ];
+
+  return (
+    <section aria-label="اقدام‌های اصلی مراقبت" data-testid="orbit-five-action-strip">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {cards.map((card, index) => (
+          <button
+            key={card.id}
+            type="button"
+            onClick={() => onNavigate(card.route)}
+            data-testid={`orbit-action-card-${card.id}`}
+            className={`group relative flex min-h-[146px] flex-col items-center justify-between rounded-[24px] p-4 text-center transition-all duration-150 focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)] ${
+              index === 0 ? 'col-span-2 sm:col-span-1' : ''
+            } ${
+              card.featured
+                ? 'bg-gradient-to-br from-[#2B8A7E] via-[#136A61] to-[#0B4B49] text-white shadow-[0_12px_26px_rgba(11,75,73,0.28)] hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(11,75,73,0.34)]'
+                : 'border border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] shadow-[var(--mano-shadow-card)] hover:-translate-y-0.5 hover:border-[var(--mano-primary-border)] hover:shadow-[var(--mano-shadow-elevated)]'
+            }`}
+          >
+            <span className={`flex h-12 w-12 items-center justify-center rounded-[16px] ${card.iconBgClass}`}>
+              {card.icon}
+            </span>
+            <span className="mt-2.5 block space-y-1">
+              <span className={`font-display-fa block text-sm font-bold leading-snug ${card.featured ? 'text-white' : 'text-[var(--mano-ink)]'}`}>
+                {card.titleFa}
+              </span>
+              <span className={`block text-[11px] leading-5 ${card.featured ? 'text-white/85' : 'text-[var(--mano-muted)]'}`}>
+                {card.subtitleFa}
+              </span>
+            </span>
+            <span
+              className={`mt-2.5 flex h-7 w-7 items-center justify-center rounded-full transition-transform group-hover:-translate-x-0.5 ${
+                card.featured
+                  ? 'bg-white text-[#0E5E57]'
+                  : 'border border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-primary)] group-hover:bg-[var(--mano-primary-soft)]'
+              }`}
+            >
+              <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export interface OrbitCareThreeStatusCardsProps {
+  completedTodaySlots: number;
+  totalDailySlots: number;
+  nextVaccineTitleFa: string | null;
+  hasVaccineBirthDate: boolean;
+  onOpenEmergency: () => void;
+  onNavigate: (route: AppRoute) => void;
+}
+
+/**
+ * 3-Card Orbit Care Plus Status Row:
+ * 1) نکات ایمنی امروز (+ 1-tap emergency 115 trigger)
+ * 2) وضعیت مراقبت و پایش دوره (Corrected 4-step Persian stepper: روز ۱ ← روز ۲ ← روز ۳ ← روز ۵)
+ * 3) آخرین توصیه و پیگیری (Live treatment/vaccine summary + جزئیات link)
+ */
+export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps> = ({
+  completedTodaySlots,
+  totalDailySlots,
+  nextVaccineTitleFa,
+  hasVaccineBirthDate,
+  onOpenEmergency,
+  onNavigate,
+}) => {
+  // Determine active stage in the 4-step care journey (0..3) based on real logged slots
+  const activeStepIndex =
+    totalDailySlots === 0
+      ? 0
+      : completedTodaySlots === 0
+        ? 1
+        : completedTodaySlots < totalDailySlots
+          ? 2
+          : 3;
+
+  const steps = [
+    { labelFa: 'شروع', dayFa: 'روز ۱' },
+    { labelFa: 'ارزیابی', dayFa: 'روز ۲' },
+    { labelFa: 'ادامه', dayFa: 'روز ۳' },
+    { labelFa: 'پایان دوره', dayFa: 'روز ۵' },
+  ];
+
+  return (
+    <section aria-label="پایش و نکات امروز" data-testid="orbit-three-status-row">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {/* Card 1: نکات ایمنی امروز */}
+        <div
+          data-testid="orbit-safety-tips-card"
+          className="flex flex-col justify-between rounded-[24px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-card)]"
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+                  <ShieldCheck aria-hidden="true" className="h-[18px] w-[18px]" />
+                </span>
+                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">نکات ایمنی امروز</h2>
+              </div>
+              <ShieldAlert aria-hidden="true" className="h-4 w-4 text-[var(--mano-muted)]" />
+            </div>
+
+            <ul className="space-y-2 rounded-[16px] border border-[var(--mano-border)]/70 bg-[var(--mano-bg)]/70 p-3 text-xs leading-6 text-[var(--mano-ink)]">
+              <li className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
+                <span>رعایت دوز دارو دقیقاً بر اساس وزن و سن کودک</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
+                <span>بررسی تداخل با داروهای فعلی و سپر فاویسم (G6PD)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
+                <span>توجه به علائم هشدار و مراجعه به‌موقع به پزشک</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenEmergency}
+            data-testid="orbit-safety-emergency-btn"
+            className="mt-3 flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-danger-ink)] transition-colors hover:bg-[var(--mano-danger-soft-hover)]"
+          >
+            <span className="flex items-center gap-1.5">
+              <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <span>علائم خطر و تماس فوری ۱۱۵</span>
+            </span>
+            <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </button>
+        </div>
+
+        {/* Card 2: وضعیت مراقبت (Corrected 4-step Persian progress timeline) */}
+        <div
+          data-testid="orbit-care-status-card"
+          className="flex flex-col justify-between rounded-[24px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-card)]"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+                <Activity aria-hidden="true" className="h-[18px] w-[18px]" />
+              </span>
+              <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">وضعیت مراقبت</h2>
+            </div>
+            <span className="rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)]">
+              {totalDailySlots > 0
+                ? `${toPersianDigits(completedTodaySlots)} از ${toPersianDigits(totalDailySlots)} نوبت`
+                : 'آماده شروع'}
+            </span>
+          </div>
+
+          {/* 4-Step RTL Care Stepper */}
+          <div className="my-4 px-1">
+            <div className="relative grid grid-cols-4 gap-1">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[12%] right-[12%] top-[15px] h-[2px] border-t-2 border-dashed border-[var(--mano-primary-border)]"
+              />
+              {steps.map((step, idx) => {
+                const isDone = idx < activeStepIndex;
+                const isCurrent = idx === activeStepIndex;
+                return (
+                  <div key={step.labelFa} className="relative z-10 flex flex-col items-center text-center">
+                    <span
+                      className={`flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors ${
+                        isCurrent
+                          ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-white shadow-sm'
+                          : isDone
+                            ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                            : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+                      }`}
+                    >
+                      {idx === 0 && !isCurrent && !isDone ? (
+                        <Flag aria-hidden="true" className="h-3.5 w-3.5" />
+                      ) : isCurrent || isDone ? (
+                        <Check aria-hidden="true" className="h-4 w-4" />
+                      ) : (
+                        <span className="h-2 w-2 rounded-full bg-[var(--mano-border)]" />
+                      )}
+                    </span>
+                    <span
+                      className={`mt-2 text-xs font-bold ${
+                        isCurrent ? 'text-[var(--mano-primary)]' : 'text-[var(--mano-ink)]'
+                      }`}
+                    >
+                      {step.labelFa}
+                    </span>
+                    <span className="mt-0.5 text-[11px] font-medium text-[var(--mano-muted)]">
+                      {step.dayFa}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ name: 'treatment-plan' })}
+            className="inline-flex min-h-[40px] items-center justify-end gap-1 text-xs font-bold text-[var(--mano-primary)] hover:underline"
+          >
+            <span>مدیریت برنامه مراقبت</span>
+            <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Card 3: آخرین توصیه و پیگیری */}
+        <div
+          data-testid="orbit-latest-guidance-card"
+          className="flex flex-col justify-between rounded-[24px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-card)]"
+        >
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+                  <MessageCircleHeart aria-hidden="true" className="h-[18px] w-[18px]" />
+                </span>
+                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">آخرین پیگیری و توصیه</h2>
+              </div>
+            </div>
+
+            <div className="rounded-[16px] border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)]/55 p-3">
+              <div className="flex items-start gap-2">
+                <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+                <div className="space-y-1 text-right">
+                  <p className="text-xs font-extrabold text-[var(--mano-ink)]">
+                    {totalDailySlots > 0
+                      ? `ادامه مصرف منظم (${toPersianDigits(completedTodaySlots)} از ${toPersianDigits(totalDailySlots)} نوبت امروز)`
+                      : 'برنامه مراقبت خانگی آماده ثبت است'}
+                  </p>
+                  <p className="text-[11px] leading-5 text-[var(--mano-muted)]">
+                    {hasVaccineBirthDate && nextVaccineTitleFa
+                      ? `موعد واکسن بعدی: ${nextVaccineTitleFa} · در صورت تداوم علائم، مجدداً ارزیابی شود.`
+                      : 'در صورت تداوم تب یا علائم هشدار بیش از ۴۸ ساعت، مجدداً توسط پزشک ارزیابی شود.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate({ name: 'treatment-plan' })}
+            data-testid="orbit-latest-guidance-details-btn"
+            className="mt-3 inline-flex min-h-[40px] items-center justify-end gap-1 text-xs font-bold text-[var(--mano-primary)] hover:underline"
+          >
+            <span>مشاهده جزئیات</span>
+            <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export interface OrbitCareTopicCategoryBarProps {
+  onNavigate: (route: AppRoute) => void;
+}
+
+/**
+ * Bottom 7-Topic Quick-Category Pill Bar (Horizontally scrollable on mobile, 7-column evenly spaced on desktop).
+ */
+export const OrbitCareTopicCategoryBar: React.FC<OrbitCareTopicCategoryBarProps> = ({ onNavigate }) => {
+  const topics: Array<{
+    id: string;
+    labelFa: string;
+    icon: React.ReactNode;
+    route: AppRoute;
+  }> = [
+    {
+      id: 'meds-supplements',
+      labelFa: 'داروها و مکمل‌ها',
+      icon: <BriefcaseMedical aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'supplements-hygiene' },
+    },
+    {
+      id: 'gi-ors',
+      labelFa: 'مشکلات گوارشی و ORS',
+      icon: <Stethoscope aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'symptoms' },
+    },
+    {
+      id: 'respiratory',
+      labelFa: 'سرماخوردگی و تنفس',
+      icon: <Wind aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'symptoms' },
+    },
+    {
+      id: 'vaccines',
+      labelFa: 'ایمنی و واکسن',
+      icon: <Syringe aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'vaccines' },
+    },
+    {
+      id: 'nutrition-growth',
+      labelFa: 'تغذیه و رشد',
+      icon: <Apple aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'growth' },
+    },
+    {
+      id: 'skin-allergy',
+      labelFa: 'پوست و حساسیت',
+      icon: <Droplets aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'skin' },
+    },
+    {
+      id: 'more-topics',
+      labelFa: 'سایر موضوعات',
+      icon: <LayoutGrid aria-hidden="true" className="h-5 w-5" />,
+      route: { name: 'topics' },
+    },
+  ];
+
+  return (
+    <section
+      aria-label="دسته‌بندی سریع موضوعات مراقبت کودک"
+      data-testid="orbit-topic-category-bar"
+      className="rounded-[26px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 shadow-[var(--mano-shadow-card)]"
+    >
+      <div className="flex gap-1.5 overflow-x-auto pb-1 lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
+        {topics.map((topic) => (
+          <button
+            key={topic.id}
+            type="button"
+            onClick={() => onNavigate(topic.route)}
+            data-testid={`orbit-topic-pill-${topic.id}`}
+            className="group flex min-h-[68px] min-w-[112px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-[18px] px-2.5 py-2 text-center transition-all hover:bg-[var(--mano-primary-soft)]/70 lg:min-w-0"
+          >
+            <span className="text-[var(--mano-primary)] transition-transform group-hover:scale-105">
+              {topic.icon}
+            </span>
+            <span className="text-[11px] font-bold leading-snug text-[var(--mano-ink)] group-hover:text-[var(--mano-primary)]">
+              {topic.labelFa}
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+};

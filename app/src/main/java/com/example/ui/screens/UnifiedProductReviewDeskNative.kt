@@ -105,8 +105,10 @@ import org.json.JSONObject
     }
     if (chosen.any{nativeCatalogIdentityConflict(it,catalogRegistry)!=null}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
     else if (chosen.size == 2) {
-     NativeIngredientOverlap(chosen.mapNotNull{k->items.find{it.optString("key")==k}})
-     val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
+     val chosenProducts = chosen.mapNotNull{k->items.find{it.optString("key")==k}}
+     NativeIngredientOverlap(chosenProducts)
+     NativeCatalogHiddenOverlapPanel(chosenProducts)
+     val pair = chosenProducts
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
       NativeEvidenceComparison(pair, states)
      } else Text("مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.")
@@ -334,11 +336,41 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  val registry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val conflict=remember(p,registry){nativeCatalogIdentityConflict(p.optString("key"),registry)}
  if(conflict!=null){
-  Text("تعارض هویت و سن مصرف — تأیید نشده",fontWeight=FontWeight.Bold)
-  Text(conflict.optString("reason"))
-  Text("تا تطبیق بسته، مقایسه و توصیه مصرف انجام نشود.")
-  val refs=conflict.getJSONArray("sources")
-  SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall)}}
+  Surface(
+   color=MaterialTheme.colorScheme.errorContainer,
+   shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+   modifier=Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("product_identity_conflict"),
+  ){
+   Column(modifier=Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text("هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده",fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onErrorContainer)
+    Text(conflict.optString("reason"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onErrorContainer)
+    Text("تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.",fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onErrorContainer)
+    val refs=conflict.getJSONArray("sources")
+    SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onErrorContainer)}}
+   }
+  }
+ }
+ val standardDosing=remember(p,registry){
+  if(p.opt("clinicalApproved")==true&&p.opt("labelVerified")==true) iranianStandardDosingMatch(p,registry) else null
+ }
+ if(standardDosing!=null){
+  Surface(
+   color=MaterialTheme.colorScheme.primaryContainer,
+   shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+   modifier=Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("iranian_standard_dosing_ready"),
+  ){
+   Column(modifier=Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text("مرجع دوز استاندارد — کنترل بالینی و برچسب الزامی",fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("${standardDosing.titleFa} · غلظت: ${standardDosing.concentrationFa}",fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text(standardDosing.dosingRuleFa,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("فاصله مصرف: ${standardDosing.intervalFa}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("حد سنی: ${standardDosing.ageLimitFa}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text(standardDosing.safetyNoteFa,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    standardDosing.calibratedFormulationId?.let { formulation ->
+     InlineIranianSyringeCalculator(formulation = formulation)
+    }
+   }
+  }
  }
  val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
  val representative=related.firstOrNull()?:p
@@ -370,7 +402,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  }
  Text("ترکیبات اولیه: "+if(ing==null||ing.length()==0)missing else (0 until ing.length()).joinToString("، "){ing.optString(it)})
  Text("وضعیت شواهد: "+(states[p.optString("sourceStatus")]?:missing))
- Text("سن، دوز و برچسب: "+missing)
+ Text("سن، دوز و برچسب: "+(if(standardDosing!=null)"مرجع دوز استاندارد؛ تطبیق شرایط فردی کودک الزامی است" else missing))
  Text(if(p.isNull("photoReference"))"مرجع عکس ثبت نشده در این رجیستر" else "مرجع عکس؛ فایل و مجوز انتشار تأیید نشده")
  val photoRef=p.opt("photoReference") as? String
  val duplicates=p.optJSONArray("duplicateCandidates")

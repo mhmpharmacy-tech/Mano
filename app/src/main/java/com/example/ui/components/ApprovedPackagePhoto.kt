@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -135,7 +136,8 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
     return
   }
-  Column(modifier = Modifier.width(80.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+  val formKind = remember(category, name, form) { resolveDosageFormKind(category, name, form) }
+  Column(modifier = Modifier.width(92.dp), horizontalAlignment = Alignment.CenterHorizontally) {
   Surface(
     color = if (bitmap == null) manoCardSurface() else Color.White,
     shape = RoundedCornerShape(12.dp),
@@ -146,8 +148,12 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
       if (bitmap != null) {
         Image(bitmap = bitmap, contentDescription = if (representative != null) "تصویر نماینده برای بازبینی $imageName" else if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
       } else {
-        Text("تصویر تأیید نشده", style = MaterialTheme.typography.labelSmall,
-          textAlign = TextAlign.Center, modifier = Modifier.padding(4.dp))
+        Image(
+          painter = painterResource(formKind.drawableRes),
+          contentDescription = "${formKind.labelFa} — ${formKind.captionFa}",
+          contentScale = ContentScale.Crop,
+          modifier = Modifier.size(78.dp),
+        )
       }
     }
   }
@@ -155,6 +161,13 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
       val status = if (photo.second) { if (reconstructed) "بازسازی تصویری · عکس واقعی نیست · تأیید نشده" else if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else if (processed) { if (representative != null) "عکس پردازش‌شده نماینده · تأییدشده" else "عکس پردازش‌شده · تأییدشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
       Text(status, style = MaterialTheme.typography.labelSmall,
         textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+    } else {
+      Text(
+        formKind.captionFa,
+        style = MaterialTheme.typography.labelSmall,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.padding(top = 4.dp),
+      )
     }
   }
   if (opened && photo != null) {

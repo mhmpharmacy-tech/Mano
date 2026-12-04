@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { DOSAGE_FORM_ILLUSTRATIONS, resolveDosageFormIllustration } from './dosageFormIllustration.ts';
 import { internationalClinicalDossiersRegistry as registry, internationalDossierFor, validateInternationalDossierRegistry } from './internationalClinicalDossiers.ts';
 import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
@@ -72,4 +75,39 @@ test('draft views are restricted to internal builds and contain no dose activati
     assert.ok(source.includes('این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست'));
     assert.ok(!source.includes('بدون نیاز به تأیید داروساز'));
   }
+});
+
+const ROOT = process.cwd();
+test('all 5 dosage-form studio illustrations exist byte-identically on Web and Android and resolve cleanly', () => {
+  const files = [
+    'img_form_syrup_bottle.jpg',
+    'img_form_oral_drops.jpg',
+    'img_form_sachet_powder.jpg',
+    'img_form_formula_tin.jpg',
+    'img_form_skin_tube.jpg',
+  ];
+
+  for (const name of files) {
+    const webPath = path.join(ROOT, 'public/assets/images/forms', name);
+    const androidPath = path.join(ROOT, 'app/src/main/res/drawable', name);
+    assert.ok(fs.existsSync(webPath), `Missing Web illustration: ${webPath}`);
+    assert.ok(fs.existsSync(androidPath), `Missing Android drawable: ${androidPath}`);
+    assert.deepEqual(fs.readFileSync(webPath), fs.readFileSync(androidPath), `Byte mismatch for ${name}`);
+  }
+
+  assert.equal(resolveDosageFormIllustration('infant_formula', 'شیر خشک نان AL 110').key, 'formula_tin');
+  assert.equal(resolveDosageFormIllustration('skin_care', 'کرم سوختگی پای کودک').key, 'skin_tube');
+  assert.equal(resolveDosageFormIllustration('probiotics', 'پودر ساشه کیدی‌لاکت').key, 'sachet_powder');
+  assert.equal(resolveDosageFormIllustration('iron', 'قطره آهن لیپوزومال ففول کیدز').key, 'oral_drops');
+  assert.equal(resolveDosageFormIllustration('cough', 'شربت آویشن و عسل کودک').key, 'syrup_bottle');
+  assert.equal(DOSAGE_FORM_ILLUSTRATIONS.syrup_bottle.captionFa, 'تصویرسازی شکل دارویی · عکس واقعی بسته نیست');
+});
+
+test('original main identity conflict evidence remains available', () => {
+ for (const [key, pattern] of [['base:intrapharm-fefol-kids', /۷ میلی‌گرم.*۱۴ میلی‌گرمی/], ['family:asmavit-vitabiotics', /آسم/], ['base:nan-al110', /CMPA|پروتئین شیر گاو/], ['family:arta-baby-synbiotic-30', /۱۲ سال/]] as const) {
+  const conflict = catalogIdentityConflict(key);
+  assert.ok(conflict, key);
+  assert.match(conflict.reason, pattern);
+  assert.ok(conflict.sources.length >= 2);
+ }
 });

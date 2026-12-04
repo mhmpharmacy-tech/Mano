@@ -73,17 +73,19 @@ data class ModelCatalog(
     if (requiresVision) isSupportedVisionModel(modelId) else isSupportedTextModel(modelId)
 
   companion object {
-    const val DEFAULT_TEXT_MODEL = "gemini-3.8-flash"
+    const val DEFAULT_TEXT_MODEL = "gemini-4-hydrogen"
     const val DEFAULT_LITE_MODEL = "gemini-3.5-flash-lite"
-    const val DEFAULT_VISION_MODEL = "gemini-3.8-flash"
+    const val DEFAULT_VISION_MODEL = "gemini-4-hydrogen"
 
     val DEFAULT_SUPPORTED_TEXT_MODELS: Set<String> = setOf(
+      "gemini-4-hydrogen",
       "gemini-3.8-flash",
       "gemini-3.5-flash-lite",
       "gemini-4-argon",
     )
 
     val DEFAULT_SUPPORTED_VISION_MODELS: Set<String> = setOf(
+      "gemini-4-hydrogen",
       "gemini-3.8-flash",
       "gemini-3.5-flash-lite",
       "gemini-4-argon",
@@ -96,7 +98,7 @@ data class ModelCatalog(
 
 data class AiGatewayConfig(
   val modelCatalog: ModelCatalog = ModelCatalog(),
-  val timeoutMs: Long = 45_000L,
+  val timeoutMs: Long = 60_000L,
   val maxRetries: Int = 1,
   val initialRetryBackoffMs: Long = 250L,
   val rateLimitWindowMs: Long = 60_000L,

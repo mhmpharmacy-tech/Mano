@@ -1,6 +1,8 @@
 package com.example
 
 import android.app.Application
+import com.example.ui.components.DosageFormKind
+import com.example.ui.components.resolveDosageFormKind
 import com.example.ui.screens.ingredientReviewFor
 import com.example.ui.screens.internationalDossierFor
 import com.example.ui.screens.nativeCatalogIdentityConflict
@@ -124,5 +126,14 @@ class InternationalClinicalDossierTest {
     val rows = duplicate.getJSONArray("dossiers")
     rows.getJSONObject(1).getJSONArray("productKeys").put(rows.getJSONObject(0).getJSONArray("productKeys").getString(0))
     assertFalse(validateInternationalDossierRegistry(duplicate))
+  }
+  @Test
+  fun dosageFormResolverMapsAllCatalogFormsToCleanStudioArtwork() {
+    assertEquals(DosageFormKind.FORMULA_TIN, resolveDosageFormKind("infant_formula", "شیر خشک نان AL 110"))
+    assertEquals(DosageFormKind.SKIN_TUBE, resolveDosageFormKind("skin_care", "پماد سوختگی پای کودک"))
+    assertEquals(DosageFormKind.SACHET_POWDER, resolveDosageFormKind("probiotics", "ساشه کیدی‌لاکت"))
+    assertEquals(DosageFormKind.ORAL_DROPS, resolveDosageFormKind("iron", "قطره آهن ففول کیدز"))
+    assertEquals(DosageFormKind.SYRUP_BOTTLE, resolveDosageFormKind("cough", "شربت گیاهی سرفه کودک"))
+    assertEquals("تصویرسازی شکل دارویی · عکس واقعی بسته نیست", DosageFormKind.SYRUP_BOTTLE.captionFa)
   }
 }

@@ -494,6 +494,14 @@ fun MedicinesScreen(
           item(key = "pediatric_suspension_reference") {
             PediatricSuspensionReferenceCard()
           }
+
+          item(key = "home_medicine_cabinet") {
+            com.example.ui.components.HomeMedicineCabinetCard()
+          }
+
+          item(key = "g6pd_active_shield") {
+            com.example.ui.components.G6pdActiveShieldCard()
+          }
         }
 
         MedicinesSubTab.SYRINGE_DOSE_LAB -> {

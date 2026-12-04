@@ -10,6 +10,7 @@ const atlasUrl = (() => { try { return import.meta.glob<string>('../data/catalog
 const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
+import { resolveDosageFormIllustration } from '../domain/dosageFormIllustration.ts';
 import { candidateFiles, familyApprovedFiles, familyFiles } from './reviewPhotoAssets.ts';
 type Entry = {category: string; id: string; sha256: string; imageOrigin?: 'real_photograph' | 'processed_photograph' | 'reference_reconstruction'};
 const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
@@ -35,6 +36,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const processed = Boolean(family && approvedPath && familyLibrary.entries.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'processed_photograph');
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;
   const atlasStyle = region ? {width:84*region[2]/region[3],height:84,backgroundImage:'url('+atlasUrl+')',backgroundSize:(atlas.width/region[2]*100)+'% '+(atlas.height/region[3]*100)+'%',backgroundPosition:(region[0]/(atlas.width-region[2])*100)+'% '+(region[1]/(atlas.height-region[3])*100)+'%'} : undefined;
+  const formIllustration = resolveDosageFormIllustration(category, name, identity?.form);
   const [failedUrl, setFailedUrl] = useState<string>();
   const [opened, setOpened] = useState(false);
   const [zoomed, setZoomed] = useState(false);
@@ -76,6 +78,21 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
         </div>
         <figcaption className="mt-2 border-t border-[#DCE5DD] pt-1 text-[10px] leading-5">{atlasStyle ? 'تصویر بازسازی‌شدهٔ شکل دارویی' : 'نمای شماتیک'} · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز</figcaption>
       </figure>
-    ) : <div className={frame + " bg-[var(--mano-bg)] px-1 text-center text-[10px] font-normal leading-4 text-[#476260] dark:text-[#A4BEB9]"}>تصویر تأیید نشده</div>
+    ) : (
+      <figure className="m-0 w-[92px] shrink-0" data-testid={'dosage-form-illustration-' + productId}>
+        <div className="flex h-[80px] w-[80px] mx-auto items-center justify-center overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[#FBF9F4]">
+          <img
+            src={formIllustration.src}
+            alt={formIllustration.labelFa + ' — ' + formIllustration.captionFa}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <figcaption className="mt-1 text-center text-[10px] leading-4 font-normal text-[#476260] dark:text-[#A4BEB9]">
+          {formIllustration.captionFa}
+        </figcaption>
+      </figure>
+    )
   );
 }

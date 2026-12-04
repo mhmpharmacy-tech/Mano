@@ -11,6 +11,8 @@ import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { PediatricSuspensionReferenceCard } from '../components/PediatricSuspensionReferenceCard.tsx';
+import { HomeMedicineCabinetCard } from '../components/HomeMedicineCabinetCard.tsx';
+import { G6pdActiveShieldCard } from '../components/G6pdActiveShieldCard.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import {
   DOSAGE_FORM_FILTERS,
@@ -217,6 +219,12 @@ export const MedicinesScreen: React.FC = () => {
 
       {/* Pediatric Suspensions & Post-Reconstitution Shelf-Life Reference */}
       <PediatricSuspensionReferenceCard />
+
+      {/* Home Pediatric Medicine Cabinet & Overlap Auditor */}
+      <HomeMedicineCabinetCard />
+
+      {/* Active G6PD / Favism Shield */}
+      <G6pdActiveShieldCard />
 
       {/* 8-Step Medication Safety Checklist */}
       <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-4 shadow-xs">
