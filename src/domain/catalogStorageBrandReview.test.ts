@@ -202,3 +202,26 @@ test('Fefol Kids exact 7 mg/mL storage is conditional and 14 mg remains locked',
  const c=catalogIdentityConflict('base:intrapharm-fefol-kids');assert.ok(c);assert.equal(c.clinicalApproved,false);assert.match(c.reason,/ففولیپو.*کپسول/);
  assert.equal(data.items.find(p=>p.key==='base:intrapharm-fefol-kids')?.reportedIdentity?.strength,null);
 });
+
+
+test('Peliom and Peliom Plus storage reports are independent and do not infer opened-bottle shelf life',()=>{
+ for(const key of ['family:peliom-behshad','family:peliom-plus-behshad-120']){
+  const r=productStorageEvidence(key);assert.ok(r);assert.match(r.before,/۳۰/);assert.match(r.after,/مشخص نشده/);assert.match(r.discard,/مشخص نشده/);
+ }
+ assert.notDeepEqual(productStorageEvidence('family:peliom-behshad')?.sources,productStorageEvidence('family:peliom-plus-behshad-120')?.sources);
+});
+
+
+test('Thymex variants and Nestle formula storage remain scope-specific',()=>{
+ const ordinary=productStorageEvidence('family:thymex-irandarouk');assert.ok(ordinary);assert.match(ordinary.before,/۲۵/);assert.match(ordinary.discard,/مشخص نشده/);
+ const plus=productStorageEvidence('family:thymex-plus-irandarouk-140');assert.ok(plus);assert.match(plus.before,/تعارض.*۲۵.*۳۰/);assert.match(plus.discard,/مشخص نشده/);
+ for(const key of ['family:nan-expertpro-lf','family:nan-comfort']){const r=productStorageEvidence(key);assert.ok(r);assert.match(r.discard,/۳ هفته/);assert.match(r.after,/باقیمانده.*دور ریخته/);}
+ const conflict=catalogIdentityConflict('base:nan-al110');assert.ok(conflict);assert.match(conflict.reason,/تغییر نام و بسته‌بندی/);assert.equal(conflict.clinicalApproved,false);
+});
+
+
+test('Sam Health and Vitaglobin storage remains provisional and exact-product scoped',()=>{
+ const a=productStorageEvidence('family:sam-health-colostrum-lysine-30');assert.ok(a);assert.match(a.before,/۳۰ درجه/);assert.match(a.discard,/مشخص نشده/);
+ const b=productStorageEvidence('family:vitane-vitaglobin-tonic-200');assert.ok(b);assert.match(b.discard,/۳۰ روز.*نیست/);assert.match(b.after,/الزام یخچال مشخص نشده/);
+ assert.equal(productStorageEvidence('family:nan-althera'),undefined);
+});
