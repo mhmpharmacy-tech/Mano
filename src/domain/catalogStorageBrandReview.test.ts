@@ -202,3 +202,11 @@ test('Fefol Kids exact 7 mg/mL storage is conditional and 14 mg remains locked',
  const c=catalogIdentityConflict('base:intrapharm-fefol-kids');assert.ok(c);assert.equal(c.clinicalApproved,false);assert.match(c.reason,/ففولیپو.*کپسول/);
  assert.equal(data.items.find(p=>p.key==='base:intrapharm-fefol-kids')?.reportedIdentity?.strength,null);
 });
+
+
+test('Peliom and Peliom Plus storage reports are independent and do not infer opened-bottle shelf life',()=>{
+ for(const key of ['family:peliom-behshad','family:peliom-plus-behshad-120']){
+  const r=productStorageEvidence(key);assert.ok(r);assert.match(r.before,/۳۰/);assert.match(r.after,/مشخص نشده/);assert.match(r.discard,/مشخص نشده/);
+ }
+ assert.notDeepEqual(productStorageEvidence('family:peliom-behshad')?.sources,productStorageEvidence('family:peliom-plus-behshad-120')?.sources);
+});

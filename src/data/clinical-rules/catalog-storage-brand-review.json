@@ -876,6 +876,24 @@
         "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
         "https://darunet.com/product/interpharm-fefol-kids-drops/"
       ]
+    },
+    {
+      "key": "family:peliom-behshad",
+      "before": "منبع داروخانه‌ای نگهداری کمتر از ۳۰ درجه و دور از نور را گزارش می‌کند؛ تفکیک شرایط بسته باز و بسته نشده مشخص نشده؛ برچسب اصلی بررسی شود.",
+      "after": "شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یا عدم الزام یخچال تأیید نشده.",
+      "discard": "مهلت مصرف پس از بازشدن مشخص نشده؛ از پلیوم پلاس یا شربت دیگر منتقل نشود.",
+      "sources": [
+        "https://darunex.com/product/polyum-behshad-daro-syrup/"
+      ]
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "before": "منبع داروخانه‌ای برای پلیوم پلاس ۱۲۰ میلی‌لیتری نگهداری زیر ۳۰ درجه را گزارش می‌کند؛ مرحله قبل یا پس از بازشدن تفکیک نشده.",
+      "after": "شرایط اختصاصی پس از بازشدن مشخص نشده؛ الزام یخچال تأیید نشده.",
+      "discard": "مهلت مصرف پس از بازشدن مشخص نشده؛ دستور پلیوم ساده قابل انتقال نیست.",
+      "sources": [
+        "https://darunex.com/product/pelium-plus-behshad-daro-syrup/"
+      ]
     }
   ],
   "identityConflicts": [

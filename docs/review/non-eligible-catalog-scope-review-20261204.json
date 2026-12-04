@@ -83,7 +83,7 @@
       "src/data/clinical-rules/catalog-storage-brand-review.json",
       "docs/review/reconstitution-storage-review-20261204.md"
     ],
-    "provisionalStorageRecords": 39,
+    "provisionalStorageRecords": 41,
     "iranLeafletVerifiedStorageRecords": 0,
     "reconstitutionQueueTotal": 37,
     "reconstitutionWithoutIranManufacturerLeaflet": 26,

@@ -122,13 +122,22 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/",
+        "https://www.darooha.com/brands/tamavir-60-mg-5ml"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_PRODUCT_IDENTITY_REFERENCE_FOUND_EXACT_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Daroomaroo lists Tamavir 60 mg/5 mL powder for suspension 75 mL, Tosee Bazargani Darouei Sobhan, Iran. Do not use Tamavir 75 mg capsule, Influv ir, Tamiflu 6 mg/mL or other generic photos. No exact carton or local reconstitution leaflet visually confirmed.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:alltone-folimax-30",
@@ -225,13 +234,26 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/"
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/",
+        "https://www.jahaneshimi.com/41349/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85/",
+        "https://darunex.com/product/polyum-behshad-daro-syrup/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ACQUISITION",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "secondary_editorial_reference",
+        "imageUrl": "https://www.jahaneshimi.com/wp-content/uploads/2022/05/%D8%AA%D8%AF%D8%A7%D8%AE%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C-%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85.jpg",
+        "observed": "Peliom (not Plus), HERBACEUTICS, dark bottle white cap, green-and-white carton with Persian name and 120 mL. Visible source watermark; preserve original provenance, do not remove watermark. Older 2022 visual reference, current carton not independently verified.",
+        "originalAcquired": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "candidatePrepared": false
+      }
     },
     {
       "productKey": "family:peliom-plus-behshad-120",
@@ -246,13 +268,24 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
+        "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+        "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+        "https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_PRODUCT_PAGE_FOUND_EXACT_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Iranian product pages report 120 mL Pelargonium plus ivy. Image search returned ordinary Peliom, not Plus. No reuse, no invented carton. Exact image still unverified.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:thymex-irandarouk",
