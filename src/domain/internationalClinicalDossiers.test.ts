@@ -150,3 +150,14 @@ test('melatonin dossier retains age, behavioral, formulation and long-term evide
  assert.ok(d.warningsFa.some(w=>w.includes('اختلال تنفس')&&w.includes('اورژانس')));
  assert.ok(d.sources.some(s=>s.url==='https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2843284'));
 });
+
+
+test('probiotic dossier distinguishes strain-specific evidence, competing guidelines and high-risk populations',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_probiotics_synbiotics');assert.ok(d);assert.equal(d.productKeys.length,10);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.match(d.ageRestrictionFa,/نوزاد نارس.*کاتتر ورید مرکزی/);
+ assert.ok(d.warningsFa.some(w=>w.includes('ESPGHAN')&&w.includes('LGG')&&w.includes('Saccharomyces boulardii')));
+ assert.ok(d.warningsFa.some(w=>w.includes('AGA')&&w.includes('توصیه ضعیف')&&w.includes('ORS')));
+ assert.ok(d.warningsFa.some(w=>w.includes('کد سویه')&&w.includes('CFU')));
+ assert.ok(d.interactionsFa.some(w=>w.includes('فاصله ساعتی ثابت')&&w.includes('اثبات نشده')));
+ assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/36219218/'));
+});
