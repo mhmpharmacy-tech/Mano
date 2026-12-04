@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "base:pediabest-sleep",
+    "base:arsham-baby-sleep",
+    "base:kharazmi-meldox",
+    "base:amivital-melatonin-25",
+    "base:vitaviva-melatonight"
+  ],
+  "sources": [
+    {
+      "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2843284",
+      "access": "Direct HTML article, abstract and discussion",
+      "scope": "19 studies; young children 0–6; evidence limited to neurologic conditions, no efficacy data in typical development, limited long-term data"
+    },
+    {
+      "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+      "access": "Direct HTML",
+      "scope": "Behavior first, pediatric supervision, ingestion emergency signs, label discrepancy and uncertain long-term effects"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39923609/",
+      "access": "Indexed abstract and indexed publisher excerpt; direct full publisher article unavailable",
+      "scope": "IPSA expert consensus and rare exceptions under age 2"
+    },
+    {
+      "url": "https://www.cdc.gov/mmwr/volumes/71/wr/mm7122a1.htm",
+      "access": "Public indexed MMWR excerpt",
+      "scope": "US supplement regulation and pediatric exposures"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38625388/",
+      "access": "Indexed abstract",
+      "scope": "Behavioral interventions first"
+    }
+  ],
+  "limitations": [
+    "No full UpToDate or Medscape topic independently accessed in this batch.",
+    "No local ingredient, formulation or package approval; no efficacy extrapolation to herbal products.",
+    "No clinical approval or individual dosing."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}
