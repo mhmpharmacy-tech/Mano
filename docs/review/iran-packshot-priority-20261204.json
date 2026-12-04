@@ -33,7 +33,7 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "status": "ORIGINAL_ACQUIRED_CANDIDATE_PREPARED_NOT_IMPORTED",
       "visualEvidence": {
         "reviewDate": "2026-12-04",
         "sourceRole": "manufacturer_reference",
@@ -41,7 +41,18 @@
         "observed": "BSK purple/white box and brown bottle, knight illustration, Liposofer fort, pediatric oral drops, 30 mL, 14 mg/mL visible.",
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
+        "originalSha256": "2602312ec6cffc82a27481f45dfdf4cc4667c0eab40803413ac9695479572ad2",
+        "candidatePrepared": true,
+        "candidateFile": "bsk-liposofer-forte-30.png",
+        "candidateSha256": "a82c3534370be852ffe13cc1215b931ecdc0d66b9111d19d888279c3d024c659",
+        "cropXYXY": null,
+        "width": 600,
+        "height": 572,
+        "sourceRun": 47344069785,
+        "sourceArtifact": 15845813965
       }
     },
     {
@@ -231,7 +242,7 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "status": "ORIGINAL_ACQUIRED_CANDIDATE_PREPARED_NOT_IMPORTED",
       "visualEvidence": {
         "reviewDate": "2026-12-04",
         "sourceRole": "manufacturer_reference",
@@ -239,7 +250,23 @@
         "observed": "Right-hand green/white Chymublock 5 carton, esomeprazole, delayed release granules for oral suspension, 28 sachets, 5 mg. Crop right-hand box only; do not reuse 10 mg image.",
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
+        "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+        "candidatePrepared": true,
+        "candidateFile": "chymublock-kimazi-5.png",
+        "candidateSha256": "fe2e4a7ace57aee096d556c4903274eb2c42bd00f6801fc83de9115e00268c65",
+        "cropXYXY": [
+          375,
+          225,
+          610,
+          420
+        ],
+        "width": 235,
+        "height": 195,
+        "sourceRun": 47344069785,
+        "sourceArtifact": 15845813965
       }
     },
     {
@@ -261,7 +288,7 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "status": "ORIGINAL_ACQUIRED_CANDIDATE_PREPARED_NOT_IMPORTED",
       "visualEvidence": {
         "reviewDate": "2026-12-04",
         "sourceRole": "manufacturer_reference",
@@ -269,7 +296,23 @@
         "observed": "Left-hand purple/white Chymublock 10 carton, esomeprazole, delayed release granules for oral suspension, 28 sachets, 10 mg. Crop left-hand box only; retain separate asset.",
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
+        "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+        "candidatePrepared": true,
+        "candidateFile": "chymublock-kimazi-10.png",
+        "candidateSha256": "42f062cea295cb332fd68b4c610bae4aa68bb317ab1edb22e7f722e72d7eb095",
+        "cropXYXY": [
+          8,
+          205,
+          375,
+          448
+        ],
+        "width": 367,
+        "height": 243,
+        "sourceRun": 47344069785,
+        "sourceArtifact": 15845813965
       }
     },
     {
@@ -312,7 +355,7 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "status": "REFERENCE_INSPECTED_ORIGINAL_ACQUISITION_BLOCKED",
       "visualEvidence": {
         "reviewDate": "2026-12-04",
         "sourceRole": "manufacturer_reference",
@@ -320,7 +363,10 @@
         "observed": "White NAN Expertpro Comfort tin, green accent, Persian front lettering and net weight 400 g visible. Do not use for AL 110 or LF.",
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalAcquired": false,
+        "acquisitionError": "HTTP 403 Forbidden",
+        "sourceRun": 47344069785
       }
     },
     {

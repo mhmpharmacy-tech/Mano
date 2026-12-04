@@ -1,0 +1,66 @@
+{
+  "mode": "review_only",
+  "sourceRun": 47344069785,
+  "sourceArtifact": 15845813965,
+  "records": [
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "file": "bsk-liposofer-forte-30.png",
+      "originalFile": "liposofer-forte.png",
+      "originalSha256": "2602312ec6cffc82a27481f45dfdf4cc4667c0eab40803413ac9695479572ad2",
+      "cropXYXY": null,
+      "width": 600,
+      "height": 572,
+      "sha256": "a82c3534370be852ffe13cc1215b931ecdc0d66b9111d19d888279c3d024c659",
+      "imageOrigin": "real_photograph",
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "file": "chymublock-kimazi-5.png",
+      "originalFile": "chymublock-5-10-shared-source.png",
+      "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "cropXYXY": [
+        375,
+        225,
+        610,
+        420
+      ],
+      "width": 235,
+      "height": 195,
+      "sha256": "fe2e4a7ace57aee096d556c4903274eb2c42bd00f6801fc83de9115e00268c65",
+      "imageOrigin": "processed_photograph",
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "file": "chymublock-kimazi-10.png",
+      "originalFile": "chymublock-5-10-shared-source.png",
+      "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "cropXYXY": [
+        8,
+        205,
+        375,
+        448
+      ],
+      "width": 367,
+      "height": 243,
+      "sha256": "42f062cea295cb332fd68b4c610bae4aa68bb317ab1edb22e7f722e72d7eb095",
+      "imageOrigin": "processed_photograph",
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    }
+  ],
+  "blocked": [
+    {
+      "productKey": "family:nan-comfort",
+      "reason": "HTTP 403"
+    }
+  ],
+  "note": "Three PNG candidates prepared and visually checked in local workspace; hashes record local outputs, not repository runtime assets. No publication approval. Original artifact retention is limited."
+}
