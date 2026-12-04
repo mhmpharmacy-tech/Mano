@@ -1052,6 +1052,16 @@
       ],
       "status": "unresolved",
       "clinicalApproved": false
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "reason": "روی تصویر اصلی جعبه فولیمکس ۳۰ میلی‌لیتر کاربرد پیش از بارداری، بارداری و شیردهی دیده می‌شود؛ دارونت مصرف از بدو تولد و غلظت ۴۰۰ mcg/mL را گزارش می‌کند، اما پشت برچسب و دستور کودک خوانا تأیید نشده است. این تفاوت به معنی منع قطعی کودک نیست؛ توصیه و دوزینگ کودک تا بررسی بروشور قفل بماند.",
+      "sources": [
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+        "https://darunet.com/product/alltone-folimax/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
     }
   ]
 }
