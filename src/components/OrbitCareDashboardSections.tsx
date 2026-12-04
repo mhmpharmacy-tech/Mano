@@ -510,10 +510,15 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
                       ? `ادامه مصرف منظم (${toPersianDigits(completedTodaySlots)} از ${toPersianDigits(totalDailySlots)} نوبت امروز)`
                       : 'برنامه مراقبت خانگی آماده ثبت است'}
                   </p>
-                  <p className="text-xs leading-5 text-[var(--mano-muted)]">
-                    {hasVaccineBirthDate && nextVaccineTitleFa
-                      ? `موعد واکسن بعدی: ${nextVaccineTitleFa} · در صورت تداوم علائم، مجدداً ارزیابی شود.`
-                      : 'در صورت تداوم تب یا علائم هشدار بیش از ۴۸ ساعت، مجدداً توسط پزشک ارزیابی شود.'}
+                  <p data-testid="home-vaccine-next-summary" className="text-xs leading-5 text-[var(--mano-muted)] [overflow-wrap:anywhere]">
+                    {!hasVaccineBirthDate
+                      ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
+                      : nextVaccineTitleFa
+                        ? `موعد بعدی: ${nextVaccineTitleFa}`
+                        : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
+                  </p>
+                  <p data-testid="home-followup-safety" className="text-xs leading-5 text-[var(--mano-muted)] [overflow-wrap:anywhere]">
+                    در صورت علائم خطر فوراً به اورژانس مراجعه کنید. در صورت تداوم یا تشدید سایر علائم، با پزشک تماس بگیرید.
                   </p>
                 </div>
               </div>
