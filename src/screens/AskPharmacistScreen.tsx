@@ -1,7 +1,6 @@
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import {
-  ArrowRight,
   ExternalLink,
   Info,
   Send,
@@ -12,6 +11,7 @@ import { AGE_BANDS, type ConsultationUrgencyLevel } from '../domain/models.ts';
 import { currentTimeFa } from '../domain/treatmentPlan.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { OnlineConsultationPanel } from '../components/OnlineConsultationPanel.tsx';
 
@@ -93,24 +93,13 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
 
   return (
     <div className="space-y-6" data-testid="ask-pharmacist-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-plum-soft)]/80 via-transparent to-transparent p-4 dark:from-[var(--mano-plum-soft)]/70 dark:via-transparent dark:to-transparent">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
-            ثبت پرسش مراقبتی و میز راهنمای داروساز
-          </h1>
-          <p className="mt-1 text-xs text-[var(--mano-muted)]">
-            تنظیم یادداشت ساختارمند سوال دارویی برای مراجعه به داروخانه یا پزشک، به همراه پرونده‌های آموزشی نمونه
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        titleFa="ثبت پرسش مراقبتی و میز راهنمای داروساز"
+        descriptionFa="تنظیم یادداشت ساختارمند سوال دارویی برای مراجعه به داروخانه یا پزشک، به همراه پرونده‌های آموزشی نمونه"
+        accentTone="lavender"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       <OnlineConsultationPanel />
 
@@ -145,7 +134,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       </div>
 
       {tab === 'form' ? (
-        <section className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+        <section className="mano-card space-y-4 p-5">
           <div className="flex items-center gap-3 rounded-2xl bg-[var(--mano-plum-soft)]/70 p-3.5 dark:bg-[var(--mano-plum-soft)]/65">
             <img
               src="/assets/images/img_pharmacist_avatar.jpg"
@@ -173,7 +162,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                   id="pharm-topic"
                   value={topicFa}
                   onChange={(e) => setTopicFa(e.target.value)}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+                  className="mano-input mt-1"
                 >
                   {TOPIC_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.labelFa}>
@@ -194,7 +183,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                   value={weightKgText}
                   onChange={(e) => setWeightKgText(e.target.value)}
                   placeholder="مثلاً ۱۱٫۵"
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+                  className="mano-input mt-1"
                 />
               </div>
             </div>
@@ -209,7 +198,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                       key={chip.label}
                       type="button"
                       onClick={() => toggleSymptomChip(chip.label)}
-                      className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+                      className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                         active
                           ? chip.urgent
                             ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
@@ -285,7 +274,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                     type="button"
                     data-testid={`queue-filter-${f.id}`}
                     onClick={() => setQueueFilter(f.id)}
-                    className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                       queueFilter === f.id
                         ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
@@ -312,7 +301,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
 
               if (filteredQueue.length === 0) {
                 return (
-                  <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-6 text-center text-xs text-[var(--mano-muted)]">
+                  <div className="mano-card p-6 text-center text-xs text-[var(--mano-muted)]">
                     موردی در این فیلتر یافت نشد.
                   </div>
                 );
@@ -321,13 +310,13 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                 <article
                   key={c.id}
                   data-testid={`queue-item-${c.id}`}
-                  className="space-y-2.5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+                  className="mano-card space-y-2.5 p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-extrabold text-[var(--mano-plum)]">{c.topicFa}</span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           c.urgencyLevel === 'EMERGENCY_BYPASS'
                             ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                             : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
@@ -370,7 +359,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
             {DEMO_PHARMACIST_CASES.map((demo) => (
               <article
                 key={demo.id}
-                className="space-y-2 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+                className="mano-card space-y-2 p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <strong className="font-extrabold text-[var(--mano-ink)]">{demo.aliasFa}</strong>
@@ -382,7 +371,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                 <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
                   {demo.suggestedReplyFa}
                 </div>
-                <div className="text-[11px] text-[var(--mano-muted)]">
+                <div className="text-xs text-[var(--mano-muted)]">
                   پیگیری: {demo.followUpScheduleFa} · {demo.referenceTitle}
                 </div>
               </article>
@@ -394,7 +383,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       {/* Distinct Entry for Verified Pharmacists — Strictly Separated from Family UI */}
       <section
         data-testid="open-pharmacist-portal-banner"
-        className="flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/75 p-5 shadow-xs dark:bg-[var(--mano-plum-soft)]/65"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/75 p-5 dark:bg-[var(--mano-plum-soft)]/65"
       >
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">

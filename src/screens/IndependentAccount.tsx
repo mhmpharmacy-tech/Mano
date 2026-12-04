@@ -47,7 +47,7 @@ const surfaceDescriptions: Record<CareSurface, string> = {
   cards: 'مرور کارت‌های مراقبت صادرشده، خلاصه آزمایش‌ها و پیگیری ساختارمند منزل',
 };
 const button = 'inline-flex items-center justify-center gap-1.5 min-h-11 rounded-xl border border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] px-3.5 text-sm font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]';
-const section = 'space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs';
+const section = 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4';
 const inputStyle = 'mt-1 block w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2.5 text-sm text-[var(--mano-ink)] focus:border-[var(--mano-primary)] focus:outline-none';
 const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی', panelLabel: 'عنوان آزمایش یا پنل', measuredDate: 'تاریخ انجام آزمایش', summaryText: 'خلاصه مقادیر و مشاهده والد', noteText: 'یادداشت پیگیری در منزل' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
@@ -484,10 +484,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     <FlaskConical className="h-4 w-4 text-[var(--mano-primary)]" />
                     <span>{family ? 'خلاصه آزمایش‌ها و پیگیری منزل' : 'پیگیری‌های به‌اشتراک‌گذاشته‌شده'}</span>
                   </h3>
-                  {family && <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] tabular-nums">
+                  {family && <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] tabular-nums">
                     {labs.length.toLocaleString('fa-IR')} آزمایش
                   </span>}
-                  <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-plum)] tabular-nums">
+                  <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-plum)] tabular-nums">
                     {followups.length.toLocaleString('fa-IR')} پیگیری
                   </span>
                 </div>
@@ -558,12 +558,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <article key={lab.id} className="space-y-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{lab.alias} · {lab.panelLabel}</span>
-                      <span className="rounded-full bg-[var(--mano-surface-soft)] px-2 py-0.5 text-[11px] text-[var(--mano-primary)]">{labPanelLabels[lab.panelId]}</span>
+                      <span className="rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-0.5 text-xs text-[var(--mano-primary)]">{labPanelLabels[lab.panelId]}</span>
                     </div>
                     <p className="leading-5">{lab.summaryText}</p>
                     <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                      <span className="text-[11px] text-[var(--mano-muted)]">تاریخ برگه: {lab.measuredDate}</span>
-                      <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getLabUrgencyBadgeClass(lab.urgency)}`}>
+                      <span className="text-xs text-[var(--mano-muted)]">تاریخ برگه: {lab.measuredDate}</span>
+                      <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${getLabUrgencyBadgeClass(lab.urgency)}`}>
                         {lab.urgency === 'urgent_115' ? (
                           <AlertTriangle className="h-3 w-3" />
                         ) : lab.urgency === 'physician_review' ? (
@@ -590,11 +590,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{item.alias}</span>
                       <div className="flex flex-wrap items-center gap-1">
-                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getTrendBadgeClass(item.symptomTrend)}`}>
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${getTrendBadgeClass(item.symptomTrend)}`}>
                           <TrendingUp className="h-3 w-3" />
                           <span>{trendLabels[item.symptomTrend]}</span>
                         </span>
-                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold ${getActionBadgeClass(item.actionLevel)}`}>
+                        <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${getActionBadgeClass(item.actionLevel)}`}>
                           {item.actionLevel === 'emergency_115' && <AlertTriangle className="h-3 w-3" />}
                           <span>{actionLabels[item.actionLevel]}</span>
                         </span>
@@ -602,7 +602,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                     <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
-                    <time className="block text-[11px] text-[var(--mano-muted)]" dateTime={item.createdAt}>
+                    <time className="block text-xs text-[var(--mano-muted)]" dateTime={item.createdAt}>
                       {dateFormat.format(new Date(item.createdAt))}
                     </time>
                   </article>

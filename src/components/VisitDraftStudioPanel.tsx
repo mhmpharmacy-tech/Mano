@@ -110,7 +110,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
   };
 
   return (
-    <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+    <section className="mano-card p-5">
       <div className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-ink)]">
         <FileText className="h-5 w-5 text-[var(--mano-primary)]" />
         <span>استودیو ساخت پیش‌نویس ویزیت پزشک یا داروساز</span>
@@ -184,7 +184,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
               <button
                 type="button"
                 onClick={() => saveVisitDraft(complaint || 'پیش‌نویس ویزیت پزشک', draftText)}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+                className="mano-btn-primary text-xs"
               >
                 <Save className="h-4 w-4" />
                 <span>ذخیره در پرونده</span>
@@ -195,7 +195,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
                   await navigator.clipboard.writeText(draftText);
                   notify('متن پیش‌نویس ویزیت کپی شد.', 'success');
                 }}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] px-3.5 text-xs font-bold text-[var(--mano-ink)] hover:bg-[var(--mano-surface-soft)] dark:hover:bg-[var(--mano-surface)]"
+                className="mano-btn-outline text-xs"
               >
                 <Copy className="h-4 w-4" />
                 <span>کپی متن</span>

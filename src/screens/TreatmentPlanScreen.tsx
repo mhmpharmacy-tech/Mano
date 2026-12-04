@@ -70,7 +70,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                 setEditorOpen(true);
               }}
               data-testid="treatment-add-med-btn"
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+              className="mano-btn-primary text-xs"
             >
               <Plus className="h-4 w-4" />
               <span>افزودن دارو</span>
@@ -78,7 +78,7 @@ export const TreatmentPlanScreen: React.FC = () => {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
+              className="mano-btn-outline text-xs"
             >
               <ClipboardCopy className="h-4 w-4" />
               <span>کپی برنامه</span>
@@ -86,7 +86,7 @@ export const TreatmentPlanScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
+              className="mano-btn-outline text-xs"
             >
               <Printer className="h-4 w-4" />
               <span>چاپ</span>
@@ -116,7 +116,7 @@ export const TreatmentPlanScreen: React.FC = () => {
         </aside>
       ) : null}
 
-      <section className="rx-paper rounded-[20px] border p-6 shadow-xs space-y-5">
+      <section className="rx-paper rounded-[18px] border p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="text-xs font-bold opacity-80">
@@ -195,7 +195,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                         setEditorOpen(true);
                       }}
                       aria-label={`ویرایش ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[var(--mano-border)]"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)]"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -203,7 +203,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                       type="button"
                       onClick={() => deleteTreatmentMedication(med.id)}
                       aria-label={`حذف ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-xl border border-[var(--mano-border)] text-[var(--mano-danger)]"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)] text-[var(--mano-danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -227,7 +227,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                         type="button"
                         data-testid={`treatment-slot-${med.id}-${slotNum}`}
                         onClick={() => toggleTreatmentSlot(med.id, slotNum)}
-                        className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold tabular-nums transition-colors ${
+                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold tabular-nums transition-colors ${
                           doneTime
                             ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                             : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] hover:border-[var(--mano-primary)]'

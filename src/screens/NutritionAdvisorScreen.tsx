@@ -137,7 +137,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
       <ComplementaryFoodGuide />
       <form
         onSubmit={handleGenerate}
-        className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-4 shadow-xs"
+        className="mano-card p-5 space-y-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -253,7 +253,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
           </div>
         )}
 
-        <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] text-xs font-bold text-[var(--mano-primary)]">
+        <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)]">
           بررسی و اصلاح سن در پرونده کودک
         </button>
 
@@ -270,7 +270,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
 
       {activePlan && !isBlocked ? (
         <section className="space-y-4">
-          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-2 shadow-xs">
+          <div className="mano-card p-5 space-y-2">
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-success)]">
               {activePlan.planTitleFa}
             </h2>
@@ -291,7 +291,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
             {activePlan.meals.map((meal, idx) => (
               <article
                 key={idx}
-                className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-2.5 shadow-xs"
+                className="mano-card p-5 space-y-2.5"
               >
                 <div className="text-xs font-bold text-[var(--mano-success)]">{meal.mealTypeFa}</div>
                 <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{meal.titleFa}</h3>

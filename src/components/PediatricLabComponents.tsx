@@ -20,7 +20,7 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
   const result = evaluateLiquidDose(formulation, ageMonths, weightKg);
 
   return (
-    <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+    <section className="mano-card p-5">
       <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
         <SlidersHorizontal className="h-4 w-4 text-[var(--mano-primary)]" />
         <span>آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات</span>
@@ -38,7 +38,7 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
               setFormulation(f);
               setConfirmedLabel(false);
             }}
-            className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+            className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
               f.key === formulation.key
                 ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -91,7 +91,7 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
         </div>
       </div>
 
-      <label className="mt-4 flex items-center gap-2.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 text-xs font-semibold text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]">
+      <label className="mt-4 flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 text-xs font-semibold text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]">
         <input
           type="checkbox"
           checked={confirmedLabel}
@@ -125,7 +125,7 @@ export const InteractiveThermometerLabCard: React.FC = () => {
   const isHighFever = temp >= 39.0;
 
   return (
-    <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+    <section className="mano-card p-5">
       <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
         <Thermometer className="h-4 w-4 text-[var(--mano-gold)]" />
         <span>آزمایشگاه خوانش دماسنج و آستانه سن</span>
@@ -138,7 +138,7 @@ export const InteractiveThermometerLabCard: React.FC = () => {
             {toPersianDigits(temp.toFixed(1))}°C
           </div>
         </div>
-        <label className="flex items-center gap-2 text-xs font-bold text-[var(--mano-ink)]">
+        <label className="flex min-h-[44px] items-center gap-2 text-xs font-bold text-[var(--mano-ink)]">
           <input
             type="checkbox"
             checked={under3Months}

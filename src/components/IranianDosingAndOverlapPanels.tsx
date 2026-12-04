@@ -11,8 +11,7 @@ import {
 } from '../domain/catalogHiddenOverlapAudit.ts';
 import type { UnifiedProduct } from '../domain/unifiedProductReview.ts';
 
-const miniField =
-  'w-full min-h-[44px] rounded-xl border border-[#8BBFAD] bg-white px-3 text-sm text-[#143F3B] dark:border-[#2C6B5C] dark:bg-[#0F2421] dark:text-[#E9F6F2]';
+const miniField = 'mano-input';
 
 export function InlineIranianSyringeCalculator({
   formulation,
@@ -36,11 +35,11 @@ export function InlineIranianSyringeCalculator({
       : 0;
 
   return (
-    <div className="mt-2 border-t border-[#9ED0BF] pt-2 dark:border-[#24594C]" data-testid="inline-syringe-calculator">
+    <div className="mt-2 border-t border-[var(--mano-primary-border)] pt-2" data-testid="inline-syringe-calculator">
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="min-h-[44px] w-full rounded-xl bg-[#136F63] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#0E5B51]"
+        className="mano-btn-primary w-full text-xs"
         aria-expanded={open}
         data-testid="inline-syringe-toggle"
       >
@@ -48,7 +47,7 @@ export function InlineIranianSyringeCalculator({
       </button>
 
       {open && (
-        <div className="mt-2 space-y-2 rounded-xl bg-white/85 p-3 dark:bg-[#0D1E1B]">
+        <div className="mt-2 space-y-2 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3">
           <div className="grid grid-cols-2 gap-2">
             <label className="text-xs font-medium">
               وزن کودک (کیلوگرم)
@@ -82,16 +81,16 @@ export function InlineIranianSyringeCalculator({
             result.isBlocked ? (
               <div
                 role="alert"
-                className="rounded-xl border border-[#DF8A7B] bg-[#FDF1EE] p-2.5 text-xs text-[#7D2618] dark:border-[#7B3A30] dark:bg-[#2F1A18] dark:text-[#F7C2B8]"
+                className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-2.5 text-xs text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]"
                 data-testid="inline-syringe-blocked"
               >
                 <p className="font-bold">{result.alertTitleFa}</p>
                 <p className="mt-1 leading-6">{result.alertBodyFa}</p>
               </div>
             ) : (
-              <div className="space-y-2 rounded-xl border border-[#7DBAA8] bg-[#ECF8F3] p-2.5 text-xs text-[#11483A] dark:border-[#2C6B5C] dark:bg-[#132B27] dark:text-[#B9EBDC]" data-testid="inline-syringe-result">
+              <div className="space-y-2 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-2.5 text-xs text-[var(--mano-ink)]" data-testid="inline-syringe-result">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-sm font-extrabold" dir="ltr">
+                  <span className="text-sm font-extrabold text-[var(--mano-primary)]" dir="ltr">
                     {formatMl(result.recommendedMl)}
                   </span>
                   <span className="font-semibold">
@@ -99,9 +98,9 @@ export function InlineIranianSyringeCalculator({
                   </span>
                 </div>
                 <div aria-hidden="true" className="space-y-1">
-                  <div className="h-3 w-full overflow-hidden rounded-full border border-[#5AA897] bg-white dark:bg-[#0D1E1B]">
+                  <div className="h-3 w-full overflow-hidden rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-l from-[#136F63] to-[#39A996] transition-all"
+                      className="h-full rounded-full bg-[var(--mano-primary)] transition-all"
                       style={{ width: `${fillPct}%` }}
                     />
                   </div>
@@ -135,7 +134,7 @@ export function CatalogHiddenOverlapPanel({
       role="alert"
       aria-label="چک‌لیست تجمیع و هم‌پوشانی پنهان"
       data-testid="catalog-hidden-overlap-audit"
-      className="space-y-2 rounded-xl border border-[#DF8A7B] bg-[#FDF1EE] p-3 text-xs text-[#7D2618] dark:border-[#7B3A30] dark:bg-[#2F1A18] dark:text-[#F7C2B8]"
+      className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]"
     >
       <h5 className="font-bold">هشدار هوشمند تجمیع و هم‌پوشانی پنهان ({findings.length.toLocaleString('fa-IR')} مورد)</h5>
       <ul className="space-y-2">
@@ -144,8 +143,8 @@ export function CatalogHiddenOverlapPanel({
             key={f.id}
             className={
               f.severity === 'danger'
-                ? 'rounded-lg border border-[#D46250] bg-white/80 p-2 dark:bg-[#241312]'
-                : 'rounded-lg border border-[#D6B986] bg-[#FFF8EB] p-2 text-[#6B4509] dark:border-[#6B5324] dark:bg-[#2B2214] dark:text-[#F4D599]'
+                ? 'rounded-lg border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-2'
+                : 'rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-2 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
             }
           >
             <p className="font-bold">{f.titleFa}</p>

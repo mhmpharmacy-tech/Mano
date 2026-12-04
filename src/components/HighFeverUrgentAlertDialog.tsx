@@ -26,7 +26,7 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
       onClose={dismissHighFeverAlert}
       closeOnEscape={false}
       backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/75 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-5 shadow-2xl outline-none sm:p-6"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
     >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">

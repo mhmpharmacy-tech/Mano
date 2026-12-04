@@ -61,7 +61,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
             <h4 className="font-display-fa text-xs font-extrabold text-[var(--mano-primary)]">
               محصولات داروخانه‌ای ایران ({catalog.formsBadgeFa})
             </h4>
-            <p className="text-[11px] text-[var(--mano-muted)]">
+            <p className="text-xs text-[var(--mano-muted)]">
               عکس بسته‌بندی تأییدشده در صورت وجود، ترکیبات بر اساس واحد درج‌شده و هشدارهای هم‌پوشانی
             </p>
           </div>
@@ -96,20 +96,20 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     <h5 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                       {variant.nameFa}
                     </h5>
-                    <div className="text-[11px] font-medium text-[var(--mano-muted)]">
+                    <div className="text-xs font-medium text-[var(--mano-muted)]">
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       <span
                         data-testid={`variant-provenance-${variant.id}`}
-                        className={`rounded-lg border px-2 py-0.5 text-[10px] font-extrabold ${provenanceClass}`}
+                        className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >
                         {provenance.labelFa}
                       </span>
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}
-                          className={`rounded-lg px-2 py-0.5 text-[10px] font-bold ${
+                          className={`rounded-lg px-2 py-0.5 text-xs font-bold ${
                             diff.caution
                               ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                               : 'bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -119,14 +119,14 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                         </span>
                       ))}
                       {variant.elementalPerMlFa ? (
-                        <span className="rounded-lg bg-[var(--mano-info-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+                        <span className="rounded-lg bg-[var(--mano-info-soft)] px-2 py-0.5 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                           مؤثره در واحد پایه: {variant.elementalPerMlFa}
                         </span>
                       ) : null}
                       {variant.openedShelfLifeFa ? (
                         <span
                           data-testid={`variant-shelf-life-${variant.id}`}
-                          className="rounded-lg border border-[var(--mano-gold-border)]/80 bg-[var(--mano-gold-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]"
+                          className="rounded-lg border border-[var(--mano-gold-border)]/80 bg-[var(--mano-gold-soft)] px-2 py-0.5 text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]"
                         >
                           {variant.openedShelfLifeFa}
                         </span>
@@ -138,7 +138,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                 {ageSuitability ? (
                   <div
                     data-testid={`variant-age-badge-${variant.id}`}
-                    className={`flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-[11px] font-bold ${
+                    className={`flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-xs font-bold ${
                       ageSuitability.status === 'avoid_under_12m'
                         ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                         : ageSuitability.status === 'caution'
@@ -157,7 +157,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     {variant.highlightsFa.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="rounded-lg bg-[var(--mano-surface-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--mano-success)] dark:bg-[var(--mano-success-soft)]/75"
+                        className="rounded-lg bg-[var(--mano-surface-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-success)] dark:bg-[var(--mano-success-soft)]/75"
                       >
                         {tag}
                       </span>
@@ -171,7 +171,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     data-testid={`variant-ingredients-table-${variant.id}`}
                     className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)] dark:bg-[var(--mano-surface-soft)]"
                   >
-                    <div className="flex items-center gap-1.5 border-b border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 py-2 text-[11px] font-extrabold text-[var(--mano-primary)]">
+                    <div className="flex items-center gap-1.5 border-b border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 py-2 text-xs font-extrabold text-[var(--mano-primary)]">
                       <FlaskConical className="h-3.5 w-3.5 shrink-0" />
                       <span>جدول ترکیبات ({variant.servingUnitFa})</span>
                     </div>
@@ -182,11 +182,11 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                             <span className="text-xs font-bold text-[var(--mano-ink)]">
                               {ing.nameFa}
                             </span>
-                            <span className="max-w-full break-words rounded-md bg-[var(--mano-info-soft)] px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+                            <span className="max-w-full break-words rounded-md bg-[var(--mano-info-soft)] px-2 py-0.5 text-xs font-extrabold tabular-nums text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                               {ing.amountPerDoseFa}
                             </span>
                           </div>
-                          <p className="mt-0.5 text-[11px] leading-5 text-[var(--mano-muted)]">
+                          <p className="mt-0.5 text-xs leading-5 text-[var(--mano-muted)]">
                             {ing.roleOrNoteFa}
                           </p>
                         </div>
@@ -204,14 +204,14 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                     <strong className="font-extrabold">زمان مصرف: </strong>
                     {variant.timingFa}
                   </p>
-                  <p className="text-[11px] text-[var(--mano-muted)]">
+                  <p className="text-xs text-[var(--mano-muted)]">
                     <strong className="font-bold">نگهداری و احتیاط: </strong>
                     {variant.storageOrSafetyNoteFa}
                   </p>
                 </div>
 
                 {variant.overlapWarningFa ? (
-                  <div className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-2.5 text-[11px] font-bold leading-5 text-[var(--mano-danger)]">
+                  <div className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-2.5 text-xs font-bold leading-5 text-[var(--mano-danger)]">
                     <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{variant.overlapWarningFa}</span>
                   </div>
@@ -233,7 +233,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
           })}
         </div>
 
-        <div className="flex items-start gap-1.5 pt-1 text-[11px] leading-5 text-[var(--mano-muted)]">
+        <div className="flex items-start gap-1.5 pt-1 text-xs leading-5 text-[var(--mano-muted)]">
           <Verified className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--mano-primary)]" />
           <span>
             نام و جدول ترکیبات صرفاً جهت آموزش و مقایسه علمی است؛ برچسب سری ساخت روی جعبه و نظر پزشک یا داروساز ملاک نهایی مصرف است.

@@ -49,11 +49,11 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
         <img src={path} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={() => setFailedUrl(path)} />
       </button>
-      <p className="mt-1 text-center text-[10px] leading-4 font-normal text-[var(--mano-muted)]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
+      <p className="mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
       {opened && <AccessibleDialog id={dialogId} label={label} describedBy={dialogId + '-note'} initialFocusRef={titleRef}
         fallbackFocusId="mano-main-content" onClose={() => setOpened(false)} closeOnBackdrop
         backdropClassName="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-[12px]"
-        panelClassName="flex max-h-[90dvh] w-full max-w-2xl min-w-0 flex-col gap-3 overflow-y-auto rounded-[20px] bg-[var(--mano-surface)] p-[12px] text-[var(--mano-ink)]">
+        panelClassName="flex max-h-[90dvh] w-full max-w-2xl min-w-0 flex-col gap-3 overflow-y-auto rounded-[18px] bg-[var(--mano-surface)] p-[12px] text-[var(--mano-ink)]">
         <div dir="rtl" className="flex items-start gap-2">
           <h2 ref={titleRef} tabIndex={-1} className="min-w-0 flex-1 font-display-fa text-sm font-bold [overflow-wrap:anywhere]">{representative ? representative.name : name}</h2>
           <button type="button" aria-label="بستن تصویر" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full" onClick={() => setOpened(false)}><X aria-hidden="true" className="h-[22px] w-[22px]"/></button>
@@ -67,20 +67,20 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
     </div>
   ) : (
     family && category === 'medicine' && identity && [identity.active,identity.form,identity.strength].every(v=>typeof v==='string' && v.trim().length>0) ? (
-      <figure className="m-0 w-full max-w-[220px] rounded-xl border border-[#DCE5DD] bg-[#FAF8F3] p-3 text-[#143F3B]" data-testid={'medicine-identity-'+productId}>
+      <figure className="m-0 w-full max-w-[220px] rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 text-[var(--mano-ink)]" data-testid={'medicine-identity-'+productId}>
         <div className="flex items-center gap-2">
-          {atlasStyle ? <div data-testid="generated-form-atlas" aria-hidden="true" className="shrink-0 rounded-lg bg-no-repeat" style={atlasStyle}/> : <div aria-hidden="true" className="h-16 w-10 shrink-0 rounded border border-[#74978B] bg-white"/>}
+          {atlasStyle ? <div data-testid="generated-form-atlas" aria-hidden="true" className="shrink-0 rounded-lg bg-no-repeat" style={atlasStyle}/> : <div aria-hidden="true" className="h-16 w-10 shrink-0 rounded border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]"/>}
           <div className="min-w-0 flex-1 text-sm leading-5">
             <div className="font-bold break-words">{identity.active}</div>
             <div className="text-xs">{identity.form}</div>
             <bdi className="block font-bold tabular-nums">{identity.strength}</bdi>
           </div>
         </div>
-        <figcaption className="mt-2 border-t border-[#DCE5DD] pt-1 text-[10px] leading-5">{atlasStyle ? 'تصویر بازسازی‌شدهٔ شکل دارویی' : 'نمای شماتیک'} · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز</figcaption>
+        <figcaption className="mt-2 border-t border-[var(--mano-border)] pt-1 text-xs leading-5">{atlasStyle ? 'تصویر بازسازی‌شدهٔ شکل دارویی' : 'نمای شماتیک'} · عکس واقعی نیست · مشخصات گزارش‌شده، نیازمند تأیید داروساز</figcaption>
       </figure>
     ) : (
       <figure className="m-0 w-[92px] shrink-0" data-testid={'dosage-form-illustration-' + productId}>
-        <div className="flex h-[80px] w-[80px] mx-auto items-center justify-center overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[#FBF9F4]">
+        <div className="flex h-[80px] w-[80px] mx-auto items-center justify-center overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)]">
           <img
             src={formIllustration.src}
             alt={formIllustration.labelFa + ' — ' + formIllustration.captionFa}
@@ -89,7 +89,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
             className="h-full w-full object-cover"
           />
         </div>
-        <figcaption className="mt-1 text-center text-[10px] leading-4 font-normal text-[#476260] dark:text-[#A4BEB9]">
+        <figcaption className="mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">
           {formIllustration.captionFa}
         </figcaption>
       </figure>

@@ -21,7 +21,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
   return (
     <section
       data-testid="expected-recovery-card"
-      className="no-print space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+      className="mano-card no-print space-y-4 p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -33,7 +33,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
             راهنمای آموزشی عمومی؛ تشخیص یا پیش‌بینی قطعی نیست. در صورت بدتر شدن علائم یا وجود نشانه خطر، منتظر زمان‌های ذکرشده نمانید.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)]">
+        <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)]">
           <Clock className="h-3.5 w-3.5" />
           <span>{activeGuide.typicalTimelineFa}</span>
         </span>
@@ -51,7 +51,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
               aria-selected={isSelected}
               data-testid={`recovery-chip-${guide.id}`}
               onClick={() => setSelection({ hint: contextHint, id: guide.id })}
-              className={`min-h-[42px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                 isSelected
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                   : isSuggested
@@ -99,7 +99,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
           </div>
         </div>
 
-        <p className="text-[11px] leading-5 text-[var(--mano-muted)]">
+        <p className="text-xs leading-5 text-[var(--mano-muted)]">
           <strong className="text-[var(--mano-ink)]">پرهیز مهم: </strong>
           {activeGuide.doNotDoFa}
         </p>

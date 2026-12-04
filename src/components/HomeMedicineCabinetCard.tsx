@@ -94,7 +94,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
   return (
     <section
       data-testid="home-medicine-cabinet-card"
-      className="space-y-4 rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"
+      className="mano-card space-y-4 p-5"
     >
       <button
         type="button"
@@ -189,7 +189,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                       {ev.item.productNameFa}
                     </div>
                     <div
-                      className={`text-[11px] font-semibold ${
+                      className={`text-xs font-semibold ${
                         ev.iranianStandardDosingMatch
                           ? 'text-[var(--mano-success-ink)]'
                           : 'text-[var(--mano-muted)]'
@@ -199,7 +199,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                     </div>
                   </div>
                   <span
-                    className={`shrink-0 rounded-[8px] px-2.5 py-1 text-[11px] font-extrabold ${
+                    className={`shrink-0 rounded-[10px] px-2.5 py-1 text-xs font-extrabold ${
                       isExpired
                         ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                         : isSoon
@@ -213,7 +213,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
 
                 <div className="flex items-center justify-between gap-2">
                   <p
-                    className={`text-[11px] leading-5 ${
+                    className={`text-xs leading-5 ${
                       isExpired ? 'font-bold text-[var(--mano-danger)]' : 'text-[var(--mano-muted)]'
                     }`}
                   >
@@ -224,7 +224,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                     onClick={() => handleDelete(ev.item.id)}
                     aria-label="حذف دارو از کمد خانگی"
                     data-testid={`delete-cabinet-item-${ev.item.id}`}
-                    className="flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-[10px] border border-[var(--mano-border)] text-[var(--mano-muted)] hover:border-[var(--mano-danger-border)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
+                    className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--mano-border)] text-[var(--mano-muted)] hover:border-[var(--mano-danger-border)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -246,7 +246,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                   type="button"
                   onClick={() => setGroup(preset.group)}
                   data-testid={`cabinet-group-${preset.group}`}
-                  className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+                  className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                     group === preset.group
                       ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
                       : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -262,7 +262,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
               onChange={(e) => setCustomName(e.target.value)}
               data-testid="cabinet-product-name-input"
               placeholder={selectedPreset.exampleNameFa}
-              className="min-h-[44px] w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs text-[var(--mano-ink)]"
+              className="mano-input text-xs"
             />
           </div>
 
@@ -278,7 +278,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                     type="button"
                     onClick={() => setExpiryYear(yr)}
                     data-testid={`cabinet-year-${yr}`}
-                    className={`min-h-[40px] rounded-[10px] border px-3 text-xs font-bold ${
+                    className={`min-h-[44px] rounded-[14px] border px-3 text-xs font-bold ${
                       expiryYear === yr
                         ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -295,7 +295,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                     type="button"
                     onClick={() => setExpiryMonth(opt.m)}
                     data-testid={`cabinet-month-${opt.m}`}
-                    className={`min-h-[40px] rounded-[10px] border px-3 text-[11px] font-bold ${
+                    className={`min-h-[44px] rounded-[14px] border px-3 text-xs font-bold ${
                       expiryMonth === opt.m
                         ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -316,7 +316,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                   type="button"
                   onClick={() => setIsOpened(true)}
                   data-testid="cabinet-opened-yes"
-                  className={`min-h-[40px] rounded-[10px] border px-3 text-[11px] font-bold ${
+                  className={`min-h-[44px] rounded-[14px] border px-3 text-xs font-bold ${
                     isOpened
                       ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
                       : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -328,7 +328,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                   type="button"
                   onClick={() => setIsOpened(false)}
                   data-testid="cabinet-opened-no"
-                  className={`min-h-[40px] rounded-[10px] border px-3 text-[11px] font-bold ${
+                  className={`min-h-[44px] rounded-[14px] border px-3 text-xs font-bold ${
                     !isOpened
                       ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
                       : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -345,7 +345,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
                       type="button"
                       onClick={() => setPaoDays(days)}
                       data-testid={`cabinet-pao-${days}`}
-                      className={`min-h-[40px] rounded-[10px] border px-3 text-[11px] font-bold ${
+                      className={`min-h-[44px] rounded-[14px] border px-3 text-xs font-bold ${
                         paoDays === days
                           ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success-ink)]'
                           : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'

@@ -80,7 +80,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
   return (
     <section
       data-testid="verified-infant-formula-guide-card"
-      className="space-y-4 rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"
+      className="mano-card space-y-4 p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -105,7 +105,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
             type="button"
             data-testid={`formula-filter-${f.id}`}
             onClick={() => setCategoryFilter(f.id)}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
               categoryFilter === f.id
                 ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/50'
@@ -154,7 +154,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                   </h3>
                 </div>
                 <span
-                  className={`shrink-0 rounded-[8px] px-2 py-0.5 text-[11px] font-bold ${
+                  className={`shrink-0 rounded-[8px] px-2 py-0.5 text-xs font-bold ${
                     group.requiresClinicianOrder
                       ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
                       : 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
@@ -170,17 +170,17 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                 {group.exampleBrandsFa.map((brand, idx) => (
                   <span
                     key={idx}
-                    className="rounded-[8px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--mano-ink)]"
+                    className="rounded-[8px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-ink)]"
                   >
                     {brand}
                   </span>
                 ))}
               </div>
 
-              <p className="text-[11px] font-semibold leading-5 text-[var(--mano-info-ink)]">
+              <p className="text-xs font-semibold leading-5 text-[var(--mano-info-ink)]">
                 دستور نیازمند تطبیق: {group.preparationRuleFa}
               </p>
-              <p className="text-[11px] leading-5 text-[var(--mano-muted)]">{group.safetyNoteFa}</p>
+              <p className="text-xs leading-5 text-[var(--mano-muted)]">{group.safetyNoteFa}</p>
             </article>
           );
         })}
@@ -188,7 +188,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
 
       <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/70 p-3.5 text-xs leading-6 text-[var(--mano-ink)]">
         <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
-        <ul className="space-y-1 text-[11px]">
+        <ul className="space-y-1 text-xs">
           {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (
             <li key={idx}>• {rule}</li>
           ))}

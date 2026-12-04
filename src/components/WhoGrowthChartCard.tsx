@@ -72,7 +72,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   return (
     <div
       data-testid="who-growth-chart-card"
-      className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_3px_16px_rgba(18,43,42,0.035)]"
+      className="mano-card p-5"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>

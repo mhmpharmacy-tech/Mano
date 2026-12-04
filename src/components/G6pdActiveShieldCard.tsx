@@ -60,7 +60,7 @@ export const G6pdActiveShieldCard: React.FC = () => {
   return (
     <section
       data-testid="g6pd-active-shield-card"
-      className={`space-y-4 rounded-[22px] border bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)] ${
+      className={`mano-card space-y-4 p-5 ${
         shieldEnabled ? 'border-[var(--mano-plum)]' : 'border-[var(--mano-plum-border)]'
       }`}
     >
@@ -100,7 +100,7 @@ export const G6pdActiveShieldCard: React.FC = () => {
           >
             {shieldEnabled ? 'سپر فاویسم برای کودک فعال است' : 'کودک مبتلا به فاویسم (G6PD) است؟'}
           </div>
-          <div className="mt-0.5 text-[11px] text-[var(--mano-muted)]">
+          <div className="mt-0.5 text-xs text-[var(--mano-muted)]">
             {shieldEnabled
               ? 'هشدار فاویسم در صفحه اصلی، کمد داروی خانگی و کارت خلاصه چاپی پزشک فعال شد.'
               : 'با فعال‌سازی، کمد دارویی و برگه چاپی مطب به‌طور خودکار هشدار G6PD نمایش می‌دهند.'}
@@ -111,19 +111,19 @@ export const G6pdActiveShieldCard: React.FC = () => {
             shieldEnabled ? 'justify-start bg-[var(--mano-plum)]' : 'justify-end bg-[var(--mano-border)]'
           }`}
         >
-          <span className="h-5 w-5 rounded-full bg-white shadow-xs" />
+          <span className="h-5 w-5 rounded-full bg-white" />
         </span>
       </button>
 
       <div className="relative">
-        <Search className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />
+        <Search className="pointer-events-none absolute right-3.5 top-4 h-4 w-4 text-[var(--mano-muted)]" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           data-testid="g6pd-search-input"
           placeholder="بررسی دارو یا محرک خانگی: باقلا، نفتالین، حنا، کوتریموکسازول، نیتروفورانتوئین، آسپرین..."
-          className="min-h-[46px] w-full rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] pr-10 pl-9 text-xs text-[var(--mano-ink)]"
+          className="mano-input pr-10 pl-11 text-xs"
         />
         {query ? (
           <button
@@ -131,7 +131,7 @@ export const G6pdActiveShieldCard: React.FC = () => {
             onClick={() => setQuery('')}
             aria-label="پاک کردن جست‌وجوی فاویسم"
             data-testid="g6pd-search-clear"
-            className="absolute left-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
+            className="absolute left-1 top-0.5 flex h-11 w-11 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -147,7 +147,7 @@ export const G6pdActiveShieldCard: React.FC = () => {
               type="button"
               onClick={() => setQuery(chip)}
               data-testid={`g6pd-chip-${chip}`}
-              className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+              className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                 active
                   ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
@@ -168,12 +168,12 @@ export const G6pdActiveShieldCard: React.FC = () => {
             <h3 className={`font-display-fa text-sm font-extrabold ${resultStyles.ink}`}>
               {lookup.headlineFa}
             </h3>
-            <span className={`rounded-[8px] bg-[var(--mano-surface)] px-2.5 py-1 text-[11px] font-extrabold ${resultStyles.ink}`}>
+            <span className={`rounded-[8px] bg-[var(--mano-surface)] px-2.5 py-1 text-xs font-extrabold ${resultStyles.ink}`}>
               {lookup.badgeFa}
             </span>
           </div>
           <p className="text-xs leading-6 text-[var(--mano-ink)]">{lookup.guidanceFa}</p>
-          <div className="text-[10px] font-medium text-[var(--mano-muted)]" dir="ltr">
+          <div className="text-xs font-medium text-[var(--mano-muted)]" dir="ltr">
             {lookup.citationFa}
           </div>
         </div>
@@ -191,7 +191,7 @@ export const G6pdActiveShieldCard: React.FC = () => {
           <a
             href="tel:115"
             data-testid="g6pd-call-115-btn"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-[var(--mano-danger)] px-3.5 text-xs font-extrabold text-white"
+            className="mano-btn-danger text-xs font-extrabold"
           >
             <PhoneCall className="h-4 w-4" />
             <span>تماس فوری ۱۱۵</span>
@@ -204,7 +204,7 @@ export const G6pdActiveShieldCard: React.FC = () => {
         </ul>
       </div>
 
-      <div className="flex items-center gap-2 text-[11px] text-[var(--mano-muted)]">
+      <div className="flex items-center gap-2 text-xs text-[var(--mano-muted)]">
         <ShieldCheck className="h-4 w-4 shrink-0" />
         <span>
           نبودن نام دارو در فهرست به معنی بی‌خطر بودن آن نیست؛ همیشه پیش از مصرف با پزشک یا داروساز تطبیق دهید.

@@ -323,7 +323,7 @@ export const SyrupScannerScreen: React.FC = () => {
       />
 
       {/* Step 1: Focused Camera-First Capture Card */}
-      <section className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+      <section className="mano-card space-y-4 p-5">
         <div className="relative rounded-2xl border-2 border-dashed border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/50 p-5 text-center">
           <div className="mx-auto flex max-w-md flex-col items-center gap-2.5">
             <Camera className="h-8 w-8 text-[var(--mano-info)]" />
@@ -364,7 +364,7 @@ export const SyrupScannerScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCancelScan}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
               >
                 <XCircle className="h-4 w-4" />
                 <span>لغو اسکن تصویر</span>
@@ -392,12 +392,12 @@ export const SyrupScannerScreen: React.FC = () => {
                 type="button"
                 data-testid="scanner-manual-btn"
                 onClick={() => startManualEntry(false)}
-                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-ink)]"
+                className="mano-btn-outline w-full text-xs"
               >
                 <Edit3 className="h-4 w-4" />
                 <span>ورود دستی عدد mg و mL</span>
               </button>
-              <div className="text-[11px] font-bold text-[var(--mano-muted)]">
+              <div className="text-xs font-bold text-[var(--mano-muted)]">
                 انتخاب سریع غلظت‌های کالیبرهٔ تب‌بر و آلرژی:
               </div>
               <div className="flex flex-wrap gap-2">
@@ -407,7 +407,7 @@ export const SyrupScannerScreen: React.FC = () => {
                     type="button"
                     data-testid={`scanner-preset-${f.id}`}
                     onClick={() => applyPreset(f)}
-                    className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold ${
+                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
                       presetOverride?.id === f.id
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
@@ -435,7 +435,7 @@ export const SyrupScannerScreen: React.FC = () => {
       ) : (
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Editable Fields + Local Photo Reference */}
-          <div className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs lg:col-span-6">
+          <div className="mano-card space-y-4 p-5 lg:col-span-6">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 ۲. تطبیق و ویرایش مقادیر برچسب
@@ -443,7 +443,7 @@ export const SyrupScannerScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={resetScanner}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-muted)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-muted)]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>اسکن جدید</span>
@@ -452,12 +452,12 @@ export const SyrupScannerScreen: React.FC = () => {
 
             {previewUrl ? (
               <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3">
-                <div className="flex items-center justify-between text-[11px] font-bold text-[var(--mano-muted)]">
+                <div className="flex items-center justify-between text-xs font-bold text-[var(--mano-muted)]">
                   <span>تصویر محلی بطری (فقط روی دستگاه شما)</span>
                   <button
                     type="button"
                     onClick={() => setZoomPreview((z) => !z)}
-                    className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2.5 text-[11px] font-bold text-[var(--mano-ink)]"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-ink)]"
                   >
                     {zoomPreview ? <ZoomOut className="h-3.5 w-3.5" /> : <ZoomIn className="h-3.5 w-3.5" />}
                     <span>{zoomPreview ? 'نمای عادی' : 'بزرگ‌نمایی'}</span>
@@ -487,7 +487,7 @@ export const SyrupScannerScreen: React.FC = () => {
                   setPresetOverride(null);
                   setParentVerified(false);
                 }}
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+                className="mano-input mt-1"
               />
             </div>
 
@@ -503,7 +503,7 @@ export const SyrupScannerScreen: React.FC = () => {
                       setPresetOverride(null);
                       setParentVerified(false);
                     }}
-                    className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold ${
+                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
                       ingredientKey === item.key
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -527,7 +527,7 @@ export const SyrupScannerScreen: React.FC = () => {
                       setPresetOverride(null);
                       setParentVerified(false);
                     }}
-                    className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold ${
+                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
                       dosageForm === item.key
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -555,7 +555,7 @@ export const SyrupScannerScreen: React.FC = () => {
                     setPresetOverride(null);
                     setParentVerified(false);
                   }}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+                  className="mano-input mt-1 tabular-nums"
                 />
               </div>
               <div>
@@ -573,7 +573,7 @@ export const SyrupScannerScreen: React.FC = () => {
                     setPresetOverride(null);
                     setParentVerified(false);
                   }}
-                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+                  className="mano-input mt-1 tabular-nums"
                 />
               </div>
             </div>
@@ -581,7 +581,7 @@ export const SyrupScannerScreen: React.FC = () => {
 
           {/* Step 3: Verification, Mix-Up Warnings & Syringe Preview */}
           <div className="space-y-4 lg:col-span-6">
-            <div className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+            <div className="mano-card space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {reconciled.drugNameFa}
@@ -647,7 +647,7 @@ export const SyrupScannerScreen: React.FC = () => {
       )}
 
       {savedSyrupScans.length > 0 ? (
-        <section className="space-y-2 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs">
+        <section className="mano-card space-y-2 p-4">
           <h3 className="text-xs font-extrabold text-[var(--mano-muted)]">
             آخرین بطری‌های تأییدشدهٔ کودک
           </h3>
@@ -656,14 +656,14 @@ export const SyrupScannerScreen: React.FC = () => {
               <div key={s.id} className="flex items-center justify-between gap-2 py-2 text-xs">
                 <div className="min-w-0">
                   <div className="truncate font-bold text-[var(--mano-ink)]">{s.detectedDrugNameFa}</div>
-                  <div className="tabular-nums text-[11px] text-[var(--mano-muted)]">
+                  <div className="tabular-nums text-xs text-[var(--mano-muted)]">
                     {s.mgAmount} mg / {s.perMlAmount} mL • {dosageFormLabelFa(s.dosageForm)}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => loadSavedBottle(s)}
-                  className="min-h-[36px] shrink-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-ink)]"
+                  className="min-h-[44px] shrink-0 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 text-xs font-bold text-[var(--mano-ink)]"
                 >
                   بازبینی
                 </button>

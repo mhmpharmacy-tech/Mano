@@ -148,7 +148,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className={compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "min-w-0 rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"}
+      className={compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "mano-card min-w-0 p-5"}
     >
       <div className="space-y-3">
         <div>
@@ -212,7 +212,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-extrabold">{st.medFamilyLabelFa}</span>
-                <span className="text-[11px] font-semibold text-[var(--mano-muted)]">{latinName}</span>
+                <span className="text-xs font-semibold text-[var(--mano-muted)]">{latinName}</span>
               </div>
 
               <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface)]">
@@ -222,20 +222,20 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                 />
               </div>
 
-              <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
+              <div className="mt-2 flex items-center justify-between gap-2 text-xs">
                 <span className={`font-bold tabular-nums ${st.severity === 'danger' ? 'text-[var(--mano-danger)]' : countClass}`}>
                   {toPersianDigits(st.dosesLast24h)} از {toPersianDigits(st.maxDoses24h)} نوبت (۲۴س)
                 </span>
                 <span className="min-w-0 break-words text-[var(--mano-muted)]">{st.statusMessageFa}</span>
               </div>
 
-              {st.dosesLast24h > 0 ? <p className="mt-2 break-words text-[11px] leading-5 text-[var(--mano-muted)]" data-testid={`recorded-mass-${st.medicationKey}`}>{formatRecordedMassFa(st.recordedMass)}</p> : null}
-              {st.dosesLast24h > 0 ? <p className="mt-1 break-words text-[11px] leading-5 text-[var(--mano-muted)]" data-testid={`recorded-weight-mass-${st.medicationKey}`}>{formatRecordedWeightMassFa(st.recordedWeightMass)}</p> : null}
+              {st.dosesLast24h > 0 ? <p className="mt-2 break-words text-xs leading-5 text-[var(--mano-muted)]" data-testid={`recorded-mass-${st.medicationKey}`}>{formatRecordedMassFa(st.recordedMass)}</p> : null}
+              {st.dosesLast24h > 0 ? <p className="mt-1 break-words text-xs leading-5 text-[var(--mano-muted)]" data-testid={`recorded-weight-mass-${st.medicationKey}`}>{formatRecordedWeightMassFa(st.recordedWeightMass)}</p> : null}
 
               {st.nextSafeDoseTimeLabelFa ? (
                 <div
                   data-testid={`next-safe-dose-${st.medicationKey}`}
-                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)]/85 px-2.5 py-1.5 text-[11px] font-extrabold text-[var(--mano-danger)]"
+                  className="mt-2 flex items-center justify-between gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)]/85 px-2.5 py-1.5 text-xs font-extrabold text-[var(--mano-danger)]"
                 >
                   <span>پایان حداقل فاصله زمانی (نه مجوز مصرف):</span>
                   <span className="tabular-nums">ساعت {toPersianDigits(st.nextSafeDoseTimeLabelFa)}</span>
@@ -243,7 +243,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
               ) : st.dosesLast24h > 0 ? (
                 <div
                   data-testid={`next-safe-dose-${st.medicationKey}`}
-                  className="mt-2 flex flex-wrap items-center gap-2 rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/75 px-2.5 py-1 text-[11px] font-bold text-[var(--mano-muted)]"
+                  className="mt-2 flex flex-wrap items-center gap-2 rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/75 px-2.5 py-1 text-xs font-bold text-[var(--mano-muted)]"
                 >
                   <span>{st.severity === 'danger' ? 'پیش از نوبت دیگر هماهنگ کنید' : 'فقط فاصله زمانی بررسی شده؛ ایمنی دوز تأیید نشده'}</span>
                 </div>
@@ -332,7 +332,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
                     ev.kind === 'temp' ? deleteTempLog(ev.temp.id) : deleteDoseLog(ev.dose.id)
                   }
                   aria-label="حذف ثبت"
-                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[var(--mano-muted)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[var(--mano-muted)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

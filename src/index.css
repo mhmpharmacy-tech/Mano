@@ -155,12 +155,12 @@
   --mano-radius-badge: 10px;
   --mano-radius-control: 14px;
   --mano-radius-card: 18px;
-  --mano-radius-hero: 24px;
-  --mano-radius-dock: 22px;
+  --mano-radius-hero: 20px;
+  --mano-radius-dock: 20px;
   --mano-touch-min: 48px;
-  --mano-shadow-card: 0 2px 10px rgba(18, 43, 42, 0.04), 0 1px 2px rgba(18, 43, 42, 0.03);
-  --mano-shadow-elevated: 0 10px 28px rgba(15, 92, 88, 0.09), 0 2px 6px rgba(18, 43, 42, 0.04);
-  --mano-shadow-nav: 0 -6px 24px rgba(18, 43, 42, 0.08);
+  --mano-shadow-card: 0 1px 2px rgba(18, 43, 42, 0.03);
+  --mano-shadow-elevated: 0 2px 8px rgba(15, 92, 88, 0.06);
+  --mano-shadow-nav: 0 -1px 6px rgba(18, 43, 42, 0.04);
 }
 
 .dark {
@@ -226,9 +226,9 @@
   --mano-plum-soft-hover: #2E2842;
   --mano-plum-border: #423861;
   --mano-overlay: #0F1413;
-  --mano-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.20);
-  --mano-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.34);
-  --mano-shadow-nav: 0 -6px 22px rgba(0, 0, 0, 0.40);
+  --mano-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.16);
+  --mano-shadow-elevated: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --mano-shadow-nav: 0 -1px 6px rgba(0, 0, 0, 0.28);
 }
 
 @layer base {
@@ -378,19 +378,91 @@
 .mano-flow-page { isolation: isolate; }
 .mano-flow-section { border-block-start: 1px solid var(--mano-border); }
 .mano-flow-band {
-  border-radius: 30px 30px 52px 30px;
-  border: 1px solid color-mix(in srgb, var(--mano-border) 78%, transparent);
-  background: linear-gradient(155deg, color-mix(in srgb, var(--mano-surface) 92%, var(--mano-soft-sage)) 0%, var(--mano-surface) 64%, color-mix(in srgb, var(--mano-soft-sage) 28%, var(--mano-surface)) 100%);
-  box-shadow: var(--mano-shadow-card);
+  border-radius: var(--mano-radius-card);
+  border: 1px solid var(--mano-border);
+  background-color: var(--mano-surface);
+  box-shadow: none;
 }
 .mano-flow-band > .mano-flow-section { border-block-start: 0; }
 @media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--mano-border); } }
 @media (prefers-reduced-motion: reduce) { .mano-flow-page * { scroll-behavior: auto; } }
+
+.mano-card {
+  border-radius: var(--mano-radius-card);
+  border: 1px solid var(--mano-border);
+  background-color: var(--mano-surface);
+  color: var(--mano-ink);
+  box-shadow: none;
+}
+
+.mano-input {
+  min-height: var(--mano-touch-min);
+  width: 100%;
+  border-radius: var(--mano-radius-control);
+  border: 1px solid var(--mano-border);
+  background-color: var(--mano-surface-soft);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--mano-ink);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.mano-input:focus {
+  border-color: var(--mano-primary);
+  background-color: var(--mano-surface);
+  outline: none;
+}
+
+.mano-btn-primary,
+.mano-btn-outline,
+.mano-btn-danger {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--mano-radius-control);
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.mano-btn-primary {
+  border: 1px solid var(--mano-primary);
+  background-color: var(--mano-primary);
+  color: var(--mano-on-primary);
+}
+
+.mano-btn-primary:hover:not(:disabled) {
+  background-color: var(--mano-primary-hover);
+}
+
+.mano-btn-outline {
+  border: 1px solid var(--mano-border);
+  background-color: var(--mano-surface);
+  color: var(--mano-ink);
+}
+
+.mano-btn-outline:hover:not(:disabled) {
+  border-color: var(--mano-primary-border);
+  background-color: var(--mano-surface-soft);
+}
+
+.mano-btn-danger {
+  border: 1px solid var(--mano-danger-solid);
+  background-color: var(--mano-danger-solid);
+  color: var(--mano-on-danger);
+}
+
+.mano-btn-danger:hover:not(:disabled) {
+  background-color: var(--mano-danger-solid-hover);
+}
 
 /* Editorial finishing: retain the clinical grouping; remove only decorative nested boxes. */
 .mano-compact-summary > .grid > div { background: transparent; border: 0; border-block-end: 1px solid var(--mano-border); border-radius: 0; }
 .mano-compact-summary > .grid > div:last-child { border-block-end: 0; }
 .mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 1px solid var(--mano-border); }
 @media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 0; border-inline-start: 1px solid var(--mano-border); } }
-.mano-page-intro { border: 1px solid color-mix(in srgb, var(--mano-border) 75%, transparent); border-radius: 22px 22px 44px 22px; box-shadow: var(--mano-shadow-card); }
+.mano-page-intro { border: 1px solid var(--mano-border); border-radius: var(--mano-radius-card); box-shadow: none; }
 @media print { .mano-page-intro { background: transparent !important; box-shadow: none !important; } }

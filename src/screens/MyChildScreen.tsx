@@ -2,7 +2,6 @@ import {LabRangeWorksheet} from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
-  ArrowRight,
   Baby,
   Bookmark,
   BookOpen,
@@ -19,6 +18,7 @@ import { getArticleBySlug, getMedicationBySlug } from '../data/contentRepository
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { LocalBackupPanel } from '../components/LocalBackupPanel.tsx';
 import { OnlineAccountPanel } from '../components/OnlineAccountPanel.tsx';
@@ -90,24 +90,13 @@ const LegacyMyChildScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="my-child-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-plum-soft)]/80 via-transparent to-transparent p-4">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
-            پرونده سلامت کودک و آرشیو ذخیره‌شده
-          </h1>
-          <p className="mt-1 text-xs text-[var(--mano-muted)]">
-            تنها مشخصات واقعی کودک را ثبت کنید؛ اطلاعات دقیق سن، وزن و حساسیت برای ایمنی تمام محاسبات استفاده می‌شوند.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        titleFa="پرونده سلامت کودک و آرشیو ذخیره‌شده"
+        descriptionFa="تنها مشخصات واقعی کودک را ثبت کنید؛ اطلاعات دقیق سن، وزن و حساسیت برای ایمنی تمام محاسبات استفاده می‌شوند."
+        accentTone="lavender"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Privacy Notice */}
       <SeverityAlert
@@ -124,7 +113,7 @@ const LegacyMyChildScreen: React.FC = () => {
       {/* Profile Editor */}
       <form
         onSubmit={handleSaveProfile}
-        className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+        className="mano-card space-y-4 p-5"
       >
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-plum)]">
@@ -254,7 +243,7 @@ const LegacyMyChildScreen: React.FC = () => {
       <LocalBackupPanel />
 
       {/* Bookmarks */}
-      <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+      <section className="mano-card space-y-3 p-5">
         <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
           <Bookmark className="h-4 w-4 text-[var(--mano-primary)]" />
           <span>مطالب و داروهای نشان‌شده ({toPersianDigits(bookmarkedSlugs.length)})</span>
@@ -293,7 +282,7 @@ const LegacyMyChildScreen: React.FC = () => {
                     type="button"
                     onClick={() => toggleBookmark(slug)}
                     aria-label="حذف نشان"
-                    className="text-xs text-[var(--mano-danger)]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-xs text-[var(--mano-danger)] hover:bg-[var(--mano-danger-soft)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -306,7 +295,7 @@ const LegacyMyChildScreen: React.FC = () => {
 
       {/* Saved Visit Drafts & Nutrition Plans & Syrup Scans */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+        <section className="mano-card space-y-3 p-5">
           <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
             <FileText className="h-4 w-4 text-[var(--mano-primary)]" />
             <span>پیش‌نویس‌های ویزیت پزشک ({toPersianDigits(savedVisitDrafts.length)})</span>
@@ -328,7 +317,7 @@ const LegacyMyChildScreen: React.FC = () => {
                       type="button"
                       onClick={() => deleteVisitDraft(d.id)}
                       aria-label="حذف پیش‌نویس"
-                      className="text-[var(--mano-danger)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[var(--mano-danger)] hover:bg-[var(--mano-danger-soft)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -340,7 +329,7 @@ const LegacyMyChildScreen: React.FC = () => {
           )}
         </section>
 
-        <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+        <section className="mano-card space-y-3 p-5">
           <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
             <Utensils className="h-4 w-4 text-[var(--mano-primary)]" />
             <span>تاریخچه تغذیه و اسکن شربت</span>
@@ -358,14 +347,14 @@ const LegacyMyChildScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate({ name: 'nutrition' })}
-                className="min-h-[38px] rounded-xl border border-[var(--mano-border)] px-3 font-bold hover:bg-[var(--mano-surface-soft)]"
+                className="mano-btn-outline text-xs"
               >
                 مشاور تغذیه
               </button>
               <button
                 type="button"
                 onClick={() => navigate({ name: 'syrup-scanner' })}
-                className="min-h-[38px] rounded-xl border border-[var(--mano-border)] px-3 font-bold hover:bg-[var(--mano-surface-soft)]"
+                className="mano-btn-outline text-xs"
               >
                 اسکنر شربت
               </button>
@@ -375,7 +364,7 @@ const LegacyMyChildScreen: React.FC = () => {
       </div>
 
       {/* Clear Local Data */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-5">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-5">
         <div className="flex items-center gap-2.5 text-xs">
           <ShieldCheck className="h-5 w-5 text-[var(--mano-danger)]" />
           <span>پاک‌سازی کامل داده‌های ذخیره‌شده کودک روی همین مرورگر</span>
@@ -389,14 +378,14 @@ const LegacyMyChildScreen: React.FC = () => {
                 clearAllSavedLocalData();
                 setConfirmClear(false);
               }}
-              className="min-h-[40px] rounded-xl bg-[var(--mano-danger-solid)] px-4 text-xs font-bold text-[var(--mano-on-danger)] hover:bg-[var(--mano-danger-solid-hover)]"
+              className="mano-btn-danger text-xs"
             >
               تایید حذف همه‌چیز
             </button>
             <button
               type="button"
               onClick={() => setConfirmClear(false)}
-              className="min-h-[40px] rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold"
+              className="mano-btn-outline text-xs"
             >
               انصراف
             </button>
@@ -405,7 +394,7 @@ const LegacyMyChildScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => setConfirmClear(true)}
-            className="min-h-[40px] rounded-xl border border-[var(--mano-danger)] px-4 text-xs font-bold text-[var(--mano-danger)]"
+            className="min-h-[44px] rounded-[14px] border border-[var(--mano-danger)] px-4 text-xs font-bold text-[var(--mano-danger)]"
           >
             پاک‌سازی کامل داده‌های محلی
           </button>

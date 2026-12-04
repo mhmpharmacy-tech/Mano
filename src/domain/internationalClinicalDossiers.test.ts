@@ -166,7 +166,7 @@ test('probiotic dossier distinguishes strain-specific evidence, competing guidel
 test('cough review preserves botanical, pediatric age and Asmavit identity boundaries',()=>{
  const d=registry.dossiers.find(x=>x.id==='pediatric_cough_herbal_and_cold');assert.ok(d);assert.equal(d.productKeys.length,10);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
  assert.match(d.scopeFa,/آسماویت.*تعارض دسته‌بندی.*نه درمان سرفه یا آسم/);
- assert.ok(d.warningsFa.some(w=>w.includes('پلارگونیوم')&&w.includes('۶ سالگی')&&w.includes('مصرف سنتی')));
+ assert.ok(d.warningsFa.some(w=>w.includes('بازنگری دوم')&&w.includes('زیر ۳ سال')&&w.includes('مصرف سنتی')));
  assert.ok(d.warningsFa.some(w=>w.includes('آسماویت')&&w.includes('داروی نجات‌بخش')));
  assert.ok(d.interactionsFa.some(w=>w.includes('استامینوفن')&&w.includes('به معنی وجود این مواد')));
  assert.ok(d.sources.some(s=>s.url==='https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds'));
@@ -193,4 +193,11 @@ test('PPI and oseltamivir dossiers preserve indication, neonatal and formulation
  assert.match(o.ageRestrictionFa,/بدو تولد.*خارج از برچسب FDA.*۳ ماه/);
  assert.ok(o.warningsFa.some(w=>w.includes('رژیم پیشگیری نباید برای درمان')));
  assert.ok(o.warningsFa.some(w=>w.includes('۱۷ روز')&&w.includes('۱۰ روز')&&w.includes('منتقل نشوند')));
+});
+
+
+test('current EMA pelargonium monograph supersedes historical summary without approving local formulations',()=>{
+ const ids=['pediatric_cough_herbal_and_cold','iran_peliom_pelargonium_review','iran_peliom_plus_pelargonium_ivy_review'];
+ for(const id of ids){const d=registry.dossiers.find(x=>x.id===id);assert.ok(d);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);assert.ok([d.ageRestrictionFa,...d.warningsFa].some(w=>w.includes('زیر ۳ سال')&&w.includes('۳ تا ۵ سال')&&w.includes('شکل مایع')));assert.ok(d.sources.some(s=>s.url.endsWith('radix-revision-2_en.pdf')));assert.ok(d.warningsFa.some(w=>w.includes('سمیت کبدی')&&w.includes('هپاتیت')));}
+ const t=registry.dossiers.find(x=>x.id==='iran_thymex_plus_thyme_honey_review');assert.ok(t);assert.match(t.ageRestrictionFa,/زیر ۱۲ ماه/);assert.equal(t.doseCalculationEligible,false);
 });

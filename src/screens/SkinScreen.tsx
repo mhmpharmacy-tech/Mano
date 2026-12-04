@@ -1,6 +1,7 @@
 import React from 'react';
-import { AlertTriangle, ArrowRight, Baby, Pill, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
+import { AlertTriangle, Baby, Pill, ShieldCheck, Sparkles, Stethoscope } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
@@ -81,30 +82,17 @@ export const SkinScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="skin-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-danger-soft)] via-transparent to-transparent p-4 dark:from-[var(--mano-danger-soft)]/70 dark:via-transparent dark:to-transparent">
-        <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-danger-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
-            راهنمای تصویری پوست کودک
-          </span>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
-            مشکلات پوستی رایج، تست لیوان و مراقبت پوشک
-          </h1>
-          <p className="mt-1 text-xs text-[var(--mano-muted)]">
-            آموزش تصویری اگزما، کهیر، عرق‌سوز، آزمون لیوان شیشه‌ای، سوختگی پوشک و مقایسه کرم‌های محافظ بازار ایران
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        eyebrowFa="راهنمای تصویری پوست کودک"
+        titleFa="مشکلات پوستی رایج، تست لیوان و مراقبت پوشک"
+        descriptionFa="آموزش تصویری اگزما، کهیر، عرق‌سوز، آزمون لیوان شیشه‌ای، سوختگی پوشک و مقایسه کرم‌های محافظ بازار ایران"
+        accentTone="coral"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Quick Triage CTAs */}
-      <section className="grid grid-cols-1 items-center gap-5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs md:grid-cols-3">
+      <section className="mano-card grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
         <div className="space-y-3 md:col-span-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-danger)]">
             <Baby className="h-5 w-5" />
@@ -142,7 +130,7 @@ export const SkinScreen: React.FC = () => {
           <img
             src="/assets/images/img_guide_skin_glass_test.jpg"
             alt="آزمون لیوان شیشه‌ای برای بررسی بثورات پوستی کودک"
-            className="aspect-[4/3] w-full max-w-[260px] rounded-[20px] border border-[var(--mano-danger-border)] object-cover shadow-xs"
+            className="aspect-[4/3] w-full max-w-[260px] rounded-[18px] border border-[var(--mano-danger-border)] object-cover"
           />
         </div>
       </section>
@@ -160,7 +148,7 @@ export const SkinScreen: React.FC = () => {
             <article
               key={item.id}
               data-testid={`skin-guide-card-${item.id}`}
-              className="flex flex-col overflow-hidden rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-xs"
+              className="mano-card flex flex-col overflow-hidden"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--mano-surface-soft)]">
                 <img
@@ -169,7 +157,7 @@ export const SkinScreen: React.FC = () => {
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute right-3 top-3 rounded-full bg-[var(--mano-overlay)]/85 px-3 py-1 text-[11px] font-bold text-[var(--mano-on-danger)] backdrop-blur-xs">
+                <span className="absolute right-3 top-3 rounded-full bg-[var(--mano-overlay)]/85 px-3 py-1 text-xs font-bold text-[var(--mano-on-danger)] backdrop-blur-xs">
                   {item.badgeFa}
                 </span>
               </div>
@@ -197,7 +185,7 @@ export const SkinScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'symptoms', initialFlowId: item.symptomFlowId })}
-                  className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/60 px-3 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-primary-soft)]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/60 px-3 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-primary-soft)]"
                 >
                   <Stethoscope className="h-4 w-4" />
                   <span>بررسی نشانه‌های خطر مرتبط</span>
@@ -219,7 +207,7 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'topical-zinc-vs-steroid-cream' })}
-          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--mano-danger)]"
+          className="mano-card p-4 text-right transition-colors hover:border-[var(--mano-danger)]"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-danger)]">
             <ShieldCheck className="h-4 w-4" />
@@ -236,7 +224,7 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'cetirizine-antihistamine-pediatric' })}
-          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--mano-primary)]"
+          className="mano-card p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
             <Pill className="h-4 w-4" />
@@ -253,7 +241,7 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'supplements-hygiene' })}
-          className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--mano-primary)]"
+          className="mano-card p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
             <Sparkles className="h-4 w-4" />
