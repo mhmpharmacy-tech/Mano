@@ -334,11 +334,19 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  val registry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val conflict=remember(p,registry){nativeCatalogIdentityConflict(p.optString("key"),registry)}
  if(conflict!=null){
-  Text("تعارض هویت و سن مصرف — تأیید نشده",fontWeight=FontWeight.Bold)
-  Text(conflict.optString("reason"))
-  Text("تا تطبیق بسته، مقایسه و توصیه مصرف انجام نشود.")
-  val refs=conflict.getJSONArray("sources")
-  SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall)}}
+  Surface(
+   color=MaterialTheme.colorScheme.errorContainer,
+   shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+   modifier=Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("product_identity_conflict"),
+  ){
+   Column(modifier=Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text("هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده",fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onErrorContainer)
+    Text(conflict.optString("reason"),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onErrorContainer)
+    Text("تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.",fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onErrorContainer)
+    val refs=conflict.getJSONArray("sources")
+    SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onErrorContainer)}}
+   }
+  }
  }
  val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
  val representative=related.firstOrNull()?:p
@@ -480,9 +488,54 @@ internal fun quantitativeEvidenceRows(data:JSONObject?,productKey:String):List<J
 @Composable private fun IngredientReferenceNative(p:JSONObject){
  val context=LocalContext.current
  val registry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val dossierRegistry=remember(context){runCatching{JSONObject(context.assets.open("international-clinical-dossiers.json").bufferedReader().use{it.readText()})}.getOrNull()}
  if(p.optString("group") !in setOf("medicine","cough","supplement"))return
  val r=ingredientReviewFor(registry,p)
  if(r==null){
+  val dossier=remember(dossierRegistry,p){internationalDossierFor(dossierRegistry,p)}
+  if(dossier!=null){
+   var dossierExpanded by remember(p.optString("key")){mutableStateOf(false)}
+   TextButton(onClick={dossierExpanded=!dossierExpanded},modifier=Modifier.testTag("international_clinical_dossier")){
+    Text("پرونده علمی بین‌المللی (FDA / Medscape / UpToDate / NIH) — در انتظار برچسب ایران",fontWeight=FontWeight.Bold)
+   }
+   if(dossierExpanded){
+    Surface(
+     color=MaterialTheme.colorScheme.secondaryContainer,
+     shape=androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+     modifier=Modifier.fillMaxWidth().padding(vertical=4.dp),
+    ){
+     Text(
+      "مهر بررسی برچسب ایران: تأیید نشده · مرجع علمی بین‌المللی صرفاً برای آگاهی ایمنی است و محاسبه خودکار دوز قفل می‌ماند.",
+      style=MaterialTheme.typography.labelMedium,
+      fontWeight=FontWeight.Bold,
+      color=MaterialTheme.colorScheme.onSecondaryContainer,
+      modifier=Modifier.padding(10.dp),
+     )
+    }
+    Text(dossier.optString("classNameFa"),fontWeight=FontWeight.Bold)
+    Text(dossier.optString("scopeFa"),style=MaterialTheme.typography.bodySmall)
+    Text("محدودیت سنی: "+dossier.optString("ageRestrictionFa"),fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
+    for((key,title) in listOf("warningsFa" to "هشدارهای ایمنی و سقف مجاز (UL)","interactionsFa" to "تداخلات مهم")){
+     Text(title,fontWeight=FontWeight.Bold)
+     val a=dossier.optJSONArray(key)
+     if(a!=null)for(i in 0 until a.length())Text("• "+a.optString(i),style=MaterialTheme.typography.bodySmall)
+    }
+    Text(dossier.optString("administrationFa"),style=MaterialTheme.typography.bodySmall)
+    val uriHandler=LocalUriHandler.current
+    var linkError by remember(p.optString("key")){mutableStateOf(false)}
+    Text("منابع معتبر بین‌المللی",fontWeight=FontWeight.Bold)
+    val sources=dossier.optJSONArray("sources")
+    if(sources!=null)for(i in 0 until sources.length()){
+     val src=sources.optJSONObject(i)?:continue
+     val url=src.optString("url")
+     TextButton(onClick={linkError=runCatching{uriHandler.openUri(url)}.isFailure}){
+      Text("${i+1}. [${src.optString("authority")}] ${src.optString("title")}",style=MaterialTheme.typography.bodySmall)
+     }
+    }
+    if(linkError)Text("باز کردن لینک ممکن نبود.",style=MaterialTheme.typography.bodySmall)
+   }
+   return
+  }
   Text("مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("ingredient_reference_unavailable"))
   return
  }

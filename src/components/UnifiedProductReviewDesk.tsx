@@ -7,6 +7,7 @@ import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
 import {ingredientReviewFor,ingredientSourceLinks} from '../domain/ingredientClinicalReview.ts';
+import {internationalDossierFor} from '../domain/internationalClinicalDossiers.ts';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
@@ -27,7 +28,28 @@ function RecallReview({productKey}:{productKey:string}){
 function IngredientReference({p}:{p:UnifiedProduct}){
  if(!['medicine','cough','supplement'].includes(p.group))return null;
  const r=ingredientReviewFor(p);
- if(!r)return <p className="text-xs border-t py-2" data-testid="ingredient-reference-unavailable">مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.</p>;
+ if(!r){
+  const dossier=internationalDossierFor(p);
+  if(dossier){
+   return <details className="space-y-2 border-t border-[#DCE5DD] py-3 dark:border-[#264148]" data-testid="international-clinical-dossier">
+   <summary className="cursor-pointer font-bold">پرونده علمی بین‌المللی (FDA / Medscape / UpToDate / NIH) — در انتظار برچسب ایران</summary>
+   <p className="rounded-lg border border-[#D6B986] bg-[#FFF8EB] px-2.5 py-1.5 text-xs font-bold text-[#7A4F0B] dark:border-[#6B5324] dark:bg-[#2B2214] dark:text-[#F4D599]">مهر بررسی برچسب ایران: تأیید نشده · مرجع علمی بین‌المللی صرفاً برای آگاهی ایمنی است و محاسبه خودکار دوز قفل می‌ماند.</p>
+   <p className="font-bold">{dossier.classNameFa}</p>
+   <p className="text-xs leading-6">{dossier.scopeFa}</p>
+   <p className="text-xs font-semibold text-[#9E3C2C] dark:text-[#F2A699]">محدودیت سنی: {dossier.ageRestrictionFa}</p>
+   <h5 className="font-bold text-xs">هشدارهای ایمنی و سقف مجاز (UL)</h5>
+   <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.warningsFa.map(w=><li key={w}>{w}</li>)}</ul>
+   <h5 className="font-bold text-xs">تداخلات مهم</h5>
+   <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.interactionsFa.map(w=><li key={w}>{w}</li>)}</ul>
+   <p className="text-xs leading-6">{dossier.administrationFa}</p>
+   <section aria-label="منابع معتبر بین‌المللی" className="space-y-1" data-testid="international-dossier-sources">
+   <h5 className="font-bold text-xs">منابع معتبر بین‌المللی</h5>
+   {dossier.sources.map((src,i)=><p key={src.url}><a className="underline break-all text-xs" href={src.url} target="_blank" rel="noopener noreferrer" dir="ltr">{i+1}. [{src.authority}] {src.title} — {src.url}</a></p>)}
+   </section>
+   </details>;
+  }
+  return <p className="text-xs border-t py-2" data-testid="ingredient-reference-unavailable">مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.</p>;
+ }
  return <details className="space-y-2 border-t border-[#DCE5DD] py-3" data-testid="ingredient-reference-review">
  <summary className="cursor-pointer font-bold">مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی</summary>
  <p className="text-xs">مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.</p>
@@ -78,7 +100,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  const conflict=catalogIdentityConflict(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
- {conflict&&<section role="alert" data-testid="product-identity-conflict" className="border rounded-xl p-2 text-xs"><h5 className="font-bold">تعارض هویت و سن مصرف — تأیید نشده</h5><p>{conflict.reason}</p><p>تا تطبیق بسته، مقایسه و توصیه مصرف انجام نشود.</p>{conflict.sources.map(url=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض</a>)}</section>}
+ {conflict&&<section role="alert" data-testid="product-identity-conflict" className="space-y-1 rounded-xl border border-[#DF8A7B] bg-[#FDF1EE] p-3 text-xs text-[#7D2618] dark:border-[#7B3A30] dark:bg-[#2F1A18] dark:text-[#F7C2B8]"><h5 className="font-bold">هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده</h5><p className="leading-6">{conflict.reason}</p><p className="font-bold">تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.</p>{conflict.sources.map((url,i)=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض {i+1}</a>)}</section>}
  <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
  {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
  <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
