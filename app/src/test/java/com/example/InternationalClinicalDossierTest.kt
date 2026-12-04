@@ -51,7 +51,7 @@ class InternationalClinicalDossierTest {
 
     assertEquals(reconciliation.getJSONObject("counts").getInt("pending"), pendingKeys.size)
     assertEquals(74, pendingKeys.size)
-    assertEquals(540, byKey.size)
+    assertEquals(541, byKey.size)
     val dossiers = dossierRegistry.getJSONArray("dossiers")
     assertEquals(26, dossiers.length())
     val dossierKeys = (0 until dossiers.length()).flatMap { i ->
