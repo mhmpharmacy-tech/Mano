@@ -223,7 +223,7 @@ export function resolveAssetProvenance(
     ? REGISTRY_ASSETS.find((entry) => entry.webPath === photoPath)
     : undefined;
   const entry = byProductId;
-  if (photoPath && ((byPath && byPath !== byProductId) || (entry?.webPath && entry.webPath !== photoPath))) {
+  if (photoPath && ((byPath && !entry) || (entry?.webPath && entry.webPath !== photoPath))) {
     return { kind: 'PENDING_VERIFICATION', labelFa: 'در انتظار تأیید تصویر', detailFa: 'شناسه محصول و مسیر تصویر تطابق ندارند.', assetId: null };
   }
 
