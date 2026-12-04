@@ -138,7 +138,7 @@ export const HomeScreen: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>Orbit Care Plus · دستیار سلامت کودک و خانواده</span>
+                <span>دستیار سلامت کودک و خانواده مانو</span>
               </span>
             </div>
 
@@ -317,37 +317,16 @@ export const HomeScreen: React.FC = () => {
         >
           <div className="flex items-center justify-between gap-2">
             <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-              خلاصه پایش ایمنی
+              پشتیبانی فوری و گزارش کلینیک
             </h2>
             <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-danger)]">
               <ShieldAlert aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>راهنمای ایمنی</span>
+              <span>آماده در شرایط فوری</span>
             </span>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="space-y-1 border-b border-[var(--mano-border)]/80 px-1 py-2.5">
-              <h3 className="text-xs font-extrabold text-[var(--mano-ink)]">{FEATURES['treatment-plan'].labelFa}</h3>
-              <p className="text-xs leading-6 text-[var(--mano-muted)]">
-                {slotCounts.totalDailySlots > 0
-                  ? `${toPersianDigits(slotCounts.completedTodaySlots)} از ${toPersianDigits(slotCounts.totalDailySlots)} نوبت امروز ثبت شده`
-                  : 'هنوز برنامه دارویی برای امروز ثبت نشده است.'}
-              </p>
-            </div>
-            <div className="space-y-1 border-b border-[var(--mano-border)]/80 px-1 py-2.5">
-              <h3 className="text-xs font-extrabold text-[var(--mano-ink)]">{FEATURES.vaccines.labelFa}</h3>
-              <p data-testid="home-vaccine-next-summary" className="text-xs leading-6 text-[var(--mano-muted)]">
-                {vaccineBirthDateEpochMs === null
-                  ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
-                  : vaccineSummary.nextUpcoming
-                    ? `موعد بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
-                    : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
-              </p>
-            </div>
-          </div>
-
           <p className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/85 px-3.5 py-2.5 text-xs leading-6 text-[var(--mano-danger)] dark:text-[var(--mano-danger-ink)]">
-            در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا علائم شدید (تنگی نفس، بی‌حالی، تشنج)، فوراً به اورژانس مراجعه کنید.
+            در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا علائم شدید (تنگی نفس، بی‌حالی، تشنج)، بدون معطلی به اورژانس مراجعه کنید.
           </p>
 
           <button
