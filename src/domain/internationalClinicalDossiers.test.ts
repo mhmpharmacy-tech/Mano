@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { internationalClinicalDossiersRegistry as registry, internationalDossierFor, validateInternationalDossierRegistry } from './internationalClinicalDossiers.ts';
+import { unifiedProductReview } from './unifiedProductReview.ts';
+import { ingredientReviewFor } from './ingredientClinicalReview.ts';
+import { catalogIdentityConflict } from './catalogStorageBrandReview.ts';
+
+test('74 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
+  assert.equal(validateInternationalDossierRegistry(), true);
+  const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
+  const expected = queue.items.map(x => x.productKey).sort();
+  const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
+  assert.equal(unifiedProductReview.items.length, 540);
+  assert.equal(queue.counts.pending, 74);
+  assert.equal(registry.dossiers.length, 26);
+  assert.equal(new Set(actual).size, 74);
+  assert.deepEqual(actual, expected);
+  assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
+  const pending = new Set(expected);
+  for (const p of unifiedProductReview.items) {
+    const dossier = internationalDossierFor(p);
+    if (!pending.has(p.key)) { assert.equal(dossier, null, p.key); continue; }
+    assert.equal(ingredientReviewFor(p), null, p.key);
+    assert.ok(dossier, p.key);
+    assert.equal(dossier.iranLabelVerified, false);
+    assert.equal(dossier.clinicalApproved, false);
+    assert.equal(dossier.doseCalculationEligible, false);
+    assert.ok(dossier.sources.length >= 2);
+    assert.ok(dossier.warningsFa.length >= 2);
+  }
+  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 74);
+});
+
+test('tampering with approvals, URL, source count or exact key invalidates the complete registry', () => {
+  const product = unifiedProductReview.items.find(p => p.key === 'base:eurhovital-ferrokids');
+  assert.ok(product && internationalDossierFor(product));
+  for (const key of ['iranLabelVerified', 'clinicalApproved', 'doseCalculationEligible']) {
+    const tampered = structuredClone(registry) as unknown as { dossiers: Record<string, unknown>[] };
+    tampered.dossiers[0][key] = true;
+    assert.equal(validateInternationalDossierRegistry(tampered), false);
+    assert.equal(internationalDossierFor(product, tampered), null);
+  }
+  const badUrl = structuredClone(registry);
+  badUrl.dossiers[0].sources[0].url = 'https://user:pass@example.com/ref';
+  assert.equal(validateInternationalDossierRegistry(badUrl), false);
+  const duplicate = structuredClone(registry);
+  duplicate.dossiers[1].productKeys.push(duplicate.dossiers[0].productKeys[0]);
+  assert.equal(validateInternationalDossierRegistry(duplicate), false);
+  const short = structuredClone(registry);
+  short.dossiers[0].sources = short.dossiers[0].sources.slice(0,1);
+  assert.equal(validateInternationalDossierRegistry(short), false);
+  assert.equal(internationalDossierFor({ ...product, clinicalApproved: true }), null);
+  assert.equal(internationalDossierFor({ ...product, labelVerified: true }), null);
+});
+
+test('all seven local identity conflicts remain unresolved and unapproved', () => {
+  for (const key of ['family:arta-baby-synbiotic-30','family:bsk-kid3-fort-15','family:asmavit-vitabiotics','family:fefol-kids-immunity-120','family:vitabiotics-feroglobin-plus-liquid-200','base:intrapharm-fefol-kids','base:nan-al110']) {
+    const conflict = catalogIdentityConflict(key);
+    assert.ok(conflict, key);
+    assert.equal(conflict.status, 'unresolved');
+    assert.equal(conflict.clinicalApproved, false);
+  }
+});
+
+test('draft views are restricted to internal builds and contain no dose activation', () => {
+  const web = readFileSync(new URL('../components/UnifiedProductReviewDesk.tsx', import.meta.url), 'utf8');
+  const native = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/UnifiedProductReviewDeskNative.kt', import.meta.url), 'utf8');
+  assert.ok(web.includes("import.meta.env.VITE_MANO_CATALOG_REVIEW==='true'?internationalDossierFor(p):null"));
+  assert.ok(native.includes('if(com.example.BuildConfig.CARE_REVIEW_BUILD)runCatching'));
+  for (const source of [web,native]) {
+    assert.ok(source.includes('این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست'));
+    assert.ok(!source.includes('بدون نیاز به تأیید داروساز'));
+  }
+});

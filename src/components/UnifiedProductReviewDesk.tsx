@@ -7,6 +7,7 @@ import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
 import {ingredientReviewFor,ingredientSourceLinks} from '../domain/ingredientClinicalReview.ts';
+import {internationalDossierFor} from '../domain/internationalClinicalDossiers.ts';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
@@ -27,7 +28,28 @@ function RecallReview({productKey}:{productKey:string}){
 function IngredientReference({p}:{p:UnifiedProduct}){
  if(!['medicine','cough','supplement'].includes(p.group))return null;
  const r=ingredientReviewFor(p);
- if(!r)return <p className="text-xs border-t py-2" data-testid="ingredient-reference-unavailable">مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.</p>;
+ if(!r){
+  const dossier=import.meta.env.VITE_MANO_CATALOG_REVIEW==='true'?internationalDossierFor(p):null;
+  if(dossier){
+   return <details className="space-y-2 border-t border-[#DCE5DD] py-3 dark:border-[#264148]" data-testid="international-clinical-dossier">
+   <summary className="cursor-pointer font-bold">پیش‌نویس پرونده علمی — بازبینی داخلی داروساز</summary>
+   <p className="rounded-lg border border-[#D6B986] bg-[#FFF8EB] px-2.5 py-1.5 text-xs font-bold text-[#7A4F0B] dark:border-[#6B5324] dark:bg-[#2B2214] dark:text-[#F4D599]">منابع و برچسب ایران هنوز تأیید نهایی نشده‌اند؛ این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست.</p>
+   <p className="font-bold">{dossier.classNameFa}</p>
+   <p className="text-xs leading-6">{dossier.scopeFa}</p>
+   <p className="text-xs font-semibold text-[#9E3C2C] dark:text-[#F2A699]">محدودیت سنی: {dossier.ageRestrictionFa}</p>
+   <h5 className="font-bold text-xs">هشدارهای پیشنهادی برای بازبینی</h5>
+   <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.warningsFa.map(w=><li key={w}>{w}</li>)}</ul>
+   <h5 className="font-bold text-xs">تداخلات مهم</h5>
+   <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.interactionsFa.map(w=><li key={w}>{w}</li>)}</ul>
+   <p className="text-xs leading-6">{dossier.administrationFa}</p>
+   <section aria-label="منابع پیشنهادی؛ نیازمند اعتبارسنجی مستقل" className="space-y-1" data-testid="international-dossier-sources">
+   <h5 className="font-bold text-xs">منابع پیشنهادی؛ نیازمند اعتبارسنجی مستقل</h5>
+   {dossier.sources.map((src,i)=><p key={src.url}><a className="underline break-all text-xs" href={src.url} target="_blank" rel="noopener noreferrer" dir="ltr">{i+1}. [{src.authority}] {src.title} — {src.url}</a></p>)}
+   </section>
+   </details>;
+  }
+  return <p className="text-xs border-t py-2" data-testid="ingredient-reference-unavailable">مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.</p>;
+ }
  return <details className="space-y-2 border-t border-[#DCE5DD] py-3" data-testid="ingredient-reference-review">
  <summary className="cursor-pointer font-bold">مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی</summary>
  <p className="text-xs">مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.</p>

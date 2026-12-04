@@ -480,9 +480,54 @@ internal fun quantitativeEvidenceRows(data:JSONObject?,productKey:String):List<J
 @Composable private fun IngredientReferenceNative(p:JSONObject){
  val context=LocalContext.current
  val registry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val dossierRegistry=remember(context){if(com.example.BuildConfig.CARE_REVIEW_BUILD)runCatching{JSONObject(context.assets.open("international-clinical-dossiers.json").bufferedReader().use{it.readText()})}.getOrNull() else null}
  if(p.optString("group") !in setOf("medicine","cough","supplement"))return
  val r=ingredientReviewFor(registry,p)
  if(r==null){
+  val dossier=remember(dossierRegistry,p){internationalDossierFor(dossierRegistry,p)}
+  if(dossier!=null){
+   var dossierExpanded by remember(p.optString("key")){mutableStateOf(false)}
+   TextButton(onClick={dossierExpanded=!dossierExpanded},modifier=Modifier.testTag("international_clinical_dossier")){
+    Text("پیش‌نویس پرونده علمی — بازبینی داخلی داروساز",fontWeight=FontWeight.Bold)
+   }
+   if(dossierExpanded){
+    Surface(
+     color=MaterialTheme.colorScheme.secondaryContainer,
+     shape=androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+     modifier=Modifier.fillMaxWidth().padding(vertical=4.dp),
+    ){
+     Text(
+      "منابع و برچسب ایران هنوز تأیید نهایی نشده‌اند؛ این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست.",
+      style=MaterialTheme.typography.labelMedium,
+      fontWeight=FontWeight.Bold,
+      color=MaterialTheme.colorScheme.onSecondaryContainer,
+      modifier=Modifier.padding(10.dp),
+     )
+    }
+    Text(dossier.optString("classNameFa"),fontWeight=FontWeight.Bold)
+    Text(dossier.optString("scopeFa"),style=MaterialTheme.typography.bodySmall)
+    Text("محدودیت سنی: "+dossier.optString("ageRestrictionFa"),fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.error)
+    for((key,title) in listOf("warningsFa" to "هشدارهای پیشنهادی برای بازبینی","interactionsFa" to "تداخلات مهم")){
+     Text(title,fontWeight=FontWeight.Bold)
+     val a=dossier.optJSONArray(key)
+     if(a!=null)for(i in 0 until a.length())Text("• "+a.optString(i),style=MaterialTheme.typography.bodySmall)
+    }
+    Text(dossier.optString("administrationFa"),style=MaterialTheme.typography.bodySmall)
+    val uriHandler=LocalUriHandler.current
+    var linkError by remember(p.optString("key")){mutableStateOf(false)}
+    Text("منابع پیشنهادی؛ نیازمند اعتبارسنجی مستقل",fontWeight=FontWeight.Bold)
+    val sources=dossier.optJSONArray("sources")
+    if(sources!=null)for(i in 0 until sources.length()){
+     val src=sources.optJSONObject(i)?:continue
+     val url=src.optString("url")
+     TextButton(onClick={linkError=runCatching{uriHandler.openUri(url)}.isFailure}){
+      Text("${i+1}. [${src.optString("authority")}] ${src.optString("title")}",style=MaterialTheme.typography.bodySmall)
+     }
+    }
+    if(linkError)Text("باز کردن لینک ممکن نبود.",style=MaterialTheme.typography.bodySmall)
+   }
+   return
+  }
   Text("مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("ingredient_reference_unavailable"))
   return
  }
