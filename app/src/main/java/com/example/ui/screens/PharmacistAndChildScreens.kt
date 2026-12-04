@@ -1196,7 +1196,7 @@ fun MyChildScreen(
                 Modifier
                   .size(48.dp)
                   .clip(CircleShape)
-                  .background(ManoTheme.colors.sage.surface)
+                  .background(ManoTheme.colors.sage.container)
                   .border(1.dp, ManoTheme.colors.sage.border, CircleShape),
               contentAlignment = Alignment.Center,
             ) {
@@ -1226,7 +1226,7 @@ fun MyChildScreen(
             }
             Surface(
               onClick = { backupScope.launch { listState.animateScrollToItem(6) } },
-              color = ManoTheme.colors.sage.surface,
+              color = ManoTheme.colors.sage.container,
               shape = RoundedCornerShape(50),
               border = BorderStroke(1.dp, ManoTheme.colors.sage.border),
               shadowElevation = 0.dp,
@@ -1240,14 +1240,14 @@ fun MyChildScreen(
                 Icon(
                   imageVector = Icons.Rounded.Edit,
                   contentDescription = null,
-                  tint = ManoTheme.colors.sage.ink,
+                  tint = ManoTheme.colors.sage.accentInk,
                   modifier = Modifier.size(15.dp),
                 )
                 Text(
                   text = "ویرایش پروفایل",
                   style = MaterialTheme.typography.labelMedium,
                   fontWeight = FontWeight.Bold,
-                  color = ManoTheme.colors.sage.ink,
+                  color = ManoTheme.colors.sage.accentInk,
                 )
               }
             }
@@ -1363,7 +1363,7 @@ fun MyChildScreen(
 
         Surface(
           onClick = { onOpenEmergency?.invoke() ?: onOpenFeverCalculator() },
-          color = ManoTheme.colors.coral.surface,
+          color = ManoTheme.colors.coral.container,
           shape = RoundedCornerShape(18.dp),
           border = BorderStroke(1.dp, ManoTheme.colors.coral.border),
           shadowElevation = 0.dp,
@@ -1394,7 +1394,7 @@ fun MyChildScreen(
                 text = "اطلاعات اضطراری و نکات حیاتی",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.ExtraBold,
-                color = ManoTheme.colors.coral.ink,
+                color = ManoTheme.colors.coral.accentInk,
               )
               Text(
                 text = emergencySubtitle,
@@ -1427,7 +1427,7 @@ fun MyChildScreen(
                 Modifier
                   .size(40.dp)
                   .clip(RoundedCornerShape(12.dp))
-                  .background(ManoTheme.colors.olive.surface)
+                  .background(ManoTheme.colors.olive.container)
                   .border(1.dp, ManoTheme.colors.olive.border, RoundedCornerShape(12.dp)),
               contentAlignment = Alignment.Center,
             ) {
@@ -1459,7 +1459,7 @@ fun MyChildScreen(
                   onOpenVisitDrafts()
                 }
               },
-              color = ManoTheme.colors.olive.surface,
+              color = ManoTheme.colors.olive.container,
               shape = RoundedCornerShape(50),
               border = BorderStroke(1.dp, ManoTheme.colors.olive.border),
               shadowElevation = 0.dp,
@@ -1473,14 +1473,14 @@ fun MyChildScreen(
                 Icon(
                   imageVector = Icons.Rounded.Add,
                   contentDescription = null,
-                  tint = ManoTheme.colors.olive.ink,
+                  tint = ManoTheme.colors.olive.accentInk,
                   modifier = Modifier.size(16.dp),
                 )
                 Text(
                   text = if (noteComposerOpen) "بستن" else "ثبت جدید",
                   style = MaterialTheme.typography.labelMedium,
                   fontWeight = FontWeight.Bold,
-                  color = ManoTheme.colors.olive.ink,
+                  color = ManoTheme.colors.olive.accentInk,
                 )
               }
             }
@@ -2308,7 +2308,7 @@ private fun ChildQuickHubTile(
           Modifier
             .size(38.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(family.surface),
+            .background(family.container),
         contentAlignment = Alignment.Center,
       ) {
         Icon(

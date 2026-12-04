@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "family:peliom-behshad",
+    "family:peliom-plus-behshad-120",
+    "family:thymex-irandarouk",
+    "family:thymex-plus-irandarouk-140"
+  ],
+  "alsoCorrected": "pediatric_cough_herbal_and_cold (Pelargonium)",
+  "sources": [
+    {
+      "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-pelargonium-sidoides-dc-pelargonium-reniforme-curt-radix-revision-2_en.pdf",
+      "access": "Full official PDF; pages 5 and 6 visually checked",
+      "scope": "Revision 2, age, liquid dosage form and hepatic safety"
+    },
+    {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "access": "Official HTML",
+      "scope": "Contraindication below age 2"
+    },
+    {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+      "access": "Official HTML and indexed summary",
+      "scope": "Preparation-specific age limitations"
+    },
+    {
+      "url": "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+      "access": "Indexed secondary listing",
+      "scope": "Reported combination and pack"
+    }
+  ],
+  "limitations": [
+    "Exact Iranian preparations and leaflets unverified; no full UpToDate/Medscape review.",
+    "No clinical approval or individual dosing."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}

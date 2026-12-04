@@ -466,3 +466,22 @@
 @media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 0; border-inline-start: 1px solid var(--mano-border); } }
 .mano-page-intro { border: 1px solid var(--mano-border); border-radius: var(--mano-radius-card); box-shadow: none; }
 @media print { .mano-page-intro { background: transparent !important; box-shadow: none !important; } }
+
+/* Home reflow at enlarged text: allow text-bearing flex/grid children to shrink
+   and wrap rather than clipping the page or suppressing browser zoom. */
+[data-testid="home-screen"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-testid="home-screen"] :where(.flex, .inline-flex, .grid) > :where(div, section, article, button, span, p, h1, h2, h3, ul, li, details):not(.shrink-0) {
+  min-inline-size: 0;
+}
+[data-testid="home-screen"] :where(button, summary, p, h1, h2, h3, span) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  [data-testid="home-screen"] .mano-home-actions {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+  [data-testid="home-screen"] .mano-home-action-featured { grid-column: 1 / -1; }
+}

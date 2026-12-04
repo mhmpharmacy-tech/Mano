@@ -291,7 +291,7 @@ export const HomeScreen: React.FC = () => {
           aria-labelledby="home-daily-tools-heading"
           className="mano-flow-section min-w-0 space-y-4 p-[12px] sm:p-5 lg:col-span-8"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h2 id="home-daily-tools-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
               ابزارهای کاربردی مراقبت امروز
             </h2>
@@ -315,7 +315,7 @@ export const HomeScreen: React.FC = () => {
           aria-labelledby="home-records-heading"
           className="mano-flow-section min-w-0 space-y-3.5 p-3 sm:p-5 lg:col-span-5"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
               پشتیبانی فوری و گزارش کلینیک
             </h2>
@@ -362,7 +362,7 @@ export const HomeScreen: React.FC = () => {
           className="mano-flow-section min-w-0 space-y-4 p-3 sm:p-5 lg:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
                 <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />
               </span>
