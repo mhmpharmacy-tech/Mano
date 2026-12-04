@@ -806,6 +806,27 @@
         "photoApproved": false,
         "labelVerified": false
       }
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+      "group": "special_formula",
+      "reportedIdentity": {
+        "active": "فرمول غلیظ‌شده حاوی نشاسته، لاکتوز و پروتئین آب پنیر",
+        "form": "پودر",
+        "strength": null,
+        "pack": "370 گرم",
+        "manufacturer": "نستله ایران",
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "MANUFACTURER_PRODUCT_PAGE_FOUND_EXACT_PACKSHOT_PENDING"
     }
   ]
 }
