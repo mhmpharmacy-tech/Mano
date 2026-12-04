@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review. Three additional medicine product mappings reviewed against manufacturer/market and DailyMed sources on 2026-12-04; review only, no verified local dose. Four separate herbal cough dossiers added on 2026-12-04 from EMA HMPC public summaries, CDC and secondary Iranian market sources; combination products and local age/strength/storage remain unverified.",
+  "policy": "Review-only draft registry for all 74 pending eligible catalog records (57 imported group mappings, 17 additional product mappings). New sources reviewed for scope and safety boundaries; imported AI claims and local labels are not independently validated. iranLabelVerified=false, clinicalApproved=false, doseCalculationEligible=false. No executable dosing.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -720,6 +720,406 @@
           "authority": "Iran retail reference (secondary)",
           "title": "Thymex Plus — reported thyme and honey",
           "url": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_liposofer_forte_review",
+      "classNameFa": "آهن لیپوزومال",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر BSK؛ سازنده ۱۴ mg/mL گزارش می‌کند؛ از نسخه معمولی جدا بماند.",
+      "productKeys": [
+        "family:bsk-liposofer-forte-30"
+      ],
+      "ageRestrictionFa": "سن و اندیکاسیون مطابق بسته ایران؛ نیاز نوزاد نارس یا درمان کم‌خونی باید فردی تعیین شود.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "سازنده دمای کمتر از ۲۵ درجه، حفاظت از نور، رطوبت و یخ‌زدگی را ذکر می‌کند. مهلت پس از بازشدن تأیید نشده. سازنده عدم نیاز به فاصله با مهارکننده‌های اسید را گزارش می‌کند؛ این ادعا به همه داروها تعمیم داده نشود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "BSK Liposofer Forte",
+          "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_vivakids_multi_review",
+      "classNameFa": "مولتی‌ویتامین خوراکی",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر؛ منابع فروشگاهی ویتامین‌های A، D3، E، C و گروه B شامل فولات را گزارش می‌کنند؛ مقدار هر ماده نیازمند برچسب است.",
+      "productKeys": [
+        "family:vivakids-multivitamin-drops-30"
+      ],
+      "ageRestrictionFa": "منابع فروشگاهی برای شیرخواران گزارش می‌کنند؛ سن و مقدار مصرف اختصاصی ایران تأیید نشده.",
+      "warningsFa": [
+        "تجمع ویتامین A و D از مکمل‌های دیگر یا شیرخشک بررسی شود؛ مسمومیت ویتامین محلول در چربی ممکن است.",
+        "عدم وجود آهن یا سایر ترکیبات از روی نام محصول استنباط نشود."
+      ],
+      "interactionsFa": [
+        "داروهای همراه و مجموع دریافت ریزمغذی‌ها بررسی شود.",
+        "در صورت وجود بیوتین، آزمایش‌های حساس به بیوتین طبق راهنمای آزمایشگاه بررسی شوند."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Viva Kids multivitamin 30 mL",
+          "url": "https://asamdaroo.com/product/viva-kids-multivitamin-drops-30-ml/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin D — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Folate — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin A and carotenoids",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_folimax_folate_review",
+      "classNameFa": "فولیک اسید؛ ویتامین B9",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر آلتون؛ منبع فروشگاهی ۴۰۰ mcg/mL گزارش می‌کند، نه تأیید برچسب.",
+      "productKeys": [
+        "family:alltone-folimax-30"
+      ],
+      "ageRestrictionFa": "سن و ضرورت مکمل‌یاری یا درمان کمبود با ارزیابی بالینی تعیین شود.",
+      "warningsFa": [
+        "فولات می‌تواند تظاهرات خونی کمبود B12 را اصلاح کند در حالی که آسیب عصبی ادامه دارد؛ علت کم‌خونی بررسی شود.",
+        "ادعای افزایش اشتها یا درمان تالاسمی از روی ترکیب پذیرفته نشود."
+      ],
+      "interactionsFa": [
+        "متوترکسات: هدف درمان و برنامه فولات با تجویزکننده بررسی شود؛ مصرف خودسرانه مناسب نیست.",
+        "داروهای ضدتشنج مانند فنی‌توئین و برخی داروهای مؤثر بر متابولیسم فولات نیازمند بازبینی هستند."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Alltone Folimax reported 400 mcg/mL",
+          "url": "https://darunet.com/product/alltone-folimax/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Folate — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_irofix_drops_iron_d3_review",
+      "classNameFa": "آهن لیپوزومال و ویتامین D3",
+      "scopeFa": "قطره معمولی ۳۰ میلی‌لیتر؛ منبع فروشگاهی ۷ mg آهن المنتال و ۲.۵ mcg (۱۰۰ IU) D3 در هر mL گزارش کرده؛ با فورت و شربت یکسان نیست.",
+      "productKeys": [
+        "family:dayonix-irofix-drops-30"
+      ],
+      "ageRestrictionFa": "سن درج‌شده در بسته ایران باید تطبیق شود؛ مقدار درمان کم‌خونی از توصیه پیشگیری جداست.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "دریافت تجمعی D3 از سایر قطره‌ها بررسی شود."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Irofix drops, table per 1 mL",
+          "url": "https://digionlinepharmacy.com/product/irofix-drops/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin D — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_irofix_syrup_review",
+      "classNameFa": "آهن و ویتامین‌های B6/B12",
+      "scopeFa": "شربت ۱۵۰ میلی‌لیتر؛ جدول فروشگاهی ۲۰ mg آهن، ۳ mg B6 و ۲.۵ mcg B12 را بدون مبنای حجمی روشن نشان می‌دهد؛ غلظت mL استنباط نشود.",
+      "productKeys": [
+        "family:dayonix-irofix-syrup-150"
+      ],
+      "ageRestrictionFa": "سن نسخه شربت از قطره منتقل نشود؛ فروشگاه گروه‌های ۳ تا ۶ و ۶ تا ۱۲ سال را گزارش می‌کند، برچسب لازم است.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "منبع ثانویه نگهداری زیر ۲۵ درجه، حفاظت از نور و رطوبت و یخ‌زدگی و بستن درب را ذکر کرده؛ مدت مصرف پس از باز شدن مشخص نیست. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Irofix syrup composition and storage",
+          "url": "https://shafacenter.com/product/dionyx-aerofix-syrup/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_sam_health_colostrum_lysine_review",
+      "classNameFa": "کلستروم گاوی و ال‌لایزین",
+      "scopeFa": "۳۰ ساشه ۲ گرمی؛ منبع ثانویه ۲۰۰ mg کلستروم و ۲۰۰ mg لایزین هیدروکلراید در هر ساشه گزارش کرده است. طعم و فرمول باید تطبیق شوند؛ شواهد رشد یا پیشگیری از عفونت برای این محصول اثبات نشده.",
+      "productKeys": [
+        "family:sam-health-colostrum-lysine-30"
+      ],
+      "ageRestrictionFa": "سن مصرف تأیید نشده؛ در شیرخوار و نوزاد نارس مصرف خودسرانه مجاز نیست.",
+      "warningsFa": [
+        "در حساسیت به پروتئین شیر گاو از مصرف خودسرانه اجتناب شود؛ بررسی آلرژی ضروری است.",
+        "شواهد بالینی کلستروم ناهمگون است؛ جایگزین درمان، شیر مادر یا فرمول مناسب نیست."
+      ],
+      "interactionsFa": [
+        "در بیماری زمینه‌ای یا دریافت داروهای سرکوب ایمنی، نظر متخصص لازم است؛ تداخل اختصاصی محصول اثبات نشده.",
+        "نبود داده تداخل لایزین یا کلستروم به معنی نبود خطر نیست."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Sam Health sachet reported composition",
+          "url": "https://ebneyamin.ir/Store/%D9%BE%D9%88%D8%AF%D8%B1-%D8%B3%D8%A7%D9%85-%D9%87%D9%84%D8%B3-%D8%B7%D8%B9%D9%85-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C-%D8%A8%D8%B1%D8%B3%D8%A7%D9%85-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-30/"
+        },
+        {
+          "authority": "PubMed",
+          "title": "Bovine colostrum in pediatric nutrition and health",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39770926/"
+        },
+        {
+          "authority": "PubMed",
+          "title": "Systematic review of bovine colostrum and pediatric gut health",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40150801/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_fefol_kids_immunity_review",
+      "classNameFa": "مکمل ترکیبی آهن، زینک و ویتامین‌ها؛ تعارض هویت",
+      "scopeFa": "شربت ۱۲۰ میلی‌لیتر؛ افق دارو وجود آهن و زینک را اعلام می‌کند؛ گزارش قبلی فاقد آهن متعارض است. مقدار دقیق و ترکیب کامل تأیید نشده؛ از قطره ففول مستقل است.",
+      "productKeys": [
+        "family:fefol-kids-immunity-120"
+      ],
+      "ageRestrictionFa": "سازنده گروه ۲ تا ۸ سال را معرفی می‌کند و زیر ۲ سال توصیه نمی‌کند؛ هیچ مجوز مصرف خودکار صادر نشود.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "تا رفع تعارض فرمول، مقایسه، جایگزینی و ادعای بدون آهن مسدود بماند."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "Fefol Kids Plus Immunity",
+          "url": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_vitaglobin_tonic_review",
+      "classNameFa": "مکمل آهن و ریزمغذی‌ها",
+      "scopeFa": "تونیک ۲۰۰ میلی‌لیتر؛ منابع فروشگاهی آهن، B کمپلکس، فولات، زینک و سایر مواد را گزارش می‌کنند؛ جدول کامل و مبنای حجمی نیازمند تطبیق است. مستقل از قطره و سایر برندها.",
+      "productKeys": [
+        "family:vitane-vitaglobin-tonic-200"
+      ],
+      "ageRestrictionFa": "سن مجاز و هدف مصرف براساس بسته ایران و وضعیت کودک تعیین شود.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Vitane Vitaglobine Liquid Tonic 200 mL",
+          "url": "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Folate — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_feroglobin_liquid_b12_review",
+      "classNameFa": "آهن، زینک و ویتامین‌های B",
+      "scopeFa": "فروگلوبین مایع معمولی؛ مرجع سازنده بریتانیا آهن و ریزمغذی‌ها در پایه مالت و عسل را گزارش می‌کند. نسخه ۲۰۰ میلی‌لیتر ایران نیازمند تطبیق؛ با Plus یکی نیست.",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-b12-liquid-200"
+      ],
+      "ageRestrictionFa": "دستور رسمی بریتانیا گروه‌های ۳ تا ۶ و ۷ تا ۱۲ سال را مشخص می‌کند؛ عسل زیر ۱۲ ماه ممنوع است. سن ایران تأیید نشده.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "وجود عسل و مالت جو و حساسیت‌های مرتبط طبق برچسب بررسی شوند."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مرجع بریتانیا قبل از باز شدن زیر ۲۵ درجه در جای خشک، پس از باز شدن یخچال و حداکثر ۸ هفته را ذکر می‌کند؛ به نسخه ایران خودکار منتقل نشود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "Vitabiotics Feroglobin Liquid UK",
+          "url": "https://www.vitabiotics.com/products/feroglobin-liquid"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        },
+        {
+          "authority": "CDC",
+          "title": "Foods and drinks to avoid or limit",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_feroglobin_liquid_plus_review",
+      "classNameFa": "مکمل ترکیبی آهن و ریزمغذی‌ها؛ نسخه Plus",
+      "scopeFa": "مرجع بریتانیا علاوه بر آهن، جینسینگ سیبری، CoQ10 و عصاره چای سبز را در فرمول گزارش می‌کند؛ فرمول ایران تأیید نشده.",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-plus-liquid-200"
+      ],
+      "ageRestrictionFa": "سازنده بریتانیا صراحتاً برای کودکان نامناسب اعلام می‌کند. تا تعیین هویت بسته ایران، توصیه کودک و جایگزینی مسدود بماند.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "وجود عصاره‌های گیاهی و عسل، بررسی حساسیت و بیماری زمینه‌ای را ضروری می‌کند."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود.",
+        "داروهای همراه با ترکیبات گیاهی و CoQ10 به‌طور اختصاصی بررسی شوند؛ ایمنی ترکیب برای کودک اثبات نشده."
+      ],
+      "administrationFa": "شرایط نگهداری و مدت پس از باز شدن از بسته اختصاصی ایران تأیید شود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "Vitabiotics Feroglobin Liquid Plus UK",
+          "url": "https://www.vitabiotics.com/products/feroglobin-liquid-plus?variant=29079593615429"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
         }
       ],
       "iranLabelVerified": false,

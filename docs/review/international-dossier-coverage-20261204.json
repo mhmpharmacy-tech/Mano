@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "mode": "review_only_no_clinical_activation",
   "catalogSnapshot": "07bcbb0d55aa56ebfc5a7428a0d6dadd7921f47c",
-  "sourceDossierSnapshot": "23093917c4fbd3b9deb7959c2b422728b1faad10",
+  "sourceDossierSnapshot": "7ca15517351dcb3cb089065ea3dece007d0fbc9f",
   "counts": {
     "catalog": 540,
     "linked": 327,
     "pending": 74,
-    "groupDossierDraftCoverage": 64,
-    "withoutGroupDossier": 10,
+    "groupDossierDraftCoverage": 74,
+    "withoutGroupDossier": 0,
     "missingByGroup": {
       "medicine": 0,
-      "supplement": 10,
+      "supplement": 0,
       "cough": 0
     }
   },
-  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified. Newly reviewed medicine dossiers do not constitute independent approval of the remaining imported dossier claims.",
+  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified. Newly reviewed medicine dossiers do not constitute independent approval of the remaining imported dossier claims. Ten supplement-specific draft dossiers added; no local identity or clinical approval inferred.",
   "coveredKeys": [
     "base:eurhovital-kinder-multivitamin",
     "base:eurhovital-baby-juice",
@@ -80,168 +80,17 @@
     "family:peliom-behshad",
     "family:peliom-plus-behshad-120",
     "family:thymex-irandarouk",
-    "family:thymex-plus-irandarouk-140"
+    "family:thymex-plus-irandarouk-140",
+    "family:bsk-liposofer-forte-30",
+    "family:vivakids-multivitamin-drops-30",
+    "family:alltone-folimax-30",
+    "family:dayonix-irofix-drops-30",
+    "family:dayonix-irofix-syrup-150",
+    "family:sam-health-colostrum-lysine-30",
+    "family:fefol-kids-immunity-120",
+    "family:vitane-vitaglobin-tonic-200",
+    "family:vitabiotics-feroglobin-b12-liquid-200",
+    "family:vitabiotics-feroglobin-plus-liquid-200"
   ],
-  "missing": [
-    {
-      "productKey": "family:bsk-liposofer-forte-30",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "آهن لیپوزومال",
-        "form": "قطره سوسپانسیون خوراکی",
-        "strength": "14 mg/mL",
-        "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:vivakids-multivitamin-drops-30",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "مولتی‌ویتامین",
-        "form": "قطره خوراکی",
-        "strength": null,
-        "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:alltone-folimax-30",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "فولیک اسید",
-        "form": "قطره خوراکی",
-        "strength": null,
-        "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:dayonix-irofix-drops-30",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "آهن لیپوزومال + ویتامین D3",
-        "form": "قطره خوراکی",
-        "strength": null,
-        "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:sam-health-colostrum-lysine-30",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "کلستروم گاوی + ال‌لایزین مونوهیدروکلراید",
-        "form": "پودر ساشه خوراکی",
-        "strength": null,
-        "pack": "30 ساشه 2 گرمی",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:fefol-kids-immunity-120",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": null,
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:dayonix-irofix-syrup-150",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:vitane-vitaglobin-tonic-200",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
-        "form": "مایع خوراکی",
-        "strength": null,
-        "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": "آهن + ویتامین‌ها و مواد معدنی",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
-      "group": "supplement",
-      "reportedIdentity": {
-        "active": null,
-        "form": "مایع خوراکی",
-        "strength": null,
-        "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    }
-  ]
+  "missing": []
 }
