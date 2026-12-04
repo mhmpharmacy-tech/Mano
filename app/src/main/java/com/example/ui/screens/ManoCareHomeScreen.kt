@@ -74,6 +74,10 @@ import com.example.domain.util.formatRecordedWeightMassFa
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.components.OfflineEmergencyDialog
+import com.example.ui.components.OrbitCareFiveActionStrip
+import com.example.ui.components.OrbitCareHeroTrustStrip
+import com.example.ui.components.OrbitCareThreeStatusCards
+import com.example.ui.components.OrbitCareTopicCategoryBar
 import com.example.ui.components.PharmacyClinicSummaryCard
 import com.example.ui.components.SupplementsHygieneRecommendedCard
 import com.example.ui.components.CatalogCategoryIcon
@@ -303,12 +307,41 @@ fun ManoCareHomeScreen(
         }
       }
 
+      // 1a. Orbit Care Plus 5-Card Core Action Strip
+      item(key = "orbit_five_action_strip") {
+        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+          OrbitCareFiveActionStrip(
+            isExpanded = isExpanded,
+            onAskPharmacist = onAskPharmacist,
+            onFeverCalculator = onFeverCalculator,
+            onMedicines = onMedicines,
+            onTreatmentPlan = onTreatmentPlan,
+          )
+        }
+      }
+
       // 1b. Live Active Safety & Suspension Digest Card
       item(key = "home_active_safety_digest") {
         Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
           com.example.ui.components.HomeActiveSafetyDigestCard(
             onOpenMedicines = onMedicines,
             onOpenSymptoms = onCheckSymptoms,
+          )
+        }
+      }
+
+      // 1c. Orbit Care Plus 3-Card Status Row (Safety Tips + Corrected 4-Step Care Stepper + Latest Guidance)
+      item(key = "orbit_three_status_row") {
+        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+          OrbitCareThreeStatusCards(
+            isExpanded = isExpanded,
+            treatmentPlanMedCount = treatmentPlanMedCount,
+            recentTimelineCount = timelineSnapshot.doseCount24h + timelineSnapshot.tempPoints.size,
+            vaccineBadgeLabelFa = vaccineBadgeLabelFa,
+            previousCare = previousCare,
+            onOpenEmergency = { showEmergencyDialog = true },
+            onOpenTreatmentPlan = onTreatmentPlan,
+            onContinueCare = onContinueCare,
           )
         }
       }
@@ -555,6 +588,21 @@ fun ManoCareHomeScreen(
         }
       }
 
+      // 6. Orbit Care Plus Bottom 7-Topic Quick-Category Pill Bar
+      item(key = "orbit_topic_category_bar") {
+        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+          OrbitCareTopicCategoryBar(
+            isExpanded = isExpanded,
+            onOpenSupplementsHygiene = onOpenSupplementsHygiene,
+            onCheckSymptoms = onCheckSymptoms,
+            onVaccines = onVaccines,
+            onGrowth = onGrowth,
+            onSkin = onSkin,
+            onFaq = onFaq,
+          )
+        }
+      }
+
       item { Spacer(modifier = Modifier.height(12.dp)) }
     }
 
@@ -631,16 +679,17 @@ private fun BespokeIllustratedHeroBanner(
           ) {
             HeroKickerBadge()
             Text(
-              text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم",
+              text = "همراه دارویی و مراقبت ایمن کودک مانو",
               style = MaterialTheme.typography.displayMedium,
               fontWeight = FontWeight.Bold,
               color = colors.heroOnDark,
             )
             Text(
-              text = "مرور آموزشی علائم، نمایش حجم دارو بر پایه اطلاعات واردشده و مرور ثبت‌های مصرف کودک.",
+              text = "پایش درمان، محاسبه ایمن حجم دارو بر اساس وزن کودک، بررسی علائم هشدار و مرور ثبت‌های مراقبت.",
               style = MaterialTheme.typography.bodyMedium,
               color = colors.heroOnDarkMuted,
             )
+            OrbitCareHeroTrustStrip()
             Row(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -713,7 +762,7 @@ private fun BespokeIllustratedHeroBanner(
             ) {
               HeroKickerBadge()
               Text(
-                text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم",
+                text = "همراه دارویی و مراقبت ایمن کودک مانو",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.heroOnDark,
@@ -755,6 +804,8 @@ private fun BespokeIllustratedHeroBanner(
             }
           }
 
+          OrbitCareHeroTrustStrip(modifier = Modifier.fillMaxWidth())
+
           HeroPrimaryActionButton(
             onClick = onCheckSymptoms,
             modifier = Modifier.fillMaxWidth(),
@@ -795,11 +846,12 @@ private fun HeroKickerBadge() {
         modifier = Modifier.size(14.dp),
       )
       Text(
-        text = "همراه مستند سلامت کودک",
+        text = "Orbit Care Plus · دستیار سلامت کودک",
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.Bold,
         color = colors.heroOnDark,
         maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
       )
     }
   }

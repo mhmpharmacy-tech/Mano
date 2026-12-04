@@ -17,6 +17,13 @@ import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
 import { HomeActiveSafetyDigestCard } from '../components/HomeActiveSafetyDigestCard.tsx';
+import {
+  OrbitCareFiveActionCards,
+  OrbitCareHeroTrustStrip,
+  OrbitCareSidebarCard,
+  OrbitCareThreeStatusCards,
+  OrbitCareTopicCategoryBar,
+} from '../components/OrbitCareDashboardSections.tsx';
 
 // Core tasks read as a continuous list rather than independent cards.
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
@@ -85,8 +92,23 @@ export const HomeScreen: React.FC = () => {
   };
 
   return (
-    <div className="mano-flow-page space-y-5 sm:space-y-8" data-testid="home-screen">
-      {/* BESPOKE ILLUSTRATED DEEP-GRADIENT HERO BANNER (Mobile & Desktop 1:1 Parity with Android) */}
+    <div className="mano-flow-page grid grid-cols-1 items-start gap-5 xl:grid-cols-12 xl:gap-6" data-testid="home-screen">
+      {/* RTL-RIGHT (Start) Desktop Sidebar: Child Profile & Quick-Navigation */}
+      <div className="hidden xl:col-span-3 xl:block">
+        <OrbitCareSidebarCard
+          childAliasFa={childProfile.aliasFa}
+          ageLabel={ageLabel}
+          weightKgText={childProfile.weightKgText}
+          hasProfileDetails={profileHasDetails}
+          privateCareEnabled={privateCareEnabled}
+          onNavigate={navigate}
+          onOpenSearch={() => setSearchOpen(true)}
+        />
+      </div>
+
+      {/* Main Orbit Care Plus Workspace */}
+      <div className="min-w-0 space-y-5 sm:space-y-7 xl:col-span-9">
+      {/* BESPOKE ILLUSTRATED DEEP-GRADIENT HERO BANNER (Orbit Care Plus — Parent-Facing Title + Trust Strip) */}
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
@@ -111,24 +133,22 @@ export const HomeScreen: React.FC = () => {
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
-          {/* Right Column (RTL Start): Eyebrow, Readex Pro Headline, High-Contrast CTAs, Frosted Child Strip */}
+          {/* Right Column (RTL Start): Orbit Care Plus Eyebrow, Parent-Facing Headline, 3-Pill Trust Strip, CTAs, Frosted Child Strip */}
           <div className="space-y-3 md:col-span-7 md:space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/75 px-3 py-1 text-[11px] font-bold text-[var(--mano-primary)] dark:border-white/25 dark:bg-white/14 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-[11px] font-bold text-[var(--mano-primary)] dark:border-white/25 dark:bg-white/14 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>ابزارهای آموزشی و ثبت مراقبت کودک</span>
+                <span>Orbit Care Plus · دستیار سلامت کودک و خانواده</span>
               </span>
-
-
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex min-w-0 items-center gap-[10px]">
               <h1
                 id="home-heading"
-                className="font-display-fa min-w-0 flex-1 text-balance text-xl font-bold leading-[1.45] text-[var(--mano-family-hero-ink)] sm:text-3xl lg:text-[1.95rem] lg:leading-[1.35]"
+                className="font-display-fa min-w-0 flex-1 text-balance text-xl font-bold leading-[1.42] text-[var(--mano-family-hero-ink)] sm:text-3xl lg:text-[1.95rem] lg:leading-[1.35]"
               >
-                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم
+                همراه دارویی و مراقبت ایمن کودک مانو
               </h1>
               {/* Compact Mobile Mascot Medallion visible on phones (< md) */}
               <div className="relative flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full p-1.5 md:hidden">
@@ -142,8 +162,9 @@ export const HomeScreen: React.FC = () => {
               </div>
               </div>
               <p className="max-w-xl text-xs leading-6 text-[var(--mano-family-hero-muted)] sm:text-sm sm:leading-7">
-                مرور آموزشی علائم هشدار، نمایش حجم داروی مایع بر پایه اطلاعات واردشده و مرور ثبت‌های مصرف؛ در کنار پزشک و داروساز.
+                پایش درمان، محاسبه ایمن حجم دارو بر اساس وزن کودک، بررسی علائم هشدار و مرور ثبت‌های مراقبت؛ در کنار پزشک و داروساز.
               </p>
+              <OrbitCareHeroTrustStrip />
             </div>
 
             {/* Primary Pill + Secondary Frosted Glass CTA */}
@@ -249,7 +270,20 @@ export const HomeScreen: React.FC = () => {
         </button>
       )}
 
+      {/* 5-Card Orbit Care Plus Core Action Strip */}
+      <OrbitCareFiveActionCards onNavigate={navigate} />
+
       <HomeActiveSafetyDigestCard />
+
+      {/* 3-Card Orbit Care Plus Status Row (Safety Tips + Corrected 4-Step Care Timeline + Latest Guidance) */}
+      <OrbitCareThreeStatusCards
+        completedTodaySlots={slotCounts.completedTodaySlots}
+        totalDailySlots={slotCounts.totalDailySlots}
+        nextVaccineTitleFa={vaccineSummary.nextUpcoming?.definition.titleFa ?? null}
+        hasVaccineBirthDate={vaccineBirthDateEpochMs !== null}
+        onOpenEmergency={() => setEmergencyOpen(true)}
+        onNavigate={navigate}
+      />
 
       {/* MAIN WORKSPACE: 8-col Curated 6-Family Tools Card + 4-col Live 24h Fever & Dose Timeline Card */}
       <div className="mano-flow-band grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8">
@@ -422,6 +456,10 @@ export const HomeScreen: React.FC = () => {
           </div>
         </section>
       ) : null}
+
+      {/* Bottom 7-Topic Quick-Category Pill Bar */}
+      <OrbitCareTopicCategoryBar onNavigate={navigate} />
+      </div>
 
       <NonDrugFeverCareSheet open={comfortSheetOpen} onClose={() => setComfortSheetOpen(false)} />
       <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
