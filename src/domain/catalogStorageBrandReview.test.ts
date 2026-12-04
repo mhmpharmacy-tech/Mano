@@ -184,3 +184,13 @@ test('integrated conflict evidence retains distinct iron products and lactose-fr
  assert.match(catalogIdentityConflict('family:asmavit-vitabiotics')?.reason??'',/Meyer/);
  assert.match(catalogIdentityConflict('family:asmavit-vitabiotics')?.reason??'',/زینک/);
 });
+
+
+test('new exact-variant storage evidence does not transfer open-bottle or prepared-product lifetimes',()=>{
+ for(const k of ['family:chymublock-kimazi-5','family:chymublock-kimazi-10']){
+  const r=productStorageEvidence(k);assert.ok(r);assert.match(r.before,/۳۰/);assert.match(r.discard,/مشخص نشده/);
+ }
+ const syrup=productStorageEvidence('family:dayonix-irofix-syrup-150');assert.ok(syrup);assert.match(syrup.after,/الزام یخچال.*گزارش نشده/);assert.match(syrup.discard,/مشخص نشده/);assert.notEqual(syrup.discard,productStorageEvidence('family:dayonix-irofix-drops-30')?.discard);
+ const fer=productStorageEvidence('family:vitabiotics-feroglobin-b12-liquid-200');assert.ok(fer);assert.match(fer.discard,/۸ هفته.*نه مهلت تأییدشده/);
+ const fef= catalogIdentityConflict('base:intrapharm-fefol-kids');assert.ok(fef);assert.match(fef.reason,/دو قدرت ۷ و ۱۴/);assert.equal(fef.clinicalApproved,false);
+});

@@ -378,7 +378,8 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
+        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
@@ -393,7 +394,9 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
-      }
+      },
+      "alternateManufacturerPage": "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/",
+      "alternateReferenceNote": "صفحه رسمی برند نام Immuniner و بسته ۱۲۰ میلی‌لیتری را گزارش می‌کند؛ تطبیق با نام Immunity و تصویر واقعی نیازمند بازبینی. تصویر جایگزین هنوز مشاهده و وارد نشده است."
     },
     {
       "productKey": "family:dayonix-irofix-syrup-150",
