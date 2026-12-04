@@ -986,6 +986,25 @@
       "sources": [
         "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
       ]
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "before": "برای فرمول بریتانیا محل خشک و زیر ۲۵ درجه ذکر شده است. منبع داروخانه ایرانی نیز زیر ۲۵ درجه گزارش می‌کند؛ برچسب بسته ایران هنوز تأیید نشده است.",
+      "after": "سازنده برای بازار بریتانیا پس از باز شدن یخچال را ذکر می‌کند. منبع ایرانی توصیه کرده بطری در یخچال قرار نگیرد. دستور بسته ایران تا تطبیق بروشور نامشخص است.",
+      "discard": "۸ هفته پس از باز شدن برای نسخه بریتانیا ذکر شده است. مهلت بطری ایران تأیید نشده است.",
+      "sources": [
+        "https://www.vitabiotics.com/products/osteocare-liquid",
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
+      ]
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "before": "منبع داروخانه ایرانی دمای کمتر از ۲۵ درجه، محافظت از نور، رطوبت و یخ‌زدگی را گزارش می‌کند. بروشور همان بسته باید تطبیق داده شود.",
+      "after": "بستن در بطری پس از مصرف گزارش شده است. الزام یخچال برای بطری بازشده از شواهد بررسی‌شده تعیین نشد.",
+      "discard": "مهلت اختصاصی مصرف پس از باز شدن در منابع بررسی‌شده مشخص نشده است.",
+      "sources": [
+        "https://shafacenter.com/product/osteokinon-syrup/"
+      ]
     }
   ],
   "identityConflicts": [
@@ -1079,6 +1098,26 @@
       "sources": [
         "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
         "https://darunet.com/product/alltone-folimax/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "reason": "جدول سازنده بریتانیا برای هر ۱۰ میلی‌لیتر ۳۰۰ میلی‌گرم کلسیم درج کرده و یک داروخانه ایرانی برای همین حجم ۵۰۰ میلی‌گرم گزارش کرده است. تا مشاهده جدول روی بسته ایران هیچ‌کدام غلظت تأییدشده محصول ایرانی نیست.",
+      "sources": [
+        "https://www.vitabiotics.com/products/osteocare-liquid",
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "reason": "در شرح شربت استئوکینون ۳۰۰ میلی‌لیتری مقدار کلسیم برای هر ۵ میلی‌لیتر گزارش شده اما عنوان جدول همان صفحه «مقدار در هر قرص» است. منبع دوم ترکیبات را به ازای ۵ میلی‌لیتر گزارش می‌کند. مبنای مقادیر تا تطبیق با بطری تأیید نشده است.",
+      "sources": [
+        "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/",
+        "https://shafacenter.com/product/osteokinon-syrup/"
       ],
       "status": "unresolved",
       "clinicalApproved": false
