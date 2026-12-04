@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "runtimeEligible": false,
+  "items": [
+    {
+      "productKey": "family:tamavir-60-75",
+      "status": "LOCAL_IDENTITY_CORROBORATED_LEAFLET_AND_PACK_PENDING",
+      "reportedStrength": "60 mg/5 mL = 12 mg/mL (reported, not label verified)",
+      "pack": "75 mL reported",
+      "evidence": [
+        {
+          "url": "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+          "finding": "Oseltamivir phosphate powder for suspension; Sobhan listed as marketer, not necessarily manufacturer."
+        },
+        {
+          "url": "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/",
+          "finding": "Reports 60 mg/5 mL and 75 mL; lists Sobhan as maker. Role discrepancy needs verification."
+        }
+      ],
+      "restriction": "Do not transfer 6 mg/mL suspension volumes, reconstitution instructions or storage limits. Require exact local leaflet; no dosing activation.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "status": "EXTRACT_BASIS_AND_MINIMUM_AGE_UNRESOLVED",
+      "evidence": [
+        {
+          "url": "https://baladdaroo.com/product/peliom-plus-syrup-behshad-darou/",
+          "finding": "Per 100 mL 0.244 g dry Pelargonium root extract and 0.7 g dry ivy leaf extract; states contraindication below 1 year."
+        },
+        {
+          "url": "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+          "finding": "Lists Pelargonium 1.8 g and ivy 0.7 g without clear quantity basis or extract type; describes use above 2 years."
+        }
+      ],
+      "restriction": "No direct comparison of extract amounts without extraction ratio, solvent and volume basis. Do not infer eligibility from conflicting retail ages; no family recommendation or dosage.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "status": "MARKET_140_ML_REPORTED_CARTON_PENDING",
+      "evidence": [
+        {
+          "url": "https://www.medicib.com/product/717/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C",
+          "finding": "140 mL, thyme/thymol/carvacrol; below 25 C, protected from light and freezing. Reports total phenolics 17.5–26.5 mg per 100 mL expressed as thymol."
+        },
+        {
+          "url": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+          "finding": "Independent 140 mL listing; dry cool storage."
+        }
+      ],
+      "restriction": "Reported pack size not physical label verification; do not combine with Plus or sugar-free.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "status": "STORAGE_AND_RETAIL_COMPOSITION_CONFLICT",
+      "evidence": [
+        {
+          "url": "https://www.medicib.com/product/699/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C",
+          "finding": "140 mL; thyme and honey; approximately 1.1 mg phenolics as thymol and 0.2 g honey per 5 mL; below 25 C."
+        },
+        {
+          "url": "https://baladdaroo.com/product/iran-darouk-thymex-plus-syrup/",
+          "finding": "Thyme and honey; below 30 C."
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+          "finding": "Lists additional echinacea, ginger, licorice and mint inconsistent with other retail descriptions; do not use to establish composition."
+        }
+      ],
+      "restriction": "Local label needed; no firm 25/30 C recommendation or opened-bottle expiry. Honey not appropriate below 12 months; this is not a claim of eligibility above that age.",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "assetImported": false
+    }
+  ]
+}
