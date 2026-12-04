@@ -89,7 +89,7 @@ const doc = JSON.parse(
 
 const ELIGIBLE_GROUPS = new Set(['medicine', 'supplement', 'cough']);
 
-test('non-eligible scope review reconciles all 139 out-of-scope catalog records without clinical approval', () => {
+test('non-eligible scope review reconciles all 140 out-of-scope catalog records without clinical approval', () => {
   assert.equal(doc.schemaVersion, 1);
   assert.equal(doc.mode, 'non_eligible_catalog_scope_review_only');
 

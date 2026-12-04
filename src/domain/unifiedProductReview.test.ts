@@ -4,7 +4,7 @@ import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 540 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,540);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,443);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 541 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,541);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,444);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo']),null);assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:volotil-kharazmi']),null);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -31,7 +31,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":454,"missing_pack":47,"missing_manufacturer":478,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":455,"missing_pack":47,"missing_manufacturer":478,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -411,4 +411,9 @@ test('shelf reconciliation preserves distinct strengths and variants',()=>{
  assert.equal(d.items.find(p=>p.key==='family:nystatin-emad')?.reportedIdentity?.pack,'12 میلی‌لیتر');
  assert.equal(d.items.find(p=>p.key==='family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
  assert.equal(d.items.find(p=>p.key==='family:oseltamivir-mahhakim-60')?.reportedIdentity?.strength,'30 mg/5 mL');
+});
+
+
+test('NAN AR Iran 370 g stays independent, review-only and physician-supervised',()=>{
+ const p=d.items.find(x=>x.key==='family:nan-ar-iran-370');assert.ok(p);assert.equal(p.group,'special_formula');assert.equal(p.reportedIdentity?.pack,'370 گرم');assert.equal(p.reportedIdentity?.manufacturer,'نستله ایران');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(compare([p.key,'family:nan-comfort']),null);assert.equal(compare([p.key,'family:nan-expertpro-lf']),null);
 });

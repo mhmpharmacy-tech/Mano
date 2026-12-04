@@ -14,7 +14,7 @@ test('74 pending keys have exactly one locked review-only dossier; 327 linked pr
   const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
   const expected = queue.items.map(x => x.productKey).sort();
   const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
-  assert.equal(unifiedProductReview.items.length, 540);
+  assert.equal(unifiedProductReview.items.length, 541);
   assert.equal(queue.counts.pending, 74);
   assert.equal(registry.dossiers.length, 26);
   assert.equal(new Set(actual).size, 74);

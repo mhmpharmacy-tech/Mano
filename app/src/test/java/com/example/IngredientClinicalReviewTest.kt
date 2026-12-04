@@ -254,7 +254,7 @@ class IngredientClinicalReviewTest {
   val family=load("family-care-intake.json")
   val catalog=load("unified-product-review.json")
   val validated=validatedNativeProductRows(catalog,base,family)
-  assertEquals(540,validated.size)
+  assertEquals(541,validated.size)
   val p=validated.single{it.getString("key")=="base:bsk-liposofer"}
   assertTrue(p.getJSONObject("reportedIdentity").isNull("strength"))
   val r=ingredientReviewFor(load("ingredient-clinical-review.json"),p)!!
@@ -273,7 +273,7 @@ class IngredientClinicalReviewTest {
  @Test fun ironForteAndMultiRemainDistinctReviewOnly(){
   val catalog=load("unified-product-review.json")
   val rows=validatedNativeProductRows(catalog,load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(540,rows.size)
+  assertEquals(541,rows.size)
   val registry=load("ingredient-clinical-review.json")
   val forte=rows.single{it.getString("key")=="base:kimiakala-lipiferr-forte"}
   val multi=rows.single{it.getString("key")=="family:liposofer-multi"}
@@ -289,7 +289,7 @@ class IngredientClinicalReviewTest {
 
  @Test fun speciesOnlyProbioticAndHoneySyrupRemainReviewOnly(){
   val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(540,rows.size)
+  assertEquals(541,rows.size)
   val registry=load("ingredient-clinical-review.json")
   fun p(key:String)=rows.single{it.getString("key")==key}
   assertEquals("supplement-reuteri-unidentified-strain-sachet",ingredientReviewFor(registry,p("base:parsilact-kidiflora"))?.getString("id"))
@@ -300,7 +300,7 @@ class IngredientClinicalReviewTest {
  @Test fun nativeClinicalGapFiltersSeparateMissingStrengthAndMissingReference(){
   val registry=load("ingredient-clinical-review.json")
   val rows=validatedNativeProductRows(load("unified-product-review.json"),load("iran-product-evidence.json"),load("family-care-intake.json"))
-  assertEquals(540,rows.size)
+  assertEquals(541,rows.size)
   val gaps=nativeClinicalReviewGaps(rows,registry)!!
   val unlinked=gaps.getValue("clinical_unlinked")
   val missing=gaps.getValue("linked_missing_strength")
