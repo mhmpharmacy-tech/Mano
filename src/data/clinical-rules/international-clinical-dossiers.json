@@ -810,14 +810,15 @@
     {
       "id": "iran_folimax_folate_review",
       "classNameFa": "فولیک اسید؛ ویتامین B9",
-      "scopeFa": "قطره ۳۰ میلی‌لیتر آلتون؛ منبع فروشگاهی ۴۰۰ mcg/mL گزارش می‌کند، نه تأیید برچسب.",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر آلتون؛ در تصویر اصلی بسته کاربرد پیش از بارداری، بارداری و شیردهی ذکر شده؛ منبع فروشگاهی ۴۰۰ mcg/mL و مصرف کودکان را گزارش می‌کند، نه تأیید برچسب.",
       "productKeys": [
         "family:alltone-folimax-30"
       ],
-      "ageRestrictionFa": "سن و ضرورت مکمل‌یاری یا درمان کمبود با ارزیابی بالینی تعیین شود.",
+      "ageRestrictionFa": "کاربرد اختصاصی کودک و حداقل سن از برچسب خوانا تأیید نشده؛ صرف شکل قطره یا گزارش فروشگاه، مجوز توصیه به کودک نیست.",
       "warningsFa": [
         "فولات می‌تواند تظاهرات خونی کمبود B12 را اصلاح کند در حالی که آسیب عصبی ادامه دارد؛ علت کم‌خونی بررسی شود.",
-        "ادعای افزایش اشتها یا درمان تالاسمی از روی ترکیب پذیرفته نشود."
+        "ادعای افزایش اشتها یا درمان تالاسمی از روی ترکیب پذیرفته نشود.",
+        "ذکر مصرف پیش از بارداری، بارداری و شیردهی روی جعبه به‌تنهایی منع مصرف در کودکان را ثابت نمی‌کند؛ برای تعیین سن و غلظت، بروشور همان محصول بررسی شود."
       ],
       "interactionsFa": [
         "متوترکسات: هدف درمان و برنامه فولات با تجویزکننده بررسی شود؛ مصرف خودسرانه مناسب نیست.",
@@ -834,6 +835,11 @@
           "authority": "NIH ODS",
           "title": "Folate — health professional fact sheet",
           "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        },
+        {
+          "authority": "Iran retail package image (front only)",
+          "title": "Folimax 30 mL front packaging and product identification",
+          "url": "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
         }
       ],
       "iranLabelVerified": false,
