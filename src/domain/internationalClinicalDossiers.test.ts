@@ -161,3 +161,52 @@ test('probiotic dossier distinguishes strain-specific evidence, competing guidel
  assert.ok(d.interactionsFa.some(w=>w.includes('فاصله ساعتی ثابت')&&w.includes('اثبات نشده')));
  assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/36219218/'));
 });
+
+test('cough review preserves botanical, pediatric age and Asmavit identity boundaries',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_cough_herbal_and_cold');assert.ok(d);assert.equal(d.productKeys.length,10);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.match(d.scopeFa,/آسماویت.*تعارض دسته‌بندی.*نه درمان سرفه یا آسم/);
+ assert.ok(d.warningsFa.some(w=>w.includes('بازنگری دوم')&&w.includes('زیر ۳ سال')&&w.includes('مصرف سنتی')));
+ assert.ok(d.warningsFa.some(w=>w.includes('آسماویت')&&w.includes('داروی نجات‌بخش')));
+ assert.ok(d.interactionsFa.some(w=>w.includes('استامینوفن')&&w.includes('به معنی وجود این مواد')));
+ assert.ok(d.sources.some(s=>s.url==='https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds'));
+ assert.equal(catalogIdentityConflict('family:asmavit-vitabiotics')?.clinicalApproved,false);
+});
+
+
+test('omega-3 and multivitamin evidence retains nutritional, formulation and anticoagulation boundaries',()=>{
+ const o=registry.dossiers.find(d=>d.id==='pediatric_omega3_dha_epa');const m=registry.dossiers.find(d=>d.id==='pediatric_multivitamin_general_zinc');assert.ok(o&&m);assert.equal(o.productKeys.length,4);assert.equal(m.productKeys.length,6);
+ for(const d of [o,m]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.ok(o.warningsFa.some(w=>w.includes('ALA')&&w.includes('EPA+DHA')&&w.includes('UL')));
+ assert.ok(o.warningsFa.some(w=>w.includes('بزرگسالان')&&w.includes('EPA خالص')));
+ assert.ok(m.warningsFa.some(w=>w.includes('پیش‌ساخته')&&w.includes('کاروتنوئید')));
+ assert.ok(m.warningsFa.some(w=>w.includes('مقدار صفر فرض نشود')));
+ assert.ok(m.interactionsFa.some(w=>w.includes('آنتاگونیست‌های ویتامین K')&&w.includes('تعمیم ندهید')));
+});
+
+
+test('PPI and oseltamivir dossiers preserve indication, neonatal and formulation boundaries',()=>{
+ const p=registry.dossiers.find(d=>d.id==='pediatric_esomeprazole_enteric_granules');const o=registry.dossiers.find(d=>d.id==='pediatric_oseltamivir_iran_12mg_ml_review');assert.ok(p&&o);assert.equal(p.productKeys.length,2);assert.equal(o.productKeys.length,1);
+ for(const d of [p,o]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.ok(p.warningsFa.some(w=>w.includes('شیرخوار سالم')&&w.includes('PPI یا H2RA توصیه نمی‌شود')));
+ assert.ok(p.warningsFa.some(w=>w.includes('۶ هفته')&&w.includes('دستور مصرف کیموبلاک')));
+ assert.match(o.ageRestrictionFa,/بدو تولد.*خارج از برچسب FDA.*۳ ماه/);
+ assert.ok(o.warningsFa.some(w=>w.includes('رژیم پیشگیری نباید برای درمان')));
+ assert.ok(o.warningsFa.some(w=>w.includes('۱۷ روز')&&w.includes('۱۰ روز')&&w.includes('منتقل نشوند')));
+});
+
+
+test('current EMA pelargonium monograph supersedes historical summary without approving local formulations',()=>{
+ const ids=['pediatric_cough_herbal_and_cold','iran_peliom_pelargonium_review','iran_peliom_plus_pelargonium_ivy_review'];
+ for(const id of ids){const d=registry.dossiers.find(x=>x.id===id);assert.ok(d);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);assert.ok([d.ageRestrictionFa,...d.warningsFa].some(w=>w.includes('زیر ۳ سال')&&w.includes('۳ تا ۵ سال')&&w.includes('شکل مایع')));assert.ok(d.sources.some(s=>s.url.endsWith('radix-revision-2_en.pdf')));assert.ok(d.warningsFa.some(w=>w.includes('سمیت کبدی')&&w.includes('هپاتیت')));}
+ const t=registry.dossiers.find(x=>x.id==='iran_thymex_plus_thyme_honey_review');assert.ok(t);assert.match(t.ageRestrictionFa,/زیر ۱۲ ماه/);assert.equal(t.doseCalculationEligible,false);
+});
+
+test('final ten supplement dossiers retain evidence boundaries and iron ingestion safety',()=>{
+ const ids=["iran_liposofer_forte_review","iran_vivakids_multi_review","iran_folimax_folate_review","iran_irofix_drops_iron_d3_review","iran_irofix_syrup_review","iran_sam_health_colostrum_lysine_review","iran_fefol_kids_immunity_review","iran_vitaglobin_tonic_review","iran_feroglobin_liquid_b12_review","iran_feroglobin_liquid_plus_review"];
+ const ds=ids.map(id=>registry.dossiers.find(d=>d.id===id));for(const d of ds){assert.ok(d);assert.equal(d.productKeys.length,1);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ for(const i of [0,3,4,6,7,8,9])assert.ok(ds[i]?.warningsFa.some(w=>w.includes('مقدار نامشخص')&&w.includes('رفع موقت علائم')));
+ assert.ok(ds[2]?.warningsFa.some(w=>w.includes('۳۰۰ mcg/day')&&w.includes('DFE')));
+ assert.ok(ds[4]?.scopeFa.includes('۲۰ mg در ۵ mL'));assert.ok(ds[4]?.scopeFa.includes('غلظت فعال'));
+ assert.ok(ds[6]?.warningsFa.some(w=>w.includes('در دسترس نبود')&&w.includes('دوزینگ منتقل نشود')));
+ assert.ok(ds[7]?.scopeFa.includes('آهن ۱۰ mg'));assert.ok(ds[9]?.warningsFa.some(w=>w.includes('برای کودکان نامناسب')));
+});

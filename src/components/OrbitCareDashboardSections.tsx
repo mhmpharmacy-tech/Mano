@@ -271,7 +271,7 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
 
   return (
     <section aria-label="اقدام‌های اصلی مراقبت" data-testid="orbit-five-action-strip" className="space-y-2.5">
-      <div className="flex items-center justify-between gap-2 px-0.5">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">اقدام‌های کلیدی و فوری</h2>
         <span className="text-xs font-medium text-[var(--mano-muted)]">دسترسی سریع به خدمات اصلی</span>
       </div>
@@ -282,7 +282,7 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
             type="button"
             onClick={() => onNavigate(card.route)}
             data-testid={`orbit-action-card-${card.id}`}
-            className={`group relative flex min-h-[140px] flex-col items-center justify-between rounded-[18px] p-4 text-center transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)] ${
+            className={`group relative flex min-w-0 min-h-[140px] flex-col items-center justify-between rounded-[18px] p-4 text-center transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)] ${
               index === 0 ? 'col-span-2 sm:col-span-1' : ''
             } ${
               card.featured
@@ -293,7 +293,7 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
             <span className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${card.iconBgClass}`}>
               {card.icon}
             </span>
-            <span className="mt-2.5 block space-y-1">
+            <span className="mt-2.5 block min-w-0 max-w-full space-y-1 [overflow-wrap:anywhere]">
               <span className={`font-display-fa block text-sm font-bold leading-snug ${card.featured ? 'text-[var(--mano-on-primary)]' : 'text-[var(--mano-ink)]'}`}>
                 {card.titleFa}
               </span>
@@ -359,7 +359,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
 
   return (
     <section aria-label="پایش و نکات امروز" data-testid="orbit-three-status-row" className="space-y-2.5">
-      <div className="flex items-center justify-between gap-2 px-0.5">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">وضعیت پایش امروز و هشدارهای فوری</h2>
         <span className="text-xs font-medium text-[var(--mano-muted)]">مرور وضعیت درمان و ایمنی</span>
       </div>
@@ -367,10 +367,10 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
         {/* Card 1: هشدارهای فوری و ایمنی */}
         <div
           data-testid="orbit-safety-tips-card"
-          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-4"
+          className="flex min-w-0 flex-col justify-between rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-4"
         >
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]">
                   <ShieldAlert aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -415,9 +415,9 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
         {/* Card 2: وضعیت مراقبت (Corrected 4-step Persian progress timeline) */}
         <div
           data-testid="orbit-care-status-card"
-          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
+          className="flex min-w-0 flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
                 <Activity aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -442,7 +442,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
                 const isDone = idx < activeStepIndex;
                 const isCurrent = idx === activeStepIndex;
                 return (
-                  <div key={step.labelFa} className="relative z-10 flex flex-col items-center text-center">
+                  <div key={step.labelFa} className="relative z-10 flex min-w-0 flex-col items-center text-center [overflow-wrap:anywhere]">
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors ${
                         isCurrent
@@ -489,10 +489,10 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
         {/* Card 3: آخرین توصیه و پیگیری */}
         <div
           data-testid="orbit-latest-guidance-card"
-          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
+          className="flex min-w-0 flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
         >
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
                   <MessageCircleHeart aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -504,16 +504,21 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
             <div className="rounded-[16px] border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)]/55 p-3">
               <div className="flex items-start gap-2">
                 <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
-                <div className="space-y-1 text-right">
+                <div className="min-w-0 space-y-1 text-right [overflow-wrap:anywhere]">
                   <p className="text-xs font-extrabold text-[var(--mano-ink)]">
                     {totalDailySlots > 0
                       ? `ادامه مصرف منظم (${toPersianDigits(completedTodaySlots)} از ${toPersianDigits(totalDailySlots)} نوبت امروز)`
                       : 'برنامه مراقبت خانگی آماده ثبت است'}
                   </p>
-                  <p className="text-xs leading-5 text-[var(--mano-muted)]">
-                    {hasVaccineBirthDate && nextVaccineTitleFa
-                      ? `موعد واکسن بعدی: ${nextVaccineTitleFa} · در صورت تداوم علائم، مجدداً ارزیابی شود.`
-                      : 'در صورت تداوم تب یا علائم هشدار بیش از ۴۸ ساعت، مجدداً توسط پزشک ارزیابی شود.'}
+                  <p data-testid="home-vaccine-next-summary" className="text-xs leading-5 text-[var(--mano-muted)] [overflow-wrap:anywhere]">
+                    {!hasVaccineBirthDate
+                      ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
+                      : nextVaccineTitleFa
+                        ? `موعد بعدی: ${nextVaccineTitleFa}`
+                        : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
+                  </p>
+                  <p data-testid="home-follow-up-safety" className="text-xs leading-5 text-[var(--mano-muted)]">
+                    در صورت بروز علائم خطر فوراً به اورژانس مراجعه کنید؛ برای تداوم یا تشدید علائم با پزشک مشورت کنید.
                   </p>
                 </div>
               </div>
