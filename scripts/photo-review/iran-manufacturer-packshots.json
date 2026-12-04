@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "limits": {
+    "maxBytes": 12000000,
+    "maxPixels": 20000000,
+    "timeoutSeconds": 20
+  },
+  "sources": [
+    {
+      "id": "liposofer-forte",
+      "url": "https://bsk.ir/wp-content/uploads/2025/10/liposofer-fort.png",
+      "productKeys": [
+        "family:bsk-liposofer-forte-30"
+      ]
+    },
+    {
+      "id": "chymublock-5-10-shared-source",
+      "url": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+      "productKeys": [
+        "family:chymublock-kimazi-5",
+        "family:chymublock-kimazi-10"
+      ]
+    },
+    {
+      "id": "nan-comfort",
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-comfort.png",
+      "productKeys": [
+        "family:nan-comfort"
+      ]
+    }
+  ]
+}
