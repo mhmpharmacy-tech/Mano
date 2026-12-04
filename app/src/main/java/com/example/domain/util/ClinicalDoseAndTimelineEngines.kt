@@ -114,7 +114,7 @@ enum class LiquidFormulationId(
       when (this) {
         ACETAMINOPHEN_DROPS_100,
         ACETAMINOPHEN_SYRUP_120_5,
-        ACETAMINOPHEN_SYRUP_160_5 -> "هر ۴ تا ۶ ساعت در صورت نیاز (حداکثر ۵ نوبت در ۲۴ ساعت؛ سقف ۷۵ mg/kg/روز)"
+        ACETAMINOPHEN_SYRUP_160_5 -> "فاصله و سقف روزانه مطابق برچسب فرآورده و دستور داروساز/پزشک"
         IBUPROFEN_SYRUP_100_5 -> "هر ۶ تا ۸ ساعت همراه با شیر یا غذا (زیر ۶ ماه ممنوع)"
         CETIRIZINE_SYRUP_5_5 -> "روزی یک نوبت طبق دستور پزشک (قطره ایران ۱۰ mg/mL و ۱۰ برابر غلیظ‌تر از شربت است)"
       }
@@ -252,7 +252,6 @@ object LiquidDoseVisualizerEngine {
     val minMl = ((minMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
     val maxMl = ((maxMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
 
-    val maxDosesLabel = if (formulation.ingredientKey == "ACETAMINOPHEN") "۵ نوبت در ۲۴ ساعت (سقف ۷۵ mg/kg/روز)" else "۴ نوبت در ۲۴ ساعت"
     return ClinicalDoseCalculationResult(
       formulation = formulation,
       isBlocked = false,
@@ -263,7 +262,7 @@ object LiquidDoseVisualizerEngine {
       recommendedMg = rawRecMg.roundToInt(),
       alertSeverity = AlertSeverity.SUCCESS,
       alertTitleFa = "نمایش آموزشی سرنگ بر اساس وزن و غلظت انتخاب‌شده",
-      alertBodyFa = "پیش از کشیدن دارو، غلظت روی جعبه دارو را با ${formulation.shortTagFa} مطابقت دهید و بیش از $maxDosesLabel مصرف نکنید.",
+      alertBodyFa = "پیش از کشیدن دارو، غلظت روی جعبه دارو را با ${formulation.shortTagFa} مطابقت دهید و فاصله و سقف روزانه متناسب با همان دارو و سن کودک را رعایت کنید.",
     )
   }
 }
