@@ -12,10 +12,11 @@ interface ExpectedRecoveryCardProps {
 
 export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ contextHint }) => {
   const suggestedIds = useMemo(() => resolveSuggestedRecoveryIds(contextHint), [contextHint]);
-  const [selectedId, setSelectedId] = useState<RecoveryScenarioId>(suggestedIds[0]);
-
-  const activeGuide =
-    EXPECTED_RECOVERY_GUIDES.find((g) => g.id === selectedId) ?? EXPECTED_RECOVERY_GUIDES[0];
+  const [selection, setSelection] = useState<{ hint?: string; id: RecoveryScenarioId } | null>(null);
+  if (suggestedIds.length === 0) return null;
+  const selectedId = selection?.hint === contextHint && selection ? selection.id : suggestedIds[0];
+  const activeGuide = EXPECTED_RECOVERY_GUIDES.find((g) => g.id === selectedId);
+  if (!activeGuide) return null;
 
   return (
     <section
@@ -29,7 +30,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
             <span>مسیر بهبودی و علائم قابل انتظار پس از شروع درمان</span>
           </div>
           <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
-            راهنمای قطعی و آموزشی برای آنکه بدانید کدام تغییرها طبیعی‌اند، چه دوره‌ای نباید قطع شود و چه زمانی باید دوباره به پزشک مراجعه کنید.
+            راهنمای آموزشی عمومی؛ تشخیص یا پیش‌بینی قطعی نیست. در صورت بدتر شدن علائم یا وجود نشانه خطر، منتظر زمان‌های ذکرشده نمانید.
           </p>
         </div>
         <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)]">
@@ -49,7 +50,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
               role="tab"
               aria-selected={isSelected}
               data-testid={`recovery-chip-${guide.id}`}
-              onClick={() => setSelectedId(guide.id)}
+              onClick={() => setSelection({ hint: contextHint, id: guide.id })}
               className={`min-h-[42px] rounded-xl border px-3 text-xs font-bold transition-colors ${
                 isSelected
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
