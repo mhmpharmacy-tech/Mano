@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "mode": "structural_audit_only",
+  "date": "2026-12-04",
+  "auditedHead": "8157621b55678f5eec1b3b945079e8248a1e6929",
+  "integratedMain": "31738f6d913c85e3288e5cd4f71c2ef9b386322e",
+  "catalog": 541,
+  "ingredientProfiles": 138,
+  "linkedProducts": 327,
+  "reviewDossiers": 26,
+  "reviewProductKeys": 74,
+  "duplicateKeys": 0,
+  "missingQueueKeys": 0,
+  "extraQueueKeys": 0,
+  "missingCatalogKeys": 0,
+  "unlockedDossiers": 0,
+  "sourceShapeFailures": 0,
+  "registryTestCases": 16,
+  "priorWebFailure": {
+    "runId": 47417302397,
+    "jobId": 145336932840,
+    "error": "200% text-size home reflow: unexpected horizontal overflow (19px)",
+    "status": "retest on integrated head; no assertion removed"
+  },
+  "limitations": [
+    "Structural checks only: URL format and source count do not establish clinical validity or actual source retrieval.",
+    "Exact local labels and independent clinical sign-off outstanding.",
+    "No live environment or deployment verified."
+  ],
+  "integration": {
+    "mainChanges": [
+      "app/src/main/java/com/example/ui/components/OrbitCareHomeDashboardSections.kt",
+      "app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt",
+      "src/components/OrbitCareDashboardSections.tsx",
+      "src/screens/HomeScreen.tsx"
+    ],
+    "clinicalChanges": [
+      "docs/review/cough-cold-formulations-20261204.md",
+      "docs/review/final-ten-supplement-reconciliation-20261204.json",
+      "docs/review/omega3-multivitamin-reconciliation-20261204.json",
+      "docs/review/peliom-thymex-reconciliation-20261204.json",
+      "docs/review/ppi-oseltamivir-reconciliation-20261204.json",
+      "src/data/clinical-rules/international-clinical-dossiers.json",
+      "src/domain/internationalClinicalDossiers.test.ts"
+    ],
+    "overlappingPaths": 0
+  }
+}

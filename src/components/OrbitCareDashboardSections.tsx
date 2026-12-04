@@ -5,7 +5,6 @@ import {
   Apple,
   BookOpen,
   BriefcaseMedical,
-  Calculator,
   CalendarClock,
   Check,
   CheckCircle2,
@@ -20,6 +19,7 @@ import {
   MessageCircleHeart,
   Pill,
   Plus,
+  ScanLine,
   Settings,
   ShieldAlert,
   ShieldCheck,
@@ -236,12 +236,12 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
       route: { name: 'ask-pharmacist' },
     },
     {
-      id: 'fever-dose',
-      titleFa: 'محاسبه دوز و سرنگ',
-      subtitleFa: 'محاسبه ایمن بر اساس وزن کودک',
-      icon: <Calculator aria-hidden="true" className="h-6 w-6 text-[var(--mano-primary)]" />,
+      id: 'syrup-scanner',
+      titleFa: 'اسکن برچسب دارو',
+      subtitleFa: 'تطبیق غلظت بطری پیش از مصرف',
+      icon: <ScanLine aria-hidden="true" className="h-6 w-6 text-[var(--mano-primary)]" />,
       iconBgClass: 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary-border)]',
-      route: { name: 'fever-dose' },
+      route: { name: 'syrup-scanner' },
     },
     {
       id: 'medicines',
@@ -270,7 +270,11 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
   ];
 
   return (
-    <section aria-label="اقدام‌های اصلی مراقبت" data-testid="orbit-five-action-strip">
+    <section aria-label="اقدام‌های اصلی مراقبت" data-testid="orbit-five-action-strip" className="space-y-2.5">
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">اقدام‌های کلیدی و فوری</h2>
+        <span className="text-xs font-medium text-[var(--mano-muted)]">دسترسی سریع به خدمات اصلی</span>
+      </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {cards.map((card, index) => (
           <button
@@ -354,36 +358,42 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
   ];
 
   return (
-    <section aria-label="پایش و نکات امروز" data-testid="orbit-three-status-row">
+    <section aria-label="پایش و نکات امروز" data-testid="orbit-three-status-row" className="space-y-2.5">
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">وضعیت پایش امروز و هشدارهای فوری</h2>
+        <span className="text-xs font-medium text-[var(--mano-muted)]">مرور وضعیت درمان و ایمنی</span>
+      </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Card 1: نکات ایمنی امروز */}
+        {/* Card 1: هشدارهای فوری و ایمنی */}
         <div
           data-testid="orbit-safety-tips-card"
-          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
+          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-4"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
-                  <ShieldCheck aria-hidden="true" className="h-[18px] w-[18px]" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]">
+                  <ShieldAlert aria-hidden="true" className="h-[18px] w-[18px]" />
                 </span>
-                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">نکات ایمنی امروز</h2>
+                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">هشدارهای فوری و ایمنی</h2>
               </div>
-              <ShieldAlert aria-hidden="true" className="h-4 w-4 text-[var(--mano-muted)]" />
+              <span className="rounded-full bg-[var(--mano-danger-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-danger)]">
+                اولویت فوری
+              </span>
             </div>
 
-            <ul className="space-y-2 rounded-[14px] border border-[var(--mano-border)]/70 bg-[var(--mano-bg)]/70 p-3 text-xs leading-6 text-[var(--mano-ink)]">
+            <ul className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)]/70 bg-[var(--mano-danger-soft)]/35 p-3 text-xs leading-6 text-[var(--mano-ink)]">
               <li className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-                <span>رعایت دوز دارو دقیقاً بر اساس وزن و سن کودک</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-danger)]" aria-hidden="true" />
+                <span>در تب ۳۸ درجه نوزاد زیر ۳ ماه یا تنگی نفس، بی‌حالی و تشنج معطل نکنید</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-                <span>بررسی تداخل با داروهای فعلی و سپر فاویسم (G6PD)</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-danger)]" aria-hidden="true" />
+                <span>دوز دارو را فقط با وزن کودک و سرنگ مدرج (میلی‌لیتر) بررسی کنید</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-                <span>توجه به علائم هشدار و مراجعه به‌موقع به پزشک</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-danger)]" aria-hidden="true" />
+                <span>پیش از مصرف هر دارو، هم‌پوشانی مواد مؤثره و سپر فاویسم را چک کنید</span>
               </li>
             </ul>
           </div>

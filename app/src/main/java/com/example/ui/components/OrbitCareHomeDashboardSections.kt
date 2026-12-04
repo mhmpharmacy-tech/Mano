@@ -26,7 +26,6 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Air
 import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EventNote
@@ -37,6 +36,7 @@ import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.MonitorHeart
+import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Vaccines
@@ -70,12 +70,13 @@ import com.example.ui.theme.ManoTheme
 @Composable
 fun OrbitCareHeroTrustStrip(
   modifier: Modifier = Modifier,
+  isDark: Boolean = com.example.ui.theme.LocalManoDarkTheme.current,
 ) {
   val colors = ManoTheme.colors
   Surface(
     shape = RoundedCornerShape(14.dp),
-    color = colors.heroGlass,
-    border = BorderStroke(1.dp, colors.heroGlassBorder),
+    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.86f),
+    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
     modifier = modifier.testTag("orbit_hero_trust_strip"),
   ) {
     FlowRow(
@@ -83,9 +84,9 @@ fun OrbitCareHeroTrustStrip(
       horizontalArrangement = Arrangement.spacedBy(12.dp),
       verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-      TrustStripPill(icon = Icons.Rounded.VerifiedUser, labelFa = "ایمنی مصرف")
-      TrustStripPill(icon = Icons.AutoMirrored.Rounded.MenuBook, labelFa = "برپایه منابع معتبر")
-      TrustStripPill(icon = Icons.Rounded.Bolt, labelFa = "پاسخ سریع و مستند")
+      TrustStripPill(icon = Icons.Rounded.VerifiedUser, labelFa = "ایمنی مصرف", isDark = isDark)
+      TrustStripPill(icon = Icons.AutoMirrored.Rounded.MenuBook, labelFa = "برپایه منابع معتبر", isDark = isDark)
+      TrustStripPill(icon = Icons.Rounded.Bolt, labelFa = "پاسخ سریع و مستند", isDark = isDark)
     }
   }
 }
@@ -94,6 +95,7 @@ fun OrbitCareHeroTrustStrip(
 private fun TrustStripPill(
   icon: ImageVector,
   labelFa: String,
+  isDark: Boolean,
 ) {
   val colors = ManoTheme.colors
   Row(
@@ -103,14 +105,14 @@ private fun TrustStripPill(
     Icon(
       imageVector = icon,
       contentDescription = null,
-      tint = colors.heroGlow,
+      tint = if (isDark) colors.heroGlow else colors.sage.accent,
       modifier = Modifier.size(14.dp),
     )
     Text(
       text = labelFa,
       style = MaterialTheme.typography.labelSmall,
       fontWeight = FontWeight.Bold,
-      color = colors.heroOnDark,
+      color = if (isDark) colors.heroOnDark else colors.ink,
       maxLines = 1,
     )
   }
@@ -136,6 +138,7 @@ fun OrbitCareFiveActionStrip(
   isExpanded: Boolean,
   onAskPharmacist: () -> Unit,
   onFeverCalculator: () -> Unit,
+  onSyrupScanner: () -> Unit = onFeverCalculator,
   onMedicines: () -> Unit,
   onTreatmentPlan: () -> Unit,
   modifier: Modifier = Modifier,
@@ -152,12 +155,12 @@ fun OrbitCareFiveActionStrip(
       onClick = onAskPharmacist,
     ),
     OrbitActionCardSpec(
-      id = "fever_dose",
-      titleFa = "محاسبه دوز و سرنگ",
-      subtitleFa = "محاسبه ایمن بر اساس وزن",
-      icon = Icons.Rounded.Calculate,
+      id = "syrup_scanner",
+      titleFa = "اسکن برچسب دارو",
+      subtitleFa = "تطبیق غلظت بطری پیش از مصرف",
+      icon = Icons.Rounded.QrCodeScanner,
       family = colors.sage,
-      onClick = onFeverCalculator,
+      onClick = onSyrupScanner,
     ),
     OrbitActionCardSpec(
       id = "medicines",
@@ -185,44 +188,78 @@ fun OrbitCareFiveActionStrip(
     ),
   )
 
-  if (isExpanded) {
-    Row(
-      modifier = modifier.fillMaxWidth().testTag("orbit_five_action_strip"),
-      horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-      cards.forEach { spec ->
-        OrbitActionTile(
-          spec = spec,
-          modifier = Modifier.weight(1f),
-        )
-      }
-    }
-  } else {
-    Column(
-      modifier = modifier.fillMaxWidth().testTag("orbit_five_action_strip"),
-      verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-      // Featured emerald banner card on compact phones
-      OrbitFeaturedCompactActionCard(
-        spec = cards.first(),
+  Column(
+    modifier = modifier.fillMaxWidth().testTag("orbit_five_action_strip"),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
+  ) {
+    OrbitStripSectionHeader(
+      titleFa = "اقدام‌های کلیدی و فوری",
+      subtitleFa = "دسترسی سریع",
+    )
+    if (isExpanded) {
+      Row(
         modifier = Modifier.fillMaxWidth(),
-      )
-      // 2x2 grid for remaining 4 core action cards
-      val secondary = cards.drop(1)
-      secondary.chunked(2).forEach { pair ->
-        Row(
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        cards.forEach { spec ->
+          OrbitActionTile(
+            spec = spec,
+            modifier = Modifier.weight(1f),
+          )
+        }
+      }
+    } else {
+      Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        // Featured emerald banner card on compact phones
+        OrbitFeaturedCompactActionCard(
+          spec = cards.first(),
           modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-          pair.forEach { spec ->
-            OrbitActionTile(
-              spec = spec,
-              modifier = Modifier.weight(1f),
-            )
+        )
+        // 2x2 grid for remaining 4 core action cards
+        val secondary = cards.drop(1)
+        secondary.chunked(2).forEach { pair ->
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            pair.forEach { spec ->
+              OrbitActionTile(
+                spec = spec,
+                modifier = Modifier.weight(1f),
+              )
+            }
           }
         }
       }
     }
+  }
+}
+
+@Composable
+private fun OrbitStripSectionHeader(
+  titleFa: String,
+  subtitleFa: String,
+) {
+  val colors = ManoTheme.colors
+  Row(
+    modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
+    horizontalArrangement = Arrangement.SpaceBetween,
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Text(
+      text = titleFa,
+      style = MaterialTheme.typography.titleSmall,
+      fontWeight = FontWeight.Bold,
+      color = colors.ink,
+    )
+    Text(
+      text = subtitleFa,
+      style = MaterialTheme.typography.labelSmall,
+      color = colors.muted,
+    )
   }
 }
 
@@ -420,54 +457,63 @@ fun OrbitCareThreeStatusCards(
   onContinueCare: (PreviousCare) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  if (isExpanded) {
-    Row(
-      modifier = modifier.fillMaxWidth().testTag("orbit_three_status_row"),
-      horizontalArrangement = Arrangement.spacedBy(12.dp),
-      verticalAlignment = Alignment.Top,
-    ) {
-      OrbitDailySafetyTipsCard(
-        onOpenEmergency = onOpenEmergency,
-        modifier = Modifier.weight(1f),
-      )
-      OrbitCareProgressStepperCard(
-        treatmentPlanMedCount = treatmentPlanMedCount,
-        recentTimelineCount = recentTimelineCount,
-        onOpenTreatmentPlan = onOpenTreatmentPlan,
-        modifier = Modifier.weight(1f),
-      )
-      OrbitLatestGuidanceCard(
-        treatmentPlanMedCount = treatmentPlanMedCount,
-        vaccineBadgeLabelFa = vaccineBadgeLabelFa,
-        previousCare = previousCare,
-        onOpenTreatmentPlan = onOpenTreatmentPlan,
-        onContinueCare = onContinueCare,
-        modifier = Modifier.weight(1f),
-      )
-    }
-  } else {
-    Column(
-      modifier = modifier.fillMaxWidth().testTag("orbit_three_status_row"),
-      verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-      OrbitDailySafetyTipsCard(
-        onOpenEmergency = onOpenEmergency,
+  Column(
+    modifier = modifier.fillMaxWidth().testTag("orbit_three_status_row"),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
+  ) {
+    OrbitStripSectionHeader(
+      titleFa = "وضعیت پایش امروز و هشدارهای فوری",
+      subtitleFa = "اولویت ایمنی",
+    )
+    if (isExpanded) {
+      Row(
         modifier = Modifier.fillMaxWidth(),
-      )
-      OrbitCareProgressStepperCard(
-        treatmentPlanMedCount = treatmentPlanMedCount,
-        recentTimelineCount = recentTimelineCount,
-        onOpenTreatmentPlan = onOpenTreatmentPlan,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top,
+      ) {
+        OrbitDailySafetyTipsCard(
+          onOpenEmergency = onOpenEmergency,
+          modifier = Modifier.weight(1f),
+        )
+        OrbitCareProgressStepperCard(
+          treatmentPlanMedCount = treatmentPlanMedCount,
+          recentTimelineCount = recentTimelineCount,
+          onOpenTreatmentPlan = onOpenTreatmentPlan,
+          modifier = Modifier.weight(1f),
+        )
+        OrbitLatestGuidanceCard(
+          treatmentPlanMedCount = treatmentPlanMedCount,
+          vaccineBadgeLabelFa = vaccineBadgeLabelFa,
+          previousCare = previousCare,
+          onOpenTreatmentPlan = onOpenTreatmentPlan,
+          onContinueCare = onContinueCare,
+          modifier = Modifier.weight(1f),
+        )
+      }
+    } else {
+      Column(
         modifier = Modifier.fillMaxWidth(),
-      )
-      OrbitLatestGuidanceCard(
-        treatmentPlanMedCount = treatmentPlanMedCount,
-        vaccineBadgeLabelFa = vaccineBadgeLabelFa,
-        previousCare = previousCare,
-        onOpenTreatmentPlan = onOpenTreatmentPlan,
-        onContinueCare = onContinueCare,
-        modifier = Modifier.fillMaxWidth(),
-      )
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        OrbitDailySafetyTipsCard(
+          onOpenEmergency = onOpenEmergency,
+          modifier = Modifier.fillMaxWidth(),
+        )
+        OrbitCareProgressStepperCard(
+          treatmentPlanMedCount = treatmentPlanMedCount,
+          recentTimelineCount = recentTimelineCount,
+          onOpenTreatmentPlan = onOpenTreatmentPlan,
+          modifier = Modifier.fillMaxWidth(),
+        )
+        OrbitLatestGuidanceCard(
+          treatmentPlanMedCount = treatmentPlanMedCount,
+          vaccineBadgeLabelFa = vaccineBadgeLabelFa,
+          previousCare = previousCare,
+          onOpenTreatmentPlan = onOpenTreatmentPlan,
+          onContinueCare = onContinueCare,
+          modifier = Modifier.fillMaxWidth(),
+        )
+      }
     }
   }
 }
@@ -481,7 +527,7 @@ private fun OrbitDailySafetyTipsCard(
   Surface(
     shape = ManoComponentDefaults.CardShape,
     color = colors.card,
-    border = BorderStroke(1.dp, colors.border),
+    border = BorderStroke(1.dp, colors.coral.border),
     shadowElevation = 0.dp,
     modifier = modifier.testTag("orbit_safety_tips_card"),
   ) {
@@ -490,41 +536,59 @@ private fun OrbitDailySafetyTipsCard(
       verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
       Row(
+        modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        Box(
-          modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(colors.sage.container),
-          contentAlignment = Alignment.Center,
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          Icon(
-            imageVector = Icons.Rounded.VerifiedUser,
-            contentDescription = null,
-            tint = colors.sage.accent,
-            modifier = Modifier.size(18.dp),
+          Box(
+            modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(colors.coral.container),
+            contentAlignment = Alignment.Center,
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.WarningAmber,
+              contentDescription = null,
+              tint = colors.coral.accent,
+              modifier = Modifier.size(18.dp),
+            )
+          }
+          Text(
+            text = "هشدارهای فوری و ایمنی",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink,
           )
         }
-        Text(
-          text = "نکات ایمنی امروز",
-          style = MaterialTheme.typography.titleSmall,
-          fontWeight = FontWeight.Bold,
-          color = colors.ink,
-        )
+        Surface(
+          shape = RoundedCornerShape(50),
+          color = colors.coral.container,
+        ) {
+          Text(
+            text = "اولویت فوری",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.coral.accentInk,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+          )
+        }
       }
 
       Surface(
         shape = RoundedCornerShape(14.dp),
-        color = colors.background,
-        border = BorderStroke(1.dp, colors.border.copy(alpha = 0.7f)),
+        color = colors.coral.container.copy(alpha = 0.42f),
+        border = BorderStroke(1.dp, colors.coral.border.copy(alpha = 0.7f)),
         modifier = Modifier.fillMaxWidth(),
       ) {
         Column(
           modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
           verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          SafetyBulletLine("رعایت دوز دارو دقیقاً بر اساس وزن و سن کودک")
-          SafetyBulletLine("بررسی تداخل با داروهای فعلی و سپر فاویسم (G6PD)")
-          SafetyBulletLine("توجه به علائم هشدار و مراجعه به‌موقع به پزشک")
+          SafetyBulletLine("در تب ۳۸ درجه نوزاد زیر ۳ ماه یا تنگی نفس، بی‌حالی و تشنج معطل نکنید")
+          SafetyBulletLine("دوز دارو را فقط با وزن کودک و سرنگ مدرج (میلی‌لیتر) بررسی کنید")
+          SafetyBulletLine("پیش از مصرف هر دارو، هم‌پوشانی مواد مؤثره و سپر فاویسم را چک کنید")
         }
       }
 
@@ -582,7 +646,7 @@ private fun SafetyBulletLine(textFa: String) {
           .padding(top = 6.dp)
           .size(6.dp)
           .clip(CircleShape)
-          .background(colors.sage.accent),
+          .background(colors.coral.accent),
     )
     Text(
       text = textFa,
