@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import re
+from urllib.error import HTTPError, URLError
 import time
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -43,12 +44,21 @@ def acquire():
             if not re.fullmatch(r"[a-z0-9-]+", source["id"]):
                 raise ValueError("Invalid candidate ID")
             url = checked_url(source["url"])
-            with opener.open(Request(url, headers={"User-Agent": "MANO-Kid internal pharmacy packshot review"}), timeout=20) as response:
-                final_url = checked_url(response.geturl())
-                mime = response.headers.get_content_type()
-                if mime not in {"image/png", "image/jpeg", "image/webp", "application/octet-stream"}:
-                    raise ValueError("Unexpected content type")
-                data = response.read(12_000_001)
+            for attempt in range(3):
+                try:
+                    with opener.open(Request(url, headers={"User-Agent": "MANO-Kid internal pharmacy packshot review"}), timeout=20) as response:
+                        final_url = checked_url(response.geturl())
+                        mime = response.headers.get_content_type()
+                        if mime not in {"image/png", "image/jpeg", "image/webp", "application/octet-stream"}:
+                            raise ValueError("Unexpected content type")
+                        data = response.read(12_000_001)
+                    break
+                except (URLError, TimeoutError, ConnectionError) as exc:
+                    if isinstance(exc, HTTPError) and exc.code not in {408, 429, 500, 502, 503, 504}:
+                        raise
+                    if attempt == 2:
+                        raise
+                    time.sleep(2 ** (attempt + 1))
             if not 0 < len(data) <= 12_000_000:
                 raise ValueError("Empty or oversized source")
             with Image.open(io.BytesIO(data)) as img:
@@ -68,7 +78,7 @@ def acquire():
     report = {"mode": "unverified_originals_only", "records": records, "acquiredReferences": sum(r["status"].startswith("REFERENCE_ACQUIRED") for r in records), "approvedPhotos": 0}
     (OUTPUT / "acquisition-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     # Surface partial/failed downloads in CI, but always preserve the report.
-    if report["acquiredOriginals"] != len(sources):
+    if report["acquiredReferences"] != len(sources):
         raise SystemExit("One or more source images could not be downloaded")
 
 if __name__ == "__main__":
