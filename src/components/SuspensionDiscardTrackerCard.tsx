@@ -93,7 +93,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
             <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               ثبت تاریخ آماده‌سازی و محاسبه مهلت دورریزی سوسپانسیون
             </h3>
-            <p className="text-[11px] text-[var(--mano-muted)]">
+            <p className="text-xs text-[var(--mano-muted)]">
               محاسبه دقیق تاریخ شمسی دورریزی فقط بر اساس عدد درج‌شده روی بروشور بسته ایرانی شما
             </p>
           </div>
@@ -139,20 +139,20 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                     <div className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                       {evalItem.bottle.drugNameFa}
                     </div>
-                    <div className="text-[11px] text-[var(--mano-muted)]">
+                    <div className="text-xs text-[var(--mano-muted)]">
                       {evalItem.storageBadgeFa}
                     </div>
                   </div>
-                  <span className={`rounded-[8px] px-2.5 py-1 text-[11px] font-extrabold ${badgeClass}`}>
+                  <span className={`rounded-[10px] px-2.5 py-1 text-xs font-extrabold ${badgeClass}`}>
                     {evalItem.statusBadgeFa}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-2 text-[11px]">
-                  <span className="rounded-[8px] bg-[var(--mano-bg)] px-2.5 py-1 text-[var(--mano-ink)]">
+                <div className="flex flex-wrap gap-2 text-xs">
+                  <span className="rounded-[10px] bg-[var(--mano-bg)] px-2.5 py-1 text-[var(--mano-ink)]">
                     آماده‌سازی: {evalItem.mixedJalaliFa}
                   </span>
-                  <span className={`rounded-[8px] px-2.5 py-1 font-extrabold ${badgeClass}`}>
+                  <span className={`rounded-[10px] px-2.5 py-1 font-extrabold ${badgeClass}`}>
                     تاریخ دورریزی: {evalItem.discardJalaliFa}
                   </span>
                 </div>
@@ -186,14 +186,14 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                     onClick={() => handleDelete(evalItem.bottle.id)}
                     aria-label="حذف یا ثبت دورریزی شیشه"
                     data-testid={`delete-tracked-suspension-${evalItem.bottle.id}`}
-                    className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-[10px] border border-[var(--mano-border)] text-[var(--mano-muted)] hover:border-[var(--mano-danger-border)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
+                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)] text-[var(--mano-muted)] hover:border-[var(--mano-danger-border)] hover:bg-[var(--mano-danger-soft)] hover:text-[var(--mano-danger)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
 
                 <p
-                  className={`text-[11px] leading-5 ${
+                  className={`text-xs leading-5 ${
                     isExpired ? 'font-semibold text-[var(--mano-danger)]' : 'text-[var(--mano-muted)]'
                   }`}
                 >
@@ -222,7 +222,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                       setSelectedDrug(preset);
                       setCustomDrugName('');
                     }}
-                    className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+                    className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                       active
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
@@ -239,7 +239,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
               onChange={(e) => setCustomDrugName(e.target.value)}
               data-testid="suspension-custom-name-input"
               placeholder="نام دلخواه دارو (اختیاری) — مثلاً: کوآموکسی‌کلاو ۳۱۲ فارابی"
-              className="min-h-[44px] w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3 text-xs text-[var(--mano-ink)]"
+              className="mano-input text-xs"
             />
           </div>
 
@@ -255,7 +255,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                     type="button"
                     onClick={() => setDaysAgo(opt.daysAgo)}
                     data-testid={`suspension-days-ago-${opt.daysAgo}`}
-                    className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+                    className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                       daysAgo === opt.daysAgo
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
@@ -278,7 +278,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                     type="button"
                     onClick={() => setShelfLifeDays(days)}
                     data-testid={`suspension-shelf-days-${days}`}
-                    className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+                    className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                       shelfLifeDays === days
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
@@ -300,7 +300,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                 type="button"
                 onClick={() => setStorageMode('fridge')}
                 data-testid="suspension-storage-fridge"
-                className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+                className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                   storageMode === 'fridge'
                     ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
@@ -312,7 +312,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
                 type="button"
                 onClick={() => setStorageMode('room')}
                 data-testid="suspension-storage-room"
-                className={`min-h-[40px] rounded-[10px] border px-3 py-1.5 text-[11px] font-bold transition ${
+                className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                   storageMode === 'room'
                     ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'

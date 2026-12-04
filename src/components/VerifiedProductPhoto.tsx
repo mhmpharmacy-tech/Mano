@@ -56,16 +56,16 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
     const Icon = visual.Icon;
     return (
       <div
-        className={`mano-product-photo flex min-h-24 w-28 max-w-[36%] shrink-0 flex-col items-center justify-between gap-1.5 rounded-[18px] border p-2.5 text-center shadow-2xs ${visual.containerClass}`}
+        className={`mano-product-photo flex min-h-24 w-28 max-w-[36%] shrink-0 flex-col items-center justify-between gap-1.5 rounded-[18px] border p-2.5 text-center ${visual.containerClass}`}
         data-testid="product-photo-unavailable"
       >
-        <span className={`inline-flex max-w-full truncate rounded-full px-2 py-0.5 text-[10px] font-extrabold ${visual.chipClass}`}>
+        <span className={`inline-flex max-w-full truncate rounded-full px-2 py-0.5 text-xs font-bold ${visual.chipClass}`}>
           {variant.brandMakerFa}
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/80 shadow-2xs dark:bg-[var(--mano-overlay)]/50">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/80 dark:bg-[var(--mano-overlay)]/50">
           <Icon aria-hidden="true" className="h-4.5 w-4.5" />
         </span>
-        <span className="text-[10px] font-bold leading-4 opacity-90">
+        <span className="text-xs font-bold leading-4 opacity-90">
           {review?.status === 'requires-exact-variant'
             ? 'بسته‌بندی وابسته به برند • در انتظار تایید'
             : 'نشان برند • در انتظار تایید عکس'}
@@ -80,7 +80,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`مشاهده تصویر بزرگ ${variant.nameFa} (پنجره جدید)`}
-      className="relative block w-28 max-w-[36%] shrink-0 rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"
+      className="relative block w-28 max-w-[36%] shrink-0 rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"
       data-testid="product-photo-approved"
     >
       <img

@@ -10,7 +10,7 @@ export const ProductComparisonSection: React.FC = () => {
   return (
     <section
       data-testid="scientific-product-comparison-section"
-      className="space-y-4 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5"
+      className="mano-card space-y-4 p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -36,7 +36,7 @@ export const ProductComparisonSection: React.FC = () => {
             role="tab"
             aria-selected={idx === selectedIdx}
             onClick={() => setSelectedIdx(idx)}
-            className={`min-h-[40px] whitespace-nowrap rounded-xl border px-3.5 text-xs font-bold transition-colors ${
+            className={`min-h-[44px] whitespace-nowrap rounded-[12px] border px-3.5 text-xs font-bold transition-colors ${
               idx === selectedIdx
                 ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
@@ -50,7 +50,7 @@ export const ProductComparisonSection: React.FC = () => {
       <div className="border-t border-[var(--mano-border)] pt-3">
         <h3 className="text-sm font-bold text-[var(--mano-primary)]">{activeCategory.titleFa}</h3>
         <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">{activeCategory.summaryFa}</p>
-        <div className="mt-1.5 text-[11px] text-[var(--mano-muted)]">
+        <div className="mt-1.5 text-xs text-[var(--mano-muted)]">
           مرجع علمی: {activeCategory.sourceCitationFa} · {CLINICAL_REVIEWER_IDENTITY_FA}
         </div>
       </div>

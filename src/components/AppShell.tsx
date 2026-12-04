@@ -122,7 +122,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const navLinkClass = (active: boolean) =>
     `whitespace-nowrap shrink-0 rounded-[12px] px-3.5 py-2 text-sm font-semibold transition-all ${
       active
-        ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] shadow-xs'
+        ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
         : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
     }`;
 
@@ -141,7 +141,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       </a>
 
       {/* Editorial Top Header Bar */}
-      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[var(--mano-border)]/85 bg-[var(--mano-bg)]/90 shadow-[0_2px_14px_rgba(18,43,42,0.04)] backdrop-blur-lg dark:shadow-[0_2px_16px_rgba(0,0,0,0.3)]">
+      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[var(--mano-border)]/85 bg-[var(--mano-bg)]/95 backdrop-blur-lg">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
           {/* Brand Lockup: Framed MANO Mascot + Readex Pro Wordmark */}
           <button
@@ -188,7 +188,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] shadow-sm transition-colors hover:bg-[var(--mano-primary-hover)]"
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
             >
               <LayoutGrid aria-hidden="true" className="h-[16px] w-[16px] shrink-0" />
               <span className="min-w-0 break-words">ابزارها و پرونده</span>
@@ -219,7 +219,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               <span>پیش‌نمایش داخلی و آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود. </span>
               <details className="inline-block">
                 <summary className="cursor-pointer font-bold underline underline-offset-4">درباره این پیش‌نمایش</summary>
-                <p className="mx-auto max-w-2xl pt-1 text-[11px] leading-5 opacity-90">
+                <p className="mx-auto max-w-2xl pt-1 text-xs leading-5 opacity-90">
                   اطلاعات نمونه در مرورگر همین دستگاه ذخیره می‌شود. این ابزار آموزشی جایگزین معاینه پزشک یا اورژانس نیست.
                 </p>
               </details>
@@ -229,7 +229,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               onClick={() => setPreviewNoticeDismissed(true)}
               data-testid="dismiss-preview-banner-btn"
               aria-label="بستن پیام آموزشی"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--mano-banner-ink)] transition-colors hover:bg-[var(--mano-banner-border)]/60"
+              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[var(--mano-banner-ink)] transition-colors hover:bg-[var(--mano-banner-border)]/60"
             >
               <X className="h-4 w-4" />
             </button>
@@ -250,9 +250,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <nav
         ref={mobileNavRef}
         aria-label="ناوبری موبایل"
-        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[22px] border-t border-[var(--mano-border)]/85 bg-[var(--mano-surface)]/95 px-1.5 shadow-[var(--mano-shadow-nav)] backdrop-blur-lg md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[20px] border-t border-[var(--mano-border)]/85 bg-[var(--mano-surface)]/95 px-1.5 shadow-[var(--mano-shadow-nav)] backdrop-blur-lg md:hidden"
       >
-        <div className="grid h-[68px] grid-cols-5 gap-1 py-1.5">
+        <div className="grid h-[70px] grid-cols-5 gap-1 py-1.5">
           {[
             { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
             { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
@@ -264,7 +264,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               type="button"
               onClick={() => navigate(tab.route)}
               aria-current={tab.active ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[16px] text-[10px] font-bold transition-all duration-150 ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
                 tab.active
                   ? tab.family.activeTabClass
                   : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
@@ -286,7 +286,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             aria-haspopup="dialog"
             aria-expanded={Boolean(hubVisible)}
             aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[16px] text-[10px] font-bold transition-all duration-150 ${
+            className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
               hubVisible
                 ? HARMONIC_FAMILIES.iris.activeTabClass
                 : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
@@ -398,7 +398,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-[var(--mano-ink)]">{dest.labelFa}</div>
-                      <div className="mt-0.5 text-[11px] leading-5 text-[var(--mano-muted)]">{dest.descriptionFa}</div>
+                      <div className="mt-0.5 text-xs leading-5 text-[var(--mano-muted)]">{dest.descriptionFa}</div>
                     </div>
                   </button>
                     );
@@ -424,7 +424,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                       <div className="text-xs font-extrabold text-[var(--mano-ink)]">
                         پرتال اختصاصی داروسازان
                       </div>
-                      <div className="mt-0.5 text-[11px] leading-5 text-[var(--mano-muted)]">
+                      <div className="mt-0.5 text-xs leading-5 text-[var(--mano-muted)]">
                         میز مجزا با احراز هویت سرور و چک‌لیست ایمنی داروساز
                       </div>
                     </div>
@@ -449,7 +449,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto max-w-md rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-lg ${
+            className={`pointer-events-auto max-w-md rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-[var(--mano-shadow-elevated)] ${
               t.tone === 'danger'
                 ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                 : t.tone === 'success'

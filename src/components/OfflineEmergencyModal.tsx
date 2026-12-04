@@ -62,17 +62,17 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
       onClose={onClose}
       closeOnBackdrop
       backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/80 p-3 backdrop-blur-sm sm:p-5"
-      panelClassName="max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-[24px] border-2 border-[var(--mano-danger)] bg-[var(--mano-surface)] p-4 shadow-2xl outline-none sm:p-6"
+      panelClassName="max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-[20px] border-2 border-[var(--mano-danger)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
     >
       <div data-testid="offline-emergency-modal" className="space-y-4">
         {/* Urgent Header */}
-        <div className="flex items-start justify-between gap-3 rounded-[18px] bg-[var(--mano-danger-solid)] p-4 text-[var(--mano-on-danger)] shadow-sm">
+        <div className="flex items-start justify-between gap-3 rounded-[18px] bg-[var(--mano-danger-solid)] p-4 text-[var(--mano-on-danger)]">
           <div className="flex items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-white/18 text-white">
               <AlertOctagon className="h-6 w-6" />
             </span>
             <div>
-              <div className="inline-flex items-center gap-1 rounded-full bg-white/18 px-2.5 py-0.5 text-[11px] font-bold">
+              <div className="inline-flex items-center gap-1 rounded-full bg-white/18 px-2.5 py-0.5 text-xs font-bold">
                 <WifiOff className="h-3 w-3" />
                 <span>آفلاین و بدون نیاز به اینترنت</span>
               </div>
@@ -105,7 +105,7 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
           <a
             href="tel:115"
             data-testid="emergency-dial-115-btn"
-            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[16px] bg-[var(--mano-danger-solid)] px-4 py-3 text-sm font-extrabold text-[var(--mano-on-danger)] shadow-sm transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
+            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[14px] bg-[var(--mano-danger-solid)] px-4 py-3 text-sm font-extrabold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
           >
             <PhoneCall className="h-5 w-5 shrink-0" />
             <span>تماس فوری با اورژانس ۱۱۵</span>
@@ -155,7 +155,7 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
                     {protocol.subtitleFa}
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--mano-danger-solid)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--mano-on-danger)]">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--mano-danger-solid)] px-2.5 py-1 text-xs font-extrabold text-[var(--mano-on-danger)]">
                   {protocol.badgeFa}
                 </span>
               </div>

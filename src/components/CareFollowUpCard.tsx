@@ -126,7 +126,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   return (
     <section
       data-testid="care-followup-panel"
-      className="no-print space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+      className="no-print mano-card space-y-4 p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
+import { CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
 import { DEVELOPMENTAL_MILESTONES } from '../data/contentRepository.ts';
 import {
   GROWTH_METRICS,
@@ -11,6 +11,7 @@ import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { WhoGrowthChartCard } from '../components/WhoGrowthChartCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
@@ -102,24 +103,13 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           testId="growth-age-conflict"
         />
       ) : null}
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-info-soft)]/80 via-transparent to-transparent p-4 dark:from-[var(--mano-info-soft)]/70 dark:via-transparent dark:to-transparent">
-        <div>
-          <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
-            پایش رشد WHO و نقاط عطف تکامل کودک
-          </h1>
-          <p className="mt-1 text-xs text-[var(--mano-muted)]">
-            منحنی رسمی سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        titleFa="پایش رشد WHO و نقاط عطف تکامل کودک"
+        descriptionFa="منحنی رسمی سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
+        accentTone="sky"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Tab Switcher */}
       <div className="flex gap-2">
@@ -152,7 +142,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           {/* Measurement Form */}
           <form
             onSubmit={handleRecordMeasurement}
-            className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-4 shadow-xs"
+            className="mano-card p-5 space-y-4"
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -235,7 +225,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   value={ageMonthsText}
                   onChange={(e) => setAgeMonthsText(e.target.value)}
                   placeholder="مثلاً 12"
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+                  className="mano-input mt-1.5 tabular-nums"
                 />
               </div>
               <div>
@@ -250,7 +240,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   value={measuredValueText}
                   onChange={(e) => setMeasuredValueText(e.target.value)}
                   placeholder={metricId === 'weight_for_age' ? 'مثلاً 9.5' : 'مثلاً 75.5'}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+                  className="mano-input mt-1.5 tabular-nums"
                 />
               </div>
               <div className="flex items-end">
@@ -307,7 +297,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           )}
 
           {/* Recorded Growth History */}
-          <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
+          <section className="mano-card p-5 space-y-3">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
               <Scale className="h-4 w-4 text-[var(--mano-info)]" />
               <span>تاریخچه اندازه‌گیری‌های ثبت‌شده ({toPersianDigits(growthMeasurements.length)})</span>
@@ -334,7 +324,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                       type="button"
                       onClick={() => deleteGrowthMeasurement(entry.id)}
                       aria-label="حذف اندازه‌گیری"
-                      className="flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-[var(--mano-muted)] hover:text-[var(--mano-danger)]"
+                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--mano-muted)] hover:text-[var(--mano-danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -358,7 +348,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
               return (
                 <article
                   key={ms.id}
-                  className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs"
+                  className="mano-card p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -372,7 +362,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                     <button
                       type="button"
                       onClick={() => toggleMilestone(ms.id)}
-                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold ${
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold ${
                         checked
                           ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                           : 'border-[var(--mano-border)] text-[var(--mano-muted)]'
@@ -400,7 +390,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
         </div>
       )}
 
-      <section className="rounded-[20px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/45 p-5 space-y-2.5 shadow-xs dark:bg-[var(--mano-surface-soft)]">
+      <section className="space-y-2.5 rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/45 p-5 dark:bg-[var(--mano-surface-soft)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">

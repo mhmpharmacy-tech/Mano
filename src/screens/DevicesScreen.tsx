@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, Cpu, ShieldAlert, Wrench } from 'lucide-react';
+import { BookOpen, CheckCircle2, Cpu, ShieldAlert, Wrench } from 'lucide-react';
 import { DEVICE_GUIDES } from '../data/contentRepository.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '../components/PediatricLabComponents.tsx';
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
@@ -15,30 +16,17 @@ export const DevicesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="devices-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-info-soft)] via-transparent to-transparent p-4 dark:from-[var(--mano-info-soft)]/70 dark:via-transparent dark:to-transparent">
-        <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-info-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
-            آزمایشگاه تجهیزات خانگی
-          </span>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
-            تجهیزات پایش و مراقبت خانگی کودک
-          </h1>
-          <p className="mt-1 text-xs text-[var(--mano-muted)]">
-            اصول علمی استفاده از دماسنج دیجیتال، سرنگ خوراکی، اسپیسر، نبولایزر، بخور سرد و ترازوی رشد
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-info)] dark:bg-[var(--mano-surface-soft)]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        eyebrowFa="آزمایشگاه تجهیزات خانگی"
+        titleFa="تجهیزات پایش و مراقبت خانگی کودک"
+        descriptionFa="اصول علمی استفاده از دماسنج دیجیتال، سرنگ خوراکی، اسپیسر، نبولایزر، بخور سرد و ترازوی رشد"
+        accentTone="sky"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Intro Banner */}
-      <section className="grid grid-cols-1 items-center gap-5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs md:grid-cols-3">
+      <section className="mano-card grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
         <div className="space-y-2.5 md:col-span-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-info)]">
             <Cpu className="h-5 w-5" />
@@ -56,7 +44,7 @@ export const DevicesScreen: React.FC = () => {
       </section>
 
       {/* Device Guides Selector & Active Card */}
-      <section className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+      <section className="mano-card space-y-4 p-5">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="انتخاب وسیله مراقبتی">
           {DEVICE_GUIDES.map((guide, idx) => (
             <button
@@ -65,7 +53,7 @@ export const DevicesScreen: React.FC = () => {
               role="tab"
               aria-selected={guide.id === activeGuide.id}
               onClick={() => setSelectedId(guide.id)}
-              className={`min-h-[42px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] rounded-[12px] border px-3.5 text-xs font-bold transition-colors ${
                 guide.id === activeGuide.id
                   ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-info-border)]'

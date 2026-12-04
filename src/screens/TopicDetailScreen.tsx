@@ -61,7 +61,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <article className="space-y-6" data-testid="topic-detail-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-gold-border)]/80 bg-gradient-to-l from-[var(--mano-gold-soft)] via-[var(--mano-bg)] to-[var(--mano-surface)] p-4 shadow-xs dark:border-[var(--mano-gold-border)]/80 dark:from-[var(--mano-gold-soft)]/70 dark:via-[var(--mano-surface)] dark:to-[var(--mano-surface)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-gold-border)]/80 bg-gradient-to-l from-[var(--mano-gold-soft)] via-[var(--mano-bg)] to-[var(--mano-surface)] p-4 dark:border-[var(--mano-gold-border)]/80 dark:from-[var(--mano-gold-soft)]/70 dark:via-[var(--mano-surface)] dark:to-[var(--mano-surface)]">
         <div>
           <div className="text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
             {article.categoryFa} · {article.ageRelevanceFa} · {toPersianDigits(article.readingTimeMin)} دقیقه
@@ -104,7 +104,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         {article.sections.map((sec, idx) => (
           <section
             key={idx}
-            className="space-y-2.5 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+            className="mano-card space-y-2.5 p-5"
           >
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-primary)]">
               {sec.headingFa}
@@ -145,7 +145,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           type="button"
           onClick={() => navigate(nextStepRoute)}
           data-testid="topic-detail-next-cta"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[16px] bg-[var(--mano-primary)] px-5 text-sm font-extrabold text-[var(--mano-on-primary)] shadow-xs transition-colors hover:bg-[var(--mano-primary-hover)]"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--mano-primary)] px-5 text-sm font-extrabold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
         >
           <span>{article.nextStepCtaLabelFa}</span>
           <ArrowLeft className="h-4 w-4 shrink-0" />
@@ -156,7 +156,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         <section
           aria-labelledby="topic-related-heading"
           data-testid="topic-detail-related"
-          className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+          className="mano-card space-y-3 p-5"
         >
           <h2 id="topic-related-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
             مطالب مرتبط
@@ -170,14 +170,14 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
                 data-testid={`topic-related-${rel.slug}`}
                 className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-4 text-right transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
               >
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--mano-primary)]">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                   <BookOpen className="h-3.5 w-3.5 shrink-0" />
                   <span>{rel.categoryFa}</span>
                 </div>
                 <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)]">
                   {rel.titleFa}
                 </div>
-                <p className="line-clamp-2 text-[11px] leading-5 text-[var(--mano-muted)]">
+                <p className="line-clamp-2 text-xs leading-5 text-[var(--mano-muted)]">
                   {rel.subtitleFa}
                 </p>
               </button>

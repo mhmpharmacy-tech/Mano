@@ -111,7 +111,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       />
 
       {/* Step 1: Select Formulation */}
-      <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
+      <section className="mano-card p-5 space-y-3">
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
@@ -147,11 +147,11 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       {/* Step 2: Age & Weight Inputs */}
       {profileAgeBlocked ? (
         <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
-          <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] font-bold underline">اصلاح سن در پرونده کودک</button>
+          <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
         </SeverityAlert>
       ) : null}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
+        <div className="mano-card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۲. سن دقیق کودک (به ماه)</h2>
             <span data-testid="dose-age-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
@@ -200,10 +200,10 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
           <p id="dose-age-help" className="text-xs text-[var(--mano-muted)]">
             {profileAge.status === 'known' ? 'سن از پرونده کودک خوانده می‌شود؛ برای تغییر سن، ابتدا پرونده را اصلاح کنید.' : 'سن واقعی کودک را از ۰ تا ۱۴۴ ماه وارد کنید. تا ثبت سن، محاسبه دوز قفل است.'}
           </p>
-          {profileAge.status === 'known' ? <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[40px] text-xs font-bold underline">اصلاح سن در پرونده کودک</button> : null}
+          {profileAge.status === 'known' ? <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-xs font-bold underline">اصلاح سن در پرونده کودک</button> : null}
         </div>
 
-        <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-3 shadow-xs">
+        <div className="mano-card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۳. وزن واقعی کودک (کیلوگرم)</h2>
             <span data-testid="dose-weight-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
@@ -263,7 +263,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
           testId="dose-blocked-alert"
         />
       ) : (
-        <section className="rounded-[20px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-5">
+        <section className="rounded-[18px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-5">
           <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-[var(--mano-gold-ink)]">
             <input
               type="checkbox"
@@ -292,7 +292,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       {canRevealDose ? (
         <section
           data-testid="dose-calculated-result"
-          className="rounded-[20px] border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-5 space-y-4"
+          className="rounded-[18px] border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-5 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>

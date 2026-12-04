@@ -75,26 +75,26 @@ function PhotoDecisionControls({
 
   return (
     <div className="space-y-2 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/70 p-3 dark:bg-[var(--mano-surface-soft)]/70" data-testid={'photo-review-controls-' + productId}>
-      <p className="text-[11px] font-bold text-[var(--mano-muted)]">بازبینی ظاهری — فقط با مشاهده برچسب محصول</p>
-      <label className="flex min-h-[36px] items-center gap-2 text-xs leading-5">
+      <p className="text-xs font-bold text-[var(--mano-muted)]">بازبینی ظاهری — فقط با مشاهده برچسب محصول</p>
+      <label className="flex min-h-[44px] items-center gap-2 text-xs leading-5">
         <input type="checkbox" checked={decision.nameConfirmed} onChange={e => update({ nameConfirmed: e.target.checked })} data-testid={'photo-review-check-name-' + productId} className="h-4 w-4 accent-[var(--mano-primary)]" />
         نام محصول و برند روی تصویر با رکورد مطابقت دارد
       </label>
-      <label className="flex min-h-[36px] items-center gap-2 text-xs leading-5">
+      <label className="flex min-h-[44px] items-center gap-2 text-xs leading-5">
         <input type="checkbox" checked={decision.detailConfirmed} onChange={e => update({ detailConfirmed: e.target.checked })} data-testid={'photo-review-check-detail-' + productId} className="h-4 w-4 accent-[var(--mano-primary)]" />
         شکل، غلظت یا مشخصه تعیین‌کننده فرآورده قابل تطبیق است
       </label>
       <label className="block text-xs font-semibold">
         یادداشت بازبین (اختیاری)
-        <textarea value={decision.note} maxLength={240} rows={2} onChange={e => update({ note: e.target.value })} data-testid={'photo-review-note-' + productId} placeholder="مثلاً غلظت روی تصویر خوانا نیست" className="mt-1 block w-full resize-y rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 text-xs font-normal" />
+        <textarea value={decision.note} maxLength={240} rows={2} onChange={e => update({ note: e.target.value })} data-testid={'photo-review-note-' + productId} placeholder="مثلاً غلظت روی تصویر خوانا نیست" className="mt-1 block w-full resize-y rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 text-xs font-normal" />
       </label>
       <div className="flex flex-wrap gap-2">
-        <button type="button" disabled={!decision.nameConfirmed || !decision.detailConfirmed} onClick={() => setStatus('matched')} data-testid={'photo-review-match-' + productId} className="min-h-[40px] rounded-[10px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-3 text-xs font-bold text-[var(--mano-primary)] disabled:cursor-not-allowed disabled:opacity-40">ثبت تطبیق ظاهری</button>
-        <button type="button" onClick={() => setStatus('mismatch')} data-testid={'photo-review-mismatch-' + productId} className="min-h-[40px] rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 text-xs font-bold text-[var(--mano-danger)]">عدم تطبیق</button>
-        <button type="button" onClick={() => setStatus('needs_review')} data-testid={'photo-review-needs-review-' + productId} className="min-h-[40px] rounded-[10px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3 text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">نیاز به بررسی</button>
+        <button type="button" disabled={!decision.nameConfirmed || !decision.detailConfirmed} onClick={() => setStatus('matched')} data-testid={'photo-review-match-' + productId} className="min-h-[44px] rounded-[12px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-3 text-xs font-bold text-[var(--mano-primary)] disabled:cursor-not-allowed disabled:opacity-40">ثبت تطبیق ظاهری</button>
+        <button type="button" onClick={() => setStatus('mismatch')} data-testid={'photo-review-mismatch-' + productId} className="min-h-[44px] rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 text-xs font-bold text-[var(--mano-danger)]">عدم تطبیق</button>
+        <button type="button" onClick={() => setStatus('needs_review')} data-testid={'photo-review-needs-review-' + productId} className="min-h-[44px] rounded-[12px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3 text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">نیاز به بررسی</button>
       </div>
-      <p role="status" data-testid={'photo-review-status-' + productId} className="text-[11px] font-bold text-[var(--mano-muted)]">{statusLabel}</p>
-      {decision.status === 'matched' && <p className="text-[11px] leading-5 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">این فقط تطبیق ظاهریِ ثبت‌شده است؛ تأیید نهایی محصول یا مجوز انتشار نیست.</p>}
+      <p role="status" data-testid={'photo-review-status-' + productId} className="text-xs font-bold text-[var(--mano-muted)]">{statusLabel}</p>
+      {decision.status === 'matched' && <p className="text-xs leading-5 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">این فقط تطبیق ظاهریِ ثبت‌شده است؛ تأیید نهایی محصول یا مجوز انتشار نیست.</p>}
     </div>
   );
 }
@@ -170,7 +170,7 @@ export function CatalogIntakeReview() {
   if (catalog.schemaVersion !== 1 || catalog.status !== 'unverified_intake') return null;
 
   return (
-    <details dir="rtl" data-testid="catalog-intake-review" className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs text-[var(--mano-ink)]">
+    <details dir="rtl" data-testid="catalog-intake-review" className="mano-card p-4">
       <summary className="font-display-fa min-h-[44px] cursor-pointer text-sm font-extrabold">کاتالوگ محصولات کودک — بازبینی</summary>
       <div className="mt-3 space-y-4">
         <div className="rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 text-xs leading-6 text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]">
@@ -184,16 +184,16 @@ export function CatalogIntakeReview() {
           <section data-testid="photo-review-progress" className="space-y-2 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] p-3 dark:bg-[var(--mano-primary-soft)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-extrabold text-[var(--mano-ink)]">ثبت بازبینی انسانی تصاویر</h3>
-              <button type="button" disabled={!hasDraft} onClick={exportReviewDraft} data-testid="photo-review-export" className="min-h-[40px] rounded-[10px] bg-[var(--mano-primary)] px-3 text-xs font-bold text-[var(--mano-on-primary)] disabled:cursor-not-allowed disabled:opacity-40">خروجی پیش‌نویس بازبینی</button>
+              <button type="button" disabled={!hasDraft} onClick={exportReviewDraft} data-testid="photo-review-export" className="min-h-[44px] rounded-[12px] bg-[var(--mano-primary)] px-3 text-xs font-bold text-[var(--mano-on-primary)] disabled:cursor-not-allowed disabled:opacity-40">خروجی پیش‌نویس بازبینی</button>
             </div>
             <p className="text-xs leading-5 text-[var(--mano-muted)]">تصمیم‌ها فقط در همین مرورگر ذخیره می‌شوند. خروجی زیر پیش‌نویس بازبینی است؛ فایل تأیید تصاویر تغییر نمی‌کند و هیچ تصویری منتشر نمی‌شود.</p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold text-[var(--mano-muted)]">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-[var(--mano-muted)]">
               <span data-testid="photo-review-reviewed-count">بررسی‌شده: {toPersianDigits(reviewedCount)} از {toPersianDigits(candidates.length)}</span>
               <span>تطبیق ظاهری: {toPersianDigits(matchedCount)}</span>
               <span>نامنطبق: {toPersianDigits(mismatchCount)}</span>
               <span>نیازمند بررسی: {toPersianDigits(needsReviewCount)}</span>
             </div>
-            <p className="text-[11px] leading-5 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">تطبیق ظاهری به‌تنهایی تأیید اصالت، IRC/TTAC، ترکیب، غلظت یا مجوز انتشار محسوب نمی‌شود.</p>
+            <p className="text-xs leading-5 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">تطبیق ظاهری به‌تنهایی تأیید اصالت، IRC/TTAC، ترکیب، غلظت یا مجوز انتشار محسوب نمی‌شود.</p>
           </section>
         )}
         <div className="space-y-2" role="group" aria-label="دسته‌بندی محصولات کودک">
@@ -216,7 +216,7 @@ export function CatalogIntakeReview() {
           </div>
         </div>
         <label className="block text-xs font-bold">جستجو در {category?.titleFa ?? 'همه محصولات'}
-          <input type="search" className="mt-2 block min-h-[44px] w-full rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm font-normal dark:bg-[var(--mano-surface-soft)]" value={query} onChange={e => { setQuery(e.target.value); setVisibleCount(20); }} placeholder="نام محصول فارسی یا انگلیسی" data-testid="intake-search" />
+          <input type="search" className="mano-input mt-2 block font-normal" value={query} onChange={e => { setQuery(e.target.value); setVisibleCount(20); }} placeholder="نام محصول فارسی یا انگلیسی" data-testid="intake-search" />
         </label>
         {(query || category) && <button type="button" data-testid="intake-reset" className="min-h-[44px] rounded-[12px] px-3 text-xs font-bold text-[var(--mano-primary)]" onClick={() => { setQuery(''); selectCategory('all'); }}>پاک کردن جستجو و فیلتر</button>}
         <div className="flex items-baseline justify-between gap-2">

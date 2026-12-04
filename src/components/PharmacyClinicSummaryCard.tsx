@@ -81,7 +81,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
     <section
       data-testid="pharmacy-clinic-summary-card"
       className={`rounded-[18px] border border-[var(--mano-info-border)]/85 bg-[var(--mano-surface-soft)]/70 dark:bg-[var(--mano-info-soft)]/55 ${
-        compact ? 'mano-compact-summary space-y-2.5 p-3.5' : 'space-y-3 p-4 shadow-[0_4px_18px_rgba(18,43,42,0.04)] sm:p-5'
+        compact ? 'mano-compact-summary space-y-2.5 p-3.5' : 'space-y-3 p-4 sm:p-5'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2.5">
@@ -93,7 +93,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
             <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               کارت آماده تحویل به داروخانه و مطب
             </h3>
-            <p className="mt-0.5 text-[11px] text-[var(--mano-muted)]">
+            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
               خلاصه یک‌نگاه سن، وزن، تب ۲۴س، سوسپانسیون‌ها، کمد خانگی و ORS (آفلاین و قابل چاپ/PDF)
             </p>
           </div>
@@ -104,7 +104,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
             type="button"
             onClick={handleCopy}
             data-testid="pharmacy-clinic-copy-btn"
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] shadow-xs transition-colors hover:bg-[var(--mano-primary-hover)]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[14px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? 'کپی شد!' : 'کپی کارت'}</span>
@@ -162,19 +162,19 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
 
       <div className="grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-2">
         <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
-          <div className="text-[11px] text-[var(--mano-muted)]">کودک و سن</div>
+          <div className="text-xs text-[var(--mano-muted)]">کودک و سن</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-ink)]">
             {summary.childAliasFa} · {summary.ageLabelFa}
           </div>
         </div>
         <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
-          <div className="text-[11px] text-[var(--mano-muted)]">وزن ثبت‌شده</div>
+          <div className="text-xs text-[var(--mano-muted)]">وزن ثبت‌شده</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-primary)]">
             {summary.weightLabelFa}
           </div>
         </div>
         <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
-          <div className="text-[11px] text-[var(--mano-muted)]">حساسیت دارویی</div>
+          <div className="text-xs text-[var(--mano-muted)]">حساسیت دارویی</div>
           <div className="mt-0.5 text-xs font-bold text-[var(--mano-ink)]">
             {summary.allergiesFa}
           </div>
@@ -196,7 +196,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         <div>
           <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">تب‌برهای ۲۴س: </strong>
           {summary.recentDosesSummaryFa.length > 0 ? (
-            <ul className="mt-1 space-y-0.5 text-[11px] text-[var(--mano-muted)]">
+            <ul className="mt-1 space-y-0.5 text-xs text-[var(--mano-muted)]">
               {summary.recentDosesSummaryFa.map((line, i) => (
                 <li key={i}>• {line}</li>
               ))}
@@ -208,7 +208,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         {visitSheet.suspensionLinesFa.length > 0 ? (
           <div className="border-t border-[var(--mano-border)]/70 pt-1.5">
             <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">سوسپانسیون‌های فعال: </strong>
-            <ul className="mt-0.5 space-y-0.5 text-[11px] text-[var(--mano-ink)]">
+            <ul className="mt-0.5 space-y-0.5 text-xs text-[var(--mano-ink)]">
               {visitSheet.suspensionLinesFa.map((line, i) => (
                 <li key={i}>• {line}</li>
               ))}
@@ -216,13 +216,13 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
           </div>
         ) : null}
         {visitSheet.orsStatusLineFa ? (
-          <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-[11px]">
+          <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-xs">
             <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">وضعیت کم‌آبی/ORS امروز: </strong>
             <span className="text-[var(--mano-ink)]">{visitSheet.orsStatusLineFa}</span>
           </div>
         ) : null}
         {summary.nextSafeDoseLinesFa.length > 0 ? (
-          <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-[11px] font-bold text-[var(--mano-primary)]">
+          <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-xs font-bold text-[var(--mano-primary)]">
             {summary.nextSafeDoseLinesFa.map((line, idx) => (
               <div key={idx}>{line}</div>
             ))}

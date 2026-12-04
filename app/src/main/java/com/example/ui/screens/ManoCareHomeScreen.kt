@@ -290,7 +290,7 @@ fun ManoCareHomeScreen(
         horizontal = if (isExpanded) 24.dp else 16.dp,
         vertical = 14.dp,
       ),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       // 1. Bespoke Illustrated Deep-Gradient Hero Banner (Mobile + Expanded Desktop/Tablet)
@@ -632,13 +632,13 @@ private fun BespokeIllustratedHeroBanner(
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val heroShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomEnd = 44.dp, bottomStart = 28.dp)
+  val heroShape = ManoTheme.shapes.heroCard
 
   Surface(
     shape = heroShape,
     color = colors.heroDeepStart,
     border = BorderStroke(1.dp, colors.heroGlow.copy(alpha = if (isDark) 0.34f else 0.42f)),
-    shadowElevation = if (isDark) 0.dp else 6.dp,
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth().testTag("home_hero_card"),
   ) {
     Box(modifier = Modifier.fillMaxWidth().clip(heroShape)) {
@@ -865,10 +865,10 @@ private fun HeroPrimaryActionButton(
   val colors = ManoTheme.colors
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(50),
+    shape = ManoComponentDefaults.ButtonShape,
     color = colors.heroOnDark,
     contentColor = colors.heroDeepStart,
-    shadowElevation = 2.dp,
+    shadowElevation = 0.dp,
     modifier =
       modifier
         .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
@@ -903,7 +903,7 @@ private fun HeroSecondaryGlassButton(
   val colors = ManoTheme.colors
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(50),
+    shape = ManoComponentDefaults.ButtonShape,
     color = colors.heroGlass,
     contentColor = colors.heroOnDark,
     border = BorderStroke(1.dp, colors.heroGlassBorder),
@@ -957,7 +957,7 @@ private fun HeroGlassChildProfileStrip(
 
   Surface(
     onClick = onOpenChild,
-    shape = RoundedCornerShape(16.dp),
+    shape = ManoComponentDefaults.ButtonShape,
     color = colors.heroGlass,
     border = BorderStroke(1.dp, colors.heroGlassBorder),
     modifier =
@@ -1036,7 +1036,7 @@ private fun HomeSectionHeader(
       Surface(
         onClick = onAction,
         color = colors.sage.container,
-        shape = RoundedCornerShape(12.dp),
+        shape = ManoComponentDefaults.ButtonShape,
         border = BorderStroke(1.dp, colors.sage.border),
         modifier = Modifier.minimumInteractiveComponentSize().testTag("care_section_more"),
       ) {
@@ -1071,67 +1071,53 @@ private fun PracticalCareToolGroups(tools: List<HomeCareToolItem>, glyphs: Map<S
     "ثبت و پیگیری" to colors.olive,
     "آموزش و پرسش" to colors.gold,
   )
-  Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-    groupMeta.forEach { (group, accentFamily) ->
-      val items = tools.filter { it.group == group }
-      if (items.isNotEmpty()) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-          ) {
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              Box(
-                modifier =
-                  Modifier
-                    .width(4.dp)
-                    .height(16.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(accentFamily.accent),
-              )
-              Text(
-                group,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink,
-              )
-            }
-            Surface(
-              shape = RoundedCornerShape(50),
-              color = accentFamily.container,
-              border = BorderStroke(1.dp, accentFamily.border.copy(alpha = 0.7f)),
-            ) {
-              Text(
-                text = "${toPersianDigitsHome(items.size)} ابزار",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = accentFamily.accent,
-                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
-              )
-            }
+  val groupedTools = groupMeta.mapNotNull { (group, accentFamily) ->
+    val items = tools.filter { it.group == group }
+    if (items.isEmpty()) null else Triple(group, accentFamily, items)
+  }
+
+  Surface(
+    color = colors.card,
+    shape = ManoComponentDefaults.CardShape,
+    border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
+    shadowElevation = 0.dp,
+    modifier = Modifier.fillMaxWidth(),
+  ) {
+    Column(modifier = Modifier.padding(vertical = 6.dp)) {
+      groupedTools.forEachIndexed { groupIndex, (group, accentFamily, items) ->
+        if (groupIndex > 0) {
+          HorizontalDivider(
+            color = colors.border.copy(alpha = 0.7f),
+            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
+          )
+        }
+        Row(
+          modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 2.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          Box(
+            modifier =
+              Modifier
+                .size(7.dp)
+                .clip(CircleShape)
+                .background(accentFamily.accent),
+          )
+          Text(
+            text = group,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = accentFamily.accent,
+          )
+        }
+        items.forEachIndexed { index, tool ->
+          if (index > 0) {
+            HorizontalDivider(
+              color = colors.border.copy(alpha = 0.45f),
+              modifier = Modifier.padding(horizontal = 14.dp),
+            )
           }
-          Surface(
-            color = colors.card,
-            shape = RoundedCornerShape(22.dp),
-            border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
-            shadowElevation = if (colors.isDark) 0.dp else 2.dp,
-          ) {
-            Column(modifier = Modifier.padding(vertical = 4.dp)) {
-              items.forEachIndexed { index, tool ->
-                if (index > 0) {
-                  HorizontalDivider(
-                    color = colors.border.copy(alpha = 0.65f),
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                  )
-                }
-                PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
-              }
-            }
-          }
+          PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
         }
       }
     }
@@ -1145,38 +1131,31 @@ private fun PracticalCareToolCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val tileShape = RoundedCornerShape(15.dp)
+  val tileShape = RoundedCornerShape(12.dp)
   Surface(
     onClick = tool.onClick,
     color = Color.Transparent,
-    shape = RoundedCornerShape(16.dp),
+    shape = RoundedCornerShape(14.dp),
     modifier = modifier.minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Box(
         modifier =
           Modifier
-            .size(46.dp)
+            .size(40.dp)
             .clip(tileShape)
-            .background(
-              Brush.linearGradient(
-                colors = listOf(
-                  tool.family.container,
-                  tool.family.container.copy(alpha = if (colors.isDark) 0.72f else 0.62f),
-                )
-              )
-            )
-            .border(1.dp, tool.family.border.copy(alpha = 0.85f), tileShape),
+            .background(tool.family.container)
+            .border(1.dp, tool.family.border.copy(alpha = 0.8f), tileShape),
         contentAlignment = Alignment.Center,
       ) {
         if (glyph != null) {
-          CatalogCategoryIcon(glyph, Modifier.size(22.dp), tint = tool.family.accent)
+          CatalogCategoryIcon(glyph, Modifier.size(20.dp), tint = tool.family.accent)
         } else {
-          Icon(imageVector = tool.icon, contentDescription = null, tint = tool.family.accent, modifier = Modifier.size(22.dp))
+          Icon(imageVector = tool.icon, contentDescription = null, tint = tool.family.accent, modifier = Modifier.size(20.dp))
         }
       }
       Column(
@@ -1193,23 +1172,16 @@ private fun PracticalCareToolCard(
           text = tool.subtitleFa,
           style = MaterialTheme.typography.bodySmall,
           color = colors.muted,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
       }
-      Box(
-        modifier =
-          Modifier
-            .size(28.dp)
-            .clip(CircleShape)
-            .background(colors.background.copy(alpha = if (colors.isDark) 0.55f else 0.9f)),
-        contentAlignment = Alignment.Center,
-      ) {
-        Icon(
-          imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-          contentDescription = null,
-          tint = colors.muted,
-          modifier = Modifier.size(18.dp),
-        )
-      }
+      Icon(
+        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+        contentDescription = null,
+        tint = colors.muted,
+        modifier = Modifier.size(18.dp),
+      )
     }
   }
 }
@@ -1220,12 +1192,12 @@ private fun FeverTimelineOverviewCard(
   onOpenTimeline: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val cardShape = RoundedCornerShape(22.dp)
+  val cardShape = ManoComponentDefaults.CardShape
   Surface(
     color = colors.card,
     shape = cardShape,
     border = BorderStroke(1.dp, colors.gold.border.copy(alpha = if (colors.isDark) 0.7f else 0.8f)),
-    shadowElevation = if (colors.isDark) 0.dp else 2.dp,
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth().testTag("home_fever_timeline_card"),
   ) {
     Column(

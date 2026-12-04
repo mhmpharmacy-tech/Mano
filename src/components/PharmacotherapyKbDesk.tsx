@@ -115,7 +115,7 @@ export function PharmacotherapyKbDesk() {
                   type="button"
                   data-testid="pharmacotherapy-regimen-clear"
                   onClick={() => setRegimenIds([])}
-                  className="min-h-[40px] rounded-lg border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] px-2.5 text-[11px] font-bold"
+                  className="min-h-[44px] rounded-[12px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold"
                 >
                   پاک‌کردن انتخاب‌ها
                 </button>
@@ -144,7 +144,7 @@ export function PharmacotherapyKbDesk() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
                       <span>{alert.titleFa}</span>
-                      <span className="text-[11px]">{alert.severity === 'HIGH' ? 'هشدار بالا' : 'احتیاط بالینی'}</span>
+                      <span className="text-xs">{alert.severity === 'HIGH' ? 'هشدار بالا' : 'احتیاط بالینی'}</span>
                     </div>
                     <p className="mt-1">{alert.detailFa}</p>
                   </li>
@@ -152,7 +152,7 @@ export function PharmacotherapyKbDesk() {
               </ul>
             )}
 
-            <p className="text-[11px] text-[var(--mano-muted)]">{regimenCheck.disclaimerFa}</p>
+            <p className="text-xs text-[var(--mano-muted)]">{regimenCheck.disclaimerFa}</p>
           </div>
 
           <label className="block text-xs font-bold">
@@ -166,7 +166,7 @@ export function PharmacotherapyKbDesk() {
               }}
               maxLength={80}
               placeholder="مثلاً: Amoxicillin، سفالکسین، مونته لوکاست، بودزوناید، ORS..."
-              className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 text-sm dark:bg-[var(--mano-surface-soft)]"
+              className="mano-input mt-1"
             />
           </label>
 
@@ -203,7 +203,7 @@ export function PharmacotherapyKbDesk() {
                       <div className="font-bold">
                         {entry.genericNameFa} {isSigned ? '✓' : ''}
                       </div>
-                      <div className="mt-0.5 text-[11px] text-[var(--mano-muted)]" dir="ltr">
+                      <div className="mt-0.5 text-xs text-[var(--mano-muted)]" dir="ltr">
                         {entry.genericName}
                       </div>
                     </button>
@@ -212,7 +212,7 @@ export function PharmacotherapyKbDesk() {
                       data-testid={`regimen-toggle-${entry.id}`}
                       aria-pressed={inRegimen}
                       onClick={() => toggleRegimenId(entry.id)}
-                      className={`min-h-[48px] shrink-0 rounded-lg border px-2.5 text-[11px] font-bold transition ${
+                      className={`min-h-[48px] shrink-0 rounded-lg border px-2.5 text-xs font-bold transition ${
                         inRegimen
                           ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                           : 'border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-primary)]'
@@ -235,11 +235,11 @@ export function PharmacotherapyKbDesk() {
                 <h4 className="font-bold">
                   {active.genericNameFa} (<span dir="ltr">{active.genericName}</span>)
                 </h4>
-                <span className="rounded-md bg-[var(--mano-gold-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-gold-ink)]">
+                <span className="rounded-md bg-[var(--mano-gold-soft)] px-2 py-0.5 text-xs font-bold text-[var(--mano-gold-ink)]">
                   {active.clinicalReviewStatus}
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--mano-muted)]">
+              <p className="text-xs text-[var(--mano-muted)]">
                 <strong>اثرانگشت قفل نسخه (SHA-256):</strong>{' '}
                 <span dir="ltr" className="font-mono">
                   {activeFingerprint.slice(0, 24)}...
@@ -305,7 +305,7 @@ export function PharmacotherapyKbDesk() {
                     دفتر امضای بازبینی بالینی و قفل نسخه (P3)
                   </strong>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                       activeSignOffIsCurrent
                         ? 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                         : 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
@@ -326,21 +326,21 @@ export function PharmacotherapyKbDesk() {
                     value={reviewerNameFa}
                     onChange={(e) => setReviewerNameFa(e.target.value.slice(0, 80))}
                     placeholder="نام و نام خانوادگی بازبین *"
-                    className="min-h-[44px] rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-2.5 text-xs"
+                    className="mano-input text-xs"
                   />
                   <input
                     type="text"
                     value={reviewerRoleFa}
                     onChange={(e) => setReviewerRoleFa(e.target.value.slice(0, 60))}
                     placeholder="سمت (مثلاً داروساز بالینی اطفال)"
-                    className="min-h-[44px] rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-2.5 text-xs"
+                    className="mano-input text-xs"
                   />
                   <input
                     type="text"
                     value={reviewerLicenseId}
                     onChange={(e) => setReviewerLicenseId(e.target.value.slice(0, 32))}
                     placeholder="شماره نظام (اختیاری)"
-                    className="min-h-[44px] rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-2.5 text-xs"
+                    className="mano-input text-xs"
                   />
                 </div>
 
@@ -348,7 +348,7 @@ export function PharmacotherapyKbDesk() {
                   <button
                     type="button"
                     onClick={() => setDecision('APPROVED_BY_CLINICIAN')}
-                    className={`min-h-[44px] rounded-lg border px-3 text-[11px] font-bold ${
+                    className={`min-h-[44px] rounded-lg border px-3 text-xs font-bold ${
                       decision === 'APPROVED_BY_CLINICIAN'
                         ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)]'
@@ -359,7 +359,7 @@ export function PharmacotherapyKbDesk() {
                   <button
                     type="button"
                     onClick={() => setDecision('CHANGES_REQUESTED')}
-                    className={`min-h-[44px] rounded-lg border px-3 text-[11px] font-bold ${
+                    className={`min-h-[44px] rounded-lg border px-3 text-xs font-bold ${
                       decision === 'CHANGES_REQUESTED'
                         ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)]'
@@ -374,7 +374,7 @@ export function PharmacotherapyKbDesk() {
                   value={reviewNoteFa}
                   onChange={(e) => setReviewNoteFa(e.target.value.slice(0, 240))}
                   placeholder="یادداشت بازبینی بالینی (اختیاری)"
-                  className="min-h-[44px] w-full rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-2.5 text-xs"
+                  className="mano-input text-xs"
                 />
 
                 <div className="flex flex-wrap gap-2">
@@ -429,7 +429,7 @@ export function PharmacotherapyKbDesk() {
                     </>
                   ) : null}
                 </div>
-                <p className="text-[11px] text-[var(--mano-muted)]">
+                <p className="text-xs text-[var(--mano-muted)]">
                   تذکر حاکمیتی: ثبت امضا صرفاً برای مستندسازی و ممیزی نسخه است و تا تأیید رسمی انتشار، محتوا را به‌طور خودکار در بخش خانواده منتشر نمی‌کند.
                 </p>
               </div>

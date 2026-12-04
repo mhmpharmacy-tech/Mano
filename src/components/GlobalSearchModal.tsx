@@ -49,7 +49,7 @@ export const GlobalSearchModal: React.FC = () => {
       onClose={() => setSearchOpen(false)}
       closeOnBackdrop
       backdropClassName="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--mano-overlay)]/70 p-4 pt-8 backdrop-blur-sm sm:pt-12"
-      panelClassName="flex max-h-[calc(100dvh-4rem)] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-2xl outline-none"
+      panelClassName="flex max-h-[calc(100dvh-4rem)] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-[var(--mano-shadow-elevated)] outline-none"
     >
         <p id="mano-search-description" className="sr-only">جست‌وجو در مطالب آموزشی ذخیره‌شده این پیش‌نمایش. برای بستن، کلید Escape را بزنید.</p>
         <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -88,7 +88,7 @@ export const GlobalSearchModal: React.FC = () => {
                     key={chip}
                     type="button"
                     onClick={() => setQuery(chip)}
-                    className="min-h-[40px] rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-semibold text-[var(--mano-ink)] hover:border-[var(--mano-primary)]"
+                    className="min-h-[44px] rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-semibold text-[var(--mano-ink)] hover:border-[var(--mano-primary)]"
                   >
                     {chip}
                   </button>

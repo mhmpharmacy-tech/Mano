@@ -56,7 +56,7 @@ export const ManoOnboardingOverlay: React.FC = () => {
       fallbackFocusId="mano-main-content"
       onClose={completeOnboarding}
       backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/72 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-2xl outline-none sm:p-6"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
     >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-[var(--mano-surface)] pb-2">
           <span aria-live="polite" className="text-xs font-semibold text-[var(--mano-muted)]">

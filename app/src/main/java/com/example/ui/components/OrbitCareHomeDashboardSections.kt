@@ -73,7 +73,7 @@ fun OrbitCareHeroTrustStrip(
 ) {
   val colors = ManoTheme.colors
   Surface(
-    shape = RoundedCornerShape(18.dp),
+    shape = RoundedCornerShape(14.dp),
     color = colors.heroGlass,
     border = BorderStroke(1.dp, colors.heroGlassBorder),
     modifier = modifier.testTag("orbit_hero_trust_strip"),
@@ -232,12 +232,13 @@ private fun OrbitFeaturedCompactActionCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val shape = RoundedCornerShape(22.dp)
+  val shape = ManoComponentDefaults.CardShape
   Surface(
     onClick = spec.onClick,
     shape = shape,
     color = colors.heroDeepStart,
-    shadowElevation = 2.dp,
+    border = BorderStroke(1.dp, colors.heroGlow.copy(alpha = 0.35f)),
+    shadowElevation = 0.dp,
     modifier = modifier.minimumInteractiveComponentSize().testTag("orbit_action_card_${spec.id}"),
   ) {
     Row(
@@ -246,7 +247,7 @@ private fun OrbitFeaturedCompactActionCard(
           .fillMaxWidth()
           .background(
             Brush.horizontalGradient(
-              colors = listOf(colors.heroDeepEnd, colors.heroDeepMid, colors.heroDeepStart),
+              colors = listOf(colors.heroDeepMid, colors.heroDeepStart),
             ),
           )
           .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -307,13 +308,13 @@ private fun OrbitActionTile(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val shape = RoundedCornerShape(22.dp)
+  val shape = ManoComponentDefaults.CardShape
   Surface(
     onClick = spec.onClick,
     shape = shape,
     color = if (spec.featured) colors.heroDeepStart else colors.card,
-    border = if (spec.featured) null else BorderStroke(1.dp, colors.border),
-    shadowElevation = if (spec.featured) 3.dp else 1.dp,
+    border = BorderStroke(1.dp, if (spec.featured) colors.heroGlow.copy(alpha = 0.35f) else colors.border),
+    shadowElevation = 0.dp,
     modifier = modifier.heightIn(min = 136.dp).minimumInteractiveComponentSize().testTag("orbit_action_card_${spec.id}"),
   ) {
     Column(
@@ -372,7 +373,7 @@ private fun OrbitActionTile(
 
       Text(
         text = spec.subtitleFa,
-        style = MaterialTheme.typography.labelSmall,
+        style = MaterialTheme.typography.bodySmall,
         color = if (spec.featured) colors.heroOnDarkMuted else colors.muted,
         textAlign = TextAlign.Center,
         maxLines = 2,
@@ -478,9 +479,10 @@ private fun OrbitDailySafetyTipsCard(
 ) {
   val colors = ManoTheme.colors
   Surface(
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     color = colors.card,
     border = BorderStroke(1.dp, colors.border),
+    shadowElevation = 0.dp,
     modifier = modifier.testTag("orbit_safety_tips_card"),
   ) {
     Column(
@@ -613,9 +615,10 @@ private fun OrbitCareProgressStepperCard(
 
   Surface(
     onClick = onOpenTreatmentPlan,
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     color = colors.card,
     border = BorderStroke(1.dp, colors.border),
+    shadowElevation = 0.dp,
     modifier = modifier.minimumInteractiveComponentSize().testTag("orbit_care_status_card"),
   ) {
     Column(
@@ -791,9 +794,10 @@ private fun OrbitLatestGuidanceCard(
 
   Surface(
     onClick = { if (previousCare != null) onContinueCare(previousCare) else onOpenTreatmentPlan() },
-    shape = RoundedCornerShape(22.dp),
+    shape = ManoComponentDefaults.CardShape,
     color = colors.card,
     border = BorderStroke(1.dp, colors.border),
+    shadowElevation = 0.dp,
     modifier = modifier.minimumInteractiveComponentSize().testTag("orbit_latest_guidance_card"),
   ) {
     Column(
@@ -914,10 +918,10 @@ fun OrbitCareTopicCategoryBar(
   )
 
   Surface(
-    shape = RoundedCornerShape(24.dp),
+    shape = ManoTheme.shapes.heroCard,
     color = colors.card,
     border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("orbit_topic_category_bar"),
   ) {
     if (isExpanded) {
@@ -950,7 +954,7 @@ private fun OrbitTopicPillItem(
   val colors = ManoTheme.colors
   Surface(
     onClick = topic.onClick,
-    shape = RoundedCornerShape(16.dp),
+    shape = ManoComponentDefaults.ButtonShape,
     color = colors.background.copy(alpha = 0.55f),
     modifier = modifier.heightIn(min = 64.dp).minimumInteractiveComponentSize().testTag("orbit_topic_pill_${topic.id}"),
   ) {
@@ -968,7 +972,7 @@ private fun OrbitTopicPillItem(
       Spacer(Modifier.height(5.dp))
       Text(
         text = topic.labelFa,
-        style = MaterialTheme.typography.labelSmall,
+        style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.Bold,
         color = colors.ink,
         textAlign = TextAlign.Center,

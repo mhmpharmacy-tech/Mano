@@ -1,7 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowRight,
   Baby,
   Bath,
   CheckCircle2,
@@ -30,6 +29,7 @@ import {
 import type { SupplementOrHygieneGuide } from '../domain/models.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SupplementsHygieneRecommendedCard } from '../components/SupplementsHygieneRecommendedCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
@@ -208,38 +208,22 @@ export const SupplementsHygieneScreen: React.FC<{
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
   return (
-    <div className="mano-flow-page space-y-7" data-testid="supplements-hygiene-screen">
-      <div className="relative overflow-hidden rounded-[24px_24px_48px_24px] bg-gradient-to-l from-[var(--mano-success-soft)]/75 via-transparent to-transparent p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-11 w-1 shrink-0 rounded-full bg-[var(--mano-success)]" />
-            <div>
-              <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
-                راهنمای آموزشی مکمل و بهداشت کودک
-              </h1>
-              <p className="mt-1 text-xs text-[var(--mano-muted)]">
-                مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'home' })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
-          >
-            <ArrowRight className="h-4 w-4" />
-            <span>خانه</span>
-          </button>
-        </div>
-      </div>
+    <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen">
+      <ManoPageHeader
+        titleFa="راهنمای آموزشی مکمل و بهداشت کودک"
+        descriptionFa="مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک"
+        accentTone="olive"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Step 1: Tabs + Age Filter + Search */}
       <section className="mano-flow-section space-y-3.5 px-3 py-4 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-1 text-[11px] font-extrabold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+          <span className="inline-flex items-center rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
             گام ۱ از ۳ · انتخاب بخش، سن کودک و جست‌وجو
           </span>
-          <span className="text-[11px] font-bold text-[var(--mano-muted)]">
+          <span className="text-xs font-bold text-[var(--mano-muted)]">
             {toPersianDigits(filteredGuides.length)} راهنمای منطبق
           </span>
         </div>
@@ -289,7 +273,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 key={f.id}
                 type="button"
                 onClick={() => setAgeFilter(f.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
                   ageFilter === f.id
                     ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -302,13 +286,13 @@ export const SupplementsHygieneScreen: React.FC<{
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />
+            <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: سیدرال، پدی‌لاکت، فیروز، ایروکس، هیدرودرم..."
-              className="min-h-[44px] w-full rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] pr-9 pl-3 text-xs"
+              className="mano-input pr-9 pl-3 text-xs"
             />
           </div>
         </div>
@@ -321,7 +305,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 type="button"
                 data-testid={`supp-topic-chip-${topic.id}`}
                 onClick={() => setSupplementTopicFilter(topic.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                   supplementTopicFilter === topic.id
                     ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/40'
@@ -340,7 +324,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 type="button"
                 data-testid={`hyg-topic-chip-${topic.id}`}
                 onClick={() => setHygieneTopicFilter(topic.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                   hygieneTopicFilter === topic.id
                     ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/40'
@@ -370,7 +354,7 @@ export const SupplementsHygieneScreen: React.FC<{
               onClick={() =>
                 setAgeFilter(ageFilter === recommendedChildBracket ? 'ALL' : recommendedChildBracket)
               }
-              className={`min-h-[38px] rounded-full border px-3 py-1 text-[11px] font-extrabold transition-colors ${
+              className={`min-h-[44px] rounded-full border px-3.5 py-1 text-xs font-extrabold transition-colors ${
                 ageFilter === recommendedChildBracket
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-primary)]/35 bg-[var(--mano-surface)] text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]'
@@ -395,7 +379,7 @@ export const SupplementsHygieneScreen: React.FC<{
       <section className="space-y-3" aria-labelledby="supplements-step2-heading">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div>
-            <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)]">
+            <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--mano-gold-ink)]">
               گام ۲ از ۳ · راهنمای ۴بخشی و فرم‌های داروخانه ایران
             </span>
             <h2 id="supplements-step2-heading" className="font-display-fa mt-1 text-sm font-extrabold text-[var(--mano-ink)]">
@@ -405,7 +389,7 @@ export const SupplementsHygieneScreen: React.FC<{
         </div>
 
         {filteredGuides.length === 0 ? (
-          <div className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 text-center">
+          <div className="mano-card space-y-3 p-5 text-center">
             <p className="text-sm font-bold text-[var(--mano-ink)]">
               موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
             </p>
@@ -443,7 +427,7 @@ export const SupplementsHygieneScreen: React.FC<{
                     />
                   ) : null}
                   <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--mano-success)]">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
                       <GuideTopicIcon guideId={guide.id} className="h-3.5 w-3.5 shrink-0" />
                       <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
                     </div>
@@ -451,18 +435,18 @@ export const SupplementsHygieneScreen: React.FC<{
                     <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                       {catalogCount > 0 ? (
-                        <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+                        <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
                           {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
                         </span>
                       ) : null}
                       {guide.shortHighlightFa ? (
-                        <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
+                        <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
                           {guide.shortHighlightFa}
                         </span>
                       ) : null}
                     </div>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
                     <span>جزئیات</span>
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </span>
@@ -476,7 +460,7 @@ export const SupplementsHygieneScreen: React.FC<{
       {/* Step 3: Interactive Iranian Brand Side-by-Side Comparator + Daily Routine */}
       <div className="space-y-3">
         <div className="px-1">
-          <span className="inline-flex items-center rounded-full bg-[var(--mano-success-soft)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--mano-success)]">
+          <span className="inline-flex items-center rounded-full bg-[var(--mano-success-soft)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--mano-success)]">
             گام ۳ از ۳ · مقایسه کنارهم برندها و برنامه روزانه
           </span>
         </div>
@@ -545,7 +529,7 @@ export const SupplementsHygieneScreen: React.FC<{
           onClose={() => setSelectedGuide(null)}
           closeOnBackdrop
           backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl space-y-3.5 overflow-y-auto overscroll-contain rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xl outline-none sm:p-6"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl space-y-3.5 overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
         >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1 break-words">
@@ -684,7 +668,7 @@ export const SupplementsHygieneScreen: React.FC<{
           onClose={() => setChecklistModalOpen(false)}
           closeOnBackdrop
           backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/70 p-4 backdrop-blur-sm"
-          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xl outline-none sm:p-6"
+          panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-md space-y-4 overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
         >
             <div className="flex items-center justify-between gap-2">
               <h3 ref={checklistTitleRef} tabIndex={-1} className="font-display-fa min-w-0 break-words text-base font-extrabold text-[var(--mano-ink)] outline-none">

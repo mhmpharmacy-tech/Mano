@@ -77,7 +77,7 @@ export const TreatmentPlanEditorModal: React.FC<TreatmentPlanEditorModalProps> =
       fallbackFocusId="mano-main-content"
       onClose={onClose}
       backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/70 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[22px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xl outline-none sm:p-6"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
     >
       <form
         ref={formRef}

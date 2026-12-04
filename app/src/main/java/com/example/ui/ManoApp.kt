@@ -2573,9 +2573,9 @@ private fun ManoFloatingBottomNavBar(
 
   Surface(
     color = colors.card,
-    shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
-    shadowElevation = if (colors.isDark) 0.dp else 10.dp,
+    shadowElevation = if (colors.isDark) 0.dp else 4.dp,
     modifier = Modifier.fillMaxWidth(),
   ) {
     Row(
@@ -2610,7 +2610,7 @@ private fun ManoFloatingBottomNavBar(
             animationSpec = spring(),
             label = "navTabScale_${tab.tag}",
           )
-        val itemShape = RoundedCornerShape(16.dp)
+        val itemShape = ManoComponentDefaults.ButtonShape
 
         Surface(
           onClick = { onSelectTab(tab) },
