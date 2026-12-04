@@ -792,5 +792,17 @@
         "https://pillix.ir/medicine/med-nt4u"
       ]
     }
+  ],
+  "identityConflicts": [
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "reason": "تعارض حل‌نشده در ترکیبات و سن مصرف؛ صفحه سازنده LGG، BS01، FOS و ۴۰۰ واحد ویتامین D3 در هر ساشه و سن بالای ۱۲ سال گزارش می‌کند. رکورد بازار BB-12 + FOS است. احتمال خطای صفحه یا تفاوت نسخه وجود دارد؛ بسته واقعی یا پاسخ کتبی سازنده لازم است.",
+      "sources": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    }
   ]
 }
