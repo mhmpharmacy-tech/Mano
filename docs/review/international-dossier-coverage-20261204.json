@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "mode": "review_only_no_clinical_activation",
   "catalogSnapshot": "07bcbb0d55aa56ebfc5a7428a0d6dadd7921f47c",
-  "sourceDossierSnapshot": "00bac1c4476575fdfb06e5b668c4d8055dfee2b5",
+  "sourceDossierSnapshot": "6d70bc47051df3a6d55d07ece2bb8392231087bc",
   "counts": {
     "catalog": 540,
     "linked": 327,
     "pending": 74,
-    "groupDossierDraftCoverage": 57,
-    "withoutGroupDossier": 17,
+    "groupDossierDraftCoverage": 60,
+    "withoutGroupDossier": 14,
     "missingByGroup": {
-      "medicine": 3,
+      "medicine": 0,
       "supplement": 10,
       "cough": 4
     }
   },
-  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified.",
+  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified. Newly reviewed medicine dossiers do not constitute independent approval of the remaining imported dossier claims.",
   "coveredKeys": [
     "base:eurhovital-kinder-multivitamin",
     "base:eurhovital-baby-juice",
@@ -73,7 +73,10 @@
     "family:aras-co-night-60",
     "family:artiman-thyme-120",
     "family:dineh-avipact-120",
-    "family:bb-cold-goldaru"
+    "family:bb-cold-goldaru",
+    "family:chymublock-kimazi-5",
+    "family:chymublock-kimazi-10",
+    "family:tamavir-60-75"
   ],
   "missing": [
     {
@@ -100,22 +103,6 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:tamavir-60-75",
-      "group": "medicine",
-      "reportedIdentity": {
-        "active": "اسلتامیویر (به صورت فسفات)",
-        "form": "پودر تهیه سوسپانسیون خوراکی",
-        "strength": "60 mg/5 mL",
-        "pack": "75 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       },
@@ -212,38 +199,6 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "140 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:chymublock-kimazi-5",
-      "group": "medicine",
-      "reportedIdentity": {
-        "active": "اس امپرازول (بصورت منیزیم)",
-        "form": "گرانول انتریک کوتد خوراکی",
-        "strength": "5 mg",
-        "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:chymublock-kimazi-10",
-      "group": "medicine",
-      "reportedIdentity": {
-        "active": "اس امپرازول (بصورت منیزیم)",
-        "form": "گرانول انتریک کوتد خوراکی",
-        "strength": "10 mg",
-        "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
       },

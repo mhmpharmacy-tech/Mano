@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review.",
+  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review. Three additional medicine product mappings reviewed against manufacturer/market and DailyMed sources on 2026-12-04; review only, no verified local dose.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -506,6 +506,78 @@
           "authority": "FDA / Poison Control",
           "title": "FDA Safety Guidance on Topical Camphor & Pediatric Cough/Cold Products",
           "url": "https://www.fda.gov/drugs/special-features/use-caution-when-giving-cough-and-cold-products-kids"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_esomeprazole_enteric_granules",
+      "classNameFa": "اس‌امپرازول؛ مهارکننده پمپ پروتون",
+      "scopeFa": "کیموبلاک ۵ و ۱۰ میلی‌گرم؛ شکل گرانول انتریک کوتد طبق صفحه سازنده. دو قدرت مستقل؛ تعیین اندیکاسیون و مقدار مصرف با پزشک. شواهد برچسب بین‌المللی قابل انتقال خودکار به برند ایرانی نیست.",
+      "productKeys": [
+        "family:chymublock-kimazi-5",
+        "family:chymublock-kimazi-10"
+      ],
+      "ageRestrictionFa": "برچسب مرجع آمریکایی برای شیرخوار ۱ ماه تا کمتر از ۱ سال فقط درمان کوتاه‌مدت ازوفاژیت فرسایشی ناشی از GERD اسیدی را پوشش می‌دهد؛ اثربخشی برای GERD صرفاً علامتی این سن ثابت نشده است. در زیر یک ماه ایمنی و اثربخشی ثابت نشده است.",
+      "warningsFa": [
+        "حساسیت به دارو یا سایر PPIها باید بررسی شود؛ علائم هشدار و ضرورت درمان طولانی‌مدت نیازمند ارزیابی پزشک است.",
+        "در مصرف طولانی، خطر هیپومنیزیمی و سایر عوارض مرتبط با PPI باید در پایش در نظر گرفته شود. قدرت ۵ و ۱۰ میلی‌گرم قابل جایگزینی خودکار نیست."
+      ],
+      "interactionsFa": [
+        "از مصرف همزمان اس‌امپرازول و کلوپیدوگرل اجتناب شود؛ مهار CYP2C19 می‌تواند فعال شدن کلوپیدوگرل را کاهش دهد.",
+        "داروهای وابسته به pH معده، متوترکسات با دوز بالا و سایر تداخل‌های PPI طبق برچسب و وضعیت بیمار بررسی شوند."
+      ],
+      "administrationFa": "دستور آماده‌سازی، حجم آب و زمان مصرف پس از آماده‌سازی بر اساس بروشور اختصاصی ایران؛ گرانول پوشش‌دار نباید خرد شود. صفحه سازنده برای بسته خشک، حفاظت از نور و رطوبت و دمای کمتر از ۳۰ درجه سانتی‌گراد گزارش کرده است. مدت پایداری پس از آماده‌سازی تأیید نشده.",
+      "sources": [
+        {
+          "authority": "Kimia Kala Razi",
+          "title": "Chymublock 5 and 10 mg — manufacturer product page",
+          "url": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Esomeprazole delayed-release granules — indications, administration, interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e691b51e-2e31-4408-81c4-5afec6f9bbb6"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Nexium — pediatric use, symptomatic GERD vs erosive esophagitis",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a373596c-9fb3-426e-bf92-54cdd6dfc3ec"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_oseltamivir_iran_12mg_ml_review",
+      "classNameFa": "اسلتامیویر؛ مهارکننده نورآمینیداز",
+      "scopeFa": "تاماویر ۶۰ mg/5 mL (۱۲ mg/mL گزارش‌شده)، پودر تهیه سوسپانسیون. مستقل از تامیفلو ۶ mg/mL؛ حجم نهایی ۷۵ میلی‌لیتر گزارش بازار نیازمند بروشور ایران است.",
+      "productKeys": [
+        "family:tamavir-60-75"
+      ],
+      "ageRestrictionFa": "در برچسب FDA تامیفلو، درمان آنفلوانزای بدون عارضه از ۲ هفتگی و پیشگیری از یک سالگی تعریف شده است؛ این حدود مجوز برند تاماویر ایران یا دستور مصرف فردی نیستند. نوزاد نارس و موارد خارج از برچسب نیازمند بررسی تخصصی هستند.",
+      "warningsFa": [
+        "اختلاف غلظت ۱۲ و ۶ mg/mL خطر خطای دوبرابری حجم مصرف ایجاد می‌کند؛ جدول mL محصول خارجی به تاماویر منتقل نشود.",
+        "در اختلال کلیوی و نوزادان نارس ارزیابی تخصصی لازم است. تهوع، استفراغ، حساسیت شدید و تغییرات رفتاری نیازمند پایش‌اند."
+      ],
+      "interactionsFa": [
+        "اسلتامیویر ممکن است اثربخشی واکسن زنده تضعیف‌شده داخل بینی آنفلوانزا را کاهش دهد؛ زمان‌بندی طبق برچسب و راهنمای واکسیناسیون بررسی شود.",
+        "واکسن غیرفعال آنفلوانزا محدودیت زمانی مشابه واکسن زنده ندارد؛ سوابق واکسیناسیون و داروها بازبینی شوند."
+      ],
+      "administrationFa": "حجم آب، نگهداری پیش از تهیه و پایداری پس از تهیه برای تاماویر ۱۲ mg/mL از بروشور اختصاصی تأیید نشده؛ دستور تهیه و مدت نگهداری تامیفلو ۶ mg/mL قابل انتقال نیست. محاسبه و توصیه حجم مصرف قفل بماند.",
+      "sources": [
+        {
+          "authority": "Iran market reference (secondary)",
+          "title": "Tamavir 60 mg/5 mL — reported identity",
+          "url": "https://www.darooha.com/brands/tamavir-60-mg-5ml"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Tamiflu 6 mg/mL — sections 1, 2.5, 5, 7 and 8.4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=247fb507-b3a1-4005-abb9-d17774fa2996"
         }
       ],
       "iranLabelVerified": false,
