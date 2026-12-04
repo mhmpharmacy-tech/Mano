@@ -49,6 +49,17 @@ async function waitForServer() {
 
 async function assertNoPageOverflow(page, name) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (overflow >= 3) {
+    const candidates = await page.evaluate(() => {
+      const width = document.documentElement.clientWidth;
+      return Array.from(document.querySelectorAll('body *')).flatMap(element => {
+        const rect = element.getBoundingClientRect();
+        if (!rect.width || !rect.height || (rect.left >= -2 && rect.right <= width + 2)) return [];
+        return [{ tag: element.tagName, testId: element.closest('[data-testid]')?.getAttribute('data-testid'), className: String(element.getAttribute('class') || '').slice(0, 180), left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) }];
+      }).slice(0, 30);
+    });
+    console.error(name, 'overflow element candidates:', JSON.stringify(candidates));
+  }
   assert.ok(overflow < 3, `${name}: unexpected horizontal overflow (${overflow}px)`);
 }
 
