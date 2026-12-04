@@ -112,6 +112,10 @@ test('Farabiotic manufacturer storage limits stay form specific',()=>{
   const p=productStorageEvidence(key);
   assert.ok(p);
   assert.match(p.before,/۲ تا ۸.*یک هفته.*۲۵/);
+  assert.match(p.before,/اختلاف منابع رسمی/);
+  assert.match(p.before,/دمای اتاق زیر ۲۵/);
+  assert.match(p.before,/به‌صورت قطعی صادر نشده/);
+  assert.ok(p.sources.some(url=>url.endsWith('.pdf')));
   assert.match(p.discard,/۳۰ دقیقه/);
  }
 });
