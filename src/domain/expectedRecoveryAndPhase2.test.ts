@@ -44,10 +44,9 @@ test('ExpectedRecovery covers 5 pediatric pathways and deterministically matches
   assert.deepEqual(resolveSuggestedRecoveryIds('قطره آهن کودک'), [
     'IRON_SUPPLEMENT_EXPECTATION',
   ]);
-  assert.deepEqual(resolveSuggestedRecoveryIds(undefined), [
-    'ANTIBIOTIC_COURSE',
-    'ANTIPYRETIC_EXPECTATION',
-  ]);
+  assert.deepEqual(resolveSuggestedRecoveryIds(undefined), []);
+  assert.deepEqual(resolveSuggestedRecoveryIds('آنتی‌هیستامین و آسم'), []);
+  assert.deepEqual(resolveSuggestedRecoveryIds('ویتامین D'), []);
 });
 
 test('Phase 2 parent medication guards, device administration guides, and safe sleep guide are complete', () => {

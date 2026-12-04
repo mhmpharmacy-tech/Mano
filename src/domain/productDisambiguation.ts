@@ -222,12 +222,16 @@ export function resolveAssetProvenance(
   const byPath = photoPath
     ? REGISTRY_ASSETS.find((entry) => entry.webPath === photoPath)
     : undefined;
-  const entry = byProductId ?? byPath;
+  const entry = byProductId;
+  if (photoPath && ((byPath && !entry) || (entry?.webPath && entry.webPath !== photoPath))) {
+    return { kind: 'PENDING_VERIFICATION', labelFa: 'در انتظار تأیید تصویر', detailFa: 'شناسه محصول و مسیر تصویر تطابق ندارند.', assetId: null };
+  }
 
   if (entry) {
     const hasValidSha = typeof entry.sha256 === 'string' && /^[a-f0-9]{64}$/.test(entry.sha256);
     if (
       entry.displayAllowed === true &&
+      Boolean(photoPath && entry.webPath === photoPath) &&
       hasValidSha &&
       entry.imageOrigin === 'original_packaging' &&
       entry.confidenceTier === 'approved_original'

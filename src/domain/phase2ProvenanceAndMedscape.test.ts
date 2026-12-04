@@ -18,6 +18,8 @@ test('resolveAssetProvenance cleanly separates verified packshots, educational i
   );
   assert.equal(verified.kind, 'VERIFIED_PACKAGING');
   assert.equal(verified.assetId, 'var_iron_sideral');
+  assert.equal(resolveAssetProvenance('unknown-product', '/assets/images/products/sideral-gocce.webp').kind, 'PENDING_VERIFICATION');
+  assert.equal(resolveAssetProvenance('supp_iron_sideral', '/assets/images/unknown.webp').kind, 'PENDING_VERIFICATION');
 
   const educational = resolveAssetProvenance(
     'acetaminophen-pediatric',

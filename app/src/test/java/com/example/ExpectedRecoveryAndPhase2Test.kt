@@ -59,9 +59,11 @@ class ExpectedRecoveryAndPhase2Test {
       ExpectedRecovery.suggestScenarioIds("قطره آهن"),
     )
     assertEquals(
-      listOf(RecoveryScenarioId.ANTIBIOTIC_COURSE, RecoveryScenarioId.ANTIPYRETIC_EXPECTATION),
+      emptyList<RecoveryScenarioId>(),
       ExpectedRecovery.suggestScenarioIds(null),
     )
+    assertTrue(ExpectedRecovery.suggestScenarioIds("آنتی‌هیستامین و آسم").isEmpty())
+    assertTrue(ExpectedRecovery.suggestScenarioIds("ویتامین D").isEmpty())
   }
 
   @Test

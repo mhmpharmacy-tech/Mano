@@ -68,13 +68,46 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/"
+        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/",
+        "https://sabads.com/product/viva-kids-multivitamin-drops/",
+        "https://ebneyamin.ir/Store/viva-kids-multivitamin-drops-30-ml/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "ORIGINAL_ACQUIRED_CANDIDATE_PREPARED_NOT_IMPORTED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+        "imageAccess": "unavailable_in_web_inspection",
+        "note": "Iran retailer page identifies orange-flavor multivitamin 30 mL, not A+D, Ferosis or 200 mL syrup. Retail image URL could not be opened; Vietnamese market image is not accepted as proof of the Iranian carton. Direct retailer image inaccessible from current web/container. Small thumbnail is reference material only; no verified label or approved asset.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "additionalExactRetailImageUrl": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+        "acquisitionStatus": "RETAIL_REFERENCE_ACQUISITION_REQUESTED"
+      },
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "retail_reference",
+        "imageUrl": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+        "observed": "Amber bottle, white cap, green label, VivaKids Drops Multivitamin, 30 mL, Orange Flavour readable. Source is Iranian retail listing; Iranian physical label is not verified.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
+        "originalSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+        "candidatePrepared": true,
+        "candidateFile": "vivakids-multivitamin-drops-30.webp",
+        "candidateSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+        "width": 720,
+        "height": 720,
+        "sourceRun": 47355465032,
+        "sourceArtifact": 15851304403,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:tamavir-60-75",
@@ -89,13 +122,22 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/",
+        "https://www.darooha.com/brands/tamavir-60-mg-5ml"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_PRODUCT_IDENTITY_REFERENCE_FOUND_EXACT_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Daroomaroo lists Tamavir 60 mg/5 mL powder for suspension 75 mL, Tosee Bazargani Darouei Sobhan, Iran. Do not use Tamavir 75 mg capsule, Influv ir, Tamiflu 6 mg/mL or other generic photos. No exact carton or local reconstitution leaflet visually confirmed.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:alltone-folimax-30",
@@ -110,13 +152,36 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+        "https://darunex.com/product/folimax-alton-folic-acid-drops/",
+        "https://darunet.com/product/alltone-folimax/",
+        "https://alltone.info/products/folimax/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "LOW_RESOLUTION_REFERENCE_INSPECTED_VARIANT_NOT_CONFIRMED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+        "imageAccess": "unavailable_in_web_inspection",
+        "note": "Iran retailer identifies 30 mL folic acid drops, 400 mcg/mL reported. Iranian image endpoint inaccessible. Manufacturer image https://alltone.info/wp-content/uploads/2023/07/Folimax.jpg visually shows pink carton, amber 30 mL bottle and pink dropper; exact local variant not visually confirmed. Direct retailer image inaccessible from current web/container. Small thumbnail is reference material only; no verified label or approved asset.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "additionalExactRetailImageUrl": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437-150x139.jpg",
+        "acquisitionStatus": "REFERENCE_ACQUIRED_INSUFFICIENT_RESOLUTION",
+        "originalVisuallyInspected": true,
+        "sourceRun": 47355465032,
+        "sourceArtifact": 15851304403,
+        "imageUrl": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437-150x139.jpg",
+        "sha256": "8cd0a909a1b62816eda87205d987a5006562a4c0432a2619db55f6fea0c8ef55",
+        "width": 150,
+        "height": 139,
+        "observed": "Red carton with blue oval FOLIMAX wordmark, white chevron graphics. Strength, volume, manufacturer and exact variant not readable. Do not invent fine print or activate as exact candidate."
+      }
     },
     {
       "productKey": "family:dayonix-irofix-drops-30",
@@ -131,13 +196,30 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+        "https://digionlinepharmacy.com/product/irofix-drops/",
+        "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_RETAIL_REFERENCE_ACQUISITION_TIMEOUT",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "retailImageCandidate": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
+        "imageAccess": "unavailable_in_web_inspection",
+        "note": "Iran retailer identifies regular 30 mL drops with iron and D3, not Forte or syrup. Image endpoint inaccessible. Foreign market red package visually found but not accepted as Iranian pack evidence. Direct retailer image inaccessible from current web/container. Small thumbnail is reference material only; no verified label or approved asset.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "additionalExactRetailImageUrl": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
+        "acquisitionStatus": "FAILED_TIMEOUT",
+        "sourceRun": 47355465032,
+        "sourceArtifact": 15851304403
+      }
     },
     {
       "productKey": "family:peliom-behshad",
@@ -152,13 +234,26 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/"
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/",
+        "https://www.jahaneshimi.com/41349/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85/",
+        "https://darunex.com/product/polyum-behshad-daro-syrup/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ACQUISITION",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "secondary_editorial_reference",
+        "imageUrl": "https://www.jahaneshimi.com/wp-content/uploads/2022/05/%D8%AA%D8%AF%D8%A7%D8%AE%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C-%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85.jpg",
+        "observed": "Peliom (not Plus), HERBACEUTICS, dark bottle white cap, green-and-white carton with Persian name and 120 mL. Visible source watermark; preserve original provenance, do not remove watermark. Older 2022 visual reference, current carton not independently verified.",
+        "originalAcquired": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "candidatePrepared": false
+      }
     },
     {
       "productKey": "family:peliom-plus-behshad-120",
@@ -173,13 +268,24 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
+        "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+        "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+        "https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_PRODUCT_PAGE_FOUND_EXACT_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Iranian product pages report 120 mL Pelargonium plus ivy. Image search returned ordinary Peliom, not Plus. No reuse, no invented carton. Exact image still unverified.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:thymex-irandarouk",
@@ -194,13 +300,26 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://irteb.com/herbal/THYMEX.htm"
+        "https://irteb.com/herbal/THYMEX.htm",
+        "https://aradbranding.com/fa/timex-thyme-syrup-price/",
+        "https://www.medicib.com/product/717/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "VISUAL_REFERENCE_INSPECTED_PACK_VOLUME_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "imageUrl": "https://fsn1.your-objectstorage.com/aradbranding-fa-uploads/topics/16725576196746.jpg",
+        "sourcePageUrl": "https://aradbranding.com/fa/timex-thyme-syrup-price/",
+        "originalVisuallyInspected": true,
+        "note": "Visible Iran Darouk blue/cream ordinary Thymex carton, thyme graphic. Exact volume cannot be safely resolved from thumbnail; market lists 140 mL, older variants reported. Do not infer label or conflate sugar-free.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:thymex-plus-irandarouk-140",
@@ -215,13 +334,27 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "https://darukala.ir/iran-darouk-thymex-plus-syrup",
+        "https://www.medicib.com/product/699/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C",
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%88-%D8%AE%D9%84/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "VISUAL_REFERENCE_INSPECTED_PACK_VOLUME_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "imageUrl": "https://darukala.ir/image/catalog/Brands/Iran%20Darouk/Thymex-Plus/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9.jpg",
+        "sourcePageUrl": "https://darukala.ir/iran-darouk-thymex-plus-syrup",
+        "originalVisuallyInspected": true,
+        "note": "Yellow/white Thymex Plus carton and amber bottle, honey marking, Iran Darouk. Exact 140 mL volume not independently legible; reference page access blocked (403). No reconstruction or exact SKU approval.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:chymublock-kimazi-5",
@@ -328,13 +461,23 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/"
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
+        "https://mastercorporate.nestlehealthscience.com/brands/althera-alfare-alfamino/althera?page=3",
+        "https://mastercorporate.nestlehealthscience.com/home/health-management/food-allergy/hydrolysis"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_LISTING_CONFLICTS_WITH_MANUFACTURER_FORMULATION",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Iran market listing titles product as free of bovine protein. Nestle Health Science identifies Althéra HMO as extensively hydrolysed whey-based formula for CMPA, not an amino-acid formula and not free of all milk-derived protein. Foreign 400 g pack image (Saudi Arabia) is not confirmed Iran SKU; HMO variant, exact local ingredients and local storage remain unresolved. No transfer of NAN LF/Comfort storage or preparation.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:nan-comfort",
@@ -382,13 +525,25 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/"
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/",
+        "https://www.nestle.ir/fa/brands/nan-lf"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "MANUFACTURER_PACK_TRANSITION_REFERENCE_INSPECTED_PENDING_ASSET",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/webp_image/public/2024-08/NAN-LF_0.jpg.webp?itok=Lk1O8QnC",
+        "observed": "Official Nestle Iran transition graphic shows old NAN AL 110 at left and new NAN EXPERTpro Lactose Free at right with Persian new name/packaging arrow. Crop right tin only if source suitable; no formulation equivalence inferred. Manufacturer page describes 400 g NAN LF, Netherlands, milk-derived whey and casein, not CMPA formula.",
+        "originalAcquired": false,
+        "candidatePrepared": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:sam-health-colostrum-lysine-30",
@@ -403,13 +558,23 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://digionlinepharmacy.com/product/sam-health-2/"
+        "https://digionlinepharmacy.com/product/sam-health-2/",
+        "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+        "https://ebneyamin.ir/Store/sam-health-colostrum-lysine-chocolate-sachets-30-count/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_CHOCOLATE_RETAIL_LISTINGS_FOUND_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Iran pharmacy lists chocolate 30 x 2 g sachets, bovine colostrum 200 mg and L-lysine (as hydrochloride) 200 mg per sachet. This is a reported table, not local label approval. Vanilla, banana and strawberry packaging not accepted as chocolate reference. Exact packshot not visually verified.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:fefol-kids-immunity-120",
@@ -478,13 +643,24 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/"
+        "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/",
+        "https://daroozhi.com/product/vita-globin-vitans-syrup-200ml/",
+        "https://mer30daru.com/product/8732/vitan-vita-globin-liquid-tonic/",
+        "https://sabads.com/product/vitane-pharma-vitaglobine/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_RETAIL_PAGE_IMAGE_ACCESS_BLOCKED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Retailer identifies 200 mL orange flavour liquid tonic. Origin conflict: Daroozhi reports Germany and importer Darou Darman Sepehr; Mer30Daru reports Iran. Manufacturer/site origin and exact Iranian-market carton unresolved. Foreign orange carton and bottle found but not accepted as Iranian packshot. Daroozhi image endpoint blocked.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
