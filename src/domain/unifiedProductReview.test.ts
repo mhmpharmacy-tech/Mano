@@ -4,7 +4,7 @@ import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 520 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,520);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,423);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 531 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,531);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,434);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo']),null);assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:volotil-kharazmi']),null);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -401,4 +401,12 @@ test('related brands preserve reported formulation boundaries and unapproved sta
  assert.deepEqual(relatedReportedMedicineBrands({...p,sourceStatus:'conflict'}),[]);
  const amox=d.items.find(x=>x.key==='family:amorax-dana')!;
  assert.ok(!relatedReportedMedicineBrands(amox).some(x=>x.key==='family:amorax-dana-125'));
+});
+
+test('shelf reconciliation preserves distinct strengths and variants',()=>{
+ const keys=["family:bsk-liposofer-forte-30","family:vivakids-multivitamin-drops-30","family:tamavir-60-75","family:alltone-folimax-30","family:dayonix-irofix-drops-30","family:peliom-behshad","family:peliom-plus-behshad-120","family:thymex-irandarouk","family:thymex-plus-irandarouk-140","family:chymublock-kimazi-5","family:chymublock-kimazi-10"];
+ for(const key of keys){const p=d.items.find(r=>r.key===key);assert.ok(p);assert.equal(p.clinicalApproved,false);assert.equal(p.photoApproved,false);assert.equal(p.labelVerified,false);}
+ assert.equal(d.items.find(p=>p.key==='family:nystatin-emad')?.reportedIdentity?.pack,'12 میلی‌لیتر');
+ assert.equal(d.items.find(p=>p.key==='family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
+ assert.equal(d.items.find(p=>p.key==='family:oseltamivir-mahhakim-60')?.reportedIdentity?.strength,'30 mg/5 mL');
 });
