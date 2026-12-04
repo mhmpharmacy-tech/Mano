@@ -171,13 +171,14 @@
         "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
         "https://darunex.com/product/folimax-alton-folic-acid-drops/",
         "https://darunet.com/product/alltone-folimax/",
-        "https://alltone.info/products/folimax/"
+        "https://alltone.info/products/folimax/",
+        "https://alltone.info/index.php/folimax/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "LOW_RESOLUTION_REFERENCE_INSPECTED_VARIANT_NOT_CONFIRMED",
+      "status": "READABLE_IRANIAN_FRONT_REFERENCE_PENDING_ORIGINAL_ACQUISITION",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
@@ -213,6 +214,19 @@
         "observed": "Red carton with blue oval FOLIMAX wordmark and chevrons. Strength, volume and local manufacturer not legible.",
         "archiveDigestVerified": true,
         "visualReview": "LOW_RESOLUTION_NOT_EXACT_VARIANT_EVIDENCE"
+      },
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "iranian_retail_reference",
+        "sourcePageUrl": "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+        "imageUrl": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+        "observed": "720 × 720 retail image: red Persian Folimax carton, pink cap and separate pink dropper, amber bottle, Folic Acid (Vitamin B9), Lemon Flavor and 30 ml legible. Strength not legible. Retail source reports 400 mcg/mL but manufacturer page does not specify concentration.",
+        "originalAcquired": false,
+        "originalVisuallyInspected": false,
+        "candidatePrepared": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
       }
     },
     {
@@ -231,7 +245,10 @@
         "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
         "https://digionlinepharmacy.com/product/irofix-drops/",
         "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
-        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/"
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/",
+        "https://www.dayonixpharma.com/Irofix-Drops/",
+        "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/",
+        "https://sabads.com/product/dayonix-pharma-irofix-drops-30ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
@@ -250,7 +267,20 @@
         "additionalExactRetailImageUrl": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
         "acquisitionStatus": "FAILED_TIMEOUT",
         "sourceRun": 47355465032,
-        "sourceArtifact": 15851304403
+        "sourceArtifact": 15851304403,
+        "manufacturerCompositionEvidence": {
+          "source": "https://www.dayonixpharma.com/Irofix-Drops/",
+          "ironMgPerMl": 7,
+          "vitaminD3McgPerMl": 2.5,
+          "vitaminD3IUPerMl": 100,
+          "iranRetailCorroboration": "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/",
+          "localLabelVerified": false,
+          "clinicalApproved": false
+        },
+        "rejectedAlternateImage": {
+          "url": "https://api.sabads.com/api/v1/media/01KXWJ26PSZDWQNC7TX3SJM586/variants/product_main",
+          "reason": "High-resolution 720 × 720 retail image explicitly shows PHOENIX Irofix, not Dayonix. Do not reuse absent verified brand/packaging equivalence."
+        }
       },
       "latestAcquisition": {
         "sourceRun": 47366332503,
