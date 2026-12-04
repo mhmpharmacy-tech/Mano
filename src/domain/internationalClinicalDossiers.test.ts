@@ -161,3 +161,25 @@ test('probiotic dossier distinguishes strain-specific evidence, competing guidel
  assert.ok(d.interactionsFa.some(w=>w.includes('فاصله ساعتی ثابت')&&w.includes('اثبات نشده')));
  assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/36219218/'));
 });
+
+
+test('cough review preserves botanical, pediatric age and Asmavit identity boundaries',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_cough_herbal_and_cold');assert.ok(d);assert.equal(d.productKeys.length,10);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.match(d.scopeFa,/آسماویت.*تعارض دسته‌بندی.*نه درمان سرفه یا آسم/);
+ assert.ok(d.warningsFa.some(w=>w.includes('پلارگونیوم')&&w.includes('۶ سالگی')&&w.includes('مصرف سنتی')));
+ assert.ok(d.warningsFa.some(w=>w.includes('آسماویت')&&w.includes('داروی نجات‌بخش')));
+ assert.ok(d.interactionsFa.some(w=>w.includes('استامینوفن')&&w.includes('به معنی وجود این مواد')));
+ assert.ok(d.sources.some(s=>s.url==='https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds'));
+ assert.equal(catalogIdentityConflict('family:asmavit-vitabiotics')?.clinicalApproved,false);
+});
+
+
+test('omega-3 and multivitamin evidence retains nutritional, formulation and anticoagulation boundaries',()=>{
+ const o=registry.dossiers.find(d=>d.id==='pediatric_omega3_dha_epa');const m=registry.dossiers.find(d=>d.id==='pediatric_multivitamin_general_zinc');assert.ok(o&&m);assert.equal(o.productKeys.length,4);assert.equal(m.productKeys.length,6);
+ for(const d of [o,m]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.ok(o.warningsFa.some(w=>w.includes('ALA')&&w.includes('EPA+DHA')&&w.includes('UL')));
+ assert.ok(o.warningsFa.some(w=>w.includes('بزرگسالان')&&w.includes('EPA خالص')));
+ assert.ok(m.warningsFa.some(w=>w.includes('پیش‌ساخته')&&w.includes('کاروتنوئید')));
+ assert.ok(m.warningsFa.some(w=>w.includes('مقدار صفر فرض نشود')));
+ assert.ok(m.interactionsFa.some(w=>w.includes('آنتاگونیست‌های ویتامین K')&&w.includes('تعمیم ندهید')));
+});
