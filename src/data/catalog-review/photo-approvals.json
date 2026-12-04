@@ -1,4 +1,10 @@
 {
   "schemaVersion": 1,
-  "approved": []
+  "approved": [
+    {
+      "category": "iron",
+      "id": "pharmanutra-sideral-gocce",
+      "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324"
+    }
+  ]
 }
