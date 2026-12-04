@@ -79,3 +79,14 @@ The product pages linked above reproduce the same general cephalexin monograph, 
 ## Arta Baby age and formulation conflict
 
 The [manufacturer's page](https://artabiotic.com/products/artabiotic-baby-sachets/) lists LGG, BS01, 3 billion CFU total, FOS and 400 IU vitamin D3 per sachet, and an age range above 12 years. The [retailer](https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/) lists BB-12 and FOS for infants and children. The source intake remains unchanged pending exact package reconciliation; no clinical recommendation, substitution or age inference is authorized.
+
+## Source reconciliation — 2026-12-04 (second pass)
+
+The remaining 26 products have no confirmed manufacturer-specific storage record. Searches located Iranian market identities, not a sufficient original leaflet. Examples checked: [Kowsar amoxicillin 250](https://pillix.ir/medicine/med-oo0p), [Zimexir 200](https://pillix.ir/medicine/med-6bcx), [Shayegan famotidine](https://pillix.ir/medicine/med-eq9s), [Zoviramin](https://pillix.ir/medicine/med-g8ss), [Mah Hakim oseltamivir](https://pillix.ir/medicine/med-yo77), [Jaber Nystat](https://pillix.ir/medicine/med-yrlx). Market listings alone cannot establish storage. Some listed URLs could not be opened. Do not count the pending products as completed storage profiles.
+
+- For co-amoxiclav, [Iranian general guidance](https://www.sarkhat.com/fa/news/146312828/) reports seven days refrigerated; other references use different periods. Do not choose a number for an Iranian SKU based on ingredient alone.
+- [DailyMed cephalexin reference](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb28751c-bd1b-4e7f-8271-a14c1b4314e3) confirms the 14-day comparator, not the Iranian manufacturer's label.
+- [Shayegan FAMOKID market identity](https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D9%81%D8%A7%D9%85%D9%88%DA%A9%DB%8C%D8%AF-40%D9%85%DB%8C%D9%84/) identifies the brand, not the stability. [DailyMed famotidine](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=7e0da8be-b001-400e-99d1-37f335b1d7b3&type=display) is a foreign-label comparator only.
+- Arta manufacturer's page was re-read directly: 30 one-gram sachets, LGG and BS01, three billion CFU total, FOS and 400 IU D3, reported age above 12 years. This conflicts with the earlier catalog identity; the page may contain an error. Obtain the actual carton or written manufacturer clarification rather than endorsing either age range. The local SKU is not clinically approved.
+
+All current storage entries are provisional; earlier source links and wording must still be independently checked against the exact local label before production use.
