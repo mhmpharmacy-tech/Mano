@@ -67,16 +67,18 @@ export const HomeScreen: React.FC = () => {
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className={`group grid min-h-[62px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)_16px] items-center gap-[8px] rounded-[16px] px-[8px] py-[7px] text-right transition-colors hover:bg-[var(--mano-primary-soft)]/60 dark:hover:bg-[var(--mano-surface-soft)] focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]`}
+        className={`group grid min-h-[62px] w-full min-w-0 grid-cols-[44px_minmax(0,1fr)_28px] items-center gap-[10px] rounded-[18px] border border-transparent px-[10px] py-[9px] text-right transition-all duration-150 hover:border-[var(--mano-border)] hover:bg-[var(--mano-surface)] hover:shadow-[var(--mano-shadow-card)] dark:hover:bg-[var(--mano-surface-soft)] focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]`}
       >
-        <span className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
+        <span className={`flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[14px] ${family.iconTileClass}`}>
           <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[22px] w-[22px]" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-display-fa block text-sm font-bold leading-[1.4] text-[var(--mano-ink)]">{feature.labelFa}</span>
           <span className="mt-0.5 block text-xs leading-[1.5] text-[var(--mano-muted)]">{feature.descriptionFa}</span>
         </span>
-        <ChevronLeft aria-hidden="true" className="h-[16px] w-[16px] shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5" />
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--mano-bg)]/85 text-[var(--mano-muted)] transition-all group-hover:bg-[var(--mano-primary-soft)] group-hover:text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+          <ChevronLeft aria-hidden="true" className="h-[15px] w-[15px] transition-transform group-hover:-translate-x-0.5" />
+        </span>
       </button>
     );
   };
@@ -87,7 +89,7 @@ export const HomeScreen: React.FC = () => {
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-clip rounded-[28px_28px_56px_28px] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] px-4 pb-4 pt-4 text-[var(--mano-family-hero-ink)] shadow-[0_5px_18px_rgba(20,63,59,0.06)] sm:rounded-[34px_34px_72px_34px] sm:px-8 sm:py-8"
+        className="relative isolate overflow-clip rounded-[28px_28px_56px_28px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] px-4 pb-4 pt-4 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-elevated)] dark:border-[#4CC9B8]/28 sm:rounded-[34px_34px_72px_34px] sm:px-8 sm:py-8"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
@@ -143,13 +145,13 @@ export const HomeScreen: React.FC = () => {
               </p>
             </div>
 
-            {/* Primary White Pill + Secondary Frosted Glass CTA */}
+            {/* Primary Pill + Secondary Frosted Glass CTA */}
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
                 data-testid="home-cta-symptoms"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#17675B] px-5 py-3 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#0F5148] dark:bg-white dark:text-[#0C3D42]"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#17675B] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(15,92,88,0.22)] transition-all duration-150 hover:-translate-y-[1px] hover:bg-[#0F5148] hover:shadow-[0_10px_22px_rgba(15,92,88,0.28)] dark:bg-white dark:text-[#0C3D42] dark:hover:bg-[#EEF9F7]"
               >
                 <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>بررسی علائم کودک</span>
@@ -159,7 +161,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['fever-dose'].route)}
                 data-testid="home-cta-fever-dose"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[#8EB9AC] bg-white/65 px-5 py-3 text-sm font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-white dark:border-white/35 dark:bg-white/14 dark:text-[var(--mano-family-hero-ink)]"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[#8EB9AC] bg-white/75 px-5 py-3 text-sm font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-white hover:shadow-xs dark:border-white/35 dark:bg-white/14 dark:text-[var(--mano-family-hero-ink)] dark:hover:bg-white/20"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>نمایش حجم تب‌بر</span>

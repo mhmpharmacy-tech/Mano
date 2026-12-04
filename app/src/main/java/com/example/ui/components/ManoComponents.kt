@@ -1598,7 +1598,7 @@ fun SectionCard(
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
     border = BorderStroke(1.dp, if (isDark) glowTint.copy(alpha = 0.28f) else manoBorderColor()),
-    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 0.dp else 2.dp),
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(

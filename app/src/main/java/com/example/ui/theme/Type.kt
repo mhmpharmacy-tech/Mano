@@ -16,19 +16,23 @@ import com.example.R
 /**
  * MANO Kid Dual-Font Typography System (Type.kt)
  *
- * - Display & Headings: Bundled local Readex Pro (modern geometric Persian display voice).
- * - Body, Clinical Prose & Forms: Bundled local Vazirmatn (ultra-legible clinical body text).
+ * - Display & Headings: Bundled local IBM Plex Sans Arabic (full-Persian geometric display voice
+ *   with genuine 400/500/600/700 weights — exported as ReadexProFontFamily for token parity).
+ * - Body, Clinical Prose & Forms: Bundled local Vazirmatn (ultra-legible Persian clinical body
+ *   text with genuine 400/500/600/700/800 weights).
  * - Explicit RTL paragraph handling, LineHeightStyle.Trim.None to prevent Persian diacritic
  *   clipping, tabular numerals ("tnum") for dosages/timelines, and LTR preservation for Latin
  *   generic drug monographs and concentration units.
  */
-val ReadexProFontFamily: FontFamily = FontFamily(
-  Font(R.font.readex_pro, FontWeight.Normal),
-  Font(R.font.readex_pro, FontWeight.Medium),
-  Font(R.font.readex_pro, FontWeight.SemiBold),
-  Font(R.font.readex_pro, FontWeight.Bold),
-  Font(R.font.readex_pro, FontWeight.ExtraBold),
+val IbmPlexArabicFamily: FontFamily = FontFamily(
+  Font(R.font.ibm_plex_sans_arabic, FontWeight.Normal),
+  Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
+  Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+  Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
+  Font(R.font.vazirmatn_extrabold, FontWeight.ExtraBold),
 )
+
+val ReadexProFontFamily: FontFamily = IbmPlexArabicFamily
 
 val VazirmatnFontFamily: FontFamily = FontFamily(
   Font(R.font.vazirmatn, FontWeight.Normal),
@@ -39,12 +43,6 @@ val VazirmatnFontFamily: FontFamily = FontFamily(
 )
 
 val VazirmatnClinicalFontFamily: FontFamily = VazirmatnFontFamily
-val IbmPlexArabicFamily: FontFamily = FontFamily(
-  Font(R.font.ibm_plex_sans_arabic, FontWeight.Normal),
-  Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
-  Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
-  Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
-)
 val DisplayLalezarFamily: FontFamily = ReadexProFontFamily
 
 private val PersianLineHeightStyle = LineHeightStyle(
@@ -91,14 +89,14 @@ object VazirmatnClinicalStyles {
     val displayHero = displayHeadingStyle(FontWeight.Bold, 28.sp, 42.sp)
     val displayPage = displayHeadingStyle(FontWeight.Bold, 24.sp, 36.sp)
     val h1 = displayHeadingStyle(FontWeight.Bold, 22.sp, 34.sp)
-    val h2 = displayHeadingStyle(FontWeight.SemiBold, 20.sp, 31.sp)
-    val h3 = displayHeadingStyle(FontWeight.SemiBold, 18.5.sp, 28.sp)
+    val h2 = displayHeadingStyle(FontWeight.Bold, 20.sp, 31.sp)
+    val h3 = displayHeadingStyle(FontWeight.Bold, 18.5.sp, 28.sp)
     val h4 = displayHeadingStyle(FontWeight.SemiBold, 17.5.sp, 26.sp)
     val topBarTitle = displayHeadingStyle(FontWeight.Bold, 18.sp, 25.sp)
     val cardTitle = displayHeadingStyle(FontWeight.SemiBold, 15.5.sp, 24.sp)
-    val compactTitle = displayHeadingStyle(FontWeight.Medium, 14.5.sp, 22.sp)
+    val compactTitle = displayHeadingStyle(FontWeight.SemiBold, 14.5.sp, 22.sp)
     val sectionTitle = displayHeadingStyle(FontWeight.Bold, 17.5.sp, 26.sp)
-    val alertTitle = displayHeadingStyle(FontWeight.SemiBold, 16.sp, 24.sp)
+    val alertTitle = displayHeadingStyle(FontWeight.Bold, 16.sp, 24.sp)
   }
 
   object Body {
@@ -125,13 +123,14 @@ object VazirmatnClinicalStyles {
     val dosageHero = displayHeadingStyle(FontWeight.Bold, 26.sp, 34.sp, fontFeatureSettings = "tnum")
     val metricMedium = displayHeadingStyle(FontWeight.SemiBold, 18.sp, 24.sp, fontFeatureSettings = "tnum")
     val latinMonograph = TextStyle(
-      fontFamily = VazirmatnFontFamily,
+      fontFamily = IbmPlexArabicFamily,
       fontWeight = FontWeight.Medium,
       fontSize = 12.sp,
       lineHeight = 18.sp,
-      letterSpacing = 0.2.sp,
+      letterSpacing = 0.25.sp,
       textDirection = TextDirection.Ltr,
       lineHeightStyle = PersianLineHeightStyle,
+      fontFeatureSettings = "tnum",
     )
   }
 }

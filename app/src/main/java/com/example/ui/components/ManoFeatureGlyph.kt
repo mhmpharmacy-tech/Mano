@@ -22,10 +22,17 @@ private fun rememberManoGlyphAsset(assetName: String): Map<String, CatalogIconSp
       require(viewBox == 24f && stroke == 1.75f)
       val icons = root.getJSONObject("icons")
       icons.keys().asSequence().associateWith { key ->
-        val paths = icons.getJSONArray(key)
-        CatalogIconSpec(viewBox, stroke, (0 until paths.length()).map { i ->
-          PathParser().parsePathString(paths.getString(i)).toPath()
-        })
+        val rawPaths = icons.getJSONArray(key)
+        val parsed = (0 until rawPaths.length()).map { i ->
+          val d = rawPaths.getString(i)
+          d to PathParser().parsePathString(d).toPath()
+        }
+        CatalogIconSpec(
+          viewBox = viewBox,
+          strokeWidth = stroke,
+          paths = parsed.map { it.second },
+          filledPaths = parsed.filter { it.first.trimEnd().endsWith("Z", ignoreCase = true) }.map { it.second },
+        )
       }
     }.getOrDefault(emptyMap())
   }

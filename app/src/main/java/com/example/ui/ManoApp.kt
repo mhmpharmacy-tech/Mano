@@ -2543,9 +2543,9 @@ private fun ManoFloatingBottomNavBar(
 
   Surface(
     color = colors.card,
-    shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp),
-    border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 0.dp,
+    shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+    border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
+    shadowElevation = if (colors.isDark) 0.dp else 10.dp,
     modifier = Modifier.fillMaxWidth(),
   ) {
     Row(
@@ -2553,7 +2553,7 @@ private fun ManoFloatingBottomNavBar(
         Modifier
           .fillMaxWidth()
           .navigationBarsPadding()
-          .padding(horizontal = spacing.sm, vertical = spacing.xs),
+          .padding(horizontal = spacing.sm, vertical = 6.dp),
       horizontalArrangement = Arrangement.spacedBy(spacing.xxs),
       verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -2576,11 +2576,11 @@ private fun ManoFloatingBottomNavBar(
           }
         val iconScale by
           animateFloatAsState(
-            targetValue = if (selected) 1.06f else 1.0f,
+            targetValue = if (selected) 1.07f else 1.0f,
             animationSpec = spring(),
             label = "navTabScale_${tab.tag}",
           )
-        val itemShape = RoundedCornerShape(14.dp)
+        val itemShape = RoundedCornerShape(16.dp)
 
         Surface(
           onClick = { onSelectTab(tab) },
@@ -2594,10 +2594,18 @@ private fun ManoFloatingBottomNavBar(
               .testTag(tab.tag),
         ) {
           Column(
-            modifier = Modifier.fillMaxWidth().padding(vertical = spacing.xs, horizontal = spacing.xxs),
+            modifier = Modifier.fillMaxWidth().padding(top = 5.dp, bottom = 6.dp, start = spacing.xxs, end = spacing.xxs),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(3.dp),
           ) {
+            Box(
+              modifier =
+                Modifier
+                  .width(if (selected) 20.dp else 0.dp)
+                  .height(3.dp)
+                  .clip(RoundedCornerShape(50))
+                  .background(if (selected) tabAccent else Color.Transparent),
+            )
             val glyph = glyphs[tab.glyphKey]
             if (glyph != null) {
               CatalogCategoryIcon(glyph, Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
