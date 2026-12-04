@@ -5604,7 +5604,22 @@
       "identityEvidenceReview": {
         "status": "REPORTED_NOT_VERIFIED",
         "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
-        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://baladdaroo.com/product/behshad-peliom-syrup/",
+            "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+          ],
+          "reported": "Retail identifies standardized Pelargonium root extract; distinct from Plus. Retail age statement is not a verified local indication.",
+          "blocker": "Exact extract type, DER, solvent, amount, current label and age."
+        }
       }
     },
     {
@@ -5633,7 +5648,24 @@
       "identityEvidenceReview": {
         "status": "REPORTED_NOT_VERIFIED",
         "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
-        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
+            "https://darunet.com/product/شربت-پلیوم-پلاس-بهشاد-دارو/",
+            "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
+            "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+          ],
+          "reported": "Retail sources identify Pelargonium sidoides root and Hedera helix leaf. Darunet narrative lists 0.244 g dry Pelargonium extract per 100 mL but table lists 1.8 g extract per 100 mL; ivy extract 0.7 g per 100 mL in both. Basis not reconciled.",
+          "blocker": "Do not treat extract quantities as interchangeable. EMA ivy medicines contraindicated under age two; this does not establish permitted age or dosing of the combination."
+        }
       }
     },
     {
@@ -5662,7 +5694,23 @@
       "identityEvidenceReview": {
         "status": "REPORTED_NOT_VERIFIED",
         "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
-        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://irteb.com/herbal/THYMEX.htm",
+            "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "reported": "Market listing describes 140 mL and 660 mg dry Thymus vulgaris extract per 100 mL; older reference describes 120 mL and mixes syrup with drop description.",
+          "blocker": "Exact pack and local label, DER, extraction solvent and age. Do not transfer drop concentration or retailer dosing."
+        }
       }
     },
     {
@@ -5691,7 +5739,25 @@
       "identityEvidenceReview": {
         "status": "REPORTED_NOT_VERIFIED",
         "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
-        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://www.medicib.com/product/699/شربت-تیمکس-پلاس-140-میلی-لیتری",
+            "https://rx1.ir/product/شربت-تیمکس-پلاس-ایران-داروک-ضد-سرفه-و-خل/",
+            "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+            "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "reported": "Retail reports 1.1 mg total phenolics expressed as thymol and approximately 0.2 g honey per 5 mL; another retailer reports 22 mg total phenolics per 100 mL, consistent denominator conversion. Phenolic marker is not total extract mass.",
+          "blocker": "Honey-containing product must not be given under 12 months (botulism risk); this is not a positive indication for any older age. Exact label, age and extract specification still required."
+        }
       }
     },
     {
