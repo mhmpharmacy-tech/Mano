@@ -233,3 +233,10 @@ test('Feroglobin local and UK storage conflicts stay version-specific',()=>{
  assert.match(p.discard,/۳ ماه.*۸ هفته.*تأیید نشده/);assert.notEqual(b.discard,p.discard);
  assert.equal(catalogIdentityConflict('family:vitabiotics-feroglobin-plus-liquid-200')?.clinicalApproved,false);
 });
+
+
+test('KiD3 Forte source disagreement and Arta age conflict retain exact-key safety gates',()=>{
+ const k=catalogIdentityConflict('family:bsk-kid3-fort-15');assert.ok(k);assert.equal(k.status,'unresolved');assert.equal(k.clinicalApproved,false);assert.ok(k.sources.some(x=>x.startsWith('https://multikade.ir/')));assert.match(k.reason,/تعارض ده‌برابری/);
+ const p=productStorageEvidence('family:bsk-kid3-fort-15');assert.ok(p);assert.match(p.before,/۲۵/);assert.match(p.discard,/مشخص نشده/);
+ const a=catalogIdentityConflict('family:arta-baby-synbiotic-30');assert.ok(a);assert.equal(a.clinicalApproved,false);assert.match(a.reason,/بدو تولد.*۱۲ سال/);assert.match(a.reason,/هم‌زمان ویتامین D/);
+});
