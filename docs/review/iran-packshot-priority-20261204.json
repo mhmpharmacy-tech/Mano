@@ -107,6 +107,16 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "latestAcquisition": {
+        "sourceRun": 47366332503,
+        "sourceArtifact": 15855829293,
+        "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+        "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+        "originalBytesInspectedInThisPass": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false
       }
     },
     {
@@ -181,6 +191,16 @@
         "width": 150,
         "height": 139,
         "observed": "Red carton with blue oval FOLIMAX wordmark, white chevron graphics. Strength, volume, manufacturer and exact variant not readable. Do not invent fine print or activate as exact candidate."
+      },
+      "latestAcquisition": {
+        "sourceRun": 47366332503,
+        "sourceArtifact": 15855829293,
+        "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+        "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+        "originalBytesInspectedInThisPass": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false
       }
     },
     {
@@ -205,7 +225,7 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "IRAN_RETAIL_REFERENCE_ACQUISITION_TIMEOUT",
+      "status": "RETAIL_REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
@@ -219,6 +239,16 @@
         "acquisitionStatus": "FAILED_TIMEOUT",
         "sourceRun": 47355465032,
         "sourceArtifact": 15851304403
+      },
+      "latestAcquisition": {
+        "sourceRun": 47366332503,
+        "sourceArtifact": 15855829293,
+        "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+        "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+        "originalBytesInspectedInThisPass": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false
       }
     },
     {
@@ -581,27 +611,32 @@
       "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
       "group": "supplement",
       "reportedIdentity": {
-        "active": null,
+        "active": "طبق جدول سازنده: آهن المنتال ۱۵ mg و زینک ۳٫۵ mg در ۵ mL به همراه ویتامین‌ها؛ نسخه فیزیکی هنوز تأیید نشده",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
+        "manufacturer": "افق تولید دارو پارس",
         "authorizationHolder": null
       },
       "referenceCandidates": [
         "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
-        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/"
+        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/",
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "REFERENCE_IMAGE_UNAVAILABLE_PENDING_INSPECTION",
+      "status": "MANUFACTURER_STRAWBERRY_REFERENCE_INSPECTED_PENDING_ACQUISITION",
       "visualEvidence": {
         "reviewDate": "2026-12-04",
         "sourceRole": "manufacturer_reference",
-        "imageUrl": "https://ofoghdarou.com/wp-content/uploads/2026/07/Fefol-Kids-Immunity-Orange-Supp-5.png",
-        "observed": "Manufacturer page identifies Iranian 120 mL syrup and iron-containing formulation; image endpoint could not be opened. No visual inspection; do not reconstruct yet.",
+        "imageUrl": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+        "sourcePageUrl": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
+        "observed": "Strawberry-flavor Fefol Kids + Immunity syrup, pink/green carton and matching amber bottle, 120 mL, 24 servings, Intrapharm and Ofogh Darou; flavorless variant not interchangeable for image identification.",
+        "originalAcquired": false,
+        "originalVisuallyInspected": false,
+        "candidatePrepared": false,
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
