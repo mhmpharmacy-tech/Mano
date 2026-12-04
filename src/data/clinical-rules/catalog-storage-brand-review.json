@@ -968,6 +968,15 @@
       "sources": [
         "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/"
       ]
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "before": "طبق صفحه رسمی نستله ایران، قوطی در جای خشک و خنک نگهداری شود؛ برچسب نسخه فیزیکی هنوز بررسی نشده.",
+      "after": "درب پس از هر بار استفاده محکم بسته شود و پودر در جای خشک و خنک بماند؛ این دستور نگهداری پودر است نه شیر آماده.",
+      "discard": "طبق صفحه سازنده تا ۳ هفته پس از باز کردن قوطی؛ مهلت شیر آماده نیست و برچسب بسته باید تطبیق شود.",
+      "sources": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ]
     }
   ],
   "identityConflicts": [
