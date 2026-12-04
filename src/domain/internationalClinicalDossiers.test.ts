@@ -200,3 +200,13 @@ test('current EMA pelargonium monograph supersedes historical summary without ap
  for(const id of ids){const d=registry.dossiers.find(x=>x.id===id);assert.ok(d);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);assert.ok([d.ageRestrictionFa,...d.warningsFa].some(w=>w.includes('زیر ۳ سال')&&w.includes('۳ تا ۵ سال')&&w.includes('شکل مایع')));assert.ok(d.sources.some(s=>s.url.endsWith('radix-revision-2_en.pdf')));assert.ok(d.warningsFa.some(w=>w.includes('سمیت کبدی')&&w.includes('هپاتیت')));}
  const t=registry.dossiers.find(x=>x.id==='iran_thymex_plus_thyme_honey_review');assert.ok(t);assert.match(t.ageRestrictionFa,/زیر ۱۲ ماه/);assert.equal(t.doseCalculationEligible,false);
 });
+
+test('final ten supplement dossiers retain evidence boundaries and iron ingestion safety',()=>{
+ const ids=["iran_liposofer_forte_review","iran_vivakids_multi_review","iran_folimax_folate_review","iran_irofix_drops_iron_d3_review","iran_irofix_syrup_review","iran_sam_health_colostrum_lysine_review","iran_fefol_kids_immunity_review","iran_vitaglobin_tonic_review","iran_feroglobin_liquid_b12_review","iran_feroglobin_liquid_plus_review"];
+ const ds=ids.map(id=>registry.dossiers.find(d=>d.id===id));for(const d of ds){assert.ok(d);assert.equal(d.productKeys.length,1);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ for(const i of [0,3,4,6,7,8,9])assert.ok(ds[i]?.warningsFa.some(w=>w.includes('مقدار نامشخص')&&w.includes('رفع موقت علائم')));
+ assert.ok(ds[2]?.warningsFa.some(w=>w.includes('۳۰۰ mcg/day')&&w.includes('DFE')));
+ assert.ok(ds[4]?.scopeFa.includes('۲۰ mg در ۵ mL'));assert.ok(ds[4]?.scopeFa.includes('غلظت فعال'));
+ assert.ok(ds[6]?.warningsFa.some(w=>w.includes('در دسترس نبود')&&w.includes('دوزینگ منتقل نشود')));
+ assert.ok(ds[7]?.scopeFa.includes('آهن ۱۰ mg'));assert.ok(ds[9]?.warningsFa.some(w=>w.includes('برای کودکان نامناسب')));
+});

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mode": "integration_review_only",
+  "base": "94aeb93ac488e66659eeded2214ca5ed70389f94",
+  "previousClinicalHead": "8fd49e372f0ff63c8f62ab5921dba7ecb9a19aeb",
+  "supplementEvidenceHead": "7ef3f9ccd9f825db2c31970087d73a22a229e067",
+  "uiFixHead": "f22a03ca4b2cd6ae19e89d42f7e6b2f1bb929af9",
+  "reviewDossiers": 26,
+  "distinctReviewProductKeys": 74,
+  "unlockedDossiers": 0,
+  "clinicalDossiersUpdated": [
+    "iran_liposofer_forte_review",
+    "iran_vivakids_multi_review",
+    "iran_folimax_folate_review",
+    "iran_irofix_drops_iron_d3_review",
+    "iran_irofix_syrup_review",
+    "iran_sam_health_colostrum_lysine_review",
+    "iran_fefol_kids_immunity_review",
+    "iran_vitaglobin_tonic_review",
+    "iran_feroglobin_liquid_b12_review",
+    "iran_feroglobin_liquid_plus_review"
+  ],
+  "uiFiles": [
+    "app/src/main/java/com/example/ui/screens/PharmacistAndChildScreens.kt",
+    "src/components/OrbitCareDashboardSections.tsx",
+    "src/screens/HomeScreen.tsx",
+    "tests/browser.mjs"
+  ],
+  "limitations": [
+    "Existing clinical evidence retained as provisional, not independently signed off in this integration.",
+    "UI candidate includes source corrections; Android rerun is outstanding. No test result inherited for this new commit.",
+    "PR94 separate omega-3 registry refactoring and PR83 acquisition are not included. No deployment."
+  ]
+}

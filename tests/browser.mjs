@@ -1045,7 +1045,14 @@ try {
   assert.ok(await page.getByRole("navigation", { name: "ناوبری موبایل" }).isVisible());
   assert.equal(await page.locator(".shell").count(), 0, "Primary entry must mount React rather than the separate design demo");
   assert.match(await page.getByTestId("home-child-age").textContent(), /ثبت نشده|نامشخص/);
-  assert.doesNotMatch(await page.getByTestId("home-vaccine-next-summary").textContent(), /موعد بعدی/);
+  const vaccineHome = page.getByTestId("home-vaccine-next-summary");
+  assert.ok(await vaccineHome.isVisible());
+  assert.match(await vaccineHome.textContent(), /تاریخ تولد کودک/);
+  assert.doesNotMatch(await vaccineHome.textContent(), /موعد بعدی/);
+  const followUpSafety = page.getByTestId("home-follow-up-safety");
+  assert.ok(await followUpSafety.isVisible());
+  assert.match(await followUpSafety.textContent(), /علائم خطر فوراً/);
+  assert.doesNotMatch(await followUpSafety.textContent(), /۴۸ ساعت/);
   const brokenHomeImages = await page.locator("img").evaluateAll(images => images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.getAttribute("src")));
   assert.deepEqual(brokenHomeImages, [], "The main product's local visual assets must load");
 
