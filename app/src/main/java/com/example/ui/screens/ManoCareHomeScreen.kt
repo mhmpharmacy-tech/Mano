@@ -290,7 +290,7 @@ fun ManoCareHomeScreen(
         horizontal = if (isExpanded) 24.dp else 16.dp,
         vertical = 14.dp,
       ),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
       // 1. Bespoke Illustrated Deep-Gradient Hero Banner (Mobile + Expanded Desktop/Tablet)
@@ -314,6 +314,7 @@ fun ManoCareHomeScreen(
             isExpanded = isExpanded,
             onAskPharmacist = onAskPharmacist,
             onFeverCalculator = onFeverCalculator,
+            onSyrupScanner = onSyrupScanner,
             onMedicines = onMedicines,
             onTreatmentPlan = onTreatmentPlan,
           )
@@ -536,13 +537,13 @@ fun ManoCareHomeScreen(
               }
               Column(modifier = Modifier.weight(1f)) {
                 Text(
-                  text = "خلاصه پایش ایمنی کودک",
+                  text = "پشتیبانی فوری و آمادگی اورژانس",
                   style = MaterialTheme.typography.titleMedium,
                   fontWeight = FontWeight.Bold,
                   color = colors.ink,
                 )
                 Text(
-                  text = "راهنمای تصمیم ایمن در خانه",
+                  text = "اقدام سریع هنگام تب و علائم هشدار",
                   style = MaterialTheme.typography.labelMedium,
                   color = colors.muted,
                 )
@@ -632,13 +633,18 @@ private fun BespokeIllustratedHeroBanner(
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val heroShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomEnd = 44.dp, bottomStart = 28.dp)
+  val heroShape = ManoTheme.shapes.heroCard
+  val primaryText = if (isDark) colors.heroOnDark else colors.ink
+  val secondaryText = if (isDark) colors.heroOnDarkMuted else colors.muted
 
   Surface(
     shape = heroShape,
-    color = colors.heroDeepStart,
-    border = BorderStroke(1.dp, colors.heroGlow.copy(alpha = if (isDark) 0.34f else 0.42f)),
-    shadowElevation = if (isDark) 0.dp else 6.dp,
+    color = if (isDark) colors.heroDeepStart else colors.background,
+    border = BorderStroke(
+      1.dp,
+      if (isDark) colors.heroGlow.copy(alpha = 0.34f) else colors.sage.border,
+    ),
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth().testTag("home_hero_card"),
   ) {
     Box(modifier = Modifier.fillMaxWidth().clip(heroShape)) {
@@ -647,21 +653,31 @@ private fun BespokeIllustratedHeroBanner(
         painter = painterResource(id = R.drawable.img_mano_hero_banner),
         contentDescription = null,
         contentScale = ContentScale.Crop,
+        alpha = if (isDark) 0.30f else 0.06f,
         modifier = Modifier.matchParentSize(),
       )
 
-      // Background Layer 2: Atmospheric Deep Emerald-Lagoon-Indigo Gradient Scrim for Crisp WCAG Text Legibility
+      // Background Layer 2: Calm Warm-Paper-to-Sage Wash (Light) / Deep Emerald Lagoon (Dark)
       Box(
         modifier =
           Modifier
             .matchParentSize()
             .background(
               Brush.horizontalGradient(
-                colors = listOf(
-                  colors.heroDeepEnd.copy(alpha = if (isDark) 0.72f else 0.52f),
-                  colors.heroDeepMid.copy(alpha = if (isDark) 0.80f else 0.68f),
-                  colors.heroDeepStart.copy(alpha = if (isDark) 0.92f else 0.88f),
-                )
+                colors =
+                  if (isDark) {
+                    listOf(
+                      colors.heroDeepEnd.copy(alpha = 0.72f),
+                      colors.heroDeepMid.copy(alpha = 0.80f),
+                      colors.heroDeepStart.copy(alpha = 0.92f),
+                    )
+                  } else {
+                    listOf(
+                      colors.sage.container.copy(alpha = 0.92f),
+                      colors.elevated.copy(alpha = 0.94f),
+                      colors.background.copy(alpha = 0.96f),
+                    )
+                  },
               )
             )
       )
@@ -677,34 +693,37 @@ private fun BespokeIllustratedHeroBanner(
             modifier = Modifier.weight(1.38f),
             verticalArrangement = Arrangement.spacedBy(14.dp),
           ) {
-            HeroKickerBadge()
+            HeroKickerBadge(isDark = isDark)
             Text(
               text = "همراه دارویی و مراقبت ایمن کودک مانو",
               style = MaterialTheme.typography.displayMedium,
               fontWeight = FontWeight.Bold,
-              color = colors.heroOnDark,
+              color = primaryText,
             )
             Text(
               text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
               style = MaterialTheme.typography.bodyMedium,
-              color = colors.heroOnDarkMuted,
+              color = secondaryText,
             )
-            OrbitCareHeroTrustStrip()
+            OrbitCareHeroTrustStrip(isDark = isDark)
             Row(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
               HeroPrimaryActionButton(
+                isDark = isDark,
                 onClick = onCheckSymptoms,
                 modifier = Modifier.weight(1f),
               )
               HeroSecondaryGlassButton(
+                isDark = isDark,
                 onClick = onFeverCalculator,
                 modifier = Modifier.weight(1f),
               )
             }
             HeroGlassChildProfileStrip(
               childProfile = childProfile,
+              isDark = isDark,
               onOpenChild = onOpenChild,
             )
           }
@@ -722,8 +741,8 @@ private fun BespokeIllustratedHeroBanner(
                   .background(
                     Brush.radialGradient(
                       colors = listOf(
-                        colors.heroGlow.copy(alpha = 0.42f),
-                        colors.heroWarmHalo.copy(alpha = 0.18f),
+                        colors.heroGlow.copy(alpha = if (isDark) 0.42f else 0.24f),
+                        colors.heroWarmHalo.copy(alpha = if (isDark) 0.18f else 0.14f),
                         Color.Transparent,
                       )
                     )
@@ -760,12 +779,12 @@ private fun BespokeIllustratedHeroBanner(
               modifier = Modifier.weight(1f),
               verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-              HeroKickerBadge()
+              HeroKickerBadge(isDark = isDark)
               Text(
                 text = "همراه دارویی و مراقبت ایمن کودک مانو",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
-                color = colors.heroOnDark,
+                color = primaryText,
               )
             }
             Box(
@@ -780,8 +799,8 @@ private fun BespokeIllustratedHeroBanner(
                     .background(
                       Brush.radialGradient(
                         colors = listOf(
-                          colors.heroGlow.copy(alpha = 0.48f),
-                          colors.heroWarmHalo.copy(alpha = 0.22f),
+                          colors.heroGlow.copy(alpha = if (isDark) 0.48f else 0.26f),
+                          colors.heroWarmHalo.copy(alpha = if (isDark) 0.22f else 0.14f),
                           Color.Transparent,
                         )
                       )
@@ -804,20 +823,23 @@ private fun BespokeIllustratedHeroBanner(
             }
           }
 
-          OrbitCareHeroTrustStrip(modifier = Modifier.fillMaxWidth())
+          OrbitCareHeroTrustStrip(modifier = Modifier.fillMaxWidth(), isDark = isDark)
 
           HeroPrimaryActionButton(
+            isDark = isDark,
             onClick = onCheckSymptoms,
             modifier = Modifier.fillMaxWidth(),
           )
 
           HeroSecondaryGlassButton(
+            isDark = isDark,
             onClick = onFeverCalculator,
             modifier = Modifier.fillMaxWidth(),
           )
 
           HeroGlassChildProfileStrip(
             childProfile = childProfile,
+            isDark = isDark,
             onOpenChild = onOpenChild,
           )
         }
@@ -827,12 +849,12 @@ private fun BespokeIllustratedHeroBanner(
 }
 
 @Composable
-private fun HeroKickerBadge() {
+private fun HeroKickerBadge(isDark: Boolean) {
   val colors = ManoTheme.colors
   Surface(
     shape = RoundedCornerShape(50),
-    color = colors.heroGlass,
-    border = BorderStroke(1.dp, colors.heroGlassBorder),
+    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.88f),
+    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
   ) {
     Row(
       modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -842,14 +864,14 @@ private fun HeroKickerBadge() {
       Icon(
         imageVector = Icons.Rounded.AutoAwesome,
         contentDescription = null,
-        tint = colors.heroGlow,
+        tint = if (isDark) colors.heroGlow else colors.sage.accent,
         modifier = Modifier.size(14.dp),
       )
       Text(
-        text = "Orbit Care Plus · دستیار سلامت کودک",
+        text = "دستیار سلامت کودک و خانواده مانو",
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.Bold,
-        color = colors.heroOnDark,
+        color = if (isDark) colors.heroOnDark else colors.sage.accent,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -859,16 +881,17 @@ private fun HeroKickerBadge() {
 
 @Composable
 private fun HeroPrimaryActionButton(
+  isDark: Boolean,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(50),
-    color = colors.heroOnDark,
-    contentColor = colors.heroDeepStart,
-    shadowElevation = 2.dp,
+    shape = ManoComponentDefaults.ButtonShape,
+    color = if (isDark) colors.heroOnDark else colors.sage.accent,
+    contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
+    shadowElevation = 0.dp,
     modifier =
       modifier
         .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
@@ -897,16 +920,17 @@ private fun HeroPrimaryActionButton(
 
 @Composable
 private fun HeroSecondaryGlassButton(
+  isDark: Boolean,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
   Surface(
     onClick = onClick,
-    shape = RoundedCornerShape(50),
-    color = colors.heroGlass,
-    contentColor = colors.heroOnDark,
-    border = BorderStroke(1.dp, colors.heroGlassBorder),
+    shape = ManoComponentDefaults.ButtonShape,
+    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.88f),
+    contentColor = if (isDark) colors.heroOnDark else colors.ink,
+    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
     modifier =
       modifier
         .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
@@ -936,6 +960,7 @@ private fun HeroSecondaryGlassButton(
 @Composable
 private fun HeroGlassChildProfileStrip(
   childProfile: ChildProfileDemo?,
+  isDark: Boolean,
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
@@ -957,9 +982,9 @@ private fun HeroGlassChildProfileStrip(
 
   Surface(
     onClick = onOpenChild,
-    shape = RoundedCornerShape(16.dp),
-    color = colors.heroGlass,
-    border = BorderStroke(1.dp, colors.heroGlassBorder),
+    shape = ManoComponentDefaults.ButtonShape,
+    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.84f),
+    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
     modifier =
       Modifier
         .fillMaxWidth()
@@ -976,7 +1001,7 @@ private fun HeroGlassChildProfileStrip(
           Modifier
             .size(38.dp)
             .clip(CircleShape)
-            .background(colors.heroOnDark.copy(alpha = 0.92f)),
+            .background(if (isDark) colors.heroOnDark.copy(alpha = 0.92f) else colors.sage.container),
         contentAlignment = Alignment.Center,
       ) {
         Image(
@@ -991,7 +1016,7 @@ private fun HeroGlassChildProfileStrip(
           text = titleText,
           style = MaterialTheme.typography.titleSmall,
           fontWeight = FontWeight.Bold,
-          color = colors.heroOnDark,
+          color = if (isDark) colors.heroOnDark else colors.ink,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
           modifier = if (childProfile == null) Modifier.testTag("home_add_child_prompt") else Modifier,
@@ -999,7 +1024,7 @@ private fun HeroGlassChildProfileStrip(
         Text(
           text = subtitleText,
           style = MaterialTheme.typography.labelMedium,
-          color = colors.heroOnDarkMuted,
+          color = if (isDark) colors.heroOnDarkMuted else colors.muted,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
         )
@@ -1007,7 +1032,7 @@ private fun HeroGlassChildProfileStrip(
       Icon(
         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
         contentDescription = "ورود به پرونده کودک",
-        tint = colors.heroOnDarkMuted,
+        tint = if (isDark) colors.heroOnDarkMuted else colors.muted,
         modifier = Modifier.size(20.dp),
       )
     }
@@ -1036,7 +1061,7 @@ private fun HomeSectionHeader(
       Surface(
         onClick = onAction,
         color = colors.sage.container,
-        shape = RoundedCornerShape(12.dp),
+        shape = ManoComponentDefaults.ButtonShape,
         border = BorderStroke(1.dp, colors.sage.border),
         modifier = Modifier.minimumInteractiveComponentSize().testTag("care_section_more"),
       ) {
@@ -1071,67 +1096,53 @@ private fun PracticalCareToolGroups(tools: List<HomeCareToolItem>, glyphs: Map<S
     "ثبت و پیگیری" to colors.olive,
     "آموزش و پرسش" to colors.gold,
   )
-  Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-    groupMeta.forEach { (group, accentFamily) ->
-      val items = tools.filter { it.group == group }
-      if (items.isNotEmpty()) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-          ) {
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              Box(
-                modifier =
-                  Modifier
-                    .width(4.dp)
-                    .height(16.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(accentFamily.accent),
-              )
-              Text(
-                group,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = colors.ink,
-              )
-            }
-            Surface(
-              shape = RoundedCornerShape(50),
-              color = accentFamily.container,
-              border = BorderStroke(1.dp, accentFamily.border.copy(alpha = 0.7f)),
-            ) {
-              Text(
-                text = "${toPersianDigitsHome(items.size)} ابزار",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = accentFamily.accent,
-                modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
-              )
-            }
+  val groupedTools = groupMeta.mapNotNull { (group, accentFamily) ->
+    val items = tools.filter { it.group == group }
+    if (items.isEmpty()) null else Triple(group, accentFamily, items)
+  }
+
+  Surface(
+    color = colors.card,
+    shape = ManoComponentDefaults.CardShape,
+    border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
+    shadowElevation = 0.dp,
+    modifier = Modifier.fillMaxWidth(),
+  ) {
+    Column(modifier = Modifier.padding(vertical = 6.dp)) {
+      groupedTools.forEachIndexed { groupIndex, (group, accentFamily, items) ->
+        if (groupIndex > 0) {
+          HorizontalDivider(
+            color = colors.border.copy(alpha = 0.7f),
+            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
+          )
+        }
+        Row(
+          modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 2.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          Box(
+            modifier =
+              Modifier
+                .size(7.dp)
+                .clip(CircleShape)
+                .background(accentFamily.accent),
+          )
+          Text(
+            text = group,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = accentFamily.accent,
+          )
+        }
+        items.forEachIndexed { index, tool ->
+          if (index > 0) {
+            HorizontalDivider(
+              color = colors.border.copy(alpha = 0.45f),
+              modifier = Modifier.padding(horizontal = 14.dp),
+            )
           }
-          Surface(
-            color = colors.card,
-            shape = RoundedCornerShape(22.dp),
-            border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
-            shadowElevation = if (colors.isDark) 0.dp else 2.dp,
-          ) {
-            Column(modifier = Modifier.padding(vertical = 4.dp)) {
-              items.forEachIndexed { index, tool ->
-                if (index > 0) {
-                  HorizontalDivider(
-                    color = colors.border.copy(alpha = 0.65f),
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                  )
-                }
-                PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
-              }
-            }
-          }
+          PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
         }
       }
     }
@@ -1145,38 +1156,31 @@ private fun PracticalCareToolCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val tileShape = RoundedCornerShape(15.dp)
+  val tileShape = RoundedCornerShape(12.dp)
   Surface(
     onClick = tool.onClick,
     color = Color.Transparent,
-    shape = RoundedCornerShape(16.dp),
+    shape = RoundedCornerShape(14.dp),
     modifier = modifier.minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Box(
         modifier =
           Modifier
-            .size(46.dp)
+            .size(40.dp)
             .clip(tileShape)
-            .background(
-              Brush.linearGradient(
-                colors = listOf(
-                  tool.family.container,
-                  tool.family.container.copy(alpha = if (colors.isDark) 0.72f else 0.62f),
-                )
-              )
-            )
-            .border(1.dp, tool.family.border.copy(alpha = 0.85f), tileShape),
+            .background(tool.family.container)
+            .border(1.dp, tool.family.border.copy(alpha = 0.8f), tileShape),
         contentAlignment = Alignment.Center,
       ) {
         if (glyph != null) {
-          CatalogCategoryIcon(glyph, Modifier.size(22.dp), tint = tool.family.accent)
+          CatalogCategoryIcon(glyph, Modifier.size(20.dp), tint = tool.family.accent)
         } else {
-          Icon(imageVector = tool.icon, contentDescription = null, tint = tool.family.accent, modifier = Modifier.size(22.dp))
+          Icon(imageVector = tool.icon, contentDescription = null, tint = tool.family.accent, modifier = Modifier.size(20.dp))
         }
       }
       Column(
@@ -1193,23 +1197,16 @@ private fun PracticalCareToolCard(
           text = tool.subtitleFa,
           style = MaterialTheme.typography.bodySmall,
           color = colors.muted,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
       }
-      Box(
-        modifier =
-          Modifier
-            .size(28.dp)
-            .clip(CircleShape)
-            .background(colors.background.copy(alpha = if (colors.isDark) 0.55f else 0.9f)),
-        contentAlignment = Alignment.Center,
-      ) {
-        Icon(
-          imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-          contentDescription = null,
-          tint = colors.muted,
-          modifier = Modifier.size(18.dp),
-        )
-      }
+      Icon(
+        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+        contentDescription = null,
+        tint = colors.muted,
+        modifier = Modifier.size(18.dp),
+      )
     }
   }
 }
@@ -1220,12 +1217,12 @@ private fun FeverTimelineOverviewCard(
   onOpenTimeline: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val cardShape = RoundedCornerShape(22.dp)
+  val cardShape = ManoComponentDefaults.CardShape
   Surface(
     color = colors.card,
     shape = cardShape,
     border = BorderStroke(1.dp, colors.gold.border.copy(alpha = if (colors.isDark) 0.7f else 0.8f)),
-    shadowElevation = if (colors.isDark) 0.dp else 2.dp,
+    shadowElevation = 0.dp,
     modifier = Modifier.fillMaxWidth().testTag("home_fever_timeline_card"),
   ) {
     Column(

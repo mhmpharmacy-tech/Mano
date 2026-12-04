@@ -156,7 +156,7 @@ fun HomeActiveSafetyDigestCard(
   val cardBorder = when {
     urgent.isNotEmpty() -> colors.coral.border
     caution.isNotEmpty() -> colors.gold.border
-    else -> colors.sage.border
+    else -> manoBorderColor()
   }
 
   Surface(
@@ -166,8 +166,8 @@ fun HomeActiveSafetyDigestCard(
     modifier = modifier.fillMaxWidth().testTag("home_active_safety_digest"),
   ) {
     Column(
-      modifier = Modifier.padding(14.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp),
+      modifier = Modifier.padding(horizontal = 14.dp, vertical = if (hasAlerts) 14.dp else 12.dp),
+      verticalArrangement = Arrangement.spacedBy(if (hasAlerts) 10.dp else 8.dp),
     ) {
       Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -206,7 +206,7 @@ fun HomeActiveSafetyDigestCard(
             } else {
               "هشدار منقضی یا هم‌پوشانی فعالی ثبت نشده — دسترسی سریع به ابزارهای پایش"
             },
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.bodySmall,
             color = colors.muted,
           )
         }
@@ -250,11 +250,11 @@ fun HomeActiveSafetyDigestCard(
       ) {
         Surface(
           color = manoCardSurface(),
-          shape = RoundedCornerShape(10.dp),
+          shape = ManoComponentDefaults.ButtonShape,
           border = BorderStroke(1.dp, manoBorderColor()),
           modifier = Modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(ManoComponentDefaults.ButtonShape)
             .clickable(onClick = onOpenMedicines)
             .testTag("home_digest_open_medicines"),
         ) {
@@ -274,11 +274,11 @@ fun HomeActiveSafetyDigestCard(
         }
         Surface(
           color = colors.cyan.container,
-          shape = RoundedCornerShape(10.dp),
+          shape = ManoComponentDefaults.ButtonShape,
           border = BorderStroke(1.dp, colors.cyan.border),
           modifier = Modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(ManoComponentDefaults.ButtonShape)
             .clickable(onClick = onOpenSymptoms)
             .testTag("home_digest_open_ors"),
         ) {

@@ -21,7 +21,7 @@ export const NonDrugFeverCareSheet: React.FC<NonDrugFeverCareSheetProps> = ({ op
       onClose={onClose}
       closeOnBackdrop
       backdropClassName="fixed inset-0 z-50 flex items-center justify-center bg-[var(--mano-overlay)]/70 p-4 backdrop-blur-sm"
-      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-2xl outline-none sm:p-6"
+      panelClassName="max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-[var(--mano-shadow-elevated)] outline-none sm:p-6"
     >
         <p id="mano-non-drug-fever-description" className="sr-only">مرور روش‌های مراقبت و هشدارها. برای بستن، کلید Escape را بزنید.</p>
         <div className="flex items-center justify-between border-b border-[var(--mano-border)] pb-3">

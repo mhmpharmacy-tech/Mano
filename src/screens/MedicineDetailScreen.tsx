@@ -1,8 +1,9 @@
 import React from 'react';
-import { ArrowRight, Calculator, Bookmark, BookmarkCheck } from 'lucide-react';
+import { Calculator, Bookmark, BookmarkCheck } from 'lucide-react';
 import { getMedicationBySlug } from '../data/contentRepository.ts';
 import { resolveAssetProvenance } from '../domain/productDisambiguation.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 
@@ -36,13 +37,23 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   return (
     <div className="space-y-6" data-testid="medicine-detail-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-primary-soft)]/80 via-transparent to-transparent p-4 dark:from-[var(--mano-surface-soft)]/80 dark:via-transparent dark:to-transparent">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--mano-primary)]">
-            <span>{med.categoryFa} · {med.genericNameEn}</span>
+      <ManoPageHeader
+        eyebrowFa={`${med.categoryFa} · ${med.genericNameEn}`}
+        titleFa={med.nameFa}
+        descriptionFa={
+          med.prescriptionClass === 'RX_REQUIRED'
+            ? 'پرونده راهنمای دارویی · نیازمند نسخه پزشک'
+            : 'پرونده راهنمای دارویی · حمایتی و مشورت با داروساز'
+        }
+        accentTone="emerald"
+        className="mano-page-intro"
+        backLabelFa="دارونامه"
+        onBackHome={() => navigate({ name: 'medicines' })}
+        actions={
+          <>
             <span
               data-testid={`med-detail-rx-badge-${med.slug}`}
-              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+              className={`rounded-full border px-3 py-1.5 text-xs font-bold ${
                 med.prescriptionClass === 'RX_REQUIRED'
                   ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
                   : 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
@@ -52,31 +63,20 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
                 ? 'نیازمند نسخه پزشک'
                 : 'حمایتی / مشورت با داروساز'}
             </span>
-          </div>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">{med.nameFa}</h1>
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => toggleBookmark(med.slug)}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
-          >
-            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[var(--mano-primary)]" /> : <Bookmark className="h-4 w-4" />}
-            <span>{bookmarked ? 'نشان‌شده' : 'ذخیره'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'medicines' })}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
-          >
-            <ArrowRight className="h-4 w-4" />
-            <span>دارونامه</span>
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              onClick={() => toggleBookmark(med.slug)}
+              className="mano-btn-outline text-xs"
+            >
+              {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[var(--mano-primary)]" /> : <Bookmark className="h-4 w-4" />}
+              <span>{bookmarked ? 'نشان‌شده' : 'ذخیره'}</span>
+            </button>
+          </>
+        }
+      />
 
       {med.photoPath ? (
-        <section className="grid grid-cols-1 items-center gap-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs sm:grid-cols-12">
+        <section className="mano-card grid grid-cols-1 items-center gap-4 p-4 sm:grid-cols-12">
           <div className="overflow-hidden rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] sm:col-span-5">
             <img
               src={med.photoPath}
@@ -88,7 +88,7 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="space-y-2 sm:col-span-7">
             <span
               data-testid={`med-detail-provenance-${med.slug}`}
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${provenanceClass}`}
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${provenanceClass}`}
             >
               {provenance.labelFa}
             </span>
@@ -103,13 +103,13 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
       {med.parentPracticalTipFa ? (
         <section
           data-testid="med-detail-practical-tip"
-          className="rounded-[20px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/50 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
+          className="rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/50 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
         >
           <div className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
             خلاصه ساده و کاربردی برای والدین
           </div>
           <p className="mt-1">{med.parentPracticalTipFa}</p>
-          <p className="mt-1.5 text-[11px] text-[var(--mano-muted)]">
+          <p className="mt-1.5 text-xs text-[var(--mano-muted)]">
             {med.prescriptionClass === 'RX_REQUIRED'
               ? 'مصرف این گروه بدون نسخه پزشک مجاز نیست؛ بخش تخصصی فارماکولوژی فقط در میز داروساز قابل مرور است.'
               : 'برای انتخاب برند مناسب سن و محاسبه دقیق حجم، نام دارو روی بطری را با داروساز مطابقت دهید.'}
@@ -120,7 +120,7 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
       <SeverityAlert severity="danger" title="هشدار حیاتی شکل دارویی و غلظت" body={med.dosageFormAlertFa} />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-2.5 shadow-xs">
+        <section className="mano-card p-5 space-y-2.5">
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">کاربرد و رده سنی مجاز</h2>
           <p className="text-sm leading-6">{med.treatsFa}</p>
           <p className="text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{med.ageMinimumNoteFa}</p>
@@ -130,7 +130,7 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-2.5 shadow-xs">
+        <section className="mano-card p-5 space-y-2.5">
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">اشکال دارویی و روش اندازه‌گیری</h2>
           <ul className="list-disc space-y-1 pr-5 text-xs leading-6">
             {med.dosageFormsFa.map((f, i) => (
@@ -142,7 +142,7 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           </p>
         </section>
 
-        <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-2 shadow-xs">
+        <section className="mano-card p-5 space-y-2">
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">نکات ایمنی کلیدی</h2>
           <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6">
             {med.keyPrecautionsFa.map((p, i) => (
@@ -151,7 +151,7 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           </ul>
         </section>
 
-        <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-2 shadow-xs">
+        <section className="mano-card p-5 space-y-2">
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-danger)]">موارد پرهیز و تداخل</h2>
           <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6">
             {[...med.avoidWithFa, ...med.whatNotToGiveFa].map((a, i) => (

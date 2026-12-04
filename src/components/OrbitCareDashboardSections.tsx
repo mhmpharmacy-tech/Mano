@@ -5,7 +5,6 @@ import {
   Apple,
   BookOpen,
   BriefcaseMedical,
-  Calculator,
   CalendarClock,
   Check,
   CheckCircle2,
@@ -20,6 +19,7 @@ import {
   MessageCircleHeart,
   Pill,
   Plus,
+  ScanLine,
   Settings,
   ShieldAlert,
   ShieldCheck,
@@ -105,7 +105,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
     <aside
       aria-label="پرونده‌های کودک و دسترسی سریع"
       data-testid="orbit-care-sidebar"
-      className="sticky top-24 hidden space-y-4 rounded-[28px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/95 p-4 shadow-[var(--mano-shadow-card)] backdrop-blur-sm xl:block"
+      className="sticky top-24 hidden space-y-4 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/95 p-4 backdrop-blur-sm xl:block"
     >
       <div className="flex items-center justify-between gap-2 px-1">
         <span className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پرونده‌های کودک</span>
@@ -117,16 +117,16 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
         type="button"
         onClick={() => onNavigate({ name: 'my-child' })}
         data-testid="orbit-sidebar-child-card"
-        className="flex min-h-[64px] w-full items-center gap-3 rounded-[20px] border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)]/70 p-3 text-right transition-all hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
+        className="flex min-h-[64px] w-full items-center gap-3 rounded-[18px] border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)]/70 p-3 text-right transition-all hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-white shadow-xs">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
           <Sparkles aria-hidden="true" className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="font-display-fa block truncate text-sm font-bold text-[var(--mano-ink)]">
             {hasProfileDetails ? (childAliasFa.trim() || 'کودک من') : 'ثبت مشخصات کودک'}
           </span>
-          <span className="mt-0.5 block truncate text-[11px] font-medium text-[var(--mano-muted)]">
+          <span className="mt-0.5 block truncate text-xs font-medium text-[var(--mano-muted)]">
             {ageLabel}{weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}
           </span>
         </span>
@@ -156,8 +156,8 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
             data-testid={`orbit-sidebar-nav-${item.id}`}
             className={`flex min-h-[44px] w-full items-center gap-3 rounded-[15px] px-3 py-2 text-right text-xs font-bold transition-all ${
               item.active
-                ? 'bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] shadow-2xs ring-1 ring-[var(--mano-primary-border)]/70'
-                : 'text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
+                ? 'border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
             }`}
           >
             <span className={item.active ? 'text-[var(--mano-primary)]' : 'text-[var(--mano-muted)]'}>
@@ -174,7 +174,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
       <button
         type="button"
         onClick={onOpenSearch}
-        className="flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-[14px] border border-dashed border-[var(--mano-border)] px-3 py-2 text-[11px] font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:text-[var(--mano-primary)]"
+        className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[14px] border border-dashed border-[var(--mano-border)] px-3 py-2 text-xs font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:text-[var(--mano-primary)]"
       >
         <span>جست‌وجوی سریع دارو و علائم</span>
         <ChevronLeft aria-hidden="true" className="h-3.5 w-3.5" />
@@ -189,7 +189,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
 export const OrbitCareHeroTrustStrip: React.FC = () => (
   <div
     data-testid="orbit-hero-trust-strip"
-    className="inline-flex max-w-full flex-wrap items-center gap-y-1.5 rounded-[18px] border border-[var(--mano-primary-border)]/70 bg-white/80 px-3 py-2 text-[11px] font-bold text-[var(--mano-family-hero-ink)] shadow-2xs backdrop-blur-md dark:border-white/20 dark:bg-white/10"
+    className="inline-flex max-w-full flex-wrap items-center gap-y-1.5 rounded-[14px] border border-[var(--mano-primary-border)]/75 bg-[var(--mano-surface)]/85 px-3 py-2 text-xs font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-md dark:border-white/20 dark:bg-white/10"
   >
     <span className="inline-flex items-center gap-1.5 pl-2.5">
       <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
@@ -231,46 +231,50 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
       titleFa: 'مشاوره با داروساز',
       subtitleFa: 'آماده‌سازی و پیگیری پرسش دارویی',
       featured: true,
-      icon: <MessageCircleHeart aria-hidden="true" className="h-6 w-6 text-white" />,
+      icon: <MessageCircleHeart aria-hidden="true" className="h-6 w-6 text-[var(--mano-on-primary)]" />,
       iconBgClass: 'bg-white/18 ring-1 ring-white/25',
       route: { name: 'ask-pharmacist' },
     },
     {
-      id: 'fever-dose',
-      titleFa: 'محاسبه دوز و سرنگ',
-      subtitleFa: 'محاسبه ایمن بر اساس وزن کودک',
-      icon: <Calculator aria-hidden="true" className="h-6 w-6 text-[#0F6E63] dark:text-[#6EE7D8]" />,
-      iconBgClass: 'bg-[#E5F6F2] ring-1 ring-[#BFE6DC] dark:bg-[#103937] dark:ring-[#1E5C57]',
-      route: { name: 'fever-dose' },
+      id: 'syrup-scanner',
+      titleFa: 'اسکن برچسب دارو',
+      subtitleFa: 'تطبیق غلظت بطری پیش از مصرف',
+      icon: <ScanLine aria-hidden="true" className="h-6 w-6 text-[var(--mano-primary)]" />,
+      iconBgClass: 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary-border)]',
+      route: { name: 'syrup-scanner' },
     },
     {
       id: 'medicines',
       titleFa: 'راهنمای دارویی',
       subtitleFa: 'دوزینگ، هشدارها و سوسپانسیون',
-      icon: <BookOpen aria-hidden="true" className="h-6 w-6 text-[#0E7490] dark:text-[#67E8F9]" />,
-      iconBgClass: 'bg-[#E6F6FA] ring-1 ring-[#BEE6F0] dark:bg-[#103542] dark:ring-[#1C5568]',
+      icon: <BookOpen aria-hidden="true" className="h-6 w-6 text-[var(--mano-info)]" />,
+      iconBgClass: 'bg-[var(--mano-info-soft)] ring-1 ring-[var(--mano-info-border)]',
       route: { name: 'medicines' },
     },
     {
       id: 'interactions',
       titleFa: 'تداخلات و فاویسم',
       subtitleFa: 'هم‌پوشانی، کمد خانگی و G6PD',
-      icon: <Pill aria-hidden="true" className="h-6 w-6 text-[#15803D] dark:text-[#86EFAC]" />,
-      iconBgClass: 'bg-[#EAF8EE] ring-1 ring-[#C3E9CE] dark:bg-[#123824] dark:ring-[#1E5A3A]',
+      icon: <Pill aria-hidden="true" className="h-6 w-6 text-[var(--mano-success)]" />,
+      iconBgClass: 'bg-[var(--mano-success-soft)] ring-1 ring-[var(--mano-success-border)]',
       route: { name: 'medicines' },
     },
     {
       id: 'reminders',
       titleFa: 'پیگیری و یادآوری',
       subtitleFa: 'مصرف، ارزیابی و ادامه مراقبت',
-      icon: <CalendarClock aria-hidden="true" className="h-6 w-6 text-[#0F766E] dark:text-[#5EEAD4]" />,
-      iconBgClass: 'bg-[#E7F7F5] ring-1 ring-[#C2E9E4] dark:bg-[#103A38] dark:ring-[#1D5F5B]',
+      icon: <CalendarClock aria-hidden="true" className="h-6 w-6 text-[var(--mano-primary)]" />,
+      iconBgClass: 'bg-[var(--mano-soft-sage)] ring-1 ring-[var(--mano-primary-border)]',
       route: { name: 'treatment-plan' },
     },
   ];
 
   return (
-    <section aria-label="اقدام‌های اصلی مراقبت" data-testid="orbit-five-action-strip">
+    <section aria-label="اقدام‌های اصلی مراقبت" data-testid="orbit-five-action-strip" className="space-y-2.5">
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">اقدام‌های کلیدی و فوری</h2>
+        <span className="text-xs font-medium text-[var(--mano-muted)]">دسترسی سریع به خدمات اصلی</span>
+      </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {cards.map((card, index) => (
           <button
@@ -278,29 +282,29 @@ export const OrbitCareFiveActionCards: React.FC<OrbitCareFiveActionCardsProps> =
             type="button"
             onClick={() => onNavigate(card.route)}
             data-testid={`orbit-action-card-${card.id}`}
-            className={`group relative flex min-h-[146px] flex-col items-center justify-between rounded-[24px] p-4 text-center transition-all duration-150 focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)] ${
+            className={`group relative flex min-h-[140px] flex-col items-center justify-between rounded-[18px] p-4 text-center transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)] ${
               index === 0 ? 'col-span-2 sm:col-span-1' : ''
             } ${
               card.featured
-                ? 'bg-gradient-to-br from-[#2B8A7E] via-[#136A61] to-[#0B4B49] text-white shadow-[0_12px_26px_rgba(11,75,73,0.28)] hover:-translate-y-0.5 hover:shadow-[0_16px_30px_rgba(11,75,73,0.34)]'
-                : 'border border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] shadow-[var(--mano-shadow-card)] hover:-translate-y-0.5 hover:border-[var(--mano-primary-border)] hover:shadow-[var(--mano-shadow-elevated)]'
+                ? 'border border-[var(--mano-primary)] bg-gradient-to-br from-[var(--mano-primary)] to-[var(--mano-primary-hover)] text-[var(--mano-on-primary)] hover:opacity-95'
+                : 'border border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-surface-soft)]/50'
             }`}
           >
-            <span className={`flex h-12 w-12 items-center justify-center rounded-[16px] ${card.iconBgClass}`}>
+            <span className={`flex h-12 w-12 items-center justify-center rounded-[14px] ${card.iconBgClass}`}>
               {card.icon}
             </span>
             <span className="mt-2.5 block space-y-1">
-              <span className={`font-display-fa block text-sm font-bold leading-snug ${card.featured ? 'text-white' : 'text-[var(--mano-ink)]'}`}>
+              <span className={`font-display-fa block text-sm font-bold leading-snug ${card.featured ? 'text-[var(--mano-on-primary)]' : 'text-[var(--mano-ink)]'}`}>
                 {card.titleFa}
               </span>
-              <span className={`block text-[11px] leading-5 ${card.featured ? 'text-white/85' : 'text-[var(--mano-muted)]'}`}>
+              <span className={`block text-xs leading-5 ${card.featured ? 'opacity-92' : 'text-[var(--mano-muted)]'}`}>
                 {card.subtitleFa}
               </span>
             </span>
             <span
               className={`mt-2.5 flex h-7 w-7 items-center justify-center rounded-full transition-transform group-hover:-translate-x-0.5 ${
                 card.featured
-                  ? 'bg-white text-[#0E5E57]'
+                  ? 'bg-[var(--mano-surface)] text-[var(--mano-primary)]'
                   : 'border border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-primary)] group-hover:bg-[var(--mano-primary-soft)]'
               }`}
             >
@@ -354,36 +358,42 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
   ];
 
   return (
-    <section aria-label="پایش و نکات امروز" data-testid="orbit-three-status-row">
+    <section aria-label="پایش و نکات امروز" data-testid="orbit-three-status-row" className="space-y-2.5">
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">وضعیت پایش امروز و هشدارهای فوری</h2>
+        <span className="text-xs font-medium text-[var(--mano-muted)]">مرور وضعیت درمان و ایمنی</span>
+      </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Card 1: نکات ایمنی امروز */}
+        {/* Card 1: هشدارهای فوری و ایمنی */}
         <div
           data-testid="orbit-safety-tips-card"
-          className="flex flex-col justify-between rounded-[24px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-card)]"
+          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-4"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
-                  <ShieldCheck aria-hidden="true" className="h-[18px] w-[18px]" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]">
+                  <ShieldAlert aria-hidden="true" className="h-[18px] w-[18px]" />
                 </span>
-                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">نکات ایمنی امروز</h2>
+                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">هشدارهای فوری و ایمنی</h2>
               </div>
-              <ShieldAlert aria-hidden="true" className="h-4 w-4 text-[var(--mano-muted)]" />
+              <span className="rounded-full bg-[var(--mano-danger-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-danger)]">
+                اولویت فوری
+              </span>
             </div>
 
-            <ul className="space-y-2 rounded-[16px] border border-[var(--mano-border)]/70 bg-[var(--mano-bg)]/70 p-3 text-xs leading-6 text-[var(--mano-ink)]">
+            <ul className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)]/70 bg-[var(--mano-danger-soft)]/35 p-3 text-xs leading-6 text-[var(--mano-ink)]">
               <li className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-                <span>رعایت دوز دارو دقیقاً بر اساس وزن و سن کودک</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-danger)]" aria-hidden="true" />
+                <span>در تب ۳۸ درجه نوزاد زیر ۳ ماه یا تنگی نفس، بی‌حالی و تشنج معطل نکنید</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-                <span>بررسی تداخل با داروهای فعلی و سپر فاویسم (G6PD)</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-danger)]" aria-hidden="true" />
+                <span>دوز دارو را فقط با وزن کودک و سرنگ مدرج (میلی‌لیتر) بررسی کنید</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-                <span>توجه به علائم هشدار و مراجعه به‌موقع به پزشک</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--mano-danger)]" aria-hidden="true" />
+                <span>پیش از مصرف هر دارو، هم‌پوشانی مواد مؤثره و سپر فاویسم را چک کنید</span>
               </li>
             </ul>
           </div>
@@ -405,7 +415,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
         {/* Card 2: وضعیت مراقبت (Corrected 4-step Persian progress timeline) */}
         <div
           data-testid="orbit-care-status-card"
-          className="flex flex-col justify-between rounded-[24px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-card)]"
+          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -414,7 +424,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
               </span>
               <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">وضعیت مراقبت</h2>
             </div>
-            <span className="rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)]">
+            <span className="rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)]">
               {totalDailySlots > 0
                 ? `${toPersianDigits(completedTodaySlots)} از ${toPersianDigits(totalDailySlots)} نوبت`
                 : 'آماده شروع'}
@@ -436,7 +446,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors ${
                         isCurrent
-                          ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-white shadow-sm'
+                          ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-white'
                           : isDone
                             ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                             : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
@@ -457,7 +467,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
                     >
                       {step.labelFa}
                     </span>
-                    <span className="mt-0.5 text-[11px] font-medium text-[var(--mano-muted)]">
+                    <span className="mt-0.5 text-xs font-medium text-[var(--mano-muted)]">
                       {step.dayFa}
                     </span>
                   </div>
@@ -469,7 +479,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
           <button
             type="button"
             onClick={() => onNavigate({ name: 'treatment-plan' })}
-            className="inline-flex min-h-[40px] items-center justify-end gap-1 text-xs font-bold text-[var(--mano-primary)] hover:underline"
+            className="inline-flex min-h-[44px] items-center justify-end gap-1 text-xs font-bold text-[var(--mano-primary)] hover:underline"
           >
             <span>مدیریت برنامه مراقبت</span>
             <ChevronLeft aria-hidden="true" className="h-4 w-4" />
@@ -479,7 +489,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
         {/* Card 3: آخرین توصیه و پیگیری */}
         <div
           data-testid="orbit-latest-guidance-card"
-          className="flex flex-col justify-between rounded-[24px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-[var(--mano-shadow-card)]"
+          className="flex flex-col justify-between rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4"
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -500,7 +510,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
                       ? `ادامه مصرف منظم (${toPersianDigits(completedTodaySlots)} از ${toPersianDigits(totalDailySlots)} نوبت امروز)`
                       : 'برنامه مراقبت خانگی آماده ثبت است'}
                   </p>
-                  <p className="text-[11px] leading-5 text-[var(--mano-muted)]">
+                  <p className="text-xs leading-5 text-[var(--mano-muted)]">
                     {hasVaccineBirthDate && nextVaccineTitleFa
                       ? `موعد واکسن بعدی: ${nextVaccineTitleFa} · در صورت تداوم علائم، مجدداً ارزیابی شود.`
                       : 'در صورت تداوم تب یا علائم هشدار بیش از ۴۸ ساعت، مجدداً توسط پزشک ارزیابی شود.'}
@@ -514,7 +524,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
             type="button"
             onClick={() => onNavigate({ name: 'treatment-plan' })}
             data-testid="orbit-latest-guidance-details-btn"
-            className="mt-3 inline-flex min-h-[40px] items-center justify-end gap-1 text-xs font-bold text-[var(--mano-primary)] hover:underline"
+            className="mt-3 inline-flex min-h-[44px] items-center justify-end gap-1 text-xs font-bold text-[var(--mano-primary)] hover:underline"
           >
             <span>مشاهده جزئیات</span>
             <ChevronLeft aria-hidden="true" className="h-4 w-4" />
@@ -587,7 +597,7 @@ export const OrbitCareTopicCategoryBar: React.FC<OrbitCareTopicCategoryBarProps>
     <section
       aria-label="دسته‌بندی سریع موضوعات مراقبت کودک"
       data-testid="orbit-topic-category-bar"
-      className="rounded-[26px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 shadow-[var(--mano-shadow-card)]"
+      className="rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2"
     >
       <div className="flex gap-1.5 overflow-x-auto pb-1 lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
         {topics.map((topic) => (
@@ -596,12 +606,12 @@ export const OrbitCareTopicCategoryBar: React.FC<OrbitCareTopicCategoryBarProps>
             type="button"
             onClick={() => onNavigate(topic.route)}
             data-testid={`orbit-topic-pill-${topic.id}`}
-            className="group flex min-h-[68px] min-w-[112px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-[18px] px-2.5 py-2 text-center transition-all hover:bg-[var(--mano-primary-soft)]/70 lg:min-w-0"
+            className="group flex min-h-[68px] min-w-[112px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-[14px] px-2.5 py-2 text-center transition-all hover:bg-[var(--mano-primary-soft)]/70 lg:min-w-0"
           >
             <span className="text-[var(--mano-primary)] transition-transform group-hover:scale-105">
               {topic.icon}
             </span>
-            <span className="text-[11px] font-bold leading-snug text-[var(--mano-ink)] group-hover:text-[var(--mano-primary)]">
+            <span className="text-xs font-bold leading-snug text-[var(--mano-ink)] group-hover:text-[var(--mano-primary)]">
               {topic.labelFa}
             </span>
           </button>

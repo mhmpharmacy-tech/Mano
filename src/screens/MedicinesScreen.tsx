@@ -141,7 +141,7 @@ export const MedicinesScreen: React.FC = () => {
       />
 
       {/* Pairwise Overlap Checker */}
-      <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-4 shadow-xs">
+      <section className="mano-card space-y-4 p-5">
         <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <ArrowLeftRight className="h-5 w-5" />
           <span>بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو</span>
@@ -189,7 +189,7 @@ export const MedicinesScreen: React.FC = () => {
       {/* Calm Anti-Self-Medication Guard Banner */}
       <div
         data-testid="parent-medication-guard-banner"
-        className="rounded-[20px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/55 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
+        className="rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/55 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
       >
         <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -211,13 +211,13 @@ export const MedicinesScreen: React.FC = () => {
             فهرست داروهای کودک ({toPersianDigits(filteredMeds.length)})
           </h2>
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[var(--mano-muted)]" />
+            <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: استامینوفن، سیتیریزین، قطره آهن..."
-              className="min-h-[42px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] pr-9 pl-3 text-xs"
+              className="mano-input pr-9 pl-3 text-xs"
             />
           </div>
         </div>
@@ -230,7 +230,7 @@ export const MedicinesScreen: React.FC = () => {
                 type="button"
                 data-testid={`med-cat-filter-${cat.id}`}
                 onClick={() => setClinicalCategoryFilter(cat.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                   clinicalCategoryFilter === cat.id
                     ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/50'
@@ -249,7 +249,7 @@ export const MedicinesScreen: React.FC = () => {
                 type="button"
                 data-testid={`med-form-filter-${f.id}`}
                 onClick={() => setDosageFormFilter(f.id)}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                   dosageFormFilter === f.id
                     ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/50'
@@ -282,7 +282,7 @@ export const MedicinesScreen: React.FC = () => {
                 type="button"
                 data-testid={`med-card-${med.slug}`}
                 onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-                className="flex items-start justify-between gap-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right shadow-xs transition-colors hover:border-[var(--mano-primary)]"
+                className="mano-card flex items-start justify-between gap-3 p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
               >
                 <div className="flex items-start gap-3">
                   {med.photoPath ? (
@@ -311,7 +311,7 @@ export const MedicinesScreen: React.FC = () => {
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
                       <span
                         data-testid={`med-rx-badge-${med.slug}`}
-                        className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-md border px-2 py-0.5 text-xs font-bold ${
                           med.prescriptionClass === 'RX_REQUIRED'
                             ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
                             : 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
@@ -323,14 +323,14 @@ export const MedicinesScreen: React.FC = () => {
                       </span>
                       <span
                         data-testid={`med-provenance-${med.slug}`}
-                        className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${provenanceClass}`}
+                        className={`rounded-md border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >
                         {provenance.labelFa}
                       </span>
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}
-                          className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${
+                          className={`rounded-md px-2 py-0.5 text-xs font-bold ${
                             diff.caution
                               ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                               : 'bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -348,7 +348,7 @@ export const MedicinesScreen: React.FC = () => {
           })}
         </div>
         {filteredMeds.length === 0 ? (
-          <div className="space-y-2 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 text-center">
+          <div className="mano-card space-y-2 p-5 text-center">
             <p className="text-xs font-bold text-[var(--mano-ink)]">
               دارویی با این ترکیب گروه بالینی و شکل دارویی پیدا نشد.
             </p>
@@ -360,7 +360,7 @@ export const MedicinesScreen: React.FC = () => {
                 setDosageFormFilter('all');
                 setQuery('');
               }}
-              className="min-h-[40px] rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)]"
+              className="mano-btn-primary text-xs"
             >
               نمایش همه داروها
             </button>
@@ -378,7 +378,7 @@ export const MedicinesScreen: React.FC = () => {
       <G6pdActiveShieldCard />
 
       {/* 8-Step Medication Safety Checklist */}
-      <section className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 space-y-4 shadow-xs">
+      <section className="mano-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold">

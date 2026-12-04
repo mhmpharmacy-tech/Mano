@@ -190,7 +190,7 @@ export const LabsScreen: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           {/* Step 1: Select Pediatric Lab Panel */}
-          <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+          <section className="mano-card space-y-3 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
                 <FlaskConical className="h-5 w-5" />
@@ -222,7 +222,7 @@ export const LabsScreen: React.FC = () => {
                     }`}
                   >
                     <div className="font-display-fa text-xs font-extrabold">{p.titleFa}</div>
-                    <div className="mt-1 text-[11px] leading-5 opacity-85">{p.subtitleFa}</div>
+                    <div className="mt-1 text-xs leading-5 opacity-85">{p.subtitleFa}</div>
                   </button>
                 );
               })}
@@ -250,7 +250,7 @@ export const LabsScreen: React.FC = () => {
           </section>
 
           {/* Step 2: Urgent Red-Flag Screening */}
-          <section className="space-y-3 rounded-[20px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/60 p-5">
+          <section className="space-y-3 rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/60 p-5">
             <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-danger)]">
               <ShieldAlert className="h-5 w-5" />
               <span>گام ۲ · غربالگری نشانه‌های خطر (مقدم بر اعداد برگه آزمایش)</span>
@@ -279,7 +279,7 @@ export const LabsScreen: React.FC = () => {
                     />
                     <div>
                       <div className="font-bold">{flag.labelFa}</div>
-                      {checked ? <div className="mt-1 text-[11px] font-semibold">{flag.urgentAdviceFa}</div> : null}
+                      {checked ? <div className="mt-1 text-xs font-semibold">{flag.urgentAdviceFa}</div> : null}
                     </div>
                   </label>
                 );
@@ -288,7 +288,7 @@ export const LabsScreen: React.FC = () => {
           </section>
 
           {/* Step 3: Enter Printed Values & Printed Lab Reference Range */}
-          <section className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+          <section className="mano-card space-y-4 p-5">
             <div>
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 گام ۳ · ثبت دقیق عدد و بازه مرجع چاپ‌شده روی برگه آزمایش ({panel.titleFa})
@@ -357,10 +357,10 @@ export const LabsScreen: React.FC = () => {
                         <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)]">
                           {param.labelFa}
                         </div>
-                        <p className="text-[11px] text-[var(--mano-muted)]">{param.parentGuidanceFa}</p>
+                        <p className="text-xs text-[var(--mano-muted)]">{param.parentGuidanceFa}</p>
                       </div>
                       {evalItem ? (
-                        <span className={`rounded-full border px-2.5 py-1 text-[11px] font-extrabold ${badgeClass}`}>
+                        <span className={`rounded-full border px-2.5 py-1 text-xs font-extrabold ${badgeClass}`}>
                           {evalItem.statusLabelFa}
                         </span>
                       ) : null}
@@ -368,7 +368,7 @@ export const LabsScreen: React.FC = () => {
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       <div>
-                        <label className="block text-[11px] font-bold text-[var(--mano-muted)]">
+                        <label className="block text-xs font-bold text-[var(--mano-muted)]">
                           مقدار نتیجه (Result)
                         </label>
                         <input
@@ -382,7 +382,7 @@ export const LabsScreen: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-[var(--mano-muted)]">
+                        <label className="block text-xs font-bold text-[var(--mano-muted)]">
                           واحد (Unit)
                         </label>
                         <select
@@ -398,7 +398,7 @@ export const LabsScreen: React.FC = () => {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-[var(--mano-muted)]">
+                        <label className="block text-xs font-bold text-[var(--mano-muted)]">
                           حداقل مرجع برگه (Min)
                         </label>
                         <input
@@ -412,7 +412,7 @@ export const LabsScreen: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-[var(--mano-muted)]">
+                        <label className="block text-xs font-bold text-[var(--mano-muted)]">
                           حداکثر مرجع برگه (Max)
                         </label>
                         <input
@@ -428,7 +428,7 @@ export const LabsScreen: React.FC = () => {
                     </div>
 
                     {evalItem && evalItem.comparison !== 'INCOMPLETE' ? (
-                      <div className="flex items-start gap-1.5 text-[11px] leading-5 text-[var(--mano-muted)]">
+                      <div className="flex items-start gap-1.5 text-xs leading-5 text-[var(--mano-muted)]">
                         {evalItem.comparison === 'WITHIN_LAB_REF' ? (
                           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--mano-success)]" />
                         ) : (
@@ -446,7 +446,7 @@ export const LabsScreen: React.FC = () => {
 
         {/* Sticky Right Column on Tablet/Desktop: Deterministic Summary + Save + Print + History */}
         <div className="space-y-6 lg:col-span-5">
-          <section className="space-y-4 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs lg:sticky lg:top-4">
+          <section className="mano-card space-y-4 p-5 lg:sticky lg:top-4">
             <SeverityAlert
               severity={urgencySeverity}
               title={reviewResult.headlineFa}
@@ -507,7 +507,7 @@ export const LabsScreen: React.FC = () => {
           {/* Persistent Child Lab History */}
           <section
             data-testid="lab-saved-history"
-            className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs"
+            className="mano-card space-y-3 p-5"
           >
             <div className="font-display-fa flex items-center justify-between gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
               <span className="flex items-center gap-2">
@@ -531,13 +531,13 @@ export const LabsScreen: React.FC = () => {
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="font-bold text-[var(--mano-ink)]">{item.panelTitleFa}</div>
-                        <div className="text-[11px] text-[var(--mano-muted)]">
+                        <div className="text-xs text-[var(--mano-muted)]">
                           {item.childAliasFa} · {item.createdAtLabelFa}
                           {item.labDateFa ? ` · تاریخ نمونه: ${item.labDateFa}` : ''}
                         </div>
                       </div>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
                           item.urgency === 'URGENT_PHYSICIAN_OR_115'
                             ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                             : item.urgency === 'PHYSICIAN_REVIEW_RECOMMENDED'
@@ -554,7 +554,7 @@ export const LabsScreen: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handlePrintSheet(`گزارش آزمایش ${item.panelTitleFa}`, item.summaryTextFa, 'سابقه آزمایش کودک')}
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-[11px] font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
                       >
                         <Printer className="h-3.5 w-3.5" />
                         <span>چاپ / PDF</span>
@@ -569,7 +569,7 @@ export const LabsScreen: React.FC = () => {
                             notify('امکان کپی خودکار فعال نبود.', 'info');
                           }
                         }}
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-[11px] font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
                       >
                         <ClipboardCopy className="h-3.5 w-3.5" />
                         <span>کپی</span>

@@ -62,7 +62,7 @@ export const SeverityAlert: React.FC<SeverityAlertProps> = ({
     <div
       role={severity === 'danger' ? 'alert' : 'status'}
       data-testid={testId}
-      className={`rounded-2xl border p-4 ${palette.container} ${className}`}
+      className={`rounded-[18px] border p-4 ${palette.container} ${className}`}
     >
       <div className="flex items-start gap-3">
         <span

@@ -145,18 +145,20 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
   return (
     <section
       data-testid="home-active-safety-digest"
-      className={`space-y-3 rounded-[22px] border p-4 shadow-[0_4px_18px_rgba(18,43,42,0.04)] sm:p-5 ${
+      className={`rounded-[18px] border ${
+        hasAlerts ? 'space-y-3 p-4 sm:p-5' : 'space-y-2.5 px-4 py-3.5'
+      } ${
         digest.urgentItems.length > 0
           ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
           : digest.cautionItems.length > 0
             ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/45'
-            : 'border-[var(--mano-success-border)] bg-[var(--mano-surface)]'
+            : 'border-[var(--mano-border)] bg-[var(--mano-surface)]'
       }`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
           <span
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] ${
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] ${
               digest.urgentItems.length > 0
                 ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                 : digest.cautionItems.length > 0
@@ -171,10 +173,10 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
             )}
           </span>
           <div>
-            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+            <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">
               پایش ایمنی امروز و سوسپانسیون‌های فعال
             </h2>
-            <p className="text-[11px] text-[var(--mano-muted)]">
+            <p className="text-xs leading-5 text-[var(--mano-muted)]">
               {hasAlerts
                 ? 'وضعیت زنده سوسپانسیون‌ها، کمد داروی خانگی و کم‌آبی/ORS کودک'
                 : 'در داده‌های ثبت‌شده هشدار فعالی یافت نشد؛ این نتیجه تأیید ایمنی یا سلامت کودک نیست.'}
@@ -182,12 +184,12 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => openTarget('medicines')}
             data-testid="home-digest-open-medicines"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-[11px] font-bold text-[var(--mano-ink)] hover:bg-[var(--mano-bg)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary-border)]"
           >
             <BriefcaseMedical className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
             <span>کمد و سوسپانسیون</span>
@@ -196,7 +198,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
             type="button"
             onClick={() => openTarget('symptoms')}
             data-testid="home-digest-open-ors"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 text-[11px] font-bold text-[var(--mano-info-ink)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] transition-colors hover:bg-[var(--mano-info-soft-hover)]"
           >
             <Droplets className="h-3.5 w-3.5" />
             <span>ارزیاب کم‌آبی / ORS</span>

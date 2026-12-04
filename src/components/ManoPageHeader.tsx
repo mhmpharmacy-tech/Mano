@@ -51,8 +51,8 @@ const TONE_MAP: Record<
   gold: {
     borderClass: 'border-[var(--mano-gold-border)]/85',
     gradientClass: 'bg-gradient-to-l from-[var(--mano-gold-soft)]/80 via-[var(--mano-surface)] to-[var(--mano-surface)]',
-    barClass: 'bg-[var(--mano-gold)]',
-    eyebrowClass: 'text-[var(--mano-gold)]',
+    barClass: 'bg-[var(--mano-gold-ink)] dark:bg-[var(--mano-gold)]',
+    eyebrowClass: 'text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]',
     mascotBoxClass: 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/65',
   },
 };
@@ -87,7 +87,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
   return (
     <header
       data-testid={testId}
-      className={`rounded-[22px_22px_36px_22px] border ${tone.borderClass} ${tone.gradientClass} p-4 shadow-[var(--mano-shadow-card)] sm:p-5 ${className}`}
+      className={`rounded-[18px] border ${tone.borderClass} ${tone.gradientClass} p-4 sm:p-5 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -96,7 +96,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           {withMascot ? (
             <span
               aria-hidden="true"
-              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-[15px] border p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-none sm:flex ${tone.mascotBoxClass}`}
+              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-[15px] border p-1.5 sm:flex ${tone.mascotBoxClass}`}
             >
               <img
                 src="/assets/images/mano-orbit-transparent.png"
@@ -109,7 +109,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
 
           <div className="min-w-0 flex-1">
             {eyebrowFa ? (
-              <div className={`text-[11px] font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</div>
+              <div className={`text-xs font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</div>
             ) : null}
             <h1 className="font-display-fa text-lg font-bold text-[var(--mano-ink)] sm:text-xl">
               {titleFa}
@@ -123,7 +123,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[13px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] shadow-2xs transition-all hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-surface-soft)]"
+            className="mano-btn-outline text-xs font-bold"
           >
             <ArrowRight className="h-4 w-4" />
             <span>{backLabelFa}</span>

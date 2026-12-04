@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRight,
   ChevronDown,
   ChevronUp,
   HelpCircle,
@@ -21,6 +20,7 @@ import {
   requestDocumentedQa,
 } from '../api/geminiClient.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
@@ -129,33 +129,20 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
 
   return (
     <div className="space-y-6" data-testid="faq-screen">
-      <div className="mano-page-intro flex flex-wrap items-center justify-between gap-3 bg-gradient-to-l from-[var(--mano-gold-soft)] via-transparent to-transparent p-4 dark:from-[var(--mano-gold-soft)]/70 dark:via-transparent dark:to-transparent">
-        <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-gold-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
-            دانشنامه بالینی مرور‌شده
-          </span>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
-            پرسش‌های متداول مراقبت از کودک و پاسخ مستند
-          </h1>
-          <p className="mt-1 text-xs text-[var(--mano-muted)]">
-            {toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ بالینی مرور‌شده بر پایه منابع معتبر اطفال
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'home' })}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
-        >
-          <ArrowRight className="h-4 w-4" />
-          <span>خانه</span>
-        </button>
-      </div>
+      <ManoPageHeader
+        eyebrowFa="دانشنامه بالینی مرور‌شده"
+        titleFa="پرسش‌های متداول مراقبت از کودک و پاسخ مستند"
+        descriptionFa={`${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ بالینی مرور‌شده بر پایه منابع معتبر اطفال`}
+        accentTone="gold"
+        className="mano-page-intro"
+        onBackHome={() => navigate({ name: 'home' })}
+      />
 
       {/* Grounded Documented AI Q&A Card */}
-      <section className="overflow-hidden rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-xs">
+      <section className="mano-card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)] bg-gradient-to-l from-[var(--mano-primary-soft)]/80 to-[var(--mano-surface-soft)]/60 px-5 py-4 dark:from-[var(--mano-surface-soft)] dark:to-[var(--mano-surface)]">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--mano-primary)] text-[var(--mano-on-primary)] shadow-xs">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
               <Sparkles className="h-5 w-5" />
             </span>
             <div>
@@ -253,19 +240,19 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               ) : null}
 
               {aiResult.citedSourcesFa.length > 0 ? (
-                <div className="border-t border-[var(--mano-success-border)] pt-2 text-[11px] text-[var(--mano-muted)]">
+                <div className="border-t border-[var(--mano-success-border)] pt-2 text-xs text-[var(--mano-muted)]">
                   منابع استنادی: {aiResult.citedSourcesFa.join(' • ')}
                 </div>
               ) : null}
 
-              <p className="text-[11px] text-[var(--mano-muted)]">{aiResult.safetyDisclaimerFa}</p>
+              <p className="text-xs text-[var(--mano-muted)]">{aiResult.safetyDisclaimerFa}</p>
             </div>
           ) : null}
         </form>
       </section>
 
       {/* Search & Filters */}
-      <section className="space-y-3 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 shadow-xs">
+      <section className="mano-card space-y-3 p-5">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="relative md:col-span-2">
             <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[var(--mano-muted)]" />
@@ -298,7 +285,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[38px] rounded-xl border px-3 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                 selectedCategory === cat
                   ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary-border)]'
@@ -325,7 +312,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
         </div>
 
         {filteredFaqs.length === 0 ? (
-          <div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-8 text-center text-sm text-[var(--mano-muted)] shadow-xs">
+          <div className="mano-card p-8 text-center text-sm text-[var(--mano-muted)]">
             موردی با فیلترهای انتخابی پیدا نشد. عبارت جست‌وجو یا رده سنی را تغییر دهید.
           </div>
         ) : (
@@ -334,7 +321,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             return (
               <article
                 key={faq.id}
-                className="overflow-hidden rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] shadow-xs"
+                className="mano-card overflow-hidden"
               >
                 <button
                   type="button"
@@ -353,7 +340,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
                       <HelpCircle className="h-4 w-4" />
                     </span>
                     <div>
-                      <div className="text-[11px] font-semibold text-[var(--mano-muted)]">
+                      <div className="text-xs font-semibold text-[var(--mano-muted)]">
                         {faq.categoryFa} · {faq.ageRelevanceFa}
                       </div>
                       <h3 className="font-display-fa mt-0.5 text-sm font-extrabold leading-6 text-[var(--mano-ink)]">

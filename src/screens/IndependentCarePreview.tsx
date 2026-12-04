@@ -44,7 +44,7 @@ function CareWorkspace({client,role,pharmacyId}: Props) {
       <button className={btn} disabled={busy} onClick={()=>void run(async()=>{await loadProfiles();setView('profile');})}>پرونده کودک</button>
       <button className={btn} disabled={busy||!selected} onClick={()=>void run(async()=>{await refreshCards();setView('care');})}>کارت مراقبت</button>
     </nav>
-    {view==='home'&&<div className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-4 dark:bg-[var(--mano-surface)]">
+    {view==='home'&&<div className="rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-4 dark:bg-[var(--mano-surface)]">
       <h3 className="font-display-fa font-bold">ادامه مراقبت قبلی</h3>
       <button className={btn} disabled={busy} onClick={()=>void run(async()=>{await loadProfiles();setView('profile');})}>انتخاب پرونده آزمایشی</button>
     </div>}
@@ -69,7 +69,7 @@ function CareWorkspace({client,role,pharmacyId}: Props) {
       {cards.length===0&&<p>کارت قابل مشاهده وجود ندارد.</p>}
       {cards.map(c=>{
         const next=role==='parent'?(c.state==='issued'?'acknowledged':c.state==='acknowledged'?'followup_requested':null):c.state==='followup_requested'?'closed':null;
-        return <article key={c.id} className="space-y-2 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 shadow-xs">
+        return <article key={c.id} className="space-y-2 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4">
           <h3 className="font-display-fa font-bold">کارت مراقبت نمونه</h3><p>{labels[c.state]}</p>
           {next&&<button className={btn} disabled={busy} onClick={()=>void run(async()=>{await client.transitionCare(selected,c.id,next);await refreshCards();})}>{next==='acknowledged'?'تأیید دریافت':next==='followup_requested'?'درخواست پیگیری':'بستن پیگیری آزمایشی'}</button>}
         </article>;

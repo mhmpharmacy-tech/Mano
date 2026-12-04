@@ -162,13 +162,13 @@ test('probiotic dossier distinguishes strain-specific evidence, competing guidel
  assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/36219218/'));
 });
 
-
 test('cough review preserves botanical, pediatric age and Asmavit identity boundaries',()=>{
  const d=registry.dossiers.find(x=>x.id==='pediatric_cough_herbal_and_cold');assert.ok(d);assert.equal(d.productKeys.length,10);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
  assert.match(d.scopeFa,/آسماویت.*تعارض دسته‌بندی.*نه درمان سرفه یا آسم/);
- assert.ok(d.warningsFa.some(w=>w.includes('پلارگونیوم')&&w.includes('۶ سالگی')&&w.includes('مصرف سنتی')));
+ assert.ok(d.warningsFa.some(w=>w.includes('پلارگونیوم')&&w.includes('زیر ۳ سال')&&w.includes('۳ تا ۵ سال')&&w.includes('مصرف سنتی')&&w.includes('منتقل نمی‌شوند')));
  assert.ok(d.warningsFa.some(w=>w.includes('آسماویت')&&w.includes('داروی نجات‌بخش')));
  assert.ok(d.interactionsFa.some(w=>w.includes('استامینوفن')&&w.includes('به معنی وجود این مواد')));
  assert.ok(d.sources.some(s=>s.url==='https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds'));
+ assert.ok(d.sources.some(s=>s.url==='https://www.ema.europa.eu/system/files/documents/herbal-monograph/pelargonii-radix-mo_en.pdf'));
  assert.equal(catalogIdentityConflict('family:asmavit-vitabiotics')?.clinicalApproved,false);
 });

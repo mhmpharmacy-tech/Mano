@@ -18,7 +18,7 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
   const testIds = { profile: 'my-child-screen', desk: 'ask-pharmacist-screen', cards: 'care-cards-screen' };
   return (
     <div className="space-y-5" data-testid={testIds[surface]}>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-success-border)]/75 bg-gradient-to-l from-[var(--mano-primary-soft)]/80 via-[var(--mano-bg)] to-[var(--mano-surface)] p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-success-border)]/75 bg-gradient-to-l from-[var(--mano-primary-soft)]/80 via-[var(--mano-bg)] to-[var(--mano-surface)] p-4">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
             <ShieldCheck className="h-5 w-5" />
@@ -54,7 +54,7 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
         fallback={
           <p
             role="status"
-            className="rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 text-center text-sm text-[var(--mano-muted)]"
+            className="mano-card p-5 text-center text-sm text-[var(--mano-muted)]"
           >
             در حال آماده‌سازی حساب…
           </p>

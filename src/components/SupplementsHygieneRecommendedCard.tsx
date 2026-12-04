@@ -92,7 +92,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
         <button
           type="button"
           onClick={() => setActiveGroup('supplements')}
-          className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-extrabold transition-colors ${
             activeGroup === 'supplements'
               ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
@@ -104,7 +104,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
         <button
           type="button"
           onClick={() => setActiveGroup('hygiene')}
-          className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-extrabold transition-colors ${
             activeGroup === 'hygiene'
               ? 'border-[var(--mano-success)] bg-[var(--mano-success)] text-[var(--mano-on-primary)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
@@ -148,7 +148,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 </div>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-primary-soft)]/80 px-2.5 py-1 text-[11px] font-bold text-[var(--mano-primary)]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-primary-soft)]/80 px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)]">
               <span>جدول ترکیبات</span>
               <ChevronLeft className="h-3.5 w-3.5" />
             </span>
@@ -236,7 +236,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               <p className="mt-1.5 text-xs leading-6 text-[var(--mano-ink)] dark:text-[var(--mano-info-ink)]">
                 {selectedProduct.recommendedDosageFa}
               </p>
-              <p className="mt-1 text-[11px] font-semibold text-[var(--mano-muted)]">
+              <p className="mt-1 text-xs font-semibold text-[var(--mano-muted)]">
                 زمان‌بندی: {selectedProduct.dosageTimingFa}
               </p>
             </div>
@@ -269,7 +269,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               ))}
             </ul>
 
-            <p className="text-[11px] text-[var(--mano-muted)]">
+            <p className="text-xs text-[var(--mano-muted)]">
               منبع علمی: {selectedProduct.sourceLabelFa}
             </p>
 

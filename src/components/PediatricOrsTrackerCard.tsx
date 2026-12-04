@@ -94,7 +94,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
   return (
     <section
       data-testid="pediatric-ors-tracker-card"
-      className="space-y-4 rounded-[22px] border border-[var(--mano-info-border)] bg-[var(--mano-surface)] p-5 shadow-[0_4px_20px_rgba(18,43,42,0.04)]"
+      className="mano-card space-y-4 border-[var(--mano-info-border)] p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
             </p>
           </div>
         </div>
-        <span className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${tierStyles.badge}`}>
+        <span className={`rounded-full px-3 py-1 text-xs font-extrabold ${tierStyles.badge}`}>
           {ageUnder2 === null && assessment.tier !== 'SEVERE_RED_FLAG' ? 'بازه سنی را مشخص کنید' : assessment.badgeFa}
         </span>
       </div>
@@ -134,7 +134,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
             }}
             data-testid="ors-weight-input"
             placeholder="مثلاً ۱۲.۵"
-            className="min-h-[44px] w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3 text-xs text-[var(--mano-ink)]"
+            className="mano-input text-xs"
           />
         </div>
 
@@ -171,7 +171,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3">
-          <div className="text-[11px] font-bold text-[var(--mano-ink)]">پوشک خیس در ۸ ساعت اخیر</div>
+          <div className="text-xs font-bold text-[var(--mano-ink)]">پوشک خیس در ۸ ساعت اخیر</div>
           <div className="flex flex-wrap gap-1.5">
             {[0, 1, 2, 3].map((val) => (
               <button
@@ -179,7 +179,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
                 type="button"
                 onClick={() => setWetDiapers(val)}
                 data-testid={`ors-diapers-${val}`}
-                className={`min-h-[40px] min-w-[44px] rounded-[10px] border px-2.5 text-xs font-bold ${
+                className={`min-h-[44px] min-w-[44px] rounded-[12px] border px-2.5 text-xs font-bold ${
                   wetDiapers === val
                     ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -192,7 +192,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
         </div>
 
         <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3">
-          <div className="text-[11px] font-bold text-[var(--mano-ink)]">نوبت استفراغ در ۲۴ ساعت</div>
+          <div className="text-xs font-bold text-[var(--mano-ink)]">نوبت استفراغ در ۲۴ ساعت</div>
           <div className="flex flex-wrap gap-1.5">
             {[
               { v: 0, label: '۰' },
@@ -205,7 +205,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
                 type="button"
                 onClick={() => setVomitingCount(opt.v)}
                 data-testid={`ors-vomit-${opt.v}`}
-                className={`min-h-[40px] rounded-[10px] border px-2.5 text-xs font-bold ${
+                className={`min-h-[44px] rounded-[12px] border px-2.5 text-xs font-bold ${
                   vomitingCount === opt.v
                     ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -218,7 +218,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
         </div>
 
         <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3">
-          <div className="text-[11px] font-bold text-[var(--mano-ink)]">نوبت اسهال در ۲۴ ساعت</div>
+          <div className="text-xs font-bold text-[var(--mano-ink)]">نوبت اسهال در ۲۴ ساعت</div>
           <div className="flex flex-wrap gap-1.5">
             {[
               { v: 0, label: '۰' },
@@ -231,7 +231,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
                 type="button"
                 onClick={() => setDiarrheaCount(opt.v)}
                 data-testid={`ors-diarrhea-${opt.v}`}
-                className={`min-h-[40px] rounded-[10px] border px-2.5 text-xs font-bold ${
+                className={`min-h-[44px] rounded-[12px] border px-2.5 text-xs font-bold ${
                   diarrheaCount === opt.v
                     ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
@@ -295,7 +295,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
           {assessment.tier === 'SEVERE_RED_FLAG' ? (
             <a
               href="tel:115"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-[var(--mano-danger)] px-3.5 text-xs font-extrabold text-white"
+              className="mano-btn-danger text-xs font-extrabold"
             >
               <PhoneCall className="h-4 w-4" />
               <span>تماس فوری ۱۱۵</span>
@@ -325,13 +325,13 @@ export const PediatricOrsTrackerCard: React.FC = () => {
           ))}
         </ul>
 
-        <div className="rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/85 px-3 py-2 text-[11px] leading-5 text-[var(--mano-muted)]">
+        <div className="rounded-[10px] border border-[var(--mano-border)] bg-[var(--mano-surface)]/85 px-3 py-2 text-xs leading-5 text-[var(--mano-muted)]">
           <strong className="font-bold text-[var(--mano-ink)]">نکته آماده‌سازی ساشه ORS ایران: </strong>
           {assessment.orsPreparationWarningFa}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span className="text-[10px] font-medium text-[var(--mano-muted)]" dir="ltr">
+          <span className="text-xs font-medium text-[var(--mano-muted)]" dir="ltr">
             {assessment.citationFa}
           </span>
           <button
@@ -339,7 +339,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
             onClick={handleSave}
             disabled={ageUnder2 === null}
             data-testid="ors-save-assessment-btn"
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)]"
+            className="mano-btn-primary text-xs font-bold"
           >
             <Save className="h-4 w-4" />
             <span>{savedNotice ? 'در خلاصه امروز ثبت شد' : 'ثبت وضعیت کم‌آبی در گزارش امروز'}</span>

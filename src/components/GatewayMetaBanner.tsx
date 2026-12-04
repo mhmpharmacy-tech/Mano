@@ -26,7 +26,7 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
   return (
     <div
       data-testid="ai-gateway-meta-banner"
-      className={`rounded-2xl border p-3 text-[11px] leading-5 space-y-1 ${containerStyle}`}
+      className={`rounded-[18px] border p-3 text-xs leading-5 space-y-1 ${containerStyle}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
         <span className="inline-flex items-center gap-1.5">

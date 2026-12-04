@@ -12,14 +12,14 @@ import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.t
 import {InlineIranianSyringeCalculator,CatalogHiddenOverlapPanel} from './IranianDosingAndOverlapPanels.tsx';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
-const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface-soft)] dark:text-[var(--mano-ink)]';
+const field='mano-input';
 const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
  const [lot,setLot]=useState('');
  const notice=recallNotices.find(n=>n.productKey===productKey);
  if(!notice&&productKey!=='family:alfamino-400-recall-review')return null;
  const result=checkHistoricalRecall(productKey,lot);
- return <section className="space-y-2 rounded-xl border border-[#D6B986] p-3" aria-label="بازبینی فراخوان تاریخی">
+ return <section className="space-y-2 rounded-[14px] border border-[var(--mano-gold-border)] p-3" aria-label="بازبینی فراخوان تاریخی">
  <h4 className="font-bold">بررسی سری ساخت — فراخوان تاریخی</h4>
  <p className="text-xs">تاریخ اطلاعیه: ۱ بهمن ۱۴۰۴ · داده ایستا؛ بررسی ابلاغیه جاری و بسته واقعی الزامی است.</p>
  <label className="block text-xs">شماره LOT روی بسته<input dir="ltr" className={field} maxLength={64} value={lot} onChange={e=>setLot(e.target.value)} autoComplete="off" spellCheck={false}/></label>
@@ -33,12 +33,12 @@ function IngredientReference({p}:{p:UnifiedProduct}){
  if(!r){
   const dossier=import.meta.env.VITE_MANO_CATALOG_REVIEW==='true'?internationalDossierFor(p):null;
   if(dossier){
-   return <details className="space-y-2 border-t border-[#DCE5DD] py-3 dark:border-[#264148]" data-testid="international-clinical-dossier">
+   return <details className="space-y-2 border-t border-[var(--mano-border)] py-3" data-testid="international-clinical-dossier">
    <summary className="cursor-pointer font-bold">پیش‌نویس پرونده علمی — بازبینی داخلی داروساز</summary>
-   <p className="rounded-lg border border-[#D6B986] bg-[#FFF8EB] px-2.5 py-1.5 text-xs font-bold text-[#7A4F0B] dark:border-[#6B5324] dark:bg-[#2B2214] dark:text-[#F4D599]">منابع و برچسب ایران هنوز تأیید نهایی نشده‌اند؛ این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست.</p>
+   <p className="rounded-lg border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--mano-gold-ink)]">منابع و برچسب ایران هنوز تأیید نهایی نشده‌اند؛ این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست.</p>
    <p className="font-bold">{dossier.classNameFa}</p>
    <p className="text-xs leading-6">{dossier.scopeFa}</p>
-   <p className="text-xs font-semibold text-[#9E3C2C] dark:text-[#F2A699]">محدودیت سنی: {dossier.ageRestrictionFa}</p>
+   <p className="text-xs font-semibold text-[var(--mano-danger)]">محدودیت سنی: {dossier.ageRestrictionFa}</p>
    <h5 className="font-bold text-xs">هشدارهای پیشنهادی برای بازبینی</h5>
    <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.warningsFa.map(w=><li key={w}>{w}</li>)}</ul>
    <h5 className="font-bold text-xs">تداخلات مهم</h5>
@@ -52,7 +52,7 @@ function IngredientReference({p}:{p:UnifiedProduct}){
   }
   return <p className="text-xs border-t py-2" data-testid="ingredient-reference-unavailable">مرجع علمی اختصاصی این فرآورده هنوز متصل یا قابل نمایش نیست؛ هویت، تعارض منابع و برچسب نیازمند بررسی داروساز است.</p>;
  }
- return <details className="space-y-2 border-t border-[#DCE5DD] py-3" data-testid="ingredient-reference-review">
+ return <details className="space-y-2 border-t border-[var(--mano-border)] py-3" data-testid="ingredient-reference-review">
  <summary className="cursor-pointer font-bold">مرجع علمی مادهٔ مؤثره — پیش‌نویس بازبینی</summary>
  <p className="text-xs">مرجع بین‌المللی مادهٔ مؤثره؛ نه برچسب ایرانی، نه دستور مصرف یا تأیید بالینی.</p>
  {!p.reportedIdentity?.strength&&<p className="text-xs font-bold" data-testid="ingredient-strength-unverified">غلظت یا قدرت دقیق این فرآورده مشخص نیست؛ از این مرجع برای محاسبهٔ مقدار مصرف استفاده نشود.</p>}
@@ -80,14 +80,14 @@ function QuantitativeEvidenceReview({productKey}:{productKey:string}){
  if(!records.length)return null;
  const safe=records.every(r=>r.clinicalApproved===false&&r.labelVerified===false&&r.eligibleForDoseCalculation===false&&r.dose===null&&Object.hasOwn(compositionScopeLabels,r.scope)&&r.entries.length>0&&r.entries.every(e=>[e.component,e.componentFa,e.valueText,e.basisText].every(v=>typeof v==='string'&&v.trim().length>0))&&/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/|$)/i.test(r.sourceUrl));
  if(!safe)return <p role="status">شواهد کمی این فرآورده معتبر نیست؛ نمایش متوقف شد.</p>;
- return <details className="space-y-3 border-t border-[#DCE5DD] py-3" data-testid="quantitative-evidence-review">
+ return <details className="space-y-3 border-t border-[var(--mano-border)] py-3" data-testid="quantitative-evidence-review">
  <summary className="cursor-pointer font-bold">ترکیبات کمی گزارش‌شده — بازبینی داروساز ({records.length})</summary>
  <p className="text-xs font-bold">فقط بازبینی منابع؛ نه دوز، نه غلظت تأییدشده و نه مبنای جایگزینی. مقادیر منابع جداگانه‌اند؛ مبنای نامشخص یا متعارض را تبدیل نکنید.</p>
- {records.map((r,i)=><section key={r.id} className="space-y-2 border-t py-2" data-testid="quantitative-source">
+ {records.map((r,i)=><section key={r.id} className="space-y-2 border-t border-[var(--mano-border)] py-2" data-testid="quantitative-source">
  <h5 className="font-bold text-sm">منبع {i+1} · {compositionScopeLabels[r.scope]}</h5>
  <table className="w-full table-fixed text-start text-xs leading-6">
  <thead><tr>{['ترکیب / نام منبع','مقدار گزارش‌شده','مبنای مقدار'].map(label=><th key={label} scope="col" className="p-1 text-start">{label}</th>)}</tr></thead>
- <tbody>{r.entries.map((e,j)=><tr key={j} className="border-b border-[#C7D6CF] dark:border-[#476260]"><th scope="row" className="p-1 break-words text-start"><bdi>{e.componentFa}</bdi><p dir="ltr" className="text-xs font-normal break-words">{e.component}</p></th><td className="p-1 break-words"><bdi>{e.valueText}</bdi>{e.detail&&<p dir="ltr" className="break-all text-xs">شکل درج‌شده در برچسب: {e.detail}</p>}</td><td className="p-1 break-words"><bdi>{e.basisText}</bdi></td></tr>)}</tbody>
+ <tbody>{r.entries.map((e,j)=><tr key={j} className="border-b border-[var(--mano-border)]"><th scope="row" className="p-1 break-words text-start"><bdi>{e.componentFa}</bdi><p dir="ltr" className="text-xs font-normal break-words">{e.component}</p></th><td className="p-1 break-words"><bdi>{e.valueText}</bdi>{e.detail&&<p dir="ltr" className="break-all text-xs">شکل درج‌شده در برچسب: {e.detail}</p>}</td><td className="p-1 break-words"><bdi>{e.basisText}</bdi></td></tr>)}</tbody>
  </table>
  {r.notes.map((note,j)=><p key={j} dir="auto" className="text-xs break-words">{note}</p>)}
  <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline break-all text-xs" dir="ltr">{r.sourceUrl}</a>
@@ -103,8 +103,8 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  const standardDosing=p.clinicalApproved===true&&p.labelVerified===true?iranianStandardDosingMatch(p):null;
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
- {conflict&&<section role="alert" data-testid="product-identity-conflict" className="space-y-1 rounded-xl border border-[#DF8A7B] bg-[#FDF1EE] p-3 text-xs text-[#7D2618] dark:border-[#7B3A30] dark:bg-[#2F1A18] dark:text-[#F7C2B8]"><h5 className="font-bold">هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده</h5><p className="leading-6">{conflict.reason}</p><p className="font-bold">تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.</p>{conflict.sources.map((url,i)=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض {i+1}</a>)}</section>}
- {standardDosing&&<section data-testid="iranian-standard-dosing-ready" className="space-y-1 rounded-xl border border-[#7DBAA8] bg-[#ECF8F3] p-3 text-xs text-[#11483A] dark:border-[#2C6B5C] dark:bg-[#132B27] dark:text-[#B9EBDC]"><h5 className="font-bold">مرجع دوز استاندارد — کنترل بالینی و برچسب الزامی</h5><p className="font-semibold">{standardDosing.titleFa} · غلظت: {standardDosing.concentrationFa}</p><p className="leading-6">{standardDosing.dosingRuleFa}</p><p className="leading-6">فاصله مصرف: {standardDosing.intervalFa}</p><p className="leading-6">حد سنی: {standardDosing.ageLimitFa}</p><p className="leading-6 opacity-90">{standardDosing.safetyNoteFa}</p>{standardDosing.calibratedFormulation&&<InlineIranianSyringeCalculator formulation={standardDosing.calibratedFormulation}/>}</section>}
+ {conflict&&<section role="alert" data-testid="product-identity-conflict" className="space-y-1 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]"><h5 className="font-bold">هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده</h5><p className="leading-6">{conflict.reason}</p><p className="font-bold">تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.</p>{conflict.sources.map((url,i)=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض {i+1}</a>)}</section>}
+ {standardDosing&&<section data-testid="iranian-standard-dosing-ready" className="space-y-1 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-xs text-[var(--mano-ink)]"><h5 className="font-bold text-[var(--mano-primary)]">مرجع دوز استاندارد — کنترل بالینی و برچسب الزامی</h5><p className="font-semibold">{standardDosing.titleFa} · غلظت: {standardDosing.concentrationFa}</p><p className="leading-6">{standardDosing.dosingRuleFa}</p><p className="leading-6">فاصله مصرف: {standardDosing.intervalFa}</p><p className="leading-6">حد سنی: {standardDosing.ageLimitFa}</p><p className="leading-6 opacity-90">{standardDosing.safetyNoteFa}</p>{standardDosing.calibratedFormulation&&<InlineIranianSyringeCalculator formulation={standardDosing.calibratedFormulation}/>}</section>}
  <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
  {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
  <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
@@ -185,9 +185,9 @@ function EvidenceComparison({pair}:{pair:UnifiedProduct[]}) {
  return <section aria-label="مقایسه مستندات" className="space-y-2" data-testid="product-comparison">
   <table className="w-full table-fixed border-collapse text-start text-xs leading-6">
    <caption className="pb-2 text-start font-bold text-base">مقایسه مشخصات گزارش‌شده</caption>
-   <thead><tr className="bg-[#E1F3F0] dark:bg-[#19383A]"><th scope="col" className="w-1/4 p-2 text-start">مشخصه</th>
+   <thead><tr className="bg-[var(--mano-primary-soft)]"><th scope="col" className="w-1/4 p-2 text-start">مشخصه</th>
     {pair.map(p=><th key={p.key} scope="col" className="break-words p-2 text-start"><span title={p.name}>{p.name.split(/ — |،/)[0]}</span></th>)}</tr></thead>
-   <tbody>{rows.filter(([,get])=>pair.some(p=>get(p))).map(([label,get])=><tr key={label} className="border-b border-[#C7D6CF] dark:border-[#476260]">
+   <tbody>{rows.filter(([,get])=>pair.some(p=>get(p))).map(([label,get])=><tr key={label} className="border-b border-[var(--mano-border)]">
     <th scope="row" className="p-2 text-start">{label}</th>
     {pair.map(p=><td className="break-words p-2 align-top" key={p.key}><bdi>{get(p)||'نامشخص'}</bdi></td>)}
    </tr>)}</tbody>
@@ -222,7 +222,7 @@ export function UnifiedProductReviewDesk(){
  const pair=useMemo(()=>conflictSelection?null:compareUnifiedProducts(selected),[selected,conflictSelection]);
  const reset=()=>{setPage(0);setDetail('');};
  const current=results.slice(page*12,page*12+12);
- return <details className="space-y-4 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface)] dark:text-[var(--mano-ink)]" data-testid="unified-product-review">
+ return <details className="mano-card space-y-4 p-4" data-testid="unified-product-review">
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
  {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
  <p className="text-sm leading-6">{data.items.length.toLocaleString('fa-IR')} رکورد منبع، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>
@@ -233,8 +233,8 @@ export function UnifiedProductReviewDesk(){
  {selected.length>0&&<div className="space-y-1 text-xs"><p>انتخاب فعلی: {selected.map(k=>data.items.find(p=>p.key===k)?.name??k).join(' / ')}</p><button type="button" className="min-h-[44px] underline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>}
  {conflictSelection?<p role="alert">مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.</p>:<><IngredientOverlapReview keys={selected}/><CatalogHiddenOverlapPanel products={selected.map(k=>data.items.find(p=>p.key===k)).filter((p):p is UnifiedProduct=>Boolean(p))}/></>}
  {selected.length===2 && !conflictSelection && (pair?<EvidenceComparison pair={pair}/>:<p role="status">مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.</p>)}
- <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={!!catalogIdentityConflict(p.key)||(selected.length>=2&&!selected.includes(p.key))} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
- <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="min-h-[44px] rounded-lg border px-3" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
+ <div className="divide-y divide-[var(--mano-border)]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex min-h-[44px] items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={!!catalogIdentityConflict(p.key)||(selected.length>=2&&!selected.includes(p.key))} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
+ <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="mano-btn-outline disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="mano-btn-outline disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="mano-btn-outline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
  </>}
  </details>;
 }
