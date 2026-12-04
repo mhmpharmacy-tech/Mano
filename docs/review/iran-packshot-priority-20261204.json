@@ -300,13 +300,26 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://irteb.com/herbal/THYMEX.htm"
+        "https://irteb.com/herbal/THYMEX.htm",
+        "https://aradbranding.com/fa/timex-thyme-syrup-price/",
+        "https://www.medicib.com/product/717/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "VISUAL_REFERENCE_INSPECTED_PACK_VOLUME_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "imageUrl": "https://fsn1.your-objectstorage.com/aradbranding-fa-uploads/topics/16725576196746.jpg",
+        "sourcePageUrl": "https://aradbranding.com/fa/timex-thyme-syrup-price/",
+        "originalVisuallyInspected": true,
+        "note": "Visible Iran Darouk blue/cream ordinary Thymex carton, thyme graphic. Exact volume cannot be safely resolved from thumbnail; market lists 140 mL, older variants reported. Do not infer label or conflate sugar-free.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:thymex-plus-irandarouk-140",
@@ -321,13 +334,27 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "https://darukala.ir/iran-darouk-thymex-plus-syrup",
+        "https://www.medicib.com/product/699/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-140-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C",
+        "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%88-%D8%AE%D9%84/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "VISUAL_REFERENCE_INSPECTED_PACK_VOLUME_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "imageUrl": "https://darukala.ir/image/catalog/Brands/Iran%20Darouk/Thymex-Plus/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9.jpg",
+        "sourcePageUrl": "https://darukala.ir/iran-darouk-thymex-plus-syrup",
+        "originalVisuallyInspected": true,
+        "note": "Yellow/white Thymex Plus carton and amber bottle, honey marking, Iran Darouk. Exact 140 mL volume not independently legible; reference page access blocked (403). No reconstruction or exact SKU approval.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:chymublock-kimazi-5",
@@ -488,13 +515,25 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/"
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/",
+        "https://www.nestle.ir/fa/brands/nan-lf"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "MANUFACTURER_PACK_TRANSITION_REFERENCE_INSPECTED_PENDING_ASSET",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/webp_image/public/2024-08/NAN-LF_0.jpg.webp?itok=Lk1O8QnC",
+        "observed": "Official Nestle Iran transition graphic shows old NAN AL 110 at left and new NAN EXPERTpro Lactose Free at right with Persian new name/packaging arrow. Crop right tin only if source suitable; no formulation equivalence inferred. Manufacturer page describes 400 g NAN LF, Netherlands, milk-derived whey and casein, not CMPA formula.",
+        "originalAcquired": false,
+        "candidatePrepared": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:sam-health-colostrum-lysine-30",

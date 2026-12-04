@@ -210,3 +210,11 @@ test('Peliom and Peliom Plus storage reports are independent and do not infer op
  }
  assert.notDeepEqual(productStorageEvidence('family:peliom-behshad')?.sources,productStorageEvidence('family:peliom-plus-behshad-120')?.sources);
 });
+
+
+test('Thymex variants and Nestle formula storage remain scope-specific',()=>{
+ const ordinary=productStorageEvidence('family:thymex-irandarouk');assert.ok(ordinary);assert.match(ordinary.before,/۲۵/);assert.match(ordinary.discard,/مشخص نشده/);
+ const plus=productStorageEvidence('family:thymex-plus-irandarouk-140');assert.ok(plus);assert.match(plus.before,/تعارض.*۲۵.*۳۰/);assert.match(plus.discard,/مشخص نشده/);
+ for(const key of ['family:nan-expertpro-lf','family:nan-comfort']){const r=productStorageEvidence(key);assert.ok(r);assert.match(r.discard,/۳ هفته/);assert.match(r.after,/باقیمانده.*دور ریخته/);}
+ const conflict=catalogIdentityConflict('base:nan-al110');assert.ok(conflict);assert.match(conflict.reason,/تغییر نام و بسته‌بندی/);assert.equal(conflict.clinicalApproved,false);
+});
