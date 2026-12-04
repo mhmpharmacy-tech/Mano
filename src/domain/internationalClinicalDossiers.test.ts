@@ -120,3 +120,22 @@ test('WHO 2024 zinc guidance distinguishes historical dose, therapeutic UL and d
  assert.ok(z.warningsFa.some(w=>w.includes('UL')&&w.includes('درمان پزشکی')));
  assert.ok(z.interactionsFa.some(w=>w.includes('آنتی‌بیوتیک حداقل ۲ ساعت پیش از زینک')&&w.includes('۴ تا ۶ ساعت پس از')));
 });
+
+
+test('iron dossier distinguishes suspected poisoning, inflammation and formulation-specific AAP evidence',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_iron_drops_and_liposomal');assert.ok(d);assert.equal(d.productKeys.length,5);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.ok(d.warningsFa.some(w=>w.includes('مقدار نامشخص')&&w.includes('رفع موقت علائم')));
+ assert.ok(d.warningsFa.some(w=>w.includes('فریتین طبیعی')&&w.includes('التهاب')));
+ assert.ok(d.warningsFa.some(w=>w.includes('AAP')&&w.includes('فروس سولفات')&&w.includes('به لیپوزومال')&&w.includes('منتقل نشود')));
+ assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/42324084/'));
+});
+
+
+test('vitamin AD review distinguishes early vitamin D from local combined products and preformed vitamin A UL',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_vitamin_ad_drops');assert.ok(d);assert.equal(d.productKeys.length,6);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.match(d.ageRestrictionFa,/روزهای نخست.*ایران/);
+ assert.ok(d.warningsFa.some(w=>w.includes('۴۰۰ IU/day')&&w.includes('۱۰۰۰ IU/day')&&w.includes('۱۵۰۰ IU/day')));
+ assert.ok(d.warningsFa.some(w=>w.includes('پیش‌ساخته')&&w.includes('۶۰۰ mcg RAE/day')&&w.includes('کاروتنوئید')));
+ assert.ok(d.warningsFa.some(w=>w.includes('۳۲ اونس')&&w.includes('۲۸ اونس')&&w.includes('ایران')));
+ assert.ok(d.warningsFa.some(w=>w.includes('WHO')&&w.includes('۱ تا ۵ ماه')&&w.includes('۶ تا ۵۹ ماه')));
+});
