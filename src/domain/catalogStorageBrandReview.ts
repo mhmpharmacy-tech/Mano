@@ -18,3 +18,10 @@ export function productStorageEvidence(key:string){
  const r=matches[0];
  return r.before&&r.after&&r.discard&&r.sources.length&&r.sources.every(s=>s.startsWith('https://'))?r:undefined;
 }
+
+/** Unresolved source discrepancies are separate from the immutable intake. */
+export function catalogIdentityConflict(key:string){
+ if(registry.schemaVersion!==1||registry.mode!=='review_only')return undefined;
+ const matches=registry.identityConflicts.filter(r=>r.key===key&&r.status==='unresolved'&&r.clinicalApproved===false&&r.reason.trim()&&r.sources.length>0&&r.sources.every(s=>s.startsWith('https://')));
+ return matches[0];
+}
