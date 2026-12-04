@@ -111,3 +111,12 @@ test('original main identity conflict evidence remains available', () => {
   assert.ok(conflict.sources.length >= 2);
  }
 });
+
+
+test('WHO 2024 zinc guidance distinguishes historical dose, therapeutic UL and drug timing without activation',()=>{
+ const z=registry.dossiers.find(d=>d.id==='pediatric_zinc_liquid');assert.ok(z);assert.equal(z.productKeys.length,7);assert.equal(z.iranLabelVerified,false);assert.equal(z.clinicalApproved,false);assert.equal(z.doseCalculationEligible,false);
+ assert.ok(z.warningsFa.some(w=>w.includes('۵ mg/day')&&w.includes('قطعیت پایین')&&w.includes('ORS')));
+ assert.ok(z.sources.some(s=>s.url==='https://www.who.int/publications/i/item/9789240103412'));
+ assert.ok(z.warningsFa.some(w=>w.includes('UL')&&w.includes('درمان پزشکی')));
+ assert.ok(z.interactionsFa.some(w=>w.includes('آنتی‌بیوتیک حداقل ۲ ساعت پیش از زینک')&&w.includes('۴ تا ۶ ساعت پس از')));
+});

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "base:vivakids-zinc-plus",
+    "base:alhavi-neo-zinc",
+    "base:alborzdarou-zinc-sulfate",
+    "base:razak-zinc-sulfate-5",
+    "base:razak-zinc-sulfate-10",
+    "base:abyan-liqo-zinc",
+    "base:hihealth-zinc-sulfate-drops"
+  ],
+  "findings": [
+    "WHO 2024 supersedes historical higher zinc dose recommendation for the stated diarrhoea population; 5 mg daily, 10–14 days, conditional, low certainty.",
+    "NIH ODS describes antibiotic timing relative to zinc, iron >=25 mg coadministration effect and penicillamine separation. Do not generalize to all mineral combinations or equate dietary UL with therapeutic dosing."
+  ],
+  "sources": [
+    {
+      "url": "https://www.who.int/publications/i/item/9789240103412",
+      "access": "Public guideline landing page indexed summary",
+      "scope": "Publication date and change in dose"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK611549/table/fm-ch2.tab2/?report=objectonly",
+      "access": "Search-indexed guideline table excerpt; full page not independently opened",
+      "scope": "Dose, age, indication, certainty"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK611550/",
+      "access": "Search-indexed recommendation excerpt; direct access blocked by CAPTCHA",
+      "scope": "10–14 day duration and historic higher dose"
+    },
+    {
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "access": "Search-indexed official factsheet excerpts; direct retrieval failed",
+      "scope": "Drug interaction timing and iron threshold"
+    }
+  ],
+  "limitations": [
+    "No full UpToDate or Medscape topic independently verified in this batch.",
+    "Iran local product label, elemental concentration and implementation of WHO guidance require independent clinical review."
+  ],
+  "iranLabelVerified": false,
+  "clinicalApproved": false,
+  "doseCalculationEligible": false
+}
