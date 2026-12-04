@@ -27,7 +27,7 @@ object ExpectedRecovery {
         id = RecoveryScenarioId.ANTIBIOTIC_COURSE,
         shortTitleFa = "دوره آنتی‌بیوتیک",
         titleFa = "مسیر بهبودی در مصرف آنتی‌بیوتیک تجویزی کودک",
-        typicalTimelineFa = "۴۸ تا ۷۲ ساعت افت تب • ۷ تا ۱۰ روز دوره کامل",
+        typicalTimelineFa = "زمان پاسخ و طول دوره بر اساس تشخیص و نسخه متفاوت است",
         expectedCourseFa = listOf(
           "تب و بی‌حالی در عفونت‌های باکتریایی پاسخ‌گو معمولاً طی ۴۸ تا ۷۲ ساعت پس از شروع منظم دارو کاهش می‌یابد.",
           "بهبود اشتها و انرژی کودک ممکن است ۲ تا ۳ روز پس از کاهش تب به تدریج برگردد.",
@@ -39,7 +39,7 @@ object ExpectedRecovery {
         redFlagEscalationFa =
           "تداوم تب بالا پس از ۷۲ ساعت مصرف منظم، بروز کهیر یا تورم لب/پلک، یا اسهال شدید آبکی و خونی.",
         doNotDoFa =
-          "باقی‌مانده شربت آماده‌شده پس از پایان دوره یا گذشت ۷ تا ۱۴ روز در یخچال (طبق برچسب برند) را نگهداری نکنید.",
+          "شرایط و مدت نگهداری سوسپانسیون آماده‌شده را از برچسب همان فرآورده بررسی کنید؛ باقی‌مانده را برای بیماری بعدی نگه ندارید.",
       ),
       RecoveryTrajectoryGuide(
         id = RecoveryScenarioId.POST_VIRAL_COUGH,
@@ -71,7 +71,7 @@ object ExpectedRecovery {
           "محلول ORS آماده را حداکثر تا ۲۴ ساعت در ظرف دربسته در یخچال نگه دارید و تا برگشت ادرار منظم جبران مایعات را ادامه دهید.",
         mildExpectedFa = "کودک هوشیار است، مایعات جرعه‌جرعه را نگه می‌دارد و هر ۶ تا ۸ ساعت ادرار روشن دارد.",
         redFlagEscalationFa =
-          "نداشتن ادرار بیش از ۶ تا ۸ ساعت، گریه بدون اشک، گودی چشم یا ملاج، خواب‌آلودگی، خون در مدفوع یا استفراغ مکرر سبز.",
+          "نداشتن ادرار بیش از ۶ تا ۸ ساعت، گریه بدون اشک، گودی چشم یا ملاج، خواب‌آلودگی، خون در مدفوع یا استفراغ سبز (حتی یک بار؛ ارزیابی فوری).",
         doNotDoFa =
           "هرگز از داروهای ضداسهال بزرگسالان، نوشابه یا آب‌میوه پرشکر استفاده نکنید.",
       ),
@@ -79,13 +79,13 @@ object ExpectedRecovery {
         id = RecoveryScenarioId.ANTIPYRETIC_EXPECTATION,
         shortTitleFa = "تب و تب‌بر",
         titleFa = "انتظار علمی از استامینوفن یا ایبوپروفن هنگام تب",
-        typicalTimelineFa = "۳۰ تا ۶۰ دقیقه شروع اثر • کاهش ۱ تا ۱٫۵ درجه",
+        typicalTimelineFa = "شروع اثر متغیر است؛ هدف کاهش ناراحتی کودک است",
         expectedCourseFa = listOf(
-          "تب یک واکنش دفاعی است؛ داروی تب‌بر برای کاهش ۱ تا ۱٫۵ درجه دما و راحتی کودک است نه ریشه‌کنی عفونت.",
+          "هدف تب‌بر کاهش ناراحتی کودک است، نه رسیدن به دمای مشخص. کاهش یا عدم کاهش تب، بیماری جدی را رد یا تأیید نمی‌کند.",
           "برگشت مجدد تب طی ۲۴ تا ۴۸ ساعت اول بیماری ویروسی رایج است؛ هوشیاری و سرحال‌بودن کودک هنگام افت دما اهمیت بیشتری دارد.",
         ),
         courseCompletionRuleFa =
-          "فاصله ۴ تا ۶ ساعت (حداکثر ۵ نوبت در ۲۴ ساعت) برای استامینوفن یا ۶ تا ۸ ساعت برای ایبوپروفن بالای ۶ ماه را فقط با سرنگ mL رعایت کنید.",
+          "دوز، فاصله و سقف روزانه را با وزن، سن، غلظت و برچسب همان فرآورده یا دستور پزشک/داروساز تطبیق دهید.",
         mildExpectedFa = "کودک ۳۰ تا ۶۰ دقیقه پس از تب‌بر آرام‌تر می‌شود، تماس چشمی دارد و مایعات می‌پذیرد.",
         redFlagEscalationFa =
           "هر تب ۳۸ درجه یا بالاتر در نوزاد زیر ۳ ماه، تداوم تب بیش از ۷۲ ساعت، تشنج، لکه‌های بنفش پوستی یا بی‌حالی هنگام افت دما.",
@@ -98,14 +98,14 @@ object ExpectedRecovery {
         titleFa = "علائم قابل انتظار هنگام شروع قطره آهن یا مولتی‌ویتامین",
         typicalTimelineFa = "۷ تا ۱۴ روز تطبیق گوارشی • مصرف منظم روزانه",
         expectedCourseFa = listOf(
-          "تیره یا سبز تیره شدن رنگ مدفوع پس از شروع قطره آهن طبیعی است و نشانه خطر نیست.",
+          "تیره شدن مدفوع ممکن است ناشی از آهن باشد، اما مدفوع سیاه قیری یا خونی یا همراه با درد و بی‌حالی نیازمند ارزیابی فوری است.",
           "ناراحتی خفیف گوارشی یا امتناع طعم فلزی در روزهای اول معمولاً با آب کافی و تکنیک چکاندن عقب زبان کمتر می‌شود.",
         ),
         courseCompletionRuleFa =
           "برنامه روزانه مکمل کودک را طبق دستور پزشک ادامه دهید و به علت تغییر رنگ مدفوع خودسرانه قطع نکنید.",
         mildExpectedFa = "مدفوع سبز تیره بدون درد شکم همراه با تغذیه و وزن‌گیری طبیعی.",
         redFlagEscalationFa =
-          "بلع تصادفی بیش از دوز روزانه (تماس فوری با ۱۱۵)، استفراغ مکرر یا یبوست شدید و دردناک.",
+          "بلع احتمالی بیش از مقدار تجویز‌شده یا مقدار نامعلوم آهن: تماس فوری با ۱۱۵ یا مرکز مسمومیت؛ مدفوع قیری یا خونی، استفراغ مکرر یا درد شدید: ارزیابی فوری.",
         doNotDoFa =
           "قطره آهن را با شیر و لبنیات فراوان ندهید و بطری را در کمد قفل‌دار دور از دسترس کودک نگه دارید.",
       ),
@@ -116,20 +116,16 @@ object ExpectedRecovery {
     val picks = mutableListOf<RecoveryScenarioId>()
     if (
       norm.contains("آموکسی") ||
-        norm.contains("آنتی") ||
+        norm.contains("آنتی‌بیوتیک") ||
         norm.contains("سفیکسیم") ||
         norm.contains("آزیترو") ||
-        norm.contains("amox") ||
-        norm.contains("earache")
+        norm.contains("amox")
     ) {
       picks += RecoveryScenarioId.ANTIBIOTIC_COURSE
     }
     if (
       norm.contains("سرفه") ||
-        norm.contains("cough") ||
-        norm.contains("اسپری") ||
-        norm.contains("آسم") ||
-        norm.contains("بینی")
+        norm.contains("cough")
     ) {
       picks += RecoveryScenarioId.POST_VIRAL_COUGH
     }
@@ -150,11 +146,8 @@ object ExpectedRecovery {
     ) {
       picks += RecoveryScenarioId.ANTIPYRETIC_EXPECTATION
     }
-    if (norm.contains("آهن") || norm.contains("ویتامین") || norm.contains("iron")) {
+    if (norm.contains("آهن") || norm.contains("iron")) {
       picks += RecoveryScenarioId.IRON_SUPPLEMENT_EXPECTATION
-    }
-    if (picks.isEmpty()) {
-      return listOf(RecoveryScenarioId.ANTIBIOTIC_COURSE, RecoveryScenarioId.ANTIPYRETIC_EXPECTATION)
     }
     return picks
   }
