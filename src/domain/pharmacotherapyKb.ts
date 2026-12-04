@@ -176,6 +176,43 @@ export function findPharmacotherapyEntryById(
   return data.entries.find((e) => e.id === id.trim()) ?? null;
 }
 
+export const MEDSCAPE_REFERENCE_URLS: Readonly<Record<string, string>> = {
+  acetaminophen: 'https://reference.medscape.com/drug/tylenol-acetaminophen-343346',
+  ibuprofen: 'https://reference.medscape.com/drug/advil-motrin-ibuprofen-343289',
+  cetirizine: 'https://reference.medscape.com/drug/zyrtec-cetirizine-343384',
+  ketotifen: 'https://reference.medscape.com/drug/zaditor-alaway-ketotifen-ophthalmic-343652',
+  diphenhydramine: 'https://reference.medscape.com/drug/benadryl-diphenhydramine-343392',
+  ondansetron: 'https://reference.medscape.com/drug/zofran-ondansetron-342052',
+  oseltamivir: 'https://reference.medscape.com/drug/tamiflu-oseltamivir-342616',
+  famotidine: 'https://reference.medscape.com/drug/pepcid-famotidine-341989',
+  nystatin: 'https://reference.medscape.com/drug/mycostatin-nilstat-nystatin-342594',
+  metronidazole: 'https://reference.medscape.com/drug/flagyl-metronidazole-342566',
+  dicyclomine: 'https://reference.medscape.com/drug/bentyl-dicyclomine-341990',
+  'hyoscine-butylbromide': 'https://reference.medscape.com/drug/scopolamine-342062',
+  amoxicillin: 'https://reference.medscape.com/drug/amoxil-amoxicillin-342473',
+  'amoxicillin-clavulanate': 'https://reference.medscape.com/drug/augmentin-amoxicillin-clavulanate-342474',
+  azithromycin: 'https://reference.medscape.com/drug/zithromax-zmax-azithromycin-342523',
+  cefixime: 'https://reference.medscape.com/drug/suprax-cefixime-342505',
+  'salbutamol-inhaled': 'https://reference.medscape.com/drug/proventil-hfa-ventolin-hfa-albuterol-343426',
+  'prednisolone-oral': 'https://reference.medscape.com/drug/prednisolone-342745',
+  'peg-3350': 'https://reference.medscape.com/drug/miralax-polyethylene-glycol-3350-342018',
+  'clotrimazole-topical': 'https://reference.medscape.com/drug/lotrimin-af-clotrimazole-topical-343490',
+  cephalexin: 'https://reference.medscape.com/drug/keflex-cephalexin-342490',
+  'budesonide-inhaled': 'https://reference.medscape.com/drug/pulmicort-flexhaler-budesonide-inhaled-343412',
+  'fluticasone-propionate-inhaled': 'https://reference.medscape.com/drug/flovent-hfa-flovent-diskus-fluticasone-inhaled-343415',
+  montelukast: 'https://reference.medscape.com/drug/singulair-montelukast-343440',
+  desloratadine: 'https://reference.medscape.com/drug/clarinex-desloratadine-343387',
+  loratadine: 'https://reference.medscape.com/drug/claritin-loratadine-343400',
+  'mupirocin-topical': 'https://reference.medscape.com/drug/bactroban-centany-mupirocin-343471',
+  'hydrocortisone-topical': 'https://reference.medscape.com/drug/cortizone-10-hydrocortisone-topical-343523',
+  'zinc-sulfate-oral': 'https://reference.medscape.com/drug/zinc-344452',
+  'ors-low-osmolarity': 'https://reference.medscape.com/drug/electrolytes-oral-pedialyte-344432',
+};
+
+export function getMedscapeReferenceUrl(drugId: string): string | null {
+  return MEDSCAPE_REFERENCE_URLS[drugId.trim()] ?? null;
+}
+
 export function buildPharmacotherapyReviewSheetText(
   id: string,
   raw: unknown = manifest,

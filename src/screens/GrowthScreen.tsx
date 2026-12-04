@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, CheckSquare, Plus, Scale, Trash2 } from 'lucide-react';
+import { ArrowRight, CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
 import { DEVELOPMENTAL_MILESTONES } from '../data/contentRepository.ts';
 import {
   GROWTH_METRICS,
@@ -399,6 +399,29 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           </div>
         </div>
       )}
+
+      <section className="rounded-[20px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/45 p-5 space-y-2.5 shadow-xs dark:bg-[var(--mano-surface-soft)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
+              <MoonStar className="h-4 w-4 shrink-0" />
+              <span>راهنمای جامع خواب ایمن نوزاد و روتین خواب کودک</span>
+            </h2>
+            <p className="text-xs leading-6 text-[var(--mano-muted)]">
+              اصول AAP ABC (تنها، به پشت، سطح صاف و سفت)، ساعات خواب استاندارد بر اساس سن و پرهیز از داروهای خواب‌آور.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-testid="growth-safe-sleep-btn"
+            onClick={() => navigate({ name: 'topic-detail', slug: 'safe-sleep-and-routine' })}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+          >
+            <MoonStar className="h-4 w-4" />
+            <span>مطالعه راهنمای خواب ایمن</span>
+          </button>
+        </div>
+      </section>
 
       <SourceBadge sourceIds={['who_growth', 'cdc_milestones', 'nelson8_growth', 'nelson8_development']} />
     </div>

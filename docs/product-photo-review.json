@@ -57,6 +57,11 @@
         "date": "2026-12-01",
         "basis": "Project owner explicitly approved the supplied images and authorized transfer",
         "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      },
+      "watermarkAudit": {
+        "status": "retail-watermark-flagged",
+        "detectedWatermark": "BABYDAROO.COM",
+        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
       }
     },
     {
@@ -72,6 +77,11 @@
         "date": "2026-12-01",
         "basis": "Project owner explicitly approved the supplied images and authorized transfer",
         "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      },
+      "watermarkAudit": {
+        "status": "retail-watermark-flagged",
+        "detectedWatermark": "DARUTAMIN",
+        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
       }
     },
     {

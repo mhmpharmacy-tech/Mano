@@ -12,7 +12,7 @@ import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.t
 import {InlineIranianSyringeCalculator,CatalogHiddenOverlapPanel} from './IranianDosingAndOverlapPanels.tsx';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
-const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
+const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface-soft)] dark:text-[var(--mano-ink)]';
 const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
  const [lot,setLot]=useState('');
@@ -222,7 +222,7 @@ export function UnifiedProductReviewDesk(){
  const pair=useMemo(()=>conflictSelection?null:compareUnifiedProducts(selected),[selected,conflictSelection]);
  const reset=()=>{setPage(0);setDetail('');};
  const current=results.slice(page*12,page*12+12);
- return <details className="space-y-4 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]" data-testid="unified-product-review">
+ return <details className="space-y-4 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface)] dark:text-[var(--mano-ink)]" data-testid="unified-product-review">
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
  {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
  <p className="text-sm leading-6">{data.items.length.toLocaleString('fa-IR')} رکورد منبع، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>

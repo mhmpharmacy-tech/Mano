@@ -31,7 +31,7 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
       'شکل و غلظت دارو را بررسی کنید: قطره خوراکی و شربت استامینوفن غلظت متفاوتی دارند (مثلاً بر حسب mg/mL). اشتباه گرفتن قطره و شربت می‌تواند باعث مسمومیت کبدی شود.',
     keyPrecautionsFa: [
       'همیشه از سرنگ مدرج خوراکی (mL) استفاده کنید؛ قاشق چای‌خوری و غذاخوری خانگی استاندارد نیست.',
-      'به مجموع استامینوفن دریافتی در ۲۴ ساعت دقت کنید و هم‌زمان داروی سرماخوردگی حاوی استامینوفن ندهید.',
+      'حداکثر نوبت مجاز هر ۴ تا ۶ ساعت و در مجموع حداکثر ۵ نوبت در ۲۴ ساعت است (سقف روزانه ۷۵ mg/kg و عدم تجاوز از ۴ گرم بزرگسالان)؛ هم‌زمان داروی سرماخوردگی حاوی استامینوفن ندهید.',
       'فقط بر اساس وزن فعلی کودک و جدول تأییدشده پزشک یا داروساز عمل کنید.',
     ],
     commonSideEffectsFa: [
@@ -52,6 +52,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     ],
     sourceIds: ['aap_med_safety', 'aap_fever'],
     isCriticalSafetyFocus: true,
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'پیش از کشیدن دارو، روی بطری بخوانید «قطره» است یا «شربت» و فقط با سرنگ مدرج اندازه بگیرید تا دوز دو برابر نشود.',
   },
   {
     slug: 'ibuprofen-pediatric',
@@ -88,6 +91,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     whenToContactClinicianFa: ['درد شدید شکم، استفراغ تیره، کاهش ادرار یا کهیر/تورم صورت.'],
     sourceIds: ['aap_med_safety', 'nice_ng143'],
     isCriticalSafetyFocus: true,
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'شیشه را ۲۰ ثانیه کامل تکان دهید، همراه کمی شیر یا غذا بدهید و اگر کودک کم‌آب یا زیر ۶ ماه است خودسرانه ندهید.',
   },
   {
     slug: 'ors-oral-rehydration',
@@ -122,6 +128,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     ],
     whenToContactClinicianFa: ['خشکی شدید دهان، گریه بدون اشک، کاهش واضح ادرار یا استفراغ مکرر.'],
     sourceIds: ['aap_med_safety', 'applied12_gastroenteritis'],
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'ساشه را دقیقاً در آب جوشیده سردشده حل کنید و هر ۵ دقیقه یک یا دو قاشق کوچک (۵ تا ۱۰ میلی‌لیتر) بدهید تا معده پس نزند.',
   },
   {
     slug: 'otc-cough-cold-caution',
@@ -160,6 +169,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     whenToContactClinicianFa: ['تنفس سریع، خس‌خس، تب یا سرفه بیش از ۲ هفته.'],
     sourceIds: ['aap_med_safety', 'nice_ng143', 'applied12_cold'],
     isCriticalSafetyFocus: true,
+    prescriptionClass: 'RX_REQUIRED',
+    parentPracticalTipFa:
+      'در خردسالان به‌جای شربت‌های چندکاره سرماخوردگی، با داروساز مشورت کنید؛ این شربت‌ها اغلب استامینوفن یا خواب‌آور پنهان دارند.',
   },
   {
     slug: 'antibiotic-suspensions-pediatric',
@@ -208,6 +220,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     ],
     sourceIds: ['aap_med_safety', 'applied12_medication'],
     isCriticalSafetyFocus: true,
+    prescriptionClass: 'RX_REQUIRED',
+    parentPracticalTipFa:
+      'تاریخ درست‌کردن شربت را روی شیشه بنویسید، پیش از هر نوبت تکان دهید و حتی با افتادن تب، دوره نسخه پزشک را کامل کنید.',
   },
   {
     slug: 'cetirizine-antihistamine-pediatric',
@@ -231,12 +246,13 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     treatsFa: 'کنترل علائم حساسیت فصلی، عطسه/آبریزش آلرژیک یا کهیر خفیف طبق نظر پزشک یا داروساز.',
     ageMinimumNoteFa:
       'بسته به نوع ماده مؤثره حداقل سن مجاز روی برچسب متفاوت است (در زیر ۶ ماه تا ۲ سال نیازمند تجویز پزشک).',
-    dosageFormsFa: ['شربت خوراکی (۵ mg/5 mL)', 'قطره خوراکی'],
+    dosageFormsFa: ['شربت خوراکی (۵ mg/5 mL معادل ۱ mg/mL)', 'قطره خوراکی بازار ایران (۱۰ mg/mL — ۱۰ برابر غلیظ‌تر از شربت!)'],
     dosageFormAlertFa:
-      'شکل و غلظت دارو را بررسی کنید: قطره و شربت سیتیریزین غلظت متفاوتی دارند و بسیاری از داروهای خواب‌آور یا ضدسرفه نیز آنتی‌هیستامین پنهان دارند.',
+      'هشدار بسیار مهم غلظت در ایران: قطره خوراکی ستیریزین معمولاً ۱۰ mg/mL است یعنی ۱۰ برابر غلیظ‌تر از شربت (۵ mg/5 mL = ۱ mg/mL)! هرگز حجم شربت را با قطره جایگزین نکنید. بازه مرجع Medscape: ۶ تا ۱۱ ماه (۲٫۵ mg روزی یک‌بار فقط با نسخه)، ۱۲ تا ۲۳ ماه (۲٫۵ mg روزی ۱ تا ۲ بار با نسخه)، ۲ تا ۵ سال (۲٫۵ تا ۵ mg در روز) و ۶ سال به بالا (۵ تا ۱۰ mg در روز).',
     keyPrecautionsFa: [
-      'با وجود خواب‌آلودگی کمتر در نسل جدید، برخی کودکان پس از مصرف دچار خواب‌آلودگی یا برعکس بی‌قراری می‌شوند.',
-      'فقط با سرنگ خوراکی مدرج mL اندازه‌گیری شود.',
+      'در شیرخواران زیر ۲ سال مصرف باید حتماً با تجویز پزشک باشد؛ برای خواباندن کودک استفاده نکنید.',
+      'با وجود خواب‌آلودگی کمتر در نسل دوم، برخی کودکان پس از مصرف دچار خواب‌آلودگی یا برعکس بی‌قراری می‌شوند.',
+      'فقط با سرنگ خوراکی مدرج mL اندازه‌گیری شود و با شربت‌های سرماخوردگی تجمیع نشود.',
     ],
     commonSideEffectsFa: ['خواب‌آلودگی، خشکی دهان، گاهی بی‌قراری خفیف در خردسالان.'],
     measurementGuidanceFa: 'فقط با سرنگ مدرج mL بر اساس رده سنی تاییدشده.',
@@ -247,6 +263,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     refusalTipsFa: ['در صورت تجویز روزانه برای آلرژی، دادن دارو در ساعت ثابت عصر با نظر پزشک راحت‌تر است.'],
     whenToContactClinicianFa: ['کهیر همراه با تورم لب یا چشم، خس‌خس سینه یا دشواری در بلع و تنفس.'],
     sourceIds: ['aap_med_safety'],
+    prescriptionClass: 'RX_REQUIRED',
+    parentPracticalTipFa:
+      'اگر کودک زیر ۲ سال است فقط با نسخه پزشک بدهید؛ قطره ایران ۱۰ برابر شربت غلیظ‌تر است و برای خواباندن کودک مجاز نیست.',
   },
   {
     slug: 'saline-nasal-drops-spray',
@@ -287,6 +306,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     ],
     whenToContactClinicianFa: ['گرفتگی بینی همراه تب در نوزاد زیر ۳ ماه، تنفس تند یا دشواری در شیر خوردن.'],
     sourceIds: ['nice_ng143', 'aap_med_safety'],
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'پیش از شیرخوردن یا خواب ۱ تا ۲ قطره سرم ساده ۰٫۹٪ بریزید؛ هرگز از اسپری بازکننده بینی بزرگسالان برای کودک استفاده نکنید.',
   },
   {
     slug: 'simethicone-dimethicone-drops',
@@ -306,12 +328,12 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
       'شکل و غلظت دارو را بررسی کنید: بین قطره ساده سایمتیکون/دایمتیکون با شربت‌های گیاهی یا ترکیبی ضدکولیک تفاوت قائل شوید.',
     keyPrecautionsFa: [
       'با آروغ‌گیری منظم، وضعیت صحیح شیردهی و ماساژ ملایم شکم همراه شود تا تکیه صرف به دارو نباشد.',
-      'اندازه‌گیری دقیق حجم قطره یا mL طبق دستور داروساز یا پزشک انجام شود.',
+      'طبق مرجع Medscape، سقف مجاز سایمتیکون در شیرخواران و کودکان زیر ۲ سال حداکثر ۲۴۰ mg در ۲۴ ساعت است (دوز رایج حدود ۲۰ mg در هر نوبت تا ۴ بار در روز)؛ در قطره‌های ۴۰ mg/mL بازار ایران با داروساز تطبیق دهید.',
     ],
     commonSideEffectsFa: ['به دلیل جذب نشدن از روده معمولاً عارضه سیستمیک ندارد.'],
     measurementGuidanceFa: 'فقط با سرنگ پلاستیکی خوراکی یا قطره‌چکان پلاستیکی ایمن کنار گونه.',
     avoidWithFa: [
-      'مصرف هم‌زمان با لووتیروکسین در نوزادان مبتلا به کم‌کاری تیروئید ممکن است جذب هورمون را کاهش دهد (فاصله زمانی لازم است).',
+      'مصرف هم‌زمان با لووتیروکسین در نوزادان مبتلا به کم‌کاری تیروئید جذب هورمون را کاهش می‌دهد — حتماً دست‌کم ۴ ساعت بین لووتیروکسین و سایمتیکون فاصله بگذارید.',
     ],
     whatNotToGiveFa: [
       'از دادن شربت‌های سنتی نامعتبر، عرقیجات غلیظ خانگی یا ترکیبات حاوی عسل به نوزاد زیر ۱ سال جداً پرهیز کنید.',
@@ -323,6 +345,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
       'گریه تسکین‌ناپذیر همراه تب، استفراغ جهنده یا زرد/سبز، خون در مدفوع یا وزن‌گیری نامناسب.',
     ],
     sourceIds: ['aap_med_safety'],
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'آروغ‌گیری و ماساژ آرام شکم اصل اول است؛ اگر کودک قرص تیروئید می‌خورد دست‌کم ۴ ساعت بین آن و قطره نفخ فاصله بدهید.',
   },
   {
     slug: 'vitamin-d3-iron-drops',
@@ -360,6 +385,9 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     whenToContactClinicianFa: ['مصرف تصادفی بیش از دستور، استفراغ مکرر، یبوست شدید یا بی‌حالی غیرعادی.'],
     sourceIds: ['aap_med_safety'],
     isCriticalSafetyFocus: true,
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'درپوش بطری را دور از دسترس کودک ببندید؛ قطره آهن را ته دهان بچکانید و بلافاصله کمی آب یا دستمال مرطوب به دندان بزنید.',
   },
   {
     slug: 'topical-zinc-vs-steroid-cream',
@@ -408,5 +436,8 @@ export const MEDICATIONS_CATALOG: MedicationMonograph[] = [
     ],
     sourceIds: ['aap_fever', 'aap_med_safety', 'applied12_diaper'],
     isCriticalSafetyFocus: true,
+    prescriptionClass: 'SUPPORTIVE_PHARMACIST',
+    parentPracticalTipFa:
+      'پس از شست‌وشو با آب ولرم و هواخوری پوست، فقط زینک اکساید ساده بزنید و از پمادهای کورتون‌دار زیر پوشک پرهیز کنید.',
   },
 ];

@@ -362,7 +362,9 @@ object PediatricSupplementCatalog {
               "پیش از مصرف تکان دهید و تنها با قطره‌چکان مدرج جعبه اندازه بگیرید؛ پس از مصرف چند قاشق آب به کودک بدهید.",
             timingFa = "روزانه در ساعت ثابت، ترجیحاً با فاصله ۱ ساعته از شیر و ماست.",
             storageOrSafetyNoteFa = "در جای خشک و خنک (زیر ۲۵ درجه) نگهداری شود.",
-            searchAliases = "پدیابست آهن PediaBest Iron قطره لیپوزومال",
+            overlapWarningFa =
+              "تمایز ضروری با مدل Forte: پدیابست ساده ۷ mg/mL آهن دارد، در حالی که PediaBest Iron Forte دارای ۱۵ mg/mL آهن است (بیش از دو برابر). ساده یا Forte بودن بطری را پیش از مصرف چک کنید.",
+            searchAliases = "پدیابست آهن PediaBest Iron Forte قطره لیپوزومال",
           ),
           PediatricPharmacyProductVariant(
             id = "var_iron_feroglobin",

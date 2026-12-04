@@ -1,5 +1,25 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeftRight, CheckSquare, ChevronLeft, Pill, Search, ShieldCheck } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Baby,
+  CheckSquare,
+  ChevronLeft,
+  Droplets,
+  FlaskConical,
+  HandHeart,
+  Layers,
+  LayoutGrid,
+  Package,
+  Pill,
+  Pipette,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Sun,
+  Thermometer,
+  Wind,
+} from 'lucide-react';
 import { ALL_MEDICATIONS } from '../data/contentRepository.ts';
 import { evaluateMedicationOverlap } from '../domain/medicationOverlapEngine.ts';
 import {
@@ -16,21 +36,79 @@ import { G6pdActiveShieldCard } from '../components/G6pdActiveShieldCard.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import {
   DOSAGE_FORM_FILTERS,
+  MEDICATION_CLINICAL_CATEGORIES,
   extractVariantDifferentiators,
   matchesDosageFormFilter,
   resolveAssetProvenance,
+  resolveMedicationClinicalCategory,
   type DosageFormFilterId,
+  type MedicationClinicalCategoryId,
 } from '../domain/productDisambiguation.ts';
+
+function ClinicalCategoryIcon({
+  categoryId,
+  className = 'h-3.5 w-3.5 shrink-0',
+}: {
+  categoryId: MedicationClinicalCategoryId;
+  className?: string;
+}) {
+  switch (categoryId) {
+    case 'all':
+      return <LayoutGrid className={className} aria-hidden="true" />;
+    case 'fever_pain':
+      return <Thermometer className={className} aria-hidden="true" />;
+    case 'hydration_gi':
+      return <Droplets className={className} aria-hidden="true" />;
+    case 'respiratory_allergy':
+      return <Wind className={className} aria-hidden="true" />;
+    case 'antibiotics':
+      return <ShieldAlert className={className} aria-hidden="true" />;
+    case 'vitamins_supplements':
+      return <Sun className={className} aria-hidden="true" />;
+    case 'topical_skin':
+      return <HandHeart className={className} aria-hidden="true" />;
+  }
+}
+
+function DosageFormIcon({
+  formId,
+  className = 'h-3.5 w-3.5 shrink-0',
+}: {
+  formId: DosageFormFilterId;
+  className?: string;
+}) {
+  switch (formId) {
+    case 'all':
+      return <Layers className={className} aria-hidden="true" />;
+    case 'drops':
+      return <Pipette className={className} aria-hidden="true" />;
+    case 'syrup_suspension':
+      return <FlaskConical className={className} aria-hidden="true" />;
+    case 'sachet_powder':
+      return <Package className={className} aria-hidden="true" />;
+    case 'topical':
+      return <Sparkles className={className} aria-hidden="true" />;
+    case 'formula':
+      return <Baby className={className} aria-hidden="true" />;
+  }
+}
 
 export const MedicinesScreen: React.FC = () => {
   const { checkedMedSafetyIds, toggleMedSafetyItem, navigate } = useMano();
   const [query, setQuery] = useState('');
+  const [clinicalCategoryFilter, setClinicalCategoryFilter] = useState<MedicationClinicalCategoryId>('all');
   const [dosageFormFilter, setDosageFormFilter] = useState<DosageFormFilterId>('all');
   const [firstSlug, setFirstSlug] = useState(ALL_MEDICATIONS[0].slug);
   const [secondSlug, setSecondSlug] = useState(ALL_MEDICATIONS[2].slug);
 
   const filteredMeds = useMemo(() => {
     return ALL_MEDICATIONS.filter((m) => {
+      if (
+        clinicalCategoryFilter !== 'all' &&
+        resolveMedicationClinicalCategory(m.categoryFa, m.slug) !== clinicalCategoryFilter
+      ) {
+        return false;
+      }
       const formHaystack = `${m.nameFa} ${m.genericNameEn} ${m.categoryFa} ${m.shortSummaryFa} ${m.aliasesSearchTermsFa.join(' ')}`;
       if (!matchesDosageFormFilter(formHaystack, dosageFormFilter)) return false;
       if (!query.trim()) return true;
@@ -38,7 +116,7 @@ export const MedicinesScreen: React.FC = () => {
         scoreMatch(query, [m.nameFa, m.genericNameEn, m.categoryFa, ...m.aliasesSearchTermsFa]) > 0
       );
     });
-  }, [query, dosageFormFilter]);
+  }, [query, clinicalCategoryFilter, dosageFormFilter]);
 
   const firstMed = ALL_MEDICATIONS.find((m) => m.slug === firstSlug) ?? ALL_MEDICATIONS[0];
   const secondMed = ALL_MEDICATIONS.find((m) => m.slug === secondSlug) ?? ALL_MEDICATIONS[1];
@@ -108,6 +186,24 @@ export const MedicinesScreen: React.FC = () => {
         />
       </section>
 
+      {/* Calm Anti-Self-Medication Guard Banner */}
+      <div
+        data-testid="parent-medication-guard-banner"
+        className="rounded-[20px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/55 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
+      >
+        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>این بخش برای آماده‌سازی ایمن است، نه تجویز خودسرانه</span>
+        </div>
+        <p className="mt-1 text-[var(--mano-muted)]">
+          توضیحات این فهرست به زبان ساده برای خواندن درست برچسب، تکان دادن سوسپانسیون، فاصله ساعت و پرهیز از اشتباهات خانگی نوشته شده است. داروهای دارای برچسب{' '}
+          <strong className="text-[var(--mano-ink)]">«نیازمند نسخه پزشک»</strong>{' '}
+          هرگز نباید بدون معاینه تجویز شوند؛ جزییات تخصصی فارماکولوژی در بخش{' '}
+          <strong className="text-[var(--mano-ink)]">میز داروساز (مرور بالینی)</strong>{' '}
+          نگهداری می‌شود.
+        </p>
+      </div>
+
       {/* Searchable 10 Medications Grid */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -126,26 +222,49 @@ export const MedicinesScreen: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5" data-testid="medicines-dosage-form-filters">
-          {DOSAGE_FORM_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              data-testid={`med-form-filter-${f.id}`}
-              onClick={() => setDosageFormFilter(f.id)}
-              className={`min-h-[40px] rounded-xl border px-3 text-xs font-bold transition-colors ${
-                dosageFormFilter === f.id
-                  ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
-                  : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/50'
-              }`}
-            >
-              {f.labelFa}
-            </button>
-          ))}
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-clinical-category-filters">
+            {MEDICATION_CLINICAL_CATEGORIES.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                data-testid={`med-cat-filter-${cat.id}`}
+                onClick={() => setClinicalCategoryFilter(cat.id)}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                  clinicalCategoryFilter === cat.id
+                    ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/50'
+                }`}
+              >
+                <ClinicalCategoryIcon categoryId={cat.id} />
+                <span>{cat.labelFa}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-dosage-form-filters">
+            {DOSAGE_FORM_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                data-testid={`med-form-filter-${f.id}`}
+                onClick={() => setDosageFormFilter(f.id)}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                  dosageFormFilter === f.id
+                    ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/50'
+                }`}
+              >
+                <DosageFormIcon formId={f.id} />
+                <span>{f.labelFa}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {filteredMeds.map((med) => {
+            const clinicalCategory = resolveMedicationClinicalCategory(med.categoryFa, med.slug);
             const provenance = resolveAssetProvenance(med.slug, med.photoPath);
             const differentiators = extractVariantDifferentiators(
               `${med.nameFa} ${med.shortSummaryFa} ${med.aliasesSearchTermsFa.join(' ')}`,
@@ -179,16 +298,29 @@ export const MedicinesScreen: React.FC = () => {
                     </span>
                   )}
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[var(--mano-muted)]">
-                      {med.categoryFa} · {med.genericNameEn}
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
+                      <ClinicalCategoryIcon categoryId={clinicalCategory} className="h-3.5 w-3.5 shrink-0 text-[var(--mano-primary)]" />
+                      <span>{med.categoryFa} · {med.genericNameEn}</span>
                     </div>
                     <h3 className="font-display-fa mt-1 text-base font-extrabold text-[var(--mano-ink)]">
                       {med.nameFa}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--mano-muted)]">
-                      {med.shortSummaryFa}
+                      {med.parentPracticalTipFa ?? med.shortSummaryFa}
                     </p>
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <span
+                        data-testid={`med-rx-badge-${med.slug}`}
+                        className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${
+                          med.prescriptionClass === 'RX_REQUIRED'
+                            ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
+                            : 'border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                        }`}
+                      >
+                        {med.prescriptionClass === 'RX_REQUIRED'
+                          ? 'نیازمند نسخه پزشک'
+                          : 'حمایتی / مشورت با داروساز'}
+                      </span>
                       <span
                         data-testid={`med-provenance-${med.slug}`}
                         className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${provenanceClass}`}
@@ -215,6 +347,25 @@ export const MedicinesScreen: React.FC = () => {
             );
           })}
         </div>
+        {filteredMeds.length === 0 ? (
+          <div className="space-y-2 rounded-[20px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5 text-center">
+            <p className="text-xs font-bold text-[var(--mano-ink)]">
+              دارویی با این ترکیب گروه بالینی و شکل دارویی پیدا نشد.
+            </p>
+            <button
+              type="button"
+              data-testid="med-filters-reset-btn"
+              onClick={() => {
+                setClinicalCategoryFilter('all');
+                setDosageFormFilter('all');
+                setQuery('');
+              }}
+              className="min-h-[40px] rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)]"
+            >
+              نمایش همه داروها
+            </button>
+          </div>
+        ) : null}
       </section>
 
       {/* Pediatric Suspensions & Post-Reconstitution Shelf-Life Reference */}

@@ -32,19 +32,30 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Air
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.ChildCare
+import androidx.compose.material.icons.rounded.CleanHands
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Colorize
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.DeviceThermostat
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Vaccines
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Checkbox
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
@@ -368,12 +379,13 @@ fun MedicinesScreen(
         MedicinesSubTab.KNOWLEDGE_BASE -> {
           item {
             SeverityAlert(
-              severity = AlertSeverity.CAUTION,
-              title = "شکل و غلظت دارو را بررسی کنید",
+              severity = AlertSeverity.INFO,
+              title = "این بخش برای آماده‌سازی ایمن است، نه تجویز خودسرانه",
               body =
-                "پیش از استفاده از راهنمای دوز یا تب‌بر، حتماً نام دارو، غلظت روی بطری (mg/mL) و وزن واقعی کودک را بررسی و با پزشک یا داروساز تطبیق دهید.",
+                "راهنماهای والدین به زبان ساده برای خواندن غلظت (mg/mL)، تکان دادن شربت، فاصله زمانی و پیشگیری از اشتباه خانگی نوشته شده‌اند. داروهای «نیازمند نسخه پزشک» بدون معاینه تجویز نمی‌شوند و جزئیات تخصصی فارماکولوژی در میز داروساز نگهداری می‌شود.",
               actionLabel = "مکمل‌ها و بهداشت کودک",
               onAction = onNavigateDevices,
+              modifier = Modifier.testTag("parent_medication_guard_banner"),
             )
           }
 
@@ -421,15 +433,26 @@ fun MedicinesScreen(
                   FilterChip(
                     selected = selectedCategory == null,
                     onClick = { onCategorySelect(null) },
+                    leadingIcon = { Icon(Icons.Rounded.Apps, contentDescription = null, modifier = Modifier.size(16.dp)) },
                     label = { Text("همه داروها") },
                     colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
                     modifier = Modifier.testTag("med_cat_all"),
                   )
                 }
                 items(MedicationSafetyCategory.entries) { cat ->
+                  val catIcon =
+                    when (cat) {
+                      MedicationSafetyCategory.FEVER_PAIN -> Icons.Rounded.DeviceThermostat
+                      MedicationSafetyCategory.HYDRATION_GI -> Icons.Rounded.WaterDrop
+                      MedicationSafetyCategory.RESPIRATORY_ALLERGY -> Icons.Rounded.Air
+                      MedicationSafetyCategory.ANTIBIOTICS -> Icons.Rounded.Vaccines
+                      MedicationSafetyCategory.VITAMINS_SUPPLEMENTS -> Icons.Rounded.WbSunny
+                      MedicationSafetyCategory.TOPICAL_SKIN -> Icons.Rounded.Spa
+                    }
                   FilterChip(
                     selected = selectedCategory == cat,
                     onClick = { onCategorySelect(if (selectedCategory == cat) null else cat) },
+                    leadingIcon = { Icon(catIcon, contentDescription = null, modifier = Modifier.size(16.dp)) },
                     label = { Text(cat.labelFa) },
                     colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
                     modifier = Modifier.testTag("med_cat_${cat.id}"),
@@ -442,9 +465,19 @@ fun MedicinesScreen(
                 modifier = Modifier.fillMaxWidth().testTag("medicines_dosage_form_chips"),
               ) {
                 items(DosageFormFilter.entries) { form ->
+                  val formIcon =
+                    when (form) {
+                      DosageFormFilter.ALL -> Icons.Rounded.Layers
+                      DosageFormFilter.DROPS -> Icons.Rounded.Colorize
+                      DosageFormFilter.SYRUP_SUSPENSION -> Icons.Rounded.Medication
+                      DosageFormFilter.SACHET_POWDER -> Icons.Rounded.Inventory2
+                      DosageFormFilter.TOPICAL -> Icons.Rounded.CleanHands
+                      DosageFormFilter.FORMULA -> Icons.Rounded.ChildCare
+                    }
                   FilterChip(
                     selected = selectedDosageForm == form,
                     onClick = { selectedDosageFormId = form.id },
+                    leadingIcon = { Icon(formIcon, contentDescription = null, modifier = Modifier.size(16.dp)) },
                     label = { Text(form.labelFa, style = MaterialTheme.typography.labelMedium) },
                     colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
                     modifier = Modifier.testTag("med_form_${form.id}"),
@@ -1091,6 +1124,25 @@ fun MedicineDetailScreen(
           Text(medication.nameFa, style = MaterialTheme.typography.headlineMedium)
           LtrText(text = medication.genericNameEn, color = MaterialTheme.colorScheme.onSurfaceVariant)
           Surface(
+            color =
+              if (medication.isPrescriptionOnly) ManoTheme.colors.coral.container
+              else ManoTheme.colors.sage.container,
+            shape = RoundedCornerShape(50),
+            modifier = Modifier.testTag("medicine_detail_rx_badge_${medication.slug}"),
+          ) {
+            Text(
+              text =
+                if (medication.isPrescriptionOnly) "نیازمند نسخه پزشک"
+                else "حمایتی / مشورت با داروساز",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.Bold,
+              color =
+                if (medication.isPrescriptionOnly) ManoTheme.colors.coral.accentInk
+                else ManoTheme.colors.sage.accentInk,
+              modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            )
+          }
+          Surface(
             color = manoCardSurface(),
             shape = RoundedCornerShape(12.dp),
             border = BorderStroke(1.dp, manoBorderColor()),
@@ -1121,10 +1173,26 @@ fun MedicineDetailScreen(
 
       if (medication.photoResId != null) {
         item {
+          val provenance =
+            remember(medication.slug) {
+              ProductDisambiguation.resolveAssetProvenance(
+                productIdOrSlug = medication.slug,
+                hasEducationalDrawable = true,
+              )
+            }
+          val (provBg, provInk) =
+            when (provenance.kind) {
+              com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING ->
+                ManoTheme.colors.sage.container to ManoTheme.colors.sage.accentInk
+              com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION ->
+                ManoTheme.colors.cyan.container to ManoTheme.colors.cyan.accentInk
+              com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION ->
+                ManoTheme.colors.gold.container to ManoTheme.colors.gold.accentInk
+            }
           SectionCard(modifier = Modifier.testTag("medicine_detail_photo_card_${medication.slug}")) {
             Image(
               painter = androidx.compose.ui.res.painterResource(id = medication.photoResId),
-              contentDescription = "تصویر داروی ${medication.nameFa} در داروخانه‌های ایران",
+              contentDescription = "${provenance.labelFa} برای ${medication.nameFa}",
               contentScale = androidx.compose.ui.layout.ContentScale.Crop,
               modifier =
                 Modifier
@@ -1133,8 +1201,47 @@ fun MedicineDetailScreen(
                   .clip(RoundedCornerShape(16.dp))
                   .testTag("medicine_detail_photo_${medication.slug}"),
             )
+            Surface(
+              color = provBg,
+              shape = RoundedCornerShape(8.dp),
+              modifier = Modifier.testTag("medicine_detail_provenance_${medication.slug}"),
+            ) {
+              Text(
+                text = provenance.labelFa,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                color = provInk,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+              )
+            }
             Text(
-              text = "نمونه بسته‌بندی رایج در داروخانه‌های ایران — پیش از مصرف همیشه نام ژنریک انگلیسی و غلظت (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.",
+              text = "${provenance.detailFa} پیش از مصرف همیشه نام ژنریک انگلیسی و غلظت (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        }
+      }
+
+      if (medication.parentPracticalTipFa.isNotBlank()) {
+        item {
+          SectionCard(modifier = Modifier.testTag("medicine_detail_practical_tip")) {
+            Text(
+              text = "خلاصه ساده و کاربردی برای والدین",
+              style = MaterialTheme.typography.titleMedium,
+              color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+              text = medication.parentPracticalTipFa,
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+              text =
+                if (medication.isPrescriptionOnly)
+                  "مصرف این گروه بدون نسخه پزشک مجاز نیست؛ بخش تخصصی فارماکولوژی فقط در میز داروساز قابل مرور است."
+                else
+                  "برای انتخاب برند مناسب سن و محاسبه دقیق حجم، نام دارو روی بطری را با داروساز مطابقت دهید.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

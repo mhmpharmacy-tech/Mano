@@ -5,6 +5,7 @@ import {
   buildPharmacotherapyReviewSheetText,
   computePharmacotherapyEntryFingerprint,
   evaluatePharmacotherapyRegimenAlerts,
+  getMedscapeReferenceUrl,
   isClinicalSignOffCurrent,
   pharmacotherapyKbData,
   searchPharmacotherapyKb,
@@ -275,6 +276,24 @@ export function PharmacotherapyKbDesk() {
                 </a>{' '}
                 — <span dir="ltr">{active.evidenceSource.section}</span> ({active.evidenceSource.retrievedOn})
               </p>
+              {(() => {
+                const medscapeUrl = getMedscapeReferenceUrl(active.id);
+                return medscapeUrl ? (
+                  <p>
+                    <strong>مرجع تکمیلی دوزینگ (Medscape):</strong>{' '}
+                    <a
+                      href={medscapeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`medscape-ref-${active.id}`}
+                      className="underline"
+                      dir="ltr"
+                    >
+                      {medscapeUrl}
+                    </a>
+                  </p>
+                ) : null;
+              })()}
 
               {/* Clinical Review Sign-Off Ledger (P3) */}
               <div

@@ -69,6 +69,7 @@ import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ClinicalBulletList
 import com.example.ui.components.ClinicalNote
+import com.example.ui.components.ExpectedRecoveryCard
 import com.example.ui.components.LtrText
 import com.example.ui.components.ManoFramedIllustration
 import com.example.ui.components.ManoPoseAvatar
@@ -448,6 +449,12 @@ fun SymptomNavigatorScreen(
                   title = "معیارهای مراجعه فوری یا پیگیری پزشک",
                   body = result.escalationCriteriaFa.joinToString("\n\n• ", prefix = "• "),
                 )
+              }
+
+              if (result.outcome != TriageOutcome.URGENT_EMERGENCY) {
+                item {
+                  ExpectedRecoveryCard(contextHint = "${currentFlow.id} ${currentFlow.titleFa}")
+                }
               }
 
               if (result.showPharmacistOption) item {

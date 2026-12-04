@@ -72,11 +72,11 @@ class ManoDesignTokenParityTest {
     assertEquals("#5B458B", ManoIdentityPalette.PlumCare.toHexUpper())
     assertEquals("#483572", ManoIdentityPalette.PlumInk.toHexUpper())
 
-    // Synchronized Midnight Lagoon Dark Mode
-    assertEquals("#0B1618", ManoIdentityPalette.DarkBackground.toHexUpper())
-    assertEquals("#122226", ManoIdentityPalette.DarkSurface.toHexUpper())
-    assertEquals("#66DFD1", ManoIdentityPalette.DarkPrimary.toHexUpper())
-    assertEquals("#F6F4EE", ManoIdentityPalette.DarkTextPrimary.toHexUpper())
+    // Synchronized Low-Glare Night Care Dark Mode
+    assertEquals("#0F1413", ManoIdentityPalette.DarkBackground.toHexUpper())
+    assertEquals("#171F1E", ManoIdentityPalette.DarkSurface.toHexUpper())
+    assertEquals("#58BFB3", ManoIdentityPalette.DarkPrimary.toHexUpper())
+    assertEquals("#EAE6DC", ManoIdentityPalette.DarkTextPrimary.toHexUpper())
   }
 
   @Test
@@ -98,7 +98,15 @@ class ManoDesignTokenParityTest {
       "HeroOnSurface on HeroDeepStart" to (ManoIdentityPalette.HeroOnSurface to ManoIdentityPalette.HeroDeepStart),
       "HeroOnSurface on HeroDeepMid" to (ManoIdentityPalette.HeroOnSurface to ManoIdentityPalette.HeroDeepMid),
       "DarkTextPrimary on DarkBackground" to (ManoIdentityPalette.DarkTextPrimary to ManoIdentityPalette.DarkBackground),
+      "DarkTextPrimary on DarkSurface" to (ManoIdentityPalette.DarkTextPrimary to ManoIdentityPalette.DarkSurface),
+      "DarkTextMuted on DarkSurface" to (ManoIdentityPalette.DarkTextMuted to ManoIdentityPalette.DarkSurface),
       "DarkPrimary on DarkBackground" to (ManoIdentityPalette.DarkPrimary to ManoIdentityPalette.DarkBackground),
+      "DarkOnPrimary on DarkPrimary" to (ManoIdentityPalette.DarkOnPrimary to ManoIdentityPalette.DarkPrimary),
+      "DarkCoral on DarkErrorContainer" to (ManoIdentityPalette.DarkCoral to ManoIdentityPalette.DarkErrorContainer),
+      "DarkGold on DarkPreviewBannerSurface" to (ManoIdentityPalette.DarkGold to ManoIdentityPalette.DarkPreviewBannerSurface),
+      "DarkSky on DarkSkyContainer" to (ManoIdentityPalette.DarkSky to ManoIdentityPalette.DarkSkyContainer),
+      "DarkSage on DarkOliveContainer" to (ManoIdentityPalette.DarkSage to ManoIdentityPalette.DarkOliveContainer),
+      "DarkPlum on DarkPlumContainer" to (ManoIdentityPalette.DarkPlum to ManoIdentityPalette.DarkPlumContainer),
     )
 
     pairs.forEach { (label, pair) ->
@@ -158,8 +166,10 @@ class ManoDesignTokenParityTest {
       "--mano-primary: #0F5C58",
       "--mano-ink: #122B2A",
       "--mano-muted: #476260",
-      "--mano-bg: #0B1618",
-      "--mano-primary: #66DFD1",
+      "--mano-bg: #0F1413",
+      "--mano-surface: #171F1E",
+      "--mano-primary: #58BFB3",
+      "--mano-ink: #EAE6DC",
       "\"Readex Pro\"",
       "\"Vazirmatn\"",
     ).forEach { expected ->
@@ -167,8 +177,24 @@ class ManoDesignTokenParityTest {
     }
 
     val appCss = File(root, "src/app.css").readText()
-    listOf("--cream: #FBF9F4", "--teal: #0F5C58", "--ink: #122B2A", "--teal: #66DFD1").forEach { expected ->
+    listOf(
+      "--cream: #FBF9F4",
+      "--teal: #0F5C58",
+      "--ink: #122B2A",
+      "--cream: #0F1413",
+      "--teal: #58BFB3",
+      "--ink: #EAE6DC",
+    ).forEach { expected ->
       assertTrue("src/app.css missing unified token: $expected", appCss.contains(expected))
+    }
+
+    listOf(
+      "--mano-bg: #0F1413",
+      "--mano-surface: #171F1E",
+      "--mano-primary: #58BFB3",
+      "--mano-ink: #EAE6DC",
+    ).forEach { expected ->
+      assertTrue("mano-tokens.css missing dark token: $expected", css.contains(expected))
     }
 
     // Verify local Readex Pro font and bespoke hero illustration exist on both Android & Web

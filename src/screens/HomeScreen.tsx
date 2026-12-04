@@ -112,31 +112,31 @@ export const HomeScreen: React.FC = () => {
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-clip rounded-[28px_28px_56px_28px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] px-4 pb-4 pt-4 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-elevated)] dark:border-[#4CC9B8]/28 sm:rounded-[34px_34px_72px_34px] sm:px-8 sm:py-8"
+        className="relative isolate overflow-clip rounded-[28px_28px_56px_28px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] px-4 pb-4 pt-4 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-elevated)] dark:border-[var(--mano-primary-border)] sm:rounded-[34px_34px_72px_34px] sm:px-8 sm:py-8"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
           src="/assets/images/img_mano_hero_banner.jpg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.04] dark:opacity-[0.14] mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_20%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.04] dark:opacity-[0.09] mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_20%,transparent_100%)]"
         />
 
         {/* Luminous Teal & Warm Apricot Sanctuary Glows */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#83B8A5]/12 dark:bg-[#4CC9B8]/28 blur-3xl"
+          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[#83B8A5]/12 dark:bg-[#3FA69B]/14 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#E8C597]/10 dark:bg-[#F2A679]/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[#E8C597]/10 dark:bg-[#D9956C]/12 blur-3xl"
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
           {/* Right Column (RTL Start): Orbit Care Plus Eyebrow, Parent-Facing Headline, 3-Pill Trust Strip, CTAs, Frosted Child Strip */}
           <div className="space-y-3 md:col-span-7 md:space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-[11px] font-bold text-[var(--mano-primary)] dark:border-white/25 dark:bg-white/14 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-[11px] font-bold text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
                 <span>Orbit Care Plus · دستیار سلامت کودک و خانواده</span>
               </span>
@@ -173,7 +173,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
                 data-testid="home-cta-symptoms"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#17675B] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(15,92,88,0.22)] transition-all duration-150 hover:-translate-y-[1px] hover:bg-[#0F5148] hover:shadow-[0_10px_22px_rgba(15,92,88,0.28)] dark:bg-white dark:text-[#0C3D42] dark:hover:bg-[#EEF9F7]"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#17675B] px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(15,92,88,0.22)] transition-all duration-150 hover:-translate-y-[1px] hover:bg-[#0F5148] hover:shadow-[0_10px_22px_rgba(15,92,88,0.28)] dark:bg-[var(--mano-primary)] dark:text-[var(--mano-on-primary)] dark:hover:bg-[var(--mano-primary-hover)]"
               >
                 <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>بررسی علائم کودک</span>
@@ -183,7 +183,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['fever-dose'].route)}
                 data-testid="home-cta-fever-dose"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[#8EB9AC] bg-white/75 px-5 py-3 text-sm font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-white hover:shadow-xs dark:border-white/35 dark:bg-white/14 dark:text-[var(--mano-family-hero-ink)] dark:hover:bg-white/20"
+                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[#8EB9AC] bg-white/75 px-5 py-3 text-sm font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-white hover:shadow-xs dark:border-white/25 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] dark:hover:bg-white/16"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>نمایش حجم تب‌بر</span>
@@ -231,11 +231,11 @@ export const HomeScreen: React.FC = () => {
                   type="button"
                   onClick={toggleTheme}
                   data-testid="home-theme-toggle-btn"
-                  aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#A8C9BE] bg-white/50 px-3 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-white dark:border-white/25 dark:bg-white/12 dark:text-[var(--mano-family-hero-ink)]"
+                  aria-label={theme === 'dark' ? 'تغییر به حالت روز' : 'تغییر به حالت شب کم‌نور'}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[#A8C9BE] bg-white/50 px-3 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-white dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)]"
                 >
                   {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[var(--mano-gold)]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[var(--mano-family-hero-muted)]" />}
-                  <span>{theme === 'dark' ? 'روشن' : 'تیره'}</span>
+                  <span>{theme === 'dark' ? 'روز' : 'شب کم‌نور'}</span>
                 </button>
               </div>
             </div>

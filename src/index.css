@@ -151,7 +151,7 @@
   --mano-plum-soft: #EFEBF8;
   --mano-plum-soft-hover: #E4DCF4;
   --mano-plum-border: #D5CBEA;
-  --mano-overlay: #0B1618;
+  --mano-overlay: #0F1413;
   --mano-radius-badge: 10px;
   --mano-radius-control: 14px;
   --mano-radius-card: 18px;
@@ -165,70 +165,70 @@
 
 .dark {
   color-scheme: dark;
-  --mano-bg: #0B1618;
-  --mano-surface: #122226;
-  --mano-surface-soft: #192F34;
-  --mano-soft-sage: #143232;
-  --mano-intelligent-cyan: #142E3D;
-  --mano-soft-lavender: #27213B;
-  --mano-sky-surface: #142E3D;
-  --mano-ink: #F6F4EE;
-  --mano-muted: #A4BEB9;
-  --mano-border: #264148;
-  --mano-primary: #66DFD1;
-  --mano-primary-hover: #4CC9B8;
-  --mano-on-primary: #0B1618;
-  --mano-primary-soft: #143232;
-  --mano-primary-soft-hover: #193B3E;
-  --mano-primary-border: #265553;
-  --mano-banner-bg: #332714;
-  --mano-banner-border: #5C4624;
-  --mano-banner-ink: #F8E3B8;
-  --mano-hero-start: #082529;
-  --mano-hero-mid: #0E3B3E;
-  --mano-hero-end: #15324A;
-  --mano-hero-glow: #4CC9B8;
-  --mano-hero-halo: #F2A679;
-  --mano-hero-muted: #E0F4F2;
+  --mano-bg: #0F1413;
+  --mano-surface: #171F1E;
+  --mano-surface-soft: #1F2A28;
+  --mano-soft-sage: #172B29;
+  --mano-intelligent-cyan: #162733;
+  --mano-soft-lavender: #231E33;
+  --mano-sky-surface: #162733;
+  --mano-ink: #EAE6DC;
+  --mano-muted: #9FB2AE;
+  --mano-border: #2C3A38;
+  --mano-primary: #58BFB3;
+  --mano-primary-hover: #47ACA0;
+  --mano-on-primary: #0D1514;
+  --mano-primary-soft: #172B29;
+  --mano-primary-soft-hover: #1D3532;
+  --mano-primary-border: #284744;
+  --mano-banner-bg: #2E2414;
+  --mano-banner-border: #524022;
+  --mano-banner-ink: #F5DEB3;
+  --mano-hero-start: #0B1E20;
+  --mano-hero-mid: #112F2E;
+  --mano-hero-end: #172B3A;
+  --mano-hero-glow: #3FA69B;
+  --mano-hero-halo: #D9956C;
+  --mano-hero-muted: #D5E9E6;
   --mano-family-hero-start: var(--mano-hero-start);
   --mano-family-hero-mid: var(--mano-hero-mid);
   --mano-family-hero-end: var(--mano-hero-end);
-  --mano-family-hero-ink: #FFFFFF;
+  --mano-family-hero-ink: #EAE6DC;
   --mano-family-hero-muted: var(--mano-hero-muted);
-  --mano-gold: #F0C674;
-  --mano-gold-ink: #F8E3B8;
-  --mano-gold-soft: #332714;
-  --mano-gold-soft-hover: #49371D;
-  --mano-gold-border: #5C4624;
-  --mano-danger: #F49586;
-  --mano-danger-hover: #E87F6E;
+  --mano-gold: #E5B96B;
+  --mano-gold-ink: #F5DEB3;
+  --mano-gold-soft: #2E2414;
+  --mano-gold-soft-hover: #3D301B;
+  --mano-gold-border: #524022;
+  --mano-danger: #EE8678;
+  --mano-danger-hover: #DC7264;
   --mano-danger-solid: #9E3526;
   --mano-danger-solid-hover: #832A1D;
   --mano-on-danger: #FFFFFF;
-  --mano-danger-ink: #FCECE7;
-  --mano-danger-soft: #3A201E;
-  --mano-danger-soft-hover: #522A27;
-  --mano-danger-border: #6B3934;
-  --mano-success: #7ED4A3;
-  --mano-success-ink: #E7F3E8;
-  --mano-success-soft: #173224;
-  --mano-success-soft-hover: #224734;
-  --mano-success-border: #2B5C41;
-  --mano-info: #75C9EE;
-  --mano-info-ink: #D8F1FC;
-  --mano-info-soft: #142E3D;
-  --mano-info-soft-hover: #1E4155;
-  --mano-info-border: #28536B;
-  --mano-plum: #C4B3F0;
-  --mano-on-plum: #1D1631;
-  --mano-plum-ink: #ECE6FA;
-  --mano-plum-soft: #27213B;
-  --mano-plum-soft-hover: #312A3B;
-  --mano-plum-border: #4B3F6E;
-  --mano-overlay: #0B1618;
-  --mano-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.24);
-  --mano-shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --mano-shadow-nav: 0 -8px 28px rgba(0, 0, 0, 0.48);
+  --mano-danger-ink: #F9DFDA;
+  --mano-danger-soft: #331D1B;
+  --mano-danger-soft-hover: #472825;
+  --mano-danger-border: #5E332F;
+  --mano-success: #74C295;
+  --mano-success-ink: #D8EFE1;
+  --mano-success-soft: #182B21;
+  --mano-success-soft-hover: #213B2D;
+  --mano-success-border: #2A4D3A;
+  --mano-info: #6AB3D3;
+  --mano-info-ink: #CFEAF5;
+  --mano-info-soft: #162733;
+  --mano-info-soft-hover: #1E3545;
+  --mano-info-border: #274457;
+  --mano-plum: #B6A4E3;
+  --mano-on-plum: #1A1727;
+  --mano-plum-ink: #E8E1F8;
+  --mano-plum-soft: #231E33;
+  --mano-plum-soft-hover: #2E2842;
+  --mano-plum-border: #423861;
+  --mano-overlay: #0F1413;
+  --mano-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.20);
+  --mano-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.34);
+  --mano-shadow-nav: 0 -6px 22px rgba(0, 0, 0, 0.40);
 }
 
 @layer base {
@@ -257,9 +257,9 @@
 
   .dark body {
     background-image:
-      radial-gradient(ellipse 76% 42% at 14% 8%, rgba(76, 201, 184, 0.09) 0%, transparent 66%),
-      radial-gradient(ellipse 62% 36% at 88% 6%, rgba(20, 50, 50, 0.54) 0%, transparent 64%),
-      radial-gradient(ellipse 48% 30% at 50% 100%, rgba(39, 33, 59, 0.36) 0%, transparent 68%);
+      radial-gradient(ellipse 74% 40% at 14% 8%, rgba(63, 166, 155, 0.05) 0%, transparent 64%),
+      radial-gradient(ellipse 60% 34% at 88% 6%, rgba(23, 43, 41, 0.36) 0%, transparent 62%),
+      radial-gradient(ellipse 46% 28% at 50% 100%, rgba(35, 30, 51, 0.24) 0%, transparent 66%);
   }
 
   h1,

@@ -181,13 +181,19 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setToasts([]);
   }, []);
 
-  // Sync dark class on <html>
+  // Sync dark/light class and browser theme-color on <html>
   useEffect(() => {
     const root = document.documentElement;
     if (state.theme === 'dark') {
       root.classList.add('dark');
+      root.classList.remove('light');
     } else {
       root.classList.remove('dark');
+      root.classList.add('light');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', state.theme === 'dark' ? '#0F1413' : '#0F5C58');
     }
   }, [state.theme]);
 

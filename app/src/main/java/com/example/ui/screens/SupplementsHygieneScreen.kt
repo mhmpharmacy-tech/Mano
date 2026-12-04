@@ -24,16 +24,24 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.BabyChangingStation
+import androidx.compose.material.icons.rounded.Bathtub
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.CleanHands
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.MedicalInformation
+import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.Restaurant
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SentimentSatisfiedAlt
+import androidx.compose.material.icons.rounded.SetMeal
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -65,8 +73,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.ChildProfileDemo
+import com.example.domain.util.HygieneTopicFilter
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
+import com.example.domain.util.SupplementTopicFilter
+import com.example.ui.components.SupplementTimingSummaryCard
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ClinicalBulletList
 import com.example.ui.components.FlowchartDownConnector
@@ -207,7 +218,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "نحوه و زمان مصرف قطره و شربت‌های مولتی‌ویتامین و روی کودک",
       ageLabelFa = "۶ ماه تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
-      icon = Icons.Rounded.HealthAndSafety,
+      icon = Icons.Rounded.Medication,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.TEAL,
       photoResId = R.drawable.img_supp_zinc_multi,
@@ -239,7 +250,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "نحوه و زمان مصرف قطره و ساشه پروبیوتیک و نکات نگهداری",
       ageLabelFa = "نوزادی تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
-      icon = Icons.Rounded.ChildCare,
+      icon = Icons.Rounded.Science,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.SKY,
       photoResId = R.drawable.img_supp_probiotic,
@@ -271,7 +282,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "حمایت از رشد مغز و بینایی در کودکانی که ماهی کم مصرف می‌کنند",
       ageLabelFa = "۲ تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.YEARS_2_6),
-      icon = Icons.Rounded.Spa,
+      icon = Icons.Rounded.SetMeal,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.PLUM,
       photoResId = R.drawable.img_supp_omega3,
@@ -304,7 +315,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "پیشگیری از پوسیدگی زودرس از بدو تولد تا ۶ سالگی",
       ageLabelFa = "بدو تولد تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
-      icon = Icons.Rounded.CleanHands,
+      icon = Icons.Rounded.SentimentSatisfiedAlt,
       iconKind = PediatricIconKind.FAMILY,
       accentRole = TopicAccentRole.TEAL,
       photoResId = R.drawable.img_hyg_oral_teeth,
@@ -335,7 +346,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "شست‌وشوی ملایم بدون آسیب به سد محافظتی پوست کودک",
       ageLabelFa = "نوزادی تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
-      icon = Icons.Rounded.WaterDrop,
+      icon = Icons.Rounded.Bathtub,
       iconKind = PediatricIconKind.DIAPER,
       accentRole = TopicAccentRole.SKY,
       photoResId = R.drawable.img_hyg_bath_shampoo,
@@ -366,7 +377,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "روتین خشک و ایمن برای جلوگیری از سوختگی و عفونت",
       ageLabelFa = "بدو تولد تا ۲ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24),
-      icon = Icons.Rounded.Spa,
+      icon = Icons.Rounded.BabyChangingStation,
       iconKind = PediatricIconKind.DIAPER,
       accentRole = TopicAccentRole.SAGE,
       photoResId = R.drawable.img_hyg_diaper_cream,
@@ -397,7 +408,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       subtitleFa = "تمیز کردن اصولی با سرم شست‌وشو و پیشگیری از آسیب پرده گوش",
       ageLabelFa = "نوزادی تا ۶ سال",
       ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
-      icon = Icons.Rounded.ChildCare,
+      icon = Icons.Rounded.Hearing,
       iconKind = PediatricIconKind.DEVICE,
       accentRole = TopicAccentRole.CORAL,
       photoResId = R.drawable.img_hyg_nose_eye_ear,
@@ -482,6 +493,8 @@ fun SupplementsHygieneScreen(
 ) {
   val spacing = ManoTheme.spacing
   var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+  var selectedSupplementTopicId by rememberSaveable { mutableStateOf(SupplementTopicFilter.ALL.id) }
+  var selectedHygieneTopicId by rememberSaveable { mutableStateOf(HygieneTopicFilter.ALL.id) }
   var selectedAgeFilterId by rememberSaveable { mutableStateOf(CareAgeFilter.ALL.id) }
   var searchQuery by rememberSaveable { mutableStateOf("") }
   var checkedRoutineIds by remember { mutableStateOf(emptySet<String>()) }
@@ -504,10 +517,17 @@ fun SupplementsHygieneScreen(
   val activeAgeFilter = CareAgeFilter.entries.firstOrNull { it.id == selectedAgeFilterId } ?: CareAgeFilter.ALL
 
   val visibleGuides =
-    remember(activeTab, activeAgeFilter, searchQuery) {
+    remember(activeTab, selectedSupplementTopicId, selectedHygieneTopicId, activeAgeFilter, searchQuery) {
       val normQuery = PersianNormalizer.normalize(searchQuery)
       CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES.filter { guide ->
         val tabMatch = guide.tab == activeTab
+        val topicMatch =
+          when (activeTab) {
+            CareGuideTab.SUPPLEMENTS ->
+              selectedSupplementTopicId == SupplementTopicFilter.ALL.id || guide.id == selectedSupplementTopicId
+            CareGuideTab.HYGIENE ->
+              selectedHygieneTopicId == HygieneTopicFilter.ALL.id || guide.id == selectedHygieneTopicId
+          }
         val ageMatch = activeAgeFilter == CareAgeFilter.ALL || activeAgeFilter in guide.ageFilters
         val queryMatch =
           if (normQuery.isBlank()) {
@@ -522,7 +542,7 @@ fun SupplementsHygieneScreen(
               )
             haystack.contains(normQuery)
           }
-        tabMatch && ageMatch && queryMatch
+        tabMatch && topicMatch && ageMatch && queryMatch
       }
     }
 
@@ -676,6 +696,60 @@ fun SupplementsHygieneScreen(
             }
           }
 
+          if (activeTab == CareGuideTab.SUPPLEMENTS) {
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+              modifier = Modifier.fillMaxWidth().testTag("supplements_topic_filters"),
+            ) {
+              SupplementTopicFilter.entries.forEach { topic ->
+                val selected = selectedSupplementTopicId == topic.id
+                val topicIcon =
+                  when (topic) {
+                    SupplementTopicFilter.ALL -> Icons.Rounded.Apps
+                    SupplementTopicFilter.VIT_AD_D3 -> Icons.Rounded.WbSunny
+                    SupplementTopicFilter.IRON -> Icons.Rounded.WaterDrop
+                    SupplementTopicFilter.PROBIOTIC -> Icons.Rounded.Science
+                    SupplementTopicFilter.ZINC_MULTI -> Icons.Rounded.Medication
+                    SupplementTopicFilter.OMEGA3 -> Icons.Rounded.SetMeal
+                  }
+                FilterChip(
+                  selected = selected,
+                  onClick = { selectedSupplementTopicId = topic.id },
+                  leadingIcon = { Icon(topicIcon, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                  label = { Text(topic.labelFa, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) },
+                  modifier = Modifier.minimumInteractiveComponentSize().testTag("supp_topic_chip_${topic.id}"),
+                )
+              }
+            }
+          } else {
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+              modifier = Modifier.fillMaxWidth().testTag("hygiene_topic_filters"),
+            ) {
+              HygieneTopicFilter.entries.forEach { topic ->
+                val selected = selectedHygieneTopicId == topic.id
+                val topicIcon =
+                  when (topic) {
+                    HygieneTopicFilter.ALL -> Icons.Rounded.Apps
+                    HygieneTopicFilter.ORAL -> Icons.Rounded.SentimentSatisfiedAlt
+                    HygieneTopicFilter.SKIN_BATH -> Icons.Rounded.Bathtub
+                    HygieneTopicFilter.DIAPER -> Icons.Rounded.BabyChangingStation
+                    HygieneTopicFilter.EAR_NOSE -> Icons.Rounded.Hearing
+                    HygieneTopicFilter.SANITATION -> Icons.Rounded.CleanHands
+                  }
+                FilterChip(
+                  selected = selected,
+                  onClick = { selectedHygieneTopicId = topic.id },
+                  leadingIcon = { Icon(topicIcon, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                  label = { Text(topic.labelFa, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) },
+                  modifier = Modifier.minimumInteractiveComponentSize().testTag("hyg_topic_chip_${topic.id}"),
+                )
+              }
+            }
+          }
+
           if (recommendedChildBracketId != null) {
             val isChildMatched = selectedAgeFilterId == recommendedChildBracketId
             Surface(
@@ -730,6 +804,15 @@ fun SupplementsHygieneScreen(
         }
       }
 
+      if (activeTab == CareGuideTab.SUPPLEMENTS) {
+        item(key = "supplement_daily_timing_card") {
+          SupplementTimingSummaryCard(
+            selectedTopicId = selectedSupplementTopicId,
+            onSelectTopic = { selectedSupplementTopicId = it },
+          )
+        }
+      }
+
       // 4. Visual Flowchart Connector (Step 2 of 3)
       item {
         FlowchartDownConnector(
@@ -753,6 +836,8 @@ fun SupplementsHygieneScreen(
             onPrimaryAction = {
               searchQuery = ""
               selectedAgeFilterId = CareAgeFilter.ALL.id
+              selectedSupplementTopicId = SupplementTopicFilter.ALL.id
+              selectedHygieneTopicId = HygieneTopicFilter.ALL.id
             },
             secondaryActionLabelFa = "پرسش از داروساز",
             onSecondaryAction = { onNavigateAskPharmacist("supplement") },

@@ -350,11 +350,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 type="button"
                 onClick={toggleTheme}
                 data-testid="theme-toggle-btn"
-                aria-label={theme === 'dark' ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره'}
+                aria-label={theme === 'dark' ? 'تغییر به حالت روز' : 'تغییر به حالت شب کم‌نور'}
                 className="inline-flex min-h-[48px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)]"
               >
                 {theme === 'dark' ? <Sun className="h-4 w-4 text-[var(--mano-gold)]" /> : <Moon className="h-4 w-4 text-[var(--mano-primary)]" />}
-                <span>{theme === 'dark' ? 'حالت روشن' : 'حالت تیره'}</span>
+                <span>{theme === 'dark' ? 'حالت روز' : 'شب کم‌نور'}</span>
               </button>
             </div>
 

@@ -262,56 +262,56 @@ summary:focus-visible {
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --mano-bg: #0B1618;
-    --mano-surface: #122226;
-    --mano-soft-sage: #143232;
-    --mano-sage-wash: #192F34;
-    --mano-primary: #66DFD1;
-    --mano-primary-hover: #4CC9B8;
-    --mano-ink: #F6F4EE;
-    --mano-muted: #A4BEB9;
-    --mano-soft-lavender: #27213B;
-    --mano-lavender-ink: #C4B3F0;
-    --mano-intelligent-cyan: #142E3D;
-    --mano-border: #264148;
-    --mano-sky-surface: #142E3D;
-    --mano-banner-bg: #332714;
-    --mano-banner-border: #5C4624;
-    --mano-banner-ink: #F8E3B8;
+    --mano-bg: #0F1413;
+    --mano-surface: #171F1E;
+    --mano-soft-sage: #172B29;
+    --mano-sage-wash: #1F2A28;
+    --mano-primary: #58BFB3;
+    --mano-primary-hover: #47ACA0;
+    --mano-ink: #EAE6DC;
+    --mano-muted: #9FB2AE;
+    --mano-soft-lavender: #231E33;
+    --mano-lavender-ink: #E8E1F8;
+    --mano-intelligent-cyan: #162733;
+    --mano-border: #2C3A38;
+    --mano-sky-surface: #162733;
+    --mano-banner-bg: #2E2414;
+    --mano-banner-border: #524022;
+    --mano-banner-ink: #F5DEB3;
 
-    --mano-hero-start: #082529;
-    --mano-hero-mid: #0E3B3E;
-    --mano-hero-end: #15324A;
+    --mano-hero-start: #0B1E20;
+    --mano-hero-mid: #112F2E;
+    --mano-hero-end: #172B3A;
 
-    --mano-success: #7ED4A3;
-    --mano-success-bg: #173224;
-    --mano-success-border: #2B5C41;
-    --mano-caution: #F0C674;
-    --mano-caution-ink: #F8E3B8;
-    --mano-caution-bg: #332714;
-    --mano-danger: #F49586;
-    --mano-danger-bg: #3A201E;
-    --mano-danger-border: #6B3934;
-    --mano-info: #75C9EE;
-    --mano-info-ink: #D8F1FC;
-    --mano-info-bg: #142E3D;
-    --mano-info-border: #28536B;
-    --mano-plum: #C4B3F0;
-    --mano-plum-border: #4B3F6E;
-    --mano-focus-ring: 3px solid #66DFD1;
+    --mano-success: #74C295;
+    --mano-success-bg: #182B21;
+    --mano-success-border: #2A4D3A;
+    --mano-caution: #E5B96B;
+    --mano-caution-ink: #F5DEB3;
+    --mano-caution-bg: #2E2414;
+    --mano-danger: #EE8678;
+    --mano-danger-bg: #331D1B;
+    --mano-danger-border: #5E332F;
+    --mano-info: #6AB3D3;
+    --mano-info-ink: #CFEAF5;
+    --mano-info-bg: #162733;
+    --mano-info-border: #274457;
+    --mano-plum: #B6A4E3;
+    --mano-plum-border: #423861;
+    --mano-focus-ring: 3px solid #58BFB3;
   }
 
   .mano-btn,
   button,
   a.mano-btn {
-    color: #0B1618;
+    color: #0D1514;
   }
 
   .mano-btn--secondary,
   button.secondary,
   a.mano-btn--secondary {
     background: var(--mano-soft-sage);
-    border-color: #265553;
+    border-color: #284744;
     color: var(--mano-ink);
   }
 

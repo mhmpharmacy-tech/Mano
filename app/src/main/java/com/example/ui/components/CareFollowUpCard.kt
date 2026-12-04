@@ -243,6 +243,8 @@ fun CareFollowUpCard(
       },
     )
 
+    ExpectedRecoveryCard(contextHint = careContext.activeCareCardTitleFa)
+
     Surface(
       color = colors.background,
       shape = RoundedCornerShape(12.dp),

@@ -1,8 +1,8 @@
 import labIndex from '../data/clinical-rules/pediatric-lab-review-index.json';
 import {useState} from 'react';
 import {familyCareRegistry as reg,familyCareCategories,comparePrintedLabRange,labRangeLabel,filterFamilyMarket,familyMarketRegistryValid,familyDrugGroups} from '../domain/familyCareIntake.ts';
-const surface='space-y-3 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]';
-const field='min-h-[44px] w-full rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
+const surface='space-y-3 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface)] dark:text-[var(--mano-ink)]';
+const field='min-h-[44px] w-full rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[var(--mano-border)] dark:bg-[var(--mano-surface-soft)] dark:text-[var(--mano-ink)]';
 export function ComplementaryFoodGuide(){
  return <details className={surface} data-testid="complementary-food-guide"><summary className="cursor-pointer font-bold">سرلاک و غذاهای کمکی</summary>{reg.foodGuide.map(x=><p key={x} className="text-sm leading-7">{x}</p>)}<a className="text-sm underline" href={reg.sources.feeding} target="_blank" rel="noreferrer">راهنمای WHO (۲۰۲۳)</a><p className="text-xs">نمونه‌های بازار ایران در میز مستندسازی داروساز هستند؛ انتخاب فرآورده یا تجویز خودکار انجام نمی‌شود.</p></details>;
 }
@@ -26,7 +26,7 @@ export function LabRangeWorksheet({onEdit}:{onEdit?:()=>void}={}){
  {!critical && unit.trim() && rangeUnit.trim() && unit.trim()!==rangeUnit.trim() && <p role="status" className="text-sm">واحدها یکسان نیستند. واحدها را از روی برگه بررسی کنید؛ تبدیل خودکار انجام نمی‌شود.</p>}
  <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={confirmed} disabled={!canCompare||critical} onChange={e=>{setConfirmed(e.target.checked);onEdit?.();}}/>هر دو حد مرجع و واحدها از همان گزارش و متناسب با سن کودک هنگام نمونه‌گیری رونویسی شده‌اند.</label>
  <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={critical} onChange={e=>{setCritical(e.target.checked);setConfirmed(false);onEdit?.();}}/>آزمایشگاه نتیجه را بحرانی یا نیازمند تماس فوری اعلام کرده است.</label>
- {critical?<p role="alert" className="font-bold text-[#9E3526] dark:text-[#F49586]">طبق دستور فوری آزمایشگاه عمل کنید و برای تفسیر منتظر مانو نمانید.</p>:result?<p role="status" className="text-sm font-bold">{labRangeLabel[result]} — این وضعیت معادل سالم یا بیمار بودن کودک نیست.</p>:<p className="text-xs">نتیجه عددی تا تکمیل اطلاعات معتبر و تأیید شما نمایش داده نمی‌شود.</p>}
+ {critical?<p role="alert" className="font-bold text-[#9E3526] dark:text-[var(--mano-danger)]">طبق دستور فوری آزمایشگاه عمل کنید و برای تفسیر منتظر مانو نمانید.</p>:result?<p role="status" className="text-sm font-bold">{labRangeLabel[result]} — این وضعیت معادل سالم یا بیمار بودن کودک نیست.</p>:<p className="text-xs">نتیجه عددی تا تکمیل اطلاعات معتبر و تأیید شما نمایش داده نمی‌شود.</p>}
  <button type="button" className="min-h-[44px] rounded-xl border px-3 text-sm" onClick={()=>{setPresetId('');setName('');setValue('');setLow('');setHigh('');setUnit('');setRangeUnit('');onEdit?.();setConfirmed(false);setCritical(false);}}>پاک کردن کاربرگ</button>
  <a href={reg.sources.lab} target="_blank" rel="noreferrer" className="block text-xs underline">راهنمای خواندن آزمایش — MedlinePlus</a></details>;
 }

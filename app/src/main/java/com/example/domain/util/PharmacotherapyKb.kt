@@ -123,6 +123,41 @@ object PharmacotherapyKb {
   fun findById(data: PharmacotherapyKbData?, id: String): PharmacotherapyEntry? =
     data?.entries?.firstOrNull { it.id == id.trim() }
 
+  val MEDSCAPE_REFERENCE_URLS: Map<String, String> = mapOf(
+    "acetaminophen" to "https://reference.medscape.com/drug/tylenol-acetaminophen-343346",
+    "ibuprofen" to "https://reference.medscape.com/drug/advil-motrin-ibuprofen-343289",
+    "cetirizine" to "https://reference.medscape.com/drug/zyrtec-cetirizine-343384",
+    "ketotifen" to "https://reference.medscape.com/drug/zaditor-alaway-ketotifen-ophthalmic-343652",
+    "diphenhydramine" to "https://reference.medscape.com/drug/benadryl-diphenhydramine-343392",
+    "ondansetron" to "https://reference.medscape.com/drug/zofran-ondansetron-342052",
+    "oseltamivir" to "https://reference.medscape.com/drug/tamiflu-oseltamivir-342616",
+    "famotidine" to "https://reference.medscape.com/drug/pepcid-famotidine-341989",
+    "nystatin" to "https://reference.medscape.com/drug/mycostatin-nilstat-nystatin-342594",
+    "metronidazole" to "https://reference.medscape.com/drug/flagyl-metronidazole-342566",
+    "dicyclomine" to "https://reference.medscape.com/drug/bentyl-dicyclomine-341990",
+    "hyoscine-butylbromide" to "https://reference.medscape.com/drug/scopolamine-342062",
+    "amoxicillin" to "https://reference.medscape.com/drug/amoxil-amoxicillin-342473",
+    "amoxicillin-clavulanate" to "https://reference.medscape.com/drug/augmentin-amoxicillin-clavulanate-342474",
+    "azithromycin" to "https://reference.medscape.com/drug/zithromax-zmax-azithromycin-342523",
+    "cefixime" to "https://reference.medscape.com/drug/suprax-cefixime-342505",
+    "salbutamol-inhaled" to "https://reference.medscape.com/drug/proventil-hfa-ventolin-hfa-albuterol-343426",
+    "prednisolone-oral" to "https://reference.medscape.com/drug/prednisolone-342745",
+    "peg-3350" to "https://reference.medscape.com/drug/miralax-polyethylene-glycol-3350-342018",
+    "clotrimazole-topical" to "https://reference.medscape.com/drug/lotrimin-af-clotrimazole-topical-343490",
+    "cephalexin" to "https://reference.medscape.com/drug/keflex-cephalexin-342490",
+    "budesonide-inhaled" to "https://reference.medscape.com/drug/pulmicort-flexhaler-budesonide-inhaled-343412",
+    "fluticasone-propionate-inhaled" to "https://reference.medscape.com/drug/flovent-hfa-flovent-diskus-fluticasone-inhaled-343415",
+    "montelukast" to "https://reference.medscape.com/drug/singulair-montelukast-343440",
+    "desloratadine" to "https://reference.medscape.com/drug/clarinex-desloratadine-343387",
+    "loratadine" to "https://reference.medscape.com/drug/claritin-loratadine-343400",
+    "mupirocin-topical" to "https://reference.medscape.com/drug/bactroban-centany-mupirocin-343471",
+    "hydrocortisone-topical" to "https://reference.medscape.com/drug/cortizone-10-hydrocortisone-topical-343523",
+    "zinc-sulfate-oral" to "https://reference.medscape.com/drug/zinc-344452",
+    "ors-low-osmolarity" to "https://reference.medscape.com/drug/electrolytes-oral-pedialyte-344432",
+  )
+
+  fun getMedscapeReferenceUrl(drugId: String): String? = MEDSCAPE_REFERENCE_URLS[drugId.trim()]
+
   const val REGIMEN_CHECK_DISCLAIMER_FA: String =
     "نبود هشدار در این بررسی‌گر محدود ۳۰ دارویی به‌معنای نبود تداخل دارویی، تداخل با مکمل‌ها/فرآورده‌های ترکیبی یا ایمن بودن نسخه نیست؛ ارزیابی جامع بر عهده داروساز و پزشک است."
 

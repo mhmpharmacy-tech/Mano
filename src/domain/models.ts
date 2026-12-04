@@ -96,6 +96,8 @@ export interface MedicationMonograph {
   ageMinimumNoteFa: string;
   sourceIds: string[];
   isCriticalSafetyFocus?: boolean;
+  prescriptionClass?: 'RX_REQUIRED' | 'SUPPORTIVE_PHARMACIST';
+  parentPracticalTipFa?: string;
 }
 
 export interface ArticleSection {

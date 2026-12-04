@@ -13,17 +13,27 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BabyChangingStation
+import androidx.compose.material.icons.rounded.ChildCare
+import androidx.compose.material.icons.rounded.ChildFriendly
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +76,12 @@ data class VerifiedInfantFormulaGroup(
   val preparationRuleFa: String,
   val safetyNoteFa: String,
 )
+
+enum class FormulaCategoryFilter(val id: String, val labelFa: String) {
+  ALL("all", "همه رده‌ها (۵)"),
+  BASE_1_3("base_1_3", "پایه سنی ۱ تا ۳"),
+  SPECIALTY("specialty", "تخصصی پزشکی (AR / حساسیت)"),
+}
 
 object PediatricSuspensionAndFormulaCatalog {
   val SUSPENSION_REFERENCE_LABELS: Map<String, List<String>> = mapOf(
@@ -262,6 +278,13 @@ object PediatricSuspensionAndFormulaCatalog {
       ageMonths < 6 -> "stage_1_0_6m"
       ageMonths < 12 -> "stage_2_6_12m"
       else -> "stage_3_12m_plus"
+    }
+
+  fun filterFormulaGroups(filter: FormulaCategoryFilter): List<VerifiedInfantFormulaGroup> =
+    when (filter) {
+      FormulaCategoryFilter.ALL -> VERIFIED_FORMULA_GROUPS
+      FormulaCategoryFilter.BASE_1_3 -> VERIFIED_FORMULA_GROUPS.filter { !it.requiresClinicianOrder }
+      FormulaCategoryFilter.SPECIALTY -> VERIFIED_FORMULA_GROUPS.filter { it.requiresClinicianOrder }
     }
 }
 
@@ -482,7 +505,11 @@ fun VerifiedInfantFormulaGuideCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
+  var selectedFormulaFilterId by rememberSaveable { mutableStateOf(FormulaCategoryFilter.ALL.id) }
+  val activeFormulaFilter =
+    FormulaCategoryFilter.entries.firstOrNull { it.id == selectedFormulaFilterId } ?: FormulaCategoryFilter.ALL
   val recommendedId = PediatricSuspensionAndFormulaCatalog.recommendFormulaGroupId(childAgeMonths)
+  val visibleGroups = PediatricSuspensionAndFormulaCatalog.filterFormulaGroups(activeFormulaFilter)
 
   Surface(
     color = manoCardSurface(),
@@ -526,6 +553,39 @@ fun VerifiedInfantFormulaGuideCard(
         }
       }
 
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth().testTag("formula_category_filters"),
+      ) {
+        FormulaCategoryFilter.entries.forEach { f ->
+          val selected = activeFormulaFilter == f
+          val chipIcon =
+            when (f) {
+              FormulaCategoryFilter.ALL -> Icons.Rounded.Apps
+              FormulaCategoryFilter.BASE_1_3 -> Icons.Rounded.ChildCare
+              FormulaCategoryFilter.SPECIALTY -> Icons.Rounded.MedicalServices
+            }
+          FilterChip(
+            selected = selected,
+            onClick = { selectedFormulaFilterId = f.id },
+            leadingIcon = { Icon(chipIcon, contentDescription = null, modifier = Modifier.size(16.dp)) },
+            label = {
+              Text(
+                text = f.labelFa,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+              )
+            },
+            colors = FilterChipDefaults.filterChipColors(
+              selectedContainerColor = colors.sage.container,
+              selectedLabelColor = colors.sage.accent,
+            ),
+            modifier = Modifier.minimumInteractiveComponentSize().testTag("formula_filter_${f.id}"),
+          )
+        }
+      }
+
       if (recommendedId != null && childAgeMonths != null) {
         val displayChild = childAliasFa?.takeIf { it.isNotBlank() } ?: "کودک"
         Surface(
@@ -550,7 +610,7 @@ fun VerifiedInfantFormulaGuideCard(
         }
       }
 
-      PediatricSuspensionAndFormulaCatalog.VERIFIED_FORMULA_GROUPS.forEach { group ->
+      visibleGroups.forEach { group ->
         val isMatch = group.id == recommendedId
         Surface(
           color = if (isMatch) colors.sage.container.copy(alpha = 0.55f) else colors.background,
@@ -567,13 +627,39 @@ fun VerifiedInfantFormulaGuideCard(
               horizontalArrangement = Arrangement.SpaceBetween,
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              Text(
-                text = group.titleFa,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.ExtraBold,
-                color = if (isMatch) colors.sage.accent else colors.ink,
+              val groupIcon =
+                when (group.id) {
+                  "stage_1_0_6m" -> Icons.Rounded.ChildFriendly
+                  "stage_2_6_12m" -> Icons.Rounded.Restaurant
+                  "stage_3_12m_plus" -> Icons.Rounded.TrendingUp
+                  "specialty_reflux_comfort" -> Icons.Rounded.HealthAndSafety
+                  else -> Icons.Rounded.MedicalServices
+                }
+              Row(
                 modifier = Modifier.weight(1f),
-              )
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                Surface(
+                  color = if (group.requiresClinicianOrder) colors.gold.container else colors.sage.container,
+                  shape = RoundedCornerShape(9.dp),
+                  modifier = Modifier.size(28.dp),
+                ) {
+                  Icon(
+                    imageVector = groupIcon,
+                    contentDescription = null,
+                    tint = if (group.requiresClinicianOrder) colors.gold.accentInk else colors.sage.accent,
+                    modifier = Modifier.padding(5.dp),
+                  )
+                }
+                Text(
+                  text = group.titleFa,
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = if (isMatch) colors.sage.accent else colors.ink,
+                  modifier = Modifier.weight(1f),
+                )
+              }
               Spacer(Modifier.width(6.dp))
               Surface(
                 color = if (group.requiresClinicianOrder) colors.gold.container else colors.sage.container,

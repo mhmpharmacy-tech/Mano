@@ -233,6 +233,15 @@ fun PharmacotherapyKbDeskNative(
                     "منبع: ${entry.evidenceSource.publisher} — ${entry.evidenceSource.section}\n${entry.evidenceSource.url} (${entry.evidenceSource.retrievedOn})",
                     style = MaterialTheme.typography.bodySmall,
                   )
+                  val medscapeUrl = PharmacotherapyKb.getMedscapeReferenceUrl(entry.id)
+                  if (medscapeUrl != null) {
+                    Text(
+                      "مرجع تکمیلی دوزینگ (Medscape): $medscapeUrl",
+                      style = MaterialTheme.typography.bodySmall,
+                      color = MaterialTheme.colorScheme.primary,
+                      modifier = Modifier.testTag("medscape_ref_${entry.id}"),
+                    )
+                  }
                 }
               }
 

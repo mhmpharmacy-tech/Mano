@@ -14,6 +14,7 @@ import {
 import { DEFAULT_PRINT_DISCLAIMER_FA, openSafePrintableClinicalSheet } from '../domain/printExport.ts';
 import { currentTimeFa } from '../domain/treatmentPlan.ts';
 import { SeverityAlert } from './SeverityAlert.tsx';
+import { ExpectedRecoveryCard } from './ExpectedRecoveryCard.tsx';
 
 export interface CareFollowUpDraftPayload {
   symptomTrend: SymptomTrendId;
@@ -250,6 +251,8 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         body={evaluation.guidanceFa}
         bullets={evaluation.nextStepsFa as string[]}
       />
+
+      <ExpectedRecoveryCard contextHint={context.activeCareCardTitleFa} />
 
       <div className="space-y-3">
         <pre

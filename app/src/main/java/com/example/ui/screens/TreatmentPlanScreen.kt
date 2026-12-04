@@ -74,6 +74,7 @@ import com.example.domain.model.PediatricTreatmentPlan
 import com.example.domain.model.TreatmentDosageForm
 import com.example.domain.model.TreatmentMedicationItem
 import com.example.domain.model.TreatmentPlanFormatter
+import com.example.ui.components.ExpectedRecoveryCard
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoComponentDefaults
@@ -578,6 +579,9 @@ fun TreatmentPlanScreen(
             }
           }
         }
+      ExpectedRecoveryCard(
+        contextHint = remember(plan.medications) { plan.medications.joinToString(" ") { it.nameWithStrengthFa } },
+      )
       Spacer(modifier = Modifier.height(72.dp))
     }
   }

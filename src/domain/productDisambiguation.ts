@@ -22,6 +22,46 @@ export const DOSAGE_FORM_FILTERS: readonly DosageFormFilterSpec[] = [
   { id: 'formula', labelFa: 'شیرخشک' },
 ];
 
+export type MedicationClinicalCategoryId =
+  | 'all'
+  | 'fever_pain'
+  | 'hydration_gi'
+  | 'respiratory_allergy'
+  | 'antibiotics'
+  | 'vitamins_supplements'
+  | 'topical_skin';
+
+export interface MedicationClinicalCategorySpec {
+  id: MedicationClinicalCategoryId;
+  labelFa: string;
+}
+
+export const MEDICATION_CLINICAL_CATEGORIES: readonly MedicationClinicalCategorySpec[] = [
+  { id: 'all', labelFa: 'همه گروه‌ها' },
+  { id: 'fever_pain', labelFa: 'تب و درد' },
+  { id: 'hydration_gi', labelFa: 'گوارش و کم‌آبی' },
+  { id: 'respiratory_allergy', labelFa: 'تنفس و حساسیت' },
+  { id: 'antibiotics', labelFa: 'آنتی‌بیوتیک‌ها' },
+  { id: 'vitamins_supplements', labelFa: 'ویتامین و مکمل' },
+  { id: 'topical_skin', labelFa: 'پوست و موضعی' },
+];
+
+export function resolveMedicationClinicalCategory(
+  categoryFa: string,
+  slug: string,
+): Exclude<MedicationClinicalCategoryId, 'all'> {
+  const s = slug.toLowerCase();
+  const c = categoryFa;
+  if (s.includes('antibiotic') || c.includes('آنتی‌بیوتیک')) return 'antibiotics';
+  if (s.includes('vitamin') || s.includes('iron') || c.includes('مکمل')) return 'vitamins_supplements';
+  if (s.includes('topical') || c.includes('پوست')) return 'topical_skin';
+  if (s.includes('ors') || s.includes('simethicone') || c.includes('گوارش')) return 'hydration_gi';
+  if (s.includes('cough') || s.includes('cetirizine') || s.includes('saline') || c.includes('تنفس')) {
+    return 'respiratory_allergy';
+  }
+  return 'fever_pain';
+}
+
 export type AssetProvenanceKind =
   | 'VERIFIED_PACKAGING'
   | 'EDUCATIONAL_ILLUSTRATION'
@@ -40,18 +80,34 @@ export interface VariantDifferentiatorBadge {
   caution: boolean;
 }
 
-interface RegistryEntry {
-  assetId: string;
-  status: string;
-  assetKind: string;
-  localWebPath: string | null;
-  sha256: string | null;
-  productIds: string[];
-  notesFa?: string;
+interface RegistryAsset {
+  productId: string;
+  displayNameFa?: string;
+  category?: string;
+  webPath?: string | null;
+  androidAssetPath?: string | null;
+  sha256?: string | null;
+  imageOrigin?: string;
+  confidenceTier?: string;
+  sourceReference?: string;
+  representativeMapping?: {
+    isRepresentative?: boolean;
+    sharedWithProductIds?: string[];
+    disclosureFa?: string | null;
+  };
+  displayAllowed?: boolean;
 }
 
-const REGISTRY_ENTRIES: readonly RegistryEntry[] =
-  (centralRegistry as { entries?: RegistryEntry[] }).entries ?? [];
+const REGISTRY_ASSETS: readonly RegistryAsset[] =
+  (centralRegistry as { assets?: RegistryAsset[] }).assets ?? [];
+
+const PRODUCT_ID_ALIASES: Record<string, string> = {
+  supp_iron_sideral: 'var_iron_sideral',
+  supp_iron_ferrofort: 'var_iron_ferrofort',
+  supp_iron_pediabest: 'var_iron_pediabest',
+  formula_bebelac_3: 'bebelac-3',
+  formula_supramil_2: 'supramil-2',
+};
 
 export function classifyDosageForms(haystack: string): DosageFormFilterId[] {
   const text = haystack.toLowerCase();
@@ -156,33 +212,62 @@ export function resolveAssetProvenance(
   productIdOrSlug: string,
   photoPath?: string | null,
 ): AssetProvenanceBadge {
-  const byProductId = REGISTRY_ENTRIES.find((entry) => entry.productIds.includes(productIdOrSlug));
+  const canonicalId = PRODUCT_ID_ALIASES[productIdOrSlug] ?? productIdOrSlug;
+  const byProductId = REGISTRY_ASSETS.find(
+    (entry) =>
+      entry.productId === canonicalId ||
+      entry.productId === productIdOrSlug ||
+      (entry.representativeMapping?.sharedWithProductIds?.includes(canonicalId) ?? false),
+  );
   const byPath = photoPath
-    ? REGISTRY_ENTRIES.find((entry) => entry.localWebPath === photoPath)
+    ? REGISTRY_ASSETS.find((entry) => entry.webPath === photoPath)
     : undefined;
   const entry = byProductId ?? byPath;
 
   if (entry) {
     const hasValidSha = typeof entry.sha256 === 'string' && /^[a-f0-9]{64}$/.test(entry.sha256);
-    if (entry.status === 'active' && hasValidSha && entry.assetKind === 'packaging_photo') {
+    if (
+      entry.displayAllowed === true &&
+      hasValidSha &&
+      entry.imageOrigin === 'original_packaging' &&
+      entry.confidenceTier === 'approved_original'
+    ) {
       return {
         kind: 'VERIFIED_PACKAGING',
         labelFa: 'بسته‌بندی اصلی تأییدشده',
         detailFa: 'تطبیق‌شده در ثبت مرکزی تصاویر با اثرانگشت SHA-256 — نام و غلظت بطری خود را جداگانه بررسی کنید.',
-        assetId: entry.assetId,
+        assetId: entry.productId,
       };
     }
-    if (entry.status === 'pending' || entry.status === 'rejected') {
+    if (
+      entry.displayAllowed === true &&
+      entry.imageOrigin === 'educational_medical_illustration'
+    ) {
+      return {
+        kind: 'EDUCATIONAL_ILLUSTRATION',
+        labelFa: 'تصویر آموزشی',
+        detailFa:
+          entry.representativeMapping?.disclosureFa ||
+          'تصویر آموزشی جهت آشنایی با دسته محصول است و جایگزین تطبیق برچسب بسته‌بندی واقعی نیست.',
+        assetId: entry.productId,
+      };
+    }
+    if (entry.displayAllowed === false || entry.confidenceTier === 'review_candidate') {
       return {
         kind: 'PENDING_VERIFICATION',
         labelFa: 'در انتظار تأیید تصویر',
-        detailFa: entry.notesFa || 'تصویر بسته‌بندی اصلی هنوز تأیید نشده است؛ به متن نام و غلظت بسنده کنید.',
-        assetId: entry.assetId,
+        detailFa:
+          entry.representativeMapping?.disclosureFa ||
+          'تصویر بسته‌بندی اصلی هنوز تأیید نشده است؛ به متن نام و غلظت بسنده کنید.',
+        assetId: entry.productId,
       };
     }
   }
 
-  if (photoPath && /^\/assets\/images\/(img_med_|img_supp_|img_hyg_|mano_)/.test(photoPath)) {
+  if (
+    photoPath &&
+    /^\/assets\/images\/(img_med_|img_supp_|img_hyg_|img_prod_|img_guide_|mano_)/.test(photoPath)
+  ) {
     return {
       kind: 'EDUCATIONAL_ILLUSTRATION',
       labelFa: 'تصویر آموزشی',

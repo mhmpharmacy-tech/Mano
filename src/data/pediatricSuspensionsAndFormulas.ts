@@ -229,3 +229,23 @@ export function recommendFormulaGroupByAgeMonths(
   if (ageMonths < 12) return 'stage_2_6_12m';
   return 'stage_3_12m_plus';
 }
+
+export type FormulaCategoryFilterId = 'all' | 'base_1_3' | 'specialty';
+
+export const FORMULA_CATEGORY_FILTERS: readonly { id: FormulaCategoryFilterId; labelFa: string }[] = [
+  { id: 'all', labelFa: 'همه رده‌ها (۵)' },
+  { id: 'base_1_3', labelFa: 'پایه سنی ۱ تا ۳' },
+  { id: 'specialty', labelFa: 'تخصصی پزشکی (AR / حساسیت)' },
+];
+
+export function filterInfantFormulaGroups(
+  filter: FormulaCategoryFilterId,
+): readonly VerifiedInfantFormulaGroup[] {
+  if (filter === 'base_1_3') {
+    return VERIFIED_INFANT_FORMULA_MATRIX.filter((g) => !g.requiresClinicianOrder);
+  }
+  if (filter === 'specialty') {
+    return VERIFIED_INFANT_FORMULA_MATRIX.filter((g) => g.requiresClinicianOrder);
+  }
+  return VERIFIED_INFANT_FORMULA_MATRIX;
+}

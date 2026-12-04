@@ -208,11 +208,11 @@ fun ManoAtmosphericBackdrop(
         .drawWithCache {
           val baseColor = semanticColors.background
           val topSkyHalo =
-            if (isDark) TealGlow.copy(alpha = 0.10f) else semanticColors.elevated.copy(alpha = 0.85f)
+            if (isDark) semanticColors.heroGlow.copy(alpha = 0.06f) else semanticColors.elevated.copy(alpha = 0.85f)
           val topMintHalo =
-            if (isDark) DarkSurfaceHigh.copy(alpha = 0.45f) else SoftMintHalo.copy(alpha = 0.35f)
+            if (isDark) semanticColors.elevated.copy(alpha = 0.34f) else SoftMintHalo.copy(alpha = 0.35f)
           val midSkyAccentHalo =
-            if (isDark) TealGlow.copy(alpha = 0.06f) else SoftSkyHalo.copy(alpha = 0.36f)
+            if (isDark) semanticColors.heroWarmHalo.copy(alpha = 0.04f) else SoftSkyHalo.copy(alpha = 0.36f)
 
           val w = size.width.coerceAtLeast(1f)
           val h = size.height.coerceAtLeast(1f)
@@ -907,7 +907,7 @@ fun MedicineCard(
           if (medication.photoResId != null) {
             Image(
               painter = painterResource(id = medication.photoResId),
-              contentDescription = "تصویر نمونه داروی ${medication.nameFa}",
+              contentDescription = "تصویر آموزشی راهنمای ${medication.nameFa}",
               contentScale = ContentScale.Crop,
               modifier =
                 Modifier
@@ -980,6 +980,25 @@ fun MedicineCard(
             com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION -> ManoTheme.colors.gold.accentInk
           }
         Surface(
+          color =
+            if (medication.isPrescriptionOnly) ManoTheme.colors.coral.container
+            else ManoTheme.colors.sage.container,
+          shape = RoundedCornerShape(8.dp),
+          modifier = Modifier.testTag("medicine_rx_badge_${medication.slug}"),
+        ) {
+          Text(
+            text =
+              if (medication.isPrescriptionOnly) "نیازمند نسخه پزشک"
+              else "حمایتی / مشورت با داروساز",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color =
+              if (medication.isPrescriptionOnly) ManoTheme.colors.coral.accentInk
+              else ManoTheme.colors.sage.accentInk,
+            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+          )
+        }
+        Surface(
           color = provBg,
           shape = RoundedCornerShape(8.dp),
           modifier = Modifier.testTag("medicine_provenance_${medication.slug}"),
@@ -1026,7 +1045,7 @@ fun MedicineCard(
             modifier = Modifier.size(18.dp).padding(top = 1.dp),
           )
           Text(
-            text = safetyPreview,
+            text = medication.parentPracticalTipFa.ifBlank { safetyPreview },
             style = MaterialTheme.typography.bodySmall,
             color = warningColor,
             maxLines = 3,

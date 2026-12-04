@@ -1,0 +1,70 @@
+package com.example.domain.util
+
+enum class SupplementTopicFilter(val id: String, val labelFa: String, val iconKey: String) {
+  ALL("all", "همه مکمل‌ها", "all"),
+  VIT_AD_D3("supp_vit_ad_d3", "ویتامین A+D / D3", "sun"),
+  IRON("supp_iron", "قطره و شربت آهن", "drop"),
+  PROBIOTIC("supp_probiotic", "پروبیوتیک", "probiotic"),
+  ZINC_MULTI("supp_zinc_multi", "زینک و مولتی‌ویتامین", "zinc_multi"),
+  OMEGA3("supp_omega3", "امگا-۳ (DHA)", "omega3"),
+}
+
+enum class HygieneTopicFilter(val id: String, val labelFa: String, val iconKey: String) {
+  ALL("all", "همه بهداشت", "all"),
+  ORAL("hyg_oral_teeth", "دهان و دندان", "oral"),
+  SKIN_BATH("hyg_bath_skin", "حمام و بند ناف", "bath"),
+  DIAPER("hyg_diaper", "بهداشت پوشک", "diaper"),
+  EAR_NOSE("hyg_nose_eye_ear", "بینی، چشم و گوش", "ear_nose"),
+  SANITATION("hyg_hands_nails_bottles", "دست، ناخن و شیشه", "sanitation"),
+}
+
+data class SupplementTimingScheduleSlot(
+  val id: String,
+  val iconKey: String,
+  val relatedTopicIds: Set<String>,
+  val windowTitleFa: String,
+  val supplementsLabelFa: String,
+  val interactionRuleFa: String,
+)
+
+object SupplementTimingCatalog {
+  val DAILY_TIMING_SLOTS: List<SupplementTimingScheduleSlot> =
+    listOf(
+      SupplementTimingScheduleSlot(
+        id = "morning_milk",
+        iconKey = "morning_sun",
+        relatedTopicIds = setOf("supp_vit_ad_d3", "supp_zinc_multi"),
+        windowTitleFa = "صبح یا ظهر · همراه وعده شیر یا غذا",
+        supplementsLabelFa = "ویتامین A+D / D3 و مولتی‌ویتامین کودک",
+        interactionRuleFa =
+          "جذب محلول در چربی با شیر/غذا بهتر است؛ از مصرف شبانه مولتی‌ویتامین (به‌علت گروه B) و هم‌زمانی A+D با شیرخشک غنی‌شده بدون تطبیق پرهیز شود.",
+      ),
+      SupplementTimingScheduleSlot(
+        id = "between_meals_iron",
+        iconKey = "iron_drop",
+        relatedTopicIds = setOf("supp_iron"),
+        windowTitleFa = "بین وعده‌ها · ۱ تا ۲ ساعت فاصله از شیر و زینک",
+        supplementsLabelFa = "قطره آهن (و شربت آهن پس از غذا در صورت تهوع)",
+        interactionRuleFa =
+          "شیر، ماست، کلسیم، چای و مکمل زینک جذب آهن را کاهش می‌دهند (حداقل ۱ تا ۲ ساعت فاصله بگذارید؛ ویتامین C جذب را بیشتر می‌کند).",
+      ),
+      SupplementTimingScheduleSlot(
+        id = "warm_food_probiotic",
+        iconKey = "probiotic_flask",
+        relatedTopicIds = setOf("supp_probiotic"),
+        windowTitleFa = "همراه شیر یا غذای ولرم · ۲–۳ ساعت بعد از آنتی‌بیوتیک",
+        supplementsLabelFa = "قطره و ساشه پروبیوتیک (پدی‌لاکت، بایوکید، پروکید)",
+        interactionRuleFa =
+          "در شیر یا غذای داغ ریخته نشود تا باکتری مفید از بین نرود؛ در دوره مصرف آنتی‌بیوتیک حداقل ۲ ساعت فاصله بین آنتی‌بیوتیک و پروبیوتیک بگذارید.",
+      ),
+      SupplementTimingScheduleSlot(
+        id = "main_meal_omega",
+        iconKey = "omega_meal",
+        relatedTopicIds = setOf("supp_omega3"),
+        windowTitleFa = "همراه وعده اصلی غذا · ناهار یا شام",
+        supplementsLabelFa = "شربت امگا-۳ و DHA کودک",
+        interactionRuleFa =
+          "چربی غذای اصلی جذب DHA/EPA را بالا می‌برد و برگشت بوی ماهی را کم می‌کند؛ در حساسیت به ماهی یا مصرف داروهای مؤثر بر انعقاد مشورت شود.",
+      ),
+    )
+}

@@ -1,11 +1,68 @@
-import React from 'react';
-import { Baby, Info } from 'lucide-react';
+import React, { useState } from 'react';
 import {
+  Baby,
+  Info,
+  LayoutGrid,
+  ShieldCheck,
+  Stethoscope,
+  TrendingUp,
+  Utensils,
+} from 'lucide-react';
+import {
+  FORMULA_CATEGORY_FILTERS,
   FORMULA_UNIVERSAL_SAFETY_RULES_FA,
-  VERIFIED_INFANT_FORMULA_MATRIX,
+  filterInfantFormulaGroups,
   recommendFormulaGroupByAgeMonths,
+  type FormulaCategoryFilterId,
+  type VerifiedInfantFormulaGroup,
 } from '../data/pediatricSuspensionsAndFormulas.ts';
 import { formatChildAgeLabelFa } from '../domain/supplementAgeContext.ts';
+
+function FormulaFilterIcon({ id }: { id: FormulaCategoryFilterId }) {
+  switch (id) {
+    case 'all':
+      return <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case 'base_1_3':
+      return <Baby className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case 'specialty':
+      return <Stethoscope className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+  }
+}
+
+function FormulaGroupIcon({
+  id,
+  requiresClinicianOrder,
+}: {
+  id: VerifiedInfantFormulaGroup['id'];
+  requiresClinicianOrder: boolean;
+}) {
+  const toneClass = requiresClinicianOrder
+    ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
+    : 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]';
+  let glyph: React.ReactNode;
+  switch (id) {
+    case 'stage_1_0_6m':
+      glyph = <Baby className="h-4 w-4" aria-hidden="true" />;
+      break;
+    case 'stage_2_6_12m':
+      glyph = <Utensils className="h-4 w-4" aria-hidden="true" />;
+      break;
+    case 'stage_3_12m_plus':
+      glyph = <TrendingUp className="h-4 w-4" aria-hidden="true" />;
+      break;
+    case 'specialty_reflux_comfort':
+      glyph = <ShieldCheck className="h-4 w-4" aria-hidden="true" />;
+      break;
+    case 'specialty_allergy_lf_soy':
+      glyph = <Stethoscope className="h-4 w-4" aria-hidden="true" />;
+      break;
+  }
+  return (
+    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] ${toneClass}`}>
+      {glyph}
+    </span>
+  );
+}
 
 interface VerifiedInfantFormulaGuideCardProps {
   childAgeMonths?: number | null;
@@ -16,7 +73,9 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
   childAgeMonths = null,
   childAliasFa = '',
 }) => {
+  const [categoryFilter, setCategoryFilter] = useState<FormulaCategoryFilterId>('all');
   const recommendedGroupId = recommendFormulaGroupByAgeMonths(childAgeMonths);
+  const visibleGroups = filterInfantFormulaGroups(categoryFilter);
 
   return (
     <section
@@ -39,6 +98,25 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-1.5" data-testid="formula-category-filters">
+        {FORMULA_CATEGORY_FILTERS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            data-testid={`formula-filter-${f.id}`}
+            onClick={() => setCategoryFilter(f.id)}
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+              categoryFilter === f.id
+                ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/50'
+            }`}
+          >
+            <FormulaFilterIcon id={f.id} />
+            <span>{f.labelFa}</span>
+          </button>
+        ))}
+      </div>
+
       {recommendedGroupId && childAgeMonths !== null ? (
         <div
           data-testid="formula-child-stage-highlight"
@@ -52,7 +130,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
       ) : null}
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        {VERIFIED_INFANT_FORMULA_MATRIX.map((group) => {
+        {visibleGroups.map((group) => {
           const isMatch = group.id === recommendedGroupId;
           return (
             <article
@@ -65,13 +143,16 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <h3
-                  className={`font-display-fa text-sm font-extrabold ${
-                    isMatch ? 'text-[var(--mano-success)]' : 'text-[var(--mano-ink)]'
-                  }`}
-                >
-                  {group.titleFa}
-                </h3>
+                <div className="flex min-w-0 items-center gap-2">
+                  <FormulaGroupIcon id={group.id} requiresClinicianOrder={group.requiresClinicianOrder} />
+                  <h3
+                    className={`font-display-fa text-sm font-extrabold ${
+                      isMatch ? 'text-[var(--mano-success)]' : 'text-[var(--mano-ink)]'
+                    }`}
+                  >
+                    {group.titleFa}
+                  </h3>
+                </div>
                 <span
                   className={`shrink-0 rounded-[8px] px-2 py-0.5 text-[11px] font-bold ${
                     group.requiresClinicianOrder

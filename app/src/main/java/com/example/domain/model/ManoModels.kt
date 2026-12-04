@@ -171,6 +171,8 @@ data class MedicationMonograph(
   val storageAndShelfLifeFa: String = "",
   val isHighRiskWarning: Boolean = false,
   @param:DrawableRes val photoResId: Int? = null,
+  val isPrescriptionOnly: Boolean = false,
+  val parentPracticalTipFa: String = "",
 )
 
 data class MilestoneItem(

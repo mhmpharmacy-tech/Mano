@@ -1,6 +1,7 @@
 package com.example.ui
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,6 +17,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -99,6 +101,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -115,7 +118,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -191,6 +196,7 @@ import com.example.ui.theme.DarkSurface
 import com.example.ui.theme.HairlineBorder
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.MangoCare
+import com.example.ui.theme.ManoKidsTheme
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.MinimalGoldDark
 import com.example.ui.theme.PlumCare
@@ -816,6 +822,28 @@ fun ManoApp(
     }
   }
 
+  val inheritedDark = LocalManoDarkTheme.current
+  val systemDark = isSystemInDarkTheme()
+  val resolvedDarkTheme =
+    when (themeMode) {
+      ManoThemeMode.SYSTEM -> systemDark || inheritedDark
+      ManoThemeMode.LIGHT -> false
+      ManoThemeMode.DARK -> true
+    }
+
+  val hostView = LocalView.current
+  if (!hostView.isInEditMode) {
+    SideEffect {
+      val window = (hostView.context as? Activity)?.window
+      if (window != null) {
+        val controller = WindowCompat.getInsetsController(window, hostView)
+        controller.isAppearanceLightStatusBars = !resolvedDarkTheme
+        controller.isAppearanceLightNavigationBars = !resolvedDarkTheme
+      }
+    }
+  }
+
+  ManoKidsTheme(darkTheme = resolvedDarkTheme) {
   ModalNavigationDrawer(
     drawerState = drawerState,
     drawerContent = {
@@ -943,7 +971,7 @@ fun ManoApp(
           HorizontalDivider()
           Spacer(Modifier.height(ManoTheme.spacing.sm))
           Text(
-            text = "ظاهر برنامه (حالت روز و شب)",
+            text = "ظاهر برنامه (روز و شب کم‌نور)",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
@@ -1627,6 +1655,7 @@ fun ManoApp(
                         "${next.definition.milestoneLabelFa}: ${VaccinationScheduleEngine.formatRelativeDueLabelFa(next)}"
                       } ?: "",
                     onOpenVaccinesSchedule = { navController.navigate(VaccinesRoute) { launchSingleTop = true } },
+                    onOpenSafeSleepArticle = { navController.navigate(TopicDetailRoute("safe-sleep-and-routine")) },
                   )
                 }
               }
@@ -2528,6 +2557,7 @@ fun ManoApp(
       }
     }
     }
+  }
   }
 }
 

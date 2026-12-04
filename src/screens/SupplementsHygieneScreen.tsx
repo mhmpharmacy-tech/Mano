@@ -2,15 +2,25 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Baby,
+  Bath,
   CheckCircle2,
   ChevronLeft,
   Clock,
+  Droplets,
+  Ear,
+  Fish,
+  FlaskConical,
   Info,
+  LayoutGrid,
   ListChecks,
+  Pill,
   Search,
   ShieldAlert,
+  Smile,
   Sparkles,
   Stethoscope,
+  Sun,
   X,
 } from 'lucide-react';
 import {
@@ -40,8 +50,90 @@ import {
   formatChildAgeLabelFa,
   resolveEffectiveChildAgeMonths,
 } from '../domain/supplementAgeContext.ts';
+import {
+  HYGIENE_TOPIC_FILTERS,
+  SUPPLEMENT_TOPIC_FILTERS,
+  type HygieneTopicIconKey,
+  type HygieneTopicId,
+  type SupplementTopicIconKey,
+  type SupplementTopicId,
+} from '../domain/supplementTimingCatalog.ts';
+import { SupplementTimingSummaryCard } from '../components/SupplementTimingSummaryCard.tsx';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
+
+function SupplementTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { iconKey: SupplementTopicIconKey; className?: string }) {
+  switch (iconKey) {
+    case 'all':
+      return <LayoutGrid className={className} aria-hidden="true" />;
+    case 'sun':
+      return <Sun className={className} aria-hidden="true" />;
+    case 'drop':
+      return <Droplets className={className} aria-hidden="true" />;
+    case 'probiotic':
+      return <FlaskConical className={className} aria-hidden="true" />;
+    case 'zinc_multi':
+      return <Pill className={className} aria-hidden="true" />;
+    case 'omega3':
+      return <Fish className={className} aria-hidden="true" />;
+  }
+}
+
+function HygieneTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { iconKey: HygieneTopicIconKey; className?: string }) {
+  switch (iconKey) {
+    case 'all':
+      return <LayoutGrid className={className} aria-hidden="true" />;
+    case 'oral':
+      return <Smile className={className} aria-hidden="true" />;
+    case 'bath':
+      return <Bath className={className} aria-hidden="true" />;
+    case 'diaper':
+      return <Baby className={className} aria-hidden="true" />;
+    case 'ear_nose':
+      return <Ear className={className} aria-hidden="true" />;
+    case 'sanitation':
+      return <Sparkles className={className} aria-hidden="true" />;
+  }
+}
+
+function GuideTopicIcon({ guideId, className = 'h-3.5 w-3.5 shrink-0' }: { guideId: string; className?: string }) {
+  switch (guideId) {
+    case 'supp_vit_ad_d3':
+      return <SupplementTopicIcon iconKey="sun" className={className} />;
+    case 'supp_iron':
+      return <SupplementTopicIcon iconKey="drop" className={className} />;
+    case 'supp_probiotic':
+      return <SupplementTopicIcon iconKey="probiotic" className={className} />;
+    case 'supp_zinc_multi':
+      return <SupplementTopicIcon iconKey="zinc_multi" className={className} />;
+    case 'supp_omega3':
+      return <SupplementTopicIcon iconKey="omega3" className={className} />;
+    case 'hyg_oral_teeth':
+      return <HygieneTopicIcon iconKey="oral" className={className} />;
+    case 'hyg_bath_skin':
+      return <HygieneTopicIcon iconKey="bath" className={className} />;
+    case 'hyg_diaper':
+      return <HygieneTopicIcon iconKey="diaper" className={className} />;
+    case 'hyg_nose_eye_ear':
+      return <HygieneTopicIcon iconKey="ear_nose" className={className} />;
+    case 'hyg_hands_nails_bottles':
+    default:
+      return <HygieneTopicIcon iconKey="sanitation" className={className} />;
+  }
+}
+
+function AgeFilterIcon({ id }: { id: AgeFilter }) {
+  switch (id) {
+    case 'ALL':
+      return <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case '0_6m':
+      return <Baby className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case '6_24m':
+      return <Smile className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+    case '2_6y':
+      return <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+  }
+}
 
 export const SupplementsHygieneScreen: React.FC<{
   initialTab?: 'supplements' | 'hygiene';
@@ -55,6 +147,8 @@ export const SupplementsHygieneScreen: React.FC<{
     : null;
   const { checkedHygieneIds, toggleHygieneItem, navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
   const [activeTab, setActiveTab] = useState<'supplements' | 'hygiene'>(preselectedGuide?.tab ?? initialTab);
+  const [supplementTopicFilter, setSupplementTopicFilter] = useState<SupplementTopicId>('all');
+  const [hygieneTopicFilter, setHygieneTopicFilter] = useState<HygieneTopicId>('all');
   const [ageFilter, setAgeFilter] = useState<AgeFilter>('ALL');
   const [query, setQuery] = useState('');
   const [selectedGuide, setSelectedGuide] = useState<SupplementOrHygieneGuide | null>(preselectedGuide);
@@ -90,6 +184,12 @@ export const SupplementsHygieneScreen: React.FC<{
   const filteredGuides = useMemo(() => {
     return SUPPLEMENTS_AND_HYGIENE_GUIDES.filter((g) => {
       if (g.tab !== activeTab) return false;
+      if (activeTab === 'supplements' && supplementTopicFilter !== 'all' && g.id !== supplementTopicFilter) {
+        return false;
+      }
+      if (activeTab === 'hygiene' && hygieneTopicFilter !== 'all' && g.id !== hygieneTopicFilter) {
+        return false;
+      }
       if (ageFilter !== 'ALL' && !g.ageFilters.includes(ageFilter)) return false;
       if (!query.trim()) return true;
       return scoreMatch(query, [
@@ -103,7 +203,7 @@ export const SupplementsHygieneScreen: React.FC<{
         buildIranianCatalogSearchText(g.id),
       ]) > 0;
     });
-  }, [activeTab, ageFilter, query]);
+  }, [activeTab, supplementTopicFilter, hygieneTopicFilter, ageFilter, query]);
 
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
@@ -150,26 +250,28 @@ export const SupplementsHygieneScreen: React.FC<{
             role="tab"
             aria-selected={activeTab === 'supplements'}
             onClick={() => setActiveTab('supplements')}
-            className={`min-h-[48px] rounded-[14px] border text-xs font-extrabold transition-colors ${
+            className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
               activeTab === 'supplements'
                 ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
             }`}
           >
-            مکمل‌های پایه کودک
+            <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>مکمل‌های پایه کودک</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'hygiene'}
             onClick={() => setActiveTab('hygiene')}
-            className={`min-h-[48px] rounded-[14px] border text-xs font-extrabold transition-colors ${
+            className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
               activeTab === 'hygiene'
                 ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
             }`}
           >
-            بهداشت، دهان، حمام و پوشک
+            <Bath className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>بهداشت، دهان، حمام و پوشک</span>
           </button>
         </div>
 
@@ -187,13 +289,14 @@ export const SupplementsHygieneScreen: React.FC<{
                 key={f.id}
                 type="button"
                 onClick={() => setAgeFilter(f.id)}
-                className={`min-h-[40px] rounded-[14px] border px-3 text-xs font-bold ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
                   ageFilter === f.id
                     ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                     : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                 }`}
               >
-                {f.label}
+                <AgeFilterIcon id={f.id} />
+                <span>{f.label}</span>
               </button>
             ))}
           </div>
@@ -209,6 +312,46 @@ export const SupplementsHygieneScreen: React.FC<{
             />
           </div>
         </div>
+
+        {activeTab === 'supplements' ? (
+          <div className="flex flex-wrap gap-1.5" data-testid="supplements-topic-filters">
+            {SUPPLEMENT_TOPIC_FILTERS.map((topic) => (
+              <button
+                key={topic.id}
+                type="button"
+                data-testid={`supp-topic-chip-${topic.id}`}
+                onClick={() => setSupplementTopicFilter(topic.id)}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
+                  supplementTopicFilter === topic.id
+                    ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/40'
+                }`}
+              >
+                <SupplementTopicIcon iconKey={topic.iconKey} />
+                <span>{topic.labelFa}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-wrap gap-1.5" data-testid="hygiene-topic-filters">
+            {HYGIENE_TOPIC_FILTERS.map((topic) => (
+              <button
+                key={topic.id}
+                type="button"
+                data-testid={`hyg-topic-chip-${topic.id}`}
+                onClick={() => setHygieneTopicFilter(topic.id)}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
+                  hygieneTopicFilter === topic.id
+                    ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/40'
+                }`}
+              >
+                <HygieneTopicIcon iconKey={topic.iconKey} />
+                <span>{topic.labelFa}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {recommendedChildBracket ? (
           <div
@@ -241,6 +384,13 @@ export const SupplementsHygieneScreen: React.FC<{
         ) : null}
       </section>
 
+      {activeTab === 'supplements' ? (
+        <SupplementTimingSummaryCard
+          selectedTopicId={supplementTopicFilter}
+          onSelectTopic={(id) => setSupplementTopicFilter(id)}
+        />
+      ) : null}
+
       {/* Step 2: Unified Guide Cards + Iranian Formulations */}
       <section className="space-y-3" aria-labelledby="supplements-step2-heading">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
@@ -263,6 +413,8 @@ export const SupplementsHygieneScreen: React.FC<{
               type="button"
               onClick={() => {
                 setAgeFilter('ALL');
+                setSupplementTopicFilter('all');
+                setHygieneTopicFilter('all');
                 setQuery('');
               }}
               className="min-h-[44px] rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)]"
@@ -291,8 +443,9 @@ export const SupplementsHygieneScreen: React.FC<{
                     />
                   ) : null}
                   <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="text-[11px] font-bold text-[var(--mano-success)]">
-                      {guide.ageGroupFa} · {guide.sourceLabelFa}
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[var(--mano-success)]">
+                      <GuideTopicIcon guideId={guide.id} className="h-3.5 w-3.5 shrink-0" />
+                      <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
                     </div>
                     <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
                     <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>

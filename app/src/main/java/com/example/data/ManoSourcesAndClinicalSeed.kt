@@ -226,6 +226,35 @@ object ManoSourcesAndClinicalSeed {
         review = approvedReviewMeta,
         isHighRisk = true,
       ),
+      Article(
+        slug = "safe-sleep-and-routine",
+        titleFa = "راهنمای جامع خواب ایمن نوزاد و روتین خواب کودک (۰ تا ۵ سال)",
+        category = TopicCategory.NUTRITION,
+        ageBands = listOf(AgeBand.NEWBORN, AgeBand.INFANT_3_12M, AgeBand.TODDLER_1_3Y, AgeBand.PRESCHOOL_3_6Y),
+        shortAnswerFa =
+          "قانون طلایی خواب ایمن نوزاد (AAP ABC): تنها روی تخت استاندارد در اتاق والدین، به پشت، و روی تشک صاف و سفت بدون بالش یا پتوی شل. از آنتی‌هیستامین یا شربت سرفه برای خواباندن کودک هرگز استفاده نکنید.",
+        ageRelevanceFa = "نوزادان ۰ تا ۱۲ ماه و کودکان ۱ تا ۵ سال",
+        selfCarePointsFa = listOf(
+          "نوزاد را همیشه به پشت و روی سطح سفت بدون بالش، عروسک و محافظ پارچه‌ای لبه تخت بخوابانید (اشتراک اتاق والدین با تخت مجزا).",
+          "ساعات خواب مرجع در شبانه‌روز: ۰–۳ ماه (۱۴–۱۷ ساعت)، ۴–۱۲ ماه (۱۲–۱۶ ساعت)، ۱–۲ سال (۱۱–۱۴ ساعت) و ۳–۵ سال (۱۰–۱۳ ساعت).",
+          "روتین ثابت ۲۰ تا ۳۰ دقیقه‌ای قبل خواب: قطع موبایل و تلویزیون از یک ساعت قبل، حمام ولرم کوتاه، مسواک و قصه آرام در نور ملایم.",
+        ),
+        redFlagsFa = listOf(
+          "توقف تنفس، کبودی لب‌ها یا تغییر رنگ پوست نوزاد در خواب (اورژانس ۱۱۵)",
+          "خروپف بلند مداوم همراه مکث تنفسی یا تنگی نفس شبانه",
+          "خواب‌آلودگی شدید ناشی از مصرف خودسرانه شربت آنتی‌هیستامین یا سرماخوردگی",
+        ),
+        caregiverMistakesFa = listOf(
+          "خواباندن نوزاد روی شکم یا پهلو، یا خوابیدن مشترک روی مبل و تخت پر از بالش",
+          "دادن دیفن‌هیدرامین، ستیریزین، کتوتیفن یا شربت سرفه به قصد خواباندن کودک",
+        ),
+        nextStepCtaLabelFa = "بازگشت به رشد و پایش کودک",
+        nextStepRouteKey = "growth",
+        relatedSlugs = listOf("growth-and-development", "when-to-see-doctor"),
+        sources = listOf(srcAapMedication, srcCdcMilestones),
+        review = approvedReviewMeta,
+        isHighRisk = true,
+      ),
     )
 
   val medications: List<MedicationMonograph> =
@@ -239,7 +268,7 @@ object ManoSourcesAndClinicalSeed {
         dosageFormAlertFa =
           "هشدار غلظت! قطره خوراکی معمولاً ۱۰۰mg/1mL است اما شربت‌ها ۱۲۰mg/5mL یا ۱۶۰mg/5mL هستند؛ پیش از مصرف برچسب بطری را با دقت تطبیق دهید.",
         timingAndPrecautionsFa = listOf(
-          "حداقل فاصله بین دو نوبت ۴ تا ۶ ساعت و حداکثر ۴ نوبت در ۲۴ ساعت است.",
+          "حداقل فاصله بین دو نوبت ۴ تا ۶ ساعت و حداکثر ۵ نوبت در ۲۴ ساعت است (سقف روزانه ۷۵ mg/kg و عدم تجاوز از ۴ گرم بزرگسالان).",
           "قبل از مصرف شیشه شربت را تکان دهید و فقط از سرنگ خوراکی مدرج به جای قاشق خانگی استفاده کنید.",
         ),
         commonSideEffectsFa = listOf(
@@ -276,6 +305,8 @@ object ManoSourcesAndClinicalSeed {
         storageAndShelfLifeFa = "در دمای اتاق زیر ۲۵ درجه، دور از نور و دسترس کودکان نگهداری شود؛ تاریخ انقضا پس از باز شدن را روی بطری بنویسید.",
         isHighRiskWarning = true,
         photoResId = R.drawable.img_med_acetaminophen_ir,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "پیش از کشیدن دارو، روی بطری بخوانید «قطره» است یا «شربت» و فقط با سرنگ مدرج اندازه بگیرید تا دوز دو برابر نشود.",
       ),
       MedicationMonograph(
         slug = "ibuprofen-pediatric",
@@ -315,6 +346,8 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "در زیر ۶ ماه و در کودک کم‌آب مصرف نشود؛ فاصله مصرف ۶ تا ۸ ساعت است.",
         storageAndShelfLifeFa = "در دمای اتاق و دور از یخ‌زدگی نگهداری شود.",
         photoResId = R.drawable.img_med_ibuprofen_ir,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "شیشه را ۲۰ ثانیه کامل تکان دهید، همراه کمی شیر یا غذا بدهید و اگر کودک کم‌آب یا زیر ۶ ماه است خودسرانه ندهید.",
       ),
       MedicationMonograph(
         slug = "ors-pediatric",
@@ -325,7 +358,7 @@ object ManoSourcesAndClinicalSeed {
         dosageFormAlertFa = "هر ساشه استاندارد باید دقیقاً در حجم آب جوشیده خنک‌شده نوشته‌شده روی پاکت حل شود.",
         timingAndPrecautionsFa = listOf(
           "در جرعه‌های کوچک هر ۳ تا ۵ دقیقه با قاشق یا سرنگ داده شود.",
-          "محلول آماده‌شده بیش از ۲۴ ساعت در یخچال یا ۱۲ ساعت در دمای اتاق نگه داشته نشود.",
+          "محلول آماده‌شده حداکثر تا ۲۴ ساعت در ظرف دربسته (ترجیحاً در یخچال) نگهداری و پس از آن دور ریخته شود.",
         ),
         commonSideEffectsFa = listOf("ندارد؛ ممکن است مزه کمی شور داشته باشد."),
         interactionCautionsFa = listOf("به محلول آب‌میوه، نوشابه یا شکر اضافه نکنید."),
@@ -348,6 +381,8 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "با حجم آب دقیق روی بسته حل شود و با قاشق/سرنگ به تدریج خورانده شود.",
         storageAndShelfLifeFa = "پودر در جای خشک؛ محلول آماده تا ۲۴ ساعت در یخچال.",
         photoResId = R.drawable.img_med_ors_sachet_ir,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "ساشه را دقیقاً در آب جوشیده سردشده حل کنید و هر ۵ دقیقه یک یا دو قاشق کوچک (۵ تا ۱۰ میلی‌لیتر) بدهید تا معده پس نزند.",
       ),
       MedicationMonograph(
         slug = "cetirizine-pediatric",
@@ -355,8 +390,12 @@ object ManoSourcesAndClinicalSeed {
         genericNameEn = "Cetirizine",
         treatsFa = "علائم حساسیت فصلی، کهیر و آبریزش بینی آلرژیک",
         labeledMinimumAgeFa = "زیر ۲ سال فقط با تجویز پزشک",
-        dosageFormAlertFa = "غلظت رایج ۵ میلی‌گرم در هر ۵ میلی‌لیتر است.",
-        timingAndPrecautionsFa = listOf("معمولاً روزی یک نوبت طبق سن و تجویز پزشک داده می‌شود."),
+        dosageFormAlertFa =
+          "هشدار غلظت ایران: قطره ستیریزین در ایران معمولاً ۱۰ mg/mL است که ۱۰ برابر غلیظ‌تر از شربت (۵ mg/5 mL = ۱ mg/mL) است! هرگز حجم شربت و قطره را جابه‌جا نکنید. بازه مرجع Medscape: ۶–۱۱ ماه (۲٫۵ mg روزی یک‌بار فقط با نسخه)، ۱۲–۲۳ ماه (۲٫۵ mg روزی ۱–۲ بار فقط با نسخه)، ۲–۵ سال (۲٫۵–۵ mg/روز) و ۶ سال به بالا (۵–۱۰ mg/روز).",
+        timingAndPrecautionsFa = listOf(
+          "تجویز زیر ۲ سال صرفاً با دستور پزشک انجام شود؛ با سرنگ مدرج mL یا قطره‌چکان اختصاصی خود بطری اندازه بگیرید.",
+          "با وجود نسل دوم بودن ممکن است خواب‌آلودگی خفیف یا بی‌قراری ایجاد کند.",
+        ),
         commonSideEffectsFa = listOf("خواب‌آلودگی خفیف یا خشکی دهان."),
         interactionCautionsFa = listOf("با شربت‌های سرماخوردگی حاوی آنتی‌هیستامین تجمیع نشود."),
         whatNotToGiveFa = listOf("برای خواباندن کودک یا رفع سرفه ویروسی زیر ۲ سال استفاده نشود."),
@@ -378,6 +417,8 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "در زیر ۲ سال بدون تجویز پزشک استفاده نشود و با شربت سرماخوردگی هم‌زمان ندهید.",
         storageAndShelfLifeFa = "دمای اتاق دور از نور مستقیم.",
         photoResId = R.drawable.img_med_cetirizine_ir,
+        isPrescriptionOnly = true,
+        parentPracticalTipFa = "اگر کودک زیر ۲ سال است فقط با نسخه پزشک بدهید؛ قطره ایران ۱۰ برابر شربت غلیظ‌تر است و برای خواباندن کودک مجاز نیست.",
       ),
       MedicationMonograph(
         slug = "amoxicillin-suspension",
@@ -412,6 +453,8 @@ object ManoSourcesAndClinicalSeed {
         storageAndShelfLifeFa = "پس از رقیق‌سازی با آب، مطابق برچسب کارخانه در یخچال نگه دارید و باقی‌مانده پس از ۱۰ تا ۱۴ روز را دور بریزید.",
         isHighRiskWarning = true,
         photoResId = R.drawable.img_med_antibiotic_susp_ir,
+        isPrescriptionOnly = true,
+        parentPracticalTipFa = "تاریخ درست‌کردن شربت را روی شیشه بنویسید، پیش از هر نوبت تکان دهید و حتی با افتادن تب، دوره نسخه پزشک را کامل کنید.",
       ),
       MedicationMonograph(
         slug = "iron-vitamin-d-drops",
@@ -445,6 +488,8 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "مکمل‌های آهن در صورت بلع بیش‌ازحد سمی‌اند؛ با فاصله از لبنیات داده شوند و دندان‌ها پس از مصرف تمیز شوند.",
         storageAndShelfLifeFa = "در جای خشک و خنک با درپوش ایمن کودک.",
         photoResId = R.drawable.img_prod_iron_liposomal,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "درپوش بطری را دور از دسترس کودک ببندید؛ قطره آهن را ته دهان بچکانید و بلافاصله کمی آب یا دستمال مرطوب به دندان بزنید.",
       ),
       MedicationMonograph(
         slug = "saline-nasal-drops-spray",
@@ -479,6 +524,8 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "گزینه اول و ایمن برای گرفتگی بینی نوزاد؛ از اسپری ضداحتقان بزرگسالان پرهیز شود.",
         storageAndShelfLifeFa = "در دمای اتاق؛ نوک قطره/اسپری پس از هر بار مصرف با دستمال تمیز پاک شود.",
         photoResId = R.drawable.img_med_saline_nasal_ir,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "پیش از شیرخوردن یا خواب ۱ تا ۲ قطره سرم ساده ۰٫۹٪ بریزید؛ هرگز از اسپری بازکننده بینی بزرگسالان برای کودک استفاده نکنید.",
       ),
       MedicationMonograph(
         slug = "simethicone-dimethicone-drops",
@@ -490,10 +537,13 @@ object ManoSourcesAndClinicalSeed {
           "قبل از مصرف شیشه را به خوبی تکان دهید و از قطره‌چکان اختصاصی داخل جعبه استفاده کنید؛ در دل‌درد شدید یا استفراغ صفراوی کاربردی ندارد.",
         timingAndPrecautionsFa = listOf(
           "پیش از تکیه بر قطره، آروغ‌گیری منظم، وضعیت صحیح شیردهی و ماساژ ملایم شکم را انجام دهید.",
-          "غلظت ۴۰ میلی‌گرم در هر میلی‌لیتر را روی بطری چک کنید.",
+          "طبق مرجع Medscape سقف مجاز در شیرخواران و کودکان زیر ۲ سال حداکثر ۲۴۰ mg در ۲۴ ساعت است (دوز رایج حدود ۲۰ mg در هر نوبت تا ۴ بار در روز)؛ غلظت ۴۰ mg/mL روی بطری را با داروساز چک کنید.",
         ),
         commonSideEffectsFa = listOf("جذب گوارشی ندارد و معمولاً عارضه سیستمیک ایجاد نمی‌کند."),
-        interactionCautionsFa = listOf("از گریپ‌میکسچرهای گیاهی نامعتبر، الکل‌دار یا حاوی جوش‌شیرین پرهیز شود."),
+        interactionCautionsFa = listOf(
+          "در نوزادان مبتلا به کم‌کاری تیروئید، مصرف هم‌زمان با لووتیروکسین جذب آن را کم می‌کند؛ حتماً حداقل ۴ ساعت بین دو دارو فاصله بگذارید.",
+          "از گریپ‌میکسچرهای گیاهی نامعتبر، الکل‌دار یا حاوی جوش‌شیرین پرهیز شود.",
+        ),
         whatNotToGiveFa = listOf("در درد شکمی شدید، مدفوع خونی، استفراغ سبز/صفراوی یا تب بالا نباید به جای ویزیت استفاده شود."),
         refusalTipsFa = listOf("می‌توان قطره را به آرامی کنار گونه شیرخوار چکاند."),
         whenToSeekAdviceFa = listOf("گریه ناگهانی و شدید همراه جمع‌کردن پاها، استفراغ مکرر، تب یا خون در مدفوع."),
@@ -513,6 +563,8 @@ object ManoSourcesAndClinicalSeed {
         keySafetySummaryFa = "کمکی برای نفخ خفیف؛ جایگزین بررسی علائم هشدار دل‌درد و انواژیناسیون نیست.",
         storageAndShelfLifeFa = "در دمای اتاق زیر ۲۵ درجه و دور از یخ‌زدگی نگهداری شود.",
         photoResId = R.drawable.img_med_simethicone_ir,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "آروغ‌گیری و ماساژ آرام شکم اصل اول است؛ اگر کودک قرص تیروئید می‌خورد دست‌کم ۴ ساعت بین آن و قطره نفخ فاصله بدهید.",
       ),
       MedicationMonograph(
         slug = "topical-zinc-vs-steroid-cream",
@@ -548,6 +600,8 @@ object ManoSourcesAndClinicalSeed {
         storageAndShelfLifeFa = "در جای خنک با درپوش بسته نگهداری شود.",
         isHighRiskWarning = true,
         photoResId = R.drawable.img_hyg_diaper_cream,
+        isPrescriptionOnly = false,
+        parentPracticalTipFa = "پس از شست‌وشو با آب ولرم و هواخوری پوست، فقط زینک اکساید ساده بزنید و از پمادهای کورتون‌دار زیر پوشک پرهیز کنید.",
       ),
       MedicationMonograph(
         slug = "otc-cough-cold-caution",
@@ -583,6 +637,8 @@ object ManoSourcesAndClinicalSeed {
         storageAndShelfLifeFa = "دور از دسترس کودکان نگهداری شود.",
         isHighRiskWarning = true,
         photoResId = R.drawable.img_med_cough_caution_ir,
+        isPrescriptionOnly = true,
+        parentPracticalTipFa = "در خردسالان به‌جای شربت‌های چندکاره سرماخوردگی، با داروساز مشورت کنید؛ این شربت‌ها اغلب استامینوفن یا خواب‌آور پنهان دارند.",
       ),
     )
 
@@ -962,10 +1018,42 @@ object ManoSourcesAndClinicalSeed {
         stepsFa = listOf(
           "در نبولایزر فقط داروی تجویزشده یا سرم نرمال سالین استریل بریزید.",
           "ماسک و کاپ دارو را پس از هر بار استفاده شسته و در هوای تمیز خشک کنید تا قارچ رشد نکند.",
-          "آب مخزن بخور سرد را هر روز تعویض کنید.",
+          "آب مخزن بخور سرد را هر روز تعویض و مخزن را خشک کنید.",
         ),
         cautionNotesFa = listOf(
-          "بخور گرم به دلیل خطر سوختگی در اتاق کودک توصیه نمی‌شود.",
+          "بخور گرم به دلیل خطر سوختگی در اتاق کودک توصیه نمی‌شود و به مخزن بخور سرد اسانس گیاهی اضافه نکنید.",
+        ),
+        review = approvedReviewMeta,
+        sources = listOf(srcAapMedication),
+      ),
+      DeviceGuide(
+        id = "device_nasal_oral_inhaler_spacer",
+        titleFa = "اسپری بینی و اسپری دهانی با آسم‌یار (Spacer)",
+        subtitleFa = "زاویه علمی اسپری بینی و تکنیک ۱ پاف در آسم‌یار همراه ماسک",
+        distinctionNoteFa = "اسپری دهانی کودک بدون آسم‌یار به حلق می‌چسبد و به ریه نمی‌رسد؛ در اسپری بینی نیز سر نباید زیاد به عقب خم شود.",
+        stepsFa = listOf(
+          "اسپری بینی: سر کودک کمی رو به جلو باشد و نوک افشانه را به سمت گوشه خارجی چشم همان طرف (دور از تیغه وسط بینی) بگیرید.",
+          "اسپری دهانی + آسم‌یار: کپسول را تکان دهید، فقط ۱ پاف داخل آسم‌یار بزنید، ماسک را کیپ روی بینی و دهان بگذارید و اجازه دهید ۵ تا ۶ نفس آرام بکشد.",
+          "بین دو پاف تجویزی ۳۰ تا ۶۰ ثانیه فاصله بگذارید؛ پس از اسپری کورتونی دهان و پوست زیر ماسک را بشویید.",
+        ),
+        cautionNotesFa = listOf(
+          "آسم‌یار را با اسکاج نسایید؛ پس از شست‌وشو با مایع رقیق در هوای اتاق خشک کنید. هرگز اسپری بازکننده بینی بزرگسالان برای خردسال استفاده نکنید.",
+        ),
+        review = approvedReviewMeta,
+        sources = listOf(srcAapMedication, srcNiceFever),
+      ),
+      DeviceGuide(
+        id = "device_dropper_iron_dental_care",
+        titleFa = "تکنیک قطره‌چکان و پیشگیری از تیرگی دندان با قطره آهن",
+        subtitleFa = "چکاندن ایمن در شیرخوار و مراقبت از مینای دندان شیری",
+        distinctionNoteFa = "قطره‌چکان هر بطری مخصوص همان برند است؛ جابه‌جایی قطره‌چکان بین شیشه‌ها به دلیل تفاوت غلظت باعث خطای دوز می‌شود.",
+        stepsFa = listOf(
+          "کودک را نیمه‌نشسته نگه دارید و قطره را آرام به سمت داخل گونه یا بخش عقب زبان بچکانید.",
+          "برای کاهش سیاه‌شدن سطحی دندان با قطره آهن معمولی، بلافاصله کمی آب بدهید و دندان/لثه را با گاز یا مسواک نرم مرطوب تمیز کنید.",
+          "در صورت تمایل به استفاده از انواع لیپوزومال کم‌لکه، دوز آهن المنتال (mg/mL) را پیش از تغییر با داروساز تطبیق دهید.",
+        ),
+        cautionNotesFa = listOf(
+          "قطره‌چکان شیشه‌ای را داخل دهان نوزاد نگذارید و به خاطر تغییر رنگ سطحی دندان یا مدفوع تیره، قطره آهن تجویزی را خودسرانه قطع نکنید.",
         ),
         review = approvedReviewMeta,
         sources = listOf(srcAapMedication),

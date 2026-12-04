@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ShowChart
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material3.Checkbox
@@ -105,6 +106,7 @@ fun GrowthScreen(
   onSaveMeasurement: suspend (Double?, Double?) -> Unit,
   vaccineProgressSummaryFa: String = "",
   onOpenVaccinesSchedule: () -> Unit = {},
+  onOpenSafeSleepArticle: () -> Unit = {},
 ) {
   var showHistory by rememberSaveable { mutableStateOf(openHistory) }
   var weight by rememberSaveable { mutableStateOf("") }
@@ -290,6 +292,33 @@ fun GrowthScreen(
             leadingIcon = Icons.Rounded.Vaccines,
             fullWidth = true,
             testTag = "growth_open_vaccines_btn",
+          )
+        }
+      }
+
+      item {
+        SectionCard(modifier = Modifier.testTag("growth_safe_sleep_entry_card")) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Icon(Icons.Rounded.Bedtime, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text("خواب ایمن نوزاد و روتین شبانه کودک", style = MaterialTheme.typography.titleMedium)
+              Text(
+                text = "اصول ABC خواب ایمن (AAP)، ساعات استاندارد خواب هر سن و هشدار پرهیز از داروهای خواب‌آور.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+          ManoButton(
+            text = "مطالعه راهنمای خواب ایمن",
+            onClick = onOpenSafeSleepArticle,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Bedtime,
+            fullWidth = true,
+            testTag = "growth_open_safe_sleep_btn",
           )
         }
       }

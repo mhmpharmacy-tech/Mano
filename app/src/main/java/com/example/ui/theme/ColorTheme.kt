@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
  *   4. Warm Honey-Amber (Supplements / Timers / Notice): #945B10 on #FBF1DC
  *   5. Botanical Olive-Sage (Growth / Nutrition / Hygiene): #266B45 on #E7F3E8
  *   6. Muted Iris-Plum (Vaccines / Treatment Plan / Pharmacist / FAQ): #5B458B on #EFEBF8
- * - Synchronized Midnight Lagoon Dark Mode (#0B1618 canvas, #122226 card, #66DFD1 primary).
+ * - Synchronized Low-Glare Night Care Dark Mode (#0F1413 obsidian canvas, #171F1E card, #58BFB3 calm teal).
  */
 object ManoIdentityPalette {
   // Core Canvas & Primary Identity Tokens
@@ -59,15 +59,17 @@ object ManoIdentityPalette {
   val HeroDeepStart = Color(0xFF0C3D42)
   val HeroDeepMid = Color(0xFF135D5B)
   val HeroDeepEnd = Color(0xFF1F4A68)
-  val HeroDarkDeepStart = Color(0xFF082529)
-  val HeroDarkDeepMid = Color(0xFF0E3B3E)
-  val HeroDarkDeepEnd = Color(0xFF15324A)
+  val HeroDarkDeepStart = Color(0xFF0B1E20)
+  val HeroDarkDeepMid = Color(0xFF112F2E)
+  val HeroDarkDeepEnd = Color(0xFF172B3A)
   val HeroLuminousGlow = Color(0xFF4CC9B8)
   val HeroWarmHalo = Color(0xFFF2A679)
+  val HeroDarkLuminousGlow = Color(0xFF3FA69B)
+  val HeroDarkWarmHalo = Color(0xFFD9956C)
   val HeroGlassSurface = Color(0x26FFFFFF)
   val HeroGlassBorder = Color(0x45FFFFFF)
   val HeroOnSurface = Color(0xFFFFFFFF)
-  val HeroOnSurfaceMuted = Color(0xFFE0F4F2)
+  val HeroOnSurfaceMuted = Color(0xFFD5E9E6)
 
   // Educational Preview Notice Banner Tokens (Family 4 — Honey Amber)
   val PreviewBannerSurface = Color(0xFFFBF1DC)
@@ -75,7 +77,7 @@ object ManoIdentityPalette {
   val PreviewBannerInk = Color(0xFF6B410B)
 
   // Orbit & Supporting Tonal Surfaces
-  val OrbitCyan = Color(0xFF66DFD1)
+  val OrbitCyan = Color(0xFF58BFB3)
   val OrbitCyanWash = IntelligentCyan
   val WarmSand = Color(0xFFE5E0D5)
   val SkySurface = IntelligentCyan
@@ -115,36 +117,36 @@ object ManoIdentityPalette {
   // Legacy alias compatibility
   val InfoBlue = Info
 
-  // Synchronized Midnight Lagoon Dark Palette
-  val DarkBackground = Color(0xFF0B1618)
-  val DarkSurface = Color(0xFF122226)
-  val DarkSurfaceHigh = Color(0xFF192F34)
-  val DarkBorder = Color(0xFF264148)
-  val DarkPrimary = Color(0xFF66DFD1)
-  val DarkOnPrimary = Color(0xFF0B1618)
-  val DarkTextPrimary = Color(0xFFF6F4EE)
-  val DarkTextMuted = Color(0xFFA4BEB9)
+  // Synchronized Low-Glare Night Care Dark Palette (Soft Warm Obsidian + Muted Eye-Comfort Accents)
+  val DarkBackground = Color(0xFF0F1413)
+  val DarkSurface = Color(0xFF171F1E)
+  val DarkSurfaceHigh = Color(0xFF1F2A28)
+  val DarkBorder = Color(0xFF2C3A38)
+  val DarkPrimary = Color(0xFF58BFB3)
+  val DarkOnPrimary = Color(0xFF0D1514)
+  val DarkTextPrimary = Color(0xFFEAE6DC)
+  val DarkTextMuted = Color(0xFF9FB2AE)
 
-  // 6 Curated Families — Dark Mode Luminous Accents & Deep Containers
-  val DarkTealContainer = Color(0xFF143232)
-  val DarkTealBorder = Color(0xFF265553)
-  val DarkSky = Color(0xFF75C9EE)
-  val DarkSkyContainer = Color(0xFF142E3D)
-  val DarkSkyBorder = Color(0xFF28536B)
-  val DarkCoral = Color(0xFFF49586)
-  val DarkErrorContainer = Color(0xFF3A201E)
-  val DarkOnErrorContainer = Color(0xFFFCECE7)
-  val DarkCoralBorder = Color(0xFF6B3934)
-  val DarkGold = Color(0xFFF0C674)
-  val DarkPreviewBannerSurface = Color(0xFF332714)
-  val DarkPreviewBannerBorder = Color(0xFF5C4624)
-  val DarkPreviewBannerInk = Color(0xFFF8E3B8)
-  val DarkSage = Color(0xFF7ED4A3)
-  val DarkOliveContainer = Color(0xFF173224)
-  val DarkOliveBorder = Color(0xFF2B5C41)
-  val DarkPlum = Color(0xFFC4B3F0)
-  val DarkPlumContainer = Color(0xFF27213B)
-  val DarkPlumBorder = Color(0xFF4B3F6E)
+  // 6 Curated Families — Low-Glare Night Comfort Accents & Deep Dimmed Containers
+  val DarkTealContainer = Color(0xFF172B29)
+  val DarkTealBorder = Color(0xFF284744)
+  val DarkSky = Color(0xFF6AB3D3)
+  val DarkSkyContainer = Color(0xFF162733)
+  val DarkSkyBorder = Color(0xFF274457)
+  val DarkCoral = Color(0xFFEE8678)
+  val DarkErrorContainer = Color(0xFF331D1B)
+  val DarkOnErrorContainer = Color(0xFFF9DFDA)
+  val DarkCoralBorder = Color(0xFF5E332F)
+  val DarkGold = Color(0xFFE5B96B)
+  val DarkPreviewBannerSurface = Color(0xFF2E2414)
+  val DarkPreviewBannerBorder = Color(0xFF524022)
+  val DarkPreviewBannerInk = Color(0xFFF5DEB3)
+  val DarkSage = Color(0xFF74C295)
+  val DarkOliveContainer = Color(0xFF182B21)
+  val DarkOliveBorder = Color(0xFF2A4D3A)
+  val DarkPlum = Color(0xFFB6A4E3)
+  val DarkPlumContainer = Color(0xFF231E33)
+  val DarkPlumBorder = Color(0xFF423861)
 }
 
 // Core Identity Aliases
@@ -398,22 +400,22 @@ val LightManoIllustrationColors = ManoIllustrationColors(
 val DarkManoIllustrationColors = ManoIllustrationColors(
   mascot = SharedMascotColors,
   syringe = ManoSyringeColors(
-    liquidStart = TealGlow, liquidEnd = SeaGreen, barrelStroke = Color(0xFFA4BEB9),
-    barrelFill = DarkSurfaceHigh, plunger = DarkPrimary, tick = Color(0xFFF6F4EE),
-    labNozzle = Color(0xFFB5D8DE), labStopper = Color(0xFF1F4E5F), labRod = Color(0xFF7CA4B0),
-    labThumb = Color(0xFF5A8D9E), labBarrelStroke = Color(0xFF6BA3B5), labTick = Color(0xFFEDF9F7),
-    thermoMarker = Color(0xFFEDF9F7),
+    liquidStart = ManoIdentityPalette.DarkPrimary, liquidEnd = SeaGreen, barrelStroke = ManoIdentityPalette.DarkTextMuted,
+    barrelFill = DarkSurfaceHigh, plunger = DarkPrimary, tick = ManoIdentityPalette.DarkTextPrimary,
+    labNozzle = Color(0xFF9CC0C6), labStopper = Color(0xFF1D4856), labRod = Color(0xFF6E94A0),
+    labThumb = Color(0xFF4E7C8B), labBarrelStroke = Color(0xFF5B8C9C), labTick = ManoIdentityPalette.DarkTextPrimary,
+    thermoMarker = ManoIdentityPalette.DarkTextPrimary,
   ),
-  orbHaloGradient = listOf(PureWhite, OrbHaloCream, OrbHaloSky),
+  orbHaloGradient = listOf(DarkSurfaceHigh, DarkSurface, ManoIdentityPalette.DarkTealContainer),
   duoHeaderCare = ManoDuoPalette(ManoIdentityPalette.DarkTealContainer, ManoIdentityPalette.DarkTealBorder, DarkPrimary, DarkSage, DarkGold, DarkSurface),
-  duoTabSupplements = ManoDuoPalette(ManoIdentityPalette.DarkPreviewBannerSurface, ManoIdentityPalette.DarkPreviewBannerBorder, DarkGold, DarkPrimary, Color(0xFFF8E3B8), Color(0xFF211A0E)),
+  duoTabSupplements = ManoDuoPalette(ManoIdentityPalette.DarkPreviewBannerSurface, ManoIdentityPalette.DarkPreviewBannerBorder, DarkGold, DarkPrimary, ManoIdentityPalette.DarkPreviewBannerInk, Color(0xFF221B10)),
   duoTabHygiene = ManoDuoPalette(ManoIdentityPalette.DarkOliveContainer, ManoIdentityPalette.DarkOliveBorder, DarkSage, DarkSky, DarkSurfaceHigh, DarkSurface),
-  duoVitaminD = ManoDuoPalette(ManoIdentityPalette.DarkPreviewBannerSurface, ManoIdentityPalette.DarkPreviewBannerBorder, DarkGold, Color(0xFFD69A32), Color(0xFFF8E3B8), Color(0xFF211A0E)),
-  duoIronDrops = ManoDuoPalette(ManoIdentityPalette.DarkErrorContainer, ManoIdentityPalette.DarkCoralBorder, DarkCoral, Color(0xFFC8604B), Color(0xFFFAC08B), Color(0xFF261514)),
-  duoProbiotic = ManoDuoPalette(ManoIdentityPalette.DarkSkyContainer, ManoIdentityPalette.DarkSkyBorder, DarkSky, Color(0xFF3E94CB), DarkPrimary, Color(0xFF0E202B)),
-  duoZincCream = ManoDuoPalette(ManoIdentityPalette.DarkOliveContainer, ManoIdentityPalette.DarkOliveBorder, DarkSage, Color(0xFF42A174), DarkGold, Color(0xFF10241A)),
-  duoGentleWash = ManoDuoPalette(ManoIdentityPalette.DarkTealContainer, ManoIdentityPalette.DarkTealBorder, DarkPrimary, Color(0xFF3CA3AA), Color(0xFFBEEFF2), Color(0xFF0E2424)),
-  duoOralCare = ManoDuoPalette(ManoIdentityPalette.DarkPlumContainer, ManoIdentityPalette.DarkPlumBorder, DarkPlum, Color(0xFF7B6BC9), DarkPrimary, Color(0xFF1B172A)),
+  duoVitaminD = ManoDuoPalette(ManoIdentityPalette.DarkPreviewBannerSurface, ManoIdentityPalette.DarkPreviewBannerBorder, DarkGold, Color(0xFFC89640), ManoIdentityPalette.DarkPreviewBannerInk, Color(0xFF221B10)),
+  duoIronDrops = ManoDuoPalette(ManoIdentityPalette.DarkErrorContainer, ManoIdentityPalette.DarkCoralBorder, DarkCoral, Color(0xFFB85B49), Color(0xFFEBC092), Color(0xFF241615)),
+  duoProbiotic = ManoDuoPalette(ManoIdentityPalette.DarkSkyContainer, ManoIdentityPalette.DarkSkyBorder, DarkSky, Color(0xFF3E89B5), DarkPrimary, Color(0xFF121F28)),
+  duoZincCream = ManoDuoPalette(ManoIdentityPalette.DarkOliveContainer, ManoIdentityPalette.DarkOliveBorder, DarkSage, Color(0xFF3F8E67), DarkGold, Color(0xFF13221A)),
+  duoGentleWash = ManoDuoPalette(ManoIdentityPalette.DarkTealContainer, ManoIdentityPalette.DarkTealBorder, DarkPrimary, Color(0xFF398C92), Color(0xFFB6DEDB), Color(0xFF122120)),
+  duoOralCare = ManoDuoPalette(ManoIdentityPalette.DarkPlumContainer, ManoIdentityPalette.DarkPlumBorder, DarkPlum, Color(0xFF7264B4), DarkPrimary, Color(0xFF1A1727)),
 )
 
 @Immutable
@@ -555,8 +557,8 @@ val DarkManoSemanticColors = ManoSemanticColors(
   heroDeepStart = ManoIdentityPalette.HeroDarkDeepStart,
   heroDeepMid = ManoIdentityPalette.HeroDarkDeepMid,
   heroDeepEnd = ManoIdentityPalette.HeroDarkDeepEnd,
-  heroGlow = ManoIdentityPalette.HeroLuminousGlow,
-  heroWarmHalo = ManoIdentityPalette.HeroWarmHalo,
+  heroGlow = ManoIdentityPalette.HeroDarkLuminousGlow,
+  heroWarmHalo = ManoIdentityPalette.HeroDarkWarmHalo,
   heroOnDark = ManoIdentityPalette.HeroOnSurface,
   heroOnDarkMuted = ManoIdentityPalette.HeroOnSurfaceMuted,
   heroGlass = ManoIdentityPalette.HeroGlassSurface,

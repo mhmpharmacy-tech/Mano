@@ -29,6 +29,7 @@ import { VisitDraftStudioPanel } from '../components/VisitDraftStudioPanel.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
+import { ExpectedRecoveryCard } from '../components/ExpectedRecoveryCard.tsx';
 
 export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ initialFlowId }) => {
   const { childProfile, vaccineBirthDateEpochMs, navigate } = useMano();
@@ -491,6 +492,10 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   </div>
                 ) : null}
               </section>
+            ) : null}
+
+            {evaluation.outcome !== 'URGENT_EMERGENCY' ? (
+              <ExpectedRecoveryCard contextHint={`${flow.id} ${flow.titleFa}`} />
             ) : null}
 
             {/* AI Safety Checklist Add-on (disabled during immediate emergency bypass) */}

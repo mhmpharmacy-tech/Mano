@@ -29,24 +29,56 @@ data class VariantDifferentiatorBadge(
 )
 
 object ProductDisambiguation {
-  // Mirrors the SHA-256 verified active entries in src/data/catalog-review/central-asset-registry.json
+  // Mirrors the SHA-256 verified active packaging entries in src/data/catalog-review/central-asset-registry.json
   private val VERIFIED_PACKAGING_IDS: Map<String, String> =
     mapOf(
       "supp_iron_sideral" to "asset-sideral-gocce-pack",
-      "supp_iron_liposofer" to "asset-liposofer-drops-pack",
-      "supp_iron_ferroglobin" to "asset-feroglobin-liquid-pack",
-      "supp_prob_pedilact" to "asset-pedilact-drops-pack",
-      "supp_vitd_danavid" to "asset-danavid-d3-pack",
-      "hyg_bath_firooz" to "asset-firooz-shampoo-pack",
-      "hyg_diaper_irox" to "asset-irox-diaper-cream-pack",
+      "var_iron_sideral" to "asset-sideral-gocce-pack",
+      "supp_iron_ferrofort" to "asset-ferrofort-children-pack",
+      "var_iron_ferrofort" to "asset-ferrofort-children-pack",
+      "supp_iron_pediabest" to "asset-pediabest-iron-pack",
+      "var_iron_pediabest" to "asset-pediabest-iron-pack",
     )
 
   private val PENDING_LOCKED_IDS: Map<String, String> =
     mapOf(
       "formula_bebelac_3" to "asset-pending-bebelac-3",
+      "bebelac-3" to "asset-pending-bebelac-3",
       "formula_supramil_2" to "asset-pending-supramil-2",
-      "supp_iron_ferrofort" to "asset-pending-ferrofort",
-      "ferrofort_drops" to "asset-pending-ferrofort",
+      "supramil-2" to "asset-pending-supramil-2",
+      "biogaia-protectis-baby" to "asset-pending-biogaia-protectis",
+      "var_vit_ad_drops" to "asset-pending-var_vit_ad_drops",
+      "var_vit_d3_drops" to "asset-pending-var_vit_d3_drops",
+      "supp_vitd_danavid" to "asset-pending-var_vit_d3_drops",
+      "var_iron_liposofer" to "asset-pending-var_iron_liposofer",
+      "supp_iron_liposofer" to "asset-pending-var_iron_liposofer",
+      "var_iron_feroglobin" to "asset-pending-var_iron_feroglobin",
+      "supp_iron_ferroglobin" to "asset-pending-var_iron_feroglobin",
+      "var_multi_pediabest_drops" to "asset-pending-var_multi_pediabest_drops",
+      "var_multi_adzir" to "asset-pending-var_multi_adzir",
+      "var_multi_sanostol" to "asset-pending-var_multi_sanostol",
+      "var_multi_mim_zinc" to "asset-pending-var_multi_mim_zinc",
+      "var_zinc_sulfate_syrup" to "asset-pending-var_zinc_sulfate_syrup",
+      "var_prob_pedilact" to "asset-pending-var_prob_pedilact",
+      "supp_prob_pedilact" to "asset-pending-var_prob_pedilact",
+      "var_prob_prokid_drop" to "asset-pending-var_prob_prokid_drop",
+      "var_prob_biokid" to "asset-pending-var_prob_biokid",
+      "var_prob_prokid_kidilact_sachet" to "asset-pending-var_prob_prokid_kidilact_sachet",
+      "var_omega3_syrup" to "asset-pending-var_omega3_syrup",
+      "hyg_irox_diaper" to "asset-pending-hyg_irox_diaper",
+      "hyg_diaper_irox" to "asset-pending-hyg_irox_diaper",
+      "hyg_ardene_diaper" to "asset-pending-hyg_ardene_diaper",
+      "hyg_hydroderm_diaper" to "asset-pending-hyg_hydroderm_diaper",
+      "hyg_firooz_shampoo" to "asset-pending-hyg_firooz_shampoo",
+      "hyg_bath_firooz" to "asset-pending-hyg_firooz_shampoo",
+      "hyg_hydroderm_wash" to "asset-pending-hyg_hydroderm_wash",
+      "hyg_babyfirst_wash" to "asset-pending-hyg_babyfirst_wash",
+      "hyg_firooz_toothpaste" to "asset-pending-hyg_firooz_toothpaste",
+      "hyg_seagull_toothpaste" to "asset-pending-hyg_seagull_toothpaste",
+      "hyg_saline_drops" to "asset-pending-hyg_saline_drops",
+      "hyg_saline_spray" to "asset-pending-hyg_saline_spray",
+      "hyg_firooz_bottle_wash" to "asset-pending-hyg_firooz_bottle_wash",
+      "hyg_babyfirst_bottle_wash" to "asset-pending-hyg_babyfirst_bottle_wash",
     )
 
   fun classifyDosageForms(haystack: String): Set<DosageFormFilter> {

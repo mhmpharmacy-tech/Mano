@@ -3,6 +3,7 @@ import { ManoSupplementGlyph, hasManoSupplementGlyph } from './ManoSupplementGly
 import {
   AlertTriangle,
   Baby,
+  Bath,
   ChevronLeft,
   Clock,
   Droplets,
@@ -91,24 +92,26 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
         <button
           type="button"
           onClick={() => setActiveGroup('supplements')}
-          className={`min-h-[42px] rounded-[12px] border text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-extrabold transition-colors ${
             activeGroup === 'supplements'
               ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
           }`}
         >
-          مکمل‌های کودک (۵ دسته)
+          <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>مکمل‌های کودک (۵ دسته)</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveGroup('hygiene')}
-          className={`min-h-[42px] rounded-[12px] border text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[12px] border px-2 text-xs font-extrabold transition-colors ${
             activeGroup === 'hygiene'
               ? 'border-[var(--mano-success)] bg-[var(--mano-success)] text-[var(--mano-on-primary)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
           }`}
         >
-          بهداشت کودک (۵ دسته)
+          <Bath className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>بهداشت کودک (۵ دسته)</span>
         </button>
       </div>
 

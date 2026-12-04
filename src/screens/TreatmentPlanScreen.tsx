@@ -21,6 +21,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { TreatmentPlanEditorModal } from '../components/TreatmentPlanEditorSheets.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { ExpectedRecoveryCard } from '../components/ExpectedRecoveryCard.tsx';
 
 export const TreatmentPlanScreen: React.FC = () => {
   const {
@@ -258,6 +259,10 @@ export const TreatmentPlanScreen: React.FC = () => {
         severity="caution"
         title="این کارت جایگزین نسخه پزشک نیست"
         body="همیشه مقدار دارو را پیش از مصرف با دستور مکتوب پزشک یا برچسب داروخانه تطبیق دهید و از سرنگ مدرج mL استفاده کنید."
+      />
+
+      <ExpectedRecoveryCard
+        contextHint={treatmentPlan.medications.map((m) => m.nameWithStrengthFa).join(' ')}
       />
 
       {editorOpen ? (
