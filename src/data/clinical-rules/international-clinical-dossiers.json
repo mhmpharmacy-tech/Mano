@@ -404,24 +404,24 @@
     },
     {
       "id": "pediatric_calcium_vitamin_dk_bone",
-      "classNameFa": "مکمل کلسیم، منیزیم، زینک و ویتامین D/K کودکان (سلامت استخوان)",
-      "scopeFa": "مرجع بین‌المللی ایمنی شربت‌های ترکیبی کلسیم و ویتامین D3 (و ویتامین K2 در استئوکینون) در رشد استخوانی کودکان.",
+      "classNameFa": "مکمل‌های مایع کلسیم و ویتامین D؛ ترکیبات همراه وابسته به فرآورده",
+      "scopeFa": "بررسی داروساز برای استئوکر، کلسی‌کر و استئوکینون. مقدار کلسیم عنصری، نوع نمک، حجم مرجع و ترکیبات همراه باید برای هر بطری جداگانه ثبت شوند.",
       "productKeys": [
         "base:vitabiotics-osteocare",
         "base:kharazmi-calcicare",
         "base:osteo-quinone-syrup"
       ],
-      "ageRestrictionFa": "سقف مجاز کلسیم، ویتامین D و زینک بر اساس گروه سنی کودک متفاوت است؛ تطبیق برچسب ایران برای زیر ۳ سال الزامی است.",
+      "ageRestrictionFa": "سن مصرف هر سه فرآورده باید در همه گروه‌های سنی با بروشور همان بسته ایران تطبیق داده شود. نیاز تغذیه‌ای و سقف دریافت روزانه شامل غذا و مکمل است؛ از این اعداد مقدار مصرف شربت برای کودک به دست نمی‌آید.",
       "warningsFa": [
         "در کودکان دارای هایپرکلسمی، هایپرکلسیوری، سنگ کلیه یا اختلال عملکرد کلیوی بدون نظر پزشک مصرف نشود.",
-        "شربت‌های خانواده استئوکر و کلسی‌کر معمولاً حاوی ویتامین D3 و زینک نیز هستند؛ مصرف هم‌زمان با قطره A+D یا شربت زینک می‌تواند از سقف UL روزانه عبور کند.",
-        "در فرآورده‌های حاوی ویتامین K2 (مانند استئوکینون)، در صورت مصرف داروهای ضدانعقاد خوراکی حتماً با پزشک هماهنگ شود."
+        "در مرور دریافت روزانه، کلسیم و ویتامین D موجود در رژیم غذایی و سایر مکمل‌ها را جمع کنید. برای استئوکر و کلسی‌کر، روی و منیزیم نیز گزارش شده‌اند.",
+        "برای استئوکر، سایت سازنده در بریتانیا و یک داروخانه ایرانی مقدار کلسیم و دستور نگهداری متفاوتی آورده‌اند. برچسب همان بطری باید خوانده شود."
       ],
       "interactionsFa": [
-        "کلسیم می‌تواند جذب لووتیروکسین را کاهش دهد؛ حداقل ۴ ساعت فاصله رعایت شود. فاصله مصرف آهن، منیزیم و آنتی‌بیوتیک‌ها با مکمل‌های معدنی طبق ترکیب واقعی و برچسب داروی همراه بررسی شود.",
-        "ویتامین K2 با داروهای آنتاگونیست ویتامین K (وارفارین) تداخل مستقیم دارد."
+        "کلسیم کربنات می‌تواند جذب لووتیروکسین را کاهش دهد. برچسب لووتیروکسین برای این ترکیب حداقل ۴ ساعت فاصله ذکر می‌کند. فاصله از سایر داروها با توجه به برچسب همان دارو تعیین شود.",
+        "در مصرف وارفارین و سایر آنتاگونیست‌های ویتامین K، تغییر ناگهانی دریافت ویتامین K می‌تواند اثر ضدانعقادی را تغییر دهد. قبل از شروع یا قطع فرآورده حاوی K2 با تیم درمان هماهنگ شود."
       ],
-      "administrationFa": "پیش از مصرف بطری سوسپانسیون را به‌خوبی تکان دهید و مقادیر کلسیم المنتال، ویتامین D و زینک در هر ۵ میلی‌لیتر را از برچسب بسته ایران کنترل کنید.",
+      "administrationFa": "مقدار کلسیم عنصری را همراه با حجم مرجع عیناً از برچسب بخوانید؛ جرم نمک کلسیم، حجم هر وعده و دوز کودک سه داده جداگانه‌اند. دستور تکان دادن، ابزار اندازه‌گیری و مهلت پس از باز شدن را از بروشور همان فرآورده بررسی کنید.",
       "sources": [
         {
           "authority": "NIH ODS",
@@ -434,19 +434,29 @@
           "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/"
         },
         {
-          "authority": "Medscape",
-          "title": "Calcium Carbonate / Vitamin D Reference",
-          "url": "https://reference.medscape.com/drug/tums-calcium-carbonate-341983"
+          "authority": "Vitabiotics UK",
+          "title": "Osteocare Liquid — UK nutrient table and storage",
+          "url": "https://www.vitabiotics.com/products/osteocare-liquid"
         },
         {
-          "authority": "UpToDate",
-          "title": "Overview of Vitamin D and Calcium Supplementation in Children",
-          "url": "https://www.uptodate.com/contents/vitamin-d-insufficiency-and-deficiency-in-children-and-adolescents"
+          "authority": "Iran pharmacy listing",
+          "title": "Osteocare 200 mL — reported composition and storage",
+          "url": "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/"
         },
         {
-          "authority": "DailyMed (FDA labeling)",
-          "title": "Levothyroxine sodium tablets — administration and drug interactions",
-          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
+          "authority": "Iran pharmacy listing",
+          "title": "Calcicare oral liquid — reported nutrient amounts per 5 mL",
+          "url": "https://www.davacenter.com/product/vitane-calcicare-syrup-200ml/"
+        },
+        {
+          "authority": "Iran pharmacy listing",
+          "title": "Osteo Quinone syrup — inconsistent serving denominator",
+          "url": "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/"
+        },
+        {
+          "authority": "Iran pharmacy listing",
+          "title": "Osteo Quinone syrup — comparison of reported composition",
+          "url": "https://shafacenter.com/product/osteokinon-syrup/"
         }
       ],
       "iranLabelVerified": false,
