@@ -16,15 +16,18 @@ import {
 } from '../domain/pediatricOrsEngine.ts';
 import { toPersianDigits } from '../domain/suspensionDiscardTracker.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { initialAgeMonthsFromProfile, initialWeightKgFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
 
 export const PediatricOrsTrackerCard: React.FC = () => {
-  const { childProfile, notify } = useMano();
-  const [weightInput, setWeightInput] = useState<string>(() =>
-    childProfile?.weightKg ? String(childProfile.weightKg) : '',
-  );
-  const [ageUnder2, setAgeUnder2] = useState<boolean>(
-    () => (childProfile?.ageMonths ?? 24) < 24,
-  );
+  const { childProfile, vaccineBirthDateEpochMs, notify } = useMano();
+  const [weightInput, setWeightInput] = useState<string>(() => {
+    const weight = initialWeightKgFromProfile(childProfile);
+    return weight === null ? '' : String(weight);
+  });
+  const [ageUnder2, setAgeUnder2] = useState<boolean | null>(() => {
+    const age = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
+    return age === null ? null : age < 24;
+  });
   const [wetDiapers, setWetDiapers] = useState<number>(2);
   const [vomitingCount, setVomitingCount] = useState<number>(0);
   const [diarrheaCount, setDiarrheaCount] = useState<number>(1);
@@ -46,7 +49,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
     () =>
       evaluatePediatricDehydration({
         weightKg: parsedWeight,
-        ageUnder2Years: ageUnder2,
+        ageUnder2Years: ageUnder2 ?? true,
         wetDiapersLast8Hours: wetDiapers,
         vomitingEpisodes24h: vomitingCount,
         diarrheaEpisodes24h: diarrheaCount,
@@ -63,6 +66,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
   };
 
   const handleSave = () => {
+    if (ageUnder2 === null) return;
     saveLatestOrsAssessment(assessment);
     setSavedNotice(true);
     notify('ارزیابی کم‌آبی و برنامه ORS امروز در کارت خلاصه مطب و صفحه اصلی ثبت شد.', 'success');
@@ -102,12 +106,12 @@ export const PediatricOrsTrackerCard: React.FC = () => {
               ارزیاب کم‌آبی و راهنمای محلول ORS اطفال (WHO / AAP)
             </h2>
             <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
-              ابزار قطعی و آفلاین برای پایش اسهال/استفراغ و حجم ایمن مایع با سرنگ دهانی؛ جایگزین معاینه پزشک نیست.
+              ابزار اولیه پایش اسهال و استفراغ؛ نتیجه جایگزین معاینه، تشخیص کم‌آبی یا دستور درمان پزشک نیست.
             </p>
           </div>
         </div>
         <span className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${tierStyles.badge}`}>
-          {assessment.badgeFa}
+          {ageUnder2 === null && assessment.tier !== 'SEVERE_RED_FLAG' ? 'بازه سنی را مشخص کنید' : assessment.badgeFa}
         </span>
       </div>
 
@@ -154,7 +158,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
               onClick={() => setAgeUnder2(false)}
               data-testid="ors-age-2plus"
               className={`min-h-[44px] flex-1 rounded-[12px] border px-3 text-xs font-bold ${
-                !ageUnder2
+                ageUnder2 === false
                   ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
               }`}
@@ -273,7 +277,9 @@ export const PediatricOrsTrackerCard: React.FC = () => {
         </div>
       </div>
 
-      <div
+      {ageUnder2 === null && assessment.tier !== 'SEVERE_RED_FLAG' ? (
+        <p role="status" className="text-xs font-bold">برای نمایش ارزیابی، ابتدا بازه سنی واقعی کودک را مشخص کنید.</p>
+      ) : <div
         data-testid={`ors-result-${assessment.tier}`}
         className={`space-y-2.5 rounded-[16px] border p-4 ${tierStyles.box}`}
       >
@@ -331,6 +337,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
           <button
             type="button"
             onClick={handleSave}
+            disabled={ageUnder2 === null}
             data-testid="ors-save-assessment-btn"
             className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)]"
           >
@@ -338,7 +345,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
             <span>{savedNotice ? 'در خلاصه امروز ثبت شد' : 'ثبت وضعیت کم‌آبی در گزارش امروز'}</span>
           </button>
         </div>
-      </div>
+      </div>}
     </section>
   );
 };
