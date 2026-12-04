@@ -2,7 +2,7 @@ import test from 'node:test';
 import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as data} from './unifiedProductReview.ts';
-import {reportedBrandGroup,productStorageEvidence} from './catalogStorageBrandReview.ts';
+import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict} from './catalogStorageBrandReview.ts';
 test('representative stable across a reported group, strengths and forms remain separate',()=>{
  const p=data.items.find(p=>p.key==='family:tylofen-exir')!;
  const group=reportedBrandGroup(p);
@@ -140,4 +140,16 @@ test('cephalexin monograph comparators never establish brand-specific shelf life
   assert.match(p.discard,/۱۴ روز.*نه مهلت تأییدشده/);
   assert.equal(p.sources.length,1);
  }
+});
+
+test('unresolved identity conflict is explicit and cannot mark product as approved',()=>{
+ const key='family:arta-baby-synbiotic-30';
+ const conflict=catalogIdentityConflict(key);
+ assert.ok(conflict);
+ assert.equal(conflict.status,'unresolved');
+ assert.equal(conflict.clinicalApproved,false);
+ assert.match(conflict.reason,/۱۲ سال/);
+ assert.ok(conflict.sources.includes('https://artabiotic.com/products/artabiotic-baby-sachets/'));
+ assert.equal(data.items.find(p=>p.key===key)?.clinicalApproved,false);
+ assert.equal(catalogIdentityConflict('base:zisttakhmir-pedilact'),undefined);
 });
