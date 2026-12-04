@@ -46,11 +46,12 @@ fun ExpectedRecoveryCard(
   modifier: Modifier = Modifier,
 ) {
   val suggestedIds = remember(contextHint) { ExpectedRecovery.suggestScenarioIds(contextHint) }
+  if (suggestedIds.isEmpty()) return
   var selectedIdName by rememberSaveable(contextHint) { mutableStateOf(suggestedIds.first().name) }
   val selectedId =
     remember(selectedIdName) {
       RecoveryScenarioId.entries.firstOrNull { it.name == selectedIdName }
-        ?: RecoveryScenarioId.ANTIBIOTIC_COURSE
+        ?: suggestedIds.first()
     }
   val activeGuide =
     remember(selectedId) {
@@ -85,7 +86,7 @@ fun ExpectedRecoveryCard(
     }
 
     Text(
-      text = "راهنمای قطعی و آموزشی برای تشخیص تغییرات طبیعی، تکمیل دوره درمان و نشانه‌های بازگشت به پزشک.",
+      text = "راهنمای آموزشی عمومی؛ تشخیص یا پیش‌بینی قطعی نیست. در صورت بدتر شدن علائم یا وجود نشانه خطر، منتظر زمان‌های ذکرشده نمانید.",
       style = MaterialTheme.typography.bodySmall,
       color = colors.muted,
     )
