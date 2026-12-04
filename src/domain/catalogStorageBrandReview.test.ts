@@ -172,3 +172,15 @@ test('shelf variants preserve formula identity and block unresolved brand or age
  const ingredients: readonly string[]=mim.ingredients;
  assert.ok(ingredients.includes('سلنیوم'));
 });
+
+
+test('integrated conflict evidence retains distinct iron products and lactose-free formula boundary',()=>{
+ for(const key of ['base:intrapharm-fefol-kids','family:fefol-kids-immunity-120','base:nan-al110','family:asmavit-vitabiotics','family:bsk-kid3-fort-15','family:arta-baby-synbiotic-30','family:vitabiotics-feroglobin-plus-liquid-200']){
+  const conflict=catalogIdentityConflict(key);
+  assert.ok(conflict,key);
+  assert.equal(conflict.status,'unresolved',key);
+  assert.equal(conflict.clinicalApproved,false,key);
+ }
+ assert.match(catalogIdentityConflict('family:asmavit-vitabiotics')?.reason??'',/Meyer/);
+ assert.match(catalogIdentityConflict('family:asmavit-vitabiotics')?.reason??'',/زینک/);
+});

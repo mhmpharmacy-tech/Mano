@@ -87,7 +87,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
   return (
     <header
       data-testid={testId}
-      className={`rounded-[22px] border ${tone.borderClass} ${tone.gradientClass} p-4 shadow-[0_4px_20px_rgba(18,43,42,0.04)] sm:p-5 ${className}`}
+      className={`rounded-[22px_22px_36px_22px] border ${tone.borderClass} ${tone.gradientClass} p-4 shadow-[var(--mano-shadow-card)] sm:p-5 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -96,7 +96,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           {withMascot ? (
             <span
               aria-hidden="true"
-              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-[15px] border p-1.5 sm:flex ${tone.mascotBoxClass}`}
+              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-[15px] border p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-none sm:flex ${tone.mascotBoxClass}`}
             >
               <img
                 src="/assets/images/mano-orbit-transparent.png"
@@ -111,7 +111,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
             {eyebrowFa ? (
               <div className={`text-[11px] font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</div>
             ) : null}
-            <h1 className="font-display-fa text-lg font-extrabold text-[var(--mano-ink)] sm:text-xl">
+            <h1 className="font-display-fa text-lg font-bold text-[var(--mano-ink)] sm:text-xl">
               {titleFa}
             </h1>
             <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">{descriptionFa}</p>
@@ -123,7 +123,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:bg-[var(--mano-surface-soft)]"
+            className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[13px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] shadow-2xs transition-all hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-surface-soft)]"
           >
             <ArrowRight className="h-4 w-4" />
             <span>{backLabelFa}</span>

@@ -854,10 +854,13 @@
     },
     {
       "key": "family:asmavit-vitabiotics",
-      "reason": "گزارش متنی قفسه نشان Meyer را ذکر می‌کند؛ منبع ایرانی نیز عنوان Meyer را کنار Vitabiotics دارد. نقش تولیدکننده، صاحب برند و صاحب پروانه و شکل دقیق مایع تا بررسی پشت بسته تعیین نشده است. این محصول درمان آسم نیست.",
+      "reason": "گزارش متنی قفسه نشان Meyer را ذکر می‌کند؛ منبع ایرانی نیز عنوان Meyer را کنار Vitabiotics دارد. نقش تولیدکننده، صاحب برند و صاحب پروانه و شکل دقیق مایع تا بررسی پشت بسته تعیین نشده است. این محصول درمان آسم نیست. تعارض هویت و ترکیبات سوسپانسیون آسماویت: در ثبت بازار در گروه سرفه درج شده اما منابع فروشگاهی آن را مکمل مولتی‌ویتامین/مینرال/لیزین معرفی می‌کنند و به هیچ عنوان داروی کنترل یا نجات‌بخش آسم نیست. جدول ترکیبات دو منبع درباره وجود زینک و حجم مبنای وعده تعارض دارد؛ بدون رؤیت فیزیکی جعبه ایران توصیه یا مقایسه نشود.",
       "sources": [
         "https://www.fereshtesafaei.com/product/meyer-asmavit-syrup",
-        "https://sabads.com/product/vitabiotics-asmavit-suspension/"
+        "https://sabads.com/product/vitabiotics-asmavit-suspension/",
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3/",
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
       ],
       "status": "unresolved",
       "clinicalApproved": false
@@ -878,6 +881,26 @@
       "sources": [
         "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
         "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "reason": "تعارض حل‌نشده در غلظت آهن المنتال ففول کیدز: تصویر جعبه ایرانی ۷ میلی‌گرم آهن لیپوزومال در هر ۱ میلی‌لیتر را نشان می‌دهد، اما گزارش‌های ثانویه از نسخه ۱۴ میلی‌گرمی با مبنای حجمی نامشخص و طعم‌های مشابه نام می‌برند. هرگز بر اساس طعم یا نام تجاری دوز محاسبه یا جایگزینی انجام نشود؛ بررسی فیزیکی برچسب جعبه الزامی است.",
+      "sources": [
+        "https://fefolfamily.com/fefol-kids/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:nan-al110",
+      "reason": "تعارض تطبیق فرمولاسیون شیرخشک نان AL 110 در برابر NAN LF: ادغام یا جایگزینی خودکار میان نسخه‌های AL 110 و NAN Lactose-Free بدون مقایسه جدول ترکیبات و IRC قوطی فیزیکی ایران مجاز نیست. همچنین شیرخشک بدون لاکتوز (بر پایه پروتئین شیر گاو) برای آلرژی به پروتئین شیر گاو (CMPA) ایمن نیست و در اسهال پایدار یا شک به گالاکتوزمی نیازمند نظر پزشک است.",
+      "sources": [
+        "https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/",
+        "https://www.fda.gov/food/people-risk-foodborne-illness/questions-answers-consumers-concerning-infant-formula"
       ],
       "status": "unresolved",
       "clinicalApproved": false

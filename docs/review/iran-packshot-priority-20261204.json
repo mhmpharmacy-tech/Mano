@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "mode": "iranian_product_packshot_review_queue_only",
+  "reviewDate": "2026-12-04",
+  "catalogSnapshot": "192f7fba44b1d2b7cac35cbb1942a07eae3c5aa2",
+  "policy": {
+    "genericDosageIllustrationsAreProductPhotos": false,
+    "requireExactIranianPackReference": true,
+    "preferRealPhotoOrProcessedPhotograph": true,
+    "reconstructionRequiresActualReferenceImage": true,
+    "neverInferUnseenLabelText": true,
+    "reviewApprovalSeparateFromClinicalApproval": true,
+    "representativeMedicineSameIngredientFormStrengthOnly": true,
+    "sharedWebAndroidAssetBytes": true
+  },
+  "items": [
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "name": "قطره لیپوزوفر فورت BSK — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "name": "قطره مولتی‌ویتامین ویواکیدز — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "name": "تاماویر — اسلتامیویر 60 mg/5 mL، حجم نهایی ۷۵ میلی‌لیتر",
+      "group": "medicine",
+      "reportedIdentity": {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "60 mg/5 mL",
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "name": "شربت پلیوم بهشاد دارو",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "name": "شربت پلیوم پلاس بهشاد دارو — ۱۲۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "name": "شربت تیمکس ایران داروک — حجم بسته نیازمند تطبیق",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://irteb.com/herbal/THYMEX.htm"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "name": "شربت تیمکس پلاس ایران داروک — ۱۴۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "140 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 5 mg",
+      "group": "medicine",
+      "reportedIdentity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "5 mg",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 10 mg",
+      "group": "medicine",
+      "reportedIdentity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "10 mg",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:nan-althera",
+      "name": "شیرخشک تخصصی Althéra نستله — نسخه و وزن نیازمند تطبیق",
+      "group": "special_formula",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پودر",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "name": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق",
+      "group": "special_formula",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پودر",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.nestle.ir/fa/brands/nan-comfort"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:nan-expertpro-lf",
+      "name": "شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110",
+      "group": "special_formula",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پودر",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلستروم گاوی + ال‌لایزین مونوهیدروکلراید",
+        "form": "پودر ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه 2 گرمی",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://digionlinepharmacy.com/product/sam-health-2/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+    }
+  ]
+}

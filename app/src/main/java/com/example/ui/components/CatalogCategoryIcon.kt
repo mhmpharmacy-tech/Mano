@@ -17,7 +17,12 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.platform.LocalContext
 import org.json.JSONObject
 
-internal data class CatalogIconSpec(val viewBox: Float, val strokeWidth: Float, val paths: List<Path>)
+internal data class CatalogIconSpec(
+  val viewBox: Float,
+  val strokeWidth: Float,
+  val paths: List<Path>,
+  val filledPaths: List<Path> = emptyList(),
+)
 
 @Composable
 internal fun rememberCatalogCategoryIcons(): Map<String, CatalogIconSpec> {
@@ -31,20 +36,30 @@ internal fun rememberCatalogCategoryIcons(): Map<String, CatalogIconSpec> {
       require(viewBox == 24f && stroke == 1.75f)
       val icons = root.getJSONObject("icons")
       icons.keys().asSequence().associateWith { id ->
-        val paths = icons.getJSONArray(id)
-        CatalogIconSpec(viewBox, stroke, (0 until paths.length()).map { i ->
-          PathParser().parsePathString(paths.getString(i)).toPath()
-        })
+        val rawPaths = icons.getJSONArray(id)
+        val parsed = (0 until rawPaths.length()).map { i ->
+          val d = rawPaths.getString(i)
+          d to PathParser().parsePathString(d).toPath()
+        }
+        CatalogIconSpec(
+          viewBox = viewBox,
+          strokeWidth = stroke,
+          paths = parsed.map { it.second },
+          filledPaths = parsed.filter { it.first.trimEnd().endsWith("Z", ignoreCase = true) }.map { it.second },
+        )
       }
     }.getOrDefault(emptyMap())
   }
 }
 
-/** Decorative glyph. The parent chip's text and selected semantics remain authoritative. */
+/** Decorative duotone glyph. The parent chip's text and selected semantics remain authoritative. */
 @Composable
 internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
   Canvas(modifier = modifier) {
     scale(scaleX = size.width / spec.viewBox, scaleY = size.height / spec.viewBox, pivot = Offset.Zero) {
+      spec.filledPaths.forEach { path ->
+        drawPath(path, tint.copy(alpha = 0.14f))
+      }
       spec.paths.forEach { path ->
         drawPath(path, tint, style = Stroke(width = spec.strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
       }

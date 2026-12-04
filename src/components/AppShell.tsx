@@ -141,7 +141,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       </a>
 
       {/* Editorial Top Header Bar */}
-      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[var(--mano-border)] bg-[var(--mano-bg)]/95 backdrop-blur-md">
+      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[var(--mano-border)]/85 bg-[var(--mano-bg)]/90 shadow-[0_2px_14px_rgba(18,43,42,0.04)] backdrop-blur-lg dark:shadow-[0_2px_16px_rgba(0,0,0,0.3)]">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
           {/* Brand Lockup: Framed MANO Mascot + Readex Pro Wordmark */}
           <button
@@ -246,13 +246,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Main Content Container */}
       <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-24 pt-5 outline-none sm:px-6 md:pb-12">{children}</main>
 
-      {/* Mobile Bottom Tab Bar — 5 Curated Tabs with Harmonic Active Pills */}
+      {/* Mobile Bottom Tab Bar — 5 Curated Tabs with Harmonic Active Pills & Top Indicator */}
       <nav
         ref={mobileNavRef}
         aria-label="ناوبری موبایل"
-        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[20px] border-t border-[var(--mano-border)] bg-[var(--mano-surface)]/96 px-1.5 shadow-[0_-4px_20px_rgba(18,43,42,0.06)] backdrop-blur-md dark:shadow-[0_-4px_20px_rgba(0,0,0,0.38)] md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[22px] border-t border-[var(--mano-border)]/85 bg-[var(--mano-surface)]/95 px-1.5 shadow-[var(--mano-shadow-nav)] backdrop-blur-lg md:hidden"
       >
-        <div className="grid h-16 grid-cols-5 gap-1 py-1.5">
+        <div className="grid h-[68px] grid-cols-5 gap-1 py-1.5">
           {[
             { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
             { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
@@ -264,13 +264,19 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               type="button"
               onClick={() => navigate(tab.route)}
               aria-current={tab.active ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-[10px] font-bold transition-colors ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[16px] text-[10px] font-bold transition-all duration-150 ${
                 tab.active
                   ? tab.family.activeTabClass
-                  : 'border border-transparent text-[var(--mano-muted)]'
+                  : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
               }`}
             >
-              <ManoFeatureGlyph iconKey={tab.iconKey} className="h-[22px] w-[22px]" />
+              <span
+                aria-hidden="true"
+                className={`h-[3px] rounded-full transition-all duration-150 ${
+                  tab.active ? `w-5 ${tab.family.accentBarClass}` : 'w-0 bg-transparent'
+                }`}
+              />
+              <ManoFeatureGlyph iconKey={tab.iconKey} className={`h-[22px] w-[22px] transition-transform ${tab.active ? 'scale-[1.06]' : ''}`} />
               <span>{tab.label}</span>
             </button>
           ))}
@@ -280,13 +286,19 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             aria-haspopup="dialog"
             aria-expanded={Boolean(hubVisible)}
             aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-            className={`flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-[10px] font-bold transition-colors ${
+            className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[16px] text-[10px] font-bold transition-all duration-150 ${
               hubVisible
                 ? HARMONIC_FAMILIES.iris.activeTabClass
-                : 'border border-transparent text-[var(--mano-muted)]'
+                : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
             }`}
           >
-            <ManoFeatureGlyph iconKey="GridView" className="h-[19px] w-[19px]" />
+            <span
+              aria-hidden="true"
+              className={`h-[3px] rounded-full transition-all duration-150 ${
+                hubVisible ? `w-5 ${HARMONIC_FAMILIES.iris.accentBarClass}` : 'w-0 bg-transparent'
+              }`}
+            />
+            <ManoFeatureGlyph iconKey="GridView" className={`h-[20px] w-[20px] transition-transform ${hubVisible ? 'scale-[1.06]' : ''}`} />
             <span>همه</span>
           </button>
         </div>

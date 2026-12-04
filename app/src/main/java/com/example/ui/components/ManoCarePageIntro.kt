@@ -48,14 +48,14 @@ fun ManoCarePageIntro(
 ) {
   val colors = ManoTheme.colors
   val dark = colors.isDark
-  val cardShape = ManoTheme.shapes.featuredCard
-  val borderColor = accent.copy(alpha = if (dark) 0.36f else 0.24f)
+  val cardShape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomEnd = 36.dp, bottomStart = 22.dp)
+  val borderColor = accent.copy(alpha = if (dark) 0.36f else 0.26f)
 
   Surface(
     color = colors.card,
     shape = cardShape,
     border = BorderStroke(1.dp, borderColor),
-    shadowElevation = 0.dp,
+    shadowElevation = if (dark) 0.dp else 2.dp,
     modifier = modifier.fillMaxWidth(),
   ) {
     Box(
