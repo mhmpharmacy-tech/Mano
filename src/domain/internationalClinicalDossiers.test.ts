@@ -172,3 +172,14 @@ test('cough review preserves botanical, pediatric age and Asmavit identity bound
  assert.ok(d.sources.some(s=>s.url==='https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds'));
  assert.equal(catalogIdentityConflict('family:asmavit-vitabiotics')?.clinicalApproved,false);
 });
+
+
+test('omega-3 and multivitamin evidence retains nutritional, formulation and anticoagulation boundaries',()=>{
+ const o=registry.dossiers.find(d=>d.id==='pediatric_omega3_dha_epa');const m=registry.dossiers.find(d=>d.id==='pediatric_multivitamin_general_zinc');assert.ok(o&&m);assert.equal(o.productKeys.length,4);assert.equal(m.productKeys.length,6);
+ for(const d of [o,m]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.ok(o.warningsFa.some(w=>w.includes('ALA')&&w.includes('EPA+DHA')&&w.includes('UL')));
+ assert.ok(o.warningsFa.some(w=>w.includes('بزرگسالان')&&w.includes('EPA خالص')));
+ assert.ok(m.warningsFa.some(w=>w.includes('پیش‌ساخته')&&w.includes('کاروتنوئید')));
+ assert.ok(m.warningsFa.some(w=>w.includes('مقدار صفر فرض نشود')));
+ assert.ok(m.interactionsFa.some(w=>w.includes('آنتاگونیست‌های ویتامین K')&&w.includes('تعمیم ندهید')));
+});
