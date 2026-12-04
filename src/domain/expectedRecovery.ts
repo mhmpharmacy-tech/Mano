@@ -24,7 +24,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
     id: 'ANTIBIOTIC_COURSE',
     shortTitleFa: 'دوره آنتی‌بیوتیک',
     titleFa: 'مسیر بهبودی در مصرف آنتی‌بیوتیک تجویزی کودک',
-    typicalTimelineFa: '۴۸ تا ۷۲ ساعت برای افت تب · ۷ تا ۱۰ روز دوره کامل نسخه',
+    typicalTimelineFa: 'زمان پاسخ و طول دوره بر اساس تشخیص و نسخه متفاوت است',
     expectedCourseFa: [
       'تب و بی‌حالی در عفونت‌های باکتریایی پاسخ‌گو معمولاً ظرف ۴۸ تا ۷۲ ساعت پس از شروع منظم دارو کاهش می‌یابد.',
       'بهبود اشتها و انرژی کودک ممکن است ۲ تا ۳ روز پس از کاهش تب به تدریج برگردد.',
@@ -38,7 +38,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
         'تداوم تب بالا پس از ۷۲ ساعت مصرف منظم، بروز کهیر/تورم لب و پلک، یا اسهال شدید آبکی و خونی.',
     },
     doNotDoFa:
-      'باقی‌مانده شربت آماده‌شده پس از اتمام دوره یا گذشت ۷ تا ۱۴ روز در یخچال (طبق برچسب برند) را برای بیماری بعدی نگه ندارید.',
+      'شرایط و مدت نگهداری سوسپانسیون آماده‌شده را از برچسب همان فرآورده بررسی کنید؛ باقی‌مانده را برای بیماری بعدی نگه ندارید.',
   },
   {
     id: 'POST_VIRAL_COUGH',
@@ -47,7 +47,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
     typicalTimelineFa: '۳ تا ۵ روز اوج آبریزش · ۷ تا ۱۴ روز کاهش تدریجی سرفه',
     expectedCourseFa: [
       'تب و گرفتگی بینی معمولاً ظرف ۳ تا ۵ روز آرام‌تر می‌شوند، اما حساسیت مجاری هوایی و سرفه خشک یا خلط‌دار سبک می‌تواند تا ۲ هفته ادامه داشته باشد.',
-      'در کودک بالای ۱ سال، مایعات ولرم و نیمه‌عسل در شب و بخور سرد کنار شست‌وشوی بینی با سرم نمکی می‌تواند شدت سرفه شبانه را کم کند.',
+      'در کودک بالای ۱ سال، مایعات ولرم و عسل در شب و بخور سرد کنار شست‌وشوی بینی با سرم نمکی می‌تواند شدت سرفه شبانه را کم کند.',
     ],
     courseCompletionRuleFa:
       'در سرماخوردگی ویروسی ساده دارو برای «متوقف‌کردن کامل سرفه» وجود ندارد؛ معیار خوب‌بودن مسیر این است که سرفه شب‌به‌شب شدیدتر و نفس کودک تندتر نشود.',
@@ -73,7 +73,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
     normalVsConcerningFa: {
       mildExpectedFa: 'کودک هوشیار است، مایعات جرعه‌جرعه را نگه می‌دارد و هر ۶ تا ۸ ساعت حداقل یک پوشک خیس یا ادرار روشن دارد.',
       redFlagEscalationFa:
-        'نداشتن ادرار بیش از ۶ تا ۸ ساعت، گریه بدون اشک، گودی چشم یا ملاج، خواب‌آلودگی، خون در مدفوع یا استفراغ مکرر سبز/زرد پررنگ.',
+        'نداشتن ادرار بیش از ۶ تا ۸ ساعت، گریه بدون اشک، گودی چشم یا ملاج، خواب‌آلودگی، خون در مدفوع یا استفراغ سبز (حتی یک بار؛ ارزیابی فوری).',
     },
     doNotDoFa:
       'هرگز از داروهای ضداسهال بزرگسالان، نوشابه یا آب‌میوه پرشکر برای جبران مایعات کودک استفاده نکنید.',
@@ -82,13 +82,13 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
     id: 'ANTIPYRETIC_EXPECTATION',
     shortTitleFa: 'تب و تب‌بر',
     titleFa: 'انتظار علمی از استامینوفن یا ایبوپروفن هنگام تب',
-    typicalTimelineFa: '۳۰ تا ۶۰ دقیقه شروع اثر · کاهش ۱ تا ۱٫۵ درجه برای راحتی کودک',
+    typicalTimelineFa: 'شروع اثر متغیر است؛ هدف کاهش ناراحتی کودک است',
     expectedCourseFa: [
-      'تب یک واکنش دفاعی بدن است؛ داروی تب‌بر قرار نیست دمای بدن را به عدد ۳۶٫۵ ثابت برگرداند بلکه با کاهش حدود ۱ تا ۱٫۵ درجه، حال عمومی کودک را بهتر می‌کند تا مایعات بنوشد و استراحت کند.',
+      'هدف تب‌بر کاهش ناراحتی کودک است، نه رسیدن به دمای مشخص. کاهش یا عدم کاهش تب، بیماری جدی را رد یا تأیید نمی‌کند.',
       'برگشت مجدد تب تا چند نوبت در ۲۴ تا ۴۸ ساعت اول بیماری‌های ویروسی رایج است و معیار مهم‌تر، هوشیاری و سرحال‌شدن نسبی کودک هنگام افت دماست.',
     ],
     courseCompletionRuleFa:
-      'فاصله ۴ تا ۶ ساعت (حداکثر ۵ نوبت در ۲۴ ساعت) برای استامینوفن یا ۶ تا ۸ ساعت برای ایبوپروفن بالای ۶ ماه را فقط با وزن کودک و سرنگ mL رعایت کنید.',
+      'دوز، فاصله و سقف روزانه را با وزن، سن، غلظت و برچسب همان فرآورده یا دستور پزشک/داروساز تطبیق دهید.',
     normalVsConcerningFa: {
       mildExpectedFa: 'کودک ۳۰ تا ۶۰ دقیقه پس از تب‌بر آرام‌تر می‌شود، تماس چشمی دارد و مایعات می‌پذیرد.',
       redFlagEscalationFa:
@@ -103,7 +103,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
     titleFa: 'علائم قابل انتظار هنگام شروع قطره آهن یا مولتی‌ویتامین',
     typicalTimelineFa: '۷ تا ۱۴ روز تطبیق گوارشی · مصرف منظم طبق برنامه رشد',
     expectedCourseFa: [
-      'تیره یا سبز تیره شدن رنگ مدفوع پس از مصرف قطره آهن کاملاً طبیعی است و به معنای خونریزی گوارشی نیست.',
+      'تیره شدن مدفوع ممکن است ناشی از آهن باشد، اما مدفوع سیاه قیری یا خونی یا همراه با درد و بی‌حالی نیازمند ارزیابی فوری است.',
       'پذیرش طعم فلزی یا یبوست خفیف در روزهای اول ممکن است رخ دهد که با دادن آب کافی یا خوراکی متناسب سن و تکنیک چکاندن در عقب دهان بهتر می‌شود.',
     ],
     courseCompletionRuleFa:
@@ -111,7 +111,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
     normalVsConcerningFa: {
       mildExpectedFa: 'مدفوع سبز تیره یا مایل به سیاه بدون درد شکم، همراه با پذیرش طبیعی شیر و غذا.',
       redFlagEscalationFa:
-        'بلع تصادفی بیش از دوز روزانه (تماس فوری با اورژانس ۱۱۵ و مسمومیت)، استفراغ مکرر، یبوست شدید یا درد واضح شکم.',
+        'بلع احتمالی بیش از مقدار تجویز‌شده یا مقدار نامعلوم آهن: تماس فوری با ۱۱۵ یا مرکز مسمومیت؛ مدفوع قیری یا خونی، استفراغ مکرر یا درد شدید: ارزیابی فوری.',
     },
     doNotDoFa:
       'قطره آهن را کنار شیر و لبنیات فراوان ندهید و بطری را همیشه با درپوش ایمن دور از دسترس کودک نگه دارید.',
@@ -123,20 +123,16 @@ export function resolveSuggestedRecoveryIds(hintText?: string): RecoveryScenario
   const picks: RecoveryScenarioId[] = [];
   if (
     norm.includes('آموکسی') ||
-    norm.includes('آنتی') ||
+    norm.includes('آنتی‌بیوتیک') ||
     norm.includes('سفیکسیم') ||
     norm.includes('آزیترو') ||
-    norm.includes('amox') ||
-    norm.includes('earache')
+    norm.includes('amox')
   ) {
     picks.push('ANTIBIOTIC_COURSE');
   }
   if (
     norm.includes('سرفه') ||
-    norm.includes('cough') ||
-    norm.includes('اسپری') ||
-    norm.includes('آسم') ||
-    norm.includes('بینی')
+    norm.includes('cough')
   ) {
     picks.push('POST_VIRAL_COUGH');
   }
@@ -157,11 +153,8 @@ export function resolveSuggestedRecoveryIds(hintText?: string): RecoveryScenario
   ) {
     picks.push('ANTIPYRETIC_EXPECTATION');
   }
-  if (norm.includes('آهن') || norm.includes('ویتامین') || norm.includes('iron')) {
+  if (norm.includes('آهن') || norm.includes('iron')) {
     picks.push('IRON_SUPPLEMENT_EXPECTATION');
-  }
-  if (picks.length === 0) {
-    return ['ANTIBIOTIC_COURSE', 'ANTIPYRETIC_EXPECTATION'];
   }
   return picks;
 }
