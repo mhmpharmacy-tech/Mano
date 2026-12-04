@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "vivakids-multivitamin-drops-30",
+      "productKeys": [
+        "family:vivakids-multivitamin-drops-30"
+      ],
+      "url": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+      "page": "https://sabads.com/product/viva-kids-multivitamin-drops/"
+    },
+    {
+      "id": "alltone-folimax-30",
+      "productKeys": [
+        "family:alltone-folimax-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437-150x139.jpg",
+      "page": "https://darunex.com/product/folimax-alton-folic-acid-drops/"
+    },
+    {
+      "id": "dayonix-irofix-drops-30",
+      "productKeys": [
+        "family:dayonix-irofix-drops-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
+      "page": "https://darunex.com/product/aerofix-dynamics-pharma-drops/"
+    }
+  ],
+  "scope": "Iran retail references, not yet visually verified; thumbnails may be unsuitable for label reading."
+}
