@@ -1156,7 +1156,7 @@ fun MyChildScreen(
       item {
         ManoCarePageIntro(
           titleFa = "پرونده کودک",
-          descriptionFa = "خانه / پرونده کودک · نمای یکپارچه وضعیت، داروها، واکسن‌ها و یادداشت‌های مراقبت کودک",
+          descriptionFa = "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی؛ بدون تصویر اجباری کودک. نمای یکپارچه داروها، واکسن‌ها و یادداشت‌های مراقبت.",
           icon = Icons.Rounded.VerifiedUser,
           accent = ManoTheme.colors.lavender.accent,
           modifier = Modifier.testTag("care_child_record_intro"),
