@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review.",
+  "policy": "INTERNAL REVIEW ONLY. 74 pending product keys, 26 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 17 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -506,6 +506,620 @@
           "authority": "FDA / Poison Control",
           "title": "FDA Safety Guidance on Topical Camphor & Pediatric Cough/Cold Products",
           "url": "https://www.fda.gov/drugs/special-features/use-caution-when-giving-cough-and-cold-products-kids"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_esomeprazole_enteric_granules",
+      "classNameFa": "اس‌امپرازول؛ مهارکننده پمپ پروتون",
+      "scopeFa": "کیموبلاک ۵ و ۱۰ میلی‌گرم؛ شکل گرانول انتریک کوتد طبق صفحه سازنده. دو قدرت مستقل؛ تعیین اندیکاسیون و مقدار مصرف با پزشک. شواهد برچسب بین‌المللی قابل انتقال خودکار به برند ایرانی نیست.",
+      "productKeys": [
+        "family:chymublock-kimazi-5",
+        "family:chymublock-kimazi-10"
+      ],
+      "ageRestrictionFa": "برچسب مرجع آمریکایی برای شیرخوار ۱ ماه تا کمتر از ۱ سال فقط درمان کوتاه‌مدت ازوفاژیت فرسایشی ناشی از GERD اسیدی را پوشش می‌دهد؛ اثربخشی برای GERD صرفاً علامتی این سن ثابت نشده است. در زیر یک ماه ایمنی و اثربخشی ثابت نشده است.",
+      "warningsFa": [
+        "حساسیت به دارو یا سایر PPIها باید بررسی شود؛ علائم هشدار و ضرورت درمان طولانی‌مدت نیازمند ارزیابی پزشک است.",
+        "در مصرف طولانی، خطر هیپومنیزیمی و سایر عوارض مرتبط با PPI باید در پایش در نظر گرفته شود. قدرت ۵ و ۱۰ میلی‌گرم قابل جایگزینی خودکار نیست."
+      ],
+      "interactionsFa": [
+        "از مصرف همزمان اس‌امپرازول و کلوپیدوگرل اجتناب شود؛ مهار CYP2C19 می‌تواند فعال شدن کلوپیدوگرل را کاهش دهد.",
+        "داروهای وابسته به pH معده، متوترکسات با دوز بالا و سایر تداخل‌های PPI طبق برچسب و وضعیت بیمار بررسی شوند."
+      ],
+      "administrationFa": "دستور آماده‌سازی، حجم آب و زمان مصرف پس از آماده‌سازی بر اساس بروشور اختصاصی ایران؛ گرانول پوشش‌دار نباید خرد شود. صفحه سازنده برای بسته خشک، حفاظت از نور و رطوبت و دمای کمتر از ۳۰ درجه سانتی‌گراد گزارش کرده است. مدت پایداری پس از آماده‌سازی تأیید نشده.",
+      "sources": [
+        {
+          "authority": "Kimia Kala Razi",
+          "title": "Chymublock 5 and 10 mg — manufacturer product page",
+          "url": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Esomeprazole delayed-release granules — indications, administration, interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e691b51e-2e31-4408-81c4-5afec6f9bbb6"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Nexium — pediatric use, symptomatic GERD vs erosive esophagitis",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a373596c-9fb3-426e-bf92-54cdd6dfc3ec"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_oseltamivir_iran_12mg_ml_review",
+      "classNameFa": "اسلتامیویر؛ مهارکننده نورآمینیداز",
+      "scopeFa": "تاماویر ۶۰ mg/5 mL (۱۲ mg/mL گزارش‌شده)، پودر تهیه سوسپانسیون. مستقل از تامیفلو ۶ mg/mL؛ حجم نهایی ۷۵ میلی‌لیتر گزارش بازار نیازمند بروشور ایران است.",
+      "productKeys": [
+        "family:tamavir-60-75"
+      ],
+      "ageRestrictionFa": "در برچسب FDA تامیفلو، درمان آنفلوانزای بدون عارضه از ۲ هفتگی و پیشگیری از یک سالگی تعریف شده است؛ این حدود مجوز برند تاماویر ایران یا دستور مصرف فردی نیستند. نوزاد نارس و موارد خارج از برچسب نیازمند بررسی تخصصی هستند.",
+      "warningsFa": [
+        "اختلاف غلظت ۱۲ و ۶ mg/mL خطر خطای دوبرابری حجم مصرف ایجاد می‌کند؛ جدول mL محصول خارجی به تاماویر منتقل نشود.",
+        "در اختلال کلیوی و نوزادان نارس ارزیابی تخصصی لازم است. تهوع، استفراغ، حساسیت شدید و تغییرات رفتاری نیازمند پایش‌اند."
+      ],
+      "interactionsFa": [
+        "اسلتامیویر ممکن است اثربخشی واکسن زنده تضعیف‌شده داخل بینی آنفلوانزا را کاهش دهد؛ زمان‌بندی طبق برچسب و راهنمای واکسیناسیون بررسی شود.",
+        "واکسن غیرفعال آنفلوانزا محدودیت زمانی مشابه واکسن زنده ندارد؛ سوابق واکسیناسیون و داروها بازبینی شوند."
+      ],
+      "administrationFa": "حجم آب، نگهداری پیش از تهیه و پایداری پس از تهیه برای تاماویر ۱۲ mg/mL از بروشور اختصاصی تأیید نشده؛ دستور تهیه و مدت نگهداری تامیفلو ۶ mg/mL قابل انتقال نیست. محاسبه و توصیه حجم مصرف قفل بماند.",
+      "sources": [
+        {
+          "authority": "Iran market reference (secondary)",
+          "title": "Tamavir 60 mg/5 mL — reported identity",
+          "url": "https://www.darooha.com/brands/tamavir-60-mg-5ml"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Tamiflu 6 mg/mL — sections 1, 2.5, 5, 7 and 8.4",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=247fb507-b3a1-4005-abb9-d17774fa2996"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_peliom_pelargonium_review",
+      "classNameFa": "پلارگونیوم؛ فرآورده گیاهی تک‌جزئی گزارش‌شده",
+      "scopeFa": "پلیوم بهشاد دارو ۱۲۰ میلی‌لیتر؛ منبع فروشگاهی عصاره استاندارد ریشه پلارگونیوم را گزارش می‌کند. EMA کاربرد برخی عصاره‌ها را بر پایه مصرف سنتی برای علائم سرماخوردگی بررسی کرده؛ شواهد قطعی اثربخشی برای برونشیت کافی نیست. هویت و غلظت بسته ایرانی هنوز تأیید نشده.",
+      "productKeys": [
+        "family:peliom-behshad"
+      ],
+      "ageRestrictionFa": "خلاصه عمومی EMA مصرف عصاره‌های مشمول را از ۶ سال ذکر می‌کند؛ مونوگراف بازنگری‌شده محدودیت‌های وابسته به آماده‌سازی دارد. سن مصرف همین محصول ایرانی بدون تطبیق عصاره و بروشور تعیین نمی‌شود.",
+      "warningsFa": [
+        "حساسیت، عوارض گوارشی، خونریزی خفیف بینی یا لثه و گزارش‌های مشکلات کبدی در بازبینی ایمنی لحاظ شوند.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "در مصرف همزمان ضدانعقاد یا سابقه خونریزی، ارزیابی داروساز لازم است؛ تداخل قطعی یا اندازه اثر برای این فرمول اثبات نشده.",
+        "ترکیبات همراه و سایر شربت‌های گیاهی بررسی شوند؛ نبود اطلاعات تداخل به معنای نبود خطر نیست."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Pelargonii radix — traditional use; public summary and revision 2 monograph",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Peliom — reported standardized pelargonium root",
+          "url": "https://baladdaroo.com/product/behshad-peliom-syrup/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_peliom_plus_pelargonium_ivy_review",
+      "classNameFa": "پلارگونیوم و برگ پیچک؛ فرآورده ترکیبی",
+      "scopeFa": "پلیوم پلاس بهشاد دارو ۱۲۰ میلی‌لیتر. ترکیب دو عصاره از منابع ثانویه گزارش شده؛ مقدار عصاره و استانداردسازی نیازمند تطبیق برچسب. شواهد EMA برای هر عصاره جداگانه است و تأیید ترکیب تجاری محسوب نمی‌شود.",
+      "productKeys": [
+        "family:peliom-plus-behshad-120"
+      ],
+      "ageRestrictionFa": "فرآورده‌های حاوی پیچک طبق EMA زیر ۲ سال منع مصرف دارند. این حد به معنی مجاز بودن خودکار پلیوم پلاس از دو سالگی نیست؛ حد سن بالاتر و شرایط مصرف بسته ایرانی باید بررسی شود.",
+      "warningsFa": [
+        "خطر تشدید علائم تنفسی زیر دو سال، واکنش حساسیتی و عوارض گوارشی پیچک؛ همچنین گزارش مشکلات کبدی با پلارگونیوم.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "مصرف همراه داروهای ضدانعقاد یا سایر فرآورده‌های سرفه نیاز به بررسی ترکیب واقعی و سابقه بیمار دارد.",
+        "برای این ترکیب تجاری، نبود شواهد اختصاصی تداخل نباید به‌صورت تأیید بی‌خطری تعبیر شود."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. مقادیر پلیوم ساده به نسخه پلاس منتقل نشوند.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Pelargonii radix — traditional use; public summary and revision 2 monograph",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "Hederae helicis folium — expectorant; contraindication under 2 years",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Peliom Plus — reported pelargonium and ivy",
+          "url": "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_thymex_thyme_review",
+      "classNameFa": "آویشن باغی؛ خلط‌آور گیاهی با شواهد مصرف سنتی",
+      "scopeFa": "تیمکس ایران داروک؛ آویشن باغی گزارش‌شده. حجم ۱۴۰ میلی‌لیتر در منبع فروشگاهی دیده می‌شود؛ تطبیق شکل دارویی، حجم و استانداردسازی عصاره با بسته لازم است. EMA اثربخشی را بر مبنای سابقه مصرف سنتی بررسی کرده، نه اثبات کارایی همه فرآورده‌ها.",
+      "productKeys": [
+        "family:thymex-irandarouk"
+      ],
+      "ageRestrictionFa": "طبق خلاصه EMA اکثر فرآورده‌های آویشن برای بالای ۱۲ سال و برخی برای بالای ۴ سال هستند. حد سن تیمکس ایران تا تعیین نوع عصاره و برچسب تأیید نشده.",
+      "warningsFa": [
+        "حساسیت به آویشن یا گیاهان خانواده نعناعیان و عوارض گوارشی بررسی شوند.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "تداخلات اختصاصی این عصاره و فرمولاسیون نیازمند بررسی بروشور است؛ اثرات آزمایشگاهی را تداخل بالینی اثبات‌شده معرفی نکنید.",
+        "هم‌پوشانی با شربت‌های گیاهی دیگر و ترکیبات جانبی مانند شیرین‌کننده‌ها بررسی شود."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. مقدار نشانگر فنولی با جرم کل عصاره یکسان نیست.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Thymi herba — traditional use and preparation-specific age limitations",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Thymex — reported 140 mL oral syrup",
+          "url": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_thymex_plus_thyme_honey_review",
+      "classNameFa": "آویشن باغی و عسل؛ فرآورده ترکیبی",
+      "scopeFa": "تیمکس پلاس ایران داروک ۱۴۰ میلی‌لیتر؛ منبع ثانویه آویشن و عسل و استانداردسازی بر اساس ترکیبات فنولی را گزارش می‌کند. مقدار نشانگر فنولی معادل جرم عصاره نیست؛ نسخه ساده و پلاس مستقل‌اند.",
+      "productKeys": [
+        "family:thymex-plus-irandarouk-140"
+      ],
+      "ageRestrictionFa": "عسل زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار نباید مصرف شود. این محدودیت به معنی مجوز مصرف تیمکس پلاس در یک‌سالگی نیست؛ سن مجاز به فرمولاسیون و بروشور ایران وابسته است.",
+      "warningsFa": [
+        "حساسیت به آویشن، نعناعیان یا ترکیبات عسل و تحمل گوارشی بررسی شود؛ قندهای همراه بر اساس برچسب ارزیابی شوند.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "تداخل اختصاصی ترکیب آویشن و عسل تأیید نشده؛ داروهای همزمان و شرایط زمینه‌ای بیمار بررسی شوند.",
+        "در مصرف سایر شربت‌های گیاهی از هم‌پوشانی بدون تطبیق ترکیب پرهیز شود."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. اطلاعات تیمکس ساده به پلاس منتقل نشود.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Thymi herba — traditional use and preparation-specific age limitations",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        },
+        {
+          "authority": "CDC",
+          "title": "Foods and drinks to avoid or limit — honey and infant botulism",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Thymex Plus — reported thyme and honey",
+          "url": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_liposofer_forte_review",
+      "classNameFa": "آهن لیپوزومال",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر BSK؛ سازنده ۱۴ mg/mL گزارش می‌کند؛ از نسخه معمولی جدا بماند.",
+      "productKeys": [
+        "family:bsk-liposofer-forte-30"
+      ],
+      "ageRestrictionFa": "سن و اندیکاسیون مطابق بسته ایران؛ نیاز نوزاد نارس یا درمان کم‌خونی باید فردی تعیین شود.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "سازنده دمای کمتر از ۲۵ درجه، حفاظت از نور، رطوبت و یخ‌زدگی را ذکر می‌کند. مهلت پس از بازشدن تأیید نشده. سازنده عدم نیاز به فاصله با مهارکننده‌های اسید را گزارش می‌کند؛ این ادعا به همه داروها تعمیم داده نشود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "BSK Liposofer Forte",
+          "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_vivakids_multi_review",
+      "classNameFa": "مولتی‌ویتامین خوراکی",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر؛ منابع فروشگاهی ویتامین‌های A، D3، E، C و گروه B شامل فولات را گزارش می‌کنند؛ مقدار هر ماده نیازمند برچسب است.",
+      "productKeys": [
+        "family:vivakids-multivitamin-drops-30"
+      ],
+      "ageRestrictionFa": "منابع فروشگاهی برای شیرخواران گزارش می‌کنند؛ سن و مقدار مصرف اختصاصی ایران تأیید نشده.",
+      "warningsFa": [
+        "تجمع ویتامین A و D از مکمل‌های دیگر یا شیرخشک بررسی شود؛ مسمومیت ویتامین محلول در چربی ممکن است.",
+        "عدم وجود آهن یا سایر ترکیبات از روی نام محصول استنباط نشود."
+      ],
+      "interactionsFa": [
+        "داروهای همراه و مجموع دریافت ریزمغذی‌ها بررسی شود.",
+        "در صورت وجود بیوتین، آزمایش‌های حساس به بیوتین طبق راهنمای آزمایشگاه بررسی شوند."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Viva Kids multivitamin 30 mL",
+          "url": "https://asamdaroo.com/product/viva-kids-multivitamin-drops-30-ml/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin D — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Folate — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin A and carotenoids",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_folimax_folate_review",
+      "classNameFa": "فولیک اسید؛ ویتامین B9",
+      "scopeFa": "قطره ۳۰ میلی‌لیتر آلتون؛ منبع فروشگاهی ۴۰۰ mcg/mL گزارش می‌کند، نه تأیید برچسب.",
+      "productKeys": [
+        "family:alltone-folimax-30"
+      ],
+      "ageRestrictionFa": "سن و ضرورت مکمل‌یاری یا درمان کمبود با ارزیابی بالینی تعیین شود.",
+      "warningsFa": [
+        "فولات می‌تواند تظاهرات خونی کمبود B12 را اصلاح کند در حالی که آسیب عصبی ادامه دارد؛ علت کم‌خونی بررسی شود.",
+        "ادعای افزایش اشتها یا درمان تالاسمی از روی ترکیب پذیرفته نشود."
+      ],
+      "interactionsFa": [
+        "متوترکسات: هدف درمان و برنامه فولات با تجویزکننده بررسی شود؛ مصرف خودسرانه مناسب نیست.",
+        "داروهای ضدتشنج مانند فنی‌توئین و برخی داروهای مؤثر بر متابولیسم فولات نیازمند بازبینی هستند."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Alltone Folimax reported 400 mcg/mL",
+          "url": "https://darunet.com/product/alltone-folimax/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Folate — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_irofix_drops_iron_d3_review",
+      "classNameFa": "آهن لیپوزومال و ویتامین D3",
+      "scopeFa": "قطره معمولی ۳۰ میلی‌لیتر؛ منبع فروشگاهی ۷ mg آهن المنتال و ۲.۵ mcg (۱۰۰ IU) D3 در هر mL گزارش کرده؛ با فورت و شربت یکسان نیست.",
+      "productKeys": [
+        "family:dayonix-irofix-drops-30"
+      ],
+      "ageRestrictionFa": "سن درج‌شده در بسته ایران باید تطبیق شود؛ مقدار درمان کم‌خونی از توصیه پیشگیری جداست.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "دریافت تجمعی D3 از سایر قطره‌ها بررسی شود."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Irofix drops, table per 1 mL",
+          "url": "https://digionlinepharmacy.com/product/irofix-drops/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin D — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_irofix_syrup_review",
+      "classNameFa": "آهن و ویتامین‌های B6/B12",
+      "scopeFa": "شربت ۱۵۰ میلی‌لیتر؛ جدول فروشگاهی ۲۰ mg آهن، ۳ mg B6 و ۲.۵ mcg B12 را بدون مبنای حجمی روشن نشان می‌دهد؛ غلظت mL استنباط نشود.",
+      "productKeys": [
+        "family:dayonix-irofix-syrup-150"
+      ],
+      "ageRestrictionFa": "سن نسخه شربت از قطره منتقل نشود؛ فروشگاه گروه‌های ۳ تا ۶ و ۶ تا ۱۲ سال را گزارش می‌کند، برچسب لازم است.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "منبع ثانویه نگهداری زیر ۲۵ درجه، حفاظت از نور و رطوبت و یخ‌زدگی و بستن درب را ذکر کرده؛ مدت مصرف پس از باز شدن مشخص نیست. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Irofix syrup composition and storage",
+          "url": "https://shafacenter.com/product/dionyx-aerofix-syrup/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_sam_health_colostrum_lysine_review",
+      "classNameFa": "کلستروم گاوی و ال‌لایزین",
+      "scopeFa": "۳۰ ساشه ۲ گرمی؛ منبع ثانویه ۲۰۰ mg کلستروم و ۲۰۰ mg لایزین هیدروکلراید در هر ساشه گزارش کرده است. طعم و فرمول باید تطبیق شوند؛ شواهد رشد یا پیشگیری از عفونت برای این محصول اثبات نشده.",
+      "productKeys": [
+        "family:sam-health-colostrum-lysine-30"
+      ],
+      "ageRestrictionFa": "سن مصرف تأیید نشده؛ در شیرخوار و نوزاد نارس مصرف خودسرانه مجاز نیست.",
+      "warningsFa": [
+        "در حساسیت به پروتئین شیر گاو از مصرف خودسرانه اجتناب شود؛ بررسی آلرژی ضروری است.",
+        "شواهد بالینی کلستروم ناهمگون است؛ جایگزین درمان، شیر مادر یا فرمول مناسب نیست."
+      ],
+      "interactionsFa": [
+        "در بیماری زمینه‌ای یا دریافت داروهای سرکوب ایمنی، نظر متخصص لازم است؛ تداخل اختصاصی محصول اثبات نشده.",
+        "نبود داده تداخل لایزین یا کلستروم به معنی نبود خطر نیست."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Sam Health sachet reported composition",
+          "url": "https://ebneyamin.ir/Store/%D9%BE%D9%88%D8%AF%D8%B1-%D8%B3%D8%A7%D9%85-%D9%87%D9%84%D8%B3-%D8%B7%D8%B9%D9%85-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C-%D8%A8%D8%B1%D8%B3%D8%A7%D9%85-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-30/"
+        },
+        {
+          "authority": "PubMed",
+          "title": "Bovine colostrum in pediatric nutrition and health",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39770926/"
+        },
+        {
+          "authority": "PubMed",
+          "title": "Systematic review of bovine colostrum and pediatric gut health",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40150801/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_fefol_kids_immunity_review",
+      "classNameFa": "مکمل ترکیبی آهن، زینک و ویتامین‌ها؛ تعارض هویت",
+      "scopeFa": "شربت ۱۲۰ میلی‌لیتر؛ افق دارو وجود آهن و زینک را اعلام می‌کند؛ گزارش قبلی فاقد آهن متعارض است. مقدار دقیق و ترکیب کامل تأیید نشده؛ از قطره ففول مستقل است.",
+      "productKeys": [
+        "family:fefol-kids-immunity-120"
+      ],
+      "ageRestrictionFa": "سازنده گروه ۲ تا ۸ سال را معرفی می‌کند و زیر ۲ سال توصیه نمی‌کند؛ هیچ مجوز مصرف خودکار صادر نشود.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "تا رفع تعارض فرمول، مقایسه، جایگزینی و ادعای بدون آهن مسدود بماند."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "Fefol Kids Plus Immunity",
+          "url": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_vitaglobin_tonic_review",
+      "classNameFa": "مکمل آهن و ریزمغذی‌ها",
+      "scopeFa": "تونیک ۲۰۰ میلی‌لیتر؛ منابع فروشگاهی آهن، B کمپلکس، فولات، زینک و سایر مواد را گزارش می‌کنند؛ جدول کامل و مبنای حجمی نیازمند تطبیق است. مستقل از قطره و سایر برندها.",
+      "productKeys": [
+        "family:vitane-vitaglobin-tonic-200"
+      ],
+      "ageRestrictionFa": "سن مجاز و هدف مصرف براساس بسته ایران و وضعیت کودک تعیین شود.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Vitane Vitaglobine Liquid Tonic 200 mL",
+          "url": "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Folate — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/folate-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_feroglobin_liquid_b12_review",
+      "classNameFa": "آهن، زینک و ویتامین‌های B",
+      "scopeFa": "فروگلوبین مایع معمولی؛ مرجع سازنده بریتانیا آهن و ریزمغذی‌ها در پایه مالت و عسل را گزارش می‌کند. نسخه ۲۰۰ میلی‌لیتر ایران نیازمند تطبیق؛ با Plus یکی نیست.",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-b12-liquid-200"
+      ],
+      "ageRestrictionFa": "دستور رسمی بریتانیا گروه‌های ۳ تا ۶ و ۷ تا ۱۲ سال را مشخص می‌کند؛ عسل زیر ۱۲ ماه ممنوع است. سن ایران تأیید نشده.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "وجود عسل و مالت جو و حساسیت‌های مرتبط طبق برچسب بررسی شوند."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "مرجع بریتانیا قبل از باز شدن زیر ۲۵ درجه در جای خشک، پس از باز شدن یخچال و حداکثر ۸ هفته را ذکر می‌کند؛ به نسخه ایران خودکار منتقل نشود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "Vitabiotics Feroglobin Liquid UK",
+          "url": "https://www.vitabiotics.com/products/feroglobin-liquid"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        },
+        {
+          "authority": "CDC",
+          "title": "Foods and drinks to avoid or limit",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_feroglobin_liquid_plus_review",
+      "classNameFa": "مکمل ترکیبی آهن و ریزمغذی‌ها؛ نسخه Plus",
+      "scopeFa": "مرجع بریتانیا علاوه بر آهن، جینسینگ سیبری، CoQ10 و عصاره چای سبز را در فرمول گزارش می‌کند؛ فرمول ایران تأیید نشده.",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-plus-liquid-200"
+      ],
+      "ageRestrictionFa": "سازنده بریتانیا صراحتاً برای کودکان نامناسب اعلام می‌کند. تا تعیین هویت بسته ایران، توصیه کودک و جایگزینی مسدود بماند.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "وجود عصاره‌های گیاهی و عسل، بررسی حساسیت و بیماری زمینه‌ای را ضروری می‌کند."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود.",
+        "داروهای همراه با ترکیبات گیاهی و CoQ10 به‌طور اختصاصی بررسی شوند؛ ایمنی ترکیب برای کودک اثبات نشده."
+      ],
+      "administrationFa": "شرایط نگهداری و مدت پس از باز شدن از بسته اختصاصی ایران تأیید شود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Manufacturer",
+          "title": "Vitabiotics Feroglobin Liquid Plus UK",
+          "url": "https://www.vitabiotics.com/products/feroglobin-liquid-plus?variant=29079593615429"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
         }
       ],
       "iranLabelVerified": false,

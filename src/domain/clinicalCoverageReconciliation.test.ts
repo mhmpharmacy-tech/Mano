@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {unifiedProductReview,validateUnifiedProductReview} from './unifiedProductReview.ts';
 import {ingredientReviewRegistry,ingredientReviewFor} from './ingredientClinicalReview.ts';
 
-test('coverage reconciliation queue exactly matches unlinked supplement and cough products',()=>{
+test('coverage reconciliation queue exactly matches unlinked medicine, supplement and cough products',()=>{
  const q=JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json',import.meta.url),'utf8')) as {
   mode:string;counts:{catalog:number;profiles:number;linked:number;pending:number};
   items:Array<{productKey:string;group:string;name:string;reportedIdentity:unknown;reportedIngredients:string[];sourceStatus:string;sourceUrls:string[];duplicateCandidates:string[];status:string;clinicalApproved:boolean;labelVerified:boolean;dose:unknown;identityEvidenceReview?:{status?:string;note?:string;clinicalReferences?:string[];integrationBlocker?:string}}>;
@@ -28,7 +28,7 @@ test('coverage reconciliation queue exactly matches unlinked supplement and coug
   }
  }
  const linked=new Set(links);
- const expected=catalog.filter(p=>['supplement','cough'].includes(p.group)&&!linked.has(p.key)).map(p=>p.key).sort();
+ const expected=catalog.filter(p=>['medicine','supplement','cough'].includes(p.group)&&!linked.has(p.key)).map(p=>p.key).sort();
  assert.equal(new Set(q.items.map(p=>p.productKey)).size,q.items.length);
  assert.deepEqual(q.items.map(p=>p.productKey).sort(),expected);
  assert.deepEqual(q.counts,{catalog:catalog.length,profiles:profiles.length,linked:linked.size,pending:expected.length});

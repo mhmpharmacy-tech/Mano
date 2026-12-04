@@ -33,7 +33,7 @@ class InternationalClinicalDossierTest {
     )
 
   @Test
-  fun all57PendingEligibleProductsHaveFailClosedInternationalClinicalDossiers() {
+  fun all74PendingEligibleProductsHaveFailClosedInternationalClinicalDossiers() {
     val dossierRegistry = loadClinicalJson("international-clinical-dossiers.json")
     val legacyRegistry = loadClinicalJson("ingredient-clinical-review.json")
     val unifiedRows = loadClinicalJson("unified-product-review.json").getJSONArray("items")
@@ -50,7 +50,19 @@ class InternationalClinicalDossierTest {
       .map { queueItems.getJSONObject(it).getString("productKey") }
 
     assertEquals(reconciliation.getJSONObject("counts").getInt("pending"), pendingKeys.size)
-    assertEquals(57, pendingKeys.size)
+    assertEquals(74, pendingKeys.size)
+    assertEquals(540, byKey.size)
+    val dossiers = dossierRegistry.getJSONArray("dossiers")
+    assertEquals(26, dossiers.length())
+    val dossierKeys = (0 until dossiers.length()).flatMap { i ->
+      val keys = dossiers.getJSONObject(i).getJSONArray("productKeys")
+      (0 until keys.length()).map { keys.getString(it) }
+    }
+    assertEquals(74, dossierKeys.size)
+    assertEquals(74, dossierKeys.toSet().size)
+    assertEquals(pendingKeys.toSet(), dossierKeys.toSet())
+    assertEquals(327, byKey.values.count { ingredientReviewFor(legacyRegistry, it) != null })
+    assertEquals(74, byKey.values.count { internationalDossierFor(dossierRegistry, it) != null })
 
     for (key in pendingKeys) {
       val product = byKey[key]
@@ -104,6 +116,17 @@ class InternationalClinicalDossierTest {
     }
   }
 
+  @Test
+  fun insecureSourceAndDuplicateKeysFailClosed() {
+    val original = loadClinicalJson("international-clinical-dossiers.json")
+    val badUrl = JSONObject(original.toString())
+    badUrl.getJSONArray("dossiers").getJSONObject(0).getJSONArray("sources").getJSONObject(0).put("url", "https://user:pass@example.com/ref")
+    assertFalse(validateInternationalDossierRegistry(badUrl))
+    val duplicate = JSONObject(original.toString())
+    val rows = duplicate.getJSONArray("dossiers")
+    rows.getJSONObject(1).getJSONArray("productKeys").put(rows.getJSONObject(0).getJSONArray("productKeys").getString(0))
+    assertFalse(validateInternationalDossierRegistry(duplicate))
+  }
   @Test
   fun dosageFormResolverMapsAllCatalogFormsToCleanStudioArtwork() {
     assertEquals(DosageFormKind.FORMULA_TIN, resolveDosageFormKind("infant_formula", "شیر خشک نان AL 110"))

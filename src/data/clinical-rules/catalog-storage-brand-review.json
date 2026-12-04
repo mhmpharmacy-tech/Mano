@@ -793,6 +793,43 @@
       "sources": [
         "https://pillix.ir/medicine/med-nt4u"
       ]
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "before": "طبق سازنده زیر ۲۵ درجه، دور از نور، رطوبت و یخ‌زدگی.",
+      "after": "مهلت و شرایط اختصاصی پس از بازشدن در صفحه بررسی‌شده مشخص نشده.",
+      "discard": "نامعلوم؛ برچسب همان بسته بررسی شود.",
+      "sources": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
+      ]
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "before": "طبق مرجع داروخانه‌ای، زیر ۲۵ درجه، خشک و دور از نور.",
+      "after": "طبق منابع ثانویه پس از بازشدن در یخچال؛ محدوده دمای عددی تأیید نشده.",
+      "discard": "طبق منابع ثانویه تا ۳۰ روز پس از بازشدن در یخچال؛ بروشور اصلی لازم است.",
+      "sources": [
+        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+        "https://shafacenter.com/product/iron-drops-ayr-and-fyks-irofix-drops-dayonix-pharma/"
+      ]
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "before": "منبع داروخانه‌ای: زیر ۲۵ درجه، خشک و خنک؛ برچسب اصلی بررسی شود.",
+      "after": "طبق همان منبع درب بطری محکم بسته شود؛ الزام یخچال مشخص نشده.",
+      "discard": "منبع ثانویه حداکثر ۳ ماه پس از بازشدن را گزارش می‌کند؛ نیازمند تطبیق بسته.",
+      "sources": [
+        "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/"
+      ]
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "before": "طبق سازنده بازار بریتانیا، در محل خشک و زیر ۲۵ درجه؛ برچسب ایرانی تطبیق نشده.",
+      "after": "طبق همان مرجع پس از بازشدن در یخچال؛ محدوده عددی دمای یخچال در صفحه مشخص نشده.",
+      "discard": "طبق نسخه بریتانیا ۸ هفته پس از بازشدن؛ دستور قطعی برای بازار ایران نیست. نسخه بریتانیا برای کودکان مناسب نیست.",
+      "sources": [
+        "https://www.vitabiotics.com/products/feroglobin-liquid-plus"
+      ]
     }
   ],
   "identityConflicts": [
@@ -807,22 +844,53 @@
       "clinicalApproved": false
     },
     {
-      "key": "base:intrapharm-fefol-kids",
-      "reason": "تعارض حل‌نشده در غلظت آهن المنتال ففول کیدز: تصویر جعبه ایرانی ۷ میلی‌گرم آهن لیپوزومال در هر ۱ میلی‌لیتر را نشان می‌دهد، اما گزارش‌های ثانویه از نسخه ۱۴ میلی‌گرمی با مبنای حجمی نامشخص و طعم‌های مشابه نام می‌برند. هرگز بر اساس طعم یا نام تجاری دوز محاسبه یا جایگزینی انجام نشود؛ بررسی فیزیکی برچسب جعبه الزامی است.",
+      "key": "family:bsk-kid3-fort-15",
+      "reason": "گزارش کاربر از بسته ۱۲۰۰۰ IU/mL؛ متن سازنده ۱۲۰۰ IU/mL و ۴۰۰ IU/drop گزارش می‌کند. اختلاف ده‌برابری حل نشده؛ هیچ تبدیل قطره به میلی‌لیتر، محاسبه دوز یا تأیید بالینی مجاز نیست. تصویر ارسالی در این نوبت در دسترس نبود.",
       "sources": [
-        "https://fefolfamily.com/fefol-kids/",
-        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json"
+        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
       ],
       "status": "unresolved",
       "clinicalApproved": false
     },
     {
       "key": "family:asmavit-vitabiotics",
-      "reason": "تعارض هویت و ترکیبات سوسپانسیون آسماویت: در ثبت بازار در گروه سرفه درج شده اما منابع فروشگاهی آن را مکمل مولتی‌ویتامین/مینرال/لیزین معرفی می‌کنند و به هیچ عنوان داروی کنترل یا نجات‌بخش آسم نیست. جدول ترکیبات دو منبع درباره وجود زینک و حجم مبنای وعده تعارض دارد؛ بدون رؤیت فیزیکی جعبه ایران توصیه یا مقایسه نشود.",
+      "reason": "گزارش متنی قفسه نشان Meyer را ذکر می‌کند؛ منبع ایرانی نیز عنوان Meyer را کنار Vitabiotics دارد. نقش تولیدکننده، صاحب برند و صاحب پروانه و شکل دقیق مایع تا بررسی پشت بسته تعیین نشده است. این محصول درمان آسم نیست. تعارض هویت و ترکیبات سوسپانسیون آسماویت: در ثبت بازار در گروه سرفه درج شده اما منابع فروشگاهی آن را مکمل مولتی‌ویتامین/مینرال/لیزین معرفی می‌کنند و به هیچ عنوان داروی کنترل یا نجات‌بخش آسم نیست. جدول ترکیبات دو منبع درباره وجود زینک و حجم مبنای وعده تعارض دارد؛ بدون رؤیت فیزیکی جعبه ایران توصیه یا مقایسه نشود.",
       "sources": [
+        "https://www.fereshtesafaei.com/product/meyer-asmavit-syrup",
+        "https://sabads.com/product/vitabiotics-asmavit-suspension/",
         "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
         "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3/",
         "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "reason": "گزارش قفسه شربت بدون آهن را توصیف می‌کند ولی صفحه رسمی افق دارو وجود آهن را اعلام می‌کند. تطبیق بسته و فرمول ضروری است؛ عدم وجود آهن یا مقدار آن تأیید نشده است.",
+      "sources": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
+        "https://fefolfamily.com/fefol-kids/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "reason": "نسخه رسمی بریتانیا برای کودکان مناسب نیست و حاوی ترکیباتی از جمله عصاره چای سبز است. این رکورد صرفاً شناسایی فرآورده است؛ نسخه محلی و سن مصرف باید مستقل بررسی شوند. توصیه کودک و مقایسه مسدود بماند.",
+      "sources": [
+        "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "reason": "تعارض حل‌نشده در غلظت آهن المنتال ففول کیدز: تصویر جعبه ایرانی ۷ میلی‌گرم آهن لیپوزومال در هر ۱ میلی‌لیتر را نشان می‌دهد، اما گزارش‌های ثانویه از نسخه ۱۴ میلی‌گرمی با مبنای حجمی نامشخص و طعم‌های مشابه نام می‌برند. هرگز بر اساس طعم یا نام تجاری دوز محاسبه یا جایگزینی انجام نشود؛ بررسی فیزیکی برچسب جعبه الزامی است.",
+      "sources": [
+        "https://fefolfamily.com/fefol-kids/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json"
       ],
       "status": "unresolved",
       "clinicalApproved": false

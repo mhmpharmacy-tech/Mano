@@ -55,6 +55,7 @@ type ScopeReviewDoc = {
     al110CurrentGroup: string;
     al110NeedsSpecialtyReclassification: boolean;
     nanLfPresentInCatalog: boolean;
+    nanLfRecordKey: string;
     otherLactoseFreeFormulaKeys: string[];
     mergeOrSubstitutionAuthorized: boolean;
     clinicalApproved: boolean;
@@ -88,7 +89,7 @@ const doc = JSON.parse(
 
 const ELIGIBLE_GROUPS = new Set(['medicine', 'supplement', 'cough']);
 
-test('non-eligible scope review reconciles all 136 out-of-scope catalog records without clinical approval', () => {
+test('non-eligible scope review reconciles all 139 out-of-scope catalog records without clinical approval', () => {
   assert.equal(doc.schemaVersion, 1);
   assert.equal(doc.mode, 'non_eligible_catalog_scope_review_only');
 
@@ -163,7 +164,18 @@ test('Fefol Kids, Asmavit, AL 110 vs NAN LF, Iranian storage and pediatric age g
   const al110 = byKey.get(lf.al110RecordKey);
   assert.ok(al110);
   assert.equal(al110.group, lf.al110CurrentGroup);
-  assert.equal(lf.nanLfPresentInCatalog, unifiedProductReview.items.some(item => item.id.includes('nan-lf')));
+  const nanLf = byKey.get(lf.nanLfRecordKey);
+  assert.equal(lf.nanLfPresentInCatalog, Boolean(nanLf));
+  assert.ok(nanLf);
+  assert.equal(nanLf.group, 'special_formula');
+  assert.notEqual(nanLf.key, al110.key);
+  assert.equal(nanLf.clinicalApproved, false);
+  assert.equal(nanLf.labelVerified, false);
+  const fefolSyrup = byKey.get('family:fefol-kids-immunity-120');
+  assert.ok(fefolSyrup);
+  assert.notEqual(fefolSyrup.key, fefol.key);
+  assert.equal(fefolSyrup.clinicalApproved, false);
+  assert.equal(fefolSyrup.labelVerified, false);
   assert.equal(lf.mergeOrSubstitutionAuthorized, false);
   assert.equal(lf.clinicalApproved, false);
   assert.equal(lf.labelVerified, false);

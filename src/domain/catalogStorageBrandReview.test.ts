@@ -157,3 +157,30 @@ test('unresolved identity conflict is explicit and cannot mark product as approv
  assert.equal(data.items.find(p=>p.key===key)?.clinicalApproved,false);
  assert.equal(catalogIdentityConflict('base:zisttakhmir-pedilact'),undefined);
 });
+
+test('KiD3 Forte concentration conflict stays unresolved and separate from regular vitamin D drops',()=>{
+ const c=catalogIdentityConflict('family:bsk-kid3-fort-15');
+ assert.ok(c);assert.equal(c.clinicalApproved,false);assert.match(c.reason,/۱۲۰۰۰/);assert.match(c.reason,/۱۲۰۰/);
+ assert.equal(catalogIdentityConflict('family:bsk-kid3-15'),undefined);
+});
+
+test('shelf variants preserve formula identity and block unresolved brand or age claims',()=>{
+ for(const key of ['family:asmavit-vitabiotics','family:fefol-kids-immunity-120','family:vitabiotics-feroglobin-plus-liquid-200'])assert.equal(catalogIdentityConflict(key)?.clinicalApproved,false);
+ for(const key of ['family:nan-althera','family:nan-comfort','family:nan-expertpro-lf']){const p=data.items.find(x=>x.key===key);assert.ok(p);assert.equal(p.group,'special_formula');assert.deepEqual(reportedBrandGroup(p),[]);assert.equal(p.clinicalApproved,false);}
+ const mim=data.items.find(x=>x.key==='base:meyer-mim-syrup');
+ assert.ok(mim);
+ const ingredients: readonly string[]=mim.ingredients;
+ assert.ok(ingredients.includes('سلنیوم'));
+});
+
+
+test('integrated conflict evidence retains distinct iron products and lactose-free formula boundary',()=>{
+ for(const key of ['base:intrapharm-fefol-kids','family:fefol-kids-immunity-120','base:nan-al110','family:asmavit-vitabiotics','family:bsk-kid3-fort-15','family:arta-baby-synbiotic-30','family:vitabiotics-feroglobin-plus-liquid-200']){
+  const conflict=catalogIdentityConflict(key);
+  assert.ok(conflict,key);
+  assert.equal(conflict.status,'unresolved',key);
+  assert.equal(conflict.clinicalApproved,false,key);
+ }
+ assert.match(catalogIdentityConflict('family:asmavit-vitabiotics')?.reason??'',/Meyer/);
+ assert.match(catalogIdentityConflict('family:asmavit-vitabiotics')?.reason??'',/زینک/);
+});

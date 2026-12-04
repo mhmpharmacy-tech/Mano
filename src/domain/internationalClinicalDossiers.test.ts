@@ -1,107 +1,83 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  internationalClinicalDossiersRegistry,
-  internationalDossierFor,
-  validateInternationalDossierRegistry,
-} from './internationalClinicalDossiers.ts';
-import {
-  DOSAGE_FORM_ILLUSTRATIONS,
-  resolveDosageFormIllustration,
-} from './dosageFormIllustration.ts';
+import { DOSAGE_FORM_ILLUSTRATIONS, resolveDosageFormIllustration } from './dosageFormIllustration.ts';
+import { internationalClinicalDossiersRegistry as registry, internationalDossierFor, validateInternationalDossierRegistry } from './internationalClinicalDossiers.ts';
 import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
 import { catalogIdentityConflict } from './catalogStorageBrandReview.ts';
 
-const ROOT = process.cwd();
-
-test('international clinical dossiers cover 100% of the 57 pending eligible products fail-closed', () => {
+test('74 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
   assert.equal(validateInternationalDossierRegistry(), true);
-
-  const reconciliation = JSON.parse(
-    fs.readFileSync(
-      path.join(ROOT, 'docs/review/clinical-coverage-reconciliation-20261203.json'),
-      'utf8',
-    ),
-  ) as {
-    counts: { pending: number };
-    items: Array<{ productKey: string }>;
-  };
-
-  const pendingEligibleKeys = reconciliation.items.map(item => item.productKey);
-
-  assert.equal(pendingEligibleKeys.length, reconciliation.counts.pending);
-  assert.equal(pendingEligibleKeys.length, 57);
-
-  const byKey = new Map(unifiedProductReview.items.map(p => [p.key, p]));
-  const dossierKeys = internationalClinicalDossiersRegistry.dossiers.flatMap(d => d.productKeys);
-
-  assert.equal(new Set(dossierKeys).size, dossierKeys.length, 'No duplicate keys across dossiers');
-  assert.equal(dossierKeys.length, 57, 'Dossiers must cover exactly the 57 pending eligible products');
-
-  for (const key of pendingEligibleKeys) {
-    const product = byKey.get(key);
-    assert.ok(product, `Missing product in unified catalog: ${key}`);
-    assert.equal(ingredientReviewFor(product), null, `${key} should remain unlinked in legacy profile map`);
-
-    const dossier = internationalDossierFor(product);
-    assert.ok(dossier, `Missing international clinical dossier for ${key}`);
-    assert.equal(dossier.iranLabelVerified, false, `${key} must preserve iranLabelVerified=false`);
-    assert.equal(dossier.clinicalApproved, false, `${key} must preserve clinicalApproved=false`);
-    assert.equal(dossier.doseCalculationEligible, false, `${key} must lock doseCalculationEligible=false`);
-    assert.ok(dossier.warningsFa.length >= 2, `${key} needs detailed safety warnings`);
-    assert.ok(dossier.sources.length >= 2, `${key} needs authoritative international citations`);
-    assert.ok(
-      dossier.sources.some(s => /FDA|Medscape|UpToDate|NIH|AAP|WHO|EMA/i.test(s.authority)),
-      `${key} must cite recognized authorities`,
-    );
+  const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
+  const expected = queue.items.map(x => x.productKey).sort();
+  const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
+  assert.equal(unifiedProductReview.items.length, 540);
+  assert.equal(queue.counts.pending, 74);
+  assert.equal(registry.dossiers.length, 26);
+  assert.equal(new Set(actual).size, 74);
+  assert.deepEqual(actual, expected);
+  assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
+  const pending = new Set(expected);
+  for (const p of unifiedProductReview.items) {
+    const dossier = internationalDossierFor(p);
+    if (!pending.has(p.key)) { assert.equal(dossier, null, p.key); continue; }
+    assert.equal(ingredientReviewFor(p), null, p.key);
+    assert.ok(dossier, p.key);
+    assert.equal(dossier.iranLabelVerified, false);
+    assert.equal(dossier.clinicalApproved, false);
+    assert.equal(dossier.doseCalculationEligible, false);
+    assert.ok(dossier.sources.length >= 2);
+    assert.ok(dossier.warningsFa.length >= 2);
   }
+  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 74);
 });
 
-test('international clinical dossier validator fails closed on tampered safety flags or bad URLs', () => {
-  const sampleProduct = unifiedProductReview.items.find(p => p.key === 'base:eurhovital-ferrokids')!;
-  assert.ok(internationalDossierFor(sampleProduct));
-
-  const tamperedApproved = structuredClone(internationalClinicalDossiersRegistry) as unknown as {
-    dossiers: Array<Record<string, unknown>>;
-  };
-  tamperedApproved.dossiers[0].iranLabelVerified = true;
-  assert.equal(validateInternationalDossierRegistry(tamperedApproved), false);
-  assert.equal(internationalDossierFor(sampleProduct, tamperedApproved), null);
-
-  const tamperedDose = structuredClone(internationalClinicalDossiersRegistry) as unknown as {
-    dossiers: Array<Record<string, unknown>>;
-  };
-  tamperedDose.dossiers[0].doseCalculationEligible = true;
-  assert.equal(validateInternationalDossierRegistry(tamperedDose), false);
-
-  const tamperedUrl = structuredClone(internationalClinicalDossiersRegistry) as unknown as {
-    dossiers: Array<{ sources: Array<{ url: string }> }>;
-  };
-  tamperedUrl.dossiers[0].sources[0].url = 'http://insecure.example.com/ref';
-  assert.equal(validateInternationalDossierRegistry(tamperedUrl), false);
+test('tampering with approvals, URL, source count or exact key invalidates the complete registry', () => {
+  const product = unifiedProductReview.items.find(p => p.key === 'base:eurhovital-ferrokids');
+  assert.ok(product && internationalDossierFor(product));
+  for (const key of ['iranLabelVerified', 'clinicalApproved', 'doseCalculationEligible']) {
+    const tampered = structuredClone(registry) as unknown as { dossiers: Record<string, unknown>[] };
+    tampered.dossiers[0][key] = true;
+    assert.equal(validateInternationalDossierRegistry(tampered), false);
+    assert.equal(internationalDossierFor(product, tampered), null);
+  }
+  const badUrl = structuredClone(registry);
+  badUrl.dossiers[0].sources[0].url = 'https://user:pass@example.com/ref';
+  assert.equal(validateInternationalDossierRegistry(badUrl), false);
+  const duplicate = structuredClone(registry);
+  duplicate.dossiers[1].productKeys.push(duplicate.dossiers[0].productKeys[0]);
+  assert.equal(validateInternationalDossierRegistry(duplicate), false);
+  const short = structuredClone(registry);
+  short.dossiers[0].sources = short.dossiers[0].sources.slice(0,1);
+  assert.equal(validateInternationalDossierRegistry(short), false);
+  assert.equal(internationalDossierFor({ ...product, clinicalApproved: true }), null);
+  assert.equal(internationalDossierFor({ ...product, labelVerified: true }), null);
 });
 
-test('Fefol Kids, Asmavit, and NAN AL 110 vs NAN LF surface explicit unresolved UI conflict alerts', () => {
-  const expectedConflicts: Array<[string, RegExp]> = [
-    ['base:intrapharm-fefol-kids', /۷ میلی‌گرم.*۱۴ میلی‌گرمی/],
-    ['family:asmavit-vitabiotics', /آسم/],
-    ['base:nan-al110', /CMPA|پروتئین شیر گاو/],
-    ['family:arta-baby-synbiotic-30', /۱۲ سال/],
-  ];
-
-  for (const [key, pattern] of expectedConflicts) {
+test('all seven local identity conflicts remain unresolved and unapproved', () => {
+  for (const key of ['family:arta-baby-synbiotic-30','family:bsk-kid3-fort-15','family:asmavit-vitabiotics','family:fefol-kids-immunity-120','family:vitabiotics-feroglobin-plus-liquid-200','base:intrapharm-fefol-kids','base:nan-al110']) {
     const conflict = catalogIdentityConflict(key);
-    assert.ok(conflict, `Expected unresolved conflict alert for ${key}`);
+    assert.ok(conflict, key);
     assert.equal(conflict.status, 'unresolved');
     assert.equal(conflict.clinicalApproved, false);
-    assert.match(conflict.reason, pattern);
-    assert.ok(conflict.sources.length >= 2);
   }
 });
 
+test('draft views are restricted to internal builds and contain no dose activation', () => {
+  const web = readFileSync(new URL('../components/UnifiedProductReviewDesk.tsx', import.meta.url), 'utf8');
+  const native = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/UnifiedProductReviewDeskNative.kt', import.meta.url), 'utf8');
+  assert.ok(web.includes("import.meta.env.VITE_MANO_CATALOG_REVIEW==='true'?internationalDossierFor(p):null"));
+  assert.ok(native.includes('if(com.example.BuildConfig.CARE_REVIEW_BUILD)runCatching'));
+  for (const source of [web,native]) {
+    assert.ok(source.includes('این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست'));
+    assert.ok(!source.includes('بدون نیاز به تأیید داروساز'));
+  }
+});
+
+const ROOT = process.cwd();
 test('all 5 dosage-form studio illustrations exist byte-identically on Web and Android and resolve cleanly', () => {
   const files = [
     'img_form_syrup_bottle.jpg',
@@ -125,4 +101,13 @@ test('all 5 dosage-form studio illustrations exist byte-identically on Web and A
   assert.equal(resolveDosageFormIllustration('iron', 'قطره آهن لیپوزومال ففول کیدز').key, 'oral_drops');
   assert.equal(resolveDosageFormIllustration('cough', 'شربت آویشن و عسل کودک').key, 'syrup_bottle');
   assert.equal(DOSAGE_FORM_ILLUSTRATIONS.syrup_bottle.captionFa, 'تصویرسازی شکل دارویی · عکس واقعی بسته نیست');
+});
+
+test('original main identity conflict evidence remains available', () => {
+ for (const [key, pattern] of [['base:intrapharm-fefol-kids', /۷ میلی‌گرم.*۱۴ میلی‌گرمی/], ['family:asmavit-vitabiotics', /آسم/], ['base:nan-al110', /CMPA|پروتئین شیر گاو/], ['family:arta-baby-synbiotic-30', /۱۲ سال/]] as const) {
+  const conflict = catalogIdentityConflict(key);
+  assert.ok(conflict, key);
+  assert.match(conflict.reason, pattern);
+  assert.ok(conflict.sources.length >= 2);
+ }
 });

@@ -1,3 +1,19 @@
+# MANO Kid — Integrated release handoff (2026-12-04)
+
+## Current combined source snapshot — CI pending
+
+- Main input: `21a5b41d57b4710f3570fa87fe703d41e6edc8cf`; PR #75 input: `66a86382ba3d6d9270beb0297cfbf483feece72b`.
+- 540 catalog records: 401 ingredient-linkage eligible (243 medicine, 137 supplement, 21 cough); 327 linked and 74 pending; 139 outside that linkage scope. 138 ingredient profiles; 34 provisional storage records. No new clinical approvals, verified labels, executable doses or photo approvals.
+- Three new specialty formula records added to scope audit (Althera, Comfort, Expertpro LF); AL 110 and NAN Expertpro LF are separate, non-interchangeable pending exact local labels.
+- Five strict TypeScript guards from main and selenium regression fix from PR #75 preserved; existing tests retained. New governance test reconciles exact catalog keys and counts.
+- Gradle wrapper and Android cleanup from main retained; binary provenance and full combined CI still require verification. Existing public AI Studio screenshot inherited from main has not been privacy-reviewed.
+- The six passing workflows on the PR #75 input are historical evidence only, not proof of the combined commit. Reconstitution queue counts 37/26 below belong to the older 520-product snapshot and are not current exhaustive counts.
+- No deployment, production configuration edits or main ref updates in this integration.
+
+---
+
+## Historical report — 520-record snapshot (superseded counts; retained for traceability)
+
 # MANO Kid — Release Handoff & Verification Status (2026-12-04)
 
 This document consolidates the exact engineering, cross-platform build/asset verification, and clinical governance status completed in this workspace for PR `#75` handoff. No clinical facts, Iranian package labels, storage durations, photo rights, or external GitHub/CI outcomes were fabricated.

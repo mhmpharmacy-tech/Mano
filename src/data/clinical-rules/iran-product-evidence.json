@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "2026-12-03.15",
+  "revision": "2026-12-04.1",
   "mode": "review_only",
   "retrievedOn": "2026-12-03",
   "products": [
@@ -319,15 +319,17 @@
         "ویتامین‌های گروه B",
         "آهن",
         "روی",
-        "مس"
+        "مس",
+        "سلنیوم"
       ],
       "sources": [
         "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
-        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC"
+        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC",
+        "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/"
       ],
       "photoStatus": "not_matched",
       "photoReference": null,
-      "note": "شربت/لیکوئید در منابع؛ قطره‌چکان همراه بسته دلیل وجود نسخه مستقل قطره نیست. مقادیر نامشخص. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "شربت/لیکوئید در منابع؛ قطره‌چکان همراه بسته دلیل وجود نسخه مستقل قطره نیست. مقادیر نامشخص. IRC، موجودی، برچسب و تأیید بالینی نامشخص. گزارش قفسه عبارت + Selenium و جدول داروخانه ایرانی سلنیوم ۴۰ میکروگرم در ۱۰ میلی‌لیتر را ذکر می‌کنند؛ مقدار و نمک در برچسب محلی تأیید نشده است.",
       "irc": null,
       "gtin": null,
       "clinicalApproval": null,

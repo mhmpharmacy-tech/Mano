@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "mode": "coverage_reconciliation_review_only",
-  "reviewDate": "2026-12-03",
+  "reviewDate": "2026-12-04",
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
-    "catalog": 520,
+    "catalog": 540,
     "profiles": 138,
     "linked": 327,
-    "pending": 57
+    "pending": 74
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -368,12 +368,14 @@
         "ویتامین‌های گروه B",
         "آهن",
         "روی",
-        "مس"
+        "مس",
+        "سلنیوم"
       ],
       "sourceStatus": "retail_reference",
       "sourceUrls": [
         "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
-        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC"
+        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC",
+        "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/"
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
@@ -401,7 +403,8 @@
             "ویتامین‌های گروه B",
             "آهن",
             "روی",
-            "مس"
+            "مس",
+            "سلنیوم"
           ],
           "reportedForm": "شربت خوراکی",
           "reportedPack": {
@@ -409,7 +412,8 @@
             "unit": "mL"
           },
           "sources": [
-            "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/"
+            "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
+            "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/"
           ]
         },
         "supplementarySourceReview20261204": {
@@ -5428,6 +5432,565 @@
           "note": "Explicit volume basis newly established in a retailer table; no verified plant species, DER, solvent, ethanol or age indication. No change to partial legacy identity or clinical hold."
         }
       }
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "group": "supplement",
+      "name": "قطره لیپوزوفر فورت BSK — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "group": "supplement",
+      "name": "قطره مولتی‌ویتامین ویواکیدز — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "group": "medicine",
+      "name": "تاماویر — اسلتامیویر 60 mg/5 mL، حجم نهایی ۷۵ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "60 mg/5 mL",
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "group": "supplement",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "group": "supplement",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "group": "cough",
+      "name": "شربت پلیوم بهشاد دارو",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://baladdaroo.com/product/behshad-peliom-syrup/",
+            "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+          ],
+          "reported": "Retail identifies standardized Pelargonium root extract; distinct from Plus. Retail age statement is not a verified local indication.",
+          "blocker": "Exact extract type, DER, solvent, amount, current label and age."
+        }
+      }
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "group": "cough",
+      "name": "شربت پلیوم پلاس بهشاد دارو — ۱۲۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
+            "https://darunet.com/product/شربت-پلیوم-پلاس-بهشاد-دارو/",
+            "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
+            "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+          ],
+          "reported": "Retail sources identify Pelargonium sidoides root and Hedera helix leaf. Darunet narrative lists 0.244 g dry Pelargonium extract per 100 mL but table lists 1.8 g extract per 100 mL; ivy extract 0.7 g per 100 mL in both. Basis not reconciled.",
+          "blocker": "Do not treat extract quantities as interchangeable. EMA ivy medicines contraindicated under age two; this does not establish permitted age or dosing of the combination."
+        }
+      }
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "group": "cough",
+      "name": "شربت تیمکس ایران داروک — حجم بسته نیازمند تطبیق",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://irteb.com/herbal/THYMEX.htm"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://irteb.com/herbal/THYMEX.htm",
+            "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "reported": "Market listing describes 140 mL and 660 mg dry Thymus vulgaris extract per 100 mL; older reference describes 120 mL and mixes syrup with drop description.",
+          "blocker": "Exact pack and local label, DER, extraction solvent and age. Do not transfer drop concentration or retailer dosing."
+        }
+      }
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "group": "cough",
+      "name": "شربت تیمکس پلاس ایران داروک — ۱۴۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "140 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "shelfHerbalEvidence20261204": {
+          "reviewedOn": "2026-12-04",
+          "status": "REPORTED_NOT_VERIFIED",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null,
+          "sources": [
+            "https://www.medicib.com/product/699/شربت-تیمکس-پلاس-140-میلی-لیتری",
+            "https://rx1.ir/product/شربت-تیمکس-پلاس-ایران-داروک-ضد-سرفه-و-خل/",
+            "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+            "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+            "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+          ],
+          "reported": "Retail reports 1.1 mg total phenolics expressed as thymol and approximately 0.2 g honey per 5 mL; another retailer reports 22 mg total phenolics per 100 mL, consistent denominator conversion. Phenolic marker is not total extract mass.",
+          "blocker": "Honey-containing product must not be given under 12 months (botulism risk); this is not a positive indication for any older age. Exact label, age and extract specification still required."
+        }
+      }
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "group": "medicine",
+      "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 5 mg",
+      "reportedIdentity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "5 mg",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "group": "medicine",
+      "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 10 mg",
+      "reportedIdentity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "10 mg",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+      }
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "group": "supplement",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
+      "reportedIdentity": {
+        "active": "کلستروم گاوی + ال‌لایزین مونوهیدروکلراید",
+        "form": "پودر ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه 2 گرمی",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/sam-health-2/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "group": "supplement",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "group": "supplement",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "group": "supplement",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "group": "supplement",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "group": "supplement",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "reportedIdentity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
     }
   ],
   "lastEvidenceBatch": {
@@ -6118,7 +6681,7 @@
   ],
   "duplicateCandidateReview": {
     "reviewedOn": "2026-12-03",
-    "catalogCount": 520,
+    "catalogCount": 540,
     "reviewedCandidates": 14,
     "groups": [
       {

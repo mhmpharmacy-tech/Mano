@@ -31,21 +31,21 @@ function IngredientReference({p}:{p:UnifiedProduct}){
  if(!['medicine','cough','supplement'].includes(p.group))return null;
  const r=ingredientReviewFor(p);
  if(!r){
-  const dossier=internationalDossierFor(p);
+  const dossier=import.meta.env.VITE_MANO_CATALOG_REVIEW==='true'?internationalDossierFor(p):null;
   if(dossier){
    return <details className="space-y-2 border-t border-[#DCE5DD] py-3 dark:border-[#264148]" data-testid="international-clinical-dossier">
-   <summary className="cursor-pointer font-bold">پرونده علمی بین‌المللی (FDA / Medscape / UpToDate / NIH) — در انتظار برچسب ایران</summary>
-   <p className="rounded-lg border border-[#D6B986] bg-[#FFF8EB] px-2.5 py-1.5 text-xs font-bold text-[#7A4F0B] dark:border-[#6B5324] dark:bg-[#2B2214] dark:text-[#F4D599]">مهر بررسی برچسب ایران: تأیید نشده · مرجع علمی بین‌المللی صرفاً برای آگاهی ایمنی است و محاسبه خودکار دوز قفل می‌ماند.</p>
+   <summary className="cursor-pointer font-bold">پیش‌نویس پرونده علمی — بازبینی داخلی داروساز</summary>
+   <p className="rounded-lg border border-[#D6B986] bg-[#FFF8EB] px-2.5 py-1.5 text-xs font-bold text-[#7A4F0B] dark:border-[#6B5324] dark:bg-[#2B2214] dark:text-[#F4D599]">منابع و برچسب ایران هنوز تأیید نهایی نشده‌اند؛ این پیش‌نویس دستور مصرف، توصیه درمان یا مجوز محاسبه دوز نیست.</p>
    <p className="font-bold">{dossier.classNameFa}</p>
    <p className="text-xs leading-6">{dossier.scopeFa}</p>
    <p className="text-xs font-semibold text-[#9E3C2C] dark:text-[#F2A699]">محدودیت سنی: {dossier.ageRestrictionFa}</p>
-   <h5 className="font-bold text-xs">هشدارهای ایمنی و سقف مجاز (UL)</h5>
+   <h5 className="font-bold text-xs">هشدارهای پیشنهادی برای بازبینی</h5>
    <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.warningsFa.map(w=><li key={w}>{w}</li>)}</ul>
    <h5 className="font-bold text-xs">تداخلات مهم</h5>
    <ul className="list-disc space-y-1 ps-5 text-xs leading-6">{dossier.interactionsFa.map(w=><li key={w}>{w}</li>)}</ul>
    <p className="text-xs leading-6">{dossier.administrationFa}</p>
-   <section aria-label="منابع معتبر بین‌المللی" className="space-y-1" data-testid="international-dossier-sources">
-   <h5 className="font-bold text-xs">منابع معتبر بین‌المللی</h5>
+   <section aria-label="منابع پیشنهادی؛ نیازمند اعتبارسنجی مستقل" className="space-y-1" data-testid="international-dossier-sources">
+   <h5 className="font-bold text-xs">منابع پیشنهادی؛ نیازمند اعتبارسنجی مستقل</h5>
    {dossier.sources.map((src,i)=><p key={src.url}><a className="underline break-all text-xs" href={src.url} target="_blank" rel="noopener noreferrer" dir="ltr">{i+1}. [{src.authority}] {src.title} — {src.url}</a></p>)}
    </section>
    </details>;

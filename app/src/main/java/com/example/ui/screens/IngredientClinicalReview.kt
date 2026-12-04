@@ -50,13 +50,13 @@ internal fun validateInternationalDossierRegistry(data:JSONObject?):Boolean{
   val keys=d.optJSONArray("productKeys")?:return false
   if(keys.length()==0)return false
   for(k in 0 until keys.length()){
-   val key=(keys.opt(k) as? String)?.trim()?:return false
-   if(key.isBlank()||!seenKeys.add(key))return false
+   val key=(keys.opt(k) as? String)?:return false
+   if(!Regex("^(base|family):[a-z0-9][a-z0-9-]*$").matches(key)||!seenKeys.add(key))return false
   }
   val warnings=d.optJSONArray("warningsFa")?:return false
   val interactions=d.optJSONArray("interactionsFa")?:return false
   val sources=d.optJSONArray("sources")?:return false
-  if(warnings.length()==0||interactions.length()==0||sources.length()==0)return false
+  if(warnings.length()<2||interactions.length()==0||sources.length()<2)return false
   if((0 until warnings.length()).any{(warnings.opt(it) as? String).isNullOrBlank()})return false
   if((0 until interactions.length()).any{(interactions.opt(it) as? String).isNullOrBlank()})return false
   for(s in 0 until sources.length()){

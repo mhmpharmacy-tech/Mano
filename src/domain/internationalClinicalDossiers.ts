@@ -58,12 +58,12 @@ export function isValidInternationalDossier(d: unknown): d is InternationalClini
     return false;
   }
   if (!Array.isArray(r.productKeys) || r.productKeys.length === 0) return false;
-  if (r.productKeys.some(k => typeof k !== 'string' || !k.trim())) return false;
-  if (!Array.isArray(r.warningsFa) || r.warningsFa.length === 0) return false;
+  if (r.productKeys.some(k => typeof k !== 'string' || !/^(base|family):[a-z0-9][a-z0-9-]*$/.test(k))) return false;
+  if (!Array.isArray(r.warningsFa) || r.warningsFa.length < 2) return false;
   if (r.warningsFa.some(w => typeof w !== 'string' || !w.trim())) return false;
   if (!Array.isArray(r.interactionsFa) || r.interactionsFa.length === 0) return false;
   if (r.interactionsFa.some(w => typeof w !== 'string' || !w.trim())) return false;
-  if (!Array.isArray(r.sources) || r.sources.length === 0) return false;
+  if (!Array.isArray(r.sources) || r.sources.length < 2) return false;
   for (const s of r.sources) {
     if (!s || typeof s !== 'object') return false;
     const src = s as Record<string, unknown>;
@@ -104,7 +104,7 @@ export function validateInternationalDossierRegistry(
 }
 
 /**
- * Returns the authoritative international clinical dossier (FDA, Medscape, UpToDate, NIH ODS, AAP, WHO, EMA)
+ * Returns the unapproved international clinical dossier draft
  * for eligible products awaiting Iranian physical carton verification.
  * Always fail-closed: rejects any record that attempts to bypass iranLabelVerified=false or doseCalculationEligible=false.
  */

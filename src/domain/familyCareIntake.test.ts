@@ -14,13 +14,13 @@ test('all additional market records remain review only',()=>{
 
 test('market filters and fail-closed identity/source registry',()=>{assert.equal(familyMarketRegistryValid(r),true);assert.ok(filterFamilyMarket('توسيـان'.replace('ـ',''),'cough','linked').some(p=>p.id==='tussiyan-kids-goldaru'));assert.equal(filterFamilyMarket('۱۲۰','medicine','all').length>0,true);assert.ok(filterFamilyMarket('','all','missing').every(p=>p.photoReference===null));const clone=()=>JSON.parse(JSON.stringify(r));let bad=clone();bad.products.push(bad.products[0]);assert.equal(familyMarketRegistryValid(bad),false);bad=clone();bad.products[0].clinicalApproval=true;assert.equal(familyMarketRegistryValid(bad),false);bad=clone();bad.products[0].source='http://example.org';assert.equal(familyMarketRegistryValid(bad),false);bad=clone();const linked=bad.products.find((p:typeof r.products[number])=>p.photoReference);bad.products[0].photoReference=linked.photoReference;assert.equal(familyMarketRegistryValid(bad),false);});
 
-test('specific medicine families remain separate',()=>{assert.equal(filterFamilyMarket('','medicine','all','antibiotic').length,35);assert.equal(filterFamilyMarket('','medicine','all','antihistamine').length,21);assert.equal(filterFamilyMarket('','food','all','antibiotic').length,0);assert.equal(filterFamilyMarket('','medicine','all','gastrointestinal').length,30);assert.equal(filterFamilyMarket('','medicine','all','nasal').length,19);assert.equal(filterFamilyMarket('','medicine','all','oral_antifungal').length,3);});
+test('specific medicine families remain separate',()=>{assert.equal(filterFamilyMarket('','medicine','all','antibiotic').length,35);assert.equal(filterFamilyMarket('','medicine','all','antihistamine').length,21);assert.equal(filterFamilyMarket('','food','all','antibiotic').length,0);assert.equal(filterFamilyMarket('','medicine','all','gastrointestinal').length,32);assert.equal(filterFamilyMarket('','medicine','all','nasal').length,19);assert.equal(filterFamilyMarket('','medicine','all','oral_antifungal').length,3);});
 
 test('saline concentration and route variants remain separate',()=>{const p=filterFamilyMarket('راینوپ','medicine','all','nasal');assert.equal(p.length,3);assert.equal(new Set(p.map(x=>x.source)).size,3);assert.ok(p.some(x=>x.name.includes('0.9%')));assert.ok(p.some(x=>x.name.includes('قطره')));});
 
 test('new market groups are distinct review-only records',()=>{for(const [category,count] of [['appetite_growth',5],['colic_support',4],['teething',2],['oral_care',5]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null));}assert.equal(filterFamilyMarket('','appetite_growth','linked').length,4);assert.equal(filterFamilyMarket('','colic_support','linked').length,3);assert.equal(filterFamilyMarket('آرژیتال','all','all').length,0);});
 
-test('skin and special nutrition products are identity-only and separately grouped',()=>{for(const [category,count] of [['diaper_care',7],['skin_care',6],['baby_cleanser',12],['sun_care',8],['special_formula',16],['special_nutrition',2]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null&&x.stock==='unknown'));}assert.equal(filterFamilyMarket('','diaper_care','linked').length,1);assert.deepEqual(filterFamilyMarket('','special_formula','linked').map(p=>p.id),['pre-nan-400']);});
+test('skin and special nutrition products are identity-only and separately grouped',()=>{for(const [category,count] of [['diaper_care',7],['skin_care',6],['baby_cleanser',12],['sun_care',8],['special_formula',19],['special_nutrition',2]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null&&x.stock==='unknown'));}assert.equal(filterFamilyMarket('','diaper_care','linked').length,1);assert.deepEqual(filterFamilyMarket('','special_formula','linked').map(p=>p.id),['pre-nan-400']);});
 
 test('printed lab boundaries preserve exact decimals, scripts and unit case', () => {
  assert.equal(compare('۹۰۰۷۱۹۹۲۵۴۷۴۰۹۹۳','0','9007199254740992','U/L',true,'U/L'),'above');
@@ -35,17 +35,17 @@ test('ophthalmic and otic source groups are distinct',()=>{for(const [group,coun
 
 test('dermatologic group is review-only and separate from cosmetic products',()=>{const rows=filterFamilyMarket('','medicine','all','dermatologic');assert.equal(rows.length,36);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));assert.equal(filterFamilyMarket('','skin_care','all','dermatologic').length,0);});
 
-test('antiparasitic and antiviral groups are separate and review-only',()=>{for(const [group,count] of [['antiparasitic',7],['antiviral',10]] as const){const rows=filterFamilyMarket('','medicine','all',group);assert.equal(rows.length,count);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));}});
+test('antiparasitic and antiviral groups are separate and review-only',()=>{for(const [group,count] of [['antiparasitic',7],['antiviral',11]] as const){const rows=filterFamilyMarket('','medicine','all',group);assert.equal(rows.length,count);assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));}});
 
 test('new formula stages and growing-up milks remain identity-only',()=>{
  assert.equal(filterFamilyMarket('','formula','all').length,8);
- assert.equal(filterFamilyMarket('','special_formula','all').length,16);
+ assert.equal(filterFamilyMarket('','special_formula','all').length,19);
  const rows=filterFamilyMarket('تروویتال','all','all').filter(p=>/^truvital-[123]-400$/.test(p.id));
  assert.equal(rows.length,3);assert.equal(rows.find(p=>p.id==='truvital-3-400')?.category,'food');
  assert.ok(rows.every(p=>p.clinicalApproval===null&&p.verifiedLabel===null&&p.irc===null));
 });
 
-test('herbal cough candidates remain separate from conventional respiratory medicines',()=>{const rows=filterFamilyMarket('','cough','all');assert.equal(rows.length,17);assert.ok(rows.every(p=>p.drugGroup===null&&p.clinicalApproval===null&&p.verifiedLabel===null));});
+test('herbal cough candidates remain separate from conventional respiratory medicines',()=>{const rows=filterFamilyMarket('','cough','all');assert.equal(rows.length,21);assert.ok(rows.every(p=>p.drugGroup===null&&p.clinicalApproval===null&&p.verifiedLabel===null));});
 
 test('manufacturer quantities retain their denominator and grain variants retain their own age and photo identity',async()=>{
  const {manufacturerEvidenceFor: facts}=await import('./familyCareIntake.ts');
