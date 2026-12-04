@@ -17,6 +17,10 @@ import {
   loadHomeMedicineCabinet,
 } from '../domain/homeMedicineCabinet.ts';
 import { loadLatestOrsAssessment } from '../domain/pediatricOrsEngine.ts';
+import {
+  auditCabinetForG6pd,
+  loadG6pdShieldEnabled,
+} from '../domain/g6pdActiveShield.ts';
 import { FEATURES } from '../navigation/featureCatalog.ts';
 import { useMano } from '../state/ManoStore.tsx';
 
@@ -26,8 +30,11 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
   const digest = useMemo(() => {
     const now = Date.now();
     const suspensions = loadTrackedSuspensions().map((b) => evaluateSuspensionBottle(b, now));
-    const cabinetAudit = auditHomeMedicineCabinet(loadHomeMedicineCabinet(), now);
+    const cabinetItems = loadHomeMedicineCabinet();
+    const cabinetAudit = auditHomeMedicineCabinet(cabinetItems, now);
     const latestOrs = loadLatestOrsAssessment(now);
+    const g6pdEnabled = loadG6pdShieldEnabled();
+    const g6pdCabinetFlags = auditCabinetForG6pd(cabinetItems, g6pdEnabled);
 
     const urgentItems: { id: string; textFa: string; target: 'medicines' | 'symptoms' }[] = [];
     const cautionItems: { id: string; textFa: string; target: 'medicines' | 'symptoms' }[] = [];
@@ -95,6 +102,29 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
       cautionItems.push({
         id: 'cabinet_expiring_soon',
         textFa: `${toPersianDigits(cabinetAudit.expiringSoonCount)} قلم دارو در کمد خانگی نزدیک تاریخ انقضا است`,
+        target: 'medicines',
+      });
+    }
+
+    if (g6pdEnabled) {
+      g6pdCabinetFlags.forEach((flag) => {
+        if (flag.severity === 'critical') {
+          urgentItems.push({
+            id: `g6pd_cab_${flag.itemId}`,
+            textFa: flag.titleFa,
+            target: 'medicines',
+          });
+        } else {
+          cautionItems.push({
+            id: `g6pd_cab_${flag.itemId}`,
+            textFa: flag.titleFa,
+            target: 'medicines',
+          });
+        }
+      });
+      activeItems.push({
+        id: 'g6pd_shield_active',
+        textFa: 'سپر فعال فاویسم (G6PD) روشن است — پرهیز از باقلا، نفتالین، حنا و داروهای همولیتیک',
         target: 'medicines',
       });
     }

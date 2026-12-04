@@ -11,6 +11,7 @@ import java.util.Calendar
 
 data class ClinicVisitSheetBundle(
   val generatedJalaliFa: String,
+  val g6pdWarningFa: String?,
   val suspensionLinesFa: List<String>,
   val cabinetSummaryLinesFa: List<String>,
   val overlapWarningLinesFa: List<String>,
@@ -41,6 +42,7 @@ object ClinicVisitSheetExporter {
     suspensions: List<TrackedSuspensionBottle>,
     cabinetItems: List<HomeCabinetItem>,
     latestOrs: StoredOrsDigest?,
+    g6pdShieldEnabled: Boolean = false,
     nowMs: Long = System.currentTimeMillis(),
   ): ClinicVisitSheetBundle {
     val cal = Calendar.getInstance().apply { timeInMillis = nowMs }
@@ -66,8 +68,17 @@ object ClinicVisitSheetExporter {
     }
 
     val orsLine = latestOrs?.let { "${it.headlineFa} (${it.badgeFa})" }
+    val g6pdWarningFa = if (g6pdShieldEnabled) {
+      "هشدار حیاتی فاویسم (کمبود آنزیم G6PD): کودک مبتلا به فاویسم است — پیش از تجویز هر دارو بررسی شود."
+    } else {
+      null
+    }
 
     val extra = mutableListOf<String>()
+    if (g6pdWarningFa != null) {
+      extra.add("")
+      extra.add("!!! $g6pdWarningFa")
+    }
     if (suspensionLines.isNotEmpty()) {
       extra.add("")
       extra.add("سوسپانسیون‌های آماده ثبت‌شده:")
@@ -98,6 +109,10 @@ object ClinicVisitSheetExporter {
       if (rows.isEmpty()) return "<p class=\"muted\">${escapeHtml(emptyText)}</p>"
       return "<ul>" + rows.joinToString("") { "<li>${escapeHtml(it)}</li>" } + "</ul>"
     }
+
+    val g6pdHtml = g6pdWarningFa?.let {
+      "<div class=\"alert danger\"><strong>هشدار حیاتی فاویسم (G6PD):</strong> ${escapeHtml(it)}</div>"
+    }.orEmpty()
 
     val redFlagHtml = summary.redFlagNoticeFa?.let {
       "<div class=\"alert danger\"><strong>هشدار بالینی فعال:</strong> ${escapeHtml(it)}</div>"
@@ -141,6 +156,7 @@ object ClinicVisitSheetExporter {
           <h1>کارت خلاصه تحویل به پزشک و داروخانه — مانوکید</h1>
           <div class="meta">تاریخ تنظیم: ${escapeHtml(generatedJalaliFa)}</div>
         </header>
+        $g6pdHtml
         $redFlagHtml
         $overlapHtml
         <section class="box">
@@ -172,6 +188,7 @@ object ClinicVisitSheetExporter {
 
     return ClinicVisitSheetBundle(
       generatedJalaliFa = generatedJalaliFa,
+      g6pdWarningFa = g6pdWarningFa,
       suspensionLinesFa = suspensionLines,
       cabinetSummaryLinesFa = cabinetLines,
       overlapWarningLinesFa = overlapLines,

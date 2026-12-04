@@ -435,6 +435,10 @@ fun HomeMedicineCabinetCard(modifier: Modifier = Modifier) {
   }
   val effectiveName = customName.trim().ifEmpty { selectedGroup.defaultProductFa }
   val audit = remember(items.toList()) { HomeMedicineCabinetEngine.audit(items.toList()) }
+  val g6pdEnabled = G6pdActiveShieldEngine.isEnabled(context)
+  val g6pdFlags = remember(items.toList(), g6pdEnabled) {
+    G6pdActiveShieldEngine.auditCabinet(items.toList(), g6pdEnabled)
+  }
   val toFa = SuspensionDiscardTrackerEngine::toPersianDigits
 
   Surface(
@@ -493,6 +497,45 @@ fun HomeMedicineCabinetCard(modifier: Modifier = Modifier) {
           contentDescription = if (showForm) "بستن فرم افزودن دارو" else "باز کردن فرم افزودن دارو",
           tint = colors.sage.accentInk,
         )
+      }
+
+      if (g6pdFlags.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          g6pdFlags.forEach { flag ->
+            Surface(
+              color = if (flag.isCritical) colors.coral.container else colors.lavender.container,
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(1.dp, if (flag.isCritical) colors.coral.border else colors.lavender.border),
+              modifier = Modifier.fillMaxWidth().testTag("cabinet_g6pd_flag_${flag.itemId}"),
+            ) {
+              Row(
+                modifier = Modifier.padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.Top,
+              ) {
+                Icon(
+                  imageVector = Icons.Rounded.WarningAmber,
+                  contentDescription = null,
+                  tint = if (flag.isCritical) colors.coral.accent else colors.lavender.accent,
+                  modifier = Modifier.size(18.dp),
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                  Text(
+                    text = flag.titleFa,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (flag.isCritical) colors.coral.accentInk else colors.lavender.accentInk,
+                  )
+                  Text(
+                    text = flag.bodyFa,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.ink,
+                  )
+                }
+              }
+            }
+          }
+        }
       }
 
       if (audit.overlaps.isNotEmpty()) {

@@ -195,6 +195,7 @@ fun PharmacyClinicSummaryCard(
       suspensions = SuspensionDiscardTrackerEngine.loadFromPreferences(context),
       cabinetItems = HomeMedicineCabinetEngine.loadFromPreferences(context),
       latestOrs = PediatricOrsEngine.loadLatestFromPreferences(context),
+      g6pdShieldEnabled = G6pdActiveShieldEngine.isEnabled(context),
     )
   }
 
@@ -237,6 +238,34 @@ fun PharmacyClinicSummaryCard(
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
           )
+        }
+      }
+
+      if (visitSheet.g6pdWarningFa != null) {
+        Surface(
+          color = colors.coral.container,
+          shape = RoundedCornerShape(12.dp),
+          border = BorderStroke(1.dp, colors.coral.border),
+          modifier = Modifier.fillMaxWidth().testTag("pharmacy_clinic_g6pd_alert"),
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.WarningAmber,
+              contentDescription = null,
+              tint = colors.coral.accent,
+              modifier = Modifier.size(16.dp),
+            )
+            Text(
+              text = visitSheet.g6pdWarningFa,
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.ExtraBold,
+              color = colors.coral.accentInk,
+            )
+          }
         }
       }
 

@@ -19,6 +19,10 @@ import {
   loadHomeMedicineCabinet,
   saveHomeMedicineCabinet,
 } from '../domain/homeMedicineCabinet.ts';
+import {
+  auditCabinetForG6pd,
+  loadG6pdShieldEnabled,
+} from '../domain/g6pdActiveShield.ts';
 import { toPersianDigits } from '../domain/suspensionDiscardTracker.ts';
 
 const JALALI_YEAR_OPTIONS = [1405, 1406, 1407, 1408, 1409];
@@ -40,10 +44,18 @@ export const HomeMedicineCabinetCard: React.FC = () => {
   const [isOpened, setIsOpened] = useState<boolean>(true);
   const [paoDays, setPaoDays] = useState<number>(60);
   const [labelConfirmed, setLabelConfirmed] = useState<boolean>(false);
+  const [g6pdEnabled, setG6pdEnabled] = useState<boolean>(() => loadG6pdShieldEnabled());
 
   useEffect(() => {
     saveHomeMedicineCabinet(items);
   }, [items]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handler = () => setG6pdEnabled(loadG6pdShieldEnabled());
+    window.addEventListener('mano-g6pd-shield-changed', handler);
+    return () => window.removeEventListener('mano-g6pd-shield-changed', handler);
+  }, []);
 
   const selectedPreset = useMemo(
     () => CABINET_GROUP_PRESETS.find((p) => p.group === group) ?? CABINET_GROUP_PRESETS[0],
@@ -52,6 +64,10 @@ export const HomeMedicineCabinetCard: React.FC = () => {
   const effectiveName = customName.trim() || selectedPreset.exampleNameFa;
 
   const audit = useMemo(() => auditHomeMedicineCabinet(items), [items]);
+  const g6pdFlags = useMemo(
+    () => auditCabinetForG6pd(items, g6pdEnabled),
+    [items, g6pdEnabled],
+  );
 
   const handleSave = () => {
     const created = createHomeCabinetItem({
@@ -105,6 +121,28 @@ export const HomeMedicineCabinetCard: React.FC = () => {
           <ChevronDown className="h-5 w-5 shrink-0 text-[var(--mano-success-ink)]" />
         )}
       </button>
+
+      {g6pdFlags.length > 0 ? (
+        <div className="space-y-2">
+          {g6pdFlags.map((flag) => (
+            <div
+              key={`g6pd_${flag.itemId}`}
+              data-testid={`cabinet-g6pd-flag-${flag.itemId}`}
+              className={`flex items-start gap-2.5 rounded-[14px] border p-3.5 text-xs ${
+                flag.severity === 'critical'
+                  ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                  : 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)]'
+              }`}
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="space-y-0.5">
+                <div className="font-extrabold">{flag.titleFa}</div>
+                <p className="leading-5 text-[var(--mano-ink)]">{flag.bodyFa}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       {audit.overlaps.length > 0 ? (
         <div className="space-y-2">

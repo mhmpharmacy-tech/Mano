@@ -16,11 +16,13 @@ export interface ClinicVisitSheetInput {
   suspensions: TrackedSuspensionBottle[];
   cabinetItems: HomeCabinetItem[];
   latestOrs: PediatricOrsAssessment | null;
+  g6pdShieldEnabled?: boolean;
   nowMs?: number;
 }
 
 export interface ClinicVisitSheetBundle {
   generatedJalaliFa: string;
+  g6pdWarningFa: string | null;
   suspensionLinesFa: string[];
   cabinetSummaryLinesFa: string[];
   overlapWarningLinesFa: string[];
@@ -63,7 +65,15 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     ? `${input.latestOrs.headlineFa} (${input.latestOrs.badgeFa})`
     : null;
 
+  const g6pdWarningFa = input.g6pdShieldEnabled
+    ? 'هشدار حیاتی فاویسم (کمبود آنزیم G6PD): کودک مبتلا به فاویسم است — پیش از تجویز هر دارو بررسی شود.'
+    : null;
+
   const extraLines: string[] = [];
+  if (g6pdWarningFa) {
+    extraLines.push('');
+    extraLines.push(`!!! ${g6pdWarningFa}`);
+  }
   if (suspensionLinesFa.length > 0) {
     extraLines.push('');
     extraLines.push('سوسپانسیون‌های آماده ثبت‌شده:');
@@ -94,6 +104,10 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     if (items.length === 0) return `<p class="muted">${escapeHtml(emptyText)}</p>`;
     return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
   };
+
+  const g6pdHtml = g6pdWarningFa
+    ? `<div class="alert danger"><strong>هشدار حیاتی فاویسم (G6PD):</strong> ${escapeHtml(g6pdWarningFa)}</div>`
+    : '';
 
   const redFlagHtml = input.summary.redFlagNoticeFa
     ? `<div class="alert danger"><strong>هشدار بالینی فعال:</strong> ${escapeHtml(input.summary.redFlagNoticeFa)}</div>`
@@ -137,6 +151,7 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     <h1>کارت خلاصه تحویل به پزشک و داروخانه — مانوکید</h1>
     <span class="meta">تاریخ تنظیم: ${escapeHtml(generatedJalaliFa)}</span>
   </header>
+  ${g6pdHtml}
   ${redFlagHtml}
   ${overlapHtml}
   <div class="grid">
@@ -168,6 +183,7 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
 
   return {
     generatedJalaliFa,
+    g6pdWarningFa,
     suspensionLinesFa,
     cabinetSummaryLinesFa,
     overlapWarningLinesFa,

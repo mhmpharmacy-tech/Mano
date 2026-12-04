@@ -56,11 +56,11 @@ fun HomeActiveSafetyDigestCard(
     val toFa = SuspensionDiscardTrackerEngine::toPersianDigits
     val suspensions = SuspensionDiscardTrackerEngine.loadFromPreferences(context)
       .map { SuspensionDiscardTrackerEngine.evaluate(it, now) }
-    val cabinetAudit = HomeMedicineCabinetEngine.audit(
-      HomeMedicineCabinetEngine.loadFromPreferences(context),
-      now,
-    )
+    val cabinetItems = HomeMedicineCabinetEngine.loadFromPreferences(context)
+    val cabinetAudit = HomeMedicineCabinetEngine.audit(cabinetItems, now)
     val latestOrs = PediatricOrsEngine.loadLatestFromPreferences(context, now)
+    val g6pdEnabled = G6pdActiveShieldEngine.isEnabled(context)
+    val g6pdFlags = G6pdActiveShieldEngine.auditCabinet(cabinetItems, g6pdEnabled)
 
     val urgentList = mutableListOf<DigestAlertRow>()
     val cautionList = mutableListOf<DigestAlertRow>()
@@ -122,6 +122,23 @@ fun HomeActiveSafetyDigestCard(
         DigestAlertRow(
           "cab_soon",
           "${toFa(cabinetAudit.expiringSoonCount.toString())} قلم دارو در کمد خانگی نزدیک انقضا است",
+          true,
+        ),
+      )
+    }
+
+    if (g6pdEnabled) {
+      g6pdFlags.forEach { flag ->
+        if (flag.isCritical) {
+          urgentList.add(DigestAlertRow("g6pd_cab_${flag.itemId}", flag.titleFa, true))
+        } else {
+          cautionList.add(DigestAlertRow("g6pd_cab_${flag.itemId}", flag.titleFa, true))
+        }
+      }
+      activeList.add(
+        DigestAlertRow(
+          "g6pd_shield_active",
+          "سپر فعال فاویسم (G6PD) روشن است — پرهیز از باقلا، نفتالین، حنا و داروهای همولیتیک",
           true,
         ),
       )

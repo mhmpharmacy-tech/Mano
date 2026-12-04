@@ -5,6 +5,7 @@ import { buildPharmacyClinicSummary } from '../domain/pharmacyClinicSummary.ts';
 import { loadTrackedSuspensions } from '../domain/suspensionDiscardTracker.ts';
 import { loadHomeMedicineCabinet } from '../domain/homeMedicineCabinet.ts';
 import { loadLatestOrsAssessment } from '../domain/pediatricOrsEngine.ts';
+import { loadG6pdShieldEnabled } from '../domain/g6pdActiveShield.ts';
 import {
   buildClinicVisitSheet,
   openPrintableClinicSheet,
@@ -37,6 +38,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         suspensions: loadTrackedSuspensions(),
         cabinetItems: loadHomeMedicineCabinet(),
         latestOrs: loadLatestOrsAssessment(),
+        g6pdShieldEnabled: loadG6pdShieldEnabled(),
       }),
     [summary],
   );
@@ -127,6 +129,16 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
           </button>
         </div>
       </div>
+
+      {visitSheet.g6pdWarningFa ? (
+        <div
+          data-testid="pharmacy-clinic-g6pd-alert"
+          className="flex items-start gap-2 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 py-2 text-xs font-extrabold text-[var(--mano-danger)]"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{visitSheet.g6pdWarningFa}</span>
+        </div>
+      ) : null}
 
       {summary.redFlagNoticeFa ? (
         <div
