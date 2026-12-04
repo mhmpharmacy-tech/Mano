@@ -685,7 +685,7 @@ private fun BespokeIllustratedHeroBanner(
               color = colors.heroOnDark,
             )
             Text(
-              text = "پایش درمان، محاسبه ایمن حجم دارو بر اساس وزن کودک، بررسی علائم هشدار و مرور ثبت‌های مراقبت.",
+              text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
               style = MaterialTheme.typography.bodyMedium,
               color = colors.heroOnDarkMuted,
             )

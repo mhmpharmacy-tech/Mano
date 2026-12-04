@@ -162,7 +162,7 @@ export const HomeScreen: React.FC = () => {
               </div>
               </div>
               <p className="max-w-xl text-xs leading-6 text-[var(--mano-family-hero-muted)] sm:text-sm sm:leading-7">
-                پایش درمان، محاسبه ایمن حجم دارو بر اساس وزن کودک، بررسی علائم هشدار و مرور ثبت‌های مراقبت؛ در کنار پزشک و داروساز.
+                مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
               </p>
               <OrbitCareHeroTrustStrip />
             </div>
