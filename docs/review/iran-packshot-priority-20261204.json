@@ -30,10 +30,19 @@
         "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://bsk.ir/wp-content/uploads/2025/10/liposofer-fort.png",
+        "observed": "BSK purple/white box and brown bottle, knight illustration, Liposofer fort, pediatric oral drops, 30 mL, 14 mg/mL visible.",
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:vivakids-multivitamin-drops-30",
@@ -219,10 +228,19 @@
         "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+        "observed": "Right-hand green/white Chymublock 5 carton, esomeprazole, delayed release granules for oral suspension, 28 sachets, 5 mg. Crop right-hand box only; do not reuse 10 mg image.",
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:chymublock-kimazi-10",
@@ -240,10 +258,19 @@
         "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+        "observed": "Left-hand purple/white Chymublock 10 carton, esomeprazole, delayed release granules for oral suspension, 28 sachets, 10 mg. Crop left-hand box only; retain separate asset.",
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:nan-althera",
@@ -282,10 +309,19 @@
         "https://www.nestle.ir/fa/brands/nan-comfort"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ASSET_APPROVAL",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-comfort.png",
+        "observed": "White NAN Expertpro Comfort tin, green accent, Persian front lettering and net weight 400 g visible. Do not use for AL 110 or LF.",
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:nan-expertpro-lf",
@@ -348,7 +384,16 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "REFERENCE_IMAGE_UNAVAILABLE_PENDING_INSPECTION",
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "manufacturer_reference",
+        "imageUrl": "https://ofoghdarou.com/wp-content/uploads/2026/07/Fefol-Kids-Immunity-Orange-Supp-5.png",
+        "observed": "Manufacturer page identifies Iranian 120 mL syrup and iron-containing formulation; image endpoint could not be opened. No visual inspection; do not reconstruct yet.",
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:dayonix-irofix-syrup-150",
