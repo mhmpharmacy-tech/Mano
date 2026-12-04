@@ -4,18 +4,18 @@
   "reviewDate": "2026-12-04",
   "purpose": "Category-specific clinical governance, conflict reconciliation, lactose-free formula reconciliation, Iranian storage boundary tracking, and specialized pediatric age-restriction audit for records outside the medicine/supplement/cough ingredient-linkage scope. Review-only; zero clinical approvals, zero verified labels, zero executable doses.",
   "counts": {
-    "totalCatalog": 540,
+    "totalCatalog": 541,
     "ingredientLinkageEligible": 401,
     "ingredientLinkageCompleted": 327,
     "ingredientLinkagePending": 74,
-    "nonEligibleReviewed": 139,
+    "nonEligibleReviewed": 140,
     "legacySpecialtyFormulasInStandardGroup": 7,
     "nonEligibleSourceConflicts": 4,
     "byGroup": {
       "appetite_growth": 7,
       "skin_care": 18,
       "formula": 29,
-      "special_formula": 20,
+      "special_formula": 21,
       "food": 25,
       "colic_support": 4,
       "teething": 2,
@@ -29,7 +29,7 @@
       "UNVERIFIED_PEDIATRIC_SYMPTOM_OR_GROWTH_CLAIM": 13,
       "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE": 50,
       "INFANT_FORMULA_STANDARD_IDENTITY_ONLY": 22,
-      "SPECIALTY_FORMULA_PHYSICIAN_SUPERVISED": 27,
+      "SPECIALTY_FORMULA_PHYSICIAN_SUPERVISED": 28,
       "COMPLEMENTARY_FOOD_AND_GROWING_UP_MILK": 25,
       "FSMP_MEDICAL_NUTRITION_PHYSICIAN_ONLY": 2
     }
@@ -115,7 +115,7 @@
     "nonEligibleHighRiskAgeGateCounts": {
       "honeyUnder12MonthsBotulismGate": 2,
       "growingUpMilkNotInfantFormulaGate": 7,
-      "specialtyFormulaAndFsmpPhysicianGate": 29,
+      "specialtyFormulaAndFsmpPhysicianGate": 30,
       "sunscreenUnder6MonthsAvoidanceGate": 10,
       "teethingAndColicSafetyAgeGate": 6,
       "appetiteGrowthUnverifiedClaimGate": 7,
@@ -1646,6 +1646,17 @@
     },
     {
       "productKey": "family:nan-expertpro-lf",
+      "group": "special_formula",
+      "sourceStatus": "market_reference",
+      "governanceTrack": "SPECIALTY_FORMULA_PHYSICIAN_SUPERVISED",
+      "ageRestrictionReviewGate": "PHYSICIAN_AGE_AND_INDICATION_REQUIRED",
+      "legacyGroupNeedsSpecialtyReclassification": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
       "group": "special_formula",
       "sourceStatus": "market_reference",
       "governanceTrack": "SPECIALTY_FORMULA_PHYSICIAN_SUPERVISED",
