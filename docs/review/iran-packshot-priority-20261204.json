@@ -113,10 +113,16 @@
         "sourceArtifact": 15855829293,
         "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
         "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
-        "originalBytesInspectedInThisPass": false,
+        "originalBytesInspectedInThisPass": true,
         "photoApproved": false,
         "labelVerified": false,
-        "assetImported": false
+        "assetImported": false,
+        "originalSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+        "width": 720,
+        "height": 720,
+        "observed": "Bottle front explicitly reads VivaKids Drops Multivitamin, 30 mL, Orange Flavour. Exact retail candidate unchanged; back label not verified.",
+        "archiveDigestVerified": true,
+        "visualReview": "READABLE_FRONT_IDENTITY_CANDIDATE_ALREADY_PREPARED"
       }
     },
     {
@@ -197,10 +203,16 @@
         "sourceArtifact": 15855829293,
         "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
         "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
-        "originalBytesInspectedInThisPass": false,
+        "originalBytesInspectedInThisPass": true,
         "photoApproved": false,
         "labelVerified": false,
-        "assetImported": false
+        "assetImported": false,
+        "originalSha256": "8cd0a909a1b62816eda87205d987a5006562a4c0432a2619db55f6fea0c8ef55",
+        "width": 150,
+        "height": 139,
+        "observed": "Red carton with blue oval FOLIMAX wordmark and chevrons. Strength, volume and local manufacturer not legible.",
+        "archiveDigestVerified": true,
+        "visualReview": "LOW_RESOLUTION_NOT_EXACT_VARIANT_EVIDENCE"
       }
     },
     {
@@ -225,7 +237,7 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "RETAIL_REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+      "status": "LOW_RESOLUTION_REFERENCE_INSPECTED_VARIANT_NOT_CONFIRMED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
@@ -245,10 +257,16 @@
         "sourceArtifact": 15855829293,
         "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
         "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
-        "originalBytesInspectedInThisPass": false,
+        "originalBytesInspectedInThisPass": true,
         "photoApproved": false,
         "labelVerified": false,
-        "assetImported": false
+        "assetImported": false,
+        "originalSha256": "dc10995084076c56ec7decf0fb6c4371df3deb6ee08f0f60fb104896fb07a4ec",
+        "width": 150,
+        "height": 150,
+        "observed": "Red carton, Dayonix Irofix Drops and Liposomal Iron visible; concentration, volume and full composition not reliably legible.",
+        "archiveDigestVerified": true,
+        "visualReview": "LOW_RESOLUTION_NOT_EXACT_VARIANT_EVIDENCE"
       }
     },
     {
