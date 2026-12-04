@@ -327,9 +327,9 @@ internal fun nativeStorageEvidence(key:String,registry:JSONObject?):JSONObject?{
  val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
  val representative=related.firstOrNull()?:p
  val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
- ApprovedPackagePhoto(category=representative.optString("sourceCategory"),productId=representative.optString("id"),name=representative.optString("name"),family=representative.optString("origin")=="family",identity=representative.optJSONObject("reportedIdentity"))
+ ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
  if(related.size>1){
-  Text("نماینده تصویری گروه: "+representative.optString("name"),fontWeight=FontWeight.Bold)
+  Text("نماینده پیشنهادی گروه (در انتظار تطبیق عکس): "+representative.optString("name"),fontWeight=FontWeight.Bold)
   Text("سایر نام‌های تجاری و شرکت‌های گزارش‌شده",fontWeight=FontWeight.Bold)
   related.drop(1).forEach{q->Text(q.optString("name")+" · "+q.optString("company"),style=MaterialTheme.typography.bodySmall)}
   Text("فقط گروه‌بندی نمایشی؛ نه تأیید قابلیت جایگزینی یا شرایط نگهداری مشترک.",style=MaterialTheme.typography.bodySmall)
