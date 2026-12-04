@@ -24,7 +24,7 @@
         "اگر فرآورده حاوی آهن است (مانند قطره میم حاوی آهن)، دور از دسترس کودک نگهداری شود؛ مصرف اتفاقی آهن از علل اصلی مسمومیت شدید کودکان است."
       ],
       "interactionsFa": [
-        "آهن و زینک جذب آنتی‌بیوتیک‌های تتراسایکلین/فلوروکینولون و لووتیروکسین را کاهش می‌دهند (فاصله حداقل ۲ ساعته).",
+        "در صورت وجود آهن یا کلسیم، با لووتیروکسین حداقل ۴ ساعت فاصله رعایت شود. فاصله از تتراسایکلین‌ها و فلوروکینولون‌ها طبق برچسب همان آنتی‌بیوتیک تعیین شود؛ برای زینک، آنتی‌بیوتیک حداقل ۲ ساعت قبل یا ۴ تا ۶ ساعت بعد مصرف شود.",
         "در صورت وجود ویتامین K در برخی نسخه‌ها (تعارض گزارش‌شده در کیندر یوروویتال)، با داروهای ضدانعقاد خوراکی تداخل دارد."
       ],
       "administrationFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود.",
@@ -48,6 +48,16 @@
           "authority": "Medscape",
           "title": "Pediatric Multivitamin Drug Reference",
           "url": "https://reference.medscape.com/drug/multivitamins-pediatric-999457"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Levothyroxine sodium tablets — administration and drug interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Zinc — Health Professional Fact Sheet: interactions",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
         }
       ],
       "iranLabelVerified": false,
@@ -74,7 +84,7 @@
       ],
       "interactionsFa": [
         "کلسیم، لبنیات، چای و آنتی‌اسیدها جذب آهن خوراکی را کاهش می‌دهند.",
-        "آهن جذب لووتیروکسین، تتراسایکلین‌ها و فلوروکینولون‌ها را به‌شدت کم می‌کند (حداقل ۲ ساعت فاصله).",
+        "آهن خوراکی می‌تواند جذب لووتیروکسین را کاهش دهد؛ حداقل ۴ ساعت فاصله رعایت شود. فاصله از تتراسایکلین‌ها و فلوروکینولون‌ها طبق برچسب همان آنتی‌بیوتیک تعیین شود.",
         "مصرف هم‌زمان با مولتی‌ویتامین حاوی آهن ممکن است باعث تجمیع دوز بیش از سقف مجاز شود."
       ],
       "administrationFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید.",
@@ -98,6 +108,11 @@
           "authority": "UpToDate",
           "title": "Iron Deficiency in Infants and Children <12 Years: Treatment & Toxicity",
           "url": "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than-12-years-treatment"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Levothyroxine sodium tablets — administration and drug interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
         }
       ],
       "iranLabelVerified": false,
@@ -316,7 +331,7 @@
         "در فرآورده‌های حاوی ویتامین K2 (مانند استئوکینون)، در صورت مصرف داروهای ضدانعقاد خوراکی حتماً با پزشک هماهنگ شود."
       ],
       "interactionsFa": [
-        "کلسیم و منیزیم جذب آهن، لووتیروکسین، تتراسایکلین‌ها و فلوروکینولون‌ها را کاهش می‌دهند (حداقل ۲ ساعت فاصله).",
+        "کلسیم می‌تواند جذب لووتیروکسین را کاهش دهد؛ حداقل ۴ ساعت فاصله رعایت شود. فاصله مصرف آهن، منیزیم و آنتی‌بیوتیک‌ها با مکمل‌های معدنی طبق ترکیب واقعی و برچسب داروی همراه بررسی شود.",
         "ویتامین K2 با داروهای آنتاگونیست ویتامین K (وارفارین) تداخل مستقیم دارد."
       ],
       "administrationFa": "پیش از مصرف بطری سوسپانسیون را به‌خوبی تکان دهید و مقادیر کلسیم المنتال، ویتامین D و زینک در هر ۵ میلی‌لیتر را از برچسب بسته ایران کنترل کنید.",
@@ -340,6 +355,11 @@
           "authority": "UpToDate",
           "title": "Overview of Vitamin D and Calcium Supplementation in Children",
           "url": "https://www.uptodate.com/contents/vitamin-d-insufficiency-and-deficiency-in-children-and-adolescents"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Levothyroxine sodium tablets — administration and drug interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
         }
       ],
       "iranLabelVerified": false,
@@ -436,13 +456,18 @@
         },
         {
           "authority": "EMA HMPC",
-          "title": "European Union Herbal Monograph on Thymus vulgaris / Pelargonium sidoides",
+          "title": "EMA HMPC — Pelargonii radix",
           "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
         },
         {
           "authority": "UpToDate",
           "title": "The Common Cold in Children: Management and Prevention",
           "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "Thymi herba — herbal medicinal product",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
         }
       ],
       "iranLabelVerified": false,
