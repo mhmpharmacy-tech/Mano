@@ -53,7 +53,7 @@ class InternationalClinicalDossierTest {
     assertEquals(74, pendingKeys.size)
     assertEquals(541, byKey.size)
     val dossiers = dossierRegistry.getJSONArray("dossiers")
-    assertEquals(26, dossiers.length())
+    assertEquals(29, dossiers.length())
     val dossierKeys = (0 until dossiers.length()).flatMap { i ->
       val keys = dossiers.getJSONObject(i).getJSONArray("productKeys")
       (0 until keys.length()).map { keys.getString(it) }

@@ -7,7 +7,7 @@ import { DOSAGE_FORM_ILLUSTRATIONS, resolveDosageFormIllustration } from './dosa
 import { internationalClinicalDossiersRegistry as registry, internationalDossierFor, validateInternationalDossierRegistry } from './internationalClinicalDossiers.ts';
 import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
-import { catalogIdentityConflict } from './catalogStorageBrandReview.ts';
+import { catalogIdentityConflict, productStorageEvidence } from './catalogStorageBrandReview.ts';
 
 test('74 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
   assert.equal(validateInternationalDossierRegistry(), true);
@@ -16,7 +16,7 @@ test('74 pending keys have exactly one locked review-only dossier; 327 linked pr
   const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
   assert.equal(unifiedProductReview.items.length, 541);
   assert.equal(queue.counts.pending, 74);
-  assert.equal(registry.dossiers.length, 26);
+  assert.equal(registry.dossiers.length, 29);
   assert.equal(new Set(actual).size, 74);
   assert.deepEqual(actual, expected);
   assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
@@ -160,4 +160,26 @@ test('probiotic dossier distinguishes strain-specific evidence, competing guidel
  assert.ok(d.warningsFa.some(w=>w.includes('کد سویه')&&w.includes('CFU')));
  assert.ok(d.interactionsFa.some(w=>w.includes('فاصله ساعتی ثابت')&&w.includes('اثبات نشده')));
  assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/36219218/'));
+});
+
+
+test('omega-3 evidence and storage are scoped to each exact liquid', () => {
+  const cases = [
+    ['base:eurhovital-omega3-zinc-kids', /۵۷۰.*۲۸۸.*۱۷۵/, /۳ ماه/],
+    ['base:sanostol-omega3', /۲۰۰۰.*۶۰۰.*۱۰۰.*۵۰۰/, /یک ماه/],
+    ['base:pediabest-omega3', /مقدار روغن ماهی.*مشخص نشد/, /۳۰ روز/],
+    ['base:eternivit-omega3', /۷۰۰.*۳۶۰.*۲۴۰/, /مشخص نشده/],
+  ] as const;
+  for (const [key, composition, discard] of cases) {
+    const product = unifiedProductReview.items.find(row => row.key === key);
+    assert.ok(product, key);
+    const dossier = internationalDossierFor(product);
+    assert.ok(dossier, key);
+    assert.deepEqual(dossier.productKeys, [key]);
+    assert.match(dossier.scopeFa, composition);
+    const storage = productStorageEvidence(key);
+    assert.ok(storage, key);
+    assert.match(storage.discard, discard);
+  }
+  assert.equal(catalogIdentityConflict('base:sanostol-omega3')?.status, 'unresolved');
 });
