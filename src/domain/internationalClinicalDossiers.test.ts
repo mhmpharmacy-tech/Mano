@@ -139,3 +139,14 @@ test('vitamin AD review distinguishes early vitamin D from local combined produc
  assert.ok(d.warningsFa.some(w=>w.includes('۳۲ اونس')&&w.includes('۲۸ اونس')&&w.includes('ایران')));
  assert.ok(d.warningsFa.some(w=>w.includes('WHO')&&w.includes('۱ تا ۵ ماه')&&w.includes('۶ تا ۵۹ ماه')));
 });
+
+
+test('melatonin dossier retains age, behavioral, formulation and long-term evidence boundaries',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_melatonin_and_sleep_aids');assert.ok(d);assert.equal(d.productKeys.length,5);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.match(d.ageRestrictionFa,/زیر ۲ سال.*نظارت تخصصی/);
+ assert.ok(d.warningsFa.some(w=>w.includes('خط اول')&&w.includes('مداخلات رفتاری')));
+ assert.ok(d.warningsFa.some(w=>w.includes('۲۰۲۶')&&w.includes('۰ تا ۶ سال')&&w.includes('تکامل معمول')));
+ assert.ok(d.warningsFa.some(w=>w.includes('فرآورده گیاهی')&&w.includes('منتقل نشوند')));
+ assert.ok(d.warningsFa.some(w=>w.includes('اختلال تنفس')&&w.includes('اورژانس')));
+ assert.ok(d.sources.some(s=>s.url==='https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2843284'));
+});
