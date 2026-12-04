@@ -280,7 +280,7 @@
     {
       "id": "pediatric_probiotics_synbiotics",
       "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
-      "scopeFa": "مرجع بین‌المللی ایمنی سویه‌های پروبیوتیک کودکان (مانند Lactobacillus، Bifidobacterium و Saccharomyces boulardii) با تأکید بر هشدار FDA در نوزادان نارس.",
+      "scopeFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند.",
       "productKeys": [
         "base:zisttakhmir-pedilact",
         "base:zisttakhmir-kidilact",
@@ -293,18 +293,22 @@
         "base:gmp-protect-pouya",
         "base:yomogi-capsule"
       ],
-      "ageRestrictionFa": "در نوزادان نارس بستری (هشدار رسمی FDA)، کودکان دارای نقص ایمنی شدید یا کاتتر ورید مرکزی بدون نظر فوق‌تخصص منع مصرف دارد.",
+      "ageRestrictionFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود.",
       "warningsFa": [
         "هشدار رسمی FDA (سپتامبر ۲۰۲۳ به بعد): مصرف محصولات پروبیوتیک در نوزادان نارس بستری با خطر عفونت تهاجمی کشنده (باکتریمی/فونگمی) همراه بوده و نباید خودسرانه تجویز شود.",
         "در محصولات حاوی Saccharomyces boulardii (مانند کپسول یوموگی)، خطر فونگمی در بیماران بدحال یا دارای کاتتر مرکزی وجود دارد و نباید کپسول در مجاورت کاتتر باز شود.",
         "در ساشه‌های ترکیبی حاوی زینک (مانند کیدی‌لاکت زینک) یا ویتامین D، دوز تجمعی ریزمغذی‌ها با سایر مکمل‌ها کنترل شود.",
-        "شرایط زنجیره سرد و مهلت مصرف پس از باز شدن بطری بین هر برند متفاوت است و صرفاً از بروشور همان بسته ایران تبعیت می‌کند."
+        "شرایط زنجیره سرد و مهلت مصرف پس از باز شدن بطری بین هر برند متفاوت است و صرفاً از بروشور همان بسته ایران تبعیت می‌کند.",
+        "ESPGHAN ۲۰۲۳: برای پیشگیری از اسهال مرتبط با آنتی‌بیوتیک در کودکان دارای عوامل خطر، LGG یا Saccharomyces boulardii می‌توانند با بررسی اندیکاسیون مطرح شوند؛ توصیه به تمام سویه‌ها و فرآورده‌های ترکیبی تعمیم داده نشود.",
+        "در گاستروانتریت حاد، ESPGHAN برای برخی سویه‌های مشخص مانند LGG، S. boulardii و L. reuteri DSM 17938 توصیه ضعیف دارد؛ AGA ۲۰۲۰ در کودکان مبتلا به گاستروانتریت عفونی حاد پیشنهاد می‌کند پروبیوتیک به صورت معمول مصرف نشود. این اختلاف شواهد باید حفظ شود؛ ORS و ارزیابی کم‌آبی اولویت دارند.",
+        "در ارزیابی محصول، جنس و گونه، کد سویه، تعداد CFU معتبر تا پایان عمر قفسه‌ای و شرایط نگهداری از برچسب بررسی شود. CFU مخلوط به تنهایی برای اثبات برابری با سویه آزموده‌شده کافی نیست.",
+        "گزارش فونگمی در بخش مراقبت ویژه کودکان حتی پس از تماس محیطی با فرآورده S. boulardii وجود دارد؛ فرآورده مخمری در مجاورت کاتتر ورید مرکزی باز یا آماده نشود."
       ],
       "interactionsFa": [
-        "آنتی‌بیوتیک‌های خوراکی ممکن است اثر پروبیوتیک‌های باکتریایی را کاهش دهند (معمولاً فاصله ۲ تا ۳ ساعته توصیه می‌شود).",
+        "برای پیشگیری از اسهال وابسته به آنتی‌بیوتیک، شروع پروبیوتیک منتخب هم‌زمان با دوره آنتی‌بیوتیک در صورت تصمیم بالینی قابل بررسی است؛ فاصله ساعتی ثابت برای همه سویه‌ها اثبات نشده و دستور اختصاصی فرآورده با داروساز بررسی شود.",
         "داروهای ضدقارچ سیستمیک اثر مخمر Saccharomyces boulardii را خنثی می‌کنند."
       ],
-      "administrationFa": "محتوای قطره یا ساشه را هرگز با مایع یا غذای داغ مخلوط نکنید؛ سویه دقیق، شرایط یخچال و دوز سنی را از برچسب بسته ایران تأیید کنید.",
+      "administrationFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود.",
       "sources": [
         {
           "authority": "FDA",
@@ -325,6 +329,31 @@
           "authority": "NIH ODS",
           "title": "Probiotics — Health Professional Fact Sheet",
           "url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/"
+        },
+        {
+          "authority": "ESPGHAN 2023",
+          "title": "Probiotics for the management of pediatric gastrointestinal disorders: position paper",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36219218/"
+        },
+        {
+          "authority": "ESPGHAN 2023",
+          "title": "Strain-specific recommendations and evidence certainty",
+          "url": "https://doi.org/10.1097/mpg.0000000000003633"
+        },
+        {
+          "authority": "AGA 2020",
+          "title": "Role of probiotics in management of gastrointestinal disorders",
+          "url": "https://gastro.org/clinical-guidance/role-of-probiotics-in-the-management-of-gastrointestinal-disorders/"
+        },
+        {
+          "authority": "Pediatric intensive care case report",
+          "title": "Saccharomyces cerevisiae fungemia due to an unexpected source in the pediatric intensive care unit",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35286041/"
+        },
+        {
+          "authority": "Pediatric review 2026",
+          "title": "An update on probiotics in paediatrics",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/"
         }
       ],
       "iranLabelVerified": false,
