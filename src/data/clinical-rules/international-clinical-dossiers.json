@@ -476,7 +476,7 @@
     {
       "id": "pediatric_cough_herbal_and_cold",
       "classNameFa": "فرآورده‌های سرفه و سرماخوردگی کودکان (گیاهی و ترکیبی: آویشن، پیچک، پلارگونیوم و شربت‌های سرفه)",
-      "scopeFa": "مرجع بین‌المللی ایمنی FDA، AAP و EMA HMPC برای فرآورده‌های سرفه کودکان و مرز روشن میان مراقبت حمایتی و نیاز به ویزیت اورژانسی.",
+      "scopeFa": "بررسی داروساز برای ده فرآورده خوراکی. ارزیابی به ماده مؤثره، گونه و بخش گیاه، نوع عصاره و بروشور همان فرآورده وابسته است.",
       "productKeys": [
         "family:pediabest-cough",
         "family:zingavish-artiman",
@@ -489,16 +489,16 @@
         "family:artiman-thyme-120",
         "family:dineh-avipact-120"
       ],
-      "ageRestrictionFa": "هشدار FDA و AAP: منع مصرف داروهای سرفه و سرماخوردگی OTC در زیر ۲ سال و عدم توصیه در زیر ۴ سال؛ عسل در زیر ۱۲ ماه مطلقاً ممنوع است؛ پیچک (Hedera) زیر ۲ سال طبق EMA منع مصرف دارد.",
+      "ageRestrictionFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد.",
       "warningsFa": [
-        "هشدار صریح FDA: داروهای OTC سرفه و سرماخوردگی هرگز نباید در کودکان زیر ۲ سال مصرف شوند و برای زیر ۴ سال نیز توصیه نمی‌شوند (خطر عوارض شدید و نبود شواهد اثربخشی).",
-        "هشدار بوتولیسم نوزادی: هر شربت سرفه یا گیاهی حاوی عسل در شیرخواران زیر ۱۲ ماه مطلقاً ممنوع است.",
-        "طبق تک‌نگار EMA HMPC، عصاره برگ پیچک (Hedera helix) در کودکان زیر ۲ سال به‌دلیل خطر تشدید علائم تنفسی منع مصرف دارد و پلارگونیوم (Pelargonium sidoides) نیازمند رعایت حداقل سن و توجه به هشدار نادر کبدی است.",
-        "فرآورده‌های گیاهی و مکمل‌های تنفسی (از جمله آسماویت) درمان آسم، خروسک (کروپ)، برونشیولیت یا پنومونی نیستند؛ تنگی نفس، خس‌خس، فرورفتن قفسه سینه، کبودی لب یا تب بالا نیازمند ارزیابی فوری پزشک است."
+        "وجود عسل در فرآورده خوراکی برای شیرخوار زیر ۱۲ ماه خطر بوتولیسم دارد. EMA مصرف فرآورده برگ پیچک را زیر ۲ سال به‌دلیل خطر تشدید علائم تنفسی منع می‌کند. عبور از این سن‌ها مجوز مصرف محصول ترکیبی نیست.",
+        "تک‌نگار آویشن EMA به Thymus vulgaris و Thymus zygis مربوط است. حد سن به نوع آماده‌سازی بستگی دارد. برای برونکوتیدی، آویشن شیرازی (Zataria multiflora) گزارش شده است؛ سن یا اثربخشی تک‌نگار را به این گونه تعمیم ندهید.",
+        "برای عصاره ریشه پلارگونیوم گزارش‌هایی از مشکلات کبدی با فراوانی نامعلوم وجود دارد. سن مصرف قطره پلارژین باید با مشخصات عصاره و بروشور ایران تطبیق داده شود.",
+        "فرآورده‌های این گروه جایگزین درمان آسم نیستند. کبودی لب، فرورفتگی قفسه سینه یا تقلا برای نفس کشیدن نیاز به ارزیابی اورژانسی دارد."
       ],
       "interactionsFa": [
-        "احتمال تداخل فرآورده‌های گیاهی حاوی الکل یا اسانس‌های غلیظ با داروهای خواب‌آور و تشدید تحریک معده.",
-        "در فرآورده‌های ترکیبی حاوی ویتامین‌ها و زینک (مانند آسماویت و رسپوویت)، هم‌پوشانی با سایر مکمل‌ها بررسی شود."
+        "مواد مؤثره تمام داروهای سرماخوردگی هم‌زمان را مقایسه کنید؛ دو نام تجاری متفاوت ممکن است یک ماده مشترک داشته باشند. در فرآورده‌های حاوی ریزمغذی، مجموع دریافت از سایر مکمل‌ها نیز بررسی شود.",
+        "تک‌نگار EMA برای ریشه ختمی به احتمال تأخیر در جذب داروهای خوراکی هم‌زمان اشاره دارد. در شرح کو نایت گل ختمی ذکر شده است؛ فاصله مصرف مربوط به ریشه را بدون تطبیق بخش گیاه و بروشور وارد نکنید."
       ],
       "administrationFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید.",
       "sources": [
@@ -518,14 +518,34 @@
           "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
         },
         {
-          "authority": "UpToDate",
-          "title": "The Common Cold in Children: Management and Prevention",
-          "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention"
-        },
-        {
           "authority": "EMA HMPC",
           "title": "Thymi herba — herbal medicinal product",
           "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        },
+        {
+          "authority": "AAP HealthyChildren",
+          "title": "Coughs and Colds: Medicines or Home Remedies?",
+          "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/Coughs-and-Colds-Medicines-or-Home-Remedies.aspx"
+        },
+        {
+          "authority": "CDC",
+          "title": "Honey before 12 months",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "Althaea officinalis root, section 4.4",
+          "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-althaea-officinalis-l-radix_en.pdf"
+        },
+        {
+          "authority": "Iranian pharmacy listing",
+          "title": "Broncho T.D. — reported Zataria multiflora",
+          "url": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/"
+        },
+        {
+          "authority": "Iranian pharmacy listing",
+          "title": "Co-Night — reported marshmallow flower and honey",
+          "url": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/"
         }
       ],
       "iranLabelVerified": false,
@@ -534,36 +554,35 @@
     },
     {
       "id": "pediatric_topical_menthol_camphor_balm",
-      "classNameFa": "پماد موضعی بخور سرد/آرام‌بخش تنفسی حاوی اسانس‌های معطر (مانند اکالیپتوس، منتول یا کافور)",
-      "scopeFa": "مرجع بین‌المللی ایمنی پمادهای موضعی سرماخوردگی کودکان با تأکید بر منع مصرف کافور/منتول/اسانس‌های غلیظ در زیر ۲ سال.",
+      "classNameFa": "پماد موضعی معطر ب‌ب‌کلد گل دارو",
+      "scopeFa": "در منابع بازار برای ب‌ب‌کلد اکالیپتوس، منتول و آویشن گزارش شده است. وجود کافور در تیوب ایرانی تأیید نشده است.",
       "productKeys": [
         "family:bb-cold-goldaru"
       ],
-      "ageRestrictionFa": "منع مصرف قطعی فرآورده‌های حاوی کافور، منتول و اوکالیپتوس در شیرخواران و کودکان زیر ۲ سال؛ بررسی دقیق ترکیبات و سن مجاز روی تیوب فیزیکی ایران الزامی است.",
+      "ageRestrictionFa": "بازنگری اول تک‌نگار EMA برای اسانس اکالیپتوس مشمول آن، زیر ۲۴ ماه را به دلیل خطر اسپاسم حنجره منع می‌کند. سن ذکرشده در فروشگاه برای بسته ۲۸ گرمی، مجوز مصرف پماد ثبت‌شده با عنوان ۳۰ گرمی در مانو نیست. مصرف در شیرخوار از این پرونده قابل تأیید نیست.",
       "warningsFa": [
-        "هشدار Medscape، UpToDate و Poison Control: پمادهای حاوی کافور یا منتول در کودکان زیر ۲ سال می‌توانند موجب اسپاسم برونش، افزایش ترشحات راه هوایی، دیسترس تنفسی و مسمومیت عصبی شدید (تشنج) شوند.",
-        "هرگز روی پوست آسیب‌دیده، داخل یا مستقیماً زیر سوراخ بینی، اطراف چشم یا دهان کودک مالیده نشود.",
-        "بلع اتفاقی حتی مقدار کم پماد حاوی کافور/اسانس غلیظ فوریت مسمومیت اورژانسی است؛ هرگز در مایکروویو یا آب داغ حرارت داده نشود."
+        "فرآورده موضعی است. از مصرف در داخل یا اطراف بینی و تماس با چشم کودک پرهیز شود.",
+        "در صورت بلع اتفاقی پماد حاوی اسانس، فوراً با مرکز مسمومیت یا اورژانس تماس بگیرید. برای ارزیابی، ترکیبات درج‌شده روی تیوب را در دسترس داشته باشید."
       ],
       "interactionsFa": [
-        "مصرف هم‌زمان با سایر فرآورده‌های موضعی حاوی منتول، متیل‌سالیسیلات یا کافور خطر جذب سیستمیک و سوختگی پوستی را افزایش می‌دهد."
+        "هنگام بررسی مصرف هم‌زمان پمادها، اسانس‌ها و فرآورده‌های استنشاقی، ترکیبات و مسیر تماس را مشخص کنید. تداخل دارویی اختصاصی برای این فرمول ایرانی تأیید نشده است."
       ],
-      "administrationFa": "پیش از مصرف، لیست دقیق اسانس‌ها و حداقل سن روی جعبه فیزیکی ایران را با داروساز بررسی کنید و در صورت بروز سرفه شدید، خس‌خس یا راش پوستی فوراً مصرف را قطع و پوست را بشویید.",
+      "administrationFa": "وزن بسته، ترکیبات، غلظت اسانس‌ها، راه مصرف و سن مجاز باید از روی تیوب و بروشور همان بسته بررسی شود.",
       "sources": [
         {
-          "authority": "Medscape",
-          "title": "Camphor Toxicity — Pediatric Clinical Presentation & Management",
-          "url": "https://emedicine.medscape.com/article/819426-overview"
+          "authority": "EMA HMPC",
+          "title": "Eucalyptus oil, revision 1, sections 4.2–4.4",
+          "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-eucalyptus-globulus-labill-eucalyptus-polybractea-rt-baker-eucalyptus-smithii-rt-baker-aetheroleum-revision-1_en.pdf"
         },
         {
-          "authority": "UpToDate",
-          "title": "Camphor and Essential Oil Poisoning in Children",
-          "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention"
+          "authority": "Poison Control",
+          "title": "Essential oils: Poisonous when misused",
+          "url": "https://www.poison.org/articles/essential-oils"
         },
         {
-          "authority": "FDA / Poison Control",
-          "title": "FDA Safety Guidance on Topical Camphor & Pediatric Cough/Cold Products",
-          "url": "https://www.fda.gov/drugs/special-features/use-caution-when-giving-cough-and-cold-products-kids"
+          "authority": "Herboca (retail)",
+          "title": "Be. Be. Cold, 28 g — reported ingredients and pack",
+          "url": "https://herboca.com/health/disorders-diseases/ear-nose-and-throat/409-be-be-cold.html"
         }
       ],
       "iranLabelVerified": false,
