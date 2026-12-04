@@ -114,3 +114,10 @@ export function productEvidenceLinks(sources: readonly string[], photo?: string|
  add(manufacturer,'اطلاعات سازنده');
  return [...links.values()];
 }
+
+/** Related market records only; never evidence of therapeutic interchangeability. */
+export function relatedReportedMedicineBrands(p:UnifiedProduct, rows:readonly UnifiedProduct[]=unifiedProductReview.items):UnifiedProduct[]{
+ const i=p.reportedIdentity;
+ if(p.group!=='medicine'||p.sourceStatus==='conflict'||!p.company?.trim()||!i?.active?.trim()||!i.strength?.trim()||!i.form?.trim())return [];
+ return rows.filter(q=>q.key!==p.key&&q.group==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company?.trim()&&q.company!==p.company&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.strength===i.strength&&q.reportedIdentity?.form===i.form);
+}

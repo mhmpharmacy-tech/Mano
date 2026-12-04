@@ -43,4 +43,22 @@ class UnifiedNativeCatalogValidationTest {
    assertTrue(validatedNativeProductRows(bad,base,family).isEmpty())
   }
  }
+ @Test fun sharedRepresentativeAndStorageStayExact(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val registry=read("catalog-storage-brand-review")
+  val p=rows.first{it.optString("key")=="family:tylofen-exir"}
+  val group=com.example.ui.screens.nativeReportedBrandGroup(p,rows,registry)
+  assertEquals(7,group.size)
+  assertTrue(group.none{it.optString("key")=="family:minophen-minoo"})
+  for(row in group)assertEquals(group.map{it.optString("key")},com.example.ui.screens.nativeReportedBrandGroup(row,rows,registry).map{it.optString("key")})
+  assertNotNull(com.example.ui.screens.nativeStorageEvidence("base:zisttakhmir-pedilact",registry))
+  assertNull(com.example.ui.screens.nativeStorageEvidence("family:clavicillin-kowsar",registry))
+ }
+ @Test fun nonMedicineBrandsRetainIndependentIdentity(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val registry=read("catalog-storage-brand-review")
+  val nonMedicines=rows.filter{it.optString("group")!="medicine"}
+  assertTrue(nonMedicines.any{it.optString("group")=="supplement"})
+  for(row in nonMedicines)assertTrue(com.example.ui.screens.nativeReportedBrandGroup(row,rows,registry).isEmpty())
+ }
 }

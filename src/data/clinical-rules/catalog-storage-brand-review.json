@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "checkedOn": "2026-12-04",
+  "brandGroups": [
+    {
+      "representativeKey": "family:tylofen-exir",
+      "keys": [
+        "family:tylofen-exir",
+        "family:acetaminophen-soha",
+        "family:acetaminophen-emad",
+        "family:acetaminophen-kharazmi-susp",
+        "family:sasfen-pharmachemi",
+        "family:novafen-children-alhavi",
+        "family:acetaminophen-hakim"
+      ]
+    },
+    {
+      "representativeKey": "family:minophen-minoo",
+      "keys": [
+        "family:minophen-minoo",
+        "family:volotil-kharazmi",
+        "family:acetaminophen-shafa"
+      ]
+    },
+    {
+      "representativeKey": "family:adwikid-alhavi",
+      "keys": [
+        "family:adwikid-alhavi",
+        "family:ibukim-hakim",
+        "family:ibuprofen-kharazmi",
+        "family:ibuprofen-daroupakhsh"
+      ]
+    },
+    {
+      "representativeKey": "family:cetirizine-amin",
+      "keys": [
+        "family:cetirizine-amin",
+        "family:cetirizine-daroupakhsh",
+        "family:cetirizine-nixada",
+        "family:cetirizine-abidi-60"
+      ]
+    },
+    {
+      "representativeKey": "family:ketotifen-alborz",
+      "keys": [
+        "family:ketotifen-alborz",
+        "family:amiten-amin",
+        "family:ketotifen-kharazmi-60",
+        "family:ketotifen-abidi",
+        "family:zadikid-alhavi",
+        "family:ketof-behestan"
+      ]
+    },
+    {
+      "representativeKey": "family:amoxicillin-kowsar",
+      "keys": [
+        "family:amoxicillin-kowsar",
+        "family:amoxicillin-farabi",
+        "family:amoxicillin-loghman",
+        "family:amorax-dana",
+        "family:afamox-afachemi",
+        "family:amoxil-jaber"
+      ]
+    },
+    {
+      "representativeKey": "family:cefixime-tehranchemie",
+      "keys": [
+        "family:cefixime-tehranchemie",
+        "family:afaxim-afachemi",
+        "family:loprax-exir",
+        "family:cefixigen-behestan"
+      ]
+    },
+    {
+      "representativeKey": "family:clavicillin-kowsar",
+      "keys": [
+        "family:clavicillin-kowsar",
+        "family:clavonate-arad",
+        "family:coamoxiclav-jaber"
+      ]
+    },
+    {
+      "representativeKey": "family:zimexir-exir",
+      "keys": [
+        "family:zimexir-exir",
+        "family:azithromycin-toliddaru",
+        "family:azithromycin-farabi"
+      ]
+    },
+    {
+      "representativeKey": "family:ondansetron-exir",
+      "keys": [
+        "family:ondansetron-exir",
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh"
+      ]
+    },
+    {
+      "representativeKey": "family:simethicone-amin",
+      "keys": [
+        "family:simethicone-amin",
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:salinal-sehat"
+      ]
+    },
+    {
+      "representativeKey": "family:lactulose-exir",
+      "keys": [
+        "family:lactulose-exir",
+        "family:lactulose-shahrdaru",
+        "family:lactulose-yarateb",
+        "family:lactulose-razak",
+        "family:lactulose-asa",
+        "family:lactulose-alborz",
+        "family:lactulose-ramo",
+        "family:lactulose-kimazi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:metronidazole-emad",
+      "keys": [
+        "family:metronidazole-emad",
+        "family:metronidazole-pakdaru",
+        "family:metromax-tehranchemie",
+        "family:metronidazole-alhavi"
+      ]
+    },
+    {
+      "representativeKey": "family:nystat-jaber",
+      "keys": [
+        "family:nystat-jaber",
+        "family:nystatin-emad",
+        "family:nystatin-kimazi"
+      ]
+    },
+    {
+      "representativeKey": "family:saline-ani-spray-065",
+      "keys": [
+        "family:saline-ani-spray-065",
+        "family:normonix-jaber",
+        "family:soloride-kharazmi",
+        "family:db-saline-spray",
+        "family:rhinop-spray-065"
+      ]
+    },
+    {
+      "representativeKey": "family:saline-ramo-drop-065",
+      "keys": [
+        "family:saline-ramo-drop-065",
+        "family:rhinop-drop-065",
+        "family:saline-toliddaru-drop",
+        "family:saline-amin-drop",
+        "family:rinosaltin-sina"
+      ]
+    },
+    {
+      "representativeKey": "family:saline-ani-spray-09",
+      "keys": [
+        "family:saline-ani-spray-09",
+        "family:rhinop-spray-09"
+      ]
+    },
+    {
+      "representativeKey": "family:amorax-dana-125",
+      "keys": [
+        "family:amorax-dana-125",
+        "family:amoxicillin-tehranchemie-125",
+        "family:amoxicillin-loghman-125"
+      ]
+    },
+    {
+      "representativeKey": "family:coamoxiclav-tehranchemie-125",
+      "keys": [
+        "family:coamoxiclav-tehranchemie-125",
+        "family:coamoxiclav-shafa-125",
+        "family:coamoxiclav-afachemi-125"
+      ]
+    },
+    {
+      "representativeKey": "family:fexofenadine-shayegan-120",
+      "keys": [
+        "family:fexofenadine-shayegan-120",
+        "family:fexofenadine-kharazmi-120",
+        "family:fexofenadine-amin-120",
+        "family:kidofast-alhavi-120",
+        "family:allerband-darudarman-120",
+        "family:allegrax-omid-100"
+      ]
+    },
+    {
+      "representativeKey": "family:dezokid-alhavi-120",
+      "keys": [
+        "family:dezokid-alhavi-120",
+        "family:desloratadine-asa-60",
+        "family:neotadine-abidi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:loratadine-tehranchemie-60",
+      "keys": [
+        "family:loratadine-tehranchemie-60",
+        "family:loratadine-nixada-60"
+      ]
+    },
+    {
+      "representativeKey": "family:domperidone-sinapishgam-120",
+      "keys": [
+        "family:domperidone-sinapishgam-120",
+        "family:domperidone-nona-100",
+        "family:motilomid-omid-100",
+        "family:domperidone-ofogh-200"
+      ]
+    },
+    {
+      "representativeKey": "family:metoclopramide-daroupakhsh-15",
+      "keys": [
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-hakim-15",
+        "family:plazilin-zahravi-15"
+      ]
+    },
+    {
+      "representativeKey": "family:picolaxin-behsa-15",
+      "keys": [
+        "family:picolaxin-behsa-15",
+        "family:picodrop-nona-15"
+      ]
+    },
+    {
+      "representativeKey": "family:salbutamol-daroupakhsh-120",
+      "keys": [
+        "family:salbutamol-daroupakhsh-120",
+        "family:salbutamol-kharazmi-120",
+        "family:salbudic-caspian-120",
+        "family:salbutamol-emad-120"
+      ]
+    },
+    {
+      "representativeKey": "family:bromhexine-kharazmi-60",
+      "keys": [
+        "family:bromhexine-kharazmi-60",
+        "family:bromhexine-kharazmi-120",
+        "family:bromhexine-ramo-60",
+        "family:mucolin-toliddaru-60",
+        "family:bromosil-daroupakhsh-60"
+      ]
+    },
+    {
+      "representativeKey": "family:dextromethorphan-exir-60",
+      "keys": [
+        "family:dextromethorphan-exir-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-amin-60",
+        "family:dex-debet-alhavi-60",
+        "family:dex-debet-alhavi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:guaiaphax-kharazmi-60",
+      "keys": [
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-amin-60",
+        "family:guaifenesin-ramo-60",
+        "family:guaifenesin-shahrdaru-60"
+      ]
+    },
+    {
+      "representativeKey": "family:stadin-g-raha-200",
+      "keys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ]
+    },
+    {
+      "representativeKey": "family:salbutamol-jaber-mdi-200",
+      "keys": [
+        "family:salbutamol-jaber-mdi-200",
+        "family:asmasol-arang-mdi-200",
+        "family:starix-pars-mdi-200"
+      ]
+    },
+    {
+      "representativeKey": "family:salbutamol-ghazi-neb-2p5",
+      "keys": [
+        "family:salbutamol-ghazi-neb-2p5",
+        "family:astalin-rayan-neb-2p5"
+      ]
+    },
+    {
+      "representativeKey": "family:pulmicort-cobel-neb-05",
+      "keys": [
+        "family:pulmicort-cobel-neb-05",
+        "family:budecort-koushan-neb-05"
+      ]
+    },
+    {
+      "representativeKey": "family:iprasal-sina-neb-2p5",
+      "keys": [
+        "family:iprasal-sina-neb-2p5",
+        "family:combiprasal-pars-neb-2p5"
+      ]
+    },
+    {
+      "representativeKey": "family:stadin-dc-raha-200",
+      "keys": [
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:fourcold-tidi-120"
+      ]
+    },
+    {
+      "representativeKey": "family:loterix-kimazi-4-gran",
+      "keys": [
+        "family:loterix-kimazi-4-gran",
+        "family:actolukast-4-gran"
+      ]
+    },
+    {
+      "representativeKey": "family:montelukast-daroupakhsh-5-chew",
+      "keys": [
+        "family:montelukast-daroupakhsh-5-chew",
+        "family:montex-aburaihan-5-chew",
+        "family:actolukast-5-chew",
+        "family:airokast-abidi-5-chew"
+      ]
+    },
+    {
+      "representativeKey": "family:momenix-jaber-nasal-15",
+      "keys": [
+        "family:momenix-jaber-nasal-15",
+        "family:mometomax-nasal-20",
+        "family:megacort-nasal-15",
+        "family:ravizone-raha-nasal-20",
+        "family:restanex-sina-nasal-20"
+      ]
+    },
+    {
+      "representativeKey": "family:fluticomax-nasal-200",
+      "keys": [
+        "family:fluticomax-nasal-200",
+        "family:apo-fluticasone-osveh-nasal-120"
+      ]
+    },
+    {
+      "representativeKey": "family:ciplex-sina-5",
+      "keys": [
+        "family:ciplex-sina-5",
+        "family:ciplex-sina-10",
+        "family:ciprofloxacin-dana-unitdose-05"
+      ]
+    },
+    {
+      "representativeKey": "family:ketoftalmic-sina-5",
+      "keys": [
+        "family:ketoftalmic-sina-5",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5"
+      ]
+    },
+    {
+      "representativeKey": "family:combistil-sinapishgam-5",
+      "keys": [
+        "family:combistil-sinapishgam-5",
+        "family:tobradex-reza-5"
+      ]
+    },
+    {
+      "representativeKey": "family:phenolglycerin-kimiagar-10",
+      "keys": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ]
+    },
+    {
+      "representativeKey": "family:hydrocortisone-irandarou-cream-15",
+      "keys": [
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:hydrocortisone-jaber-oint-15",
+      "keys": [
+        "family:hydrocortisone-jaber-oint-15",
+        "family:hydrocortisone-irandarou-oint-15",
+        "family:hydrocortisone-kharazmi-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:betamethasone-aburaihan-cream-15",
+      "keys": [
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betamethasone-behsa-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:betazone-caspian-oint-15",
+      "keys": [
+        "family:betazone-caspian-oint-15",
+        "family:betamethasone-behsa-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:triamcinolone-irandarou-oint-15",
+      "keys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:clotrimazole-tehranchemie-cream-15",
+      "keys": [
+        "family:clotrimazole-tehranchemie-cream-15",
+        "family:clotrimazole-parsdaru-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:afirocin-oint-15",
+      "keys": [
+        "family:afirocin-oint-15",
+        "family:mupirocin-daroupakhsh-oint-15",
+        "family:mupirocin-najo-oint-15"
+      ]
+    },
+    {
+      "representativeKey": "family:fusidin-behestan-cream-15",
+      "keys": [
+        "family:fusidin-behestan-cream-15",
+        "family:fusicid-tehranchemie-cream-15",
+        "family:fusirem-irandarou-cream-15"
+      ]
+    },
+    {
+      "representativeKey": "family:zinc-irandarou-oint-30",
+      "keys": [
+        "family:zinc-irandarou-oint-30",
+        "family:zinc-sobhan-oint-30",
+        "family:behzinc-behvazan-oint-30"
+      ]
+    },
+    {
+      "representativeKey": "family:exidel-aburaihan-cream-30",
+      "keys": [
+        "family:exidel-aburaihan-cream-30",
+        "family:pimoderm-tehranchemie-cream-15",
+        "family:pimoderm-tehranchemie-cream-30"
+      ]
+    },
+    {
+      "representativeKey": "family:mebendazole-mehr-100",
+      "keys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100"
+      ]
+    },
+    {
+      "representativeKey": "family:albendazole-cipla-400",
+      "keys": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ]
+    },
+    {
+      "representativeKey": "family:asflu-dorna-75",
+      "keys": [
+        "family:asflu-dorna-75",
+        "family:influvir-fakhr-75",
+        "family:tamiflu-roche-75",
+        "family:mahbaflu-75"
+      ]
+    },
+    {
+      "representativeKey": "family:tamiflu-rojin-30",
+      "keys": [
+        "family:tamiflu-rojin-30",
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30"
+      ]
+    },
+    {
+      "representativeKey": "family:cephalexin-dana-125",
+      "keys": [
+        "family:cephalexin-dana-125",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-loghman-125",
+        "family:cephalexin-kowsar-125"
+      ]
+    },
+    {
+      "representativeKey": "family:cephalexin-dana-250",
+      "keys": [
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-loghman-250",
+        "family:cephalexin-kowsar-250"
+      ]
+    }
+  ],
+  "storage": [
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "before": "دمای ترجیحی ۲ تا ۸ درجه سانتی‌گراد؛ منبع داروخانه‌ای پایداری دو هفته در ۲۵ درجه را نیز گزارش کرده است.",
+      "after": "پس از باز کردن، در یخچال نگهداری شود (گزارش داروخانه).",
+      "discard": "تا دو ماه پس از باز شدن طبق گزارش منبع؛ برچسب بسته و تاریخ انقضا ملاک نهایی‌اند.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/pedilact/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ]
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "before": "دمای ترجیحی ۲ تا ۸ درجه سانتی‌گراد؛ سازنده در مطلب منتشرشده خود پایداری دو هفته در ۲۵ درجه را نیز گزارش کرده است.",
+      "after": "شرایط نگهداری مخلوط آماده در منابع بررسی‌شده مشخص نشده است.",
+      "discard": "مهلت نگهداری مخلوط نامعلوم؛ از فرآورده دیگر تعمیم داده نشود.",
+      "sources": [
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "https://www.linkedin.com/posts/zist-takhmir_%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%D8%AC%D8%B2%D8%A7-%D9%88-%D9%85%D9%88%D8%A7%D8%AF-%D8%AA%D8%B4%DA%A9%DB%8C%D9%84-%D8%AF%D9%87%D9%86%D8%AF%D9%87-activity-6748547995505094656-aDez"
+      ]
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "before": "دمای ترجیحی ۲ تا ۸ درجه سانتی‌گراد؛ طبق گزارش داروخانه.",
+      "after": "طبق گزارش منبع، مخلوط بلافاصله پس از آماده‌سازی مصرف شود.",
+      "discard": "نگهداری مخلوط آماده برای مصرف بعدی در منبع توصیه نشده است.",
+      "sources": [
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D8%B9%D8%AF%D8%AF%DB%8C/"
+      ]
+    },
+    {
+      "key": "base:pharmanutra-sideral-gocce",
+      "before": "برای بسته ۳۰ میلی‌لیتری همراه ساشه، منابع داروخانه‌ای دمای کمتر از ۲۵ درجه و دور از نور و رطوبت را گزارش کرده‌اند.",
+      "after": "پس از ترکیب پودر و مایع در یخچال؛ دمای دقیق نسخه INT. نیازمند تطبیق برچسب است.",
+      "discard": "یک ماه پس از آماده‌سازی در منابع داروخانه‌ای گزارش شده؛ برچسب نسخه INT. و تاریخ انقضا بررسی شود.",
+      "sources": [
+        "https://hivaj.com/product/kimia-salamat-sideral-gocce-iron-drop-30-ml/",
+        "https://darunet.com/product/قطره-آهن-سیدرال-گوچه-30-میلی-لیتر/",
+        "https://digionlinepharmacy.com/product/sideral-gocce/"
+      ]
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "before": "کمتر از ۲۵ درجه سانتی‌گراد، دور از نور و رطوبت، طبق منابع داروخانه‌ای؛ با کیدی لاکت اشتباه نشود.",
+      "after": "شرایط پس از آماده‌سازی در منابع بررسی‌شده مشخص نشده است.",
+      "discard": "نامعلوم؛ برچسب همان فرآورده بررسی شود.",
+      "sources": [
+        "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
+        "https://ebneyamin.ir/Store/zist-takhmir-kidi-guard-%DB%B1%DB%B5-sachets/"
+      ]
+    },
+    {
+      "key": "base:takgene-biolact",
+      "before": "طبق منابع داروخانه‌ای، در محیط خشک و خنک و دور از نور؛ دمای دقیق قبل از بازشدن ذکر نشده.",
+      "after": "یک منبع داروخانه‌ای نگهداری پس از بازشدن در ۲ تا ۸ درجه را گزارش می‌کند؛ نیازمند تطبیق برچسب.",
+      "discard": "یک ماه پس از بازکردن طبق گزارش منبع دوم؛ برچسب همین بسته ملاک است.",
+      "sources": [
+        "https://daroozhi.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-%DB%B1%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA/",
+        "https://digionlinepharmacy.com/product/bio-lact/"
+      ]
+    },
+    {
+      "key": "base:biogaia-drops",
+      "before": "سازنده برای نسخه بازار آمریکا نگهداری در محیط خشک و دمای اتاق را گزارش می‌کند؛ برچسب بازار ایران هنوز تأیید نشده.",
+      "after": "طبق راهنمای سازنده، دمای اتاق پایدار و دور از گرما یا سرمای شدید؛ تعمیم به بسته ایران بدون تطبیق مجاز نیست.",
+      "discard": "تا سه ماه پس از بازشدن طبق راهنمای سازنده برای Baby Drops؛ برچسب بسته ایرانی باید تطبیق داده شود.",
+      "sources": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
+        "https://www.biogaia.com/pages/faq",
+        "https://professionals.biogaia.com/pages/products"
+      ]
+    },
+    {
+      "key": "family:nystatin-kimazi",
+      "before": "سازنده برای فرآورده پودری ۱۰۰٬۰۰۰ واحد/میلی‌لیتر، نگهداری زیر ۳۰ درجه و دور از نور و یخ‌زدگی را ذکر کرده است؛ مرحله نگهداری در صفحه تفکیک نشده است.",
+      "after": "دمای اختصاصی سوسپانسیون پس از افزودن آب و الزام یخچال در صفحه سازنده مشخص نشده است؛ بروشور همان بسته لازم است.",
+      "discard": "مهلت پس از تهیه مشخص نشده است؛ تاریخ انقضا جایگزین مهلت پس از تهیه نیست.",
+      "sources": [
+        "https://kimiakalarazi.com/nistatin/"
+      ]
+    },
+    {
+      "key": "family:loprax-exir",
+      "before": "بروشور ثبت‌شده لوپراکس اکسیر ۱۰۰ mg/5 mL در اوکراین (۵۰ یا ۱۰۰ میلی‌لیتر): حداکثر ۳۰ درجه در بسته اصلی؛ برچسب بازار ایران هنوز تطبیق نشده است.",
+      "after": "طبق همان بروشور و گزارش داروخانه ایرانی: حداکثر ۲۵ درجه یا یخچال ۲ تا ۸ درجه؛ از یخ‌زدگی محافظت شود. صرفاً برای بازبینی داروساز.",
+      "discard": "در بروشور بازار اوکراین: ۷ روز در دمای حداکثر ۲۵ درجه یا ۱۴ روز در یخچال؛ برای بسته ایران تأیید مستقل لازم است.",
+      "sources": [
+        "https://mozdocs.kiev.ua/likiview.php?id=46470",
+        "https://darunet.com/drugs/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/"
+      ]
+    },
+    {
+      "key": "family:faramox-bd-200",
+      "before": "راهنمای ثانویه اختصاصی فاراموکس BD، غلظت ۲۰۰ mg/5 mL و حجم ۷۰ میلی‌لیتر: محیط خشک، زیر ۳۰ درجه؛ بروشور اصلی فارابی هنوز تطبیق نشده است.",
+      "after": "طبق راهنمای ثانویه، سوسپانسیون آماده در یخچال یا دمای اتاق قابل نگهداری است؛ از یخ‌زدگی محافظت شود. محدوده عددی دمای اتاق و یخچال در منبع مشخص نشده است.",
+      "discard": "طبق راهنمای ثانویه: ۱۴ روز در یخچال یا ۷ روز در دمای اتاق؛ نیازمند تأیید بروشور اصلی همان بسته.",
+      "sources": [
+        "https://www.yadbegir.com/new/?p=71747",
+        "https://pillix.ir/medicine/med-98oj"
+      ]
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "before": "طبق صفحه فعلی سازنده برای بسته ۲۰ ساشه یک گرمی: زیر ۲۵ درجه، خشک و دور از نور مستقیم؛ اعتبار اعلام‌شده ۱۸ ماه از تولید، نه مهلت مخلوط آماده.",
+      "after": "طبق راهنمای سازنده، پس از مخلوط کردن با غذای غیر داغ یا مایع، بلافاصله مصرف شود.",
+      "discard": "برای مخلوط آماده، سازنده مصرف بلافاصله را ذکر کرده است؛ مهلت نگهداری اضافه تأیید نشده.",
+      "sources": [
+        "https://www.parsilact.com/products/persilife/kidi-flora/",
+        "https://www.parsilact.com/product/kidiflora/"
+      ]
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "before": "طبق دو منبع داروخانه‌ای برای قطره پروکید پویا ۱۵ میلی‌لیتری، خشک و دور از نور، کمتر از ۲۵ درجه؛ برچسب اصلی لازم است.",
+      "after": "پس از بازشدن در یخچال طبق منابع داروخانه‌ای؛ محدوده عددی دمای یخچال در منابع مذکور مشخص نشده.",
+      "discard": "تا سه ماه پس از بازشدن در صورت نگهداری در یخچال طبق منابع داروخانه‌ای؛ تأیید بروشور اصلی باقی است.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/"
+      ]
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "before": "بروشور فارسی و انگلیسی ۵ میلی‌لیتری و صفحه سازنده: یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته خارج از یخچال در دمای زیر ۲۵ درجه.",
+      "after": "پس از بازشدن، درب ظرف بلافاصله بسته شود؛ در صورت اختلاط با شیر یا غذا، درست پیش از مصرف اضافه شود. شرایط نگهداری عمومی بروشور رعایت شود.",
+      "discard": "طبق بروشور رسمی، حداکثر یک ماه پس از بازشدن بطری؛ تاریخ انقضای زودتر رعایت شود.",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ramnoflor/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf"
+      ]
+    },
+    {
+      "key": "base:takgene-biokid",
+      "before": "طبق منبع داروخانه‌ای ساشه بایوکید تک ژن فارما، جای خشک و خنک دور از نور مستقیم؛ دمای عددی و الزام یخچال مشخص نشده.",
+      "after": "مدت و دمای نگهداری پس از مخلوط کردن در منبع مشخص نشده است.",
+      "discard": "مهلت پس از مخلوط کردن نامعلوم؛ بروشور اصلی بررسی شود.",
+      "sources": [
+        "https://baladdaroo.com/product/takgene-pharma-biokid-sachet/"
+      ]
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "before": "طبق منبع داروخانه‌ای ساشه پروکید ۱۰ عددی، محل خشک و خنک؛ محدوده عددی مشخص نشده.",
+      "after": "شرایط نگهداری مخلوط آماده در منبع مشخص نشده؛ دستور قطره به ساشه تعمیم داده نشود.",
+      "discard": "مهلت مخلوط آماده مشخص نشده؛ بروشور اصلی بررسی شود.",
+      "sources": [
+        "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/"
+      ]
+    },
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "before": "طبق صفحه رسمی سازنده، یخچال ۲ تا ۸ درجه؛ حداکثر یک هفته در دمای زیر ۲۵ درجه خارج از یخچال. دور از رطوبت و نور خورشید.",
+      "after": "شرایط اختصاصی پس از بازشدن در صفحه سازنده مشخص نشده؛ به غذای داغ اضافه نشود.",
+      "discard": "مهلت مصرف پس از بازشدن مشخص نشده است؛ بروشور همان بسته بررسی شود.",
+      "sources": [
+        "https://farabiotic.com/fa_ir/قطره-پروبیوتیک/atoflor-drops/"
+      ]
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "before": "طبق صفحه رسمی سازنده، یخچال ۲ تا ۸ درجه، دور از رطوبت و آفتاب مستقیم؛ مهلت خارج از یخچال مشخص نشده.",
+      "after": "محتوا با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ نوشیدنی گرم، گازدار یا تخمیری مناسب نیست.",
+      "discard": "مصرف بلافاصله پس از اختلاط؛ صفحه سازنده زمان کمتر از ۳۵ دقیقه را ذکر کرده است. به عنوان مهلت پایداری آزمایشگاهی تلقی نشود.",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/"
+      ]
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "before": "اختلاف منابع رسمی: صفحه فعلی سازنده برای بسته ۱۰ ساشه‌ای یخچال ۲ تا ۸ درجه و حداکثر یک هفته زیر ۲۵ درجه را گزارش می‌کند؛ بروشور ۱۴۰۰/۱۲ برای بسته ۱۰ ساشه‌ای نگهداری در دمای اتاق زیر ۲۵ درجه را ذکر کرده است. برچسب همان بسته و نسخه بروشور باید تطبیق داده شود؛ مجوز نگهداری خارج از یخچال به‌صورت قطعی صادر نشده است.",
+      "after": "طبق هر دو منبع، با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ به نوشیدنی داغ یا گازدار افزوده نشود.",
+      "discard": "هر دو منبع مصرف فوری پس از اختلاط، حداکثر ۳۰ دقیقه، را بیان می‌کنند؛ این زمان مهلت پایداری آزمایشگاهی نیست. تطبیق برچسب فعلی لازم است.",
+      "sources": [
+        "https://farabiotic.com/en/sabular-sachets/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Sabular-Sachet-Leaflet-1400-12.pdf"
+      ]
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "before": "اختلاف منابع رسمی: صفحه فعلی سازنده برای بسته ۱۰ ساشه‌ای یخچال ۲ تا ۸ درجه و حداکثر یک هفته زیر ۲۵ درجه را گزارش می‌کند؛ بروشور ۱۴۰۰/۱۲ برای بسته ۲۸ ساشه‌ای نگهداری در دمای اتاق زیر ۲۵ درجه را ذکر کرده است. برچسب همان بسته و نسخه بروشور باید تطبیق داده شود؛ مجوز نگهداری خارج از یخچال به‌صورت قطعی صادر نشده است.",
+      "after": "طبق هر دو منبع، با غذا یا مایع خنک مخلوط و بلافاصله مصرف شود؛ به نوشیدنی داغ یا گازدار افزوده نشود.",
+      "discard": "هر دو منبع مصرف فوری پس از اختلاط، حداکثر ۳۰ دقیقه، را بیان می‌کنند؛ این زمان مهلت پایداری آزمایشگاهی نیست. تطبیق برچسب فعلی لازم است.",
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D9%88%D8%AA%D9%81%D9%84%D9%88%D8%B1/",
+        "https://farabiotic.com/wp-content/uploads/2022/08/Reuteflor-Sachet-Leaflet-1400-12.pdf"
+      ]
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "before": "داروخانه آسام برای قطره پروتکت پویا ۱۵ میلی‌لیتری نگهداری در دمای محیط بدون نیاز به یخچال را گزارش کرده است؛ محدوده عددی و مرحله پیش از بازشدن به‌صراحت تفکیک نشده‌اند.",
+      "after": "شرایط اختصاصی پس از بازشدن مشخص نشده است؛ شرایط قطره پروکید به پروتکت تعمیم داده نشود.",
+      "discard": "مهلت پس از بازشدن مشخص نشده است؛ بروشور اصلی همان فرآورده بررسی شود.",
+      "sources": [
+        "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/"
+      ]
+    },
+    {
+      "key": "base:yomogi-capsule",
+      "before": "داروخانه دارونکس برای یوموگی آیریانیک ۲۰ کپسولی نگهداری در دمای اتاق، دور از نور و رطوبت را گزارش کرده؛ محدوده عددی و بروشور اصلی تأیید نشده‌اند.",
+      "after": "شرایط اختصاصی پس از بازکردن کپسول یا اختلاط در منبع مشخص نشده است.",
+      "discard": "مهلت پس از بازکردن کپسول مشخص نشده است؛ برچسب همان بسته بررسی شود.",
+      "sources": [
+        "https://darunex.com/product/yomogi-irianic-capsule/"
+      ]
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "before": "تعارض هویت و سن: منبع فروشگاهی BB-12 + FOS و کاربرد نوزاد و کودک گزارش می‌کند؛ صفحه رسمی سازنده ساشه ۳۰ عددی حاوی LGG و BS01، مجموع ۳ میلیارد CFU، FOS و ۴۰۰ واحد ویتامین D3 و سن بالای ۱۲ سال را اعلام می‌کند. تا تطبیق بسته واقعی و سن مجاز، دمای نگهداری این رکورد نامعلوم است.",
+      "after": "به دلیل تعارض فرمولاسیون و سن مصرف، دستور آماده‌سازی، نگهداری پس از اختلاط و توصیه مصرف در نوزاد یا کودک کم‌سن از نسخه دیگر منتقل نشود.",
+      "discard": "نامعلوم؛ عمر قفسه‌ای دو ساله اعلامی سازنده برای نسخه معرفی‌شده، مهلت مصرف پس از اختلاط نیست. بررسی برچسب الزامی است.",
+      "sources": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+      ]
+    },
+    {
+      "key": "family:cephalexin-dana-125",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-r99p"
+      ]
+    },
+    {
+      "key": "family:cephalexin-dana-250",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-8z3x"
+      ]
+    },
+    {
+      "key": "family:cephalexin-jaber-125",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-jlpu"
+      ]
+    },
+    {
+      "key": "family:cephalexin-jaber-250",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-0suo"
+      ]
+    },
+    {
+      "key": "family:cephalexin-loghman-125",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-ugvl"
+      ]
+    },
+    {
+      "key": "family:cephalexin-loghman-250",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-fwnt"
+      ]
+    },
+    {
+      "key": "family:cephalexin-kowsar-125",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-mksd"
+      ]
+    },
+    {
+      "key": "family:cephalexin-kowsar-250",
+      "before": "شرایط قبل از تهیه در صفحه اختصاصی فرآورده مشخص نشده است؛ بروشور کارخانه لازم است.",
+      "after": "صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
+      "discard": "مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی.",
+      "sources": [
+        "https://pillix.ir/medicine/med-nt4u"
+      ]
+    }
+  ],
+  "identityConflicts": [
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "reason": "تعارض حل‌نشده در ترکیبات و سن مصرف؛ صفحه سازنده LGG، BS01، FOS و ۴۰۰ واحد ویتامین D3 در هر ساشه و سن بالای ۱۲ سال گزارش می‌کند. رکورد بازار BB-12 + FOS است. احتمال خطای صفحه یا تفاوت نسخه وجود دارد؛ بسته واقعی یا پاسخ کتبی سازنده لازم است.",
+      "sources": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    }
+  ]
+}

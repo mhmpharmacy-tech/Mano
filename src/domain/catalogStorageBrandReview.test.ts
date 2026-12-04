@@ -1,0 +1,159 @@
+import test from 'node:test';
+import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
+import assert from 'node:assert/strict';
+import {unifiedProductReview as data} from './unifiedProductReview.ts';
+import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict} from './catalogStorageBrandReview.ts';
+test('representative stable across a reported group, strengths and forms remain separate',()=>{
+ const p=data.items.find(p=>p.key==='family:tylofen-exir')!;
+ const group=reportedBrandGroup(p);
+ assert.equal(group.length,7);
+ for(const row of group)assert.deepEqual(reportedBrandGroup(row).map(r=>r.key),group.map(r=>r.key));
+ assert.ok(!group.some(r=>r.key==='family:minophen-minoo'));
+ assert.deepEqual(reportedBrandGroup({...p,reportedIdentity:{...p.reportedIdentity!,strength:'999 mg/5mL'}}),[]);
+ assert.ok(group.every(r=>!r.labelVerified&&!r.clinicalApproved));
+});
+test('storage only applies to the exact product, unknown remains unknown',()=>{
+ assert.match(productStorageEvidence('base:zisttakhmir-pedilact')?.discard??'',/دو ماه/);
+ assert.match(productStorageEvidence('base:zisttakhmir-kidilact')?.after??'',/مشخص نشده/);
+ assert.equal(productStorageEvidence('family:clavicillin-kowsar'),undefined);
+ assert.match(productStorageEvidence('base:biogaia-drops')?.before??'',/بازار آمریکا/);
+ assert.match(productStorageEvidence('base:takgene-biolact')?.after??'',/۲ تا ۸/);
+});
+
+test('every registry group remains stable and disjoint',()=>{
+ const seen=new Set<string>();
+ for(const g of registry.brandGroups){
+  assert.equal(g.keys[0],g.representativeKey);
+  for(const key of g.keys){
+   assert.ok(!seen.has(key));seen.add(key);
+   const row=data.items.find(p=>p.key===key);
+   assert.ok(row);
+   assert.deepEqual(reportedBrandGroup(row).map(p=>p.key),g.keys);
+  }
+ }
+ assert.equal(seen.size,206);
+});
+test('storage records reference actual catalog keys and remain distinct',()=>{
+ assert.ok(registry.storage.length>=9);
+ assert.equal(new Set(registry.storage.map(r=>r.key)).size,registry.storage.length);
+ for(const row of registry.storage){
+  assert.ok(data.items.some(p=>p.key===row.key));
+  assert.deepEqual(productStorageEvidence(row.key),row);
+ }
+ assert.match(productStorageEvidence('base:zisttakhmir-kidiguard')?.before??'',/۲۵/);
+ assert.match(productStorageEvidence('base:zisttakhmir-kidilact-zinc')?.after??'',/بلافاصله/);
+ assert.equal(productStorageEvidence('unknown'),undefined);
+});
+
+test('supplements and all other non-medicine products always keep their own identity and photo',()=>{
+ const other=data.items.filter(p=>p.group!=='medicine');
+ assert.ok(other.some(p=>p.group==='supplement'));
+ for(const row of other)assert.deepEqual(reportedBrandGroup(row),[]);
+ const groupedKeys=new Set(registry.brandGroups.flatMap(g=>g.keys));
+ for(const row of other)assert.ok(!groupedKeys.has(row.key),row.key);
+});
+
+test('partial manufacturer storage statement must not infer the constituted suspension lifetime',()=>{
+ const p=productStorageEvidence('family:nystatin-kimazi');
+ assert.ok(p);
+ assert.match(p.before,/مرحله نگهداری.*تفکیک نشده/);
+ assert.match(p.after,/مشخص نشده/);
+ assert.match(p.discard,/مشخص نشده/);
+ assert.equal(productStorageEvidence('family:nystat-jaber'),undefined);
+ assert.equal(productStorageEvidence('family:nystatin-emad'),undefined);
+});
+
+test('Loprax export label stays product-specific and preserves separate temperature limits',()=>{
+ const p=productStorageEvidence('family:loprax-exir');
+ assert.ok(p);
+ assert.match(p.before,/اوکراین/);
+ assert.match(p.discard,/۷ روز.*۱۴ روز/);
+ assert.match(p.discard,/تأیید مستقل/);
+ assert.equal(productStorageEvidence('family:cefixime-tehranchemie'),undefined);
+ assert.equal(productStorageEvidence('family:afaxim-afachemi'),undefined);
+ assert.equal(productStorageEvidence('family:cefixigen-behestan'),undefined);
+});
+
+test('Faramox BD secondary evidence remains specific to its exact product',()=>{
+ const p=productStorageEvidence('family:faramox-bd-200');
+ assert.ok(p);
+ assert.match(p.before,/۲۰۰.*۷۰/);
+ assert.match(p.after,/مشخص نشده/);
+ assert.match(p.discard,/۱۴ روز.*۷ روز/);
+ assert.match(p.discard,/تأیید بروشور اصلی/);
+ assert.equal(productStorageEvidence('family:amoxicillin-farabi'),undefined);
+});
+
+test('probiotic drops and sachets have independent storage evidence',()=>{
+ const ram=productStorageEvidence('family:farabiotic-ramnoflor-drops-5');
+ assert.ok(ram);
+ assert.match(ram.before,/۲ تا ۸.*یک هفته.*۲۵/);
+ assert.match(ram.discard,/یک ماه/);
+ const ramSachet=productStorageEvidence('family:farabiotic-ramnoflor-sachet-10');
+ assert.ok(ramSachet);
+ assert.match(ramSachet.before,/مهلت خارج از یخچال مشخص نشده/);
+ assert.match(ramSachet.discard,/بلافاصله/);
+ assert.notEqual(ramSachet.discard,ram.discard);
+ const drops=productStorageEvidence('base:gmp-prokid-drops');
+ const sachet=productStorageEvidence('base:gmp-prokid-sachet');
+ assert.ok(drops&&sachet);
+ assert.match(drops.discard,/سه ماه/);
+ assert.match(sachet.discard,/مشخص نشده/);
+ assert.match(productStorageEvidence('base:parsilact-kidiflora')?.after??'',/بلافاصله/);
+ assert.match(productStorageEvidence('base:takgene-biokid')?.after??'',/مشخص نشده/);
+});
+
+test('Farabiotic manufacturer storage limits stay form specific',()=>{
+ const ato=productStorageEvidence('family:farabiotic-atoflor-drops-5');
+ assert.ok(ato);
+ assert.match(ato.before,/۲ تا ۸.*یک هفته.*۲۵/);
+ assert.match(ato.discard,/مشخص نشده/);
+ for(const key of ['family:farabiotic-sabular-sachet-10','family:farabiotic-reuteflor-sachet-10']){
+  const p=productStorageEvidence(key);
+  assert.ok(p);
+  assert.match(p.before,/۲ تا ۸.*یک هفته.*۲۵/);
+  assert.match(p.before,/اختلاف منابع رسمی/);
+  assert.match(p.before,/دمای اتاق زیر ۲۵/);
+  assert.match(p.before,/به‌صورت قطعی صادر نشده/);
+  assert.ok(p.sources.some(url=>url.endsWith('.pdf')));
+  assert.match(p.discard,/۳۰ دقیقه/);
+ }
+});
+
+test('Arta formulation conflict blocks transfer of preparation and storage instructions',()=>{
+ const a=productStorageEvidence('family:arta-baby-synbiotic-30');
+ assert.ok(a);
+ assert.match(a.before,/تعارض هویت.*نامعلوم/);
+ assert.match(a.before,/بالای ۱۲ سال/);
+ assert.match(a.after,/نوزاد یا کودک کم‌سن/);
+ assert.match(a.after,/تعارض فرمولاسیون/);
+ assert.match(a.discard,/نامعلوم/);
+ const protect=productStorageEvidence('base:gmp-protect-pouya');
+ assert.ok(protect);
+ assert.match(protect.discard,/مشخص نشده/);
+ assert.notEqual(protect.discard,productStorageEvidence('base:gmp-prokid-drops')?.discard);
+ assert.match(productStorageEvidence('base:yomogi-capsule')?.after??'',/مشخص نشده/);
+});
+
+test('cephalexin monograph comparators never establish brand-specific shelf life',()=>{
+ for(const brand of ['dana','jaber','loghman','kowsar'])for(const strength of [125,250]){
+  const p=productStorageEvidence('family:cephalexin-'+brand+'-'+strength);
+  assert.ok(p);
+  assert.match(p.before,/مشخص نشده/);
+  assert.match(p.after,/متن عمومی/);
+  assert.match(p.discard,/۱۴ روز.*نه مهلت تأییدشده/);
+  assert.equal(p.sources.length,1);
+ }
+});
+
+test('unresolved identity conflict is explicit and cannot mark product as approved',()=>{
+ const key='family:arta-baby-synbiotic-30';
+ const conflict=catalogIdentityConflict(key);
+ assert.ok(conflict);
+ assert.equal(conflict.status,'unresolved');
+ assert.equal(conflict.clinicalApproved,false);
+ assert.match(conflict.reason,/۱۲ سال/);
+ assert.ok(conflict.sources.includes('https://artabiotic.com/products/artabiotic-baby-sachets/'));
+ assert.equal(data.items.find(p=>p.key===key)?.clinicalApproved,false);
+ assert.equal(catalogIdentityConflict('base:zisttakhmir-pedilact'),undefined);
+});

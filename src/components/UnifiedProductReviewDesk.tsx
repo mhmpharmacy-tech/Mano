@@ -1,3 +1,4 @@
+import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict} from '../domain/catalogStorageBrandReview.ts';
 import overlapRegistry from '../data/clinical-rules/ingredient-overlap-review.json';
 import quantitativeComparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
@@ -71,9 +72,28 @@ function QuantitativeEvidenceReview({productKey}:{productKey:string}){
 }
 function ProductEvidence({p}:{p:UnifiedProduct}){
  const facts=manufacturerEvidenceFor(p.key);
+ const related=reportedBrandGroup(p);
+ const representative=related[0]??p;
+ const storage=productStorageEvidence(p.key);
+ const conflict=catalogIdentityConflict(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
+ {conflict&&<section role="alert" data-testid="product-identity-conflict" className="border rounded-xl p-2 text-xs"><h5 className="font-bold">تعارض هویت و سن مصرف — تأیید نشده</h5><p>{conflict.reason}</p><p>تا تطبیق بسته، مقایسه و توصیه مصرف انجام نشود.</p>{conflict.sources.map(url=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض</a>)}</section>}
  <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
+ {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
+ <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
+ <p>سایر نام‌های تجاری و شرکت‌های گزارش‌شده:</p>
+ <ul>{related.slice(1).map(q=><li key={q.key}>{q.name} · {q.company}</li>)}</ul>
+ <p>فقط گروه‌بندی نمایشی؛ نه تأیید قابلیت جایگزینی یا شرایط نگهداری مشترک.</p>
+ </section>}
+ {['medicine','supplement','cough'].includes(p.group)&&<section className="space-y-1 border-t py-2 text-xs" data-testid="product-storage-review">
+ <h5 className="font-bold">شرایط نگهداری اختصاصی فرآورده انتخاب‌شده</h5>
+ <p>پیش از باز کردن یا آماده‌سازی: {storage?.before??'هنوز از برچسب همین فرآورده تأیید نشده.'}</p>
+ <p>پس از باز کردن یا آماده‌سازی: {storage?.after??'دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند.'}</p>
+ <p>مهلت مصرف یا دورریزی: {storage?.discard??'نامعلوم؛ برچسب همین بسته بررسی شود.'}</p>
+ {storage&&<><p>اطلاعات اولیه منبع؛ برچسب همین بسته در ایران هنوز تأیید نشده.</p>{storage.sources.map(url=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع نگهداری</a>)}</>}
+ <p>دستور نگهداری یک برند را به برند دیگر تعمیم ندهید.</p>
+ </section>}
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
  {p.reportedIdentity && Object.entries({active:'مادهٔ مؤثره',form:'شکل فرآورده',strength:'قدرت یا غلظت',manufacturer:'تولیدکننده',authorizationHolder:'صاحب پروانه'} as const).map(([key,label])=><div key={key}><dt className="font-bold">{label}</dt><dd><bdi>{p.reportedIdentity?.[key as keyof NonNullable<UnifiedProduct['reportedIdentity']>]??missing}</bdi></dd></div>)}<dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">سن، دوز و برچسب</dt><dd>{missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
  {p.note&&<p>{p.note}</p>}
@@ -172,7 +192,8 @@ export function UnifiedProductReviewDesk(){
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[status,setStatus]=useState('all'),[photo,setPhoto]=useState('all'),[gap,setGap]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState<string[]>([]),[detail,setDetail]=useState('');
  const valid=useMemo(()=>validateUnifiedProductReview(),[]);
  const results=useMemo(()=>searchUnifiedProducts(query,group,status,photo,gap),[query,group,status,photo,gap]);
- const pair=useMemo(()=>compareUnifiedProducts(selected),[selected]);
+ const conflictSelection=selected.some(k=>!!catalogIdentityConflict(k));
+ const pair=useMemo(()=>conflictSelection?null:compareUnifiedProducts(selected),[selected,conflictSelection]);
  const reset=()=>{setPage(0);setDetail('');};
  const current=results.slice(page*12,page*12+12);
  return <details className="space-y-4 rounded-[20px] border border-[#DCE5DD] bg-[#FAF8F3] p-4 text-[#143F3B] dark:border-[#264148] dark:bg-[#122226] dark:text-[#F6F4EE]" data-testid="unified-product-review">
@@ -184,9 +205,9 @@ export function UnifiedProductReviewDesk(){
  <p role="status" className="text-xs">{results.length.toLocaleString('fa-IR')} نتیجه · تصاویر این نما تأیید انتشار ندارند</p>
  {results.length===0&&<p className="text-sm">رکوردی با این فیلترها پیدا نشد.</p>}
  {selected.length>0&&<div className="space-y-1 text-xs"><p>انتخاب فعلی: {selected.map(k=>data.items.find(p=>p.key===k)?.name??k).join(' / ')}</p><button type="button" className="min-h-[44px] underline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>}
- <IngredientOverlapReview keys={selected}/>
- {selected.length===2 && (pair?<EvidenceComparison pair={pair}/>:<p role="status">مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.</p>)}
- <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={selected.length>=2&&!selected.includes(p.key)} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
+ {conflictSelection?<p role="alert">مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.</p>:<IngredientOverlapReview keys={selected}/>}
+ {selected.length===2 && !conflictSelection && (pair?<EvidenceComparison pair={pair}/>:<p role="status">مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.</p>)}
+ <div className="divide-y divide-[#DCE5DD] dark:divide-[#264148]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={!!catalogIdentityConflict(p.key)||(selected.length>=2&&!selected.includes(p.key))} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
  <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="min-h-[44px] rounded-lg border px-3 disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="min-h-[44px] rounded-lg border px-3" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
  </>}
  </details>;
