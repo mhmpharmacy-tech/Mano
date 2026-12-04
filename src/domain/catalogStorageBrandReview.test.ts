@@ -167,5 +167,8 @@ test('KiD3 Forte concentration conflict stays unresolved and separate from regul
 test('shelf variants preserve formula identity and block unresolved brand or age claims',()=>{
  for(const key of ['family:asmavit-vitabiotics','family:fefol-kids-immunity-120','family:vitabiotics-feroglobin-plus-liquid-200'])assert.equal(catalogIdentityConflict(key)?.clinicalApproved,false);
  for(const key of ['family:nan-althera','family:nan-comfort','family:nan-expertpro-lf']){const p=data.items.find(x=>x.key===key);assert.ok(p);assert.equal(p.group,'special_formula');assert.deepEqual(reportedBrandGroup(p),[]);assert.equal(p.clinicalApproved,false);}
- assert.ok(data.items.find(x=>x.key==='base:meyer-mim-syrup')?.ingredients.includes('سلنیوم'));
+ const mim=data.items.find(x=>x.key==='base:meyer-mim-syrup');
+ assert.ok(mim);
+ const ingredients: readonly string[]=mim.ingredients;
+ assert.ok(ingredients.includes('سلنیوم'));
 });
