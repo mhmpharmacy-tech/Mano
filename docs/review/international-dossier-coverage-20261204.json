@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "mode": "review_only_no_clinical_activation",
   "catalogSnapshot": "07bcbb0d55aa56ebfc5a7428a0d6dadd7921f47c",
-  "sourceDossierSnapshot": "6d70bc47051df3a6d55d07ece2bb8392231087bc",
+  "sourceDossierSnapshot": "23093917c4fbd3b9deb7959c2b422728b1faad10",
   "counts": {
     "catalog": 540,
     "linked": 327,
     "pending": 74,
-    "groupDossierDraftCoverage": 60,
-    "withoutGroupDossier": 14,
+    "groupDossierDraftCoverage": 64,
+    "withoutGroupDossier": 10,
     "missingByGroup": {
       "medicine": 0,
       "supplement": 10,
-      "cough": 4
+      "cough": 0
     }
   },
   "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified. Newly reviewed medicine dossiers do not constitute independent approval of the remaining imported dossier claims.",
@@ -76,7 +76,11 @@
     "family:bb-cold-goldaru",
     "family:chymublock-kimazi-5",
     "family:chymublock-kimazi-10",
-    "family:tamavir-60-75"
+    "family:tamavir-60-75",
+    "family:peliom-behshad",
+    "family:peliom-plus-behshad-120",
+    "family:thymex-irandarouk",
+    "family:thymex-plus-irandarouk-140"
   ],
   "missing": [
     {
@@ -135,70 +139,6 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:peliom-behshad",
-      "group": "cough",
-      "reportedIdentity": {
-        "active": null,
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:peliom-plus-behshad-120",
-      "group": "cough",
-      "reportedIdentity": {
-        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:thymex-irandarouk",
-      "group": "cough",
-      "reportedIdentity": {
-        "active": "عصاره آویشن باغی",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
-      },
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "doseCalculationEligible": false,
-      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
-    },
-    {
-      "productKey": "family:thymex-plus-irandarouk-140",
-      "group": "cough",
-      "reportedIdentity": {
-        "active": "عصاره آویشن باغی + عسل",
-        "form": "شربت خوراکی",
-        "strength": null,
-        "pack": "140 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       },

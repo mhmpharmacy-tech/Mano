@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review. Three additional medicine product mappings reviewed against manufacturer/market and DailyMed sources on 2026-12-04; review only, no verified local dose.",
+  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review. Three additional medicine product mappings reviewed against manufacturer/market and DailyMed sources on 2026-12-04; review only, no verified local dose. Four separate herbal cough dossiers added on 2026-12-04 from EMA HMPC public summaries, CDC and secondary Iranian market sources; combination products and local age/strength/storage remain unverified.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -578,6 +578,148 @@
           "authority": "DailyMed (FDA labeling)",
           "title": "Tamiflu 6 mg/mL — sections 1, 2.5, 5, 7 and 8.4",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=247fb507-b3a1-4005-abb9-d17774fa2996"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_peliom_pelargonium_review",
+      "classNameFa": "پلارگونیوم؛ فرآورده گیاهی تک‌جزئی گزارش‌شده",
+      "scopeFa": "پلیوم بهشاد دارو ۱۲۰ میلی‌لیتر؛ منبع فروشگاهی عصاره استاندارد ریشه پلارگونیوم را گزارش می‌کند. EMA کاربرد برخی عصاره‌ها را بر پایه مصرف سنتی برای علائم سرماخوردگی بررسی کرده؛ شواهد قطعی اثربخشی برای برونشیت کافی نیست. هویت و غلظت بسته ایرانی هنوز تأیید نشده.",
+      "productKeys": [
+        "family:peliom-behshad"
+      ],
+      "ageRestrictionFa": "خلاصه عمومی EMA مصرف عصاره‌های مشمول را از ۶ سال ذکر می‌کند؛ مونوگراف بازنگری‌شده محدودیت‌های وابسته به آماده‌سازی دارد. سن مصرف همین محصول ایرانی بدون تطبیق عصاره و بروشور تعیین نمی‌شود.",
+      "warningsFa": [
+        "حساسیت، عوارض گوارشی، خونریزی خفیف بینی یا لثه و گزارش‌های مشکلات کبدی در بازبینی ایمنی لحاظ شوند.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "در مصرف همزمان ضدانعقاد یا سابقه خونریزی، ارزیابی داروساز لازم است؛ تداخل قطعی یا اندازه اثر برای این فرمول اثبات نشده.",
+        "ترکیبات همراه و سایر شربت‌های گیاهی بررسی شوند؛ نبود اطلاعات تداخل به معنای نبود خطر نیست."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Pelargonii radix — traditional use; public summary and revision 2 monograph",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Peliom — reported standardized pelargonium root",
+          "url": "https://baladdaroo.com/product/behshad-peliom-syrup/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_peliom_plus_pelargonium_ivy_review",
+      "classNameFa": "پلارگونیوم و برگ پیچک؛ فرآورده ترکیبی",
+      "scopeFa": "پلیوم پلاس بهشاد دارو ۱۲۰ میلی‌لیتر. ترکیب دو عصاره از منابع ثانویه گزارش شده؛ مقدار عصاره و استانداردسازی نیازمند تطبیق برچسب. شواهد EMA برای هر عصاره جداگانه است و تأیید ترکیب تجاری محسوب نمی‌شود.",
+      "productKeys": [
+        "family:peliom-plus-behshad-120"
+      ],
+      "ageRestrictionFa": "فرآورده‌های حاوی پیچک طبق EMA زیر ۲ سال منع مصرف دارند. این حد به معنی مجاز بودن خودکار پلیوم پلاس از دو سالگی نیست؛ حد سن بالاتر و شرایط مصرف بسته ایرانی باید بررسی شود.",
+      "warningsFa": [
+        "خطر تشدید علائم تنفسی زیر دو سال، واکنش حساسیتی و عوارض گوارشی پیچک؛ همچنین گزارش مشکلات کبدی با پلارگونیوم.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "مصرف همراه داروهای ضدانعقاد یا سایر فرآورده‌های سرفه نیاز به بررسی ترکیب واقعی و سابقه بیمار دارد.",
+        "برای این ترکیب تجاری، نبود شواهد اختصاصی تداخل نباید به‌صورت تأیید بی‌خطری تعبیر شود."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. مقادیر پلیوم ساده به نسخه پلاس منتقل نشوند.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Pelargonii radix — traditional use; public summary and revision 2 monograph",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "Hederae helicis folium — expectorant; contraindication under 2 years",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Peliom Plus — reported pelargonium and ivy",
+          "url": "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_thymex_thyme_review",
+      "classNameFa": "آویشن باغی؛ خلط‌آور گیاهی با شواهد مصرف سنتی",
+      "scopeFa": "تیمکس ایران داروک؛ آویشن باغی گزارش‌شده. حجم ۱۴۰ میلی‌لیتر در منبع فروشگاهی دیده می‌شود؛ تطبیق شکل دارویی، حجم و استانداردسازی عصاره با بسته لازم است. EMA اثربخشی را بر مبنای سابقه مصرف سنتی بررسی کرده، نه اثبات کارایی همه فرآورده‌ها.",
+      "productKeys": [
+        "family:thymex-irandarouk"
+      ],
+      "ageRestrictionFa": "طبق خلاصه EMA اکثر فرآورده‌های آویشن برای بالای ۱۲ سال و برخی برای بالای ۴ سال هستند. حد سن تیمکس ایران تا تعیین نوع عصاره و برچسب تأیید نشده.",
+      "warningsFa": [
+        "حساسیت به آویشن یا گیاهان خانواده نعناعیان و عوارض گوارشی بررسی شوند.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "تداخلات اختصاصی این عصاره و فرمولاسیون نیازمند بررسی بروشور است؛ اثرات آزمایشگاهی را تداخل بالینی اثبات‌شده معرفی نکنید.",
+        "هم‌پوشانی با شربت‌های گیاهی دیگر و ترکیبات جانبی مانند شیرین‌کننده‌ها بررسی شود."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. مقدار نشانگر فنولی با جرم کل عصاره یکسان نیست.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Thymi herba — traditional use and preparation-specific age limitations",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Thymex — reported 140 mL oral syrup",
+          "url": "https://asamdaroo.com/product/iran-darouk-thymex-140-ml/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_thymex_plus_thyme_honey_review",
+      "classNameFa": "آویشن باغی و عسل؛ فرآورده ترکیبی",
+      "scopeFa": "تیمکس پلاس ایران داروک ۱۴۰ میلی‌لیتر؛ منبع ثانویه آویشن و عسل و استانداردسازی بر اساس ترکیبات فنولی را گزارش می‌کند. مقدار نشانگر فنولی معادل جرم عصاره نیست؛ نسخه ساده و پلاس مستقل‌اند.",
+      "productKeys": [
+        "family:thymex-plus-irandarouk-140"
+      ],
+      "ageRestrictionFa": "عسل زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار نباید مصرف شود. این محدودیت به معنی مجوز مصرف تیمکس پلاس در یک‌سالگی نیست؛ سن مجاز به فرمولاسیون و بروشور ایران وابسته است.",
+      "warningsFa": [
+        "حساسیت به آویشن، نعناعیان یا ترکیبات عسل و تحمل گوارشی بررسی شود؛ قندهای همراه بر اساس برچسب ارزیابی شوند.",
+        "تنگی نفس، کبودی، اختلال هوشیاری یا بدحالی شدید نیازمند ارزیابی فوری است؛ سرفه ماندگار یا رو به تشدید نیاز به ارزیابی بالینی دارد."
+      ],
+      "interactionsFa": [
+        "تداخل اختصاصی ترکیب آویشن و عسل تأیید نشده؛ داروهای همزمان و شرایط زمینه‌ای بیمار بررسی شوند.",
+        "در مصرف سایر شربت‌های گیاهی از هم‌پوشانی بدون تطبیق ترکیب پرهیز شود."
+      ],
+      "administrationFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. اطلاعات تیمکس ساده به پلاس منتقل نشود.",
+      "sources": [
+        {
+          "authority": "EMA HMPC",
+          "title": "Thymi herba — traditional use and preparation-specific age limitations",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        },
+        {
+          "authority": "CDC",
+          "title": "Foods and drinks to avoid or limit — honey and infant botulism",
+          "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+        },
+        {
+          "authority": "Iran retail reference (secondary)",
+          "title": "Thymex Plus — reported thyme and honey",
+          "url": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
         }
       ],
       "iranLabelVerified": false,
