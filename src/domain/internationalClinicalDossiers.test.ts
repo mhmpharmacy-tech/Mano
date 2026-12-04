@@ -111,3 +111,12 @@ test('original main identity conflict evidence remains available', () => {
   assert.ok(conflict.sources.length >= 2);
  }
 });
+
+
+test('iron dossier distinguishes suspected poisoning, inflammation and formulation-specific AAP evidence',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_iron_drops_and_liposomal');assert.ok(d);assert.equal(d.productKeys.length,5);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.ok(d.warningsFa.some(w=>w.includes('مقدار نامشخص')&&w.includes('رفع موقت علائم')));
+ assert.ok(d.warningsFa.some(w=>w.includes('فریتین طبیعی')&&w.includes('التهاب')));
+ assert.ok(d.warningsFa.some(w=>w.includes('AAP')&&w.includes('فروس سولفات')&&w.includes('به لیپوزومال')&&w.includes('منتقل نشود')));
+ assert.ok(d.sources.some(s=>s.url==='https://pubmed.ncbi.nlm.nih.gov/42324084/'));
+});
