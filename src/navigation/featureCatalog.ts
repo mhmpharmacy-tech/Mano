@@ -40,8 +40,8 @@ export const FEATURES: FeatureCatalog = {
     availability: 'local',
   },
   'syrup-scanner': {
-    labelFa: 'برچسب دارو',
-    descriptionFa: 'ورود دستی و تطبیق غلظت',
+    labelFa: 'اسکن برچسب دارو',
+    descriptionFa: 'عکاسی محلی و ورود دستی برای تطبیق غلظت بطری',
     route: { name: 'syrup-scanner' },
     iconKey: 'ScanLine',
     imagePath: '/assets/images/ic_brand_scanner.png',

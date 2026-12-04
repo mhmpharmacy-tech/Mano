@@ -171,8 +171,8 @@ fun ManoCareHomeScreen(
     )
     add(
       HomeCareToolItem(
-        titleFa = "برچسب دارو",
-        subtitleFa = "ورود دستی و تطبیق غلظت",
+        titleFa = "اسکن برچسب دارو",
+        subtitleFa = "عکاسی از بطری و تطبیق غلظت mg/mL پیش از مصرف",
         icon = Icons.Rounded.QrCodeScanner,
         glyphKey = "ScanLine",
         group = "مراقبت و دارو",

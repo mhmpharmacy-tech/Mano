@@ -1796,19 +1796,28 @@ fun ManoApp(
               composable<SyrupScannerRoute> {
                 val syrupScannerVm: ManoSyrupScannerViewModel = viewModel(key = "scanner_$caregiverSessionKey")
                 val syrupScannerUiState by syrupScannerVm.uiState.collectAsStateWithLifecycle()
+                val capturedPreview by syrupScannerVm.capturedPreview.collectAsStateWithLifecycle()
                 SyrupScannerScreen(
                   scannerUiState = syrupScannerUiState,
+                  capturedPreview = capturedPreview,
                   savedScans = effectiveSyrupScans,
                   childProfile = effectiveChildProfile,
                   childBirthDateEpochMs = resolvedChildBirthDateEpochMs,
                   isCloudSignedIn = currentUser != null,
                   onAnalyzeBitmap = { bmp -> syrupScannerVm.analyzeBitmap(bmp, effectiveChildProfile, resolvedChildBirthDateEpochMs) },
-                  onStartManualFallback = { syrupScannerVm.startManualFallback(effectiveChildProfile, birthDateEpochMs = resolvedChildBirthDateEpochMs) },
+                  onCancelAnalysis = syrupScannerVm::cancelAnalysis,
+                  onStartManualFallback = { keepPreview ->
+                    syrupScannerVm.startManualFallback(
+                      childProfile = effectiveChildProfile,
+                      birthDateEpochMs = resolvedChildBirthDateEpochMs,
+                      keepPreview = keepPreview,
+                    )
+                  },
                   onEditDrugName = { name -> syrupScannerVm.editExtraction(drugNameFa = name, childProfile = effectiveChildProfile, birthDateEpochMs = resolvedChildBirthDateEpochMs) },
                   onEditIngredient = { ing -> syrupScannerVm.editExtraction(ingredientKey = ing, childProfile = effectiveChildProfile, birthDateEpochMs = resolvedChildBirthDateEpochMs) },
                   onEditDosageForm = { form -> syrupScannerVm.editExtraction(dosageForm = form, childProfile = effectiveChildProfile, birthDateEpochMs = resolvedChildBirthDateEpochMs) },
                   onAdjustStrength = { mg, perMl ->
-                    syrupScannerVm.editExtraction(mgAmount = mg, perMlAmount = perMl, childProfile = effectiveChildProfile, birthDateEpochMs = resolvedChildBirthDateEpochMs)
+                    syrupScannerVm.updateStrength(mgAmount = mg, perMlAmount = perMl, childProfile = effectiveChildProfile, birthDateEpochMs = resolvedChildBirthDateEpochMs)
                   },
                   onSelectCalibratedPreset = { preset ->
                     syrupScannerVm.selectCalibratedPreset(preset, effectiveChildProfile, resolvedChildBirthDateEpochMs)

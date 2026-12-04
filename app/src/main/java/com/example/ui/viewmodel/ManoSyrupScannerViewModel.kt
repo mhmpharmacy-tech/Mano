@@ -19,6 +19,7 @@ import java.util.UUID
 import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,6 +39,8 @@ data class SyrupScannerAnalysis(
   val safetyNoteFa: String,
   val parentVerified: Boolean = false,
   val dosePreview: ClinicalDoseCalculationResult? = null,
+  val mixUpWarningFa: String? = null,
+  val isHighRiskMixUp: Boolean = false,
 )
 
 sealed interface SyrupScannerUiState {
@@ -47,6 +50,33 @@ sealed interface SyrupScannerUiState {
   data class Error(val messageFa: String) : SyrupScannerUiState
 }
 
+object SyrupScannerLabelsFa {
+  fun ingredientLabel(key: String): String =
+    when (key) {
+      "ACETAMINOPHEN" -> "استامینوفن"
+      "IBUPROFEN" -> "ایبوپروفن"
+      "CETIRIZINE" -> "ستیریزین"
+      else -> "نامشخص"
+    }
+
+  fun dosageFormLabel(form: String): String =
+    when (form) {
+      "DROPS" -> "قطره"
+      "SYRUP" -> "شربت"
+      "SUSPENSION" -> "سوسپانسیون"
+      else -> "نامشخص"
+    }
+
+  fun confidenceLabel(level: String): String =
+    when (level) {
+      "HIGH" -> "خوانش واضح"
+      "MEDIUM" -> "خوانش متوسط"
+      "LOW" -> "خوانش ضعیف"
+      "REQUIRE_REVIEW" -> "نیازمند بررسی دقیق"
+      else -> "نامشخص"
+    }
+}
+
 class ManoSyrupScannerViewModel(
   private val gateway: ManoRestrictedAiGateway =
     ManoRestrictedAiGateway(transport = FirebaseAiLogicGatewayTransport()),
@@ -54,80 +84,104 @@ class ManoSyrupScannerViewModel(
   private val _uiState = MutableStateFlow<SyrupScannerUiState>(SyrupScannerUiState.Idle)
   val uiState: StateFlow<SyrupScannerUiState> = _uiState.asStateFlow()
 
+  private val _capturedPreview = MutableStateFlow<Bitmap?>(null)
+  val capturedPreview: StateFlow<Bitmap?> = _capturedPreview.asStateFlow()
+
+  private var activeAnalysisJob: Job? = null
+
   fun analyzeBitmap(
     bitmap: Bitmap,
     childProfile: ChildProfileDemo?,
     birthDateEpochMs: Long?,
   ) {
-    viewModelScope.launch {
-      _uiState.value = SyrupScannerUiState.Analyzing
-      try {
-        val jpegBytes =
-          withContext(Dispatchers.Default) {
-            ByteArrayOutputStream().use { out ->
-              bitmap.compress(Bitmap.CompressFormat.JPEG, 86, out)
-              out.toByteArray()
+    activeAnalysisJob?.cancel()
+    _capturedPreview.value = bitmap
+    activeAnalysisJob =
+      viewModelScope.launch {
+        _uiState.value = SyrupScannerUiState.Analyzing
+        try {
+          val jpegBytes =
+            withContext(Dispatchers.Default) {
+              ByteArrayOutputStream().use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 86, out)
+                out.toByteArray()
+              }
             }
-          }
-        val res =
-          gateway.extractMedicationLabel(
-            SyrupLabelOcrRequest(
-              jpegBytes = jpegBytes,
-              modelId = ModelCatalog.DEFAULT_VISION_MODEL,
-            ),
-          )
-        val extracted = res.data
-        val mg = extracted.mgAmount
-        val perMl = extracted.perMlAmount
-        val mgPerMl =
-          extracted.mgPerMl ?: if (mg != null && mg > 0.0 && perMl != null && perMl > 0.0) mg / perMl else null
-        val matched = matchCalibratedFormulation(extracted.activeIngredientKey, extracted.dosageForm, mgPerMl)
-        val dosePreview =
-          computeDosePreview(
-            formulation = matched,
-            childProfile = childProfile,
-            birthDateEpochMs = birthDateEpochMs,
-          )
-        val note =
-          listOfNotNull(extracted.safetyNoteFa.takeIf { it.isNotBlank() }, res.userNoticeFa)
-            .joinToString("\n")
-            .ifBlank { "اطلاعات استخراج‌شده باید قبل از ذخیره توسط والد یا داروساز روی جعبه تایید شود." }
+          val res =
+            gateway.extractMedicationLabel(
+              SyrupLabelOcrRequest(
+                jpegBytes = jpegBytes,
+                modelId = ModelCatalog.DEFAULT_VISION_MODEL,
+              ),
+            )
+          val extracted = res.data
+          val mg = extracted.mgAmount
+          val perMl = extracted.perMlAmount
+          val mgPerMl =
+            extracted.mgPerMl ?: if (mg != null && mg > 0.0 && perMl != null && perMl > 0.0) mg / perMl else null
+          val matched = matchCalibratedFormulation(extracted.activeIngredientKey, extracted.dosageForm, mgPerMl)
+          val dosePreview =
+            computeDosePreview(
+              formulation = matched,
+              childProfile = childProfile,
+              birthDateEpochMs = birthDateEpochMs,
+            )
+          val (mixUpWarning, highRisk) = buildMixUpWarning(extracted.activeIngredientKey, extracted.dosageForm, mgPerMl, matched)
+          val note =
+            listOfNotNull(extracted.safetyNoteFa.takeIf { it.isNotBlank() }, res.userNoticeFa)
+              .distinct()
+              .joinToString("\n")
+              .ifBlank { "پیش‌نویس استخراج‌شده باید قبل از ذخیره توسط والد یا داروساز با برچسب واقعی بطری تطبیق داده شود." }
 
-        _uiState.value =
-          SyrupScannerUiState.Review(
-            SyrupScannerAnalysis(
-              drugNameFa = extracted.drugNameFa.ifBlank { "UNKNOWN" },
-              activeIngredientKey = extracted.activeIngredientKey,
-              dosageForm = extracted.dosageForm,
-              mgAmount = mg,
-              perMlAmount = perMl,
-              mgPerMl = mgPerMl,
-              matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
-              confidenceLevel = extracted.confidenceLevel,
-              concentrationDisplayFa =
-                if (mg != null && perMl != null && mg > 0.0 && perMl > 0.0) {
-                  "${FeverDoseTimelineEngine.formatDecimalFa(mg.toFloat())} mg / ${FeverDoseTimelineEngine.formatDecimalFa(perMl.toFloat())} mL"
-                } else {
-                  "UNKNOWN"
-                },
-              safetyNoteFa = note,
-              parentVerified = false,
-              dosePreview = dosePreview,
-            ),
-          )
-      } catch (e: CancellationException) {
-        throw e
-      } catch (e: Exception) {
-        _uiState.value =
-          SyrupScannerUiState.Error(e.localizedMessage ?: "خطا در تحلیل تصویر برچسب دارو.")
+          _uiState.value =
+            SyrupScannerUiState.Review(
+              SyrupScannerAnalysis(
+                drugNameFa = extracted.drugNameFa.ifBlank { "UNKNOWN" },
+                activeIngredientKey = extracted.activeIngredientKey,
+                dosageForm = extracted.dosageForm,
+                mgAmount = mg,
+                perMlAmount = perMl,
+                mgPerMl = mgPerMl,
+                matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
+                confidenceLevel = extracted.confidenceLevel,
+                concentrationDisplayFa = formatConcentration(mg, perMl),
+                safetyNoteFa = note,
+                parentVerified = false,
+                dosePreview = dosePreview,
+                mixUpWarningFa = mixUpWarning,
+                isHighRiskMixUp = highRisk,
+              ),
+            )
+        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {
+          _uiState.value =
+            SyrupScannerUiState.Error(e.localizedMessage ?: "خطا در تحلیل تصویر برچسب دارو.")
+        }
       }
+  }
+
+  fun cancelAnalysis() {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    if (_uiState.value is SyrupScannerUiState.Analyzing) {
+      _uiState.value =
+        SyrupScannerUiState.Error(
+          "تحلیل تصویر لغو شد. می‌توانید دوباره عکس بگیرید یا عدد mg و mL را مستقیماً از روی بطری وارد کنید.",
+        )
     }
   }
 
   fun startManualFallback(
     childProfile: ChildProfileDemo?,
     birthDateEpochMs: Long?,
+    keepPreview: Boolean = false,
   ) {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    if (!keepPreview) {
+      _capturedPreview.value = null
+    }
     _uiState.value =
       SyrupScannerUiState.Review(
         SyrupScannerAnalysis(
@@ -139,10 +193,12 @@ class ManoSyrupScannerViewModel(
           mgPerMl = null,
           matchedFormulationId = "CUSTOM_UNVERIFIED",
           confidenceLevel = "REQUIRE_REVIEW",
-          concentrationDisplayFa = "UNKNOWN",
-          safetyNoteFa = "مقادیر نام دارو و غلظت (mg در mL) را مستقیماً از روی جعبه وارد و تایید کنید.",
+          concentrationDisplayFa = "نامشخص",
+          safetyNoteFa = "مقادیر نام دارو و غلظت (mg در mL) را مستقیماً از روی بطری وارد و تأیید کنید.",
           parentVerified = false,
           dosePreview = computeDosePreview(null, childProfile, birthDateEpochMs),
+          mixUpWarningFa = null,
+          isHighRiskMixUp = false,
         ),
       )
   }
@@ -157,14 +213,51 @@ class ManoSyrupScannerViewModel(
     birthDateEpochMs: Long? = null,
   ) {
     val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return
-    val newName = drugNameFa ?: current.drugNameFa
-    val newIng = ingredientKey ?: current.activeIngredientKey
-    val newForm = dosageForm ?: current.dosageForm
-    val newMg = mgAmount ?: current.mgAmount
-    val newPerMl = perMlAmount ?: current.perMlAmount
+    applyReviewUpdate(
+      current = current,
+      newName = drugNameFa ?: current.drugNameFa,
+      newIng = ingredientKey ?: current.activeIngredientKey,
+      newForm = dosageForm ?: current.dosageForm,
+      newMg = mgAmount ?: current.mgAmount,
+      newPerMl = perMlAmount ?: current.perMlAmount,
+      childProfile = childProfile,
+      birthDateEpochMs = birthDateEpochMs,
+    )
+  }
+
+  fun updateStrength(
+    mgAmount: Double?,
+    perMlAmount: Double?,
+    childProfile: ChildProfileDemo? = null,
+    birthDateEpochMs: Long? = null,
+  ) {
+    val current = (_uiState.value as? SyrupScannerUiState.Review)?.analysis ?: return
+    applyReviewUpdate(
+      current = current,
+      newName = current.drugNameFa,
+      newIng = current.activeIngredientKey,
+      newForm = current.dosageForm,
+      newMg = mgAmount,
+      newPerMl = perMlAmount,
+      childProfile = childProfile,
+      birthDateEpochMs = birthDateEpochMs,
+    )
+  }
+
+  private fun applyReviewUpdate(
+    current: SyrupScannerAnalysis,
+    newName: String,
+    newIng: String,
+    newForm: String,
+    newMg: Double?,
+    newPerMl: Double?,
+    childProfile: ChildProfileDemo?,
+    birthDateEpochMs: Long?,
+  ) {
     val newMgPerMl =
       if (newMg != null && newMg > 0.0 && newPerMl != null && newPerMl > 0.0) newMg / newPerMl else null
     val matched = matchCalibratedFormulation(newIng, newForm, newMgPerMl)
+    val (mixUpWarning, highRisk) = buildMixUpWarning(newIng, newForm, newMgPerMl, matched)
     _uiState.value =
       SyrupScannerUiState.Review(
         current.copy(
@@ -175,14 +268,11 @@ class ManoSyrupScannerViewModel(
           perMlAmount = newPerMl,
           mgPerMl = newMgPerMl,
           matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
-          concentrationDisplayFa =
-            if (newMg != null && newPerMl != null && newMg > 0.0 && newPerMl > 0.0) {
-              "${FeverDoseTimelineEngine.formatDecimalFa(newMg.toFloat())} mg / ${FeverDoseTimelineEngine.formatDecimalFa(newPerMl.toFloat())} mL"
-            } else {
-              "UNKNOWN"
-            },
+          concentrationDisplayFa = formatConcentration(newMg, newPerMl),
           parentVerified = false,
           dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs),
+          mixUpWarningFa = mixUpWarning,
+          isHighRiskMixUp = highRisk,
         ),
       )
   }
@@ -192,12 +282,22 @@ class ManoSyrupScannerViewModel(
     childProfile: ChildProfileDemo?,
     birthDateEpochMs: Long?,
   ) {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    val form =
+      when (preset) {
+        LiquidFormulationId.ACETAMINOPHEN_DROPS_100 -> "DROPS"
+        LiquidFormulationId.IBUPROFEN_SYRUP_100_5,
+        LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5 -> "SUSPENSION"
+        else -> "SYRUP"
+      }
+    val (mixUpWarning, highRisk) = buildMixUpWarning(preset.ingredientKey, form, preset.mgPerMl.toDouble(), preset)
     _uiState.value =
       SyrupScannerUiState.Review(
         SyrupScannerAnalysis(
           drugNameFa = preset.titleFa,
           activeIngredientKey = preset.ingredientKey,
-          dosageForm = if (preset == LiquidFormulationId.ACETAMINOPHEN_DROPS_100) "DROPS" else "SYRUP",
+          dosageForm = form,
           mgAmount = preset.mgAmount,
           perMlAmount = preset.perMlAmount,
           mgPerMl = preset.mgPerMl.toDouble(),
@@ -207,6 +307,8 @@ class ManoSyrupScannerViewModel(
           safetyNoteFa = "فرآورده استاندارد انتخاب شد؛ پیش از مصرف برچسب بطری واقعی کودک را تطبیق دهید.",
           parentVerified = false,
           dosePreview = computeDosePreview(preset, childProfile, birthDateEpochMs),
+          mixUpWarningFa = mixUpWarning,
+          isHighRiskMixUp = highRisk,
         ),
       )
   }
@@ -257,7 +359,11 @@ class ManoSyrupScannerViewModel(
     childProfile: ChildProfileDemo?,
     birthDateEpochMs: Long?,
   ) {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    _capturedPreview.value = null
     val matched = LiquidFormulationId.entries.firstOrNull { it.id == scan.matchedFormulationId }
+    val (mixUpWarning, highRisk) = buildMixUpWarning(scan.activeIngredientKey, scan.dosageForm, scan.mgPerMl, matched)
     _uiState.value =
       SyrupScannerUiState.Review(
         SyrupScannerAnalysis(
@@ -271,14 +377,47 @@ class ManoSyrupScannerViewModel(
           confidenceLevel = scan.confidenceLevel,
           concentrationDisplayFa = scan.concentrationDisplayFa,
           safetyNoteFa = scan.safetyNoteFa,
-          parentVerified = scan.confirmedByParent,
+          parentVerified = false,
           dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs),
+          mixUpWarningFa = mixUpWarning,
+          isHighRiskMixUp = highRisk,
         ),
       )
   }
 
   fun reset() {
+    activeAnalysisJob?.cancel()
+    activeAnalysisJob = null
+    _capturedPreview.value = null
     _uiState.value = SyrupScannerUiState.Idle
+  }
+
+  private fun formatConcentration(mg: Double?, perMl: Double?): String =
+    if (mg != null && perMl != null && mg > 0.0 && perMl > 0.0) {
+      "${FeverDoseTimelineEngine.formatDecimalFa(mg.toFloat())} mg / ${FeverDoseTimelineEngine.formatDecimalFa(perMl.toFloat())} mL"
+    } else {
+      "نامشخص"
+    }
+
+  private fun buildMixUpWarning(
+    ingredientKey: String,
+    dosageForm: String,
+    mgPerMl: Double?,
+    matched: LiquidFormulationId?,
+  ): Pair<String?, Boolean> {
+    if (ingredientKey == "ACETAMINOPHEN" && (dosageForm == "DROPS" || matched == LiquidFormulationId.ACETAMINOPHEN_DROPS_100 || (mgPerMl != null && mgPerMl >= 80.0))) {
+      return "قطرهٔ استامینوفن (۱۰۰ mg/mL) بیش از ۴ برابر غلیظ‌تر از شربت ۱۲۰ mg/5mL است؛ هرگز با قاشق یا حجم شربت اندازه‌گیری نشود." to true
+    }
+    if (ingredientKey == "ACETAMINOPHEN" && (matched == LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5 || (mgPerMl != null && mgPerMl in 28.0..40.0))) {
+      return "توجه به غلظت ۱۶۰ mg/5mL: این غلظت با شربت ۱۲۰ mg/5mL متفاوت است؛ عدد دقیق روی بطری را کنترل کنید." to true
+    }
+    if (ingredientKey == "IBUPROFEN") {
+      return "ایبوپروفن در نوزادان زیر ۶ ماه یا در صورت کم‌آبی شدید مجاز نیست و باید با نظر پزشک/داروساز بررسی شود." to true
+    }
+    if (mgPerMl != null && matched == null) {
+      return "این غلظت با جدول فرمولاسیون‌های استاندارد تطبیق قطعی ندارد؛ پیش از هر مصرف برچسب را با داروساز چک کنید." to false
+    }
+    return null to false
   }
 
   private fun matchCalibratedFormulation(
