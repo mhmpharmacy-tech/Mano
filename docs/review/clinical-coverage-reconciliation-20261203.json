@@ -4,10 +4,10 @@
   "reviewDate": "2026-12-04",
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
-    "catalog": 531,
+    "catalog": 540,
     "profiles": 138,
     "linked": 327,
-    "pending": 68
+    "pending": 74
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -368,12 +368,14 @@
         "ویتامین‌های گروه B",
         "آهن",
         "روی",
-        "مس"
+        "مس",
+        "سلنیوم"
       ],
       "sourceStatus": "retail_reference",
       "sourceUrls": [
         "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
-        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC"
+        "https://www.medicib.com/product/4514/%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%AC",
+        "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/"
       ],
       "duplicateCandidates": [],
       "status": "NEEDS_STRUCTURED_IDENTITY",
@@ -401,7 +403,8 @@
             "ویتامین‌های گروه B",
             "آهن",
             "روی",
-            "مس"
+            "مس",
+            "سلنیوم"
           ],
           "reportedForm": "شربت خوراکی",
           "reportedPack": {
@@ -409,7 +412,8 @@
             "unit": "mL"
           },
           "sources": [
-            "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/"
+            "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
+            "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/"
           ]
         },
         "supplementarySourceReview20261204": {
@@ -5747,6 +5751,180 @@
         "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
         "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
       }
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "group": "supplement",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
+      "reportedIdentity": {
+        "active": "کلستروم گاوی + ال‌لایزین مونوهیدروکلراید",
+        "form": "پودر ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه 2 گرمی",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/sam-health-2/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "group": "supplement",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "group": "supplement",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "group": "supplement",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "group": "supplement",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "group": "supplement",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "reportedIdentity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Shelf report and external source; no exact local label or clinical approval.",
+        "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
     }
   ],
   "lastEvidenceBatch": {
@@ -6437,7 +6615,7 @@
   ],
   "duplicateCandidateReview": {
     "reviewedOn": "2026-12-03",
-    "catalogCount": 531,
+    "catalogCount": 540,
     "reviewedCandidates": 14,
     "groups": [
       {
