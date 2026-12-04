@@ -157,3 +157,9 @@ test('unresolved identity conflict is explicit and cannot mark product as approv
  assert.equal(data.items.find(p=>p.key===key)?.clinicalApproved,false);
  assert.equal(catalogIdentityConflict('base:zisttakhmir-pedilact'),undefined);
 });
+
+test('KiD3 Forte concentration conflict stays unresolved and separate from regular vitamin D drops',()=>{
+ const c=catalogIdentityConflict('family:bsk-kid3-fort-15');
+ assert.ok(c);assert.equal(c.clinicalApproved,false);assert.match(c.reason,/۱۲۰۰۰/);assert.match(c.reason,/۱۲۰۰/);
+ assert.equal(catalogIdentityConflict('family:bsk-kid3-15'),undefined);
+});

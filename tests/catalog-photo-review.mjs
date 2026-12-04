@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { chromium, firefox } from 'playwright';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+const initialApprovals = JSON.parse(await readFile('src/data/catalog-review/photo-approvals.json', 'utf8'));
 const origin = 'http://127.0.0.1:4173';
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' });
 const fixtureOrigin = 'http://127.0.0.1:4174';
@@ -114,7 +115,8 @@ try {
       const candidateRegistry = JSON.parse(await readFile('src/data/catalog-review/photo-candidates.json', 'utf8'));
       const approvalManifest = JSON.parse(await readFile('src/data/catalog-review/photo-approvals.json', 'utf8'));
       assert.equal(candidateRegistry.candidates.length, 1, 'Only the synthetic CI fixture is staged');
-      assert.deepEqual(approvalManifest.approved, [], 'A visual-review draft must not alter production photo approvals');
+      assert.deepEqual(approvalManifest, initialApprovals, 'A visual-review draft must not alter pre-existing photo approvals');
+      assert.ok(!approvalManifest.approved.some(e=>e.id===id), 'Synthetic fixture must never become approved');
       assert.equal(report.status, 'visual_review_draft_only');
       assert.equal(report.approvedForProduction, false);
       assert.equal(report.reviewedCount, 1);
