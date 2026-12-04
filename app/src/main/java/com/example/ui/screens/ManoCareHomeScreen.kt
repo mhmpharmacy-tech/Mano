@@ -303,6 +303,16 @@ fun ManoCareHomeScreen(
         }
       }
 
+      // 1b. Live Active Safety & Suspension Digest Card
+      item(key = "home_active_safety_digest") {
+        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+          com.example.ui.components.HomeActiveSafetyDigestCard(
+            onOpenMedicines = onMedicines,
+            onOpenSymptoms = onCheckSymptoms,
+          )
+        }
+      }
+
       // Optional Continuity Row if there is a previous care record
       if (previousCare != null) {
         item {

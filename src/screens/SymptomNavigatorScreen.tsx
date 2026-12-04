@@ -23,6 +23,7 @@ import {
 } from '../api/geminiClient.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
+import { PediatricOrsTrackerCard } from '../components/PediatricOrsTrackerCard.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { VisitDraftStudioPanel } from '../components/VisitDraftStudioPanel.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
@@ -573,6 +574,8 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           <SourceBadge sourceIds={flow.sourceIds} reviewStatus={flow.reviewStatus} />
         </div>
       </section>
+
+      <PediatricOrsTrackerCard />
 
       <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
     </div>

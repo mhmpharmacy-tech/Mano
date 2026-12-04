@@ -16,6 +16,7 @@ import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
+import { HomeActiveSafetyDigestCard } from '../components/HomeActiveSafetyDigestCard.tsx';
 
 // Core tasks read as a continuous list rather than independent cards.
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
@@ -247,6 +248,8 @@ export const HomeScreen: React.FC = () => {
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
         </button>
       )}
+
+      <HomeActiveSafetyDigestCard />
 
       {/* MAIN WORKSPACE: 8-col Curated 6-Family Tools Card + 4-col Live 24h Fever & Dose Timeline Card */}
       <div className="mano-flow-band grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8">
