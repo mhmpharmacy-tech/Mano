@@ -23,12 +23,13 @@ import {
 } from '../domain/g6pdActiveShield.ts';
 import { FEATURES } from '../navigation/featureCatalog.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 
 export const HomeActiveSafetyDigestCard: React.FC = () => {
   const { navigate } = useMano();
 
+  const now = useSafetyClock();
   const digest = useMemo(() => {
-    const now = Date.now();
     const suspensions = loadTrackedSuspensions().map((b) => evaluateSuspensionBottle(b, now));
     const cabinetItems = loadHomeMedicineCabinet();
     const cabinetAudit = auditHomeMedicineCabinet(cabinetItems, now);
@@ -130,7 +131,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
     }
 
     return { urgentItems, cautionItems, activeItems };
-  }, []);
+  }, [now]);
 
   const hasAlerts =
     digest.urgentItems.length > 0 ||
@@ -176,7 +177,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
             <p className="text-[11px] text-[var(--mano-muted)]">
               {hasAlerts
                 ? 'وضعیت زنده سوسپانسیون‌ها، کمد داروی خانگی و کم‌آبی/ORS کودک'
-                : 'همه وضعیت‌های ثبت‌شده ایمن هستند — دسترسی سریع به ابزارهای پایش خانگی'}
+                : 'در داده‌های ثبت‌شده هشدار فعالی یافت نشد؛ این نتیجه تأیید ایمنی یا سلامت کودک نیست.'}
             </p>
           </div>
         </div>

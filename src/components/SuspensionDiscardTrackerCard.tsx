@@ -23,6 +23,7 @@ import {
   saveTrackedSuspensions,
   toPersianDigits,
 } from '../domain/suspensionDiscardTracker.ts';
+import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 
 export const SuspensionDiscardTrackerCard: React.FC = () => {
   const [bottles, setBottles] = useState<TrackedSuspensionBottle[]>(() => loadTrackedSuspensions());
@@ -43,10 +44,10 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
   const checklistAllDone = checklist.every(Boolean);
   const canSave = effectiveDrugName.length > 0 && leafletConfirmed;
 
+  const now = useSafetyClock();
   const evaluations = useMemo(() => {
-    const now = Date.now();
     return bottles.map((bottle) => evaluateSuspensionBottle(bottle, now));
-  }, [bottles]);
+  }, [bottles, now]);
 
   const handleSave = () => {
     const created = createTrackedSuspensionBottle({
