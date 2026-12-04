@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Clock, FlaskConical, Search, ShieldAlert, X } from 'lucide-react';
 import { PEDIATRIC_SUSPENSION_GUIDES, SUSPENSION_REFERENCE_LABELS } from '../data/pediatricSuspensionsAndFormulas.ts';
 import { scoreMatch } from '../domain/persianNormalizer.ts';
+import { SuspensionDiscardTrackerCard } from './SuspensionDiscardTrackerCard.tsx';
 
 export const PediatricSuspensionReferenceCard: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -40,6 +41,8 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <SuspensionDiscardTrackerCard />
 
       <div className="relative">
         <Search className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />

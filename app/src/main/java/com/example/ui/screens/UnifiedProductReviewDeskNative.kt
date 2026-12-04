@@ -105,8 +105,10 @@ import org.json.JSONObject
     }
     if (chosen.any{nativeCatalogIdentityConflict(it,catalogRegistry)!=null}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
     else if (chosen.size == 2) {
-     NativeIngredientOverlap(chosen.mapNotNull{k->items.find{it.optString("key")==k}})
-     val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
+     val chosenProducts = chosen.mapNotNull{k->items.find{it.optString("key")==k}}
+     NativeIngredientOverlap(chosenProducts)
+     NativeCatalogHiddenOverlapPanel(chosenProducts)
+     val pair = chosenProducts
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
       NativeEvidenceComparison(pair, states)
      } else Text("مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.")
@@ -362,6 +364,9 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
     Text("فاصله مصرف: ${standardDosing.intervalFa}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
     Text("حد سنی: ${standardDosing.ageLimitFa}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
     Text(standardDosing.safetyNoteFa,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    standardDosing.calibratedFormulationId?.let { formulation ->
+     InlineIranianSyringeCalculator(formulation = formulation)
+    }
    }
   }
  }

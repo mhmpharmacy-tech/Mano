@@ -79,4 +79,43 @@ class IranianStandardDosingMatchTest {
       )
     }
   }
+
+  @Test
+  fun hiddenOverlapAuditorDetectsIranianHouseholdRisksAndSyringeFormulationLinksCleanly() {
+    val unifiedRows = loadClinicalJson("unified-product-review.json").getJSONArray("items")
+    val conflictRegistry = loadClinicalJson("catalog-storage-brand-review.json")
+    val byKey = (0 until unifiedRows.length())
+      .map { unifiedRows.getJSONObject(it) }
+      .associateBy { it.getString("key") }
+
+    val tylofenMatch = iranianStandardDosingMatch(byKey["family:tylofen-exir"]!!, conflictRegistry)!!
+    assertNotNull(tylofenMatch.calibratedFormulationId)
+    val dose12kg = com.example.domain.util.LiquidDoseVisualizerEngine.evaluate(
+      tylofenMatch.calibratedFormulationId!!,
+      ageMonths = 24,
+      weightKg = 12f,
+    )
+    assertFalse(dose12kg.isBlocked)
+    assertTrue(dose12kg.recommendedMl in 5.0f..7.5f)
+
+    val acetOverlap = com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(
+      listOf(byKey["family:tylofen-exir"]!!, byKey["family:stadin-dc-raha-200"]!!),
+    )
+    assertTrue(acetOverlap.any { it.id == "hidden_acetaminophen_duplication" && it.isDanger })
+
+    val antiOverlap = com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(
+      listOf(byKey["family:cetirizine-abidi-60"]!!, byKey["family:stadin-dc-raha-200"]!!),
+    )
+    assertTrue(antiOverlap.any { it.id == "duplicate_antihistamine" && it.isDanger })
+
+    val vitDOverlap = com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(
+      listOf(byKey["base:eurhovital-kinder-multivitamin"]!!, byKey["family:pediabest-d3-30"]!!),
+    )
+    assertTrue(vitDOverlap.any { it.id == "cumulative_vitamin_d" })
+
+    val ironCalc = com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(
+      listOf(byKey["base:pharmanutra-sideral-gocce"]!!, byKey["family:eurhovital-calcikid-200"]!!),
+    )
+    assertTrue(ironCalc.any { it.id == "iron_calcium_absorption" })
+  }
 }

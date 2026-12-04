@@ -53,3 +53,36 @@ test('multi-ingredient cold syrups, conflicting products, and missing-strength r
     );
   }
 });
+
+test('hidden-overlap auditor catches dangerous real-world Iranian household combinations across the catalog', async () => {
+  const { evaluateCatalogHiddenOverlap } = await import('./catalogHiddenOverlapAudit.ts');
+  const byKey = new Map(unifiedProductReview.items.map(p => [p.key, p]));
+
+  // 1. Tylofen (Acetaminophen) + Stadin-DC (hidden Acetaminophen) => critical liver toxicity warning
+  const acetOverlap = evaluateCatalogHiddenOverlap([
+    byKey.get('family:tylofen-exir')!,
+    byKey.get('family:stadin-dc-raha-200')!,
+  ]);
+  assert.ok(acetOverlap.some(f => f.id === 'hidden_acetaminophen_duplication' && f.severity === 'danger'));
+
+  // 2. Cetirizine + Stadin-DC => duplicate antihistamine warning
+  const antiOverlap = evaluateCatalogHiddenOverlap([
+    byKey.get('family:cetirizine-abidi-60')!,
+    byKey.get('family:stadin-dc-raha-200')!,
+  ]);
+  assert.ok(antiOverlap.some(f => f.id === 'duplicate_antihistamine' && f.severity === 'danger'));
+
+  // 3. Kinder Multivitamin + Vitamin A+D / D3 => cumulative Vitamin D warning
+  const vitDOverlap = evaluateCatalogHiddenOverlap([
+    byKey.get('base:eurhovital-kinder-multivitamin')!,
+    byKey.get('family:pediabest-d3-30')!,
+  ]);
+  assert.ok(vitDOverlap.some(f => f.id === 'cumulative_vitamin_d'));
+
+  // 4. Iron drops + Calcikid => Iron + Calcium absorption interaction
+  const ironCalc = evaluateCatalogHiddenOverlap([
+    byKey.get('base:pharmanutra-sideral-gocce')!,
+    byKey.get('family:eurhovital-calcikid-200')!,
+  ]);
+  assert.ok(ironCalc.some(f => f.id === 'iron_calcium_absorption'));
+});

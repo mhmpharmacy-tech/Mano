@@ -1,5 +1,13 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.example.domain.util.LiquidFormulationId
 import org.json.JSONObject
 
 internal data class IranianStandardDosingMatch(
@@ -11,6 +19,7 @@ internal data class IranianStandardDosingMatch(
   val intervalFa: String,
   val safetyNoteFa: String,
   val requiresPharmacistApproval: Boolean = false,
+  val calibratedFormulationId: LiquidFormulationId? = null,
 )
 
 private fun normFa(value: String?): String = (value ?: "")
@@ -66,6 +75,7 @@ internal fun iranianStandardDosingMatch(
         ageLimitFa = "مصرف خانگی از ۳ ماهگی به بالا؛ تب در شیرخوار زیر ۳ ماه نیازمند ارزیابی فوری پزشک است.",
         intervalFa = "هر ۴ تا ۶ ساعت در صورت نیاز (حداکثر ۵ نوبت در ۲۴ ساعت)",
         safetyNoteFa = "این قطره ۱۰۰ mg/mL است؛ هرگز با سرنگ بزرگ یا پیمانه شربت داده نشود.",
+        calibratedFormulationId = LiquidFormulationId.ACETAMINOPHEN_DROPS_100,
       )
     }
     if (ACET_120.containsMatchIn(strength) && (form.contains("سوسپانسیون") || form.contains("محلول") || form.contains("شربت"))) {
@@ -77,6 +87,7 @@ internal fun iranianStandardDosingMatch(
         ageLimitFa = "مصرف خانگی از ۳ ماهگی به بالا؛ تب زیر ۳ ماه فوریت پزشکی است.",
         intervalFa = "هر ۴ تا ۶ ساعت در صورت نیاز (حداکثر ۵ نوبت در ۲۴ ساعت)",
         safetyNoteFa = "هم‌زمان با شربت‌های ترکیبی سرماخوردگی مصرف نشود تا خطر مسمومیت کبدی ایجاد نشود.",
+        calibratedFormulationId = LiquidFormulationId.ACETAMINOPHEN_SYRUP_120_5,
       )
     }
     if (ACET_160.containsMatchIn(strength) && (form.contains("سوسپانسیون") || form.contains("محلول") || form.contains("شربت"))) {
@@ -88,6 +99,7 @@ internal fun iranianStandardDosingMatch(
         ageLimitFa = "مصرف خانگی از ۳ ماهگی به بالا؛ تب زیر ۳ ماه فوریت پزشکی است.",
         intervalFa = "هر ۴ تا ۶ ساعت در صورت نیاز (حداکثر ۵ نوبت در ۲۴ ساعت)",
         safetyNoteFa = "عدد روی جعبه را چک کنید که ۱۲۰/۵ است یا ۱۶۰/۵؛ حجم mL این دو متفاوت است.",
+        calibratedFormulationId = LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5,
       )
     }
   }
@@ -101,6 +113,7 @@ internal fun iranianStandardDosingMatch(
       ageLimitFa = "فقط از ۶ ماهگی به بالا؛ زیر ۶ ماه یا در کم‌آبی و استفراغ شدید ممنوع است.",
       intervalFa = "هر ۶ تا ۸ ساعت همراه کمی شیر یا غذا (حداکثر ۳ تا ۴ نوبت در ۲۴ ساعت)",
       safetyNoteFa = "شیشه را ۲۰ ثانیه کامل تکان دهید.",
+      calibratedFormulationId = LiquidFormulationId.IBUPROFEN_SYRUP_100_5,
     )
   }
 
@@ -116,6 +129,7 @@ internal fun iranianStandardDosingMatch(
       ageLimitFa = "مصرف روتین خانگی از ۲ سالگی به بالا؛ زیر ۲ سال تنها با دستور پزشک.",
       intervalFa = "معمولاً یک نوبت در ۲۴ ساعت",
       safetyNoteFa = "دوز ستیریزین بر پایه رده سنی تنظیم می‌شود، نه صرفاً وزن.",
+      calibratedFormulationId = LiquidFormulationId.CETIRIZINE_SYRUP_5_5,
     )
   }
 
@@ -171,3 +185,126 @@ internal fun iranianStandardDosingMatch(
 
   return null
 }
+
+@androidx.compose.runtime.Composable
+internal fun InlineIranianSyringeCalculator(
+  formulation: LiquidFormulationId,
+) {
+  var open by androidx.compose.runtime.remember(formulation) { androidx.compose.runtime.mutableStateOf(false) }
+  var weightText by androidx.compose.runtime.remember(formulation) { androidx.compose.runtime.mutableStateOf("") }
+  var ageText by androidx.compose.runtime.remember(formulation) { androidx.compose.runtime.mutableStateOf("") }
+
+  androidx.compose.material3.Button(
+    onClick = { open = !open },
+    modifier = androidx.compose.ui.Modifier
+      .fillMaxWidth()
+      .padding(top = 6.dp)
+      .testTag("inline_syringe_toggle"),
+  ) {
+    androidx.compose.material3.Text(
+      if (open) "بستن ماشین‌حساب سرنگ" else "محاسبه مستقیم دوز روی سرنگ با وزن کودک",
+    )
+  }
+
+  if (!open) return
+
+  val weightKg = androidx.compose.runtime.remember(weightText) {
+    com.example.domain.util.ClinicalNumberInput.decimal(weightText)?.toFloat()
+  }
+  val ageMonths = androidx.compose.runtime.remember(ageText) {
+    com.example.domain.util.LiquidDoseVisualizerEngine.parseAgeMonthsFromText(ageText)
+  }
+  val hasInput = weightText.isNotBlank() || ageText.isNotBlank()
+  val evaluation = androidx.compose.runtime.remember(formulation, ageMonths, weightKg, hasInput) {
+    if (hasInput) com.example.domain.util.LiquidDoseVisualizerEngine.evaluate(formulation, ageMonths, weightKg) else null
+  }
+
+  androidx.compose.foundation.layout.Column(
+    modifier = androidx.compose.ui.Modifier
+      .fillMaxWidth()
+      .padding(top = 6.dp)
+      .testTag("inline_syringe_calculator"),
+    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+  ) {
+    androidx.compose.foundation.layout.Row(
+      modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
+      horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+    ) {
+      androidx.compose.material3.OutlinedTextField(
+        value = weightText,
+        onValueChange = { weightText = it.take(6) },
+        label = { androidx.compose.material3.Text("وزن (kg)") },
+        singleLine = true,
+        modifier = androidx.compose.ui.Modifier.weight(1f).testTag("inline_syringe_weight"),
+      )
+      androidx.compose.material3.OutlinedTextField(
+        value = ageText,
+        onValueChange = { ageText = it.take(4) },
+        label = { androidx.compose.material3.Text("سن (ماه)") },
+        singleLine = true,
+        modifier = androidx.compose.ui.Modifier.weight(1f).testTag("inline_syringe_age"),
+      )
+    }
+
+    if (evaluation != null) {
+      if (evaluation.isBlocked) {
+        androidx.compose.material3.Surface(
+          color = androidx.compose.material3.MaterialTheme.colorScheme.errorContainer,
+          shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+          modifier = androidx.compose.ui.Modifier.fillMaxWidth().testTag("inline_syringe_blocked"),
+        ) {
+          androidx.compose.foundation.layout.Column(
+            modifier = androidx.compose.ui.Modifier.padding(10.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp),
+          ) {
+            androidx.compose.material3.Text(
+              evaluation.alertTitleFa,
+              fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+              color = androidx.compose.material3.MaterialTheme.colorScheme.onErrorContainer,
+              style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+            )
+            androidx.compose.material3.Text(
+              evaluation.alertBodyFa,
+              color = androidx.compose.material3.MaterialTheme.colorScheme.onErrorContainer,
+              style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            )
+          }
+        }
+      } else {
+        val fillFraction = (evaluation.recommendedMl / formulation.maxSyringeMl).coerceIn(0.04f, 1f)
+        androidx.compose.material3.Surface(
+          color = androidx.compose.material3.MaterialTheme.colorScheme.surface,
+          shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+          modifier = androidx.compose.ui.Modifier.fillMaxWidth().testTag("inline_syringe_result"),
+        ) {
+          androidx.compose.foundation.layout.Column(
+            modifier = androidx.compose.ui.Modifier.padding(10.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp),
+          ) {
+            androidx.compose.material3.Text(
+              "حجم پیشنهادی روی سرنگ: ${com.example.domain.util.LiquidDoseVisualizerEngine.formatMl(evaluation.recommendedMl)}",
+              fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+              color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+              style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
+            )
+            androidx.compose.material3.Text(
+              "بازه ایمن: ${com.example.domain.util.LiquidDoseVisualizerEngine.formatMl(evaluation.minSafeMl)} تا ${com.example.domain.util.LiquidDoseVisualizerEngine.formatMl(evaluation.maxSafeMl)} (${com.example.domain.util.PersianNormalizer.toPersianDigits(evaluation.recommendedMg.toString())} mg)",
+              style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            )
+            androidx.compose.material3.LinearProgressIndicator(
+              progress = { fillFraction },
+              modifier = androidx.compose.ui.Modifier.fillMaxWidth().height(10.dp),
+              color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+              trackColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant,
+            )
+            androidx.compose.material3.Text(
+              evaluation.alertBodyFa,
+              style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+            )
+          }
+        }
+      }
+    }
+  }
+}
+
