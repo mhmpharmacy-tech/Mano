@@ -36,6 +36,7 @@ import org.json.JSONObject
  val base=remember(context){runCatching{JSONObject(context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val family=remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val items=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+ val catalogRegistry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val clinicalRegistry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val clinicalGaps=remember(items,clinicalRegistry){nativeClinicalReviewGaps(items,clinicalRegistry)}
 
@@ -102,7 +103,8 @@ import org.json.JSONObject
      Text("انتخاب فعلی: "+chosen.mapNotNull{k->items.find{it.optString("key")==k}?.optString("name")}.joinToString(" / "),style=MaterialTheme.typography.bodySmall)
      TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}
     }
-    if (chosen.size == 2) {
+    if (chosen.any{nativeCatalogIdentityConflict(it,catalogRegistry)!=null}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
+    else if (chosen.size == 2) {
      NativeIngredientOverlap(chosen.mapNotNull{k->items.find{it.optString("key")==k}})
      val pair = chosen.mapNotNull { key -> items.find { it.optString("key") == key } }
      if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
@@ -113,7 +115,7 @@ import org.json.JSONObject
      val key=p.getString("key")
      TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.getString("name"),fontWeight=FontWeight.Bold)}
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
-     Row{Checkbox(checked=key in chosen,enabled=key in chosen||chosen.size<2,onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
+     Row{Checkbox(checked=key in chosen,enabled=nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
       UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),items)
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
@@ -317,6 +319,12 @@ internal fun nativeStorageEvidence(key:String,registry:JSONObject?):JSONObject?{
  return record.takeIf{listOf("before","after","discard").all{k->!(record.opt(k) as? String).isNullOrBlank()}&&refs.length()>0&&(0 until refs.length()).all{i->refs.optString(i).startsWith("https://")}}
 }
 
+internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSONObject?{
+ if(registry?.optInt("schemaVersion")!=1||registry.optString("mode")!="review_only")return null
+ val rows=registry.optJSONArray("identityConflicts")?:return null
+ return (0 until rows.length()).mapNotNull{rows.optJSONObject(it)}.firstOrNull{r->r.optString("key")==key&&r.optString("status")=="unresolved"&&r.opt("clinicalApproved")==false&&r.optString("reason").isNotBlank()&&r.optJSONArray("sources")?.let{refs->refs.length()>0&&(0 until refs.length()).all{refs.optString(it).startsWith("https://")}}==true}
+}
+
 @Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
@@ -324,6 +332,14 @@ internal fun nativeStorageEvidence(key:String,registry:JSONObject?):JSONObject?{
  Text(p.optString("name"),fontWeight=FontWeight.Bold)
  val context=LocalContext.current
  val registry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val conflict=remember(p,registry){nativeCatalogIdentityConflict(p.optString("key"),registry)}
+ if(conflict!=null){
+  Text("تعارض هویت و سن مصرف — تأیید نشده",fontWeight=FontWeight.Bold)
+  Text(conflict.optString("reason"))
+  Text("تا تطبیق بسته، مقایسه و توصیه مصرف انجام نشود.")
+  val refs=conflict.getJSONArray("sources")
+  SelectionContainer{Column{for(i in 0 until refs.length())Text(refs.getString(i),style=MaterialTheme.typography.bodySmall)}}
+ }
  val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
  val representative=related.firstOrNull()?:p
  val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
