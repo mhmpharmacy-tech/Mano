@@ -178,7 +178,7 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "READABLE_IRANIAN_FRONT_REFERENCE_PENDING_ORIGINAL_ACQUISITION",
+      "status": "ORIGINAL_ACQUIRED_FRONT_INSPECTED_PEDIATRIC_ELIGIBILITY_UNRESOLVED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
@@ -220,13 +220,18 @@
         "sourceRole": "iranian_retail_reference",
         "sourcePageUrl": "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
         "imageUrl": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
-        "observed": "720 × 720 retail image: red Persian Folimax carton, pink cap and separate pink dropper, amber bottle, Folic Acid (Vitamin B9), Lemon Flavor and 30 ml legible. Strength not legible. Retail source reports 400 mcg/mL but manufacturer page does not specify concentration.",
-        "originalAcquired": false,
-        "originalVisuallyInspected": false,
+        "observed": "Persian Folimax carton and 30 ml bottle, lemon flavor, folic acid (vitamin B9); front explicitly reads FOR PRE CONCEPTION, PREGNANCY AND BREASTFEEDING. Concentration and pediatric indication not verified. Retail sources disagree on intended population; preserve as identification-only, no pediatric recommendations or dose activation.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
         "candidatePrepared": false,
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalSha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+        "width": 720,
+        "height": 720,
+        "sourceRun": 47376848817,
+        "sourceArtifact": 15862282213
       }
     },
     {
@@ -571,7 +576,8 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://www.nestle.ir/fa/brands/nan-comfort"
+        "https://www.nestle.ir/fa/brands/nan-comfort",
+        "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%86%D8%A7%D9%86%C2%A0%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_10437439"
       ],
       "photoReference": null,
       "referenceImageInspected": true,
@@ -589,6 +595,16 @@
         "originalAcquired": false,
         "acquisitionError": "HTTP 403 Forbidden",
         "sourceRun": 47344069785
+      },
+      "latestAcquisition": {
+        "sourceRun": 47376848817,
+        "sourceArtifact": 15862282213,
+        "status": "HTTP_403_DIRECT_ORIGINAL_UNAVAILABLE",
+        "alternateListing": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%86%D8%A7%D9%86%C2%A0%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_10437439",
+        "alternateListingIsVisualEvidence": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false
       }
     },
     {
@@ -622,6 +638,16 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "latestAcquisition": {
+        "sourceRun": 47376848817,
+        "sourceArtifact": 15862282213,
+        "status": "HTTP_403_DIRECT_ORIGINAL_UNAVAILABLE",
+        "alternateListing": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/",
+        "alternateListingIsVisualEvidence": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false
       }
     },
     {
