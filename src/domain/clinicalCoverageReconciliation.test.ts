@@ -45,7 +45,8 @@ test('coverage reconciliation queue exactly matches unlinked medicine, supplemen
   assert.ok(['NEEDS_STRUCTURED_IDENTITY','SOURCE_CONFLICT','NEEDS_FORMULATION_RECONCILIATION','REPORTED_IDENTITY_PENDING_LOCAL_LABEL','CARTON_TRANSCRIBED_PENDING_PROFILE_REVIEW'].includes(p.status),p.productKey);
   if (p.status === 'REPORTED_IDENTITY_PENDING_LOCAL_LABEL') {
    assert.equal(row.sourceStatus, 'manufacturer_reference', p.productKey);
-   assert.ok(row.reportedIdentity?.active && row.reportedIdentity.form, p.productKey);
+   assert.ok(row.reportedIdentity, p.productKey);
+   assert.ok(row.reportedIdentity.active && row.reportedIdentity.form, p.productKey);
    assert.equal(row.reportedIdentity.strength, null, p.productKey);
   }
   assert.equal(ingredientReviewFor(row),null,p.productKey);
@@ -135,7 +136,8 @@ test('Sanostol carton variants retain distinct nutrient panels per 5 mL', () => 
   assert.equal(panel.productKey, 'base:' + id);
   assert.deepEqual(panel.compositionBasis, {value: 5, unit: 'mL'});
   const product = unifiedProductReview.items.find(p => p.key === panel.productKey);
-  assert.ok(product?.reportedIdentity);
+  assert.ok(product, panel.productKey);
+  assert.ok(product.reportedIdentity, panel.productKey);
   assert.equal(product.pack, '155 mL');
   assert.equal(product.reportedIdentity.pack, product.pack);
   assert.equal(product.ingredients.length, panel.composition.length);

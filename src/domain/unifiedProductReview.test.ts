@@ -144,7 +144,7 @@ test('oral antihistamine candidates distinguish molecule, pack and brand; never 
 
 test('five visually inspected source packshots remain unapproved and Forte volume strength stays disputed',()=>{
  for(const id of ['bsk-kid3-15','bsk-kid3-fort-15','pediabest-d3-30','vitabiotics-ultra-d3-30','alhavi-zitokid-15']){
- const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p?.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);
+ const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.ok(p.photoReference);assert.equal(p.photoApproved,false);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.irc,null);
  }
  const forte=d.items.find(p=>p.key==='family:bsk-kid3-fort-15');assert.ok(forte);assert.match(forte.note??'',/12000 IU\/mL/);assert.match(forte.note??'',/1200 IU\/mL/);assert.equal(forte.reportedIdentity?.strength,'400 IU/drop');
 });
@@ -298,7 +298,8 @@ test('legacy product classification cannot be altered to bypass formula comparis
 test('official packshot evidence is linked separately without granting photo approval',()=>{
  for(const id of ['pre-nan-400','bsk-dear-bear-multi-60']){
   const p=d.items.find(p=>p.key==='family:'+id);
-  assert.ok(p?.photoReference);
+  assert.ok(p);
+  assert.ok(p.photoReference);
   assert.ok(p.sources.includes(p.photoReference));
   assert.equal(p.photoApproved,false);
   assert.equal(p.clinicalApproved,false);
@@ -356,7 +357,8 @@ test('duplicate source links are merged without losing evidence roles or distinc
 
 test('Rhinop packshot is evidence only for the nasal spray group',()=>{
  const p=d.items.find(p=>p.key==='family:rhinop-spray-065');
- assert.ok(p?.photoReference);
+ assert.ok(p);
+ assert.ok(p.photoReference);
  assert.equal(p.reportedIdentity?.active,'سدیم کلراید');
  assert.equal(p.reportedIdentity?.form,'اسپری بینی');
  assert.equal(p.reportedIdentity?.strength,'0.65%');
