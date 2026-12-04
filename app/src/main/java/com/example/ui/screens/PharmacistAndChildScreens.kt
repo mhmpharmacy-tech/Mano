@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,22 +31,34 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.EventNote
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material.icons.rounded.NoteAdd
+import androidx.compose.material.icons.rounded.Scale
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -55,6 +68,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -66,6 +80,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -74,6 +89,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.ManoHapticIntensity
@@ -123,6 +140,7 @@ import com.example.ui.components.SourceBadge
 import com.example.ui.components.SymptomChip
 import com.example.ui.auth.CloudSyncAuthCard
 import com.example.ui.theme.AquaSurface
+import com.example.ui.theme.ManoColorFamily
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.CautionAmber
 import com.example.ui.theme.CautionSurface
@@ -777,6 +795,12 @@ fun MyChildScreen(
   isSyncingOfflineQueue: Boolean = false,
   onRetryCloudSync: () -> Unit = {},
   profileSyncDiagnostic: ProfileSyncDiagnostic = ProfileSyncDiagnostic(),
+  onOpenMedicines: () -> Unit = {},
+  onOpenEmergency: (() -> Unit)? = null,
+  latestParentNoteTitleFa: String? = null,
+  latestParentNoteBodyFa: String? = null,
+  latestParentNoteDateFa: String? = null,
+  onSaveParentNote: ((String, String) -> Unit)? = null,
 ) {
   if (BuildConfig.CARE_REVIEW_BUILD) {
     PrivateCareReviewScreen(PrivateCareDestination.PROFILE)
@@ -784,6 +808,7 @@ fun MyChildScreen(
   }
   val context = LocalContext.current
   val backupScope = rememberCoroutineScope()
+  val listState = rememberLazyListState()
   var alias by remember(profile) { mutableStateOf(profile?.aliasFa ?: "") }
   var birthOrAge by remember(profile) { mutableStateOf(profile?.birthDateOrAgeFa ?: "") }
   var ageBand by remember(profile) { mutableStateOf(profile?.ageBand ?: AgeBand.TODDLER_1_3Y) }
@@ -796,6 +821,9 @@ fun MyChildScreen(
   var showProfileDeleteConfirmation by remember { mutableStateOf(false) }
   var showLocalEraseConfirmation by remember { mutableStateOf(false) }
   var showArchiveDetails by remember { mutableStateOf(false) }
+  var noteComposerOpen by remember { mutableStateOf(false) }
+  var parentNoteTitleFa by remember { mutableStateOf("") }
+  var parentNoteBodyFa by remember { mutableStateOf("") }
 
   // Encrypted local backup dialog & SAF state (passphrase never persisted)
   var backupDialogMode by remember { mutableStateOf<String?>(null) } // "export" | "import" | null
@@ -1120,6 +1148,7 @@ fun MyChildScreen(
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
+      state = listState,
       modifier = Modifier.fillMaxSize().widthIn(max = 840.dp).imePadding().testTag("my_child_list"),
       contentPadding = ManoTheme.spacing.screenContentPadding,
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.sectionGap),
@@ -1127,192 +1156,441 @@ fun MyChildScreen(
       item {
         ManoCarePageIntro(
           titleFa = "پرونده کودک",
-          descriptionFa = "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی؛ بدون تصویر اجباری کودک.",
+          descriptionFa = "خانه / پرونده کودک · نمای یکپارچه وضعیت، داروها، واکسن‌ها و یادداشت‌های مراقبت کودک",
           icon = Icons.Rounded.VerifiedUser,
-          accent = com.example.ui.theme.InfoBlue,
+          accent = ManoTheme.colors.lavender.accent,
           modifier = Modifier.testTag("care_child_record_intro"),
           withMascot = false,
         )
       }
-      item { LabRangeWorksheetNative() }
+
+      // 1. Child Snapshot Overview Card (item index 1)
       item {
-        SectionCard {
-          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            androidx.compose.foundation.Image(
-              painter = androidx.compose.ui.res.painterResource(id = R.drawable.mano_orbit_calm),
-              contentDescription = "شخصیت مانو کید در پروفایل کودک",
-              contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+        val displayAlias = profile?.aliasFa?.trim()?.takeIf { it.isNotEmpty() } ?: "کودک من"
+        val ageDisplayFa =
+          when {
+            profile?.birthDateOrAgeFa?.isNotBlank() == true ->
+              PersianNormalizer.toPersianDigits(profile.birthDateOrAgeFa.trim())
+            profile?.ageBand != null -> profile.ageBand.labelFa
+            else -> "سن ثبت نشده"
+          }
+        val weightDisplayFa =
+          profile?.weightKgText?.trim()?.takeIf { it.isNotEmpty() }?.let {
+            "${PersianNormalizer.toPersianDigits(it)} کیلوگرم"
+          } ?: "ثبت نشده"
+        val heightDisplayFa =
+          childHeightCmText.trim().takeIf { it.isNotEmpty() }?.let {
+            "${PersianNormalizer.toPersianDigits(it)} سانتی‌متر"
+          } ?: "ثبت نشده"
+        val allergyDisplayFa =
+          profile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() } ?: "ثبت نشده"
+
+        SectionCard(modifier = Modifier.testTag("child_profile_overview_card")) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            Box(
               modifier =
                 Modifier
-                  .size(58.dp)
-                  .clip(RoundedCornerShape(16.dp))
-                  .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
-                  .border(1.4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.36f), RoundedCornerShape(16.dp))
-                  .padding(4.dp),
-            )
-            Column(modifier = Modifier.weight(1f)) {
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-              ) {
-                Text("پروفایل فرزند من", style = MaterialTheme.typography.headlineSmall)
-                Text("پرونده خصوصی", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-              }
-              Text(
-                text =
-                  if (currentUser != null) {
-                    "همگام‌سازی امن با حساب گوگل فعال است؛ اطلاعات فقط پس از رضایت والد در مسیر خصوصی کاربر ذخیره می‌شود."
-                  } else {
-                    "اطلاعات روی این دستگاه نگهداری می‌شوند و بدون درخواست و رضایت صریح شما به حساب گوگل دیگری منتقل نمی‌شوند."
-                  },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  .size(48.dp)
+                  .clip(CircleShape)
+                  .background(ManoTheme.colors.sage.surface)
+                  .border(1.dp, ManoTheme.colors.sage.border, CircleShape),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.ChildCare,
+                contentDescription = null,
+                tint = ManoTheme.colors.sage.accent,
+                modifier = Modifier.size(26.dp),
               )
             }
-          }
-        }
-      }
-
-      item {
-        CloudSyncAuthCard(
-          currentUser = currentUser,
-          titleFa = "ورود با گوگل برای همگام‌سازی پروفایل کودک",
-          descriptionFa = "با اتصال حساب گوگل، پروفایل کودک به‌صورت اختصاصی و ایمن در فضای ابری ذخیره می‌شود.",
-          onAuthSuccess = onCloudAuthSuccess,
-          onAuthError = onCloudAuthError,
-          onSignedOut = onSignedOut,
-        )
-      }
-
-      item {
-        val effectiveSyncStatus =
-          when {
-            currentUser == null -> ProfileSyncStatus.LOCAL_ONLY
-            pendingCloudSync && profileSyncDiagnostic.status == ProfileSyncStatus.SYNCED -> ProfileSyncStatus.PENDING_CLOUD_SYNC
-            pendingCloudSync && profileSyncDiagnostic.status == ProfileSyncStatus.LOCAL_ONLY -> ProfileSyncStatus.PENDING_CLOUD_SYNC
-            else -> profileSyncDiagnostic.status
-          }
-        val (badgeSurface, badgeBorder, badgeTextColor) =
-          when (effectiveSyncStatus) {
-            ProfileSyncStatus.LOCAL_ONLY ->
-              Triple(
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-                manoBorderColor(),
-                MaterialTheme.colorScheme.onSurfaceVariant,
-              )
-            ProfileSyncStatus.SYNCED ->
-              Triple(
-                manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.85f, darkAlpha = 0.22f),
-                manoSemanticAccent(SuccessEmerald, DarkSage).copy(alpha = 0.5f),
-                manoSemanticAccent(SuccessEmerald, DarkSage),
-              )
-            ProfileSyncStatus.PENDING_CLOUD_SYNC ->
-              Triple(
-                manoTintedSurface(CautionSurface, DarkGold, lightAlpha = 1f, darkAlpha = 0.20f),
-                manoSemanticAccent(CautionAmber, DarkGold).copy(alpha = 0.55f),
-                manoSemanticAccent(CautionAmber, DarkGold),
-              )
-            ProfileSyncStatus.SYNC_ERROR ->
-              Triple(
-                manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 1f, darkAlpha = 0.20f),
-                manoSemanticAccent(DangerCrimson, DarkCoral).copy(alpha = 0.55f),
-                manoSemanticAccent(DangerCrimson, DarkCoral),
-              )
-          }
-        val showRetryButton =
-          currentUser != null &&
-            (pendingCloudSync ||
-              effectiveSyncStatus == ProfileSyncStatus.PENDING_CLOUD_SYNC ||
-              effectiveSyncStatus == ProfileSyncStatus.SYNC_ERROR)
-
-        Surface(
-          color = badgeSurface,
-          shape = RoundedCornerShape(16.dp),
-          border = BorderStroke(1.dp, badgeBorder),
-          modifier =
-            Modifier.fillMaxWidth().let { base ->
-              if (showRetryButton) base.testTag("child_profile_offline_sync_banner") else base
-            },
-        ) {
-          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
               Text(
-                text = "وضعیت همگام‌سازی پرونده کودک",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
+                text = displayAlias,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = ManoTheme.colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
               )
-              Surface(
-                color = badgeTextColor.copy(alpha = 0.14f),
-                shape = RoundedCornerShape(50),
-                border = BorderStroke(1.dp, badgeTextColor.copy(alpha = 0.35f)),
-                modifier = Modifier.testTag("child_sync_status_badge"),
+              Text(
+                text = ageDisplayFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = ManoTheme.colors.muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
+            Surface(
+              onClick = { backupScope.launch { listState.animateScrollToItem(6) } },
+              color = ManoTheme.colors.sage.surface,
+              shape = RoundedCornerShape(50),
+              border = BorderStroke(1.dp, ManoTheme.colors.sage.border),
+              shadowElevation = 0.dp,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_overview_edit_btn"),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
               ) {
+                Icon(
+                  imageVector = Icons.Rounded.Edit,
+                  contentDescription = null,
+                  tint = ManoTheme.colors.sage.ink,
+                  modifier = Modifier.size(15.dp),
+                )
                 Text(
-                  text = effectiveSyncStatus.labelFa,
-                  style = MaterialTheme.typography.labelSmall,
+                  text = "ویرایش پروفایل",
+                  style = MaterialTheme.typography.labelMedium,
                   fontWeight = FontWeight.Bold,
-                  color = badgeTextColor,
-                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                  color = ManoTheme.colors.sage.ink,
                 )
               }
             }
+          }
 
-            val detailFa =
-              when {
-                currentUser == null ->
-                  "پرونده فقط روی همین دستگاه ذخیره می‌شود. پس از ورود با حساب گوگل می‌توانید همگام‌سازی ابری را فعال کنید."
-                !profileSyncDiagnostic.messageFa.isNullOrBlank() ->
-                  profileSyncDiagnostic.messageFa
-                pendingCloudSync ->
-                  "پرونده روی گوشی ذخیره شد و به محض اتصال پایدار با حساب ابری همگام می‌شود."
-                effectiveSyncStatus == ProfileSyncStatus.SYNCED ->
-                  "آخرین تغییرات پرونده با حساب ابری گوگل همگام‌سازی شده است."
-                else ->
-                  "حساب گوگل متصل است؛ پس از ذخیره یا ویرایش پروفایل، وضعیت همگام‌سازی نمایش داده می‌شود."
-              }
-            Text(
-              text = detailFa,
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            if (currentUser != null && profileSyncDiagnostic.errorKind != ProfileSyncErrorKind.NONE) {
-              val kindHintFa =
-                when (profileSyncDiagnostic.errorKind) {
-                  ProfileSyncErrorKind.NETWORK -> "علت احتمالی: ناپایداری شبکه یا قطع اینترنت"
-                  ProfileSyncErrorKind.AUTH -> "علت احتمالی: نیاز به بازنشانی ورود با گوگل"
-                  ProfileSyncErrorKind.VALIDATION -> "علت احتمالی: خطای اعتبارسنجی مقادیر پرونده"
-                  ProfileSyncErrorKind.STORAGE -> "علت احتمالی: خطای ذخیره‌سازی ابری"
-                  ProfileSyncErrorKind.NONE -> ""
-                }
-              Text(
-                text = kindHintFa,
-                style = MaterialTheme.typography.labelSmall,
-                color = badgeTextColor,
-                fontWeight = FontWeight.SemiBold,
+          Surface(
+            color = ManoTheme.colors.background,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, manoBorderColor()),
+            shadowElevation = 0.dp,
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(vertical = 10.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              ChildOverviewMetricColumn(
+                labelFa = "وزن",
+                valueFa = weightDisplayFa,
+                icon = Icons.Rounded.Scale,
+                accentColor = ManoTheme.colors.sage.accent,
+                modifier = Modifier.weight(1f),
               )
-            }
-
-            if (showRetryButton) {
-              ManoButton(
-                text = if (isSyncingOfflineQueue) "در حال همگام‌سازی با ابر..." else "همگام‌سازی الان با ابر",
-                onClick = onRetryCloudSync,
-                variant = ManoButtonVariant.Secondary,
-                enabled = !isSyncingOfflineQueue,
-                loading = isSyncingOfflineQueue,
-                fullWidth = true,
-                testTag = "child_profile_retry_sync_btn",
+              VerticalDivider(color = manoBorderColor())
+              ChildOverviewMetricColumn(
+                labelFa = "قد",
+                valueFa = heightDisplayFa,
+                icon = Icons.Rounded.Straighten,
+                accentColor = ManoTheme.colors.sky.accent,
+                modifier = Modifier.weight(1f),
+              )
+              VerticalDivider(color = manoBorderColor())
+              ChildOverviewMetricColumn(
+                labelFa = "حساسیت",
+                valueFa = allergyDisplayFa,
+                icon = Icons.Rounded.WarningAmber,
+                accentColor = ManoTheme.colors.coral.accent,
+                modifier = Modifier.weight(1f),
               )
             }
           }
         }
       }
+
+      // 2. 2x2 Quick Care Hub (item index 2)
+      item {
+        val medsSubtitle =
+          if (treatmentPlanMedCount > 0) {
+            "${PersianNormalizer.toPersianDigits(treatmentPlanMedCount.toString())} داروی فعال"
+          } else {
+            "داروها و یادآورها"
+          }
+        val allergySubtitle =
+          profile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() } ?: "حساسیت و سپر فاویسم"
+        val visitsSubtitle =
+          "${PersianNormalizer.toPersianDigits(savedVisitDraftsCount.toString())} پیش‌نویس و رشد"
+
+        Column(
+          modifier = Modifier.fillMaxWidth().testTag("child_quick_hub"),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            ChildQuickHubTile(
+              titleFa = "داروها و برنامه درمانی",
+              subtitleFa = medsSubtitle,
+              icon = Icons.Rounded.Medication,
+              family = ManoTheme.colors.sage,
+              onClick = onOpenTreatmentPlan,
+              modifier = Modifier.weight(1f).testTag("child_hub_meds"),
+            )
+            ChildQuickHubTile(
+              titleFa = "آلرژی‌ها و فاویسم",
+              subtitleFa = allergySubtitle,
+              icon = Icons.Rounded.WarningAmber,
+              family = ManoTheme.colors.coral,
+              onClick = onOpenMedicines,
+              modifier = Modifier.weight(1f).testTag("child_hub_allergies"),
+            )
+          }
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            ChildQuickHubTile(
+              titleFa = "واکسن‌ها",
+              subtitleFa = "تقویم واکسیناسیون",
+              icon = Icons.Rounded.Vaccines,
+              family = ManoTheme.colors.sky,
+              onClick = onOpenVaccinesSchedule,
+              modifier = Modifier.weight(1f).testTag("child_hub_vaccines"),
+            )
+            ChildQuickHubTile(
+              titleFa = "رشد و سوابق ویزیت",
+              subtitleFa = visitsSubtitle,
+              icon = Icons.Rounded.EventNote,
+              family = ManoTheme.colors.lavender,
+              onClick = onOpenGrowthTracker,
+              modifier = Modifier.weight(1f).testTag("child_hub_visits_growth"),
+            )
+          }
+        }
+      }
+
+      // 3. Compact Emergency Vital Info Bar (item index 3)
+      item {
+        val emergencySubtitle =
+          profile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() }?.let {
+            "حساسیت ثبت‌شده: $it · مشاهده راهنمای اورژانس ۱۱۵"
+          } ?: "کپی مشخصات فوری کودک و راهنمای شرایط اورژانسی ۱۱۵"
+
+        Surface(
+          onClick = { onOpenEmergency?.invoke() ?: onOpenFeverCalculator() },
+          color = ManoTheme.colors.coral.surface,
+          shape = RoundedCornerShape(18.dp),
+          border = BorderStroke(1.dp, ManoTheme.colors.coral.border),
+          shadowElevation = 0.dp,
+          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("child_emergency_info_bar"),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            Box(
+              modifier =
+                Modifier
+                  .size(40.dp)
+                  .clip(RoundedCornerShape(12.dp))
+                  .background(ManoTheme.colors.card),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.WarningAmber,
+                contentDescription = null,
+                tint = ManoTheme.colors.coral.accent,
+                modifier = Modifier.size(22.dp),
+              )
+            }
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text(
+                text = "اطلاعات اضطراری و نکات حیاتی",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = ManoTheme.colors.coral.ink,
+              )
+              Text(
+                text = emergencySubtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = ManoTheme.colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
+            Icon(
+              imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+              contentDescription = null,
+              tint = ManoTheme.colors.coral.accent,
+              modifier = Modifier.size(20.dp),
+            )
+          }
+        }
+      }
+
+      // 4. Parent Quick Notes Card (item index 4)
+      item {
+        SectionCard(modifier = Modifier.testTag("child_parent_notes_card")) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Box(
+              modifier =
+                Modifier
+                  .size(40.dp)
+                  .clip(RoundedCornerShape(12.dp))
+                  .background(ManoTheme.colors.olive.surface)
+                  .border(1.dp, ManoTheme.colors.olive.border, RoundedCornerShape(12.dp)),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.NoteAdd,
+                contentDescription = null,
+                tint = ManoTheme.colors.olive.accent,
+                modifier = Modifier.size(20.dp),
+              )
+            }
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text(
+                text = "یادداشت والدین",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.ExtraBold,
+                color = ManoTheme.colors.ink,
+              )
+              Text(
+                text = "ثبت نکات، تغییرات علائم و یادآوری‌های ویزیت",
+                style = MaterialTheme.typography.bodySmall,
+                color = ManoTheme.colors.muted,
+              )
+            }
+            Surface(
+              onClick = {
+                if (onSaveParentNote != null) {
+                  noteComposerOpen = !noteComposerOpen
+                } else {
+                  onOpenVisitDrafts()
+                }
+              },
+              color = ManoTheme.colors.olive.surface,
+              shape = RoundedCornerShape(50),
+              border = BorderStroke(1.dp, ManoTheme.colors.olive.border),
+              shadowElevation = 0.dp,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("child_parent_note_toggle_btn"),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Rounded.Add,
+                  contentDescription = null,
+                  tint = ManoTheme.colors.olive.ink,
+                  modifier = Modifier.size(16.dp),
+                )
+                Text(
+                  text = if (noteComposerOpen) "بستن" else "ثبت جدید",
+                  style = MaterialTheme.typography.labelMedium,
+                  fontWeight = FontWeight.Bold,
+                  color = ManoTheme.colors.olive.ink,
+                )
+              }
+            }
+          }
+
+          if (noteComposerOpen && onSaveParentNote != null) {
+            Surface(
+              color = ManoTheme.colors.background,
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(1.dp, manoBorderColor()),
+              shadowElevation = 0.dp,
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                ManoInput(
+                  value = parentNoteTitleFa,
+                  onValueChange = { parentNoteTitleFa = it },
+                  label = "عنوان کوتاه (مثلاً شروع سرفه خفیف)",
+                  testTag = "child_parent_note_title_input",
+                )
+                ManoInput(
+                  value = parentNoteBodyFa,
+                  onValueChange = { parentNoteBodyFa = it },
+                  label = "توضیح مشاهده یا نکته مهم برای پزشک و داروساز",
+                  singleLine = false,
+                  testTag = "child_parent_note_body_input",
+                )
+                ManoButton(
+                  text = "ذخیره یادداشت در پرونده",
+                  onClick = {
+                    val cleanBody = parentNoteBodyFa.trim()
+                    if (cleanBody.isNotEmpty()) {
+                      onSaveParentNote(
+                        parentNoteTitleFa.trim().ifEmpty { "یادداشت والدین" },
+                        cleanBody,
+                      )
+                      parentNoteTitleFa = ""
+                      parentNoteBodyFa = ""
+                      noteComposerOpen = false
+                    }
+                  },
+                  variant = ManoButtonVariant.Primary,
+                  enabled = parentNoteBodyFa.trim().isNotEmpty(),
+                  fullWidth = true,
+                  testTag = "child_parent_note_save_btn",
+                )
+              }
+            }
+          }
+
+          Surface(
+            color = ManoTheme.colors.background,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, manoBorderColor()),
+            shadowElevation = 0.dp,
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Column(
+              modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+              val hasNote = !latestParentNoteBodyFa.isNullOrBlank() || !latestParentNoteTitleFa.isNullOrBlank()
+              if (hasNote) {
+                Row(
+                  modifier = Modifier.fillMaxWidth(),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Text(
+                    text = latestParentNoteTitleFa?.takeIf { it.isNotBlank() } ?: "آخرین یادداشت",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = ManoTheme.colors.ink,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                  )
+                  if (!latestParentNoteDateFa.isNullOrBlank()) {
+                    Text(
+                      text = latestParentNoteDateFa,
+                      style = MaterialTheme.typography.labelSmall,
+                      color = ManoTheme.colors.muted,
+                    )
+                  }
+                }
+                if (!latestParentNoteBodyFa.isNullOrBlank()) {
+                  Text(
+                    text = latestParentNoteBodyFa,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ManoTheme.colors.muted,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                }
+              } else {
+                Text(
+                  text = "هنوز یادداشتی ثبت نشده است. با دکمه «ثبت جدید» می‌توانید مشاهدات روزانه کودک را اینجا نگه دارید.",
+                  style = MaterialTheme.typography.bodySmall,
+                  color = ManoTheme.colors.muted,
+                )
+              }
+            }
+          }
+        }
+      }
+
+
 
       item {
         SectionCard(modifier = Modifier.testTag("child_archive_summary_card")) {
@@ -1677,6 +1955,187 @@ fun MyChildScreen(
           }
         }
       }
+
+      item { LabRangeWorksheetNative() }
+
+      item {
+        SectionCard {
+          Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            androidx.compose.foundation.Image(
+              painter = androidx.compose.ui.res.painterResource(id = R.drawable.mano_orbit_calm),
+              contentDescription = "شخصیت مانو کید در پروفایل کودک",
+              contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+              modifier =
+                Modifier
+                  .size(58.dp)
+                  .clip(RoundedCornerShape(16.dp))
+                  .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
+                  .border(1.4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.36f), RoundedCornerShape(16.dp))
+                  .padding(4.dp),
+            )
+            Column(modifier = Modifier.weight(1f)) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Text("پروفایل فرزند من", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("پرونده خصوصی", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+              }
+              Text(
+                text =
+                  if (currentUser != null) {
+                    "همگام‌سازی امن با حساب گوگل فعال است؛ اطلاعات فقط پس از رضایت والد در مسیر خصوصی کاربر ذخیره می‌شود."
+                  } else {
+                    "اطلاعات روی این دستگاه نگهداری می‌شوند و بدون درخواست و رضایت صریح شما به حساب گوگل دیگری منتقل نمی‌شوند."
+                  },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+        }
+      }
+
+      item {
+        CloudSyncAuthCard(
+          currentUser = currentUser,
+          titleFa = "ورود با گوگل برای همگام‌سازی پروفایل کودک",
+          descriptionFa = "با اتصال حساب گوگل، پروفایل کودک به‌صورت اختصاصی و ایمن در فضای ابری ذخیره می‌شود.",
+          onAuthSuccess = onCloudAuthSuccess,
+          onAuthError = onCloudAuthError,
+          onSignedOut = onSignedOut,
+        )
+      }
+
+      item {
+        val effectiveSyncStatus =
+          when {
+            currentUser == null -> ProfileSyncStatus.LOCAL_ONLY
+            pendingCloudSync && profileSyncDiagnostic.status == ProfileSyncStatus.SYNCED -> ProfileSyncStatus.PENDING_CLOUD_SYNC
+            pendingCloudSync && profileSyncDiagnostic.status == ProfileSyncStatus.LOCAL_ONLY -> ProfileSyncStatus.PENDING_CLOUD_SYNC
+            else -> profileSyncDiagnostic.status
+          }
+        val (badgeSurface, badgeBorder, badgeTextColor) =
+          when (effectiveSyncStatus) {
+            ProfileSyncStatus.LOCAL_ONLY ->
+              Triple(
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                manoBorderColor(),
+                MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            ProfileSyncStatus.SYNCED ->
+              Triple(
+                manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.85f, darkAlpha = 0.22f),
+                manoSemanticAccent(SuccessEmerald, DarkSage).copy(alpha = 0.5f),
+                manoSemanticAccent(SuccessEmerald, DarkSage),
+              )
+            ProfileSyncStatus.PENDING_CLOUD_SYNC ->
+              Triple(
+                manoTintedSurface(CautionSurface, DarkGold, lightAlpha = 1f, darkAlpha = 0.20f),
+                manoSemanticAccent(CautionAmber, DarkGold).copy(alpha = 0.55f),
+                manoSemanticAccent(CautionAmber, DarkGold),
+              )
+            ProfileSyncStatus.SYNC_ERROR ->
+              Triple(
+                manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 1f, darkAlpha = 0.20f),
+                manoSemanticAccent(DangerCrimson, DarkCoral).copy(alpha = 0.55f),
+                manoSemanticAccent(DangerCrimson, DarkCoral),
+              )
+          }
+        val showRetryButton =
+          currentUser != null &&
+            (pendingCloudSync ||
+              effectiveSyncStatus == ProfileSyncStatus.PENDING_CLOUD_SYNC ||
+              effectiveSyncStatus == ProfileSyncStatus.SYNC_ERROR)
+
+        Surface(
+          color = badgeSurface,
+          shape = RoundedCornerShape(16.dp),
+          border = BorderStroke(1.dp, badgeBorder),
+          modifier =
+            Modifier.fillMaxWidth().let { base ->
+              if (showRetryButton) base.testTag("child_profile_offline_sync_banner") else base
+            },
+        ) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Text(
+                text = "وضعیت همگام‌سازی پرونده کودک",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+              Surface(
+                color = badgeTextColor.copy(alpha = 0.14f),
+                shape = RoundedCornerShape(50),
+                border = BorderStroke(1.dp, badgeTextColor.copy(alpha = 0.35f)),
+                modifier = Modifier.testTag("child_sync_status_badge"),
+              ) {
+                Text(
+                  text = effectiveSyncStatus.labelFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = badgeTextColor,
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+              }
+            }
+
+            val detailFa =
+              when {
+                currentUser == null ->
+                  "پرونده فقط روی همین دستگاه ذخیره می‌شود. پس از ورود با حساب گوگل می‌توانید همگام‌سازی ابری را فعال کنید."
+                !profileSyncDiagnostic.messageFa.isNullOrBlank() ->
+                  profileSyncDiagnostic.messageFa
+                pendingCloudSync ->
+                  "پرونده روی گوشی ذخیره شد و به محض اتصال پایدار با حساب ابری همگام می‌شود."
+                effectiveSyncStatus == ProfileSyncStatus.SYNCED ->
+                  "آخرین تغییرات پرونده با حساب ابری گوگل همگام‌سازی شده است."
+                else ->
+                  "حساب گوگل متصل است؛ پس از ذخیره یا ویرایش پروفایل، وضعیت همگام‌سازی نمایش داده می‌شود."
+              }
+            Text(
+              text = detailFa,
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            if (currentUser != null && profileSyncDiagnostic.errorKind != ProfileSyncErrorKind.NONE) {
+              val kindHintFa =
+                when (profileSyncDiagnostic.errorKind) {
+                  ProfileSyncErrorKind.NETWORK -> "علت احتمالی: ناپایداری شبکه یا قطع اینترنت"
+                  ProfileSyncErrorKind.AUTH -> "علت احتمالی: نیاز به بازنشانی ورود با گوگل"
+                  ProfileSyncErrorKind.VALIDATION -> "علت احتمالی: خطای اعتبارسنجی مقادیر پرونده"
+                  ProfileSyncErrorKind.STORAGE -> "علت احتمالی: خطای ذخیره‌سازی ابری"
+                  ProfileSyncErrorKind.NONE -> ""
+                }
+              Text(
+                text = kindHintFa,
+                style = MaterialTheme.typography.labelSmall,
+                color = badgeTextColor,
+                fontWeight = FontWeight.SemiBold,
+              )
+            }
+
+            if (showRetryButton) {
+              ManoButton(
+                text = if (isSyncingOfflineQueue) "در حال همگام‌سازی با ابر..." else "همگام‌سازی الان با ابر",
+                onClick = onRetryCloudSync,
+                variant = ManoButtonVariant.Secondary,
+                enabled = !isSyncingOfflineQueue,
+                loading = isSyncingOfflineQueue,
+                fullWidth = true,
+                testTag = "child_profile_retry_sync_btn",
+              )
+            }
+          }
+        }
+      }
       item {
         SectionCard(modifier = Modifier.testTag("android_local_backup_card")) {
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1776,6 +2235,114 @@ private fun ArchiveCounterTile(
         style = MaterialTheme.typography.titleLarge.copy(fontFeatureSettings = "tnum"),
         fontWeight = FontWeight.ExtraBold,
         color = if (isEmpty) MaterialTheme.colorScheme.onSurfaceVariant else accentColor,
+      )
+    }
+  }
+}
+
+@Composable
+private fun ChildOverviewMetricColumn(
+  labelFa: String,
+  valueFa: String,
+  icon: ImageVector,
+  accentColor: Color,
+  modifier: Modifier = Modifier,
+) {
+  Column(
+    modifier = modifier.padding(horizontal = 8.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(4.dp),
+  ) {
+    Row(
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+      Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = accentColor,
+        modifier = Modifier.size(14.dp),
+      )
+      Text(
+        text = labelFa,
+        style = MaterialTheme.typography.labelMedium,
+        color = ManoTheme.colors.muted,
+      )
+    }
+    Text(
+      text = valueFa,
+      style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+      fontWeight = FontWeight.Bold,
+      color = ManoTheme.colors.ink,
+      textAlign = TextAlign.Center,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+    )
+  }
+}
+
+@Composable
+private fun ChildQuickHubTile(
+  titleFa: String,
+  subtitleFa: String,
+  icon: ImageVector,
+  family: ManoColorFamily,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  Surface(
+    onClick = onClick,
+    color = ManoTheme.colors.card,
+    shape = RoundedCornerShape(18.dp),
+    border = BorderStroke(1.dp, family.border),
+    shadowElevation = 0.dp,
+    modifier = modifier.minimumInteractiveComponentSize().heightIn(min = 82.dp),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+      Box(
+        modifier =
+          Modifier
+            .size(38.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(family.surface),
+        contentAlignment = Alignment.Center,
+      ) {
+        Icon(
+          imageVector = icon,
+          contentDescription = null,
+          tint = family.accent,
+          modifier = Modifier.size(20.dp),
+        )
+      }
+      Column(
+        modifier = Modifier.weight(1f),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+      ) {
+        Text(
+          text = titleFa,
+          style = MaterialTheme.typography.labelLarge,
+          fontWeight = FontWeight.Bold,
+          color = ManoTheme.colors.ink,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+          text = subtitleFa,
+          style = MaterialTheme.typography.bodySmall,
+          color = ManoTheme.colors.muted,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+      }
+      Icon(
+        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+        contentDescription = null,
+        tint = ManoTheme.colors.muted,
+        modifier = Modifier.size(18.dp),
       )
     }
   }
