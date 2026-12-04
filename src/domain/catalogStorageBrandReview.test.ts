@@ -194,3 +194,11 @@ test('new exact-variant storage evidence does not transfer open-bottle or prepar
  const fer=productStorageEvidence('family:vitabiotics-feroglobin-b12-liquid-200');assert.ok(fer);assert.match(fer.discard,/۸ هفته.*نه مهلت تأییدشده/);
  const fef= catalogIdentityConflict('base:intrapharm-fefol-kids');assert.ok(fef);assert.match(fef.reason,/دو قدرت ۷ و ۱۴/);assert.equal(fef.clinicalApproved,false);
 });
+
+
+test('Fefol Kids exact 7 mg/mL storage is conditional and 14 mg remains locked',()=>{
+ const r=productStorageEvidence('base:intrapharm-fefol-kids');assert.ok(r);
+ assert.match(r.before,/فقط.*۷ mg\/mL/);assert.match(r.after,/یخچال/);assert.match(r.discard,/۱۵ روز.*۱۴ میلی‌گرمی.*تأیید نشده/);
+ const c=catalogIdentityConflict('base:intrapharm-fefol-kids');assert.ok(c);assert.equal(c.clinicalApproved,false);assert.match(c.reason,/ففولیپو.*کپسول/);
+ assert.equal(data.items.find(p=>p.key==='base:intrapharm-fefol-kids')?.reportedIdentity?.strength,null);
+});

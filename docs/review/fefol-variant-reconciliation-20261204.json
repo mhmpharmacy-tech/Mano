@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "mode": "variant_identity_candidates_review_only",
+  "reviewDate": "2026-12-04",
+  "catalogSnapshot": "beeed7bc7047d9bb2a2e5807ee2fd616977ebd89",
+  "legacyKey": "base:intrapharm-fefol-kids",
+  "policy": "Candidate IDs are not catalog keys. Never count as confirmed distinct marketed SKUs, auto-merge, copy photos, transfer storage or enable dosing. Flavor is not a strength discriminator. Resolve exact carton identity and volume basis before upstream catalog reconciliation.",
+  "variants": [
+    {
+      "candidateId": "fefol-kids-7",
+      "brand": "Fefol Kids",
+      "reportedStrengthMg": 7,
+      "reportedConcentrationMgMl": 7,
+      "packMl": 15,
+      "reportedForm": "oral drops",
+      "flavorsFa": [
+        "وانیل",
+        "توت‌فرنگی",
+        "بدون طعم",
+        "بستنی",
+        "پشمک",
+        "پرتقال",
+        "شکلات"
+      ],
+      "sourceUrls": [
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
+        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86/",
+        "https://darunet.com/product/interpharm-fefol-kids-drops/"
+      ],
+      "storage": {
+        "scope": "manufacturer page; exact 7 mg/mL Fefol Kids only",
+        "beforeMaxCExclusive": 25,
+        "after": "refrigerate",
+        "afterDays": 15,
+        "refrigeratorTemperatureRange": null
+      },
+      "blocker": "Physical package strength and version match; legacy key currently ambiguous",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "catalogActivationAllowed": false
+    },
+    {
+      "candidateId": "fefol-kids-14",
+      "brand": "Fefol Kids",
+      "reportedStrengthMg": 14,
+      "reportedConcentrationMgMl": null,
+      "packMl": 15,
+      "reportedForm": "oral drops",
+      "flavorsFa": [
+        "پرتقال",
+        "پشمک",
+        "توت‌فرنگی",
+        "شکلات",
+        "بدون طعم"
+      ],
+      "sourceUrls": [
+        "https://fefolfamily.com/fefol-kids/",
+        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86/"
+      ],
+      "storage": null,
+      "blocker": "Volume basis and exact carton unknown; cannot transfer 7 mg/mL storage or dosing",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "catalogActivationAllowed": false
+    },
+    {
+      "candidateId": "fefolipo-7",
+      "brand": "Fefolipo",
+      "reportedStrengthMg": 7,
+      "reportedConcentrationMgMl": null,
+      "packMl": 15,
+      "reportedForm": null,
+      "flavorsFa": [
+        "بستنی",
+        "وانیل"
+      ],
+      "sourceUrls": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolipo-7mg-drops/"
+      ],
+      "storage": {
+        "scope": "manufacturer page; general storage only",
+        "beforeMaxCExclusive": 25,
+        "after": null,
+        "afterDays": null,
+        "refrigeratorTemperatureRange": null
+      },
+      "blocker": "Manufacturer page calls product drops but specification says capsule; exact carton, strength basis and commercial identity relative to Fefol Kids unresolved",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "catalogActivationAllowed": false
+    },
+    {
+      "candidateId": "fefolipo-14",
+      "brand": "Fefolipo",
+      "reportedStrengthMg": 14,
+      "reportedConcentrationMgMl": null,
+      "packMl": 15,
+      "reportedForm": null,
+      "flavorsFa": [
+        "بستنی",
+        "وانیل"
+      ],
+      "sourceUrls": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolipo-14mg-drops/"
+      ],
+      "storage": {
+        "scope": "manufacturer page; general storage only",
+        "beforeMaxCExclusive": 25,
+        "after": null,
+        "afterDays": null,
+        "refrigeratorTemperatureRange": null
+      },
+      "blocker": "Manufacturer page calls product drops but specification says capsule; exact carton, strength basis and commercial identity relative to Fefol Kids unresolved",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "catalogActivationAllowed": false
+    }
+  ]
+}
