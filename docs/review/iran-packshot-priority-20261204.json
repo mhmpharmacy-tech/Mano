@@ -68,13 +68,25 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/"
+        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/",
+        "https://sabads.com/product/viva-kids-multivitamin-drops/",
+        "https://ebneyamin.ir/Store/viva-kids-multivitamin-drops-30-ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_RETAIL_PAGE_MATCH_IMAGE_ACCESS_BLOCKED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+        "imageAccess": "unavailable_in_web_inspection",
+        "note": "Iran retailer page identifies orange-flavor multivitamin 30 mL, not A+D, Ferosis or 200 mL syrup. Retail image URL could not be opened; Vietnamese market image is not accepted as proof of the Iranian carton.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:tamavir-60-75",
@@ -110,13 +122,26 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+        "https://darunex.com/product/folimax-alton-folic-acid-drops/",
+        "https://darunet.com/product/alltone-folimax/",
+        "https://alltone.info/products/folimax/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_RETAIL_PAGE_MATCH_IMAGE_ACCESS_BLOCKED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+        "imageAccess": "unavailable_in_web_inspection",
+        "note": "Iran retailer identifies 30 mL folic acid drops, 400 mcg/mL reported. Iranian image endpoint inaccessible. Manufacturer image https://alltone.info/wp-content/uploads/2023/07/Folimax.jpg visually shows pink carton, amber 30 mL bottle and pink dropper; exact local variant not visually confirmed.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:dayonix-irofix-drops-30",
@@ -131,13 +156,26 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+        "https://digionlinepharmacy.com/product/irofix-drops/",
+        "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_RETAIL_PAGE_MATCH_IMAGE_ACCESS_BLOCKED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "retailImageCandidate": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
+        "imageAccess": "unavailable_in_web_inspection",
+        "note": "Iran retailer identifies regular 30 mL drops with iron and D3, not Forte or syrup. Image endpoint inaccessible. Foreign market red package visually found but not accepted as Iranian pack evidence.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:peliom-behshad",
