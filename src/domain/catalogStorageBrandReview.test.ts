@@ -190,7 +190,7 @@ test('new exact-variant storage evidence does not transfer open-bottle or prepar
  for(const k of ['family:chymublock-kimazi-5','family:chymublock-kimazi-10']){
   const r=productStorageEvidence(k);assert.ok(r);assert.match(r.before,/۳۰/);assert.match(r.discard,/مشخص نشده/);
  }
- const syrup=productStorageEvidence('family:dayonix-irofix-syrup-150');assert.ok(syrup);assert.match(syrup.after,/الزام یخچال.*گزارش نشده/);assert.match(syrup.discard,/مشخص نشده/);assert.notEqual(syrup.discard,productStorageEvidence('family:dayonix-irofix-drops-30')?.discard);
+ const syrup=productStorageEvidence('family:dayonix-irofix-syrup-150');assert.ok(syrup);assert.match(syrup.after,/تعارض منابع ثانویه.*زیر ۲۵ درجه.*یخچال/);assert.match(syrup.discard,/۳۰ روز.*تأیید نشده/);assert.notEqual(syrup.discard,productStorageEvidence('family:dayonix-irofix-drops-30')?.discard);
  const fer=productStorageEvidence('family:vitabiotics-feroglobin-b12-liquid-200');assert.ok(fer);assert.match(fer.discard,/۸ هفته.*نه مهلت تأییدشده/);
  const fef= catalogIdentityConflict('base:intrapharm-fefol-kids');assert.ok(fef);assert.match(fef.reason,/دو قدرت ۷ و ۱۴/);assert.equal(fef.clinicalApproved,false);
 });
@@ -224,4 +224,12 @@ test('Sam Health and Vitaglobin storage remains provisional and exact-product sc
  const a=productStorageEvidence('family:sam-health-colostrum-lysine-30');assert.ok(a);assert.match(a.before,/۳۰ درجه/);assert.match(a.discard,/مشخص نشده/);
  const b=productStorageEvidence('family:vitane-vitaglobin-tonic-200');assert.ok(b);assert.match(b.discard,/۳۰ روز.*نیست/);assert.match(b.after,/الزام یخچال مشخص نشده/);
  assert.equal(productStorageEvidence('family:nan-althera'),undefined);
+});
+
+
+test('Feroglobin local and UK storage conflicts stay version-specific',()=>{
+ const b=productStorageEvidence('family:vitabiotics-feroglobin-b12-liquid-200');const p=productStorageEvidence('family:vitabiotics-feroglobin-plus-liquid-200');assert.ok(b&&p);
+ for(const r of [b,p]){assert.match(r.after,/تعارض بین بازارها.*خارج از یخچال.*در یخچال/);assert.match(r.after,/تأیید نشده/);}
+ assert.match(p.discard,/۳ ماه.*۸ هفته.*تأیید نشده/);assert.notEqual(b.discard,p.discard);
+ assert.equal(catalogIdentityConflict('family:vitabiotics-feroglobin-plus-liquid-200')?.clinicalApproved,false);
 });

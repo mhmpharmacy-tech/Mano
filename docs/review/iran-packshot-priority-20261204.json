@@ -107,6 +107,22 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "latestAcquisition": {
+        "sourceRun": 47366332503,
+        "sourceArtifact": 15855829293,
+        "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+        "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+        "originalBytesInspectedInThisPass": true,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false,
+        "originalSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+        "width": 720,
+        "height": 720,
+        "observed": "Bottle front explicitly reads VivaKids Drops Multivitamin, 30 mL, Orange Flavour. Exact retail candidate unchanged; back label not verified.",
+        "archiveDigestVerified": true,
+        "visualReview": "READABLE_FRONT_IDENTITY_CANDIDATE_ALREADY_PREPARED"
       }
     },
     {
@@ -155,13 +171,14 @@
         "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
         "https://darunex.com/product/folimax-alton-folic-acid-drops/",
         "https://darunet.com/product/alltone-folimax/",
-        "https://alltone.info/products/folimax/"
+        "https://alltone.info/products/folimax/",
+        "https://alltone.info/index.php/folimax/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "LOW_RESOLUTION_REFERENCE_INSPECTED_VARIANT_NOT_CONFIRMED",
+      "status": "READABLE_IRANIAN_FRONT_REFERENCE_PENDING_ORIGINAL_ACQUISITION",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
@@ -181,6 +198,35 @@
         "width": 150,
         "height": 139,
         "observed": "Red carton with blue oval FOLIMAX wordmark, white chevron graphics. Strength, volume, manufacturer and exact variant not readable. Do not invent fine print or activate as exact candidate."
+      },
+      "latestAcquisition": {
+        "sourceRun": 47366332503,
+        "sourceArtifact": 15855829293,
+        "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+        "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+        "originalBytesInspectedInThisPass": true,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false,
+        "originalSha256": "8cd0a909a1b62816eda87205d987a5006562a4c0432a2619db55f6fea0c8ef55",
+        "width": 150,
+        "height": 139,
+        "observed": "Red carton with blue oval FOLIMAX wordmark and chevrons. Strength, volume and local manufacturer not legible.",
+        "archiveDigestVerified": true,
+        "visualReview": "LOW_RESOLUTION_NOT_EXACT_VARIANT_EVIDENCE"
+      },
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "iranian_retail_reference",
+        "sourcePageUrl": "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+        "imageUrl": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+        "observed": "720 × 720 retail image: red Persian Folimax carton, pink cap and separate pink dropper, amber bottle, Folic Acid (Vitamin B9), Lemon Flavor and 30 ml legible. Strength not legible. Retail source reports 400 mcg/mL but manufacturer page does not specify concentration.",
+        "originalAcquired": false,
+        "originalVisuallyInspected": false,
+        "candidatePrepared": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
       }
     },
     {
@@ -199,13 +245,16 @@
         "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
         "https://digionlinepharmacy.com/product/irofix-drops/",
         "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
-        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/"
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/",
+        "https://www.dayonixpharma.com/Irofix-Drops/",
+        "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/",
+        "https://sabads.com/product/dayonix-pharma-irofix-drops-30ml/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "IRAN_RETAIL_REFERENCE_ACQUISITION_TIMEOUT",
+      "status": "LOW_RESOLUTION_REFERENCE_INSPECTED_VARIANT_NOT_CONFIRMED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
@@ -218,7 +267,36 @@
         "additionalExactRetailImageUrl": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
         "acquisitionStatus": "FAILED_TIMEOUT",
         "sourceRun": 47355465032,
-        "sourceArtifact": 15851304403
+        "sourceArtifact": 15851304403,
+        "manufacturerCompositionEvidence": {
+          "source": "https://www.dayonixpharma.com/Irofix-Drops/",
+          "ironMgPerMl": 7,
+          "vitaminD3McgPerMl": 2.5,
+          "vitaminD3IUPerMl": 100,
+          "iranRetailCorroboration": "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/",
+          "localLabelVerified": false,
+          "clinicalApproved": false
+        },
+        "rejectedAlternateImage": {
+          "url": "https://api.sabads.com/api/v1/media/01KXWJ26PSZDWQNC7TX3SJM586/variants/product_main",
+          "reason": "High-resolution 720 × 720 retail image explicitly shows PHOENIX Irofix, not Dayonix. Do not reuse absent verified brand/packaging equivalence."
+        }
+      },
+      "latestAcquisition": {
+        "sourceRun": 47366332503,
+        "sourceArtifact": 15855829293,
+        "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+        "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+        "originalBytesInspectedInThisPass": true,
+        "photoApproved": false,
+        "labelVerified": false,
+        "assetImported": false,
+        "originalSha256": "dc10995084076c56ec7decf0fb6c4371df3deb6ee08f0f60fb104896fb07a4ec",
+        "width": 150,
+        "height": 150,
+        "observed": "Red carton, Dayonix Irofix Drops and Liposomal Iron visible; concentration, volume and full composition not reliably legible.",
+        "archiveDigestVerified": true,
+        "visualReview": "LOW_RESOLUTION_NOT_EXACT_VARIANT_EVIDENCE"
       }
     },
     {
@@ -271,7 +349,8 @@
         "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
         "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
         "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
-        "https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/"
+        "https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/",
+        "https://baladdaroo.com/product/peliom-plus-syrup-behshad-darou/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
@@ -280,7 +359,7 @@
       "status": "IRAN_PRODUCT_PAGE_FOUND_EXACT_IMAGE_UNRESOLVED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
-        "note": "Iranian product pages report 120 mL Pelargonium plus ivy. Image search returned ordinary Peliom, not Plus. No reuse, no invented carton. Exact image still unverified.",
+        "note": "Independent Iranian listing reports Pelargonium root dry extract 0.244 g and ivy leaf dry extract 0.7 g per 100 mL. No image or label inspection; do not transfer this formulation to ordinary Peliom.",
         "referenceImageInspected": false,
         "assetImported": false,
         "photoApproved": false,
@@ -581,27 +660,32 @@
       "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
       "group": "supplement",
       "reportedIdentity": {
-        "active": null,
+        "active": "طبق جدول سازنده: آهن المنتال ۱۵ mg و زینک ۳٫۵ mg در ۵ mL به همراه ویتامین‌ها؛ نسخه فیزیکی هنوز تأیید نشده",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
+        "manufacturer": "افق تولید دارو پارس",
         "authorizationHolder": null
       },
       "referenceCandidates": [
         "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
-        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/"
+        "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/",
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "REFERENCE_IMAGE_UNAVAILABLE_PENDING_INSPECTION",
+      "status": "MANUFACTURER_STRAWBERRY_REFERENCE_INSPECTED_PENDING_ACQUISITION",
       "visualEvidence": {
         "reviewDate": "2026-12-04",
         "sourceRole": "manufacturer_reference",
-        "imageUrl": "https://ofoghdarou.com/wp-content/uploads/2026/07/Fefol-Kids-Immunity-Orange-Supp-5.png",
-        "observed": "Manufacturer page identifies Iranian 120 mL syrup and iron-containing formulation; image endpoint could not be opened. No visual inspection; do not reconstruct yet.",
+        "imageUrl": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+        "sourcePageUrl": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
+        "observed": "Strawberry-flavor Fefol Kids + Immunity syrup, pink/green carton and matching amber bottle, 120 mL, 24 servings, Intrapharm and Ofogh Darou; flavorless variant not interchangeable for image identification.",
+        "originalAcquired": false,
+        "originalVisuallyInspected": false,
+        "candidatePrepared": false,
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
@@ -675,13 +759,22 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/"
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
+        "https://www.medicib.com/product/2711/%D9%81%D8%B1%D9%88%DA%AF%D9%84%D9%88%D8%A8%DB%8C%D9%86-%D8%A812-%D8%B4%D8%B1%D8%A8%D8%AA"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_PRODUCT_PAGE_FOUND_EXACT_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Iran 200 mL listing located; local production and import metadata are inconsistent in retailer listing. No physical carton or image visually verified.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     },
     {
       "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
@@ -696,13 +789,23 @@
         "authorizationHolder": null
       },
       "referenceCandidates": [
-        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/"
+        "https://www.davacenter.com/product/vitabiotics-feroglobin-liquid-200ml/",
+        "https://www.medicib.com/product/2710/%D9%81%D8%B1%D9%88%DA%AF%D9%84%D9%88%D8%A8%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3",
+        "https://digionlinepharmacy.com/product/feroglobin-plus-syrup/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "PENDING_EXACT_PACKSHOT_REFERENCE"
+      "status": "IRAN_PRODUCT_PAGE_FOUND_EXACT_IMAGE_UNRESOLVED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-04",
+        "note": "Iran 200 mL licensed formulation differs from UK adult-only Liquid Plus; exact local carton, formula and pediatric eligibility unverified.",
+        "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     }
   ]
 }

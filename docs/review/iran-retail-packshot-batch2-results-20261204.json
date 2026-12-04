@@ -13,5 +13,19 @@
     "VivaKids source bytes inspected and included unchanged in local five-candidate review archive.",
     "Folimax source thumbnail was inspected but is not exact-strength evidence and is not included in candidate registry.",
     "Irofix source timed out; alternate verified package reference is required."
-  ]
+  ],
+  "latestAcquisition": {
+    "sourceRun": 47366332503,
+    "sourceArtifact": 15855829293,
+    "archiveSha256": "6bf25c2a97cea953ab60a7efd3bf6763d21b022359b39ab433a39feeba6e6f4c",
+    "status": "REFERENCE_ACQUIRED_PENDING_VISUAL_REVIEW",
+    "originalBytesInspectedInThisPass": false,
+    "photoApproved": false,
+    "labelVerified": false,
+    "assetImported": false,
+    "acquired": 3,
+    "failed": 0,
+    "approved": 0,
+    "notes": "Historical run above retained. Latest CI acquired all three files; visual review and exact label verification remain pending for the new archive."
+  }
 }
