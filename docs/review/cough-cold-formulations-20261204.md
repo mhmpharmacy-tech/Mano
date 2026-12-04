@@ -17,3 +17,10 @@ These eleven keys belong to two internal dossiers in the 74-product queue. The f
 | `family:bb-cold-goldaru` | The catalog says 30 g. A 28 g listing describes eucalyptus, menthol and thyme. It does not establish camphor content or infant eligibility for the catalog pack. Keep topical exposure and ingestion distinct. | [Product listing](https://herboca.com/health/disorders-diseases/ear-nose-and-throat/409-be-be-cold.html) |
 
 The two dossiers link to FDA and AAP pediatric guidance, CDC infant nutrition, EMA herbal references and Poison Control according to the claim and route. The revised EMA eucalyptus oil monograph is the age reference for the covered oil. Its age limits cannot be used to approve the Iranian ointment. Full UpToDate and Medscape topics, current Iranian package inserts, after-opening storage and independent clinical sign-off remain outstanding.
+
+## Independent supplementary checks
+
+- Directly read the [EMA Pelargonii radix public summary](https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix): age six and older for the covered preparations, traditional-use basis and inconclusive bronchitis trials. Do not extrapolate to Iranian drops or infant retailer directions.
+- Directly read [FDA consumer guidance](https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds): ingredient overlap, including acetaminophen, is a general medication reconciliation concern, not proof of inclusion in any catalog product.
+- Indexed Iranian retailer evidence ([Meyer](https://www.fereshtesafaei.com/product/meyer-asmavit-syrup), [Darunex](https://darunex.com/product/vitabiotics-asmavit-syrup/)) supports reported supplement category for Asmavit. Exact composition and label remain unresolved. Do not present as cough treatment or asthma medicine; catalog group migration is a separate task, not performed here.
+- Preserve the existing topical dossier, counts, source limitations and clinical gates. No full UpToDate/Medscape review in this batch.
