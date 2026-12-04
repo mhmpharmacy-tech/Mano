@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "base:alhavi-adokid",
+    "base:eurhovital-ad-drops",
+    "base:pediabest-ad-drops",
+    "base:hihealth-camvit-ad",
+    "base:hegmatan-ad-drops",
+    "base:kharazmi-adsol"
+  ],
+  "sources": [
+    {
+      "url": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+      "access": "Directly read Table 3 and medication interactions",
+      "scope": "UL preformed vitamin A 600 mcg RAE for birth–3 years, distinction from carotenoids and retinoid interaction"
+    },
+    {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+      "access": "Public indexed NIH factsheet excerpt",
+      "scope": "Age-specific UL and therapeutic exception"
+    },
+    {
+      "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html",
+      "access": "Public indexed CDC excerpt",
+      "scope": "Vitamin D from first days, 400 IU/day, 32 oz US fortified formula boundary"
+    },
+    {
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/vitamin-d-on-the-double.aspx",
+      "access": "Public indexed AAP educational page excerpt",
+      "scope": "First days and 32 oz boundary"
+    },
+    {
+      "url": "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2022-057988/188347/Breastfeeding-and-the-Use-of-Human-Milk",
+      "access": "Public indexed policy excerpt",
+      "scope": "AAP policy 2022 threshold less than 28 oz; avoid assuming universal formula volume"
+    },
+    {
+      "url": "https://www.who.int/tools/elena/interventions/vitamina-infants",
+      "access": "Public indexed WHO recommendation",
+      "scope": "No routine public-health supplementation in infants 1–5 months to reduce morbidity/mortality"
+    },
+    {
+      "url": "https://www.who.int/tools/elena/interventions/vitamina-children",
+      "access": "Public indexed WHO recommendation",
+      "scope": "High-dose public-health intervention restricted to deficiency settings"
+    }
+  ],
+  "limitations": [
+    "No verified current Iranian national protocol or individual carton in this batch.",
+    "Full UpToDate and Medscape topics not independently reviewed.",
+    "No individual dosing calculation or clinical activation; dietary UL is not a treatment ceiling."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}

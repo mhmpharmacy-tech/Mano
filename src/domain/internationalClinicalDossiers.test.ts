@@ -111,3 +111,13 @@ test('original main identity conflict evidence remains available', () => {
   assert.ok(conflict.sources.length >= 2);
  }
 });
+
+
+test('vitamin AD review distinguishes early vitamin D from local combined products and preformed vitamin A UL',()=>{
+ const d=registry.dossiers.find(x=>x.id==='pediatric_vitamin_ad_drops');assert.ok(d);assert.equal(d.productKeys.length,6);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);
+ assert.match(d.ageRestrictionFa,/روزهای نخست.*ایران/);
+ assert.ok(d.warningsFa.some(w=>w.includes('۴۰۰ IU/day')&&w.includes('۱۰۰۰ IU/day')&&w.includes('۱۵۰۰ IU/day')));
+ assert.ok(d.warningsFa.some(w=>w.includes('پیش‌ساخته')&&w.includes('۶۰۰ mcg RAE/day')&&w.includes('کاروتنوئید')));
+ assert.ok(d.warningsFa.some(w=>w.includes('۳۲ اونس')&&w.includes('۲۸ اونس')&&w.includes('ایران')));
+ assert.ok(d.warningsFa.some(w=>w.includes('WHO')&&w.includes('۱ تا ۵ ماه')&&w.includes('۶ تا ۵۹ ماه')));
+});
