@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-04.2",
+  "revision": "2026-12-04.3",
   "retrievedOn": "2026-12-02",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -10782,6 +10782,29 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "nan-ar-iran-370",
+      "category": "special_formula",
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+      "brand": "نستله",
+      "source": "https://www.nestle.ir/fa/brands/nan-ar",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "فرمول غلیظ‌شده حاوی نشاسته، لاکتوز و پروتئین آب پنیر",
+        "form": "پودر",
+        "strength": null,
+        "pack": "370 گرم",
+        "manufacturer": "نستله ایران",
         "authorizationHolder": null
       }
     }
