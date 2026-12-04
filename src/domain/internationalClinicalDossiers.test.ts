@@ -183,3 +183,14 @@ test('omega-3 and multivitamin evidence retains nutritional, formulation and ant
  assert.ok(m.warningsFa.some(w=>w.includes('مقدار صفر فرض نشود')));
  assert.ok(m.interactionsFa.some(w=>w.includes('آنتاگونیست‌های ویتامین K')&&w.includes('تعمیم ندهید')));
 });
+
+
+test('PPI and oseltamivir dossiers preserve indication, neonatal and formulation boundaries',()=>{
+ const p=registry.dossiers.find(d=>d.id==='pediatric_esomeprazole_enteric_granules');const o=registry.dossiers.find(d=>d.id==='pediatric_oseltamivir_iran_12mg_ml_review');assert.ok(p&&o);assert.equal(p.productKeys.length,2);assert.equal(o.productKeys.length,1);
+ for(const d of [p,o]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.ok(p.warningsFa.some(w=>w.includes('شیرخوار سالم')&&w.includes('PPI یا H2RA توصیه نمی‌شود')));
+ assert.ok(p.warningsFa.some(w=>w.includes('۶ هفته')&&w.includes('دستور مصرف کیموبلاک')));
+ assert.match(o.ageRestrictionFa,/بدو تولد.*خارج از برچسب FDA.*۳ ماه/);
+ assert.ok(o.warningsFa.some(w=>w.includes('رژیم پیشگیری نباید برای درمان')));
+ assert.ok(o.warningsFa.some(w=>w.includes('۱۷ روز')&&w.includes('۱۰ روز')&&w.includes('منتقل نشوند')));
+});

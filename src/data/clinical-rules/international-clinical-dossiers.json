@@ -699,7 +699,9 @@
       "ageRestrictionFa": "برچسب مرجع آمریکایی برای شیرخوار ۱ ماه تا کمتر از ۱ سال فقط درمان کوتاه‌مدت ازوفاژیت فرسایشی ناشی از GERD اسیدی را پوشش می‌دهد؛ اثربخشی برای GERD صرفاً علامتی این سن ثابت نشده است. در زیر یک ماه ایمنی و اثربخشی ثابت نشده است.",
       "warningsFa": [
         "حساسیت به دارو یا سایر PPIها باید بررسی شود؛ علائم هشدار و ضرورت درمان طولانی‌مدت نیازمند ارزیابی پزشک است.",
-        "در مصرف طولانی، خطر هیپومنیزیمی و سایر عوارض مرتبط با PPI باید در پایش در نظر گرفته شود. قدرت ۵ و ۱۰ میلی‌گرم قابل جایگزینی خودکار نیست."
+        "در مصرف طولانی، خطر هیپومنیزیمی و سایر عوارض مرتبط با PPI باید در پایش در نظر گرفته شود. قدرت ۵ و ۱۰ میلی‌گرم قابل جایگزینی خودکار نیست.",
+        "طبق توصیه‌های ۵.۴ و ۵.۵ NASPGHAN/ESPGHAN ۲۰۱۸، برای گریه یا بی‌قراری و برگشت قابل مشاهده شیر در شیرخوار سالم، PPI یا H2RA توصیه نمی‌شود. رفلاکس فیزیولوژیک با GERD نیازمند درمان یکسان نیست.",
+        "برچسب Nexium بازنگری دسامبر ۲۰۲۵، در سن یک ماه تا زیر یک سال فقط ازوفاژیت فرسایشی ناشی از GERD اسیدی را تا ۶ هفته پوشش می‌دهد؛ این مدت، دستور مصرف کیموبلاک یا مجوز مصرف برای رفلاکس صرفاً علامتی نیست."
       ],
       "interactionsFa": [
         "از مصرف همزمان اس‌امپرازول و کلوپیدوگرل اجتناب شود؛ مهار CYP2C19 می‌تواند فعال شدن کلوپیدوگرل را کاهش دهد.",
@@ -721,6 +723,16 @@
           "authority": "DailyMed (FDA labeling)",
           "title": "Nexium — pediatric use, symptomatic GERD vs erosive esophagitis",
           "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=a373596c-9fb3-426e-bf92-54cdd6dfc3ec"
+        },
+        {
+          "authority": "DailyMed (FDA labeling, revised 12/2025)",
+          "title": "Nexium delayed-release oral suspension — pediatric indication and efficacy limitations",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f4853677-1622-4037-688b-fdf533a11d96"
+        },
+        {
+          "authority": "NASPGHAN/ESPGHAN 2018",
+          "title": "Pediatric GERD clinical practice guideline, recommendations 5.4 and 5.5",
+          "url": "https://doi.org/10.1097/MPG.0000000000001889"
         }
       ],
       "iranLabelVerified": false,
@@ -734,10 +746,13 @@
       "productKeys": [
         "family:tamavir-60-75"
       ],
-      "ageRestrictionFa": "در برچسب FDA تامیفلو، درمان آنفلوانزای بدون عارضه از ۲ هفتگی و پیشگیری از یک سالگی تعریف شده است؛ این حدود مجوز برند تاماویر ایران یا دستور مصرف فردی نیستند. نوزاد نارس و موارد خارج از برچسب نیازمند بررسی تخصصی هستند.",
+      "ageRestrictionFa": "در برچسب FDA تامیفلو، درمان آنفلوانزای بدون عارضه از ۲ هفتگی و پیشگیری از یک سالگی تعریف شده است؛ این حدود مجوز برند تاماویر ایران یا دستور مصرف فردی نیستند. نوزاد نارس و موارد خارج از برچسب نیازمند بررسی تخصصی هستند. AAP فصل ۲۰۲۶–۲۰۲۷ و CDC درمان نوزاد ترم و نارس از بدو تولد را در شرایط بالینی مناسب خارج از برچسب FDA حمایت می‌کنند؛ پیشگیری در سن کمتر از ۳ ماه معمولاً توصیه نمی‌شود و موارد استثنایی بحرانی نیازمند تصمیم تخصصی است.",
       "warningsFa": [
         "اختلاف غلظت ۱۲ و ۶ mg/mL خطر خطای دوبرابری حجم مصرف ایجاد می‌کند؛ جدول mL محصول خارجی به تاماویر منتقل نشود.",
-        "در اختلال کلیوی و نوزادان نارس ارزیابی تخصصی لازم است. تهوع، استفراغ، حساسیت شدید و تغییرات رفتاری نیازمند پایش‌اند."
+        "در اختلال کلیوی و نوزادان نارس ارزیابی تخصصی لازم است. تهوع، استفراغ، حساسیت شدید و تغییرات رفتاری نیازمند پایش‌اند.",
+        "در بیمار بستری، بیماری شدید یا پیشرونده و کودک پرخطر با آنفلوانزای مشکوک، شروع درمان در اسرع وقت اهمیت دارد و نباید صرفاً به انتظار نتیجه آزمایش یا گذشت ۴۸ ساعت به تعویق افتد؛ تصمیم با پزشک است.",
+        "AAP ۲۰۲۶–۲۰۲۷: رژیم پیشگیری پس از مواجهه از رژیم درمان بیمار علامت‌دار جداست؛ رژیم پیشگیری نباید برای درمان استفاده شود. پیشگیری معمول CDC هفت روز پس از آخرین مواجهه است؛ شرایط طغیان سازمانی و برچسب FDA متفاوت‌اند. هیچ مدت یا دوز فردی خودکار صادر نشود.",
+        "در تامیفلو تجاری ۶ mg/mL برچسب مرجع پایداری ۱۷ روز در ۲ تا ۸ درجه یا ۱۰ روز در ۲۵ درجه را ذکر می‌کند؛ این اعداد فقط برای همان فرآورده‌اند و به تاماویر گزارش‌شده ۱۲ mg/mL منتقل نشوند."
       ],
       "interactionsFa": [
         "اسلتامیویر ممکن است اثربخشی واکسن زنده تضعیف‌شده داخل بینی آنفلوانزا را کاهش دهد؛ زمان‌بندی طبق برچسب و راهنمای واکسیناسیون بررسی شود.",
@@ -754,6 +769,21 @@
           "authority": "DailyMed (FDA labeling)",
           "title": "Tamiflu 6 mg/mL — sections 1, 2.5, 5, 7 and 8.4",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=247fb507-b3a1-4005-abb9-d17774fa2996"
+        },
+        {
+          "authority": "AAP 2026–2027",
+          "title": "Recommendations for Prevention and Control of Influenza in Children, 2026–2027: Policy Statement",
+          "url": "https://publications.aap.org/pediatrics/article/158/5/e2026078778/208572/Recommendations-for-Prevention-and-Control-of"
+        },
+        {
+          "authority": "AAP 2026–2027",
+          "title": "Influenza technical report — treatment versus chemoprophylaxis",
+          "url": "https://publications.aap.org/pediatrics/article/158/5/e2026078779/208571/Recommendations-for-Prevention-and-Control-of"
+        },
+        {
+          "authority": "CDC",
+          "title": "Influenza antiviral medications: summary for clinicians",
+          "url": "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html"
         }
       ],
       "iranLabelVerified": false,
