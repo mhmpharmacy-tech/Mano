@@ -1,0 +1,17 @@
+{
+  "mode": "review_only",
+  "sourceRun": 47355465032,
+  "sourceArtifact": 15851304403,
+  "acquired": 2,
+  "exactVisualCandidatesAdded": 1,
+  "lowResolutionNeedsExactVariant": 1,
+  "failed": 1,
+  "approved": 0,
+  "runtimeImported": 0,
+  "localReviewBundleCount": 5,
+  "notes": [
+    "VivaKids source bytes inspected and included unchanged in local five-candidate review archive.",
+    "Folimax source thumbnail was inspected but is not exact-strength evidence and is not included in candidate registry.",
+    "Irofix source timed out; alternate verified package reference is required."
+  ]
+}

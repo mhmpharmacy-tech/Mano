@@ -73,10 +73,10 @@
         "https://ebneyamin.ir/Store/viva-kids-multivitamin-drops-30-ml/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "IRAN_RETAIL_PAGE_MATCH_IMAGE_ACCESS_BLOCKED",
+      "status": "ORIGINAL_ACQUIRED_CANDIDATE_PREPARED_NOT_IMPORTED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
@@ -88,6 +88,25 @@
         "labelVerified": false,
         "additionalExactRetailImageUrl": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
         "acquisitionStatus": "RETAIL_REFERENCE_ACQUISITION_REQUESTED"
+      },
+      "visualEvidence": {
+        "reviewDate": "2026-12-04",
+        "sourceRole": "retail_reference",
+        "imageUrl": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+        "observed": "Amber bottle, white cap, green label, VivaKids Drops Multivitamin, 30 mL, Orange Flavour readable. Source is Iranian retail listing; Iranian physical label is not verified.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
+        "originalSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+        "candidatePrepared": true,
+        "candidateFile": "vivakids-multivitamin-drops-30.webp",
+        "candidateSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+        "width": 720,
+        "height": 720,
+        "sourceRun": 47355465032,
+        "sourceArtifact": 15851304403,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
       }
     },
     {
@@ -133,7 +152,7 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "IRAN_RETAIL_PAGE_MATCH_IMAGE_ACCESS_BLOCKED",
+      "status": "LOW_RESOLUTION_REFERENCE_INSPECTED_VARIANT_NOT_CONFIRMED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
@@ -144,7 +163,15 @@
         "photoApproved": false,
         "labelVerified": false,
         "additionalExactRetailImageUrl": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437-150x139.jpg",
-        "acquisitionStatus": "RETAIL_REFERENCE_ACQUISITION_REQUESTED"
+        "acquisitionStatus": "REFERENCE_ACQUIRED_INSUFFICIENT_RESOLUTION",
+        "originalVisuallyInspected": true,
+        "sourceRun": 47355465032,
+        "sourceArtifact": 15851304403,
+        "imageUrl": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437-150x139.jpg",
+        "sha256": "8cd0a909a1b62816eda87205d987a5006562a4c0432a2619db55f6fea0c8ef55",
+        "width": 150,
+        "height": 139,
+        "observed": "Red carton with blue oval FOLIMAX wordmark, white chevron graphics. Strength, volume, manufacturer and exact variant not readable. Do not invent fine print or activate as exact candidate."
       }
     },
     {
@@ -169,7 +196,7 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "IRAN_RETAIL_PAGE_MATCH_IMAGE_ACCESS_BLOCKED",
+      "status": "IRAN_RETAIL_REFERENCE_ACQUISITION_TIMEOUT",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "retailImageCandidate": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
@@ -180,7 +207,9 @@
         "photoApproved": false,
         "labelVerified": false,
         "additionalExactRetailImageUrl": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
-        "acquisitionStatus": "RETAIL_REFERENCE_ACQUISITION_REQUESTED"
+        "acquisitionStatus": "FAILED_TIMEOUT",
+        "sourceRun": 47355465032,
+        "sourceArtifact": 15851304403
       }
     },
     {
