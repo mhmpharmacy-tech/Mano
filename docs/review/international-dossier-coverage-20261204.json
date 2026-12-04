@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only_no_clinical_activation",
+  "catalogSnapshot": "07bcbb0d55aa56ebfc5a7428a0d6dadd7921f47c",
+  "sourceDossierSnapshot": "00bac1c4476575fdfb06e5b668c4d8055dfee2b5",
+  "counts": {
+    "catalog": 540,
+    "linked": 327,
+    "pending": 74,
+    "groupDossierDraftCoverage": 57,
+    "withoutGroupDossier": 17,
+    "missingByGroup": {
+      "medicine": 3,
+      "supplement": 10,
+      "cough": 4
+    }
+  },
+  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified.",
+  "coveredKeys": [
+    "base:eurhovital-kinder-multivitamin",
+    "base:eurhovital-baby-juice",
+    "base:alhavi-vitokid",
+    "base:meyer-mim-drops",
+    "base:meyer-mim-syrup",
+    "base:sandrous-multivitamin-zinc",
+    "base:pharmanutra-sideral-gocce",
+    "base:eurhovital-ferrokids",
+    "base:freshmorning-lipoferrous",
+    "base:vivakids-ferosis-liposomal",
+    "family:pediabest-iron",
+    "base:vivakids-zinc-plus",
+    "base:alhavi-neo-zinc",
+    "base:alborzdarou-zinc-sulfate",
+    "base:razak-zinc-sulfate-5",
+    "base:razak-zinc-sulfate-10",
+    "base:abyan-liqo-zinc",
+    "base:hihealth-zinc-sulfate-drops",
+    "base:alhavi-adokid",
+    "base:eurhovital-ad-drops",
+    "base:pediabest-ad-drops",
+    "base:hihealth-camvit-ad",
+    "base:hegmatan-ad-drops",
+    "base:kharazmi-adsol",
+    "base:zisttakhmir-pedilact",
+    "base:zisttakhmir-kidilact",
+    "base:zisttakhmir-kidilact-zinc",
+    "base:zisttakhmir-kidiguard",
+    "base:takgene-biolact",
+    "base:takgene-biokid",
+    "base:gmp-prokid-drops",
+    "base:gmp-prokid-sachet",
+    "base:gmp-protect-pouya",
+    "base:yomogi-capsule",
+    "base:eurhovital-omega3-zinc-kids",
+    "base:sanostol-omega3",
+    "base:pediabest-omega3",
+    "base:eternivit-omega3",
+    "base:vitabiotics-osteocare",
+    "base:kharazmi-calcicare",
+    "base:osteo-quinone-syrup",
+    "base:pediabest-sleep",
+    "base:arsham-baby-sleep",
+    "base:kharazmi-meldox",
+    "base:amivital-melatonin-25",
+    "base:vitaviva-melatonight",
+    "family:pediabest-cough",
+    "family:zingavish-artiman",
+    "family:tussiyan-kids-goldaru",
+    "family:bronchotidi-toliddaru",
+    "family:pelargin-drops",
+    "family:asmavit-vitabiotics",
+    "family:respovit-vitane",
+    "family:aras-co-night-60",
+    "family:artiman-thyme-120",
+    "family:dineh-avipact-120",
+    "family:bb-cold-goldaru"
+  ],
+  "missing": [
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "group": "medicine",
+      "reportedIdentity": {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "60 mg/5 mL",
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "140 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "group": "medicine",
+      "reportedIdentity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "5 mg",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "group": "medicine",
+      "reportedIdentity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "10 mg",
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلستروم گاوی + ال‌لایزین مونوهیدروکلراید",
+        "form": "پودر ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه 2 گرمی",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false,
+      "reviewStatus": "PENDING_PRODUCT_SPECIFIC_DOSSIER"
+    }
+  ]
+}

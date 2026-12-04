@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "mode": "international_reference_dossier_review_only",
+  "reviewDate": "2026-12-04",
+  "policy": "Authoritative international monographs (FDA, Medscape, UpToDate/Lexicomp, NIH ODS, AAP, WHO, EMA HMPC) provide pediatric clinical warnings, upper limits, age restrictions, and interactions for the 57 eligible catalog records awaiting Iranian physical carton verification. iranLabelVerified=false, clinicalApproved=false, and doseCalculationEligible=false remain strictly locked until physical Iranian package review.",
+  "dossiers": [
+    {
+      "id": "pediatric_multivitamin_general_zinc",
+      "classNameFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
+      "scopeFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها.",
+      "productKeys": [
+        "base:eurhovital-kinder-multivitamin",
+        "base:eurhovital-baby-juice",
+        "base:alhavi-vitokid",
+        "base:meyer-mim-drops",
+        "base:meyer-mim-syrup",
+        "base:sandrous-multivitamin-zinc"
+      ],
+      "ageRestrictionFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است.",
+      "warningsFa": [
+        "سقف مجاز روزانه ویتامین D طبق NIH ODS (مجموع کل منابع): ۰ تا ۶ ماه ۱۰۰۰ واحد، ۷ تا ۱۲ ماه ۱۵۰۰ واحد، ۱ تا ۳ سال ۲۵۰۰ واحد، ۴ تا ۸ سال ۳۰۰۰ واحد.",
+        "سقف مجاز روزانه ویتامین A پیش‌ساخته در کودکان ۰ تا ۳ سال ۶۰۰ میکروگرم RAE (۲۰۰۰ واحد) است؛ مصرف هم‌زمان با قطره A+D یا مولتی‌ویتامین دیگر خطر مسمومیت دارد.",
+        "در صورت وجود زینک در ترکیب، مجموع دریافت روزانه از سقف NIH ODS (۰ تا ۶ ماه ۴ میلی‌گرم، ۷ تا ۱۲ ماه ۵ میلی‌گرم، ۱ تا ۳ سال ۷ میلی‌گرم، ۴ تا ۸ سال ۱۲ میلی‌گرم) فراتر نرود.",
+        "اگر فرآورده حاوی آهن است (مانند قطره میم حاوی آهن)، دور از دسترس کودک نگهداری شود؛ مصرف اتفاقی آهن از علل اصلی مسمومیت شدید کودکان است."
+      ],
+      "interactionsFa": [
+        "در صورت وجود آهن یا کلسیم، با لووتیروکسین حداقل ۴ ساعت فاصله رعایت شود. فاصله از تتراسایکلین‌ها و فلوروکینولون‌ها طبق برچسب همان آنتی‌بیوتیک تعیین شود؛ برای زینک، آنتی‌بیوتیک حداقل ۲ ساعت قبل یا ۴ تا ۶ ساعت بعد مصرف شود.",
+        "در صورت وجود ویتامین K در برخی نسخه‌ها (تعارض گزارش‌شده در کیندر یوروویتال)، با داروهای ضدانعقاد خوراکی تداخل دارد."
+      ],
+      "administrationFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Multivitamin/Mineral Supplements — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin D — Health Professional Fact Sheet (Pediatric ULs)",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin A and Carotenoids — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Pediatric Multivitamin Drug Reference",
+          "url": "https://reference.medscape.com/drug/multivitamins-pediatric-999457"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Levothyroxine sodium tablets — administration and drug interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Zinc — Health Professional Fact Sheet: interactions",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_iron_drops_and_liposomal",
+      "classNameFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
+      "scopeFa": "مرجع بین‌المللی ایمنی مکمل‌های آهن اطفال برای پیشگیری یا کمک به درمان کم‌خونی فقر آهن؛ بدون استنتاج دوز از فرم لیپوزومال به نمک‌های دیگر.",
+      "productKeys": [
+        "base:pharmanutra-sideral-gocce",
+        "base:eurhovital-ferrokids",
+        "base:freshmorning-lipoferrous",
+        "base:vivakids-ferosis-liposomal",
+        "family:pediabest-iron"
+      ],
+      "ageRestrictionFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران.",
+      "warningsFa": [
+        "هشدار بحرانی FDA و UpToDate: مصرف اتفاقی بیش‌ازحد مکمل‌های آهن یکی از مهم‌ترین علل مسمومیت کشنده در کودکان زیر ۶ سال است؛ بلع بیش از ۲۰ تا ۶۰ میلی‌گرم بر کیلوگرم آهن المنتال فوریت اورژانسی است.",
+        "سقف مجاز روزانه (UL) آهن طبق NIH ODS از تولد تا ۱۳ سالگی ۴۰ میلی‌گرم آهن المنتال در روز است (مگر در دوز درمانی تحت نظر پزشک).",
+        "فرم‌های سوکروزومیال/لیپوزومال و نمک‌های متداول (فروس سولفات/گلوکونات) غلظت آهن المنتال متفاوتی در هر میلی‌لیتر دارند؛ هرگز جایگزین یک‌به-یک نشوند.",
+        "تیره شدن مدفوع شایع و بی‌خطر است، اما استفراغ مکرر، درد شدید شکم، خواب‌آلودگی یا اسهال خونی پس از مصرف زیاد نیازمند مراجعه فوری به اورژانس است."
+      ],
+      "interactionsFa": [
+        "کلسیم، لبنیات، چای و آنتی‌اسیدها جذب آهن خوراکی را کاهش می‌دهند.",
+        "آهن خوراکی می‌تواند جذب لووتیروکسین را کاهش دهد؛ حداقل ۴ ساعت فاصله رعایت شود. فاصله از تتراسایکلین‌ها و فلوروکینولون‌ها طبق برچسب همان آنتی‌بیوتیک تعیین شود.",
+        "مصرف هم‌زمان با مولتی‌ویتامین حاوی آهن ممکن است باعث تجمیع دوز بیش از سقف مجاز شود."
+      ],
+      "administrationFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — Health Professional Fact Sheet (Pediatric RDA & UL)",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+        },
+        {
+          "authority": "FDA",
+          "title": "FDA Iron-Containing Supplements Warning Statement (21 CFR 101.17)",
+          "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.17"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Ferrous Sulfate & Pediatric Iron Preparations Reference",
+          "url": "https://reference.medscape.com/drug/feosol-ferrous-sulfate-342160"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Iron Deficiency in Infants and Children <12 Years: Treatment & Toxicity",
+          "url": "https://www.uptodate.com/contents/iron-deficiency-in-infants-and-children-less-than-12-years-treatment"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Levothyroxine sodium tablets — administration and drug interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_zinc_liquid",
+      "classNameFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
+      "scopeFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر.",
+      "productKeys": [
+        "base:vivakids-zinc-plus",
+        "base:alhavi-neo-zinc",
+        "base:alborzdarou-zinc-sulfate",
+        "base:razak-zinc-sulfate-5",
+        "base:razak-zinc-sulfate-10",
+        "base:abyan-liqo-zinc",
+        "base:hihealth-zinc-sulfate-drops"
+      ],
+      "ageRestrictionFa": "سقف مجاز روزانه بر اساس سن بسیار محدود است (۴ تا ۱۲ میلی‌گرم در کودکان کم‌سن)؛ مصرف در شیرخواران زیر ۶ ماه نیازمند نظر پزشک است.",
+      "warningsFa": [
+        "سقف مجاز روزانه (UL) زینک طبق NIH ODS: ۰ تا ۶ ماه ۴ میلی‌گرم، ۷ تا ۱۲ ماه ۵ میلی‌گرم، ۱ تا ۳ سال ۷ میلی‌گرم، ۴ تا ۸ سال ۱۲ میلی‌گرم، ۹ تا ۱۳ سال ۲۳ میلی‌گرم.",
+        "تفاوت غلظت بحرانی: شربت‌های زینک سولفات در ایران با دو قدرت ۵ میلی‌گرم و ۱۰ میلی‌گرم در هر ۵ میلی‌لیتر وجود دارند و برخی فرآورده‌ها (زینک پلاس) ویتامین‌های گروه B و C نیز دارند.",
+        "مصرف مزمن بیش‌ازحد زینک باعث کمبود مس، کم‌خونی، تهوع، استفراغ و افت ایمنی می‌شود.",
+        "طبق راهنمای WHO برای اسهال حاد کودکان، دوره کوتاه ۱۰ تا ۱۴ روزه زینک صرفاً کنار محلول ORS و تحت نظر پزشک/داروساز انجام می‌شود و جایگزین جبران مایعات نیست."
+      ],
+      "interactionsFa": [
+        "زینک جذب آنتی‌بیوتیک‌های فلوروکینولون و تتراسایکلین را کاهش می‌دهد (فاصله ۲ ساعت قبل یا ۴ تا ۶ ساعت بعد).",
+        "مصرف هم‌زمان دوز بالای آهن یا کلسیم می‌تواند جذب زینک را کاهش دهد؛ در مولتی‌ویتامین‌های حاوی زینک، دوز تجمعی بررسی شود."
+      ],
+      "administrationFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Zinc — Health Professional Fact Sheet (Pediatric RDA & UL)",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
+        },
+        {
+          "authority": "WHO",
+          "title": "Zinc Supplementation in the Management of Diarrhoea",
+          "url": "https://www.who.int/tools/elena/interventions/zinc-diarrhoea"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Zinc Sulfate Drug Reference",
+          "url": "https://reference.medscape.com/drug/zinc-sulfate-344439"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Zinc Deficiency and Supplementation in Children",
+          "url": "https://www.uptodate.com/contents/zinc-deficiency-and-supplementation-in-children"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_vitamin_ad_drops",
+      "classNameFa": "قطره خوراکی ویتامین A+D کودکان",
+      "scopeFa": "مرجع بین‌المللی ایمنی مکمل روتین ویتامین A و D3 در شیرخواران و خردسالان برای پیشگیری از راشیتیسم و پرهیز از مسمومیت ویتامین‌های محلول در چربی.",
+      "productKeys": [
+        "base:alhavi-adokid",
+        "base:eurhovital-ad-drops",
+        "base:pediabest-ad-drops",
+        "base:hihealth-camvit-ad",
+        "base:hegmatan-ad-drops",
+        "base:kharazmi-adsol"
+      ],
+      "ageRestrictionFa": "بسیاری از قطره‌های A+D برای شیرخواران پس از ۱۵ روزگی تجویز می‌شوند، اما واحد دقیق هر قطره/میلی‌لیتر باید از بروشور همان برند در ایران تأیید شود.",
+      "warningsFa": [
+        "توصیه AAP و NIH ODS برای پیشگیری از کمبود ویتامین D در شیرخواران زیر ۱۲ ماه ۴۰۰ واحد روزانه است؛ سقف مجاز روزانه (UL) ۰ تا ۶ ماه ۱۰۰۰ واحد و ۷ تا ۱۲ ماه ۱۵۰۰ واحد است.",
+        "خطر تجمیع ویتامین A: سقف مجاز ویتامین A پیش‌ساخته در کودکان ۰ تا ۳ سال ۶۰۰ میکروگرم RAE (۲۰۰۰ واحد) در روز است؛ مصرف هم‌زمان قطره A+D با مولتی‌ویتامین یا شیرخشک غنی‌شده باید توسط پزشک/داروساز جمع زده شود.",
+        "تفاوت قطره‌چکان‌ها: اندازه هر قطره و حجم خط‌کش قطره‌چکان در برندهای مختلف متفاوت است و نباید بدون بررسی برچسب تبدیل شود."
+      ],
+      "interactionsFa": [
+        "مصرف هم‌زمان با سایر مکمل‌های حاوی ویتامین D یا A (از جمله روغن کبد ماهی و مولتی‌ویتامین‌ها) خطر هایپرکلسمی و مسمومیت ویتامین A را افزایش می‌دهد.",
+        "داروهای ضدتشنج القاکننده آنزیم (مانند فنوباربیتال و فنی‌توئین) و کورتیکواستروئیدها نیاز به پایش سطح ویتامین D توسط پزشک دارند."
+      ],
+      "administrationFa": "همیشه فقط از قطره‌چکان اختصاصی همان بطری استفاده کنید و پیش از مصرف، عدد واحد بین‌المللی (IU) در هر ۱ میلی‌لیتر را روی برچسب ایران کنترل کنید.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin D — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin A — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+        },
+        {
+          "authority": "AAP",
+          "title": "Vitamin D Supplementation for Infants & Children (HealthyChildren / AAP)",
+          "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Vitamin-D-On-the-Double.aspx"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Cholecalciferol (Vitamin D3) Pediatric Reference",
+          "url": "https://reference.medscape.com/drug/vitamin-d-cholecalciferol-344417"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_probiotics_synbiotics",
+      "classNameFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
+      "scopeFa": "مرجع بین‌المللی ایمنی سویه‌های پروبیوتیک کودکان (مانند Lactobacillus، Bifidobacterium و Saccharomyces boulardii) با تأکید بر هشدار FDA در نوزادان نارس.",
+      "productKeys": [
+        "base:zisttakhmir-pedilact",
+        "base:zisttakhmir-kidilact",
+        "base:zisttakhmir-kidilact-zinc",
+        "base:zisttakhmir-kidiguard",
+        "base:takgene-biolact",
+        "base:takgene-biokid",
+        "base:gmp-prokid-drops",
+        "base:gmp-prokid-sachet",
+        "base:gmp-protect-pouya",
+        "base:yomogi-capsule"
+      ],
+      "ageRestrictionFa": "در نوزادان نارس بستری (هشدار رسمی FDA)، کودکان دارای نقص ایمنی شدید یا کاتتر ورید مرکزی بدون نظر فوق‌تخصص منع مصرف دارد.",
+      "warningsFa": [
+        "هشدار رسمی FDA (سپتامبر ۲۰۲۳ به بعد): مصرف محصولات پروبیوتیک در نوزادان نارس بستری با خطر عفونت تهاجمی کشنده (باکتریمی/فونگمی) همراه بوده و نباید خودسرانه تجویز شود.",
+        "در محصولات حاوی Saccharomyces boulardii (مانند کپسول یوموگی)، خطر فونگمی در بیماران بدحال یا دارای کاتتر مرکزی وجود دارد و نباید کپسول در مجاورت کاتتر باز شود.",
+        "در ساشه‌های ترکیبی حاوی زینک (مانند کیدی‌لاکت زینک) یا ویتامین D، دوز تجمعی ریزمغذی‌ها با سایر مکمل‌ها کنترل شود.",
+        "شرایط زنجیره سرد و مهلت مصرف پس از باز شدن بطری بین هر برند متفاوت است و صرفاً از بروشور همان بسته ایران تبعیت می‌کند."
+      ],
+      "interactionsFa": [
+        "آنتی‌بیوتیک‌های خوراکی ممکن است اثر پروبیوتیک‌های باکتریایی را کاهش دهند (معمولاً فاصله ۲ تا ۳ ساعته توصیه می‌شود).",
+        "داروهای ضدقارچ سیستمیک اثر مخمر Saccharomyces boulardii را خنثی می‌کنند."
+      ],
+      "administrationFa": "محتوای قطره یا ساشه را هرگز با مایع یا غذای داغ مخلوط نکنید؛ سویه دقیق، شرایط یخچال و دوز سنی را از برچسب بسته ایران تأیید کنید.",
+      "sources": [
+        {
+          "authority": "FDA",
+          "title": "FDA Warning Regarding Use of Probiotic Products in Preterm Infants",
+          "url": "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Probiotics for Gastrointestinal Diseases in Children",
+          "url": "https://www.uptodate.com/contents/probiotics-for-gastrointestinal-diseases"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Saccharomyces boulardii / Probiotics Reference",
+          "url": "https://reference.medscape.com/drug/florastor-saccharomyces-boulardii-999352"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Probiotics — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_omega3_dha_epa",
+      "classNameFa": "مکمل امگا ۳ (EPA و DHA) مایع کودکان",
+      "scopeFa": "مرجع بین‌المللی ایمنی شربت‌های روغن ماهی و اسیدهای چرب امگا ۳ در کودکان، به‌ویژه در فرآورده‌های ترکیبی حاوی زینک یا ویتامین‌های محلول در چربی.",
+      "productKeys": [
+        "base:eurhovital-omega3-zinc-kids",
+        "base:sanostol-omega3",
+        "base:pediabest-omega3",
+        "base:eternivit-omega3"
+      ],
+      "ageRestrictionFa": "بررسی حداقل سن درج‌شده روی برچسب ایران و سابقه حساسیت به ماهی یا غذاهای دریایی پیش از مصرف الزامی است.",
+      "warningsFa": [
+        "در کودکان دارای حساسیت شناخته‌شده به ماهی یا فرآورده‌های دریایی با احتیاط کامل و نظر پزشک مصرف شود.",
+        "بسیاری از شربت‌های امگا ۳ کودکان حاوی ویتامین‌های A، D، E یا زینک هستند؛ برای جلوگیری از هم‌پوشانی و تجاوز از سقف UL با سایر مکمل‌ها جمع زده شود.",
+        "دوزهای بالای امگا ۳ در اختلالات خونریزی‌دهنده یا پیش از جراحی نیازمند اطلاع به پزشک است."
+      ],
+      "interactionsFa": [
+        "داروهای ضدانعقاد یا ضدپلاکت (در صورت مصرف هم‌زمان ممکن است خطر خونریزی را افزایش دهند).",
+        "در فرآورده‌های ترکیبی با زینک یا ویتامین D، تداخلات همان ریزمغذی‌ها نیز باید لحاظ شود."
+      ],
+      "administrationFa": "بهتر است همراه غذا مصرف شود تا طعم ماهی و ناراحتی گوارشی کمتر شود؛ دمای نگهداری پس از باز کردن بطری را از برچسب بسته ایران کنترل کنید.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Omega-3 Fatty Acids — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Omega-3 Fatty Acids Drug Reference",
+          "url": "https://reference.medscape.com/drug/fish-oil-omega-3-polyunsaturated-fatty-acids-344460"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Dietary Recommendations for Toddlers, Preschool, and School-Age Children",
+          "url": "https://www.uptodate.com/contents/dietary-recommendations-for-toddlers-preschool-and-school-age-children"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_calcium_vitamin_dk_bone",
+      "classNameFa": "مکمل کلسیم، منیزیم، زینک و ویتامین D/K کودکان (سلامت استخوان)",
+      "scopeFa": "مرجع بین‌المللی ایمنی شربت‌های ترکیبی کلسیم و ویتامین D3 (و ویتامین K2 در استئوکینون) در رشد استخوانی کودکان.",
+      "productKeys": [
+        "base:vitabiotics-osteocare",
+        "base:kharazmi-calcicare",
+        "base:osteo-quinone-syrup"
+      ],
+      "ageRestrictionFa": "سقف مجاز کلسیم، ویتامین D و زینک بر اساس گروه سنی کودک متفاوت است؛ تطبیق برچسب ایران برای زیر ۳ سال الزامی است.",
+      "warningsFa": [
+        "در کودکان دارای هایپرکلسمی، هایپرکلسیوری، سنگ کلیه یا اختلال عملکرد کلیوی بدون نظر پزشک مصرف نشود.",
+        "شربت‌های خانواده استئوکر و کلسی‌کر معمولاً حاوی ویتامین D3 و زینک نیز هستند؛ مصرف هم‌زمان با قطره A+D یا شربت زینک می‌تواند از سقف UL روزانه عبور کند.",
+        "در فرآورده‌های حاوی ویتامین K2 (مانند استئوکینون)، در صورت مصرف داروهای ضدانعقاد خوراکی حتماً با پزشک هماهنگ شود."
+      ],
+      "interactionsFa": [
+        "کلسیم می‌تواند جذب لووتیروکسین را کاهش دهد؛ حداقل ۴ ساعت فاصله رعایت شود. فاصله مصرف آهن، منیزیم و آنتی‌بیوتیک‌ها با مکمل‌های معدنی طبق ترکیب واقعی و برچسب داروی همراه بررسی شود.",
+        "ویتامین K2 با داروهای آنتاگونیست ویتامین K (وارفارین) تداخل مستقیم دارد."
+      ],
+      "administrationFa": "پیش از مصرف بطری سوسپانسیون را به‌خوبی تکان دهید و مقادیر کلسیم المنتال، ویتامین D و زینک در هر ۵ میلی‌لیتر را از برچسب بسته ایران کنترل کنید.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Calcium — Health Professional Fact Sheet (Pediatric RDA & UL)",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin K — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Calcium Carbonate / Vitamin D Reference",
+          "url": "https://reference.medscape.com/drug/tums-calcium-carbonate-341983"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Overview of Vitamin D and Calcium Supplementation in Children",
+          "url": "https://www.uptodate.com/contents/vitamin-d-insufficiency-and-deficiency-in-children-and-adolescents"
+        },
+        {
+          "authority": "DailyMed (FDA labeling)",
+          "title": "Levothyroxine sodium tablets — administration and drug interactions",
+          "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5da80d6d-4895-ad6c-e063-6394a90ae6f5"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_melatonin_and_sleep_aids",
+      "classNameFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
+      "scopeFa": "مرجع بین‌المللی ایمنی و احتیاط‌های جدی AAP، NIH و UpToDate درباره مصرف ملاتونین و فرآورده‌های خواب در کودکان.",
+      "productKeys": [
+        "base:pediabest-sleep",
+        "base:arsham-baby-sleep",
+        "base:kharazmi-meldox",
+        "base:amivital-melatonin-25",
+        "base:vitaviva-melatonight"
+      ],
+      "ageRestrictionFa": "مصرف خودسرانه ملاتونین یا شربت‌های خواب در شیرخواران و کودکان زیر ۳ سال بدون ارزیابی پزشک اطفال توصیه نمی‌شود.",
+      "warningsFa": [
+        "توصیه رسمی AAP: اصلاح الگوی خواب و بهداشت خواب همیشه خط اول است؛ ملاتونین نباید به‌عنوان راهکار روتین یا طولانی‌مدت در کودکان سالم بدون نظر پزشک مصرف شود.",
+        "ملاتونین توسط FDA به‌عنوان دارو تنظیم‌گری نشده و در مطالعات تفاوت قابل‌توجه بین مقدار واقعی و مقدار درج‌شده روی برچسب گزارش شده است.",
+        "گزارش مسمومیت‌های اتفاقی ملاتونین در کودکان کم‌سن (خواب‌آلودگی شدید، افت هوشیاری و بستری اورژانس) افزایش یافته است؛ نگهداری کاملاً دور از دسترس کودک الزامی است.",
+        "غلظت ملاتونین بین قطره‌ها بسیار متفاوت است (مانند ۱ میلی‌گرم در برابر ۲.۵ میلی‌گرم) و برخی شربت‌های خواب حاوی عصاره‌های گیاهی متعارض‌اند؛ هیچ دوزی بدون تأیید پزشک و برچسب فیزیکی ایران محاسبه نشود."
+      ],
+      "interactionsFa": [
+        "تشدید خواب‌آلودگی با آنتی‌هیستامین‌های خواب‌آور و سایر داروهای مضعف سیستم عصبی مرکزی.",
+        "احتمال تداخل ملاتونین با مهارکننده‌های CYP1A2 (مانند فلووکسامین)، داروهای ضدتشنج و ضدانعقادها."
+      ],
+      "administrationFa": "پیش از شروع هر فرآورده خواب، علت بی‌خوابی توسط پزشک اطفال بررسی شود؛ هرگز برای آرام کردن گریه نوزاد بدون دستور پزشک استفاده نشود.",
+      "sources": [
+        {
+          "authority": "AAP",
+          "title": "Melatonin for Kids: What Parents Should Know (HealthyChildren / AAP)",
+          "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/melatonin-and-childrens-sleep.aspx"
+        },
+        {
+          "authority": "NIH NCCIH",
+          "title": "Melatonin: What You Need To Know — Pediatric Safety",
+          "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+        },
+        {
+          "authority": "Medscape",
+          "title": "Melatonin Pediatric Safety & Interactions Reference",
+          "url": "https://reference.medscape.com/drug/n-acetyl-5-methoxytryptamine-pineal-hormone-melatonin-344545"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Pharmacotherapy for Insomnia in Children and Adolescents",
+          "url": "https://www.uptodate.com/contents/pharmacotherapy-for-insomnia-in-children-and-adolescents"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_cough_herbal_and_cold",
+      "classNameFa": "فرآورده‌های سرفه و سرماخوردگی کودکان (گیاهی و ترکیبی: آویشن، پیچک، پلارگونیوم و شربت‌های سرفه)",
+      "scopeFa": "مرجع بین‌المللی ایمنی FDA، AAP و EMA HMPC برای فرآورده‌های سرفه کودکان و مرز روشن میان مراقبت حمایتی و نیاز به ویزیت اورژانسی.",
+      "productKeys": [
+        "family:pediabest-cough",
+        "family:zingavish-artiman",
+        "family:tussiyan-kids-goldaru",
+        "family:bronchotidi-toliddaru",
+        "family:pelargin-drops",
+        "family:asmavit-vitabiotics",
+        "family:respovit-vitane",
+        "family:aras-co-night-60",
+        "family:artiman-thyme-120",
+        "family:dineh-avipact-120"
+      ],
+      "ageRestrictionFa": "هشدار FDA و AAP: منع مصرف داروهای سرفه و سرماخوردگی OTC در زیر ۲ سال و عدم توصیه در زیر ۴ سال؛ عسل در زیر ۱۲ ماه مطلقاً ممنوع است؛ پیچک (Hedera) زیر ۲ سال طبق EMA منع مصرف دارد.",
+      "warningsFa": [
+        "هشدار صریح FDA: داروهای OTC سرفه و سرماخوردگی هرگز نباید در کودکان زیر ۲ سال مصرف شوند و برای زیر ۴ سال نیز توصیه نمی‌شوند (خطر عوارض شدید و نبود شواهد اثربخشی).",
+        "هشدار بوتولیسم نوزادی: هر شربت سرفه یا گیاهی حاوی عسل در شیرخواران زیر ۱۲ ماه مطلقاً ممنوع است.",
+        "طبق تک‌نگار EMA HMPC، عصاره برگ پیچک (Hedera helix) در کودکان زیر ۲ سال به‌دلیل خطر تشدید علائم تنفسی منع مصرف دارد و پلارگونیوم (Pelargonium sidoides) نیازمند رعایت حداقل سن و توجه به هشدار نادر کبدی است.",
+        "فرآورده‌های گیاهی و مکمل‌های تنفسی (از جمله آسماویت) درمان آسم، خروسک (کروپ)، برونشیولیت یا پنومونی نیستند؛ تنگی نفس، خس‌خس، فرورفتن قفسه سینه، کبودی لب یا تب بالا نیازمند ارزیابی فوری پزشک است."
+      ],
+      "interactionsFa": [
+        "احتمال تداخل فرآورده‌های گیاهی حاوی الکل یا اسانس‌های غلیظ با داروهای خواب‌آور و تشدید تحریک معده.",
+        "در فرآورده‌های ترکیبی حاوی ویتامین‌ها و زینک (مانند آسماویت و رسپوویت)، هم‌پوشانی با سایر مکمل‌ها بررسی شود."
+      ],
+      "administrationFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید.",
+      "sources": [
+        {
+          "authority": "FDA",
+          "title": "Use Caution When Giving Cough and Cold Products to Kids (FDA Safety)",
+          "url": "https://www.fda.gov/drugs/special-features/use-caution-when-giving-cough-and-cold-products-kids"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "European Union Herbal Monograph on Hedera helix L., folium",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "EMA HMPC — Pelargonii radix",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "The Common Cold in Children: Management and Prevention",
+          "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention"
+        },
+        {
+          "authority": "EMA HMPC",
+          "title": "Thymi herba — herbal medicinal product",
+          "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pediatric_topical_menthol_camphor_balm",
+      "classNameFa": "پماد موضعی بخور سرد/آرام‌بخش تنفسی حاوی اسانس‌های معطر (مانند اکالیپتوس، منتول یا کافور)",
+      "scopeFa": "مرجع بین‌المللی ایمنی پمادهای موضعی سرماخوردگی کودکان با تأکید بر منع مصرف کافور/منتول/اسانس‌های غلیظ در زیر ۲ سال.",
+      "productKeys": [
+        "family:bb-cold-goldaru"
+      ],
+      "ageRestrictionFa": "منع مصرف قطعی فرآورده‌های حاوی کافور، منتول و اوکالیپتوس در شیرخواران و کودکان زیر ۲ سال؛ بررسی دقیق ترکیبات و سن مجاز روی تیوب فیزیکی ایران الزامی است.",
+      "warningsFa": [
+        "هشدار Medscape، UpToDate و Poison Control: پمادهای حاوی کافور یا منتول در کودکان زیر ۲ سال می‌توانند موجب اسپاسم برونش، افزایش ترشحات راه هوایی، دیسترس تنفسی و مسمومیت عصبی شدید (تشنج) شوند.",
+        "هرگز روی پوست آسیب‌دیده، داخل یا مستقیماً زیر سوراخ بینی، اطراف چشم یا دهان کودک مالیده نشود.",
+        "بلع اتفاقی حتی مقدار کم پماد حاوی کافور/اسانس غلیظ فوریت مسمومیت اورژانسی است؛ هرگز در مایکروویو یا آب داغ حرارت داده نشود."
+      ],
+      "interactionsFa": [
+        "مصرف هم‌زمان با سایر فرآورده‌های موضعی حاوی منتول، متیل‌سالیسیلات یا کافور خطر جذب سیستمیک و سوختگی پوستی را افزایش می‌دهد."
+      ],
+      "administrationFa": "پیش از مصرف، لیست دقیق اسانس‌ها و حداقل سن روی جعبه فیزیکی ایران را با داروساز بررسی کنید و در صورت بروز سرفه شدید، خس‌خس یا راش پوستی فوراً مصرف را قطع و پوست را بشویید.",
+      "sources": [
+        {
+          "authority": "Medscape",
+          "title": "Camphor Toxicity — Pediatric Clinical Presentation & Management",
+          "url": "https://emedicine.medscape.com/article/819426-overview"
+        },
+        {
+          "authority": "UpToDate",
+          "title": "Camphor and Essential Oil Poisoning in Children",
+          "url": "https://www.uptodate.com/contents/the-common-cold-in-children-management-and-prevention"
+        },
+        {
+          "authority": "FDA / Poison Control",
+          "title": "FDA Safety Guidance on Topical Camphor & Pediatric Cough/Cold Products",
+          "url": "https://www.fda.gov/drugs/special-features/use-caution-when-giving-cough-and-cold-products-kids"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}
