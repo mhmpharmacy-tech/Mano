@@ -218,3 +218,10 @@ test('Thymex variants and Nestle formula storage remain scope-specific',()=>{
  for(const key of ['family:nan-expertpro-lf','family:nan-comfort']){const r=productStorageEvidence(key);assert.ok(r);assert.match(r.discard,/۳ هفته/);assert.match(r.after,/باقیمانده.*دور ریخته/);}
  const conflict=catalogIdentityConflict('base:nan-al110');assert.ok(conflict);assert.match(conflict.reason,/تغییر نام و بسته‌بندی/);assert.equal(conflict.clinicalApproved,false);
 });
+
+
+test('Sam Health and Vitaglobin storage remains provisional and exact-product scoped',()=>{
+ const a=productStorageEvidence('family:sam-health-colostrum-lysine-30');assert.ok(a);assert.match(a.before,/۳۰ درجه/);assert.match(a.discard,/مشخص نشده/);
+ const b=productStorageEvidence('family:vitane-vitaglobin-tonic-200');assert.ok(b);assert.match(b.discard,/۳۰ روز.*نیست/);assert.match(b.after,/الزام یخچال مشخص نشده/);
+ assert.equal(productStorageEvidence('family:nan-althera'),undefined);
+});

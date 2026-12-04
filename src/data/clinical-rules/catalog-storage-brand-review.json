@@ -932,6 +932,25 @@
       "sources": [
         "https://www.nestle.ir/fa/brands/nan-comfort"
       ]
+    },
+    {
+      "key": "family:sam-health-colostrum-lysine-30",
+      "before": "منابع داروخانه‌ای برای سام هلس شکلاتی ۳۰ ساشه ۲ گرمی: دمای کمتر از ۳۰ درجه، دور از نور و رطوبت؛ برچسب اصلی تأیید نشده.",
+      "after": "شرایط نگهداری اختصاصی پودر ساشه بازشده یا مخلوط آماده مشخص نشده؛ شرایط ساشه بسته به مخلوط آماده تعمیم داده نشود.",
+      "discard": "مهلت پس از بازکردن یا حل کردن مشخص نشده؛ دستور برچسب همان محصول لازم است.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/sam-health-2/",
+        "https://darunex.com/product/sachet-sam-hales-barsam-farmed/"
+      ]
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "before": "منبع داروخانه‌ای برای تونیک ویتاگلوبین ۲۰۰ میلی‌لیتر، دمای اتاق و دور از نور و رطوبت را گزارش می‌کند؛ حد عددی دما و نسخه تولیدی تأیید نشده.",
+      "after": "شرایط اختصاصی پس از بازشدن و الزام یخچال مشخص نشده؛ برچسب همان بسته بررسی شود.",
+      "discard": "منبع ثانویه حداکثر ۳۰ روز پس از بازکردن را گزارش کرده؛ مهلت تأییدشده برچسب ایران نیست و به فروگلوبین یا محصول دیگر منتقل نشود.",
+      "sources": [
+        "https://daroozhi.com/product/vita-globin-vitans-syrup-200ml/"
+      ]
     }
   ],
   "identityConflicts": [

@@ -3,7 +3,7 @@
 ## Current combined source snapshot — CI pending
 
 - Main input: `21a5b41d57b4710f3570fa87fe703d41e6edc8cf`; PR #75 input: `66a86382ba3d6d9270beb0297cfbf483feece72b`.
-- 540 catalog records: 401 ingredient-linkage eligible (243 medicine, 137 supplement, 21 cough); 327 linked and 74 pending; 139 outside that linkage scope. 138 ingredient profiles; 45 provisional storage records (subsequent PR #76 and #78 review; not leaflet-verified). No new clinical approvals, verified labels, executable doses or photo approvals.
+- 540 catalog records: 401 ingredient-linkage eligible (243 medicine, 137 supplement, 21 cough); 327 linked and 74 pending; 139 outside that linkage scope. 138 ingredient profiles; 47 provisional storage records (subsequent PR #76 and #78 review; not leaflet-verified). No new clinical approvals, verified labels, executable doses or photo approvals.
 - Three new specialty formula records added to scope audit (Althera, Comfort, Expertpro LF); AL 110 and NAN Expertpro LF are separate, non-interchangeable pending exact local labels.
 - Five strict TypeScript guards from main and selenium regression fix from PR #75 preserved; existing tests retained. New governance test reconciles exact catalog keys and counts.
 - Gradle wrapper and Android cleanup from main retained; binary provenance and full combined CI still require verification. Existing public AI Studio screenshot inherited from main has not been privacy-reviewed.
