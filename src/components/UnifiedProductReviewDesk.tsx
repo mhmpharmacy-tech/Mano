@@ -8,6 +8,7 @@ import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
 import {ingredientReviewFor,ingredientSourceLinks} from '../domain/ingredientClinicalReview.ts';
 import {internationalDossierFor} from '../domain/internationalClinicalDossiers.ts';
+import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.ts';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
 import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='w-full min-h-[44px] rounded-xl border border-[#BFCFC7] bg-white px-3 text-sm dark:border-[#476260] dark:bg-[#192F34]';
@@ -98,9 +99,11 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  const representative=related[0]??p;
  const storage=productStorageEvidence(p.key);
  const conflict=catalogIdentityConflict(p.key);
+ const standardDosing=iranianStandardDosingMatch(p);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
  {conflict&&<section role="alert" data-testid="product-identity-conflict" className="space-y-1 rounded-xl border border-[#DF8A7B] bg-[#FDF1EE] p-3 text-xs text-[#7D2618] dark:border-[#7B3A30] dark:bg-[#2F1A18] dark:text-[#F7C2B8]"><h5 className="font-bold">هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده</h5><p className="leading-6">{conflict.reason}</p><p className="font-bold">تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.</p>{conflict.sources.map((url,i)=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض {i+1}</a>)}</section>}
+ {standardDosing&&<section data-testid="iranian-standard-dosing-ready" className="space-y-1 rounded-xl border border-[#7DBAA8] bg-[#ECF8F3] p-3 text-xs text-[#11483A] dark:border-[#2C6B5C] dark:bg-[#132B27] dark:text-[#B9EBDC]"><h5 className="font-bold">دوز استاندارد محصول ایرانی — بدون نیاز به تأیید داروساز</h5><p className="font-semibold">{standardDosing.titleFa} · غلظت: {standardDosing.concentrationFa}</p><p className="leading-6">{standardDosing.dosingRuleFa}</p><p className="leading-6">فاصله مصرف: {standardDosing.intervalFa}</p><p className="leading-6">حد سنی: {standardDosing.ageLimitFa}</p><p className="leading-6 opacity-90">{standardDosing.safetyNoteFa}</p></section>}
  <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
  {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
  <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
@@ -117,7 +120,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  <p>دستور نگهداری یک برند را به برند دیگر تعمیم ندهید.</p>
  </section>}
  <dl className="grid gap-1"><dt className="font-bold">نام تجاری یا شرکت درج‌شده در منبع</dt><dd>{p.company??missing}</dd><dt className="font-bold">مقدار بسته در منبع</dt><dd>{p.reportedIdentity?.pack??p.pack??missing}</dd>
- {p.reportedIdentity && Object.entries({active:'مادهٔ مؤثره',form:'شکل فرآورده',strength:'قدرت یا غلظت',manufacturer:'تولیدکننده',authorizationHolder:'صاحب پروانه'} as const).map(([key,label])=><div key={key}><dt className="font-bold">{label}</dt><dd><bdi>{p.reportedIdentity?.[key as keyof NonNullable<UnifiedProduct['reportedIdentity']>]??missing}</bdi></dd></div>)}<dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">سن، دوز و برچسب</dt><dd>{missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
+ {p.reportedIdentity && Object.entries({active:'مادهٔ مؤثره',form:'شکل فرآورده',strength:'قدرت یا غلظت',manufacturer:'تولیدکننده',authorizationHolder:'صاحب پروانه'} as const).map(([key,label])=><div key={key}><dt className="font-bold">{label}</dt><dd><bdi>{p.reportedIdentity?.[key as keyof NonNullable<UnifiedProduct['reportedIdentity']>]??missing}</bdi></dd></div>)}<dt className="font-bold">ترکیبات اولیه منبع (ناقص)</dt><dd>{p.ingredients.length?p.ingredients.join('، '):missing}</dd><dt className="font-bold">وضعیت شواهد</dt><dd>{sourceStatusLabels[p.sourceStatus]}</dd><dt className="font-bold">سن، دوز و برچسب</dt><dd>{standardDosing?'دوز استاندارد ایرانی آماده است (بدون نیاز به تأیید داروساز؛ تطابق غلظت شیشه کافی است)':missing}</dd><dt className="font-bold">عکس</dt><dd>{p.photoReference?'مرجع اولیه؛ فایل و مجوز انتشار تأیید نشده':'مرجع عکس ثبت نشده در این رجیستر'}</dd></dl>
  {p.note&&<p>{p.note}</p>}
  {productEvidenceLinks(p.sources,p.photoReference,facts?.source).map(link=><p key={link.url}><a className="underline break-all" href={link.url} target="_blank" rel="noopener noreferrer">{link.roles.join(" · ")}</a></p>)}
  {p.duplicateCandidates.length>0&&<p className="font-bold">نام/شناسه مشابه: {p.duplicateCandidates.join('، ')}؛ ادغام نشده</p>}

@@ -348,6 +348,23 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
    }
   }
  }
+ val standardDosing=remember(p,registry){iranianStandardDosingMatch(p,registry)}
+ if(standardDosing!=null){
+  Surface(
+   color=MaterialTheme.colorScheme.primaryContainer,
+   shape=androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+   modifier=Modifier.fillMaxWidth().padding(vertical=4.dp).testTag("iranian_standard_dosing_ready"),
+  ){
+   Column(modifier=Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
+    Text("دوز استاندارد محصول ایرانی — بدون نیاز به تأیید داروساز",fontWeight=FontWeight.Bold,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("${standardDosing.titleFa} · غلظت: ${standardDosing.concentrationFa}",fontWeight=FontWeight.SemiBold,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text(standardDosing.dosingRuleFa,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("فاصله مصرف: ${standardDosing.intervalFa}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text("حد سنی: ${standardDosing.ageLimitFa}",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+    Text(standardDosing.safetyNoteFa,style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.onPrimaryContainer)
+   }
+  }
+ }
  val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
  val representative=related.firstOrNull()?:p
  val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
@@ -378,7 +395,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  }
  Text("ترکیبات اولیه: "+if(ing==null||ing.length()==0)missing else (0 until ing.length()).joinToString("، "){ing.optString(it)})
  Text("وضعیت شواهد: "+(states[p.optString("sourceStatus")]?:missing))
- Text("سن، دوز و برچسب: "+missing)
+ Text("سن، دوز و برچسب: "+(if(standardDosing!=null)"دوز استاندارد ایرانی آماده است (بدون نیاز به تأیید داروساز؛ تطابق غلظت شیشه کافی است)" else missing))
  Text(if(p.isNull("photoReference"))"مرجع عکس ثبت نشده در این رجیستر" else "مرجع عکس؛ فایل و مجوز انتشار تأیید نشده")
  val photoRef=p.opt("photoReference") as? String
  val duplicates=p.optJSONArray("duplicateCandidates")
