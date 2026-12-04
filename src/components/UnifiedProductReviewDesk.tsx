@@ -77,9 +77,9 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  const storage=productStorageEvidence(p.key);
  return <div className="space-y-2 text-sm leading-6" data-testid={'unified-detail-'+p.key}>
  <h4 className="font-bold">{p.name}</h4>
- <ApprovedPackagePhoto category={representative.sourceCategory} productId={representative.id} name={representative.name} family={representative.origin==='family'} identity={representative.reportedIdentity}/>
+ <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
  {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
- <h5 className="font-bold">نماینده تصویری گروه: {representative.name}</h5>
+ <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
  <p>سایر نام‌های تجاری و شرکت‌های گزارش‌شده:</p>
  <ul>{related.slice(1).map(q=><li key={q.key}>{q.name} · {q.company}</li>)}</ul>
  <p>فقط گروه‌بندی نمایشی؛ نه تأیید قابلیت جایگزینی یا شرایط نگهداری مشترک.</p>
