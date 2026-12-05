@@ -26,7 +26,7 @@ class OfflineImportTest(unittest.TestCase):
             put(root / "src/data/clinical-rules/family-care-intake.json", {"products":[p]})
             url = "https://example.invalid/image.png"
             page = "https://example.invalid/product"
-            put(root / "docs/review/iran-packshot-priority-20261204.json", {"items":[{"productKey":"family:test", "referenceImageInspected":True, "visualEvidence":{"imageUrl":url}, "referenceCandidates":[page]}]})
+            put(root / "docs/review/iran-packshot-priority-20261204.json", {"items":[{"productKey":"family:test", "referenceImageInspected":True, "visualEvidence":{"imageUrl":url,"originalAcquired":True,"originalSha256":"a"*64}, "referenceCandidates":[page]}]})
             put(d / mod.MANIFEST, {"schemaVersion":1,"status":"visual_review_only","candidates":[]})
             for file,key in (("photo-exclusions.json","blocked"),("photo-approvals.json","approved"),("photo-candidates.json","candidates"),("family-photo-library.json","entries")):
                 put(d / file, {key:[]})
@@ -42,6 +42,11 @@ class OfflineImportTest(unittest.TestCase):
                     z.writestr("README.txt","review only")
                     z.writestr("family-candidate-photos/medicine/test.webp",content+b"x" if corrupt else content)
                     if extra: z.writestr("../unexpected","x")
+            row["sourceSha256"] = "b"*64
+            write()
+            with self.assertRaisesRegex(ValueError, "source checksum does not match"):
+                mod.stage(root,archive)
+            row["sourceSha256"] = "a"*64
             write(corrupt=True)
             with self.assertRaises(ValueError): mod.stage(root,archive)
             write(extra=True)
