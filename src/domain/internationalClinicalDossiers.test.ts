@@ -230,10 +230,50 @@ test('final ten supplement dossiers retain evidence boundaries and iron ingestio
  for(const i of [0,3,4,6,7,8,9])assert.ok(ds[i]?.warningsFa.some(w=>w.includes('مقدار نامشخص')&&w.includes('رفع موقت علائم')));
  assert.ok(ds[2]?.warningsFa.some(w=>w.includes('۳۰۰ mcg/day')&&w.includes('DFE')));
  assert.ok(ds[4]?.scopeFa.includes('۲۰ mg در ۵ mL'));assert.ok(ds[4]?.scopeFa.includes('غلظت فعال'));
- assert.ok(ds[6]?.warningsFa.some(w=>w.includes('در دسترس نبود')&&w.includes('دوزینگ منتقل نشود')));
+ assert.ok(ds[6]?.warningsFa.some(w=>w.includes('بدون طعم')&&w.includes('توت‌فرنگی')&&w.includes('دوزینگ منتقل نشود')));
  assert.ok(ds[7]?.scopeFa.includes('آهن ۱۰ mg'));assert.ok(ds[9]?.warningsFa.some(w=>w.includes('برای کودکان نامناسب')));
 });
 
-test('Fefol Immunity strawberry carton storage is scoped and does not resolve iron identity',()=>{
- const s=productStorageEvidence('family:fefol-kids-immunity-120');assert.ok(s);assert.match(s.before,/۲۵ درجه/);assert.match(s.after,/یخچال/);assert.match(s.discard,/۳۰ روز/);assert.match(s.after,/سایر طعم‌ها/);assert.ok(s.sources.includes('https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp'));assert.equal(catalogIdentityConflict('family:fefol-kids-immunity-120')?.status,'unresolved');assert.equal(catalogIdentityConflict('family:fefol-kids-immunity-120')?.clinicalApproved,false);
+test('Fefol strawberry storage does not propagate to drops or resolve the formula conflict', () => {
+  const key = 'family:fefol-kids-immunity-120';
+  const storage = productStorageEvidence(key);
+  assert.ok(storage);
+  assert.match(storage.before, /۲۵ درجه/);
+  assert.match(storage.after, /توت‌فرنگی.*۱۲۰ میلی‌لیتر.*یخچال/);
+  assert.match(storage.discard, /۳۰ روز/);
+  assert.match(storage.after, /سایر طعم‌ها/);
+  assert.ok(storage.sources.includes('https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp'));
+  const drops = productStorageEvidence('base:intrapharm-fefol-kids');
+  assert.ok(drops);
+  assert.match(drops.discard, /۱۵ روز/);
+  assert.notEqual(drops.discard, storage.discard);
+  assert.equal(catalogIdentityConflict(key)?.status, 'unresolved');
+  assert.equal(catalogIdentityConflict(key)?.clinicalApproved, false);
+});
+
+test('manufacturer evidence does not promote unmatched Fefol or Irofix strengths to usable doses', () => {
+  const keys = [
+    'family:fefol-kids-immunity-120',
+    'family:dayonix-irofix-drops-30',
+    'family:dayonix-irofix-syrup-150',
+  ];
+  for (const key of keys) {
+    const product = unifiedProductReview.items.find(p => p.key === key);
+    assert.ok(product);
+    assert.equal(product.reportedIdentity?.strength, null);
+    const dossier = internationalDossierFor(product);
+    assert.ok(dossier);
+    assert.equal(dossier.iranLabelVerified, false);
+    assert.equal(dossier.clinicalApproved, false);
+    assert.equal(dossier.doseCalculationEligible, false);
+  }
+  const drops = registry.dossiers.find(d => d.id === 'iran_irofix_drops_iron_d3_review');
+  const syrup = registry.dossiers.find(d => d.id === 'iran_irofix_syrup_review');
+  assert.ok(drops && syrup);
+  assert.match(drops.scopeFa, /۷ mg.*۲٫۵ mcg.*۱۰۰ IU.*هر mL/);
+  assert.match(syrup.scopeFa, /۲۰ mg در ۵ mL.*۳ mg در ۵ mL.*۲٫۵ mcg در ۵ mL/);
+  assert.match(drops.classNameFa, /میکروکپسوله/);
+  assert.ok(drops.warningsFa.some(w => w.includes('لیپوزومال') && w.includes('معادل')));
+  assert.match(productStorageEvidence(keys[1])?.after ?? '', /یخچال/);
+  assert.match(productStorageEvidence(keys[2])?.after ?? '', /تعارض/);
 });
