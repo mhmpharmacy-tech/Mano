@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "mode": "coverage_reconciliation_review_only",
-  "reviewDate": "2026-12-04",
+  "reviewDate": "2026-12-05",
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
-    "catalog": 541,
+    "catalog": 542,
     "profiles": 138,
     "linked": 327,
-    "pending": 74
+    "pending": 75
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -5990,6 +5990,44 @@
         "status": "REPORTED_NOT_VERIFIED",
         "note": "Shelf report and external source; no exact local label or clinical approval.",
         "integrationBlocker": "Exact local version, composition, age and clinical references require review."
+      }
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "group": "supplement",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Official manufacturer reports 15 mg microencapsulated iron per 1 mL; Iranian pack and post-opening storage not verified. Separate Forte from standard drops.",
+        "integrationBlocker": "Exact physical carton and full local label required.",
+        "clinicalReferences": [
+          "https://www.dayonixpharma.com/irofix-forte/",
+          "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+          "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+          "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/",
+          "https://ods.od.nih.gov/factsheets/iron-healthprofessional/",
+          "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861",
+          "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
+        ]
       }
     }
   ],

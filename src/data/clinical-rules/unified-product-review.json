@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-04.3"
+    "family": "2026-12-05.1"
   },
   "groups": {
     "medicine": "دارو",
@@ -18275,6 +18275,40 @@
         "strength": null,
         "pack": "370 گرم",
         "manufacturer": "نستله ایران",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "id": "dayonix-irofix-forte-drops-30",
+      "origin": "family",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "company": "دایونیکس فارما",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": null,
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
         "authorizationHolder": null
       }
     }

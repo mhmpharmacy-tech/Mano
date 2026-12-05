@@ -4,10 +4,10 @@
   "catalogSnapshot": "07bcbb0d55aa56ebfc5a7428a0d6dadd7921f47c",
   "sourceDossierSnapshot": "7ca15517351dcb3cb089065ea3dece007d0fbc9f",
   "counts": {
-    "catalog": 541,
+    "catalog": 542,
     "linked": 327,
-    "pending": 74,
-    "groupDossierDraftCoverage": 74,
+    "pending": 75,
+    "groupDossierDraftCoverage": 75,
     "withoutGroupDossier": 0,
     "missingByGroup": {
       "medicine": 0,
@@ -15,7 +15,7 @@
       "cough": 0
     }
   },
-  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 74 remain pending. Do not treat imported AI citations as independently verified. Newly reviewed medicine dossiers do not constitute independent approval of the remaining imported dossier claims. Ten supplement-specific draft dossiers added; no local identity or clinical approval inferred.",
+  "policy": "Class-level draft references do not establish local formulation, indication, dose, label verification or clinical approval. All 75 remain pending. Do not treat imported AI citations as independently verified. Newly reviewed medicine dossiers do not constitute independent approval of the remaining imported dossier claims. Ten supplement-specific draft dossiers added; no local identity or clinical approval inferred.",
   "coveredKeys": [
     "base:eurhovital-kinder-multivitamin",
     "base:eurhovital-baby-juice",
@@ -90,7 +90,9 @@
     "family:fefol-kids-immunity-120",
     "family:vitane-vitaglobin-tonic-200",
     "family:vitabiotics-feroglobin-b12-liquid-200",
-    "family:vitabiotics-feroglobin-plus-liquid-200"
+    "family:vitabiotics-feroglobin-plus-liquid-200",
+    "family:dayonix-irofix-forte-drops-30"
   ],
-  "missing": []
+  "missing": [],
+  "currentReconciliationBase": "7d4f80b418402fdb0c0b78bfd51c3ec6d840f5f8"
 }

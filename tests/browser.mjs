@@ -48,8 +48,19 @@ async function waitForServer() {
 }
 
 async function assertNoPageOverflow(page, name) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.ok(overflow < 3, `${name}: unexpected horizontal overflow (${overflow}px)`);
+  const diagnostic = await page.evaluate(() => {
+    const root = document.documentElement;
+    const overflow = root.scrollWidth - root.clientWidth;
+    const offenders = overflow >= 3 ? Array.from(document.querySelectorAll('body *')).filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && (r.left < -2 || r.right > root.clientWidth + 2) && getComputedStyle(el).visibility !== 'hidden';
+    }).slice(0, 24).map(el => {
+      const r = el.getBoundingClientRect();
+      return {tag: el.tagName, testId: el.getAttribute('data-testid'), class: el.getAttribute('class')?.slice(0, 180), left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width)};
+    }) : [];
+    return {overflow, offenders};
+  });
+  assert.ok(diagnostic.overflow < 3, `${name}: unexpected horizontal overflow (${diagnostic.overflow}px); elements: ${JSON.stringify(diagnostic.offenders)}`);
 }
 
 async function openRoute(page, routeName, testId) {

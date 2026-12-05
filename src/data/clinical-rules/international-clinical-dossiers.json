@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "INTERNAL REVIEW ONLY. 74 pending product keys, 29 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 17 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
+  "policy": "INTERNAL REVIEW ONLY. 75 pending product keys, 30 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 18 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -1601,6 +1601,68 @@
           "authority": "Manufacturer",
           "title": "Vitabiotics Feroglobin Liquid Plus UK",
           "url": "https://www.vitabiotics.com/products/feroglobin-liquid-plus?variant=29079593615429"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        },
+        {
+          "authority": "RCH Melbourne",
+          "title": "Clinical practice guideline: iron poisoning",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_irofix_forte_iron_review",
+      "classNameFa": "آهن میکروکپسوله — قطره فورت",
+      "scopeFa": "جدول سازنده ۱۵ mg آهن در هر ۱ mL گزارش می‌کند؛ حجم ۳۰ میلی‌لیتر طبق منابع ایران. ویتامین D3 در جدول اختصاصی فورت ذکر نشده است؛ نبود آن در بسته واقعی ایران تأیید نشده. غلظت رسمی گزارش‌شده به دوزینگ منتقل نشود.",
+      "productKeys": [
+        "family:dayonix-irofix-forte-drops-30"
+      ],
+      "ageRestrictionFa": "داروخانه‌های ایران بازه ۶ ماه تا ۵ سال را گزارش می‌کنند؛ سن مجاز بسته واقعی و اندیکاسیون باید توسط داروساز تطبیق شوند.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "بلع اتفاقی بیش از مقدار تجویزشده آهن نیازمند تماس فوری برای ارزیابی مسمومیت است؛ مقدار نامشخص یا علائم نیازمند ارزیابی فوری پزشکی است. رفع موقت علائم، مسمومیت شدید را رد نمی‌کند؛ آهن المنتال معیار ارزیابی است.",
+        "سازنده از واژه میکروکپسوله استفاده می‌کند؛ عنوان لیپوزومال در گزارش بازار معادل اثبات‌شده این فناوری نیست و نباید موجب انتقال دوز یا نتیجه مطالعات فرمولاسیون دیگر شود.",
+        "فورت ۱۵ mg/mL و قطره معمولی ۷ mg/mL گزارش شده‌اند؛ جایگزینی حجمی خودکار یا انتقال دستور مصرف ممنوع.",
+        "تعارض منبع بازار: متن ابتدایی دارونت ویتامین D با نوع نامشخص و طعم توت‌فرنگی را مطرح می‌کند؛ جدول همان صفحه فقط آهن دارد و در بخش ویژگی‌ها طعم توتی‌فروتی نوشته شده است. این ناسازگاری با جدول سازنده، وجود یا نبود D3 و طعم بسته واقعی را تأیید نمی‌کند؛ تطبیق برچسب ایران لازم است."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "منبع فروشگاهی نگهداری خشک و خنک و مصرف ظرف ۳۰ روز را ذکر می‌کند، اما مبنای زمانی و یخچالی بودن روشن نیست. دستور قطره معمولی به فورت تعمیم داده نشود. برچسب ایران تطبیق شود؛ محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Dayonix manufacturer",
+          "title": "Irofix Forte — reported nutrient table",
+          "url": "https://www.dayonixpharma.com/irofix-forte/"
+        },
+        {
+          "authority": "Iran retail reference",
+          "title": "30 mL; 15 mg/mL; Iran production reported by Omid Darou Salamat; tutti-frutti flavour; age 6 months to 5 years reported.",
+          "url": "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+        },
+        {
+          "authority": "Iran retail reference",
+          "title": "Corroborates concentration, volume, flavour and reported age range.",
+          "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/"
+        },
+        {
+          "authority": "Iran retail reference",
+          "title": "Dry cool storage; use within 30 days mentioned without clear opening trigger or refrigeration.",
+          "url": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
         },
         {
           "authority": "NIH ODS",

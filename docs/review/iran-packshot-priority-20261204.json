@@ -917,6 +917,30 @@
       "photoApproved": false,
       "clinicalApproved": false,
       "status": "MANUFACTURER_PRODUCT_PAGE_FOUND_EXACT_PACKSHOT_PENDING"
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.dayonixpharma.com/irofix-forte/",
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "MANUFACTURER_IDENTITY_REPORTED_EXACT_IRAN_PACKSHOT_PENDING"
     }
   ]
 }

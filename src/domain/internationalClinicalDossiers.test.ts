@@ -9,15 +9,15 @@ import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
 import { catalogIdentityConflict, productStorageEvidence } from './catalogStorageBrandReview.ts';
 
-test('74 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
+test('75 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
   assert.equal(validateInternationalDossierRegistry(), true);
   const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
   const expected = queue.items.map(x => x.productKey).sort();
   const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
-  assert.equal(unifiedProductReview.items.length, 541);
-  assert.equal(queue.counts.pending, 74);
-  assert.equal(registry.dossiers.length, 29);
-  assert.equal(new Set(actual).size, 74);
+  assert.equal(unifiedProductReview.items.length, 542);
+  assert.equal(queue.counts.pending, 75);
+  assert.equal(registry.dossiers.length, 30);
+  assert.equal(new Set(actual).size, 75);
   assert.deepEqual(actual, expected);
   assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
   const pending = new Set(expected);
@@ -32,7 +32,7 @@ test('74 pending keys have exactly one locked review-only dossier; 327 linked pr
     assert.ok(dossier.sources.length >= 2);
     assert.ok(dossier.warningsFa.length >= 2);
   }
-  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 74);
+  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 75);
 });
 
 test('tampering with approvals, URL, source count or exact key invalidates the complete registry', () => {
@@ -276,4 +276,10 @@ test('manufacturer evidence does not promote unmatched Fefol or Irofix strengths
   assert.ok(drops.warningsFa.some(w => w.includes('لیپوزومال') && w.includes('معادل')));
   assert.match(productStorageEvidence(keys[1])?.after ?? '', /یخچال/);
   assert.match(productStorageEvidence(keys[2])?.after ?? '', /تعارض/);
+});
+
+
+test('Irofix Forte stays a separate non-executable 15 mg/mL reference',()=>{
+ const p=unifiedProductReview.items.find(x=>x.key==='family:dayonix-irofix-forte-drops-30');assert.ok(p);assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.photoApproved,false);assert.equal(ingredientReviewFor(p),null);const d=internationalDossierFor(p);assert.ok(d);assert.deepEqual(d.productKeys,['family:dayonix-irofix-forte-drops-30']);assert.match(d.scopeFa,/۱۵ mg.*۱ mL/);assert.equal(d.doseCalculationEligible,false);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.match(productStorageEvidence(p.key)?.after??'',/تأیید نشده/);
+ const conflict=catalogIdentityConflict(p.key);assert.ok(conflict);assert.equal(conflict.status,'unresolved');assert.equal(conflict.clinicalApproved,false);assert.match(conflict.reason,/ویتامین D.*توت‌فرنگی.*توتی‌فروتی/);assert.ok(d.warningsFa.some(w=>w.includes('تعارض منبع بازار')));
 });

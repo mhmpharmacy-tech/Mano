@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "proposedProductKey": "family:dayonix-irofix-forte-drops-30",
+  "status": "NEW_CATALOG_RECORD_REVIEW_ONLY_IDENTITY_CONFLICT",
+  "reportedIdentity": {
+    "nameFa": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+    "active": "آهن میکروکپسوله",
+    "form": "قطره خوراکی",
+    "strength": "15 mg/mL",
+    "pack": "30 mL",
+    "manufacturer": "امید دارو سلامت (گزارش داروخانه ایرانی)",
+    "flavour": "توتی‌فروتی (گزارش داروخانه ایرانی)"
+  },
+  "manufacturerTable": {
+    "basisMl": 1,
+    "ironMg": 15,
+    "vitaminD3": null,
+    "note": "Vitamin D3 is not listed in the official Forte nutrient table; absence in physical Iranian product is not verified."
+  },
+  "sources": [
+    {
+      "url": "https://www.dayonixpharma.com/irofix-forte/",
+      "authority": "manufacturer",
+      "supports": "15 mg microencapsulated iron per mL; directions by clinician; no post-opening storage instructions in retrieved text."
+    },
+    {
+      "url": "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+      "authority": "Iran pharmacy",
+      "supports": "30 mL; 15 mg/mL; Iran production reported by Omid Darou Salamat; tutti-frutti flavour; age 6 months to 5 years reported."
+    },
+    {
+      "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+      "authority": "Iran pharmacy",
+      "supports": "Corroborates concentration, volume, flavour and reported age range."
+    },
+    {
+      "url": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/",
+      "authority": "Iran pharmacy",
+      "supports": "Dry cool storage; use within 30 days mentioned without clear opening trigger or refrigeration."
+    }
+  ],
+  "storage": {
+    "before": "dry and cool reported by retailer; no verified numeric temperature",
+    "afterOpening": null,
+    "discardAfterOpeningDays": null,
+    "reportedUseWithinDays": 30,
+    "uncertainty": "Retail wording does not explicitly establish the starting point; do not transfer refrigeration from standard drops."
+  },
+  "separateFrom": [
+    "family:dayonix-irofix-drops-30",
+    "family:dayonix-irofix-syrup-150"
+  ],
+  "warningsFa": [
+    "غلظت فورت با قطره معمولی متفاوت است؛ جایگزینی حجمی خودکار ممنوع.",
+    "مصرف اتفاقی آهن می‌تواند خطرناک باشد؛ مقدار نامعلوم یا علائم مسمومیت نیازمند ارزیابی فوری پزشکی است.",
+    "دوز پیشگیری و درمان فقر آهن یکسان نیست. ادعای فقدان مطلق عوارض پذیرفته نشود."
+  ],
+  "iranLabelVerified": false,
+  "clinicalApproved": false,
+  "doseCalculationEligible": false,
+  "photoApproved": false,
+  "photoReference": null,
+  "catalogImported": true,
+  "integrationNote": "Integrated as distinct review-only record. Canonical strength remains null; reported 15 mg/mL stored in locked dossier. No clinical, label, dose or photo approval.",
+  "sourceConflicts": [
+    {
+      "source": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/",
+      "findings": [
+        "Opening description claims vitamin D and strawberry flavour.",
+        "The same page nutrient table lists only iron; the feature list says tutti-frutti flavour."
+      ],
+      "resolution": "Unresolved. Neither the presence nor absence of D3 in the exact Iranian pack is verified; do not copy the standard drops composition."
+    }
+  ]
+}
