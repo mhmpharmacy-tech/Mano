@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only_grouping_plan",
-  "sourceCommit": "c023f310f0bb2d203a81bf15e637d001041f3ee6",
+  "sourceCommit": "4bc8bf7748f27e9df40ecd1ca7ca5a1bc91dd0e9",
   "policy": {
     "groupBy": [
       "active",
@@ -14,13 +14,15 @@
     "doNotMergeStorageOrPreparationInstructions": true,
     "representativePhotoRequiresVerifiedIdentityAndPackaging": true,
     "neverUseReconstructionAsVerifiedPhysicalLabel": true,
-    "excludeSupplementsAndFormula": true
+    "excludeSupplementsAndFormula": true,
+    "separateConflictAndSpecialVariantRecords": true
   },
   "counts": {
     "medicineRecords": 251,
-    "groups": 96,
+    "groups": 100,
     "unresolved": 0,
-    "multiBrandGroups": 63,
+    "multiRecordGroups": 61,
+    "multiBrandGroups": 60,
     "verifiedBrands": 0
   },
   "groups": [
@@ -167,8 +169,17 @@
         "family:dimetin-toliddaru",
         "family:dimetimax-shahrdaru",
         "family:dicolic-kharazmi",
-        "family:dicolic-gut-kharazmi",
         "family:salinal-sehat"
+      ],
+      "verifiedBrandKeys": [],
+      "representativePhotoKey": null
+    },
+    {
+      "active": "سایمتیکون",
+      "form": "سوسپانسیون قطره خوراکی",
+      "strength": "40 mg/mL",
+      "records": [
+        "family:dicolic-gut-kharazmi"
       ],
       "verifiedBrandKeys": [],
       "representativePhotoKey": null
@@ -358,8 +369,17 @@
         "family:metoclopramide-amin-15",
         "family:metoclopramide-behsa-15",
         "family:metoclopramide-hakim-15",
-        "family:plamid-gut-kharazmi-15",
         "family:plazilin-zahravi-15"
+      ],
+      "verifiedBrandKeys": [],
+      "representativePhotoKey": null
+    },
+    {
+      "active": "متوکلوپرامید هیدروکلراید",
+      "form": "قطره خوراکی",
+      "strength": "4 mg/mL",
+      "records": [
+        "family:plamid-gut-kharazmi-15"
       ],
       "verifiedBrandKeys": [],
       "representativePhotoKey": null
@@ -611,7 +631,16 @@
       "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
       "strength": "25 µg + 125 µg/dose",
       "records": [
-        "family:catosin-plus-sina-mdi-25-125",
+        "family:catosin-plus-sina-mdi-25-125"
+      ],
+      "verifiedBrandKeys": [],
+      "representativePhotoKey": null
+    },
+    {
+      "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+      "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+      "strength": "25 µg + 125 µg/dose",
+      "records": [
         "family:seroflo-koushan-mdi-25-125"
       ],
       "verifiedBrandKeys": [],
@@ -1133,7 +1162,16 @@
       "form": "شیاف مقعدی",
       "strength": "325 mg",
       "records": [
-        "family:acetaminophen-pharmachemi-rectal-325",
+        "family:acetaminophen-pharmachemi-rectal-325"
+      ],
+      "verifiedBrandKeys": [],
+      "representativePhotoKey": null
+    },
+    {
+      "active": "استامینوفن",
+      "form": "شیاف مقعدی",
+      "strength": "325 mg",
+      "records": [
         "family:acetaminophen-daroupakhsh-rectal-325"
       ],
       "verifiedBrandKeys": [],
