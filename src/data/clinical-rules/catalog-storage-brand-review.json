@@ -806,13 +806,14 @@
     {
       "key": "family:dayonix-irofix-drops-30",
       "before": "طبق مرجع داروخانه‌ای، زیر ۲۵ درجه، خشک و دور از نور.",
-      "after": "سایت رسمی دایونیکس برای قطره معمولی، پس از بازشدن یخچال را توصیه می‌کند؛ ابن یمین ایران نیز همین دستور را نقل می‌کند. شفا سنتر زیر ۲۵ درجه را پس از مصرف گزارش می‌کند؛ تطبیق برچسب ایران لازم است.",
+      "after": "سایت رسمی دایونیکس برای قطره معمولی نگهداری پس از بازشدن در یخچال را توصیه می‌کند؛ ابن یمین و شفا سنتر نیز همین دستور را نقل می‌کنند. شفا سنتر در همان صفحه توصیه عمومی زیر ۲۵ درجه را هم دارد؛ دستور اختصاصی پس از بازشدن با یخچال تفکیک شود. تطبیق برچسب ایران ضروری است.",
       "discard": "طبق سازنده و منبع ایرانی ابن یمین ۳۰ روز پس از بازشدن در یخچال؛ دستور قطعی بسته ایرانی تا تطبیق برچسب صادر نشود. به فورت یا شربت تعمیم داده نشود.",
       "sources": [
         "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
         "https://shafacenter.com/product/iron-drops-ayr-and-fyks-irofix-drops-dayonix-pharma/",
         "https://www.dayonixpharma.com/Irofix-Drops/",
-        "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/"
+        "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/",
+        "https://www.dayonixpharma.com/irofix-drops/"
       ]
     },
     {
@@ -1042,6 +1043,16 @@
       "discard": "مهلت اختصاصی پس از باز شدن در منبع برند مشخص نشده است.",
       "sources": [
         "https://eternivit.com/product/omega-3/"
+      ]
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "before": "منبع فروشگاهی: خشک و خنک؛ دمای عددی تأیید نشده است.",
+      "after": "شرایط پس از بازشدن تأیید نشده؛ یخچال قطره معمولی به فورت تعمیم داده نشود.",
+      "discard": "منبع ثانویه مصرف ظرف ۳۰ روز را گزارش می‌کند ولی مبنای شروع زمان مشخص نیست؛ مهلت قطعی پس از بازشدن تعیین نشده.",
+      "sources": [
+        "https://www.dayonixpharma.com/irofix-forte/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
       ]
     }
   ],

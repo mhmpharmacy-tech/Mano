@@ -4,10 +4,10 @@
   "reviewDate": "2026-12-04",
   "purpose": "Category-specific clinical governance, conflict reconciliation, lactose-free formula reconciliation, Iranian storage boundary tracking, and specialized pediatric age-restriction audit for records outside the medicine/supplement/cough ingredient-linkage scope. Review-only; zero clinical approvals, zero verified labels, zero executable doses.",
   "counts": {
-    "totalCatalog": 541,
-    "ingredientLinkageEligible": 401,
+    "totalCatalog": 542,
+    "ingredientLinkageEligible": 402,
     "ingredientLinkageCompleted": 327,
-    "ingredientLinkagePending": 74,
+    "ingredientLinkagePending": 75,
     "nonEligibleReviewed": 140,
     "legacySpecialtyFormulasInStandardGroup": 7,
     "nonEligibleSourceConflicts": 4,
@@ -83,7 +83,7 @@
       "src/data/clinical-rules/catalog-storage-brand-review.json",
       "docs/review/reconstitution-storage-review-20261204.md"
     ],
-    "provisionalStorageRecords": 56,
+    "provisionalStorageRecords": 57,
     "iranLeafletVerifiedStorageRecords": 0,
     "reconstitutionQueueTotal": 37,
     "reconstitutionWithoutIranManufacturerLeaflet": 26,

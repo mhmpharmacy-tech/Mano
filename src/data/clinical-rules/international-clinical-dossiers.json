@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "INTERNAL REVIEW ONLY. 74 pending product keys, 29 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 17 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
+  "policy": "INTERNAL REVIEW ONLY. 75 pending product keys, 30 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 18 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -1245,8 +1245,8 @@
     },
     {
       "id": "iran_irofix_drops_iron_d3_review",
-      "classNameFa": "آهن لیپوزومال و ویتامین D3",
-      "scopeFa": "قطره معمولی ۳۰ میلی‌لیتر؛ منبع فروشگاهی ۷ mg آهن المنتال و ۲.۵ mcg (۱۰۰ IU) D3 در هر mL گزارش کرده؛ با فورت و شربت یکسان نیست.",
+      "classNameFa": "آهن میکروکپسوله و ویتامین D3",
+      "scopeFa": "قطره معمولی ۳۰ میلی‌لیتر؛ جدول رسمی دایونیکس در بازبینی ۲۰۲۶-۱۲-۰۵ مقدار ۷ mg آهن میکروکپسوله و ۲٫۵ mcg (۱۰۰ IU) ویتامین D3 در هر mL را گزارش می‌کند؛ منابع ایران نیز این ترکیب را گزارش کرده‌اند. تطبیق بسته فیزیکی ایران ضروری است؛ با فورت و شربت یکسان نیست.",
       "productKeys": [
         "family:dayonix-irofix-drops-30"
       ],
@@ -1256,13 +1256,14 @@
         "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
         "دریافت تجمعی D3 از سایر قطره‌ها بررسی شود.",
         "بلع اتفاقی بیش از مقدار تجویزشده آهن نیازمند تماس فوری برای ارزیابی مسمومیت است؛ مقدار نامشخص یا علائم نیازمند ارزیابی فوری پزشکی است. رفع موقت علائم، مسمومیت شدید را رد نمی‌کند؛ آهن المنتال معیار ارزیابی است.",
-        "معرفی نمایه‌شده سازنده وجود آهن و ویتامین D را پشتیبانی می‌کند اما دسترسی به جدول کامل ممکن نشد؛ مقدار گزارش‌شده ۷ mg/mL و ۱۰۰ IU/mL مستقل تأیید نشده است."
+        "جدول کامل سازنده اکنون در دسترس است و ترکیب ۷ mg/mL آهن و ۱۰۰ IU/mL ویتامین D3 را پشتیبانی می‌کند. این تأیید منبع سازنده است، نه تطبیق برچسب فیزیکی ایران یا فعال‌سازی دوزینگ.",
+        "سازنده از واژه میکروکپسوله استفاده می‌کند؛ عنوان لیپوزومال در گزارش بازار معادل اثبات‌شده این فناوری نیست و نباید موجب انتقال دوز یا نتیجه مطالعات فرمولاسیون دیگر شود."
       ],
       "interactionsFa": [
         "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
         "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
       ],
-      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "administrationFa": "سازنده برای قطره معمولی نگهداری پس از بازشدن در یخچال و مصرف تا ۳۰ روز را ذکر می‌کند؛ بسته فیزیکی ایران و تاریخ انقضا تطبیق شوند. دوز درمانی کم‌خونی از دستور مکمل استنباط نشود؛ توصیه فردی و محاسبه دوز فعال نشود.",
       "sources": [
         {
           "authority": "Iran retail reference (secondary)",
@@ -1291,8 +1292,13 @@
         },
         {
           "authority": "Dayonix manufacturer",
-          "title": "Irofix drops: indexed product description, full page access blocked",
+          "title": "Irofix drops — manufacturer nutritional information and post-opening storage, accessed 2026-12-05",
           "url": "https://www.dayonixpharma.com/irofix-drops/"
+        },
+        {
+          "authority": "Iran retail corroboration",
+          "title": "Irofix drops 30 mL",
+          "url": "https://ebneyamin.ir/Store/dayonix-pharma-irofix-drops-30-ml/"
         }
       ],
       "iranLabelVerified": false,
@@ -1301,8 +1307,8 @@
     },
     {
       "id": "iran_irofix_syrup_review",
-      "classNameFa": "آهن و ویتامین‌های B6/B12",
-      "scopeFa": "شربت ۱۵۰ میلی‌لیتر؛ جدول فروشگاهی ۲۰ mg آهن، ۳ mg B6 و ۲.۵ mcg B12 را بدون مبنای حجمی روشن نشان می‌دهد؛ غلظت mL استنباط نشود. دو منبع ثانویه جداگانه آهن لیپوزومال ۲۰ mg در ۵ mL و B12 مقدار ۲٫۵ mcg در ۵ mL را گزارش می‌کنند؛ مبنای B6 و جدول کامل هنوز تأیید نشده‌اند. این داده‌ها غلظت فعال یا دستور مصرف محسوب نمی‌شوند.",
+      "classNameFa": "آهن میکروکپسوله و ویتامین‌های B6/B12",
+      "scopeFa": "شربت ۱۵۰ میلی‌لیتر؛ جدول رسمی دایونیکس در بازبینی ۲۰۲۶-۱۲-۰۵ مقدار آهن میکروکپسوله ۲۰ mg در ۵ mL، ویتامین B6 مقدار ۳ mg در ۵ mL و B12 مقدار ۲٫۵ mcg در ۵ mL را گزارش می‌کند. این داده‌ها غلظت فعال یا دستور مصرف محسوب نمی‌شوند؛ تطبیق بسته ایران الزامی است.",
       "productKeys": [
         "family:dayonix-irofix-syrup-150"
       ],
@@ -1347,6 +1353,11 @@
           "authority": "Iran retail (secondary)",
           "title": "Irofix syrup reported B12 per 5 mL",
           "url": "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3"
+        },
+        {
+          "authority": "Dayonix manufacturer",
+          "title": "Irofix syrup — nutritional information per 5 mL",
+          "url": "https://dayonixpharma.com/irofix-syrup/"
         }
       ],
       "iranLabelVerified": false,
@@ -1400,7 +1411,7 @@
     {
       "id": "iran_fefol_kids_immunity_review",
       "classNameFa": "مکمل ترکیبی آهن، زینک و ویتامین‌ها؛ تعارض هویت",
-      "scopeFa": "شربت ۱۲۰ میلی‌لیتر؛ افق دارو وجود آهن و زینک را اعلام می‌کند؛ گزارش قبلی فاقد آهن متعارض است. مقدار دقیق و ترکیب کامل تأیید نشده؛ از قطره ففول مستقل است.",
+      "scopeFa": "شربت ۱۲۰ میلی‌لیتر؛ جدول رسمی افق دارو در بازبینی ۲۰۲۶-۱۲-۰۵ آهن المنتال ۱۵ mg و زینک ۳٫۵ mg در ۵ mL گزارش می‌کند. مشخصات همان صفحه بدون طعم است ولی تصویر رسمی توت‌فرنگی دارد؛ انتساب ترکیب به بسته واقعی تأیید نشده و گزارش قبلی فاقد آهن متعارض است. از قطره ففول مستقل است.",
       "productKeys": [
         "family:fefol-kids-immunity-120"
       ],
@@ -1410,13 +1421,13 @@
         "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
         "تا رفع تعارض فرمول، مقایسه، جایگزینی و ادعای بدون آهن مسدود بماند.",
         "بلع اتفاقی بیش از مقدار تجویزشده آهن نیازمند تماس فوری برای ارزیابی مسمومیت است؛ مقدار نامشخص یا علائم نیازمند ارزیابی فوری پزشکی است. رفع موقت علائم، مسمومیت شدید را رد نمی‌کند؛ آهن المنتال معیار ارزیابی است.",
-        "تعارض گزارش بدون آهن با داده قبلی سازنده همچنان حل نشده است. صفحه اختصاصی سازنده در این بازبینی در دسترس نبود؛ داده پیشین ۱۵ mg آهن و ۳٫۵ mg زینک در ۵ mL صرفاً در پرونده تعارض حفظ شود و به دوزینگ منتقل نشود."
+        "صفحه و جدول سازنده اکنون قابل بازیابی است؛ ۱۵ mg آهن و ۳٫۵ mg زینک در ۵ mL گزارش شده ولی مشخصه بدون طعم با تصویر توت‌فرنگی یکسان نیست. تعارض نسخه و گزارش بدون آهن حل نشده؛ جدول به سایر طعم‌ها، بسته واقعی یا دوزینگ منتقل نشود."
       ],
       "interactionsFa": [
         "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
         "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
       ],
-      "administrationFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
+      "administrationFa": "تصویر رسمی بسته توت‌فرنگی ۱۲۰ میلی‌لیتر، نگهداری زیر ۲۵ درجه پیش از بازشدن و پس از بازشدن یخچال و حداکثر ۳۰ روز را ذکر می‌کند؛ دمای عددی یخچال مشخص نیست. این شاهد نگهداری به طعم دیگر یا قطره تعمیم داده نشود. غلظت، سن و دستور مصرف بسته واقعی باید تطبیق شوند؛ توصیه فردی و محاسبه دوز فعال نشود.",
       "sources": [
         {
           "authority": "Manufacturer",
@@ -1439,9 +1450,14 @@
           "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
         },
         {
-          "authority": "Manufacturer (prior evidence; direct retrieval unavailable in this pass)",
-          "title": "Fefol Kids Immunity syrup",
+          "authority": "Manufacturer (retrieved 2026-12-05; flavour mismatch unresolved)",
+          "title": "Fefol Kids Immunity — quantitative table and unflavoured specification; strawberry pack image",
           "url": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/"
+        },
+        {
+          "authority": "Manufacturer carton rendering",
+          "title": "Fefol Kids Immunity strawberry 120 mL — original storage panel, SHA-256 verified 2026-12-05",
+          "url": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp"
         }
       ],
       "iranLabelVerified": false,
@@ -1585,6 +1601,67 @@
           "authority": "Manufacturer",
           "title": "Vitabiotics Feroglobin Liquid Plus UK",
           "url": "https://www.vitabiotics.com/products/feroglobin-liquid-plus?variant=29079593615429"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Iron — health professional fact sheet",
+          "url": "https://ods.od.nih.gov/factsheets/iron-healthprofessional/"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Levothyroxine sodium — separation from iron and calcium",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861"
+        },
+        {
+          "authority": "RCH Melbourne",
+          "title": "Clinical practice guideline: iron poisoning",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_irofix_forte_iron_review",
+      "classNameFa": "آهن میکروکپسوله — قطره فورت",
+      "scopeFa": "جدول سازنده ۱۵ mg آهن در هر ۱ mL گزارش می‌کند؛ حجم ۳۰ میلی‌لیتر طبق منابع ایران. ویتامین D3 در جدول اختصاصی فورت ذکر نشده است؛ نبود آن در بسته واقعی ایران تأیید نشده. غلظت رسمی گزارش‌شده به دوزینگ منتقل نشود.",
+      "productKeys": [
+        "family:dayonix-irofix-forte-drops-30"
+      ],
+      "ageRestrictionFa": "داروخانه‌های ایران بازه ۶ ماه تا ۵ سال را گزارش می‌کنند؛ سن مجاز بسته واقعی و اندیکاسیون باید توسط داروساز تطبیق شوند.",
+      "warningsFa": [
+        "آهن اضافی می‌تواند مسمومیت جدی ایجاد کند؛ دور از دسترس کودک نگهداری شود. کم‌خونی غیرناشی از فقر آهن و اضافه بار آهن نیازمند ارزیابی هستند.",
+        "تهوع، یبوست یا سایر عوارض گوارشی ممکن است رخ دهند؛ ادعای فقدان مطلق عوارض پذیرفته نیست.",
+        "بلع اتفاقی بیش از مقدار تجویزشده آهن نیازمند تماس فوری برای ارزیابی مسمومیت است؛ مقدار نامشخص یا علائم نیازمند ارزیابی فوری پزشکی است. رفع موقت علائم، مسمومیت شدید را رد نمی‌کند؛ آهن المنتال معیار ارزیابی است.",
+        "سازنده از واژه میکروکپسوله استفاده می‌کند؛ عنوان لیپوزومال در گزارش بازار معادل اثبات‌شده این فناوری نیست و نباید موجب انتقال دوز یا نتیجه مطالعات فرمولاسیون دیگر شود.",
+        "فورت ۱۵ mg/mL و قطره معمولی ۷ mg/mL گزارش شده‌اند؛ جایگزینی حجمی خودکار یا انتقال دستور مصرف ممنوع."
+      ],
+      "interactionsFa": [
+        "برچسب لووتیروکسین فاصله حداقل ۴ ساعت از مکمل آهن و کلسیم توصیه می‌کند؛ عدم تداخل اختصاصی فرم لیپوزومال با لووتیروکسین اثبات نشده است.",
+        "فاصله آنتی‌بیوتیک‌ها با مکمل معدنی بر اساس برچسب داروی همراه تعیین شود؛ آهن همزمان از سایر مکمل‌ها محاسبه شود."
+      ],
+      "administrationFa": "منبع فروشگاهی نگهداری خشک و خنک و مصرف ظرف ۳۰ روز را ذکر می‌کند، اما مبنای زمانی و یخچالی بودن روشن نیست. دستور قطره معمولی به فورت تعمیم داده نشود. برچسب ایران تطبیق شود؛ محاسبه دوز فعال نشود.",
+      "sources": [
+        {
+          "authority": "Dayonix manufacturer",
+          "title": "Irofix Forte — reported nutrient table",
+          "url": "https://www.dayonixpharma.com/irofix-forte/"
+        },
+        {
+          "authority": "Iran retail reference",
+          "title": "30 mL; 15 mg/mL; Iran production reported by Omid Darou Salamat; tutti-frutti flavour; age 6 months to 5 years reported.",
+          "url": "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+        },
+        {
+          "authority": "Iran retail reference",
+          "title": "Corroborates concentration, volume, flavour and reported age range.",
+          "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/"
+        },
+        {
+          "authority": "Iran retail reference",
+          "title": "Dry cool storage; use within 30 days mentioned without clear opening trigger or refrigeration.",
+          "url": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
         },
         {
           "authority": "NIH ODS",

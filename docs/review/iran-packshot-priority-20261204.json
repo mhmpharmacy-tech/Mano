@@ -723,7 +723,8 @@
         "sourceRun": 47494985507,
         "sourceArtifact": 15922585445,
         "archiveDigestVerified": true,
-        "storagePanelObserved": "Store dry and cool below 25 C, away from heat and light; protect from freezing; consume within a maximum of 30 days and refrigerate after opening. No numerical refrigerator range stated. Strawberry variant only."
+        "storagePanelObserved": "Store dry and cool below 25 C, away from heat and light; protect from freezing; consume within a maximum of 30 days and refrigerate after opening. No numerical refrigerator range stated. Strawberry variant only.",
+        "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d"
       },
       "alternateManufacturerPage": "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/",
       "alternateReferenceNote": "صفحه رسمی برند نام Immuniner و بسته ۱۲۰ میلی‌لیتری را گزارش می‌کند؛ تطبیق با نام Immunity و تصویر واقعی نیازمند بازبینی. تصویر جایگزین هنوز مشاهده و وارد نشده است."
@@ -916,6 +917,30 @@
       "photoApproved": false,
       "clinicalApproved": false,
       "status": "MANUFACTURER_PRODUCT_PAGE_FOUND_EXACT_PACKSHOT_PENDING"
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.dayonixpharma.com/irofix-forte/",
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "MANUFACTURER_IDENTITY_REPORTED_EXACT_IRAN_PACKSHOT_PENDING"
     }
   ]
 }

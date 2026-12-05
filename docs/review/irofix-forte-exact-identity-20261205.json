@@ -3,7 +3,7 @@
   "mode": "review_only",
   "reviewDate": "2026-12-05",
   "proposedProductKey": "family:dayonix-irofix-forte-drops-30",
-  "status": "NEW_CATALOG_CANDIDATE_MANUFACTURER_COMPOSITION_CORROBORATED",
+  "status": "NEW_CATALOG_RECORD_REVIEW_ONLY_PENDING_CI",
   "reportedIdentity": {
     "nameFa": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
     "active": "آهن میکروکپسوله",
@@ -62,6 +62,6 @@
   "doseCalculationEligible": false,
   "photoApproved": false,
   "photoReference": null,
-  "catalogImported": false,
-  "integrationNote": "Existing coverage baseline is 541 records, 74 locked dossier keys. Add this exact new SKU in a coordinated catalog migration with updated coverage reconciliation and regression counts; do not alter prior validated baseline or concurrent PR107 in this evidence-only change."
+  "catalogImported": true,
+  "integrationNote": "Integrated as distinct review-only record. Canonical strength remains null; reported 15 mg/mL stored in locked dossier. No clinical, label, dose or photo approval."
 }

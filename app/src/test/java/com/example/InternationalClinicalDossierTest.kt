@@ -50,19 +50,19 @@ class InternationalClinicalDossierTest {
       .map { queueItems.getJSONObject(it).getString("productKey") }
 
     assertEquals(reconciliation.getJSONObject("counts").getInt("pending"), pendingKeys.size)
-    assertEquals(74, pendingKeys.size)
-    assertEquals(541, byKey.size)
+    assertEquals(75, pendingKeys.size)
+    assertEquals(542, byKey.size)
     val dossiers = dossierRegistry.getJSONArray("dossiers")
-    assertEquals(29, dossiers.length())
+    assertEquals(30, dossiers.length())
     val dossierKeys = (0 until dossiers.length()).flatMap { i ->
       val keys = dossiers.getJSONObject(i).getJSONArray("productKeys")
       (0 until keys.length()).map { keys.getString(it) }
     }
-    assertEquals(74, dossierKeys.size)
-    assertEquals(74, dossierKeys.toSet().size)
+    assertEquals(75, dossierKeys.size)
+    assertEquals(75, dossierKeys.toSet().size)
     assertEquals(pendingKeys.toSet(), dossierKeys.toSet())
     assertEquals(327, byKey.values.count { ingredientReviewFor(legacyRegistry, it) != null })
-    assertEquals(74, byKey.values.count { internationalDossierFor(dossierRegistry, it) != null })
+    assertEquals(75, byKey.values.count { internationalDossierFor(dossierRegistry, it) != null })
 
     for (key in pendingKeys) {
       val product = byKey[key]
