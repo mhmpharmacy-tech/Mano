@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-05.1"
+    "family": "2026-12-05.2"
   },
   "groups": {
     "medicine": "دارو",
@@ -4897,8 +4897,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی دانا",
+        "authorizationHolder": "داروسازی دانا"
       }
     },
     {
@@ -4999,8 +4999,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100 mg/5 mL",
         "pack": "50 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "داروسازی تهران شیمی"
       }
     },
     {
@@ -5033,8 +5033,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100 mg/5 mL",
         "pack": "50 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "آفا شیمی"
       }
     },
     {
