@@ -76,6 +76,8 @@ def validate(root, archive):
             require(https(r.get("sourceImageUrl")) and r["sourceImageUrl"] == evidence["imageUrl"], "source image mismatch")
             require(https(r.get("sourcePageUrl")) and r["sourcePageUrl"] in ref["referenceCandidates"], "source page mismatch")
             require(isinstance(r.get("sourceSha256"), str) and SHA.fullmatch(r["sourceSha256"]) and r["sourceSha256"] not in blocked, "invalid source checksum")
+            if evidence.get("originalAcquired") is True and evidence.get("originalSha256") is not None:
+                require(r["sourceSha256"] == evidence["originalSha256"], "source checksum does not match acquired original")
             require(isinstance(r.get("sha256"), str) and SHA.fullmatch(r["sha256"]), "invalid checksum")
             if r["imageOrigin"] == "reference_reconstruction":
                 require(r.get("labelTextNotForClinicalUse") is True, "reconstruction must explicitly prohibit label use")
