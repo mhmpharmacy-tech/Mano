@@ -155,7 +155,8 @@
           "avoidFreezing": true
         },
         "afterOpeningDays": null,
-        "note": "Manufacturer page states general storage; physical pack and opening period not verified."
+        "note": "Manufacturer page states general storage; physical pack and opening period not verified.",
+        "measuringDeviceNote": "Manufacturer page refers to both graduated dropper and oral syringe. Verify actual enclosed device and calibration; do not infer drops per mL."
       }
     },
     {
@@ -175,6 +176,25 @@
       "clinicalApproved": false,
       "doseCalculationEligible": false,
       "storage": null
+    },
+    {
+      "active": "acetaminophen",
+      "brand": "استامینوفن داروپخش",
+      "reportedForm": "oral solution drops",
+      "reportedMgPerMl": 100,
+      "reportedVolumeMl": 15,
+      "source": "https://pillix.ir/medicine/med-o31h",
+      "sourceType": "secondary registry mirror",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "reportedLicenseExpiryPersian": "1406/10/27",
+      "reportedPack": "1 bottle in 1 box",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
     }
   ],
   "held": [
@@ -184,7 +204,8 @@
       "source": "https://pillix.ir/medicine/med-qo0u",
       "reportedMgPerMl": 100,
       "reportedVolumeMl": 15,
-      "reason": "Product title oral drops but pack field lists allergy units in an ampoule; contradictory packaging. Alternate registry record med-o31h remains unreviewed."
+      "reason": "Directly rechecked: pack field is inconsistent with oral drops. Separate med-o31h record reports one bottle per box and is retained as a single candidate; never create an additional SKU from med-qo0u without independent identity evidence.",
+      "alternateSource": "https://pillix.ir/medicine/med-o31h"
     },
     {
       "active": "acetaminophen",
@@ -214,5 +235,15 @@
     ],
     "rule": "Never transfer a volume-based instruction across strengths; no conversion from drops to mL without verified measuring-device calibration."
   },
-  "policy": "Review only. No current authorization, local dosing, clinical approval, photo approval or active catalog additions. Registry validity dates are reported, not independent proof."
+  "policy": "Review only. No current authorization, local dosing, clinical approval, photo approval or active catalog additions. Registry validity dates are reported, not independent proof.",
+  "admissionReview": {
+    "date": "2026-12-05",
+    "catalogBase": "9a0faa4f4f67d789b9a1255414bccfc00a9132fe",
+    "activeCatalogCount": 542,
+    "sourceUrlOverlapCount": 0,
+    "secondaryPagesDirectlyRechecked": 10,
+    "identityFieldsCompleteCount": 9,
+    "identityFieldsIncompleteCount": 1,
+    "notes": "All ten candidate pages directly retrieved and compared for active, strength, volume, manufacturer, holder and reported validity. Kharazmi acetaminophen drops lack manufacturer and validity fields. No exact source URL matches in the active review registry; this is not proof of unique SKU. No clinical or local authorization approval. Requires exact physical-pack matching and regression-tested integration before active catalog admission."
+  }
 }
