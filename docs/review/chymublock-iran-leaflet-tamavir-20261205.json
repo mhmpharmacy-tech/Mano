@@ -15,8 +15,8 @@
       "directVisualReview": true,
       "reportedPackSachets": 28,
       "reportedSachetMassByStrengthMg": {
-        "5": 1.5,
-        "10": 3
+        "5": 1500,
+        "10": 3000
       },
       "reportedDryStorage": {
         "belowC": 30,
