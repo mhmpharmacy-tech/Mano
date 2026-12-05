@@ -25,6 +25,62 @@ def capture_failure(path):
         (evidence / (path + ".png")).write_bytes(subprocess.check_output(["adb", "exec-out", "screencap", "-p"], timeout=15))
     except (subprocess.SubprocessError, OSError):
         pass
+    # The emulator is disposable and contains synthetic test data only.
+    for suffix, command in [
+        (".anr.txt", ("shell", "dumpsys", "activity", "lastanr")),
+        (".focus.txt", ("shell", "dumpsys", "window", "windows")),
+        (".events.txt", ("logcat", "-d", "-b", "events", "-b", "crash",
+                         "-s", "am_anr", "am_crash", "AndroidRuntime")),
+    ]:
+        try:
+            (evidence / (path + suffix)).write_text(adb(*command, timeout=15), encoding="utf-8")
+        except (subprocess.SubprocessError, OSError):
+            pass
+
+
+def system_anr_title(root):
+    system_nodes = [n for n in root.iter("node") if n.get("package") == "android"]
+    if not any(n.get("resource-id") in ("android:id/aerr_wait", "android:id/aerr_close")
+               for n in system_nodes):
+        return None
+    return next((n.get("text") for n in system_nodes
+                 if n.get("resource-id") == "android:id/alertTitle" and n.get("text")),
+                "Android system error dialog")
+
+
+def wait_for_device_ready():
+    # A boot-completed property alone does not establish UI readiness.
+    deadline = time.monotonic() + 90
+    stable = 0
+    while time.monotonic() < deadline:
+        try:
+            boot = adb("shell", "getprop", "sys.boot_completed", timeout=8).strip()
+            animation = adb("shell", "getprop", "init.svc.bootanim", timeout=8).strip()
+            package_manager = adb("shell", "pm", "path", "android", timeout=8)
+            if boot != "1" or animation != "stopped" or "package:" not in package_manager:
+                stable = 0
+                time.sleep(2)
+                continue
+            adb("shell", "uiautomator", "dump", "/data/local/tmp/mano-screen.xml", timeout=15)
+            root = ET.fromstring(adb("exec-out", "cat", "/data/local/tmp/mano-screen.xml", timeout=8))
+        except (subprocess.SubprocessError, ET.ParseError):
+            stable = 0
+            time.sleep(2)
+            continue
+        title = system_anr_title(root)
+        if title:
+            capture_failure("device-readiness")
+            raise RuntimeError("Android system dialog before APK install: " + title)
+        if any(n.get("package") for n in root.iter("node")):
+            stable += 1
+            if stable >= 3:
+                print("Android boot, package manager and UI readiness verified", flush=True)
+                return
+        else:
+            stable = 0
+        time.sleep(2)
+    capture_failure("device-readiness")
+    raise RuntimeError("Android UI readiness was not established before APK install")
 
 
 def check_screen(path, label):
@@ -32,6 +88,7 @@ def check_screen(path, label):
         "https://manokid.ir/" + path, "-n", ACTIVITY)
     for _ in range(12):
         if not adb("shell", "pidof", PACKAGE).strip():
+            capture_failure(path)
             raise RuntimeError("Application stopped while opening " + path)
         try:
             adb("shell", "uiautomator", "dump", "/data/local/tmp/mano-screen.xml", timeout=15)
@@ -39,6 +96,10 @@ def check_screen(path, label):
         except (subprocess.SubprocessError, ET.ParseError):
             time.sleep(1)
             continue
+        title = system_anr_title(root)
+        if title:
+            capture_failure(path)
+            raise RuntimeError("Android system dialog while opening " + path + ": " + title)
         nodes = [n for n in root.iter("node") if n.get("package") == PACKAGE]
         for node in nodes:
             content = node.get("text", "") + " " + node.get("content-desc", "")
@@ -60,6 +121,7 @@ if __name__ == "__main__":
     apk, = Path(sys.argv[1]).glob("*.apk")
     adb("shell", "svc", "wifi", "disable")
     adb("shell", "svc", "data", "disable")
+    wait_for_device_ready()
     adb("install", "-r", str(apk), timeout=120)
     adb("shell", "pm", "clear", PACKAGE)
     adb("shell", "am", "start", "-W", "-n", ACTIVITY)
