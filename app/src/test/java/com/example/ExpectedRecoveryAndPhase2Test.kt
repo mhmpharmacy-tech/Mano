@@ -67,6 +67,16 @@ class ExpectedRecoveryAndPhase2Test {
   }
 
   @Test
+  fun recoveryTopicsRejectUnrelatedSubstringsAndNormalizePersian() {
+    listOf("تبدیل واحد","آهنگ کودک","horses","ironic","آنتی‌هیستامین","تبریک").forEach { assertTrue(ExpectedRecovery.suggestScenarioIds(it).isEmpty()) }
+    assertEquals(listOf(RecoveryScenarioId.ANTIBIOTIC_COURSE),ExpectedRecovery.suggestScenarioIds("آنتي‌بيوتيك"))
+    assertEquals(listOf(RecoveryScenarioId.ANTIPYRETIC_EXPECTATION),ExpectedRecovery.suggestScenarioIds("ibuprofen"))
+    val iron=ExpectedRecovery.GUIDES.first { it.id==RecoveryScenarioId.IRON_SUPPLEMENT_EXPECTATION }.expectedCourseFa.joinToString(" ")
+    assertTrue(iron.contains("داخل گونه"))
+    assertFalse(iron.contains("عقب دهان") || iron.contains("عقب زبان"))
+  }
+
+  @Test
   fun assetProvenanceAndMedscapeUrlsRemainConsistentWithClinicalSafety() {
     val verified = ProductDisambiguation.resolveAssetProvenance("var_iron_sideral")
     assertEquals(AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)

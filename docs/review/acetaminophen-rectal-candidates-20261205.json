@@ -171,6 +171,42 @@
       "clinicalApproved": false,
       "doseCalculationEligible": false,
       "storage": null
+    },
+    {
+      "active": "acetaminophen",
+      "brand": "آفی ستامول",
+      "reportedForm": "rectal suppository",
+      "reportedMgPerUnit": 125,
+      "reportedPackCount": 10,
+      "reportedManufacturer": "ایران آوندفر",
+      "reportedAuthorizationHolder": null,
+      "reportedCountry": "Iran",
+      "reportedLicenseExpiryPersian": null,
+      "source": "https://iranavandfarpharma.com/product/%D8%B4%DB%8C%D8%A7%D9%81-%D8%B1%DA%A9%D8%AA%D8%A7%D9%84-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A2%D9%81%DB%8C-%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-125/",
+      "sourceType": "manufacturer product page",
+      "directPageRetrieved": true,
+      "additionalSources": [
+        "https://iranavandfarpharma.com/wp-content/uploads/file/Aficetamol.pdf"
+      ],
+      "secondaryRegistryLead": "https://pillix.ir/medicine/med-kshn",
+      "secondaryRegistryDirectPageRetrieved": false,
+      "currentLicenseVerified": false,
+      "currentAvailabilityVerified": false,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "storage": {
+        "before": "دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از تابش مستقیم آفتاب و محافظت از یخ‌زدگی؛ طبق صفحه و کاتالوگ رسمی سازنده.",
+        "after": null,
+        "discard": null,
+        "evidenceStatus": "manufacturer published; physical carton pending"
+      },
+      "unresolved": [
+        "Manufacturer page incorrectly lists capsule in unit/container metadata despite rectal suppository title and form; verify exact physical pack configuration.",
+        "Manufacturer webpage and PDF page 1 differ in pediatric age bands; listed mg amounts do not consistently correspond to whole 125 mg units. Do not convert to number of suppositories, recommend splitting, or enable dose calculation. Require pharmacist review of current label and weight-based reference.",
+        "Official standalone image URL unavailable on retrieval; PDF page 2 screenshot unavailable. No image approved."
+      ]
     }
   ],
   "held": [
