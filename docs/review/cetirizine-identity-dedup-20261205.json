@@ -186,5 +186,18 @@
     "Alborz record pack field uses a length unit instead of volume; title specifies 60 mL, physical packaging must be checked.",
     "No Iranian oral cetirizine or dimetindene drop product established in this search. Oral syrup not interchangeable with drops.",
     "Secondary registry disclaims accuracy. No verified current market availability or official authorization. No runtime changes."
-  ]
+  ],
+  "catalogApplication": {
+    "baseCommit": "081c2aef5e147ac04e8b9f7ce6364693f03dc105",
+    "mode": "reported_identity_only",
+    "updatedKeys": [
+      "family:cetirizine-amin",
+      "family:cetirizine-daroupakhsh",
+      "family:cetirizine-nixada",
+      "family:cetirizine-abidi-60"
+    ],
+    "manufacturerCountBefore": 87,
+    "manufacturerCountAfter": 91,
+    "policy": "Existing product source and photo reference preserved. The Abidi additional manufacturer/holder source is med-hy50 as recorded above; this ledger is the supplemental provenance. No new SKU, approval, stock, license or dosing inference."
+  }
 }

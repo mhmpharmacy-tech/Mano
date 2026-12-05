@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-05.6",
+  "revision": "2026-12-05.7",
   "retrievedOn": "2026-12-05",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -1048,8 +1048,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "داروسازی امین"
       }
     },
     {
@@ -1071,8 +1071,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
       }
     },
     {
@@ -1094,8 +1094,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "نیک سامان دارو",
+        "authorizationHolder": "نیک سامان دارو"
       }
     },
     {
@@ -10293,8 +10293,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی دکتر عبیدی",
+        "authorizationHolder": "داروسازی دکتر عبیدی"
       }
     },
     {

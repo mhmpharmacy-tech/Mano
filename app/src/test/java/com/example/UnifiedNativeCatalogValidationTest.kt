@@ -27,6 +27,11 @@ class UnifiedNativeCatalogValidationTest {
   assertEquals(4,cet.members.size)
   assertEquals(2,nativeMedicineFormulationGroups(cet.members,setOf("family:cetirizine-amin")).size)
  }
+ @Test fun cetirizineManufacturersRemainReportedOnly(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val expected=mapOf("family:cetirizine-amin" to "داروسازی امین","family:cetirizine-daroupakhsh" to "کارخانجات دارو پخش","family:cetirizine-nixada" to "نیک سامان دارو","family:cetirizine-abidi-60" to "داروسازی دکتر عبیدی")
+  for((key,manufacturer) in expected){val p=rows.single{it.getString("key")==key};val i=p.getJSONObject("reportedIdentity");assertEquals(manufacturer,i.getString("manufacturer"));assertEquals(manufacturer,i.getString("authorizationHolder"));assertEquals("1 mg/mL",i.getString("strength"));assertEquals("60 میلی‌لیتر",i.getString("pack"));assertFalse(p.getBoolean("clinicalApproved"));assertFalse(p.getBoolean("labelVerified"));assertFalse(p.getBoolean("photoApproved"));assertEquals("unknown",p.getString("stock"))}
+ }
  @Test fun rejectsCatalogTamperingAndMissingSources(){
   val base=read("iran-product-evidence")
   val family=read("family-care-intake")
