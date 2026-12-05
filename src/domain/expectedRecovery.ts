@@ -99,15 +99,15 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
   },
   {
     id: 'IRON_SUPPLEMENT_EXPECTATION',
-    shortTitleFa: 'قطره آهن و مکمل',
-    titleFa: 'علائم قابل انتظار هنگام شروع قطره آهن یا مولتی‌ویتامین',
+    shortTitleFa: 'آهن',
+    titleFa: 'علائم قابل انتظار هنگام شروع آهن',
     typicalTimelineFa: '۷ تا ۱۴ روز تطبیق گوارشی · مصرف منظم طبق برنامه رشد',
     expectedCourseFa: [
       'تیره شدن مدفوع ممکن است ناشی از آهن باشد، اما مدفوع سیاه قیری یا خونی یا همراه با درد و بی‌حالی نیازمند ارزیابی فوری است.',
-      'پذیرش طعم فلزی یا یبوست خفیف در روزهای اول ممکن است رخ دهد که با دادن آب کافی یا خوراکی متناسب سن و تکنیک چکاندن در عقب دهان بهتر می‌شود.',
+      'طعم فلزی یا یبوست خفیف ممکن است رخ دهد. کودک را نیمه‌نشسته نگه دارید و دارو را آرام به سمت داخل گونه بدهید؛ آب یا خوراکی فقط در صورت تناسب با سن و دستور فرآورده.',
     ],
     courseCompletionRuleFa:
-      'برنامه پیشگیری روزانه آهن و ویتامین D3 را طبق سن کودک ادامه دهید و بدون نظر پزشک آن را به علت رنگ مدفوع قطع نکنید.',
+      'برنامه آهن را طبق دستور پزشک یا داروساز ادامه دهید؛ در صورت علائم هشدار فوراً ارزیابی شوید.',
     normalVsConcerningFa: {
       mildExpectedFa: 'مدفوع سبز تیره یا مایل به سیاه بدون درد شکم، همراه با پذیرش طبیعی شیر و غذا.',
       redFlagEscalationFa:
@@ -118,43 +118,10 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
   },
 ];
 
+// Topic matching only: no diagnosis or inference from unmatched free text.
 export function resolveSuggestedRecoveryIds(hintText?: string): RecoveryScenarioId[] {
-  const norm = (hintText ?? '').toLowerCase();
-  const picks: RecoveryScenarioId[] = [];
-  if (
-    norm.includes('آموکسی') ||
-    norm.includes('آنتی‌بیوتیک') ||
-    norm.includes('سفیکسیم') ||
-    norm.includes('آزیترو') ||
-    norm.includes('amox')
-  ) {
-    picks.push('ANTIBIOTIC_COURSE');
-  }
-  if (
-    norm.includes('سرفه') ||
-    norm.includes('cough')
-  ) {
-    picks.push('POST_VIRAL_COUGH');
-  }
-  if (
-    norm.includes('ors') ||
-    norm.includes('اسهال') ||
-    norm.includes('استفراغ') ||
-    norm.includes('diarrhea')
-  ) {
-    picks.push('ACUTE_GASTROENTERITIS_ORS');
-  }
-  if (
-    norm.includes('تب') ||
-    norm.includes('استامینوفن') ||
-    norm.includes('ایبوپروفن') ||
-    norm.includes('fever') ||
-    norm.includes('acetaminophen')
-  ) {
-    picks.push('ANTIPYRETIC_EXPECTATION');
-  }
-  if (norm.includes('آهن') || norm.includes('iron')) {
-    picks.push('IRON_SUPPLEMENT_EXPECTATION');
-  }
-  return picks;
+  const norm=(hintText??'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u0640\u200c\u200d\u064b-\u065f]/g,'');
+  const tokens=new Set(norm.split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  const rules: [RecoveryScenarioId,string[]][] = [["ANTIBIOTIC_COURSE",["آموکسیسیلین","آموکسی","آنتیبیوتیک","سفیکسیم","آزیترومایسین","آزیترو","amox","amoxicillin","cefixime","azithromycin","antibiotic"]],["POST_VIRAL_COUGH",["سرفه","cough"]],["ACUTE_GASTROENTERITIS_ORS",["ors","اسهال","استفراغ","diarrhea","diarrhoea"]],["ANTIPYRETIC_EXPECTATION",["تب","استامینوفن","ایبوپروفن","fever","acetaminophen","paracetamol","ibuprofen"]],["IRON_SUPPLEMENT_EXPECTATION",["آهن","iron"]]];
+  return rules.filter(([,words])=>words.some(word=>tokens.has(word))).map(([id])=>id);
 }
