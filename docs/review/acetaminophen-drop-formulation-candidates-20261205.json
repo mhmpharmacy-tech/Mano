@@ -182,9 +182,134 @@
     "note": "Same brand, strength and volume, different reported dosage forms (solution vs suspension). Preserve both as separate review candidates, not verified unique commercial SKUs. Physical label and exact formulation required before admission."
   },
   "activeCatalogComparison": {
-    "count": 542,
+    "count": 550,
     "exactSourceOverlap": 0,
-    "note": "No active source URL match; no proof of unique SKU."
+    "catalogBase": "081c2aef5e147ac04e8b9f7ce6364693f03dc105",
+    "existing100mgPerMlAcetaminophenRecords": [
+      {
+        "key": "family:acetagrophen-drops-100",
+        "reportedIdentity": {
+          "active": "استامینوفن",
+          "form": "قطره خوراکی",
+          "strength": "100 mg/mL",
+          "pack": "15 میلی‌لیتر",
+          "manufacturer": "دارویی و نهاده های زاگرس دارو پارسیان",
+          "authorizationHolder": "دارویی و نهاده های زاگرس دارو پارسیان"
+        }
+      }
+    ],
+    "candidateComparisons": [
+      {
+        "source": "https://pillix.ir/medicine/med-tadw",
+        "brand": "استامینوفن حکیم",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "دارو سازی حکیم",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-8uol",
+        "brand": "تایلانول",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "صنعتی کیمیدارو",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-u8dd",
+        "brand": "استامینوفن بهسا",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "دارو سازی بهسا",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-mots",
+        "brand": "استامینوفن تولید دارو",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "داروسازی تولید دارو",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-f1h8",
+        "brand": "آمیفن",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "داروسازی امین",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-o1tz",
+        "brand": "ولوتیل",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "داروسازی خوارزمی",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-eww8",
+        "brand": "ولوتیل",
+        "reportedForm": "oral suspension drops",
+        "reportedManufacturer": "داروسازی خوارزمی",
+        "exactSourceMatches": []
+      },
+      {
+        "source": "https://pillix.ir/medicine/med-o31h",
+        "brand": "استامینوفن داروپخش",
+        "reportedForm": "oral solution drops",
+        "reportedManufacturer": "کارخانجات دارو پخش",
+        "exactSourceMatches": []
+      }
+    ],
+    "note": "Seven candidates in this ledger plus Darou Pakhsh from the concentration ledger. Source non-overlap is not proof of distinct SKU. Preserve solution/suspension distinction and oral drops vs dilute liquids."
   },
-  "policy": "Review only. Do not infer local authorization, dosing, device calibration, shelf life, storage or photos. No active catalog or clinical rules changed."
+  "policy": "Review only. Do not infer local authorization, dosing, device calibration, shelf life, storage or photos. No active catalog or clinical rules changed.",
+  "additionalEvidenceReview": {
+    "checkedOn": "2026-12-05",
+    "confirmedDirectPage": {
+      "source": "https://pillix.ir/medicine/med-o31h",
+      "reportedForm": "oral solution drops",
+      "reportedMgPerMl": 100,
+      "reportedVolumeMl": 15,
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "reportedLicenseExpiryPersian": "1406/10/27",
+      "reportedPack": "one bottle in one box",
+      "disposition": "already in antipyretic concentration review; cross-reference only",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    "possibleDuplicateLeads": [
+      {
+        "primarySource": "https://pillix.ir/medicine/med-f1h8",
+        "alternateSource": "https://pillix.ir/medicine/med-jt6g",
+        "reason": "Same indexed Amiphen name, concentration, volume and company. Direct pages unavailable on this recheck; exact pack/expiry cannot be compared. Do not count as another SKU."
+      },
+      {
+        "primarySource": "https://pillix.ir/medicine/med-o31h",
+        "alternateSource": "https://pillix.ir/medicine/med-qo0u",
+        "reason": "Same indexed Darou Pakhsh concentration, volume and company. Alternate page unavailable. Do not count as another SKU."
+      }
+    ],
+    "unverifiedLeads": [
+      {
+        "brand": "استامینوفن زهراوی",
+        "source": "https://pillix.ir/medicine/med-7rzn",
+        "discoverySource": "https://pillix.ir/medicine/med-o31h",
+        "reportedMgPerMl": 100,
+        "reportedVolumeMl": 15,
+        "directPageRetrieved": false,
+        "disposition": "hold; manufacturer/holder, expiry, pack and label unverified"
+      },
+      {
+        "brand": "تت",
+        "reportedCompany": "پارسیان صنعت شایسته",
+        "source": "https://pillix.ir/medicine/med-qats",
+        "discoverySource": "https://pillix.ir/medicine/med-o31h",
+        "reportedMgPerMl": 100,
+        "reportedVolumeMl": 15,
+        "directPageRetrieved": false,
+        "disposition": "hold; manufacturer/holder, expiry, pack and label unverified"
+      }
+    ],
+    "policy": "Directory listing does not establish current authorization or availability. No new active product, no storage, no dose conversion or photo approval."
+  }
 }
