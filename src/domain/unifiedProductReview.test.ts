@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":463,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":459,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -483,4 +483,14 @@ test('representative grouping ledger matches conflict-aware runtime and preserve
  for(const key of ['family:dicolic-gut-kharazmi','family:plamid-gut-kharazmi-15','family:catosin-plus-sina-mdi-25-125','family:acetaminophen-daroupakhsh-rectal-325']){
   const g=groups.find(g=>g.members.some(p=>p.key===key));assert.ok(g);assert.equal(g.members.length,1);assert.equal(g.verifiedBrands.length,0);
  }
+});
+
+
+test('four cetirizine manufacturers retain exact reported identities and independent approval gates',()=>{
+ const evidence=JSON.parse(readFileSync(new URL('../../docs/review/cetirizine-identity-dedup-20261205.json',import.meta.url),'utf8'));
+ const rows=evidence.records.filter((x:{existingCatalogKey:string|null})=>x.existingCatalogKey!==null);
+ assert.equal(rows.length,4);
+ const missing=search('','all','all','all','missing_manufacturer');
+ for(const row of rows){const p=d.items.find(x=>x.key===row.existingCatalogKey);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,row.reportedManufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,row.reportedAuthorizationHolder);assert.equal(p.reportedIdentity?.strength,'1 mg/mL');assert.equal(p.reportedIdentity?.pack,'60 میلی‌لیتر');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(p.stock,'unknown');assert.ok(!missing.some(x=>x.key===p.key));}
+ assert.equal(validate(),true);
 });
