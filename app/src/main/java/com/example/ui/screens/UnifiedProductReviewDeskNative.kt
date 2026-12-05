@@ -318,7 +318,7 @@ internal fun nativeReportedBrandGroup(p:JSONObject,rows:List<JSONObject>,registr
  }?:return emptyList()
  val array=g.optJSONArray("keys")?:return emptyList()
  val keys=(0 until array.length()).map{array.optString(it)}
- if(keys.firstOrNull()!=g.optString("representativeKey")||keys.distinct().size!=keys.size)return emptyList()
+ if(keys.firstOrNull()!=g.optString("representativeKey")||keys.distinct().size!=keys.size||keys.any{nativeCatalogIdentityConflict(it,registry)!=null})return emptyList()
  val identity=p.optJSONObject("reportedIdentity")?:return emptyList()
  val fields=listOf("active","strength","form")
  if(fields.any{(identity.opt(it) as? String).isNullOrBlank()})return emptyList()

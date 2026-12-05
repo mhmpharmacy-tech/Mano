@@ -32,7 +32,7 @@ test('every registry group remains stable and disjoint',()=>{
    assert.deepEqual(reportedBrandGroup(row).map(p=>p.key),g.keys);
   }
  }
- assert.equal(seen.size,212);
+ assert.equal(seen.size,210);
 });
 test('storage records reference actual catalog keys and remain distinct',()=>{
  assert.ok(registry.storage.length>=9);
@@ -253,7 +253,7 @@ test('current oral preparation audit matches catalog and preserves exact evidenc
 
 test('new antipyretic brand groups retain exact strength and route with independent approvals',()=>{
  const byKey=(key:string)=>data.items.find(p=>p.key==='family:'+key)!;
- const cases=[['adwikid-alhavi','ibukim-hakim','ibuprofen-kharazmi','ibuprofen-daroupakhsh','ibuprofen-pharmachemi-100'],['ibuprofen-kharazmi-40','ibuprofen-daroupakhsh-40','bropain-amin-40'],['acetaminophen-pharmachemi-rectal-325','acetaminophen-daroupakhsh-rectal-325']];
+ const cases=[['adwikid-alhavi','ibukim-hakim','ibuprofen-kharazmi','ibuprofen-daroupakhsh','ibuprofen-pharmachemi-100'],['ibuprofen-kharazmi-40','ibuprofen-daroupakhsh-40','bropain-amin-40']];
  for(const ids of cases){
   for(const id of ids){
    const group=reportedBrandGroup(byKey(id));
@@ -278,4 +278,12 @@ test('Darou Pakhsh 325 mg rectal storage and adult carton remain exact product r
  assert.equal(productStorageEvidence('family:acetaminophen-pharmachemi-rectal-125'),undefined);
  assert.equal(catalogIdentityConflict('family:acetaminophen-pharmachemi-rectal-325'),undefined);
  const product=data.items.find(r=>r.key===key)!;assert.equal(product.labelVerified,false);assert.equal(product.clinicalApproved,false);assert.equal(product.photoApproved,false);
+});
+
+
+test('unresolved adult carton prevents shared representative on both 325 mg products',()=>{
+ for(const id of ['acetaminophen-pharmachemi-rectal-325','acetaminophen-daroupakhsh-rectal-325']){
+  const p=data.items.find(r=>r.key==='family:'+id)!;assert.deepEqual(reportedBrandGroup(p),[]);
+ }
+ assert.equal(catalogIdentityConflict('family:acetaminophen-daroupakhsh-rectal-325')?.status,'unresolved');
 });
