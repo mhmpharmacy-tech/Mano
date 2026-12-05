@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-05.2"
+    "family": "2026-12-05.3"
   },
   "groups": {
     "medicine": "دارو",
@@ -5135,8 +5135,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "400 mg + 57 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "داروسازی کوثر"
       }
     },
     {
@@ -5169,8 +5169,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "400 mg + 57 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "Atabay Kimya Sanayi Ve Ticaret As",
+        "authorizationHolder": "سلامت سازان آراد دارو"
       }
     },
     {
@@ -5203,8 +5203,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "400 mg + 57 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی جابرابن حیان",
+        "authorizationHolder": "داروسازی جابرابن حیان"
       }
     },
     {
@@ -5237,8 +5237,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "200 mg/5 mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
       }
     },
     {
