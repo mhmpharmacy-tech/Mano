@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-05.7",
+  "revision": "2026-12-05.8",
   "retrievedOn": "2026-12-05",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -1260,8 +1260,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "داروسازی کوثر"
       }
     },
     {
@@ -1283,8 +1283,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سازی فارابی",
+        "authorizationHolder": "دارو سازی فارابی"
       }
     },
     {
@@ -1352,8 +1352,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "آفا شیمی"
       }
     },
     {
@@ -2006,8 +2006,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "40 mg/5 mL",
         "pack": "50 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "تولید مواد داروئی درسا دارو",
+        "authorizationHolder": "دارو افشان شایگان"
       }
     },
     {
@@ -2121,8 +2121,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100000 IU/mL",
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی جابرابن حیان",
+        "authorizationHolder": "داروسازی جابرابن حیان"
       }
     },
     {
