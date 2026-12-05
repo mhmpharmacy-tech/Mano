@@ -1764,6 +1764,107 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_acetaminophen_concentrated_drops_review",
+      "classNameFa": "استامینوفن خوراکی غلیظ",
+      "scopeFa": "قطره ۱۰۰ میلی‌گرم در میلی‌لیتر؛ مرجع ایمنی بین‌المللی است و برچسب ایران را تأیید نمی‌کند.",
+      "productKeys": [
+        "family:acetagrophen-drops-100"
+      ],
+      "ageRestrictionFa": "طبق AAP مصرف زیر دو سال نیازمند راهنمایی پزشک است؛ تب در ۱۲ هفته اول نیازمند ارزیابی فوری است.",
+      "warningsFa": [
+        "غلظت قطره با شربت متفاوت است؛ جدول حجم فرآورده آمریکایی به قطره ایران منتقل نشود.",
+        "همه منابع استامینوفن خوراکی و مقعدی در ارزیابی مجموع دریافت لحاظ شوند؛ مصرف بیش از حد خطر آسیب کبدی دارد."
+      ],
+      "interactionsFa": [
+        "هم‌زمانی با سایر داروهای حاوی استامینوفن بررسی شود."
+      ],
+      "administrationFa": "فقط پس از تطبیق برچسب و وسیله مدرج؛ تبدیل تعداد قطره به میلی‌لیتر بدون کالیبراسیون معتبر مجاز نیست.",
+      "sources": [
+        {
+          "authority": "AAP HealthyChildren",
+          "title": "Acetaminophen dosing tables for fever and pain in children",
+          "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx?os=vbkn42"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "FeverAll Jr Strength rectal acetaminophen 325 mg; US comparator",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3561bbc3-53b0-4857-8b71-39e165ed95ce"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_acetaminophen_rectal_review",
+      "classNameFa": "استامینوفن مقعدی",
+      "scopeFa": "شیاف‌های ۱۲۵ و ۳۲۵ میلی‌گرمی، بدون تعمیم دوز یا محدوده سنی برچسب خارجی.",
+      "productKeys": [
+        "family:acetaminophen-pharmachemi-rectal-125",
+        "family:acetaminophen-pharmachemi-rectal-325",
+        "family:acetaminophen-daroupakhsh-rectal-325"
+      ],
+      "ageRestrictionFa": "AAP مصرف شیاف را بدون دستور پزشک توصیه نمی‌کند؛ سن و وزن مجاز برای هر بسته ایرانی نیازمند بررسی است.",
+      "warningsFa": [
+        "قدرت ۱۲۵ و ۳۲۵ میلی‌گرم یکسان نیست و نباید جایگزین خودکار شود.",
+        "مصرف همزمان اشکال خوراکی و مقعدی باید در مجموع مواجهه با استامینوفن لحاظ شود؛ خطر سمیت کبدی در مصرف بیش از حد."
+      ],
+      "interactionsFa": [
+        "داروهای ترکیبی حاوی استامینوفن از نظر دریافت تکراری بررسی شوند."
+      ],
+      "administrationFa": "فقط مسیر مقعدی؛ دستور مصرف و شرایط نگهداری دقیق نیازمند برچسب همان محصول است.",
+      "sources": [
+        {
+          "authority": "AAP HealthyChildren",
+          "title": "Acetaminophen dosing tables for fever and pain in children",
+          "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Acetaminophen-for-Fever-and-Pain.aspx?os=vbkn42"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "FeverAll Jr Strength rectal acetaminophen 325 mg; US comparator",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3561bbc3-53b0-4857-8b71-39e165ed95ce"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_ibuprofen_suspension_concentrations_review",
+      "classNameFa": "ایبوپروفن خوراکی ۲۰ و ۴۰ mg/mL",
+      "scopeFa": "مرجع ایمنی NSAID برای سوسپانسیون‌های دو غلظت؛ برچسب آمریکا صرفاً مقایسه‌ای است.",
+      "productKeys": [
+        "family:ibuprofen-kharazmi-40",
+        "family:ibuprofen-daroupakhsh-40",
+        "family:bropain-amin-40",
+        "family:ibuprofen-pharmachemi-100"
+      ],
+      "ageRestrictionFa": "AAP و برچسب آمریکا مصرف زیر ۶ ماه را بدون دستور پزشک توصیه نمی‌کنند؛ سن برچسب ایران جداگانه بررسی شود.",
+      "warningsFa": [
+        "غلظت ۴۰ mg/mL دو برابر ۲۰ mg/mL است؛ حجم مصرف بین دو فرآورده منتقل نشود.",
+        "کم‌آبی، بیماری کلیه، سابقه خونریزی گوارشی و حساسیت به NSAID پیش از مصرف بررسی شوند."
+      ],
+      "interactionsFa": [
+        "مصرف همزمان سایر NSAIDها، ضدانعقادها، کورتیکواستروئیدها و دیورتیک‌ها نیازمند بررسی داروساز است."
+      ],
+      "administrationFa": "تطبیق غلظت و وسیله مدرج همان بسته ضروری است؛ هیچ دوز اجرایی ثبت نشده است.",
+      "sources": [
+        {
+          "authority": "AAP HealthyChildren",
+          "title": "Ibuprofen dosing table for fever and pain",
+          "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Ibuprofen-for-Fever-and-Pain.aspx/?form=HealthyChildren"
+        },
+        {
+          "authority": "DailyMed",
+          "title": "Ibuprofen infants oral suspension 50 mg/1.25 mL; US comparator",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc816597-a85a-4143-9f99-bb0699ca57c5"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
     }
   ]
 }

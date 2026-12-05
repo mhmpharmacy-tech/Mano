@@ -4,10 +4,10 @@
   "reviewDate": "2026-12-05",
   "registryRevision": "70c1ce1989f39c428d8195a02422b174d4f80154",
   "counts": {
-    "catalog": 542,
+    "catalog": 550,
     "profiles": 138,
     "linked": 327,
-    "pending": 75
+    "pending": 83
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -6028,6 +6028,238 @@
           "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f31ba297-e042-187a-e053-2a95a90a4861",
           "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/"
         ]
+      }
+    },
+    {
+      "productKey": "family:acetagrophen-drops-100",
+      "group": "medicine",
+      "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "قطره خوراکی",
+        "strength": "100 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "دارویی و نهاده های زاگرس دارو پارسیان",
+        "authorizationHolder": "دارویی و نهاده های زاگرس دارو پارسیان"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-ecmh"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:ibuprofen-kharazmi-40",
+      "group": "medicine",
+      "name": "ایبوپروفن خوارزمی — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-qut1"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:ibuprofen-daroupakhsh-40",
+      "group": "medicine",
+      "name": "ایبوپروفن داروپخش — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-7frq"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:bropain-amin-40",
+      "group": "medicine",
+      "name": "بروپین — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "داروسازی امین"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-kcx1"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:ibuprofen-pharmachemi-100",
+      "group": "medicine",
+      "name": "ایبوپروفن فارماشیمی — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-pwsq"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "group": "medicine",
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "125 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-qf07"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-325",
+      "group": "medicine",
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-eopu"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:acetaminophen-daroupakhsh-rectal-325",
+      "group": "medicine",
+      "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-9fmd"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
+        "integrationBlocker": "Physical Iranian label and independent clinical review required."
       }
     }
   ],
