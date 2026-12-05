@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-05.4"
+    "family": "2026-12-05.5"
   },
   "groups": {
     "medicine": "دارو",
@@ -3452,8 +3452,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
       }
     },
     {
@@ -3520,8 +3520,8 @@
         "form": "محلول خوراکی",
         "strength": "120 mg/5mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -4234,8 +4234,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
       }
     },
     {
@@ -4268,8 +4268,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "الحاوی"
       }
     },
     {
@@ -4302,8 +4302,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سازی حکیم",
+        "authorizationHolder": "دارو سازی حکیم"
       }
     },
     {
@@ -4370,8 +4370,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "100 mg/5 mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سازی حکیم",
+        "authorizationHolder": "دارو سازی حکیم"
       }
     },
     {
