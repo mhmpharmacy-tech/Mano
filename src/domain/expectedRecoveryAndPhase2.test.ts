@@ -125,3 +125,13 @@ test('Supplement topic filters, unified daily timing slots, and Base 1-3 vs Spec
   assert.equal(specialtyGroups.length, 2);
   assert.ok(specialtyGroups.every((g) => g.requiresClinicianOrder === true));
 });
+
+ test('Recovery topics match whole normalized words and reject unrelated substrings',()=>{
+ for (const hint of ['تبدیل واحد','آهنگ کودک','horses','ironic','آنتی‌هیستامین','تبریک']) assert.deepEqual(resolveSuggestedRecoveryIds(hint),[]);
+ assert.deepEqual(resolveSuggestedRecoveryIds('آنتي‌بيوتيك'),['ANTIBIOTIC_COURSE']);
+ assert.deepEqual(resolveSuggestedRecoveryIds('ibuprofen'),['ANTIPYRETIC_EXPECTATION']);
+ assert.deepEqual(resolveSuggestedRecoveryIds('آموکسی‌سیلین و تب'),['ANTIBIOTIC_COURSE','ANTIPYRETIC_EXPECTATION']);
+ const iron=EXPECTED_RECOVERY_GUIDES.find(g=>g.id==='IRON_SUPPLEMENT_EXPECTATION')!;
+ assert.match(iron.expectedCourseFa.join(' '),/داخل گونه/);
+ assert.doesNotMatch(iron.expectedCourseFa.join(' '),/عقب دهان|عقب زبان/);
+ });

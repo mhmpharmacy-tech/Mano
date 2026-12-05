@@ -94,15 +94,15 @@ object ExpectedRecovery {
       ),
       RecoveryTrajectoryGuide(
         id = RecoveryScenarioId.IRON_SUPPLEMENT_EXPECTATION,
-        shortTitleFa = "قطره آهن و مکمل",
-        titleFa = "علائم قابل انتظار هنگام شروع قطره آهن یا مولتی‌ویتامین",
+        shortTitleFa = "آهن",
+        titleFa = "علائم قابل انتظار هنگام شروع آهن",
         typicalTimelineFa = "۷ تا ۱۴ روز تطبیق گوارشی • مصرف منظم روزانه",
         expectedCourseFa = listOf(
           "تیره شدن مدفوع ممکن است ناشی از آهن باشد، اما مدفوع سیاه قیری یا خونی یا همراه با درد و بی‌حالی نیازمند ارزیابی فوری است.",
-          "ناراحتی خفیف گوارشی یا امتناع طعم فلزی در روزهای اول معمولاً با آب کافی و تکنیک چکاندن عقب زبان کمتر می‌شود.",
+          "طعم فلزی یا یبوست خفیف ممکن است رخ دهد. کودک را نیمه‌نشسته نگه دارید و دارو را آرام به سمت داخل گونه بدهید؛ آب یا خوراکی فقط در صورت تناسب با سن و دستور فرآورده.",
         ),
         courseCompletionRuleFa =
-          "برنامه روزانه مکمل کودک را طبق دستور پزشک ادامه دهید و به علت تغییر رنگ مدفوع خودسرانه قطع نکنید.",
+          "برنامه آهن را طبق دستور پزشک یا داروساز ادامه دهید؛ در صورت علائم هشدار فوراً ارزیابی شوید.",
         mildExpectedFa = "مدفوع سبز تیره بدون درد شکم همراه با تغذیه و وزن‌گیری طبیعی.",
         redFlagEscalationFa =
           "بلع احتمالی بیش از مقدار تجویز‌شده یا مقدار نامعلوم آهن: تماس فوری با ۱۱۵ یا مرکز مسمومیت؛ مدفوع قیری یا خونی، استفراغ مکرر یا درد شدید: ارزیابی فوری.",
@@ -111,44 +111,19 @@ object ExpectedRecovery {
       ),
     )
 
+  // Topic matching only: no diagnosis or inference from unmatched free text.
   fun suggestScenarioIds(hintText: String?): List<RecoveryScenarioId> {
-    val norm = (hintText ?: "").lowercase()
-    val picks = mutableListOf<RecoveryScenarioId>()
-    if (
-      norm.contains("آموکسی") ||
-        norm.contains("آنتی‌بیوتیک") ||
-        norm.contains("سفیکسیم") ||
-        norm.contains("آزیترو") ||
-        norm.contains("amox")
-    ) {
-      picks += RecoveryScenarioId.ANTIBIOTIC_COURSE
-    }
-    if (
-      norm.contains("سرفه") ||
-        norm.contains("cough")
-    ) {
-      picks += RecoveryScenarioId.POST_VIRAL_COUGH
-    }
-    if (
-      norm.contains("ors") ||
-        norm.contains("اسهال") ||
-        norm.contains("استفراغ") ||
-        norm.contains("diarrhea")
-    ) {
-      picks += RecoveryScenarioId.ACUTE_GASTROENTERITIS_ORS
-    }
-    if (
-      norm.contains("تب") ||
-        norm.contains("استامینوفن") ||
-        norm.contains("ایبوپروفن") ||
-        norm.contains("fever") ||
-        norm.contains("acetaminophen")
-    ) {
-      picks += RecoveryScenarioId.ANTIPYRETIC_EXPECTATION
-    }
-    if (norm.contains("آهن") || norm.contains("iron")) {
-      picks += RecoveryScenarioId.IRON_SUPPLEMENT_EXPECTATION
-    }
-    return picks
+    val norm = java.text.Normalizer.normalize(hintText.orEmpty(), java.text.Normalizer.Form.NFKC)
+      .lowercase(java.util.Locale.ROOT).replace('ي','ی').replace('ى','ی').replace('ك','ک')
+      .replace(Regex("[\\u0640\\u200c\\u200d\\u064b-\\u065f]"), "")
+    val tokens = norm.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotBlank() }.toSet()
+    val rules = listOf(
+      RecoveryScenarioId.ANTIBIOTIC_COURSE to listOf("آموکسیسیلین", "آموکسی", "آنتیبیوتیک", "سفیکسیم", "آزیترومایسین", "آزیترو", "amox", "amoxicillin", "cefixime", "azithromycin", "antibiotic"),
+      RecoveryScenarioId.POST_VIRAL_COUGH to listOf("سرفه", "cough"),
+      RecoveryScenarioId.ACUTE_GASTROENTERITIS_ORS to listOf("ors", "اسهال", "استفراغ", "diarrhea", "diarrhoea"),
+      RecoveryScenarioId.ANTIPYRETIC_EXPECTATION to listOf("تب", "استامینوفن", "ایبوپروفن", "fever", "acetaminophen", "paracetamol", "ibuprofen"),
+      RecoveryScenarioId.IRON_SUPPLEMENT_EXPECTATION to listOf("آهن", "iron"),
+    )
+    return rules.filter { (_,words) -> words.any { it in tokens } }.map { it.first }
   }
 }
