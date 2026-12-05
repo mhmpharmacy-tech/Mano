@@ -233,3 +233,7 @@ test('final ten supplement dossiers retain evidence boundaries and iron ingestio
  assert.ok(ds[6]?.warningsFa.some(w=>w.includes('در دسترس نبود')&&w.includes('دوزینگ منتقل نشود')));
  assert.ok(ds[7]?.scopeFa.includes('آهن ۱۰ mg'));assert.ok(ds[9]?.warningsFa.some(w=>w.includes('برای کودکان نامناسب')));
 });
+
+test('Fefol Immunity strawberry carton storage is scoped and does not resolve iron identity',()=>{
+ const s=productStorageEvidence('family:fefol-kids-immunity-120');assert.ok(s);assert.match(s.before,/۲۵ درجه/);assert.match(s.after,/یخچال/);assert.match(s.discard,/۳۰ روز/);assert.match(s.after,/سایر طعم‌ها/);assert.ok(s.sources.includes('https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp'));assert.equal(catalogIdentityConflict('family:fefol-kids-immunity-120')?.status,'unresolved');assert.equal(catalogIdentityConflict('family:fefol-kids-immunity-120')?.clinicalApproved,false);
+});
