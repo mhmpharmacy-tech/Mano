@@ -31,7 +31,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":465,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":463,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -446,4 +446,12 @@ test('six antipyretic manufacturer identities are documented without approval or
  const missing=search('','all','all','all','missing_manufacturer');
  for(const [id,manufacturer] of expected){const p=d.items.find(x=>x.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,manufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,manufacturer);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(p.stock,'unknown');assert.ok(ingredientReviewFor(p));assert.ok(!missing.some(x=>x.key===p.key));}
  assert.equal(validate(),true);
+});
+
+
+test('indexed antipyretic records preserve unknown manufacturers and independent holders',()=>{
+ const expected=[['minophen-minoo','داروئی ارایشی وبهداشتی مینو','داروئی ارایشی وبهداشتی مینو'],['acetaminophen-emad','عماد درمان پارس','عماد درمان پارس'],['acetaminophen-shafa',null,'لابراتوار داروسازی و بهداشتی شفا'],['acetaminophen-soha',null,'دارو سازی سها'],['acetaminophen-kharazmi-susp',null,'داروسازی خوارزمی'],['ibuprofen-kharazmi',null,'داروسازی خوارزمی'],['ibuprofen-daroupakhsh',null,'کارخانجات دارو پخش']];
+ const missing=search('','all','all','all','missing_manufacturer');
+ for(const [id,m,h] of expected){const p=d.items.find(x=>x.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,m);assert.equal(p.reportedIdentity?.authorizationHolder,h);assert.equal(missing.some(x=>x.key===p.key),m===null);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.ok(ingredientReviewFor(p));}
+ const alt=d.items.find(x=>x.key==='family:adwikid-alhavi');assert.equal(alt?.reportedIdentity?.manufacturer,null);assert.equal(alt?.reportedIdentity?.authorizationHolder,null);assert.equal(validate(),true);
 });
