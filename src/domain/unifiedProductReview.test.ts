@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":459,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":454,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -492,5 +492,14 @@ test('four cetirizine manufacturers retain exact reported identities and indepen
  assert.equal(rows.length,4);
  const missing=search('','all','all','all','missing_manufacturer');
  for(const row of rows){const p=d.items.find(x=>x.key===row.existingCatalogKey);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,row.reportedManufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,row.reportedAuthorizationHolder);assert.equal(p.reportedIdentity?.strength,'1 mg/mL');assert.equal(p.reportedIdentity?.pack,'60 میلی‌لیتر');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(p.stock,'unknown');assert.ok(!missing.some(x=>x.key===p.key));}
+ assert.equal(validate(),true);
+});
+
+
+test('prepared-liquid manufacturer and holder evidence never implies label or storage approval',()=>{
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/review/preparation-manufacturer-identities-20261205.json',import.meta.url),'utf8'));
+ assert.equal(ledger.records.length,5);
+ for(const row of ledger.records){const p=d.items.find(x=>x.key===row.productKey);assert.ok(p);assert.ok(p.sources.includes(row.source));assert.equal(p.reportedIdentity?.manufacturer,row.reportedManufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,row.reportedAuthorizationHolder);assert.equal(p.reportedIdentity?.strength,row.reportedStrength);assert.equal(p.reportedIdentity?.pack,row.reportedPack);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(row.storageVerified,false);assert.equal(row.currentLicenseVerified,false);}
+ assert.equal(d.items.filter(p=>p.reportedIdentity?.manufacturer).length,96);
  assert.equal(validate(),true);
 });
