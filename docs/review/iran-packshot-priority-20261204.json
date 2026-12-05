@@ -916,7 +916,17 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "MANUFACTURER_PRODUCT_PAGE_FOUND_EXACT_PACKSHOT_PENDING"
+      "status": "MANUFACTURER_REFERENCE_RECORDED_ORIGINAL_ACQUISITION_BLOCKED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-05",
+        "imageUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+        "sourceRun": 47494013474,
+        "sourceArtifact": 15921533755,
+        "acquisitionStatus": "HTTP_403",
+        "originalAcquired": false,
+        "sourceConflictAudit": "docs/review/nan-ar-source-conflict-20261205.json",
+        "note": "Prior manufacturer reference review; original not retrieved. Alternative Swiss listing is not established as the Iranian 370 g presentation. No new download attempt or approval."
+      }
     },
     {
       "productKey": "family:dayonix-irofix-forte-drops-30",
@@ -934,13 +944,25 @@
         "https://www.dayonixpharma.com/irofix-forte/",
         "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
         "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
-        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/",
+        "https://mer30daru.com/product/30151/dayonix-pharma-irofix-forte-drops/"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "MANUFACTURER_IDENTITY_REPORTED_EXACT_IRAN_PACKSHOT_PENDING"
+      "status": "HISTORICAL_RETAIL_FRONT_REFERENCE_RECORDED_CURRENT_PACK_UNVERIFIED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-05",
+        "sourcePageUrl": "https://mer30daru.com/product/30151/dayonix-pharma-irofix-forte-drops/",
+        "imageUrl": "https://mer30daru.com/wp-content/uploads/2022/07/Mer30daru-%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3.jpg",
+        "sourceComment": "https://github.com/mhmpharmacy-tech/Mano/pull/109#issuecomment-7435106522",
+        "observed": "Prior PR review reported red carton, Persian name, 30 mL and tutti-frutti. Retailer mark visible; listing indicates changed packaging. Not current pack confirmation.",
+        "originalAcquired": false,
+        "referenceOnly": true,
+        "photoApproved": false,
+        "labelVerified": false
+      }
     }
   ]
 }
