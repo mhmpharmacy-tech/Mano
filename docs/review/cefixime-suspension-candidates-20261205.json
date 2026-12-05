@@ -104,7 +104,15 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-etsb",
+        "reportedManufacturer": "آفا شیمی",
+        "reportedAuthorizationHolder": "آفا شیمی",
+        "reportedLicenseExpiryPersian": "1404/01/21",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Faraxim",
@@ -164,11 +172,11 @@
       "brand": "Cefixime Loghman",
       "reportedCompany": "لقمان",
       "reportedVolumeMl": 100,
-      "source": "https://www.daroosazi.com/drugs/cefixime/",
-      "directPageRetrieved": false,
+      "source": "https://pillix.ir/medicine/med-88ib",
+      "directPageRetrieved": true,
       "reportedStrength": "100 mg/5 mL",
       "reportedForm": "powder for oral suspension",
-      "sourceType": "secondary related-product or directory listing",
+      "sourceType": "secondary registry mirror",
       "currentLicenseVerified": false,
       "physicalLabelVerified": false,
       "clinicalApproved": false,
@@ -176,7 +184,16 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "previousLeadSource": "https://www.daroosazi.com/drugs/cefixime/",
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-88ib",
+        "reportedManufacturer": "داروئی و بهداشتی لقمان",
+        "reportedAuthorizationHolder": "داروئی و بهداشتی لقمان",
+        "reportedLicenseExpiryPersian": "1405/03/28",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Cefixan",
@@ -194,7 +211,8 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "unretrievedProductPage": "https://pillix.ir/medicine/med-oryf"
     },
     {
       "brand": "Cefixan",
@@ -218,11 +236,11 @@
       "brand": "Cefixime Shafa",
       "reportedCompany": "شفا",
       "reportedVolumeMl": 50,
-      "source": "https://pillix.ir/medicine/med-rt6o",
-      "directPageRetrieved": false,
+      "source": "https://pillix.ir/medicine/med-w6dr",
+      "directPageRetrieved": true,
       "reportedStrength": "100 mg/5 mL",
       "reportedForm": "powder for oral suspension",
-      "sourceType": "secondary related-product or directory listing",
+      "sourceType": "secondary registry mirror",
       "currentLicenseVerified": false,
       "physicalLabelVerified": false,
       "clinicalApproved": false,
@@ -230,17 +248,26 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "previousLeadSource": "https://pillix.ir/medicine/med-rt6o",
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-w6dr",
+        "reportedManufacturer": null,
+        "reportedAuthorizationHolder": "لابراتوار داروسازی و بهداشتی شفا",
+        "reportedLicenseExpiryPersian": null,
+        "reportedCountry": null,
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Cefixime Shafa",
       "reportedCompany": "شفا",
       "reportedVolumeMl": 100,
-      "source": "https://pillix.ir/medicine/med-rt6o",
-      "directPageRetrieved": false,
+      "source": "https://pillix.ir/medicine/med-7tyc",
+      "directPageRetrieved": true,
       "reportedStrength": "100 mg/5 mL",
       "reportedForm": "powder for oral suspension",
-      "sourceType": "secondary related-product or directory listing",
+      "sourceType": "secondary registry mirror",
       "currentLicenseVerified": false,
       "physicalLabelVerified": false,
       "clinicalApproved": false,
@@ -248,17 +275,26 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "previousLeadSource": "https://pillix.ir/medicine/med-rt6o",
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-7tyc",
+        "reportedManufacturer": null,
+        "reportedAuthorizationHolder": "لابراتوار داروسازی و بهداشتی شفا",
+        "reportedLicenseExpiryPersian": null,
+        "reportedCountry": null,
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Cefixime Parsdarou",
       "reportedCompany": "پارس دارو",
       "reportedVolumeMl": 50,
-      "source": "https://pillix.ir/medicine/med-rt6o",
-      "directPageRetrieved": false,
+      "source": "https://pillix.ir/medicine/med-wniy",
+      "directPageRetrieved": true,
       "reportedStrength": "100 mg/5 mL",
       "reportedForm": "powder for oral suspension",
-      "sourceType": "secondary related-product or directory listing",
+      "sourceType": "secondary registry mirror",
       "currentLicenseVerified": false,
       "physicalLabelVerified": false,
       "clinicalApproved": false,
@@ -266,7 +302,16 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "previousLeadSource": "https://pillix.ir/medicine/med-rt6o",
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-wniy",
+        "reportedManufacturer": "پارس دارو",
+        "reportedAuthorizationHolder": "پارس دارو",
+        "reportedLicenseExpiryPersian": "1401/10/18",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Cefixime Parsdarou",
@@ -276,7 +321,7 @@
       "directPageRetrieved": true,
       "reportedStrength": "100 mg/5 mL",
       "reportedForm": "powder for oral suspension",
-      "sourceType": "secondary product page",
+      "sourceType": "secondary registry mirror",
       "currentLicenseVerified": false,
       "physicalLabelVerified": false,
       "clinicalApproved": false,
@@ -284,7 +329,15 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-rt6o",
+        "reportedManufacturer": "پارس دارو",
+        "reportedAuthorizationHolder": "پارس دارو",
+        "reportedLicenseExpiryPersian": "1402/08/11",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Cefixime",
@@ -302,7 +355,8 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "unretrievedProductPage": "https://pillix.ir/medicine/med-nk8t"
     },
     {
       "brand": "Iraprax",
@@ -384,5 +438,26 @@
       "source": "https://www.daroosazi.com/drugs/cefixime/"
     }
   ],
-  "safetyNote": "Iraprax 200 mg/5 mL is distinct from 100 mg/5 mL presentations. Do not share strength-specific instructions or image labels across concentrations. All source validity dates are historical reports, not current authorization."
+  "safetyNote": "Iraprax 200 mg/5 mL is distinct from 100 mg/5 mL presentations. Do not share strength-specific instructions or image labels across concentrations. All source validity dates are historical reports, not current authorization.",
+  "unresolvedDirectPageLeads": [
+    {
+      "reportedCompany": "تهران شیمی",
+      "reportedVolumeMl": 100,
+      "source": "https://pillix.ir/medicine/med-l094",
+      "directPageRetrieved": false
+    },
+    {
+      "reportedCompany": "روزدارو",
+      "reportedVolumeMl": 100,
+      "source": "https://pillix.ir/medicine/med-nk8t",
+      "directPageRetrieved": false
+    },
+    {
+      "reportedCompany": "جابرابن حیان",
+      "reportedVolumeMl": 50,
+      "source": "https://pillix.ir/medicine/med-oryf",
+      "directPageRetrieved": false
+    }
+  ],
+  "sourceResolutionNote": "Four formerly indirect candidate rows now have distinct directly retrieved secondary registry records. Manufacturer fields blank in both Shafa pages; do not infer from holder. Parsdarou 100 mL and Afaxim 100 mL identity fields enriched. No current license, physical package, storage or clinical approval established."
 }
