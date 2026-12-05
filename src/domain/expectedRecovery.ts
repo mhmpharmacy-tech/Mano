@@ -120,7 +120,7 @@ export const EXPECTED_RECOVERY_GUIDES: RecoveryTrajectoryGuide[] = [
 
 // Topic matching only: no diagnosis or inference from unmatched free text.
 export function resolveSuggestedRecoveryIds(hintText?: string): RecoveryScenarioId[] {
-  const norm=(hintText??'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u0640\u200c\u200d\u064b-\u065f]/g,'');
+  const norm=(hintText??'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/\u0640|\u200c|\u200d|[\u064b-\u065f]/g,'');
   const tokens=new Set(norm.split(/[^\p{L}\p{N}]+/u).filter(Boolean));
   const rules: [RecoveryScenarioId,string[]][] = [["ANTIBIOTIC_COURSE",["آموکسیسیلین","آموکسی","آنتیبیوتیک","سفیکسیم","آزیترومایسین","آزیترو","amox","amoxicillin","cefixime","azithromycin","antibiotic"]],["POST_VIRAL_COUGH",["سرفه","cough"]],["ACUTE_GASTROENTERITIS_ORS",["ors","اسهال","استفراغ","diarrhea","diarrhoea"]],["ANTIPYRETIC_EXPECTATION",["تب","استامینوفن","ایبوپروفن","fever","acetaminophen","paracetamol","ibuprofen"]],["IRON_SUPPLEMENT_EXPECTATION",["آهن","iron"]]];
   return rules.filter(([,words])=>words.some(word=>tokens.has(word))).map(([id])=>id);
