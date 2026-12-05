@@ -265,3 +265,17 @@ test('new antipyretic brand groups retain exact strength and route with independ
  assert.equal(productStorageEvidence('family:ibuprofen-kharazmi-40'),undefined);
  assert.equal(productStorageEvidence('family:ibuprofen-pharmachemi-100'),undefined);
 });
+
+
+test('Darou Pakhsh 325 mg rectal storage and adult carton remain exact product review evidence',()=>{
+ const key='family:acetaminophen-daroupakhsh-rectal-325';
+ const p=productStorageEvidence(key);assert.ok(p);
+ assert.match(p.before,/کمتر از ۳۰ درجه/);assert.match(p.before,/یخ‌زدگی/);
+ assert.match(p.after,/مشخص نشده/);assert.match(p.discard,/مشخص نشده/);
+ assert.ok(p.sources.some(s=>s.endsWith('.pdf')));assert.ok(p.sources.some(s=>s.endsWith('.png')));
+ const c=catalogIdentityConflict(key);assert.ok(c);assert.equal(c.clinicalApproved,false);assert.match(c.reason,/Adult Suppositories/);
+ assert.equal(productStorageEvidence('family:acetaminophen-pharmachemi-rectal-325'),undefined);
+ assert.equal(productStorageEvidence('family:acetaminophen-pharmachemi-rectal-125'),undefined);
+ assert.equal(catalogIdentityConflict('family:acetaminophen-pharmachemi-rectal-325'),undefined);
+ const product=data.items.find(r=>r.key===key)!;assert.equal(product.labelVerified,false);assert.equal(product.clinicalApproved,false);assert.equal(product.photoApproved,false);
+});
