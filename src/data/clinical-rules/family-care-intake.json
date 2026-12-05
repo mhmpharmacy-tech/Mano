@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-05.5",
+  "revision": "2026-12-05.6",
   "retrievedOn": "2026-12-05",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -301,8 +301,8 @@
         "form": "محلول خوراکی",
         "strength": "120 mg/5mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروئی ارایشی وبهداشتی مینو",
+        "authorizationHolder": "داروئی ارایشی وبهداشتی مینو"
       }
     },
     {
@@ -348,7 +348,7 @@
         "strength": "120 mg/5mL",
         "pack": "60 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "لابراتوار داروسازی و بهداشتی شفا"
       }
     },
     {
@@ -814,7 +814,7 @@
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو سازی سها"
       }
     },
     {
@@ -836,8 +836,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "عماد درمان پارس",
+        "authorizationHolder": "عماد درمان پارس"
       }
     },
     {
@@ -860,7 +860,7 @@
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -998,7 +998,7 @@
         "strength": "100 mg/5 mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -1021,7 +1021,7 @@
         "strength": "100 mg/5 mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "کارخانجات دارو پخش"
       }
     },
     {
