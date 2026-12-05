@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "items": [
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "status": "EXACT_MANUFACTURER_REFERENCE_RECHECKED_PENDING_ORIGINAL_ACQUISITION",
+      "referenceImageInspected": true,
+      "originalAcquired": false,
+      "source": {
+        "id": "fefol-kids-immunity-120",
+        "productKeys": [
+          "family:fefol-kids-immunity-120"
+        ],
+        "url": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+        "page": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
+        "observed": "Official manufacturer rendered pack: strawberry flavour, 120 mL, 24 servings, Fefol Kids + Immunity, Intrapharm and Ofogh Darou. Full physical nutrient label not verified."
+      },
+      "manufacturerPageRetrieved": true,
+      "manufacturerReported": "Iranian production, Ofogh Tolid Darou Pars; contains iron and zinc; manufacturer identifies ages 2–8. Full quantity table and physical label not established by current page; no executable dosing.",
+      "variantEvidence": {
+        "page": "https://fefolfamily.com/fefol-kids/",
+        "reportedFlavours": [
+          "strawberry",
+          "orange",
+          "cotton candy",
+          "unflavoured"
+        ],
+        "nameConflict": "Official brand page uses Immuniner, manufacturer image Immunity; no automatic equivalence across variants."
+      },
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "status": "SACHET_WEIGHT_SOURCE_CONFLICT",
+      "sources": [
+        {
+          "url": "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+          "reported": "30 x 2 g chocolate"
+        },
+        {
+          "url": "https://digionlinepharmacy.com/product/sam-health-2/",
+          "reported": "30 x 2 g chocolate; per sachet 200 mg colostrum and 200 mg L-lysine as hydrochloride"
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/sam-health-colostrum-lysine-chocolate-sachets-30-count/",
+          "reported": "30 chocolate sachets, approximate 10 g each"
+        }
+      ],
+      "note": "Do not replace 2 g reported pack with 10 g approximation or infer active strength. Exact physical chocolate packaging remains unverified; do not substitute Sam Fit or other flavours.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}
