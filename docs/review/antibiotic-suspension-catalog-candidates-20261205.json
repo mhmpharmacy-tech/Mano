@@ -20,7 +20,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-pv0o",
+        "reportedManufacturer": "دارو سازی فارابی",
+        "reportedAuthorizationHolder": "دارو سازی فارابی",
+        "reportedLicenseExpiryPersian": "1403/08/24",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Farmentin BD",
@@ -28,7 +38,7 @@
       "reportedStrengthMgPer5Ml": "400/57",
       "reportedVolumeMl": 100,
       "source": "https://pillix.ir/medicine/med-g434",
-      "retrieval": "search-index-only; direct retrieval failed",
+      "retrieval": "direct",
       "reportedActive": "amoxicillin + clavulanic acid",
       "currentLicenseVerified": false,
       "currentAvailabilityVerified": false,
@@ -38,7 +48,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-g434",
+        "reportedManufacturer": "دارو سازی فارابی",
+        "reportedAuthorizationHolder": "دارو سازی فارابی",
+        "reportedLicenseExpiryPersian": "1403/09/13",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Farmentin ES",
@@ -56,7 +76,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-wr7r",
+        "reportedManufacturer": "دارو سازی فارابی",
+        "reportedAuthorizationHolder": "دارو سازی فارابی",
+        "reportedLicenseExpiryPersian": "1406/11/17",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Farmentin ES",
@@ -74,7 +104,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-vr6r",
+        "reportedManufacturer": "دارو سازی فارابی",
+        "reportedAuthorizationHolder": "دارو سازی فارابی",
+        "reportedLicenseExpiryPersian": "1398/03/28",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Clamox",
@@ -92,7 +132,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-lnid",
+        "reportedManufacturer": "داروسازی دانا",
+        "reportedAuthorizationHolder": "داروسازی دانا",
+        "reportedLicenseExpiryPersian": "1406/02/19",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Clamox",
@@ -110,7 +160,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-q5wc",
+        "reportedManufacturer": "داروسازی دانا",
+        "reportedAuthorizationHolder": "داروسازی دانا",
+        "reportedLicenseExpiryPersian": "1403/12/15",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Zimexir",
@@ -147,7 +207,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-g0mb",
+        "reportedManufacturer": "داروسازی دانا",
+        "reportedAuthorizationHolder": "داروسازی دانا",
+        "reportedLicenseExpiryPersian": "1402/03/07",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Clamox",
@@ -166,7 +236,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-jaj3",
+        "reportedManufacturer": "داروسازی دانا",
+        "reportedAuthorizationHolder": "داروسازی دانا",
+        "reportedLicenseExpiryPersian": "1403/12/15",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     },
     {
       "brand": "Clavimax",
@@ -176,7 +256,7 @@
       "source": "https://pillix.ir/medicine/med-ki70",
       "retrieval": "direct",
       "reportedActive": "amoxicillin + clavulanic acid",
-      "reportedLicenseExpiryPersian": null,
+      "reportedLicenseExpiryPersian": "1400/07/21",
       "currentLicenseVerified": false,
       "currentAvailabilityVerified": false,
       "physicalLabelVerified": false,
@@ -185,7 +265,17 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-ki70",
+        "reportedManufacturer": "آفا شیمی",
+        "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+        "reportedLicenseExpiryPersian": "1400/07/21",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      }
     }
   ],
   "additionalReview": [
@@ -220,5 +310,6 @@
       "match": "Clamox, Dana, 200/28.5 mg per 5 mL, 100 mL",
       "decision": "Potential duplicate; keep one candidate pending pack comparison."
     }
-  ]
+  ],
+  "identityReviewNote": "Direct secondary product pages establish reported identity only, not current authorization or physical label. Blank manufacturer and license date fields preserved. Generic cephalexin storage text is not a product leaflet. No local preparation or dosing approval."
 }

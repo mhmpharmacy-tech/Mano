@@ -19,63 +19,154 @@
       "strengthMgPer5Ml": 125,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-y2ik",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "direct product-specific secondary registry record",
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-y2ik",
+        "reportedManufacturer": "دارو سازی فارابی",
+        "reportedAuthorizationHolder": "دارو سازی فارابی",
+        "reportedLicenseExpiryPersian": "1403/09/13",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      },
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
     },
     {
       "reportedCompany": "فارابی",
       "strengthMgPer5Ml": 250,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-3h3z",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "direct product-specific secondary registry record",
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-3h3z",
+        "reportedManufacturer": "دارو سازی فارابی",
+        "reportedAuthorizationHolder": "دارو سازی فارابی",
+        "reportedLicenseExpiryPersian": "1403/09/13",
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      },
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
     },
     {
       "reportedCompany": "تهران شیمی",
       "strengthMgPer5Ml": 125,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-rm21",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "indexed product-specific secondary registry record",
+      "lastDirectRetrieval": {
+        "date": "2026-12-05",
+        "status": "unavailable"
+      }
     },
     {
       "reportedCompany": "تهران شیمی",
       "strengthMgPer5Ml": 250,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-z1bq",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "direct product-specific secondary registry record",
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-z1bq",
+        "reportedManufacturer": "آفا شیمی",
+        "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+        "reportedLicenseExpiryPersian": null,
+        "reportedCountry": "ایران",
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      },
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
     },
     {
       "reportedCompany": "شفا",
       "strengthMgPer5Ml": 125,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-zkcb",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "direct product-specific secondary registry record",
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-zkcb",
+        "reportedManufacturer": null,
+        "reportedAuthorizationHolder": "لابراتوار داروسازی و بهداشتی شفا",
+        "reportedLicenseExpiryPersian": null,
+        "reportedCountry": null,
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      },
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
     },
     {
       "reportedCompany": "شفا",
       "strengthMgPer5Ml": 250,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-8kxm",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "direct product-specific secondary registry record",
+      "directPageRetrieved": true,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-8kxm",
+        "reportedManufacturer": null,
+        "reportedAuthorizationHolder": "لابراتوار داروسازی و بهداشتی شفا",
+        "reportedLicenseExpiryPersian": null,
+        "reportedCountry": null,
+        "retrievedOn": "2026-12-05",
+        "sourceType": "secondary registry mirror"
+      },
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
     },
     {
       "reportedCompany": "پارس دارو",
       "strengthMgPer5Ml": 125,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-968l",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "indexed product-specific secondary registry record",
+      "lastDirectRetrieval": {
+        "date": "2026-12-05",
+        "status": "unavailable"
+      }
     },
     {
       "reportedCompany": "پارس دارو",
       "strengthMgPer5Ml": 250,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-39s7",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "indexed product-specific secondary registry record",
+      "lastDirectRetrieval": {
+        "date": "2026-12-05",
+        "status": "unavailable"
+      }
     },
     {
       "reportedCompany": "آفا شیمی (آفالکس)",
       "strengthMgPer5Ml": 250,
       "volumeMl": 100,
       "source": "https://pillix.ir/medicine/med-lj13",
-      "evidence": "indexed product-specific secondary registry record"
+      "evidence": "indexed product-specific secondary registry record",
+      "lastDirectRetrieval": {
+        "date": "2026-12-05",
+        "status": "unavailable"
+      }
     }
   ],
   "cefixime": [
@@ -111,5 +202,6 @@
   "physicalLabelVerified": false,
   "photoApproved": false,
   "doseCalculationEligible": false,
-  "localStorageVerified": false
+  "localStorageVerified": false,
+  "identityReviewNote": "Direct secondary product pages establish reported identity only, not current authorization or physical label. Blank manufacturer and license date fields preserved. Generic cephalexin storage text is not a product leaflet. No local preparation or dosing approval."
 }
