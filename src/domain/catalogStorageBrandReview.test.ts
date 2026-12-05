@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as data} from './unifiedProductReview.ts';
@@ -239,4 +240,12 @@ test('KiD3 Forte source disagreement and Arta age conflict retain exact-key safe
  const k=catalogIdentityConflict('family:bsk-kid3-fort-15');assert.ok(k);assert.equal(k.status,'unresolved');assert.equal(k.clinicalApproved,false);assert.ok(k.sources.some(x=>x.startsWith('https://multikade.ir/')));assert.match(k.reason,/تعارض ده‌برابری/);
  const p=productStorageEvidence('family:bsk-kid3-fort-15');assert.ok(p);assert.match(p.before,/۲۵/);assert.match(p.discard,/مشخص نشده/);
  const a=catalogIdentityConflict('family:arta-baby-synbiotic-30');assert.ok(a);assert.equal(a.clinicalApproved,false);assert.match(a.reason,/بدو تولد.*۱۲ سال/);assert.match(a.reason,/هم‌زمان ویتامین D/);
+});
+
+test('Loterix 4 mg manufacturer preparation limit is not transferred to Actolukast',()=>{
+ const p=productStorageEvidence('family:loterix-kimazi-4-gran');assert.ok(p);assert.match(p.before,/۲۵ درجه/);assert.match(p.after,/بلافاصله/);assert.match(p.discard,/۱۵ دقیقه.*بازشدن ساشه/);assert.ok(p.sources.includes('https://kimiakalarazi.com/%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-4-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/'));assert.equal(productStorageEvidence('family:actolukast-4-gran'),undefined);
+});
+test('current oral preparation audit matches catalog and preserves exact evidence gaps',()=>{
+ const q=JSON.parse(readFileSync(new URL('../../docs/review/oral-preparation-coverage-20261205.json',import.meta.url),'utf8')) as {counts:{catalog:number;scopedRecords:number;storageRows:number;physicalIranPackVerified:number;NO_EXACT_STORAGE_RECORD:number};items:Array<{productKey:string;reportedForm:string;reportedStrength:string|null;reportedPack:string|null;storageSources:string[];evidenceStatus:string;labelVerified:boolean;clinicalApproved:boolean;doseCalculationEligible:boolean}>};
+ const expected=data.items.filter(x=>x.group==='medicine'&&/پودر.*(سوسپانسیون|محلول)|گرانول.*(خوراکی|سوسپانسیون)/.test(x.reportedIdentity?.form??''));assert.equal(q.counts.catalog,data.items.length);assert.equal(q.counts.scopedRecords,expected.length);assert.deepEqual(q.items.map(x=>x.productKey).sort(),expected.map(x=>x.key).sort());assert.equal(q.counts.physicalIranPackVerified,0);assert.equal(q.counts.storageRows,q.items.filter(x=>x.storageSources.length>0).length);assert.equal(q.counts.NO_EXACT_STORAGE_RECORD,q.items.filter(x=>x.evidenceStatus==='NO_EXACT_STORAGE_RECORD').length);for(const row of q.items){const p=expected.find(x=>x.key===row.productKey);assert.ok(p);assert.equal(row.reportedForm,p.reportedIdentity?.form);assert.equal(row.reportedStrength,p.reportedIdentity?.strength);assert.equal(row.reportedPack,p.reportedIdentity?.pack);assert.deepEqual(row.storageSources,productStorageEvidence(row.productKey)?.sources??[]);assert.equal(row.labelVerified,false);assert.equal(row.clinicalApproved,false);assert.equal(row.doseCalculationEligible,false);}
 });
