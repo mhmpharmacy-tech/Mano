@@ -21,6 +21,7 @@ import org.json.JSONObject
  val context=LocalContext.current
  val data=remember(context){runCatching{JSONObject(context.assets.open("unified-product-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  var expanded by remember{mutableStateOf(false)}
+ var formulationView by remember{mutableStateOf(false)}
  var query by remember{mutableStateOf("")}
  var group by remember{mutableStateOf("all")}
  var menu by remember{mutableStateOf(false)}
@@ -96,6 +97,19 @@ import org.json.JSONObject
     Box{OutlinedButton(onClick={photoMenu=true}){Text("مرجع عکس: "+(photoStates[photo]?:"همه"))};DropdownMenu(expanded=photoMenu,onDismissRequest={photoMenu=false}){photoStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={photo=key;page=0;detail="";photoMenu=false})}}}
     Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;detail="";gapMenu=false})}}}
     Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
+    TextButton(onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای ساده‌شده گروه‌های دارویی")}
+    if(formulationView){
+     val formulations=remember(rows,catalogRegistry){nativeMedicineFormulationGroups(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet())}
+     Text("${formulations.size} گروه دارویی در فیلتر فعلی؛ فقط بازبینی، نه فهرست تأییدشده برای مصرف.",style=MaterialTheme.typography.bodySmall)
+     formulations.drop(page*12).take(12).forEach{g->
+      Text(g.active+" · "+g.form+" · "+g.strength,fontWeight=FontWeight.Bold)
+      Text("${g.members.size} رکورد منبع",style=MaterialTheme.typography.bodySmall)
+      Text(g.verifiedBrands.mapNotNull{it.optJSONObject("reportedIdentity")?.opt("manufacturer") as? String}.distinct().joinToString("، ").ifBlank{"هنوز شرکت دارای برچسب تأییدشده ثبت نشده است."},style=MaterialTheme.typography.bodySmall)
+      Text("عکس نماینده: در انتظار تطبیق؛ شرایط نگهداری و آماده‌سازی هر فرآورده مستقل است.",style=MaterialTheme.typography.bodySmall)
+      HorizontalDivider()
+     }
+     Row{TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<formulations.size,onClick={page++}){Text("بعدی")}}
+    }else{
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
     if(gap in setOf("clinical_unlinked","linked_missing_strength")&&clinicalGaps==null)Text("رجیستر علمی در دسترس یا معتبر نیست؛ صف علمی قابل محاسبه نیست.")
     else if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
@@ -129,7 +143,7 @@ import org.json.JSONObject
      HorizontalDivider()
     }
     Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<rows.size,onClick={page++}){Text("بعدی")};TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}}
-
+    }
    }
   }
  }
@@ -659,3 +673,20 @@ internal fun baseReportedIdentityNative(p: JSONObject): Pair<Boolean, JSONObject
  val (valid, identity) = validateBaseReportedIdentity(row)
  valid to identity?.let { JSONObject(it.toString()) }
 }.getOrDefault(false to null)
+
+// Exact reported identity grouping for internal review, not a substitution decision.
+internal data class NativeMedicineFormulation(val active:String,val form:String,val strength:String,val members:List<JSONObject>,val verifiedBrands:List<JSONObject>)
+internal fun nativeMedicineFormulationGroups(rows:List<JSONObject>,conflicts:Set<String> = emptySet()):List<NativeMedicineFormulation>{
+ val special=Regex("""فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended""",RegexOption.IGNORE_CASE)
+ val grouped=linkedMapOf<List<String>,MutableList<JSONObject>>()
+ for(p in rows){
+  if(p.optString("group")!="medicine")continue
+  val i=p.optJSONObject("reportedIdentity")?:continue
+  val fields=listOf("active","form","strength").map{(i.opt(it) as? String).orEmpty()}
+  if(fields.any{it.isBlank()})continue
+  val separate=p.optString("sourceStatus")=="conflict"||p.optString("key") in conflicts||special.containsMatchIn(p.optString("name"))
+  val key=fields+listOf(if(separate)p.optString("key") else "")
+  grouped.getOrPut(key){mutableListOf()}.add(p)
+ }
+ return grouped.map{(key,members)->NativeMedicineFormulation(key[0],key[1],key[2],members,members.filter{p->p.opt("labelVerified")==true&&p.optString("sourceStatus")!="conflict"&&p.optString("key") !in conflicts&&!(p.optJSONObject("reportedIdentity")?.opt("manufacturer") as? String).isNullOrBlank()})}
+}
