@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "dayonix-irofix-syrup-150",
+      "productKeys": [
+        "family:dayonix-irofix-syrup-150"
+      ],
+      "url": "https://api.sabads.com/api/v1/media/01KXWHW3XQ1Y0WMWSBWTTYA5T4/variants/product_main",
+      "page": "https://sabads.com/product/dayonix-pharma-irofix-syrup-150ml/",
+      "observed": "Iranian retailer image visually inspected: PHOENIX Irofix syrup, red carton and bottle, 150 mL, liposomal iron and vitamin B12 on front. Exact concentration, local authorization holder and full back label not established."
+    },
+    {
+      "id": "vitane-vitaglobin-tonic-200",
+      "productKeys": [
+        "family:vitane-vitaglobin-tonic-200"
+      ],
+      "url": "https://api.sabads.com/api/v1/media/01KXWN2SBAFPVFG20GNG5S9MSJ/variants/product_main",
+      "page": "https://sabads.com/product/vitane-pharma-vitaglobine/",
+      "observed": "Iranian retailer image visually inspected: Vita globin with B12 liquid tonic, orange flavour, 200 mL, orange/white carton and bottle with local traceability sticker. Exact origin and full nutrient table not verified."
+    }
+  ],
+  "scope": "Internal reference acquisition only, preserve original bytes. No automatic import, label verification or clinical approval."
+}
