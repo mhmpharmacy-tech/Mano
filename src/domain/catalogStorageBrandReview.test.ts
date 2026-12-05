@@ -32,7 +32,7 @@ test('every registry group remains stable and disjoint',()=>{
    assert.deepEqual(reportedBrandGroup(row).map(p=>p.key),g.keys);
   }
  }
- assert.equal(seen.size,206);
+ assert.equal(seen.size,212);
 });
 test('storage records reference actual catalog keys and remain distinct',()=>{
  assert.ok(registry.storage.length>=9);
@@ -248,4 +248,20 @@ test('Loterix 4 mg manufacturer preparation limit is not transferred to Actoluka
 test('current oral preparation audit matches catalog and preserves exact evidence gaps',()=>{
  const q=JSON.parse(readFileSync(new URL('../../docs/review/oral-preparation-coverage-20261205.json',import.meta.url),'utf8')) as {counts:{catalog:number;scopedRecords:number;storageRows:number;physicalIranPackVerified:number;NO_EXACT_STORAGE_RECORD:number};items:Array<{productKey:string;reportedForm:string;reportedStrength:string|null;reportedPack:string|null;storageSources:string[];evidenceStatus:string;labelVerified:boolean;clinicalApproved:boolean;doseCalculationEligible:boolean}>};
  const expected=data.items.filter(x=>x.group==='medicine'&&/پودر.*(سوسپانسیون|محلول)|گرانول.*(خوراکی|سوسپانسیون)/.test(x.reportedIdentity?.form??''));assert.equal(q.counts.catalog,data.items.length);assert.equal(q.counts.scopedRecords,expected.length);assert.deepEqual(q.items.map(x=>x.productKey).sort(),expected.map(x=>x.key).sort());assert.equal(q.counts.physicalIranPackVerified,0);assert.equal(q.counts.storageRows,q.items.filter(x=>x.storageSources.length>0).length);assert.equal(q.counts.NO_EXACT_STORAGE_RECORD,q.items.filter(x=>x.evidenceStatus==='NO_EXACT_STORAGE_RECORD').length);for(const row of q.items){const p=expected.find(x=>x.key===row.productKey);assert.ok(p);assert.equal(row.reportedForm,p.reportedIdentity?.form);assert.equal(row.reportedStrength,p.reportedIdentity?.strength);assert.equal(row.reportedPack,p.reportedIdentity?.pack);assert.deepEqual(row.storageSources,productStorageEvidence(row.productKey)?.sources??[]);assert.equal(row.labelVerified,false);assert.equal(row.clinicalApproved,false);assert.equal(row.doseCalculationEligible,false);}
+});
+
+
+test('new antipyretic brand groups retain exact strength and route with independent approvals',()=>{
+ const byKey=(key:string)=>data.items.find(p=>p.key==='family:'+key)!;
+ const cases=[['adwikid-alhavi','ibukim-hakim','ibuprofen-kharazmi','ibuprofen-daroupakhsh','ibuprofen-pharmachemi-100'],['ibuprofen-kharazmi-40','ibuprofen-daroupakhsh-40','bropain-amin-40'],['acetaminophen-pharmachemi-rectal-325','acetaminophen-daroupakhsh-rectal-325']];
+ for(const ids of cases){
+  for(const id of ids){
+   const group=reportedBrandGroup(byKey(id));
+   assert.deepEqual(group.map(r=>r.key),ids.map(k=>'family:'+k));
+   assert.ok(group.every(r=>!r.labelVerified&&!r.clinicalApproved&&!r.photoApproved));
+  }
+ }
+ for(const id of ['acetagrophen-drops-100','acetaminophen-pharmachemi-rectal-125'])assert.deepEqual(reportedBrandGroup(byKey(id)),[]);
+ assert.equal(productStorageEvidence('family:ibuprofen-kharazmi-40'),undefined);
+ assert.equal(productStorageEvidence('family:ibuprofen-pharmachemi-100'),undefined);
 });
