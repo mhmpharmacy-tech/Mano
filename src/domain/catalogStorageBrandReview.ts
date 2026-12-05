@@ -25,3 +25,9 @@ export function catalogIdentityConflict(key:string){
  const matches=registry.identityConflicts.filter(r=>r.key===key&&r.status==='unresolved'&&r.clinicalApproved===false&&r.reason.trim()&&r.sources.length>0&&r.sources.every(s=>s.startsWith('https://')));
  return matches[0];
 }
+
+/** Preparation instructions require exact product evidence, even when comparator storage is recorded. */
+const preparationForms=new Set(["پودر تهیه سوسپانسیون خوراکی","پودر تهیه محلول خوراکی","گرانول خوراکی","گرانول انتریک کوتد خوراکی"]);
+export function requiresPreparationStorageReview(p:UnifiedProduct):boolean{
+ return p.group==='medicine'&&preparationForms.has(p.reportedIdentity?.form??'');
+}

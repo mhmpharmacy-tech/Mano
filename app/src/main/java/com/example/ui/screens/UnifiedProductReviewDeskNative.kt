@@ -398,6 +398,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  }
  if(p.optString("group") in setOf("medicine","supplement","cough")){
   Text("شرایط نگهداری اختصاصی فرآورده انتخاب‌شده",fontWeight=FontWeight.Bold)
+  if(nativeRequiresPreparationStorageReview(p))Text("پیش از آماده‌سازی یا تحویل، روش آماده‌سازی، مقدار آب (در صورت نیاز)، دما و مهلت مصرف یا دورریزی را از برچسب همین بسته و با داروساز تأیید کنید. یخچالی بودن را از نام ماده مؤثره نتیجه نگیرید.",fontWeight=FontWeight.Medium,style=MaterialTheme.typography.bodySmall)
   Text("پیش از باز کردن یا آماده‌سازی: "+(storage?.optString("before")?:"هنوز از برچسب همین فرآورده تأیید نشده."),style=MaterialTheme.typography.bodySmall)
   Text("پس از باز کردن یا آماده‌سازی: "+(storage?.optString("after")?:"دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند."),style=MaterialTheme.typography.bodySmall)
   Text("مهلت مصرف یا دورریزی: "+(storage?.optString("discard")?:"نامعلوم؛ برچسب همین بسته بررسی شود."),style=MaterialTheme.typography.bodySmall)
@@ -690,3 +691,6 @@ internal fun nativeMedicineFormulationGroups(rows:List<JSONObject>,conflicts:Set
  }
  return grouped.map{(key,members)->NativeMedicineFormulation(key[0],key[1],key[2],members,members.filter{p->p.opt("labelVerified")==true&&p.optString("sourceStatus")!="conflict"&&p.optString("key") !in conflicts&&!(p.optJSONObject("reportedIdentity")?.opt("manufacturer") as? String).isNullOrBlank()})}
 }
+
+/** Match the same four oral preparation forms as Web; never infer storage from active ingredient. */
+fun nativeRequiresPreparationStorageReview(p:JSONObject):Boolean = p.optString("group")=="medicine" && p.optJSONObject("reportedIdentity")?.optString("form") in setOf("پودر تهیه سوسپانسیون خوراکی","پودر تهیه محلول خوراکی","گرانول خوراکی","گرانول انتریک کوتد خوراکی")

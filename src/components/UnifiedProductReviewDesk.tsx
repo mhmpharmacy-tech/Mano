@@ -1,4 +1,4 @@
-import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict} from '../domain/catalogStorageBrandReview.ts';
+import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict,requiresPreparationStorageReview} from '../domain/catalogStorageBrandReview.ts';
 import overlapRegistry from '../data/clinical-rules/ingredient-overlap-review.json';
 import quantitativeComparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
@@ -114,6 +114,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  </section>}
  {['medicine','supplement','cough'].includes(p.group)&&<section className="space-y-1 border-t py-2 text-xs" data-testid="product-storage-review">
  <h5 className="font-bold">شرایط نگهداری اختصاصی فرآورده انتخاب‌شده</h5>
+ {requiresPreparationStorageReview(p)&&<p className="font-medium" data-testid="exact-preparation-storage-review">پیش از آماده‌سازی یا تحویل، روش آماده‌سازی، مقدار آب (در صورت نیاز)، دما و مهلت مصرف یا دورریزی را از برچسب همین بسته و با داروساز تأیید کنید. یخچالی بودن را از نام ماده مؤثره نتیجه نگیرید.</p>}
  <p>پیش از باز کردن یا آماده‌سازی: {storage?.before??'هنوز از برچسب همین فرآورده تأیید نشده.'}</p>
  <p>پس از باز کردن یا آماده‌سازی: {storage?.after??'دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند.'}</p>
  <p>مهلت مصرف یا دورریزی: {storage?.discard??'نامعلوم؛ برچسب همین بسته بررسی شود.'}</p>

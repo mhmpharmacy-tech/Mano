@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as data} from './unifiedProductReview.ts';
-import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict} from './catalogStorageBrandReview.ts';
+import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict,requiresPreparationStorageReview} from './catalogStorageBrandReview.ts';
 test('representative stable across a reported group, strengths and forms remain separate',()=>{
  const p=data.items.find(p=>p.key==='family:tylofen-exir')!;
  const group=reportedBrandGroup(p);
@@ -286,4 +286,17 @@ test('unresolved adult carton prevents shared representative on both 325 mg prod
   const p=data.items.find(r=>r.key==='family:'+id)!;assert.deepEqual(reportedBrandGroup(p),[]);
  }
  assert.equal(catalogIdentityConflict('family:acetaminophen-daroupakhsh-rectal-325')?.status,'unresolved');
+});
+
+
+test('all 42 oral preparation products require exact preparation storage review, not only missing-storage rows',()=>{
+ const scope=JSON.parse(readFileSync(new URL('../../docs/review/oral-preparation-coverage-20261205.json',import.meta.url),'utf8'));
+ const expected=scope.items.map((p:{productKey:string})=>p.productKey).sort();
+ const actual=data.items.filter(requiresPreparationStorageReview).map(p=>p.key).sort();
+ assert.equal(actual.length,42);assert.deepEqual(actual,expected);
+ for(const row of scope.items){if(row.evidenceStatus==='NO_EXACT_STORAGE_RECORD')assert.equal(productStorageEvidence(row.productKey),undefined);}
+ assert.equal(requiresPreparationStorageReview(data.items.find(p=>p.key==='family:acetagrophen-drops-100')!),false);
+ const web=readFileSync(new URL('../components/UnifiedProductReviewDesk.tsx',import.meta.url),'utf8');
+ const native=readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/UnifiedProductReviewDeskNative.kt',import.meta.url),'utf8');
+ for(const code of [web,native])assert.ok(code.includes("پیش از آماده‌سازی یا تحویل، روش آماده‌سازی، مقدار آب (در صورت نیاز)، دما و مهلت مصرف یا دورریزی را از برچسب همین بسته و با داروساز تأیید کنید. یخچالی بودن را از نام ماده مؤثره نتیجه نگیرید."));
 });
