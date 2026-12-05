@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "checkedOn": "2026-12-04",
+  "checkedOn": "2026-12-05",
   "brandGroups": [
     {
       "representativeKey": "family:tylofen-exir",
@@ -29,7 +29,8 @@
         "family:adwikid-alhavi",
         "family:ibukim-hakim",
         "family:ibuprofen-kharazmi",
-        "family:ibuprofen-daroupakhsh"
+        "family:ibuprofen-daroupakhsh",
+        "family:ibuprofen-pharmachemi-100"
       ]
     },
     {
@@ -502,6 +503,21 @@
         "family:cephalexin-jaber-250",
         "family:cephalexin-loghman-250",
         "family:cephalexin-kowsar-250"
+      ]
+    },
+    {
+      "representativeKey": "family:ibuprofen-kharazmi-40",
+      "keys": [
+        "family:ibuprofen-kharazmi-40",
+        "family:ibuprofen-daroupakhsh-40",
+        "family:bropain-amin-40"
+      ]
+    },
+    {
+      "representativeKey": "family:acetaminophen-pharmachemi-rectal-325",
+      "keys": [
+        "family:acetaminophen-pharmachemi-rectal-325",
+        "family:acetaminophen-daroupakhsh-rectal-325"
       ]
     }
   ],
