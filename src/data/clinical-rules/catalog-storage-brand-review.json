@@ -1084,6 +1084,17 @@
         "https://kimiakalarazi.com/%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-4-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
         "https://kimiakalarazi.com/en/loterix-oral-granules-4-mg/"
       ]
+    },
+    {
+      "key": "family:acetaminophen-daroupakhsh-rectal-325",
+      "before": "بروشور و تصویر رسمی شیاف استامینوفن ۳۲۵ mg داروپخش: در جعبه، دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و گرما و محافظت از یخ‌زدگی.",
+      "after": "مهلت و شرایط ویژه پس از بازکردن استریپ در بروشور مشخص نشده؛ فرآورده نیازمند تهیه یا حل‌کردن نیست.",
+      "discard": "مهلت جداگانه پس از بازکردن مشخص نشده؛ تاریخ انقضای درج‌شده و سلامت بسته ملاک است. به سایر سازندگان تعمیم داده نشود.",
+      "sources": [
+        "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+        "https://dppharma.com/content/uploads/files/leaflet%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%A7%D9%84%D8%AA%D9%87%D8%A7%D8%A8%2Facetaminophen%20supp%20leaflet.pdf",
+        "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png"
+      ]
     }
   ],
   "identityConflicts": [
@@ -1227,6 +1238,17 @@
       "sources": [
         "https://www.dayonixpharma.com/irofix-forte/",
         "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-daroupakhsh-rectal-325",
+      "reason": "تصویر رسمی بسته ۳۲۵ میلی‌گرمی داروپخش با عبارت Adult Suppositories مشخص شده است؛ وجود دستور عمومی استفاده از شیاف در کودکان در بروشور مشترک، مجوز مصرف کودکان برای این قدرت نیست. سن و وزن مجاز برای همین بسته نیازمند بررسی داروساز و برچسب واقعی است. از تصویر بزرگسالان به عنوان تصویر نماینده مشترک کودکان استفاده نشود؛ دوز و جایگزینی خودکار مجاز نیست.",
+      "sources": [
+        "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+        "https://dppharma.com/content/uploads/files/leaflet%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%A7%D9%84%D8%AA%D9%87%D8%A7%D8%A8%2Facetaminophen%20supp%20leaflet.pdf",
+        "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png"
       ],
       "status": "unresolved",
       "clinicalApproved": false
