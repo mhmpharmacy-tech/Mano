@@ -233,3 +233,7 @@ test('final ten supplement dossiers retain evidence boundaries and iron ingestio
  assert.ok(ds[6]?.warningsFa.some(w=>w.includes('در دسترس نبود')&&w.includes('دوزینگ منتقل نشود')));
  assert.ok(ds[7]?.scopeFa.includes('آهن ۱۰ mg'));assert.ok(ds[9]?.warningsFa.some(w=>w.includes('برای کودکان نامناسب')));
 });
+
+test('Irofix manufacturer tables preserve distinct reference volumes and dosing locks',()=>{
+ const d=registry.dossiers.find(x=>x.id==='iran_irofix_drops_iron_d3_review');const s=registry.dossiers.find(x=>x.id==='iran_irofix_syrup_review');assert.ok(d&&s);assert.match(d.scopeFa,/۷ mg.*۲٫۵ mcg.*۱۰۰ IU.*هر mL/);assert.match(s.scopeFa,/۲۰ mg در ۵ mL.*۳ mg در ۵ mL.*۲٫۵ mcg در ۵ mL/);for(const x of [d,s]){assert.equal(x.iranLabelVerified,false);assert.equal(x.clinicalApproved,false);assert.equal(x.doseCalculationEligible,false);}assert.match(productStorageEvidence('family:dayonix-irofix-drops-30')?.after??'',/یخچال/);assert.match(productStorageEvidence('family:dayonix-irofix-syrup-150')?.after??'',/تعارض/);
+});

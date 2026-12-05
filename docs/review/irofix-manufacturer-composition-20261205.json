@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "date": "2026-12-05",
+  "items": [
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "source": "https://www.dayonixpharma.com/irofix-drops/",
+      "basisMl": 1,
+      "ironMg": 7,
+      "vitaminD3Mcg": 2.5,
+      "vitaminD3IU": 100,
+      "afterOpening": "refrigerate",
+      "maxDays": 30
+    },
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "source": "https://dayonixpharma.com/irofix-syrup/",
+      "basisMl": 5,
+      "ironMg": 20,
+      "vitaminB6Mg": 3,
+      "vitaminB12Mcg": 2.5,
+      "afterOpening": "unresolved; do not transfer drops instructions"
+    }
+  ],
+  "limitations": [
+    "Manufacturer table accessible in public web extraction; no physical Iranian label verification.",
+    "Forte separately reported by manufacturer and Iranian retailer; not a substitute for standard drops. No new catalog key or approval granted in this change.",
+    "No clinical or executable dose activation."
+  ]
+}
