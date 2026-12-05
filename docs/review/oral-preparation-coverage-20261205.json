@@ -65,6 +65,48 @@
       ],
       "source": "https://kimiakalarazi.com/%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-4-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
       "result": "Direct manufacturer page supplies dry storage and 15-minute limit from opening, including unmixed granules. No individual dose or age approval."
+    },
+    {
+      "keys": [
+        "family:amorax-dana"
+      ],
+      "source": "https://pillix.ir/medicine/med-xlhx",
+      "result": "Directory identifies strength/volume, not exact preparation storage. Alternate ID med-w8rl not proof of unique SKU."
+    },
+    {
+      "keys": [
+        "family:amoxicillin-loghman"
+      ],
+      "source": "https://pillix.ir/medicine/med-e87x",
+      "result": "Secondary registry identity only; no original leaflet or storage verified."
+    },
+    {
+      "keys": [
+        "family:afaxim-afachemi"
+      ],
+      "source": "https://pillix.ir/medicine/med-5auk",
+      "result": "Exact reported 100 mg/5 mL 50 mL identity; no product-specific storage instructions."
+    },
+    {
+      "keys": [
+        "family:cefixime-tehranchemie"
+      ],
+      "source": "https://pillix.ir/medicine/med-csf6",
+      "result": "Secondary registry identity only; no original storage leaflet."
+    },
+    {
+      "keys": [
+        "family:nystat-jaber"
+      ],
+      "source": "https://pillix.ir/medicine/med-yrlx",
+      "result": "Reported 100000 IU/mL dry powder; volume not stated in this source; no local storage instructions."
+    },
+    {
+      "keys": [
+        "family:zoviramin-amin-120"
+      ],
+      "source": "https://pillix.ir/medicine/med-g8ss",
+      "result": "Secondary registry reports powder and 120 mL; no exact temperature or shelf life."
     }
   ],
   "items": [
@@ -734,5 +776,25 @@
       "doseCalculationEligible": false
     }
   ],
-  "policy": "Keep exact product storage, source, before/after, and discard stage separate. Do not copy generic or foreign comparator to local product. No clinical or physical-label approval."
+  "policy": "Keep exact product storage, source, before/after, and discard stage separate. Do not copy generic or foreign comparator to local product. No clinical or physical-label approval.",
+  "followupSafetyReview20261205": {
+    "scope": "No storage status promoted; exact local evidence not retrieved.",
+    "comparator": {
+      "key": "family:actolukast-4-gran",
+      "source": "https://www.medicines.org.uk/emc/product/100604/smpc",
+      "market": "UK Milpharm 28-sachet granules, revised 2026-11-10, sections 4.2 and 6.4",
+      "result": "15-minute post-opening limit and protect from light apply to this comparator only; not Actover 30 sachets."
+    },
+    "conflictingGeneralGuidance": [
+      {
+        "sources": [
+          "https://www.daroosazi.com/drugs/cefixime/",
+          "https://daroosanj.com/drug/cefixime"
+        ],
+        "note": "General cefixime guidance disagrees on refrigeration; neither establishes exact Iranian brand storage."
+      }
+    ],
+    "warning": "پیش از آماده‌سازی یا تحویل، روش آماده‌سازی، مقدار آب (در صورت نیاز)، دما و مهلت مصرف یا دورریزی را از برچسب همین بسته و با داروساز تأیید کنید. یخچالی بودن را از نام ماده مؤثره نتیجه نگیرید.",
+    "policy": "Keep all 28 missing entries unknown, all 11 comparator/provisional entries non-final, and 3 manufacturer-published entries pending exact physical label."
+  }
 }

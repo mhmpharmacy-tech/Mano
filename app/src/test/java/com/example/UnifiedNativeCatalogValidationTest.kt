@@ -32,6 +32,16 @@ class UnifiedNativeCatalogValidationTest {
   val expected=mapOf("family:cetirizine-amin" to "داروسازی امین","family:cetirizine-daroupakhsh" to "کارخانجات دارو پخش","family:cetirizine-nixada" to "نیک سامان دارو","family:cetirizine-abidi-60" to "داروسازی دکتر عبیدی")
   for((key,manufacturer) in expected){val p=rows.single{it.getString("key")==key};val i=p.getJSONObject("reportedIdentity");assertEquals(manufacturer,i.getString("manufacturer"));assertEquals(manufacturer,i.getString("authorizationHolder"));assertEquals("1 mg/mL",i.getString("strength"));assertEquals("60 میلی‌لیتر",i.getString("pack"));assertFalse(p.getBoolean("clinicalApproved"));assertFalse(p.getBoolean("labelVerified"));assertFalse(p.getBoolean("photoApproved"));assertEquals("unknown",p.getString("stock"))}
  }
+ @Test fun preparationStorageWarningAppliesToAllExactScopedForms(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val doc=listOf(File("../docs/review/oral-preparation-coverage-20261205.json"),File("docs/review/oral-preparation-coverage-20261205.json")).first{it.isFile}
+  val scope=JSONObject(doc.readText()).getJSONArray("items")
+  val expected=(0 until scope.length()).map{scope.getJSONObject(it).getString("productKey")}.sorted()
+  val actual=rows.filter{com.example.ui.screens.nativeRequiresPreparationStorageReview(it)}.map{it.getString("key")}.sorted()
+  assertEquals(42,actual.size);assertEquals(expected,actual)
+  val registry=read("catalog-storage-brand-review")
+  for(i in 0 until scope.length()){val r=scope.getJSONObject(i);if(r.getString("evidenceStatus")=="NO_EXACT_STORAGE_RECORD")assertNull(com.example.ui.screens.nativeStorageEvidence(r.getString("productKey"),registry))}
+ }
  @Test fun rejectsCatalogTamperingAndMissingSources(){
   val base=read("iran-product-evidence")
   val family=read("family-care-intake")
