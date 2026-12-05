@@ -134,7 +134,7 @@ export const HomeScreen: React.FC = () => {
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
           {/* Right Column (RTL Start): Orbit Care Plus Eyebrow, Parent-Facing Headline, 3-Pill Trust Strip, CTAs, Frosted Child Strip */}
-          <div className="space-y-3 md:col-span-7 md:space-y-4">
+          <div className="min-w-0 space-y-3 md:col-span-7 md:space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
                 <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
@@ -173,7 +173,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES.symptoms.route)}
                 data-testid="home-cta-symptoms"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[var(--mano-primary)] px-5 py-3 text-sm font-bold text-[var(--mano-on-primary)] transition-colors duration-150 hover:bg-[var(--mano-primary-hover)]"
+                className="flex min-w-0 min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[var(--mano-primary)] px-5 py-3 text-sm font-bold text-[var(--mano-on-primary)] transition-colors duration-150 hover:bg-[var(--mano-primary-hover)]"
               >
                 <Stethoscope aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>بررسی علائم کودک</span>
@@ -183,7 +183,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['fever-dose'].route)}
                 data-testid="home-cta-fever-dose"
-                className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]/80 px-5 py-3 text-sm font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-colors duration-150 hover:bg-[var(--mano-surface)] dark:border-white/25 dark:bg-white/10 dark:hover:bg-white/16"
+                className="flex min-w-0 min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]/80 px-5 py-3 text-sm font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-colors duration-150 hover:bg-[var(--mano-surface)] dark:border-white/25 dark:bg-white/10 dark:hover:bg-white/16"
               >
                 <Calculator aria-hidden="true" className="h-5 w-5 shrink-0" />
                 <span>نمایش حجم تب‌بر</span>
@@ -196,7 +196,7 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['my-child'].route)}
                 data-testid="home-child-profile-btn"
-                className="flex min-h-[52px] w-full items-center gap-3 rounded-[14px] border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface)]/75 px-3 py-1.5 text-right text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:border-white/15 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] md:w-auto md:min-w-[290px]"
+                className="flex min-w-0 min-h-[52px] w-full items-center gap-3 rounded-[14px] border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface)]/75 px-3 py-1.5 text-right text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:border-white/15 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] md:w-auto md:min-w-[290px]"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-1">
                   <img
@@ -291,7 +291,7 @@ export const HomeScreen: React.FC = () => {
           aria-labelledby="home-daily-tools-heading"
           className="mano-flow-section min-w-0 space-y-4 p-[12px] sm:p-5 lg:col-span-8"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h2 id="home-daily-tools-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
               ابزارهای کاربردی مراقبت امروز
             </h2>
@@ -315,7 +315,7 @@ export const HomeScreen: React.FC = () => {
           aria-labelledby="home-records-heading"
           className="mano-flow-section min-w-0 space-y-3.5 p-3 sm:p-5 lg:col-span-5"
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
               پشتیبانی فوری و گزارش کلینیک
             </h2>
@@ -362,7 +362,7 @@ export const HomeScreen: React.FC = () => {
           className="mano-flow-section min-w-0 space-y-4 p-3 sm:p-5 lg:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
                 <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />
               </span>
