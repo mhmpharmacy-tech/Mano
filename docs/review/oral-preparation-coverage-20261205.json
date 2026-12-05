@@ -5,7 +5,7 @@
   "catalogBase": "c77c4c28a1a18d21731727315afb21c728b5f68b",
   "scope": "Medicine records whose reportedIdentity.form matches oral-liquid preparation powder or oral granules; not an exhaustive audit of every medicine, injectable, formula, or food. Historical 37-record snapshot remains unchanged.",
   "counts": {
-    "catalog": 542,
+    "catalog": 550,
     "scopedRecords": 42,
     "powderForOralLiquid": 38,
     "oralGranules": 4,
