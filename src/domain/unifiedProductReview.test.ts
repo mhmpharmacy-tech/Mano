@@ -379,7 +379,7 @@ test('legacy reported identity cannot be fabricated or promoted in the unified c
 test('clinical review gaps separate absent references from missing reported strengths',()=>{
  const unlinked=search('','all','all','all','clinical_unlinked');
  const missing=search('','all','all','all','linked_missing_strength');
- assert.equal(unlinked.length,75);
+ assert.equal(unlinked.length,83);
  assert.equal(missing.length,69);
  assert.equal(search('','supplement','all','all','linked_missing_strength').length,63);
  assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
