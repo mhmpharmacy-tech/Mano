@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-05.3"
+    "family": "2026-12-05.4"
   },
   "groups": {
     "medicine": "دارو",
@@ -18310,6 +18310,278 @@
         "pack": "30 میلی‌لیتر",
         "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
         "authorizationHolder": null
+      }
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "id": "acetagrophen-drops-100",
+      "origin": "family",
+      "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "زاگرس دارو پارسیان",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-ecmh"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "قطره خوراکی",
+        "strength": "100 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "دارویی و نهاده های زاگرس دارو پارسیان",
+        "authorizationHolder": "دارویی و نهاده های زاگرس دارو پارسیان"
+      }
+    },
+    {
+      "key": "family:ibuprofen-kharazmi-40",
+      "id": "ibuprofen-kharazmi-40",
+      "origin": "family",
+      "name": "ایبوپروفن خوارزمی — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "خوارزمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-qut1"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
+      }
+    },
+    {
+      "key": "family:ibuprofen-daroupakhsh-40",
+      "id": "ibuprofen-daroupakhsh-40",
+      "origin": "family",
+      "name": "ایبوپروفن داروپخش — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "داروپخش",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-7frq"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
+      }
+    },
+    {
+      "key": "family:bropain-amin-40",
+      "id": "bropain-amin-40",
+      "origin": "family",
+      "name": "بروپین — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "امین",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-kcx1"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "داروسازی امین"
+      }
+    },
+    {
+      "key": "family:ibuprofen-pharmachemi-100",
+      "id": "ibuprofen-pharmachemi-100",
+      "origin": "family",
+      "name": "ایبوپروفن فارماشیمی — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "فارماشیمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-pwsq"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      }
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-125",
+      "id": "acetaminophen-pharmachemi-rectal-125",
+      "origin": "family",
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "فارماشیمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-qf07"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "125 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      }
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-325",
+      "id": "acetaminophen-pharmachemi-rectal-325",
+      "origin": "family",
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "فارماشیمی",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-eopu"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      }
+    },
+    {
+      "key": "family:acetaminophen-daroupakhsh-rectal-325",
+      "id": "acetaminophen-daroupakhsh-rectal-325",
+      "origin": "family",
+      "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "group": "medicine",
+      "sourceCategory": "medicine",
+      "company": "داروپخش",
+      "pack": null,
+      "ingredients": [],
+      "sources": [
+        "https://pillix.ir/medicine/med-9fmd"
+      ],
+      "sourceStatus": "market_reference",
+      "photoReference": null,
+      "note": null,
+      "drugGroup": "analgesic",
+      "identityStatus": "needs_exact_irc_match",
+      "irc": null,
+      "gtin": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "stock": "unknown",
+      "duplicateCandidates": [],
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
       }
     }
   ]
