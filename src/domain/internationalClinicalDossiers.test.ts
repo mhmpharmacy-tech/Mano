@@ -281,4 +281,5 @@ test('manufacturer evidence does not promote unmatched Fefol or Irofix strengths
 
 test('Irofix Forte stays a separate non-executable 15 mg/mL reference',()=>{
  const p=unifiedProductReview.items.find(x=>x.key==='family:dayonix-irofix-forte-drops-30');assert.ok(p);assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.photoApproved,false);assert.equal(ingredientReviewFor(p),null);const d=internationalDossierFor(p);assert.ok(d);assert.deepEqual(d.productKeys,['family:dayonix-irofix-forte-drops-30']);assert.match(d.scopeFa,/۱۵ mg.*۱ mL/);assert.equal(d.doseCalculationEligible,false);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.match(productStorageEvidence(p.key)?.after??'',/تأیید نشده/);
+ const conflict=catalogIdentityConflict(p.key);assert.ok(conflict);assert.equal(conflict.status,'unresolved');assert.equal(conflict.clinicalApproved,false);assert.match(conflict.reason,/ویتامین D.*توت‌فرنگی.*توتی‌فروتی/);assert.ok(d.warningsFa.some(w=>w.includes('تعارض منبع بازار')));
 });

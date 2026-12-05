@@ -1190,6 +1190,16 @@
       ],
       "status": "unresolved",
       "clinicalApproved": false
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "reason": "متن ابتدایی صفحه دارونت، فورت را حاوی ویتامین D و با طعم توت‌فرنگی معرفی می‌کند؛ جدول همان صفحه فقط ۱۵ mg آهن در هر mL دارد و بخش ویژگی‌ها طعم توتی‌فروتی نوشته است. جدول رسمی دایونیکس نیز فقط آهن میکروکپسوله ۱۵ mg/mL را فهرست می‌کند. وجود یا نبود D3 و طعم بسته واقعی ایران تأیید نشده؛ ترکیب قطره معمولی به فورت منتقل نشود.",
+      "sources": [
+        "https://www.dayonixpharma.com/irofix-forte/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
     }
   ]
 }

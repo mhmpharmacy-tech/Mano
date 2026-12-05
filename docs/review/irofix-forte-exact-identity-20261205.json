@@ -3,7 +3,7 @@
   "mode": "review_only",
   "reviewDate": "2026-12-05",
   "proposedProductKey": "family:dayonix-irofix-forte-drops-30",
-  "status": "NEW_CATALOG_RECORD_REVIEW_ONLY_PENDING_CI",
+  "status": "NEW_CATALOG_RECORD_REVIEW_ONLY_IDENTITY_CONFLICT",
   "reportedIdentity": {
     "nameFa": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
     "active": "آهن میکروکپسوله",
@@ -63,5 +63,15 @@
   "photoApproved": false,
   "photoReference": null,
   "catalogImported": true,
-  "integrationNote": "Integrated as distinct review-only record. Canonical strength remains null; reported 15 mg/mL stored in locked dossier. No clinical, label, dose or photo approval."
+  "integrationNote": "Integrated as distinct review-only record. Canonical strength remains null; reported 15 mg/mL stored in locked dossier. No clinical, label, dose or photo approval.",
+  "sourceConflicts": [
+    {
+      "source": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/",
+      "findings": [
+        "Opening description claims vitamin D and strawberry flavour.",
+        "The same page nutrient table lists only iron; the feature list says tutti-frutti flavour."
+      ],
+      "resolution": "Unresolved. Neither the presence nor absence of D3 in the exact Iranian pack is verified; do not copy the standard drops composition."
+    }
+  ]
 }
