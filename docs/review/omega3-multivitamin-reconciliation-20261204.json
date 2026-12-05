@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-04",
+  "productKeys": [
+    "base:eurhovital-omega3-zinc-kids",
+    "base:sanostol-omega3",
+    "base:pediabest-omega3",
+    "base:eternivit-omega3",
+    "base:eurhovital-kinder-multivitamin",
+    "base:eurhovital-baby-juice",
+    "base:alhavi-vitokid",
+    "base:meyer-mim-drops",
+    "base:meyer-mim-syrup",
+    "base:sandrous-multivitamin-zinc"
+  ],
+  "sources": [
+    {
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "access": "Direct HTML, recommended intake and interactions sections",
+      "scope": "AI total omega-3 vs ALA, no specific EPA/DHA intake target from IOM, anticoagulant monitoring"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38742535/",
+      "access": "Indexed abstract",
+      "scope": "Bleeding meta-analysis; primarily adult evidence"
+    },
+    {
+      "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "access": "Indexed NIH summary",
+      "scope": "Excess nutrient intake"
+    },
+    {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "access": "Indexed NIH excerpt",
+      "scope": "Preformed vitamin A and carotenoid distinction"
+    },
+    {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "access": "Indexed NIH excerpt",
+      "scope": "Vitamin K antagonist interaction"
+    },
+    {
+      "url": "https://www.healthychildren.org/english/healthy-living/nutrition/pages/where-we-stand-vitamins.aspx",
+      "access": "Indexed AAP statement",
+      "scope": "Balanced diet and supplementation"
+    },
+    {
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+      "access": "Indexed AAP statement",
+      "scope": "No general immunity benefit"
+    }
+  ],
+  "limitations": [
+    "No independently verified local labels or composition.",
+    "Full UpToDate and Medscape topics not reviewed in this batch.",
+    "No clinical approval or individual dosing."
+  ],
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "doseCalculationEligible": false
+}

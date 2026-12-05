@@ -1,0 +1,16 @@
+{
+  "mode": "structural_integration_only",
+  "date": "2026-12-05",
+  "baseMain": "2b28b98d466d8757961603b3ce49888670d3fe96",
+  "sourceHead": "7ef3f9ccd9f825db2c31970087d73a22a229e067",
+  "mergedDossiers": 18,
+  "omegaProductDossiersPreserved": 4,
+  "reviewDossiers": 29,
+  "uniqueProductKeys": 74,
+  "unlockedDossiers": 0,
+  "limitations": [
+    "Existing clinical evidence integrated, not independently revalidated in this change.",
+    "Exact Iranian labels and clinical sign-off remain outstanding.",
+    "Full CI required; no deployment."
+  ]
+}
