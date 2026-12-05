@@ -739,19 +739,27 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_RETAIL_FRONT_REFERENCE_INSPECTED_PENDING_ACQUISITION",
+      "status": "ORIGINAL_ACQUIRED_FRONT_INSPECTED_NOT_IMPORTED",
       "visualEvidence": {
         "reviewDate": "2026-12-05",
         "sourceRole": "iranian_retail_reference",
         "sourcePageUrl": "https://sabads.com/product/dayonix-pharma-irofix-syrup-150ml/",
         "imageUrl": "https://api.sabads.com/api/v1/media/01KXWHW3XQ1Y0WMWSBWTTYA5T4/variants/product_main",
-        "observed": "Iranian retailer image visually inspected: PHOENIX Irofix syrup, red carton and bottle, 150 mL, liposomal iron and vitamin B12 on front. Exact concentration, local authorization holder and full back label not established.",
-        "originalAcquired": false,
-        "originalVisuallyInspected": false,
+        "observed": "PHOENIX Irofix syrup, red carton and brown bottle, 150 mL, liposomal iron and vitamin B12 on front. Exact concentration and age directions not verified.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
         "webRenderedImageInspected": true,
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalSha256": "db5fd9cff86cbbbeca33a548919a94d09fbf4ccd638f433d339ffdec1226f1f0",
+        "originalFile": "dayonix-irofix-syrup-150.jpg",
+        "originalBytes": 32173,
+        "width": 720,
+        "height": 720,
+        "sourceRun": 47485281986,
+        "sourceArtifact": 15918590709,
+        "archiveDigestVerified": true
       }
     },
     {
@@ -776,7 +784,7 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_RETAIL_FRONT_REFERENCE_INSPECTED_PENDING_ACQUISITION",
+      "status": "ORIGINAL_ACQUIRED_FRONT_INSPECTED_NOT_IMPORTED",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "note": "Retailer identifies 200 mL orange flavour liquid tonic. Origin conflict: Daroozhi reports Germany and importer Darou Darman Sepehr; Mer30Daru reports Iran. Manufacturer/site origin and exact Iranian-market carton unresolved. Foreign orange carton and bottle found but not accepted as Iranian packshot. Daroozhi image endpoint blocked.",
@@ -790,13 +798,21 @@
         "sourceRole": "iranian_retail_reference",
         "sourcePageUrl": "https://sabads.com/product/vitane-pharma-vitaglobine/",
         "imageUrl": "https://api.sabads.com/api/v1/media/01KXWN2SBAFPVFG20GNG5S9MSJ/variants/product_main",
-        "observed": "Iranian retailer image visually inspected: Vita globin with B12 liquid tonic, orange flavour, 200 mL, orange/white carton and bottle with local traceability sticker. Exact origin and full nutrient table not verified.",
-        "originalAcquired": false,
-        "originalVisuallyInspected": false,
+        "observed": "Vita globin with B12 liquid tonic, orange flavour, 200 mL, iron, zinc, vitamin B complex and minerals on carton front; Iranian traceability sticker and Persian side label visible. Country of manufacture and full composition not verified.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
         "webRenderedImageInspected": true,
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalSha256": "b19e2d270a5ce45d890367d32f91eab865c5011d75df346bc6b7f946fcc9e938",
+        "originalFile": "vitane-vitaglobin-tonic-200.jpg",
+        "originalBytes": 43146,
+        "width": 720,
+        "height": 720,
+        "sourceRun": 47485281986,
+        "sourceArtifact": 15918590709,
+        "archiveDigestVerified": true
       }
     },
     {

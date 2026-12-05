@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "sourceRun": 47485281986,
+  "sourceArtifact": 15918590709,
+  "archiveSha256": "30f352d4838261d4a6b180bcbf121f3356709400a3f84e1988dbd3689aacd54f",
+  "archiveBytes": 65099,
+  "archiveDigestVerified": true,
+  "acquired": 2,
+  "frontVisuallyInspected": 2,
+  "approved": 0,
+  "runtimeImported": 0,
+  "items": [
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "file": "dayonix-irofix-syrup-150.jpg",
+      "bytes": 32173,
+      "sha256": "db5fd9cff86cbbbeca33a548919a94d09fbf4ccd638f433d339ffdec1226f1f0",
+      "observed": "PHOENIX Irofix syrup, red carton and brown bottle, 150 mL, liposomal iron and vitamin B12 on front. Exact concentration and age directions not verified.",
+      "width": 720,
+      "height": 720,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "assetImported": false
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "file": "vitane-vitaglobin-tonic-200.jpg",
+      "bytes": 43146,
+      "sha256": "b19e2d270a5ce45d890367d32f91eab865c5011d75df346bc6b7f946fcc9e938",
+      "observed": "Vita globin with B12 liquid tonic, orange flavour, 200 mL, iron, zinc, vitamin B complex and minerals on carton front; Iranian traceability sticker and Persian side label visible. Country of manufacture and full composition not verified.",
+      "width": 720,
+      "height": 720,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "assetImported": false
+    }
+  ],
+  "limitations": [
+    "Image originals verified against acquisition report; package back label and exact formula not fully established.",
+    "No third-party originals committed to public repository; confirm reuse rights before import.",
+    "Archive is temporary; preserve originals separately."
+  ]
+}
