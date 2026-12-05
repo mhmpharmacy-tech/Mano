@@ -84,17 +84,17 @@
       "docs/review/reconstitution-storage-review-20261204.md",
       "docs/review/oral-preparation-coverage-20261205.json"
     ],
-    "provisionalStorageRecords": 58,
+    "provisionalStorageRecords": 59,
     "iranLeafletVerifiedStorageRecords": 0,
     "reconstitutionQueueTotal": 37,
     "reconstitutionWithoutIranManufacturerLeaflet": 26,
-    "policyRule": "International reference temperatures and post-reconstitution discard durations are comparators only and are never copied to Iranian SKUs. Unknown storage remains explicitly unknown until exact physical Iranian carton/leaflet verification.",
+    "policyRule": "International reference temperatures and post-reconstitution discard durations are comparators only and are never copied to Iranian SKUs. Exact manufacturer-published evidence can be documented provisionally; physical Iranian pack verification remains separate. Unknown storage remains explicitly unknown until exact Iranian product evidence is established.",
     "clinicalApproved": false,
     "labelVerified": false,
     "reconstitutionCountScope": "Historical 520-record snapshot only; not a current exhaustive reconstitution audit. New Tamavir 60 mg/5 mL requires exact local preparation/storage review.",
     "currentOralPreparationAudit": {
       "path": "docs/review/oral-preparation-coverage-20261205.json",
-      "catalog": 542,
+      "catalog": 550,
       "scopedRecords": 42,
       "powderForOralLiquid": 38,
       "oralGranules": 4,
@@ -115,7 +115,8 @@
     "ingredientProfilesWithPediatricAgeWarnings": 103,
     "unresolvedAgeIdentityConflictKeys": [
       "family:arta-baby-synbiotic-30",
-      "family:vitabiotics-feroglobin-plus-liquid-200"
+      "family:vitabiotics-feroglobin-plus-liquid-200",
+      "family:acetaminophen-daroupakhsh-rectal-325"
     ],
     "sleepAndNighttimeBlockedKeys": [
       "base:pediabest-sleep",
