@@ -252,7 +252,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         aria-label="ناوبری موبایل"
         className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[20px] border-t border-[var(--mano-border)]/85 bg-[var(--mano-surface)]/95 px-1.5 shadow-[var(--mano-shadow-nav)] backdrop-blur-lg md:hidden"
       >
-        <div className="grid h-[70px] grid-cols-5 gap-1 py-1.5">
+        <div className="grid min-h-[70px] grid-cols-5 gap-1 py-1.5">
           {[
             { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
             { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
@@ -264,7 +264,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               type="button"
               onClick={() => navigate(tab.route)}
               aria-current={tab.active ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
+              className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
                 tab.active
                   ? tab.family.activeTabClass
                   : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
@@ -277,7 +277,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 }`}
               />
               <ManoFeatureGlyph iconKey={tab.iconKey} className={`h-[22px] w-[22px] transition-transform ${tab.active ? 'scale-[1.06]' : ''}`} />
-              <span>{tab.label}</span>
+              <span className="max-w-full [overflow-wrap:anywhere]">{tab.label}</span>
             </button>
           ))}
           <button
@@ -286,7 +286,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             aria-haspopup="dialog"
             aria-expanded={Boolean(hubVisible)}
             aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-            className={`relative flex flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
+            className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
               hubVisible
                 ? HARMONIC_FAMILIES.iris.activeTabClass
                 : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
@@ -299,7 +299,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               }`}
             />
             <ManoFeatureGlyph iconKey="GridView" className={`h-[20px] w-[20px] transition-transform ${hubVisible ? 'scale-[1.06]' : ''}`} />
-            <span>همه</span>
+            <span className="max-w-full [overflow-wrap:anywhere]">همه</span>
           </button>
         </div>
       </nav>

@@ -84,7 +84,7 @@ export const HomeScreen: React.FC = () => {
           <span className="font-display-fa block text-sm font-bold leading-[1.4] text-[var(--mano-ink)]">{feature.labelFa}</span>
           <span className="mt-0.5 block text-xs leading-[1.5] text-[var(--mano-muted)]">{feature.descriptionFa}</span>
         </span>
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--mano-bg)]/85 text-[var(--mano-muted)] transition-all group-hover:bg-[var(--mano-primary-soft)] group-hover:text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+        <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[var(--mano-bg)]/85 text-[var(--mano-muted)] transition-all group-hover:bg-[var(--mano-primary-soft)] group-hover:text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
           <ChevronLeft aria-hidden="true" className="h-[15px] w-[15px] transition-transform group-hover:-translate-x-0.5" />
         </span>
       </button>
@@ -92,7 +92,7 @@ export const HomeScreen: React.FC = () => {
   };
 
   return (
-    <div className="mano-flow-page grid grid-cols-1 items-start gap-5 xl:grid-cols-12 xl:gap-6" data-testid="home-screen">
+    <div className="mano-flow-page grid min-w-0 grid-cols-1 items-start gap-5 [overflow-wrap:anywhere] xl:grid-cols-12 xl:gap-6" data-testid="home-screen">
       {/* RTL-RIGHT (Start) Desktop Sidebar: Child Profile & Quick-Navigation */}
       <div className="hidden xl:col-span-3 xl:block">
         <OrbitCareSidebarCard
