@@ -31,7 +31,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":456,"missing_pack":47,"missing_manufacturer":478,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":456,"missing_pack":47,"missing_manufacturer":475,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -421,4 +421,8 @@ test('NAN AR Iran 370 g stays independent, review-only and physician-supervised'
 
 test('new Forte is deliberately counted as missing its exact packshot, not an approved substitute',()=>{
  const key='family:dayonix-irofix-forte-drops-30';const p=d.items.find(x=>x.key===key);assert.ok(p);assert.equal(p.photoReference,null);assert.equal(p.photoApproved,false);assert.ok(search('','all','all','all','missing_photo').some(x=>x.key===key));assert.ok(!search('','all','all','linked').some(x=>x.key===key));
+});
+
+test('cefixime contract manufacturer is distinct from authorization holder and reported identity remains unapproved',()=>{
+ const tc=d.items.find(p=>p.key==='family:cefixime-tehranchemie');const afa=d.items.find(p=>p.key==='family:afaxim-afachemi');const dana=d.items.find(p=>p.key==='family:amorax-dana');assert.ok(tc&&afa&&dana);assert.equal(tc.reportedIdentity?.manufacturer,'آفا شیمی');assert.equal(tc.reportedIdentity?.authorizationHolder,'داروسازی تهران شیمی');assert.equal(afa.reportedIdentity?.manufacturer,'آفا شیمی');assert.equal(afa.reportedIdentity?.authorizationHolder,'آفا شیمی');assert.equal(dana.reportedIdentity?.manufacturer,'داروسازی دانا');assert.equal(dana.reportedIdentity?.authorizationHolder,'داروسازی دانا');assert.notEqual(tc.key,afa.key);assert.equal(tc.reportedIdentity?.strength,afa.reportedIdentity?.strength);for(const p of [tc,afa,dana]){assert.equal(p.labelVerified,false);assert.equal(p.clinicalApproved,false);assert.equal(p.photoApproved,false);assert.ok(ingredientReviewFor(p));}assert.equal(validate(),true);
 });
