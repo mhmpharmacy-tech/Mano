@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "items": [
+    {
+      "keys": [
+        "family:chymublock-kimazi-5",
+        "family:chymublock-kimazi-10"
+      ],
+      "sourceImages": [
+        "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet.Co_page-0001.jpg",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet2.Co_page-0001.jpg"
+      ],
+      "directVisualReview": true,
+      "reportedPackSachets": 28,
+      "reportedSachetMassByStrengthMg": {
+        "5": 1.5,
+        "10": 3
+      },
+      "reportedDryStorage": {
+        "belowC": 30,
+        "protectFromLight": true,
+        "protectFromMoisture": true
+      },
+      "reportedThickeningMinutes": [
+        2,
+        3
+      ],
+      "reportedConsumptionDeadlineMinutes": 30,
+      "waterVolumeMl": null,
+      "waterVolumeReason": "Two full tablespoons followed by parenthetical 15 mL; total volume ambiguous. Do not select either 15 or 30 mL without clarification.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "photoApproved": false
+    },
+    {
+      "keys": [
+        "family:tamavir-60-75"
+      ],
+      "sources": [
+        "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+      ],
+      "reportedStrengthMgPer5Ml": 60,
+      "reportedPresentationMl": 75,
+      "waterToAddMl": null,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "exactPackshotAcquired": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "photoApproved": false
+    }
+  ],
+  "scope": "Published Iranian manufacturer leaflet is direct evidence of the stated Chymublock instructions, not verification of the currently dispensed physical pack. The old 37-product reconstitution queue remains a historical snapshot; no new count or physical-label approval inferred."
+}

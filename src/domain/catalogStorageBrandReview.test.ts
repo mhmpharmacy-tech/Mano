@@ -188,7 +188,7 @@ test('integrated conflict evidence retains distinct iron products and lactose-fr
 
 test('new exact-variant storage evidence does not transfer open-bottle or prepared-product lifetimes',()=>{
  for(const k of ['family:chymublock-kimazi-5','family:chymublock-kimazi-10']){
-  const r=productStorageEvidence(k);assert.ok(r);assert.match(r.before,/۳۰/);assert.match(r.discard,/مشخص نشده/);
+  const r=productStorageEvidence(k);assert.ok(r);assert.match(r.before,/۳۰/);assert.match(r.discard,/۳۰ دقیقه/);assert.match(r.after,/حجم کل آب.*مبهم/);assert.ok(r.sources.includes('https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet2.Co_page-0001.jpg'));
  }
  const syrup=productStorageEvidence('family:dayonix-irofix-syrup-150');assert.ok(syrup);assert.match(syrup.after,/تعارض منابع ثانویه.*زیر ۲۵ درجه.*یخچال/);assert.match(syrup.discard,/۳۰ روز.*تأیید نشده/);assert.notEqual(syrup.discard,productStorageEvidence('family:dayonix-irofix-drops-30')?.discard);
  const fer=productStorageEvidence('family:vitabiotics-feroglobin-b12-liquid-200');assert.ok(fer);assert.match(fer.discard,/۸ هفته.*نه مهلت تأییدشده/);

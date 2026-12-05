@@ -295,3 +295,7 @@ test('Feroglobin market-specific strengths and age warnings and Vitaglobin incon
 test('Sam Health chocolate preserves conflicting sachet weights and lysine reporting bases',()=>{
  const p=registry.dossiers.find(x=>x.id==='iran_sam_health_colostrum_lysine_review');assert.ok(p);assert.match(p.scopeFa,/۲ گرمی.*۱۰ گرم/);assert.match(p.scopeFa,/هر وعده روزانه.*بدون تعیین تعداد ساشه/);assert.ok(p.warningsFa.some(w=>w.includes('لایزین آزاد')&&w.includes('۱۰ گرم')));assert.match(p.administrationFa,/محلول آماده تعیین نشده/);assert.equal(p.clinicalApproved,false);assert.equal(p.iranLabelVerified,false);assert.equal(p.doseCalculationEligible,false);const row=unifiedProductReview.items.find(x=>x.key===p.productKeys[0]);assert.ok(row);assert.equal(row.reportedIdentity?.strength,null);assert.equal(row.photoApproved,false);
 });
+
+test('Chymublock Iranian leaflet supports 30 minutes but does not authorize a water volume or Tamavir preparation',()=>{
+ const p=registry.dossiers.find(x=>x.id==='pediatric_esomeprazole_enteric_granules');const o=registry.dossiers.find(x=>x.id==='pediatric_oseltamivir_iran_12mg_ml_review');assert.ok(p&&o);assert.equal(p.productKeys.length,2);assert.match(p.scopeFa,/۲۸ ساشه/);assert.match(p.administrationFa,/۳۰ دقیقه/);assert.match(p.administrationFa,/حجم عددی آب برای استفاده عملیاتی تعیین نشود/);assert.match(o.administrationFa,/از بروشور اختصاصی تأیید نشده/);for(const d of [p,o]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+});
