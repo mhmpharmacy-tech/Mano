@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "alltone-folimax-30-readable",
+      "productKeys": [
+        "family:alltone-folimax-30"
+      ],
+      "url": "https://api.sabads.com/api/v1/media/01M6AR7Q8FH738ZWW2VXFDKJ7T/variants/product_main/3df25610b97cf93001fa31f6240e5027",
+      "page": "https://sabads.com/product/alltone-asid-folic-folimax-drop/",
+      "observed": "Persian carton, 30 mL lemon folic acid drops. Front says for preconception, pregnancy and breastfeeding; pediatric eligibility and concentration unverified. Do not infer from drop dosage form."
+    },
+    {
+      "id": "nan-comfort-iran-400",
+      "productKeys": [
+        "family:nan-comfort"
+      ],
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-comfort.png",
+      "page": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "observed": "Official Iranian 400 g NAN Expertpro Comfort tin; exact physical label not verified. Manufacturer lists milk ingredients and lactose; physician supervision."
+    },
+    {
+      "id": "nan-lf-pack-transition",
+      "productKeys": [
+        "base:nan-al110",
+        "family:nan-expertpro-lf"
+      ],
+      "url": "https://www.nestle.ir/sites/g/files/pydnoa236/files/styles/webp_image/public/2024-08/NAN-LF_0.jpg.webp?itok=Lk1O8QnC",
+      "page": "https://www.nestle.ir/fa/brands/nan-lf",
+      "observed": "Official old/new pack comparison; retain separate product keys and original combined image for review. No automatic substitution, cropping or claim of formulation equivalence."
+    }
+  ],
+  "scope": "Internal reference acquisition only, preserve original bytes. No automatic asset import or clinical approval."
+}
