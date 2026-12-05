@@ -81,16 +81,29 @@
   "iranStorageStatusSummary": {
     "evidencePaths": [
       "src/data/clinical-rules/catalog-storage-brand-review.json",
-      "docs/review/reconstitution-storage-review-20261204.md"
+      "docs/review/reconstitution-storage-review-20261204.md",
+      "docs/review/oral-preparation-coverage-20261205.json"
     ],
-    "provisionalStorageRecords": 57,
+    "provisionalStorageRecords": 58,
     "iranLeafletVerifiedStorageRecords": 0,
     "reconstitutionQueueTotal": 37,
     "reconstitutionWithoutIranManufacturerLeaflet": 26,
     "policyRule": "International reference temperatures and post-reconstitution discard durations are comparators only and are never copied to Iranian SKUs. Unknown storage remains explicitly unknown until exact physical Iranian carton/leaflet verification.",
     "clinicalApproved": false,
     "labelVerified": false,
-    "reconstitutionCountScope": "Historical 520-record snapshot only; not a current exhaustive reconstitution audit. New Tamavir 60 mg/5 mL requires exact local preparation/storage review."
+    "reconstitutionCountScope": "Historical 520-record snapshot only; not a current exhaustive reconstitution audit. New Tamavir 60 mg/5 mL requires exact local preparation/storage review.",
+    "currentOralPreparationAudit": {
+      "path": "docs/review/oral-preparation-coverage-20261205.json",
+      "catalog": 542,
+      "scopedRecords": 42,
+      "powderForOralLiquid": 38,
+      "oralGranules": 4,
+      "storageRows": 14,
+      "MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING": 3,
+      "PROVISIONAL_OR_COMPARATOR_ONLY": 11,
+      "NO_EXACT_STORAGE_RECORD": 28,
+      "physicalIranPackVerified": 0
+    }
   },
   "specializedAgeRestrictionSummary": {
     "evidencePaths": [
