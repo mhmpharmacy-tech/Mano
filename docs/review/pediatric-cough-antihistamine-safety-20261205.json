@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "e00473520bfb9069b084f64bb994ca1890f6909c",
+  "evidence": [
+    {
+      "topic": "pediatric OTC cough/cold",
+      "source": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "jurisdiction": "US",
+      "note": "FDA advises against OTC cough/cold medicines under age two; voluntary manufacturer label says do not use under four. This does not establish Iranian authorization or imply safety at age four. Avoid duplication of ingredients."
+    },
+    {
+      "topic": "oral phenylephrine efficacy",
+      "source": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "jurisdiction": "US",
+      "status": "proposed removal; final order not established by reviewed sources",
+      "affectedKeys": [
+        "family:cofex-toliddaru-60",
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120",
+        "family:stadin-dc-raha-200",
+        "family:stadin-d-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:stadex-raha-200",
+        "family:fourcold-tidi-120"
+      ],
+      "note": "Efficacy concern for oral nasal decongestion, not a finding that all combination ingredients lack efficacy."
+    },
+    {
+      "topic": "cetirizine discontinuation pruritus",
+      "source": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-warning-about-rare-severe-itching-after-stopping-long-term-use-oral-allergy-medicines",
+      "noticeDate": "2025-05-16",
+      "affectedKeys": [
+        "family:cetirizine-amin",
+        "family:cetirizine-daroupakhsh",
+        "family:cetirizine-nixada",
+        "family:cetirizine-abidi-60"
+      ],
+      "note": "Rare severe itching after stopping long-term oral cetirizine or levocetirizine; contact clinician if severe itching develops. Not a universal tapering protocol."
+    },
+    {
+      "topic": "dextromethorphan MAOI",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=614880db-478f-468a-8aa2-5ea483cbcfcd",
+      "affectedKeys": [
+        "family:dextromethorphan-exir-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-amin-60",
+        "family:dex-debet-alhavi-60",
+        "family:dex-debet-alhavi-120",
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:stadex-raha-200",
+        "family:fourcold-tidi-120"
+      ],
+      "note": "Avoid concurrent MAOI use and use within 14 days of MAOI cessation. Foreign label evidence, not local dose authorization."
+    },
+    {
+      "topic": "fexofenadine administration",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e2bd23c7-dfba-463a-adbe-2183970da740",
+      "affectedKeys": [
+        "family:fexofenadine-shayegan-120",
+        "family:fexofenadine-kharazmi-120",
+        "family:fexofenadine-amin-120",
+        "family:kidofast-alhavi-120",
+        "family:allerband-darudarman-120",
+        "family:allegrax-omid-100"
+      ],
+      "note": "Avoid fruit juice administration and simultaneous aluminum/magnesium antacids."
+    }
+  ],
+  "reviewCandidates": {
+    "acetaminophenOverlapKeys": [
+      "family:tylofen-exir",
+      "family:minophen-minoo",
+      "family:volotil-kharazmi",
+      "family:acetaminophen-shafa",
+      "family:acetaminophen-soha",
+      "family:acetaminophen-emad",
+      "family:acetaminophen-kharazmi-susp",
+      "family:sasfen-pharmachemi",
+      "family:novafen-children-alhavi",
+      "family:acetaminophen-hakim",
+      "family:stadin-g-raha-200",
+      "family:tidiflu-toliddaru-120",
+      "family:stadin-dc-raha-200",
+      "family:stadin-d-raha-200",
+      "family:dextacold-c-amin-60",
+      "family:fourcold-tidi-120"
+    ],
+    "dextromethorphanOverlapKeys": [
+      "family:dextromethorphan-exir-60",
+      "family:dextromethorphan-exir-120",
+      "family:dextromethorphan-amin-60",
+      "family:dex-debet-alhavi-60",
+      "family:dex-debet-alhavi-120",
+      "family:stadin-dc-raha-200",
+      "family:dextacold-c-amin-60",
+      "family:stadex-raha-200",
+      "family:fourcold-tidi-120"
+    ],
+    "phenylephrineOverlapKeys": [
+      "family:cofex-toliddaru-60",
+      "family:stadin-g-raha-200",
+      "family:tidiflu-toliddaru-120",
+      "family:stadin-dc-raha-200",
+      "family:stadin-d-raha-200",
+      "family:dextacold-c-amin-60",
+      "family:stadex-raha-200",
+      "family:fourcold-tidi-120"
+    ],
+    "sedatingAntihistamineReviewKeys": [
+      "family:ketotifen-alborz",
+      "family:amiten-amin",
+      "family:ketotifen-kharazmi-60",
+      "family:ketotifen-abidi",
+      "family:zadikid-alhavi",
+      "family:ketof-behestan",
+      "family:cofex-toliddaru-60",
+      "family:stadin-dc-raha-200",
+      "family:stadin-d-raha-200",
+      "family:dextacold-c-amin-60",
+      "family:fourcold-tidi-120"
+    ]
+  },
+  "validation": {
+    "androidRun": 47513835506,
+    "failedStep": "Open the child record, care cards and pharmacist screens on Android",
+    "error": "Expected screen did not appear for my-child",
+    "rootCauseEstablished": false
+  },
+  "policy": "Review-only evidence and candidate ingredient mappings. No change to clinical approval, dosing, automated alerts or active catalog. Exact Iranian label and independent clinical review remain necessary."
+}
