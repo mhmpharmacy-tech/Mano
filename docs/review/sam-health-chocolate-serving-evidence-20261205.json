@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "productKey": "family:sam-health-colostrum-lysine-30",
+  "sources": [
+    {
+      "url": "https://digionlinepharmacy.com/product/sam-health-2/",
+      "flavour": "chocolate",
+      "count": 30,
+      "reportedSachetGrams": 2,
+      "basis": "one 2 g sachet",
+      "colostrumMg": 200,
+      "lysineReportedMg": 200,
+      "lysineLabel": "L-Lysine (as Lysine Hydrochloride)",
+      "storage": "below 30 C, protect from light and moisture",
+      "mixing": "cold water"
+    },
+    {
+      "url": "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+      "flavour": "chocolate",
+      "count": 30,
+      "reportedSachetGrams": 2,
+      "basis": "daily serving, number of sachets unspecified",
+      "colostrumMg": 200,
+      "lysineReportedMg": 200,
+      "lysineLabel": "L-lysine monohydrochloride",
+      "storage": "below 30 C, protect from light and moisture"
+    },
+    {
+      "url": "https://ebneyamin.ir/Store/sam-health-colostrum-lysine-chocolate-sachets-30-count/",
+      "flavour": "chocolate",
+      "count": 30,
+      "reportedSachetGrams": 10,
+      "approximate": true,
+      "basis": null
+    }
+  ],
+  "resolution": "Do not infer elemental/free-base lysine, active concentration per gram, prepared storage duration, dose or exact current packaging. Physical label required; no clinical or photo approval.",
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "doseCalculationEligible": false,
+  "photoApproved": false
+}

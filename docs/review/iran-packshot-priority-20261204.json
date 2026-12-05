@@ -671,7 +671,7 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_CHOCOLATE_RETAIL_LISTINGS_FOUND_IMAGE_UNRESOLVED",
+      "status": "CHOCOLATE_RETAIL_WEIGHT_AND_LYSINE_BASIS_CONFLICT_EXACT_PACKSHOT_PENDING",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "note": "Iran pharmacy lists chocolate 30 x 2 g sachets, bovine colostrum 200 mg and L-lysine (as hydrochloride) 200 mg per sachet. This is a reported table, not local label approval. Vanilla, banana and strawberry packaging not accepted as chocolate reference. Exact packshot not visually verified.",
@@ -679,6 +679,26 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "latestSourceReview": {
+        "reviewDate": "2026-12-05",
+        "sources": [
+          "https://digionlinepharmacy.com/product/sam-health-2/",
+          "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+          "https://ebneyamin.ir/Store/sam-health-colostrum-lysine-chocolate-sachets-30-count/"
+        ],
+        "reportedWeightsGrams": [
+          2,
+          10
+        ],
+        "secondWeightApproximate": true,
+        "reportedLysineBasisConflict": "L-lysine (as hydrochloride) per 2 g sachet versus lysine monohydrochloride per unspecified daily serving.",
+        "sourceLabelsVerified": false,
+        "referenceImageInspected": false,
+        "originalAcquired": false,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "note": "No verified current chocolate carton; do not borrow images from other flavours or Samfit. Keep existing reported 2 g identity provisional."
       }
     },
     {
