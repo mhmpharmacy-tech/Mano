@@ -121,3 +121,19 @@ export function relatedReportedMedicineBrands(p:UnifiedProduct, rows:readonly Un
  if(p.group!=='medicine'||p.sourceStatus==='conflict'||!p.company?.trim()||!i?.active?.trim()||!i.strength?.trim()||!i.form?.trim())return [];
  return rows.filter(q=>q.key!==p.key&&q.group==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company?.trim()&&q.company!==p.company&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.strength===i.strength&&q.reportedIdentity?.form===i.form);
 }
+
+// Internal formulation inventory only. Equal reported fields are not proof of therapeutic equivalence.
+export function medicineFormulationGroups(rows:readonly UnifiedProduct[], conflicts:ReadonlySet<string>=new Set()){
+ const groups=new Map<string,{key:string;active:string;form:string;strength:string;members:UnifiedProduct[]}>();
+ const special=/فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended/i;
+ for(const p of rows){
+  if(p.group!=='medicine')continue;
+  const i=p.reportedIdentity;
+  if(!i?.active?.trim()||!i.form?.trim()||!i.strength?.trim())continue;
+  const separate=p.sourceStatus==='conflict'||conflicts.has(p.key)||special.test(p.name);
+  const key=JSON.stringify([i.active,i.form,i.strength,separate?p.key:null]);
+  const g=groups.get(key)??{key,active:i.active,form:i.form,strength:i.strength,members:[]};
+  g.members.push(p);groups.set(key,g);
+ }
+ return [...groups.values()].map(g=>({...g,verifiedBrands:g.members.filter(p=>p.labelVerified===true&&p.sourceStatus!=='conflict'&&!conflicts.has(p.key)&&!!p.reportedIdentity?.manufacturer?.trim())}));
+}

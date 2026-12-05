@@ -4,7 +4,7 @@ const special=/فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|ext
 export function reportedBrandGroup(p:UnifiedProduct, rows:readonly UnifiedProduct[]=unifiedProductReview.items):UnifiedProduct[]{
  if(registry.schemaVersion!==1||registry.mode!=='review_only')return [];
  const group=registry.brandGroups.find(g=>g.keys.includes(p.key));
- if(!group||group.keys[0]!==group.representativeKey||new Set(group.keys).size!==group.keys.length)return [];
+ if(!group||group.keys[0]!==group.representativeKey||new Set(group.keys).size!==group.keys.length||group.keys.some(key=>!!catalogIdentityConflict(key)))return [];
  const i=p.reportedIdentity;
  if(!i?.active||!i.form||!i.strength)return [];
  const members=group.keys.map(key=>rows.find(row=>row.key===key));

@@ -1,5 +1,6 @@
+import {readFileSync} from 'node:fs';
 import {ingredientReviewFor} from './ingredientClinicalReview.ts';
-import {productEvidenceLinks,relatedReportedMedicineBrands} from './unifiedProductReview.ts';
+import {productEvidenceLinks,relatedReportedMedicineBrands,medicineFormulationGroups} from './unifiedProductReview.ts';
 import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -454,4 +455,32 @@ test('indexed antipyretic records preserve unknown manufacturers and independent
  const missing=search('','all','all','all','missing_manufacturer');
  for(const [id,m,h] of expected){const p=d.items.find(x=>x.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,m);assert.equal(p.reportedIdentity?.authorizationHolder,h);assert.equal(missing.some(x=>x.key===p.key),m===null);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.ok(ingredientReviewFor(p));}
  const alt=d.items.find(x=>x.key==='family:adwikid-alhavi');assert.equal(alt?.reportedIdentity?.manufacturer,null);assert.equal(alt?.reportedIdentity?.authorizationHolder,null);assert.equal(validate(),true);
+});
+
+test('medicine formulation overview retains source records and never promotes unverified brands',()=>{
+ const groups=medicineFormulationGroups(d.items);
+ assert.equal(groups.flatMap(g=>g.members).length,d.items.filter(p=>p.group==='medicine').length);
+ assert.ok(groups.every(g=>g.verifiedBrands.length===0));
+ const cet=groups.find(g=>g.members.some(p=>p.key==='family:cetirizine-amin'))!;
+ assert.equal(cet.members.length,4);
+ assert.equal(medicineFormulationGroups(cet.members,new Set(['family:cetirizine-amin'])).length,2);
+ assert.equal(medicineFormulationGroups(d.items.filter(p=>p.group!=='medicine')).length,0);
+});
+
+
+test('representative grouping ledger matches conflict-aware runtime and preserves all exact medicine records',()=>{
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/review/medicine-representative-grouping-20261205.json',import.meta.url),'utf8'));
+ const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
+ const conflicts=new Set<string>(registry.identityConflicts.map((c:{key:string})=>c.key));
+ const groups=medicineFormulationGroups(d.items,conflicts);
+ assert.equal(groups.length,100);
+ assert.equal(ledger.counts.groups,groups.length);
+ assert.equal(ledger.counts.medicineRecords,groups.flatMap(g=>g.members).length);
+ assert.equal(ledger.counts.multiRecordGroups,groups.filter(g=>g.members.length>1).length);
+ assert.equal(ledger.counts.multiBrandGroups,groups.filter(g=>new Set(g.members.map(p=>p.company).filter(Boolean)).size>1).length);
+ assert.deepEqual(ledger.groups.map((g:{records:string[]})=>g.records),groups.map(g=>g.members.map(p=>p.key)));
+ assert.ok(ledger.groups.every((g:{representativePhotoKey:unknown;verifiedBrandKeys:string[]})=>g.representativePhotoKey===null&&g.verifiedBrandKeys.length===0));
+ for(const key of ['family:dicolic-gut-kharazmi','family:plamid-gut-kharazmi-15','family:catosin-plus-sina-mdi-25-125','family:acetaminophen-daroupakhsh-rectal-325']){
+  const g=groups.find(g=>g.members.some(p=>p.key===key));assert.ok(g);assert.equal(g.members.length,1);assert.equal(g.verifiedBrands.length,0);
+ }
 });
