@@ -299,3 +299,24 @@ test('Sam Health chocolate preserves conflicting sachet weights and lysine repor
 test('Chymublock Iranian leaflet supports 30 minutes but does not authorize a water volume or Tamavir preparation',()=>{
  const p=registry.dossiers.find(x=>x.id==='pediatric_esomeprazole_enteric_granules');const o=registry.dossiers.find(x=>x.id==='pediatric_oseltamivir_iran_12mg_ml_review');assert.ok(p&&o);assert.equal(p.productKeys.length,2);assert.match(p.scopeFa,/۲۸ ساشه/);assert.match(p.administrationFa,/۳۰ دقیقه/);assert.match(p.administrationFa,/حجم عددی آب برای استفاده عملیاتی تعیین نشود/);assert.match(o.administrationFa,/از بروشور اختصاصی تأیید نشده/);for(const d of [p,o]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
 });
+
+
+test('antipyretic safety dossiers distinguish exact strengths, prevent dose transfer and preserve emergency warnings',()=>{
+ const oral=registry.dossiers.find(x=>x.id==='iran_acetaminophen_concentrated_drops_review');
+ const rectal=registry.dossiers.find(x=>x.id==='iran_acetaminophen_rectal_review');
+ const ibu=registry.dossiers.find(x=>x.id==='iran_ibuprofen_suspension_concentrations_review');
+ assert.ok(oral&&rectal&&ibu);
+ for(const d of [oral,rectal]){
+  assert.ok(d.warningsFa.some(w=>w.includes('بیماری کبدی')));
+  assert.ok(d.warningsFa.some(w=>w.includes('بدون علامت اولیه')&&w.includes('فوری')));
+  assert.ok(d.warningsFa.some(w=>w.includes('تاول')&&w.includes('مصرف قطع')));
+  assert.ok(d.interactionsFa.some(w=>w.includes('وارفارین')));
+ }
+ assert.match(oral.scopeFa,/۱۶۰ mg\/5 mL.*۱۰۰ mg\/mL.*قابل انتقال نیست/);
+ assert.ok(rectal.warningsFa.some(w=>w.includes('۱۲۰ میلی‌گرم')&&w.includes('۱۲۵ میلی‌گرم ایرانی')&&w.includes('قابل انتقال نیست')));
+ assert.ok(ibu.warningsFa.some(w=>w.includes('مدفوع سیاه')&&w.includes('استفراغ خونی')));
+ assert.ok(ibu.warningsFa.some(w=>w.includes('۴۰ mg/mL')&&w.includes('۲۰ mg/mL')));
+ assert.match(ibu.administrationFa,/وسیله مدرج.*کالیبراسیون/);
+ for(const d of [oral,rectal,ibu]){assert.equal(d.iranLabelVerified,false);assert.equal(d.clinicalApproved,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.equal(validateInternationalDossierRegistry(),true);
+});
