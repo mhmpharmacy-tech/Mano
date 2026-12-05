@@ -4,7 +4,7 @@ import intakeCatalog from '../data/catalog-review/pediatric-products.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
-test('unified review preserves 542 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,542);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,445);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
+test('unified review preserves 550 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,550);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,453);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
 test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo']),null);assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:volotil-kharazmi']),null);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
@@ -31,7 +31,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":456,"missing_pack":47,"missing_manufacturer":471,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":471,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -432,4 +432,10 @@ test('four additional reported antibiotic identities remain unapproved',()=>{
  const missing=search('','all','all','all','missing_manufacturer');
  for(const [key,manufacturer,holder] of expected){const p=d.items.find(x=>x.key===key);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,manufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,holder);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.ok(!missing.some(x=>x.key===key));}
  assert.equal(validate(),true);
+});
+
+test('eight antipyretic catalog entries remain identity-only with exact strength and route',()=>{
+ const expected=[['acetagrophen-drops-100','100 mg/mL','قطره خوراکی'],['ibuprofen-kharazmi-40','40 mg/mL','سوسپانسیون خوراکی'],['ibuprofen-daroupakhsh-40','40 mg/mL','سوسپانسیون خوراکی'],['bropain-amin-40','40 mg/mL','سوسپانسیون خوراکی'],['ibuprofen-pharmachemi-100','100 mg/5 mL','سوسپانسیون خوراکی'],['acetaminophen-pharmachemi-rectal-125','125 mg','شیاف مقعدی'],['acetaminophen-pharmachemi-rectal-325','325 mg','شیاف مقعدی'],['acetaminophen-daroupakhsh-rectal-325','325 mg','شیاف مقعدی']];
+ for(const [id,strength,form] of expected){const p=d.items.find(x=>x.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.strength,strength);assert.equal(p.reportedIdentity?.form,form);assert.ok(p.reportedIdentity?.manufacturer);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(p.photoReference,null);assert.equal(p.irc,null);assert.equal(p.stock,'unknown');assert.equal(ingredientReviewFor(p),null);}
+ assert.equal(compare(['family:acetagrophen-drops-100','family:acetaminophen-pharmachemi-rectal-125']),null);assert.equal(validate(),true);
 });
