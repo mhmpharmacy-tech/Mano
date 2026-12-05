@@ -26,14 +26,22 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-6dcj",
+        "reportedManufacturer": "داروسازی دانا",
+        "reportedAuthorizationHolder": "داروسازی دانا",
+        "reportedLicenseExpiryPersian": "1402/10/27",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Zaxime",
       "reportedCompany": "دانا",
       "reportedVolumeMl": 100,
       "source": "https://pillix.ir/medicine/med-qy30",
-      "directPageRetrieved": false,
+      "directPageRetrieved": true,
       "reportedStrength": "100 mg/5 mL",
       "reportedForm": "powder for oral suspension",
       "sourceType": "secondary registry mirror",
@@ -44,7 +52,15 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-qy30",
+        "reportedManufacturer": "داروسازی دانا",
+        "reportedAuthorizationHolder": "داروسازی دانا",
+        "reportedLicenseExpiryPersian": "1403/11/14",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Loprax",
@@ -62,7 +78,15 @@
       "doseCalculationEligible": false,
       "storageBefore": null,
       "storageAfter": null,
-      "discardDays": null
+      "discardDays": null,
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-allh",
+        "reportedManufacturer": "داروسازی اکسیر",
+        "reportedAuthorizationHolder": "داروسازی اکسیر",
+        "reportedLicenseExpiryPersian": "1405/03/03",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      }
     },
     {
       "brand": "Afaxim",
@@ -279,6 +303,32 @@
       "storageBefore": null,
       "storageAfter": null,
       "discardDays": null
+    },
+    {
+      "brand": "Iraprax",
+      "reportedCompany": "کوثر",
+      "reportedVolumeMl": 50,
+      "source": "https://pillix.ir/medicine/med-pj1t",
+      "directPageRetrieved": true,
+      "reportedStrength": "200 mg/5 mL",
+      "reportedForm": "powder for oral suspension",
+      "sourceType": "secondary registry mirror",
+      "directIdentityEvidence": {
+        "source": "https://pillix.ir/medicine/med-pj1t",
+        "reportedManufacturer": "داروسازی کوثر",
+        "reportedAuthorizationHolder": "داروسازی کوثر",
+        "reportedLicenseExpiryPersian": "1403/03/31",
+        "reportedCountry": "Iran",
+        "retrievedOn": "2026-12-05"
+      },
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null
     }
   ],
   "existingSourceReview": [
@@ -292,6 +342,25 @@
       "source": "https://pillix.ir/medicine/med-4vzc",
       "directPageRetrieved": true,
       "note": "Alternative registry record for 50 mL; compare before adding."
+    },
+    {
+      "key": "family:loprax-exir",
+      "source": "https://pillix.ir/medicine/med-29kk",
+      "directPageRetrieved": true,
+      "reportedManufacturer": "داروسازی اکسیر",
+      "reportedAuthorizationHolder": "داروسازی اکسیر",
+      "reportedLicenseExpiryPersian": "1404/11/13",
+      "currentLicenseVerified": false
+    },
+    {
+      "key": "family:cefixigen-behestan",
+      "source": "https://pillix.ir/medicine/med-wxp4",
+      "directPageRetrieved": true,
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "بهستان فارمد",
+      "reportedLicenseExpiryPersian": null,
+      "currentLicenseVerified": false,
+      "note": "Manufacturer and country fields blank in retrieved registry mirror; do not infer from authorization holder."
     }
   ],
   "policy": "Review candidates only. No live catalog additions, no local label or storage promotion. Same strength does not establish identical preparation instructions.",
@@ -314,5 +383,6 @@
       "reportedVolumeMl": 100,
       "source": "https://www.daroosazi.com/drugs/cefixime/"
     }
-  ]
+  ],
+  "safetyNote": "Iraprax 200 mg/5 mL is distinct from 100 mg/5 mL presentations. Do not share strength-specific instructions or image labels across concentrations. All source validity dates are historical reports, not current authorization."
 }
