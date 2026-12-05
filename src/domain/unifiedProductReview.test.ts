@@ -31,7 +31,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":456,"missing_pack":47,"missing_manufacturer":475,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":456,"missing_pack":47,"missing_manufacturer":471,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -425,4 +425,11 @@ test('new Forte is deliberately counted as missing its exact packshot, not an ap
 
 test('cefixime contract manufacturer is distinct from authorization holder and reported identity remains unapproved',()=>{
  const tc=d.items.find(p=>p.key==='family:cefixime-tehranchemie');const afa=d.items.find(p=>p.key==='family:afaxim-afachemi');const dana=d.items.find(p=>p.key==='family:amorax-dana');assert.ok(tc&&afa&&dana);assert.equal(tc.reportedIdentity?.manufacturer,'آفا شیمی');assert.equal(tc.reportedIdentity?.authorizationHolder,'داروسازی تهران شیمی');assert.equal(afa.reportedIdentity?.manufacturer,'آفا شیمی');assert.equal(afa.reportedIdentity?.authorizationHolder,'آفا شیمی');assert.equal(dana.reportedIdentity?.manufacturer,'داروسازی دانا');assert.equal(dana.reportedIdentity?.authorizationHolder,'داروسازی دانا');assert.notEqual(tc.key,afa.key);assert.equal(tc.reportedIdentity?.strength,afa.reportedIdentity?.strength);for(const p of [tc,afa,dana]){assert.equal(p.labelVerified,false);assert.equal(p.clinicalApproved,false);assert.equal(p.photoApproved,false);assert.ok(ingredientReviewFor(p));}assert.equal(validate(),true);
+});
+
+test('four additional reported antibiotic identities remain unapproved',()=>{
+ const expected=[['family:clavicillin-kowsar','داروسازی کوثر','داروسازی کوثر'],['family:clavonate-arad','Atabay Kimya Sanayi Ve Ticaret As','سلامت سازان آراد دارو'],['family:coamoxiclav-jaber','داروسازی جابرابن حیان','داروسازی جابرابن حیان'],['family:zimexir-exir','داروسازی اکسیر','داروسازی اکسیر']];
+ const missing=search('','all','all','all','missing_manufacturer');
+ for(const [key,manufacturer,holder] of expected){const p=d.items.find(x=>x.key===key);assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,manufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,holder);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.ok(!missing.some(x=>x.key===key));}
+ assert.equal(validate(),true);
 });
