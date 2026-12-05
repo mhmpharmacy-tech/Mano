@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.ui.screens.validatedNativeProductRows
+import com.example.ui.screens.nativeMedicineFormulationGroups
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -16,6 +17,15 @@ class UnifiedNativeCatalogValidationTest {
  private fun read(name:String):JSONObject {
   val file=listOf(File("../src/data/clinical-rules/$name.json"),File("src/data/clinical-rules/$name.json")).first{it.isFile}
   return JSONObject(file.readText())
+ }
+ @Test fun groupedMedicineOverviewDoesNotPromoteUnverifiedBrands(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val groups=nativeMedicineFormulationGroups(rows)
+  assertEquals(rows.count{it.optString("group")=="medicine"},groups.sumOf{it.members.size})
+  assertTrue(groups.all{it.verifiedBrands.isEmpty()})
+  val cet=groups.first{it.members.any{p->p.optString("key")=="family:cetirizine-amin"}}
+  assertEquals(4,cet.members.size)
+  assertEquals(2,nativeMedicineFormulationGroups(cet.members,setOf("family:cetirizine-amin")).size)
  }
  @Test fun rejectsCatalogTamperingAndMissingSources(){
   val base=read("iran-product-evidence")
