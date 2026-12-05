@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": 1,
+  "mode": "internal_release_blocker_snapshot",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "081c2aef5e147ac04e8b9f7ce6364693f03dc105",
+  "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
+  "counts": {
+    "catalog": 550,
+    "ingredientProfiles": 138,
+    "ingredientLinked": 327,
+    "internationalDossiers": 33,
+    "dossierOnly": 83,
+    "clinicalReferenceCoverage": 410,
+    "outsideIngredientDossierScope": 140,
+    "pendingByStatus": {
+      "SOURCE_CONFLICT": 3,
+      "NEEDS_STRUCTURED_IDENTITY": 50,
+      "NEEDS_FORMULATION_RECONCILIATION": 30
+    },
+    "pendingByGroup": {
+      "supplement": 57,
+      "cough": 15,
+      "medicine": 11
+    },
+    "unresolvedIdentity": 14,
+    "storageRecords": 59,
+    "oralPreparationScoped": 42,
+    "storageNoExactRecord": 28,
+    "storageComparatorOnly": 11,
+    "storagePhysicalPackPending": 3,
+    "priorityQueueUnique": 126,
+    "priorityByLevel": {
+      "P1_RECONCILE_EVIDENCE": 84,
+      "P0_EXACT_IDENTITY_OR_STORAGE": 42
+    },
+    "catalogLabelVerified": 0,
+    "catalogClinicalApproved": 0,
+    "catalogPhotoApproved": 0
+  },
+  "snapshotOnly": {
+    "reportedManufacturers": 87,
+    "photoReferences": 86,
+    "meaning": "Reported manufacturer and reference URL do not establish verified label or actual packaging; proposed PR 141 may change manufacturer count."
+  },
+  "olderPrReview": [
+    {
+      "pr": 112,
+      "disposition": "no file delta versus main at audited snapshot; do not reapply"
+    },
+    {
+      "pr": 95,
+      "disposition": "dossier content superseded; avoid direct merge"
+    },
+    {
+      "pr": 96,
+      "disposition": "generic omega-3 replaced by four exact dossiers; avoid direct merge"
+    },
+    {
+      "pr": 97,
+      "disposition": "current dossier evidence retains or extends old warnings; do not overwrite newer records; UI diff not fully audited"
+    },
+    {
+      "pr": 98,
+      "disposition": "current dossiers retain newer evidence; do not overwrite; structural audit document and UI diffs not fully assessed"
+    },
+    {
+      "pr": 83,
+      "disposition": "old photo acquisition branch requires separate exact asset review"
+    },
+    {
+      "pr": 103,
+      "disposition": "old photo acquisition branch requires separate exact asset review"
+    }
+  ],
+  "queue": [
+    {
+      "productKey": "base:abyan-liqo-zinc",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:alborzdarou-zinc-sulfate",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:amivital-melatonin-25",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eternivit-omega3",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "group": "supplement",
+      "reasons": [
+        "SOURCE_CONFLICT"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "group": "supplement",
+      "reasons": [
+        "SOURCE_CONFLICT"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:freshmorning-lipoferrous",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:hegmatan-ad-drops",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:hihealth-camvit-ad",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:hihealth-zinc-sulfate-drops",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "group": "supplement",
+      "reasons": [
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:kharazmi-adsol",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:meyer-mim-drops",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:meyer-mim-syrup",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:nan-al110",
+      "group": "formula",
+      "reasons": [
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:pediabest-omega3",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:pediabest-sleep",
+      "group": "supplement",
+      "reasons": [
+        "SOURCE_CONFLICT"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:pharmanutra-sideral-gocce",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:sandrous-multivitamin-zinc",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:vivakids-zinc-plus",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:acetagrophen-drops-100",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:acetaminophen-daroupakhsh-rectal-325",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-325",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:actolukast-4-gran",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:afamox-afachemi",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:afaxim-afachemi",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amorax-dana",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amorax-dana-125",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-farabi",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-loghman",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-loghman-125",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-tehranchemie-125",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxil-jaber",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:aras-co-night-60",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "group": "supplement",
+      "reasons": [
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:azithromycin-farabi",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:azithromycin-toliddaru",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bropain-amin-40",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "group": "supplement",
+      "reasons": [
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cefixigen-behestan",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cefixime-tehranchemie",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-125",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-250",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-jaber-125",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-jaber-250",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-kowsar-125",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-kowsar-250",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-loghman-125",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-loghman-250",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "PHYSICAL_PACK_STORAGE_PENDING"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "PHYSICAL_PACK_STORAGE_PENDING"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clavonate-arad",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-afachemi-125",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-jaber",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-shafa-125",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-tehranchemie-125",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:famotidine-shayegan",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:faramox-bd-200",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ibuprofen-daroupakhsh-40",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ibuprofen-kharazmi-40",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ibuprofen-pharmachemi-100",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:loprax-exir",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:loterix-kimazi-4-gran",
+      "group": "medicine",
+      "reasons": [
+        "PHYSICAL_PACK_STORAGE_PENDING"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nystat-jaber",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nystatin-emad",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nystatin-kimazi",
+      "group": "medicine",
+      "reasons": [
+        "COMPARATOR_STORAGE_ONLY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:oseltamivir-mahhakim-60",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "group": "medicine",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "group": "supplement",
+      "reasons": [
+        "NEEDS_FORMULATION_RECONCILIATION"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zimexir-exir",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "group": "cough",
+      "reasons": [
+        "NEEDS_STRUCTURED_IDENTITY"
+      ],
+      "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zoviramin-amin-120",
+      "group": "medicine",
+      "reasons": [
+        "NO_EXACT_STORAGE_RECORD"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "releaseGates": [
+    "Clinical reference coverage is not clinical approval. Keep separate ingredient and formulation-specific dossiers.",
+    "P0 exact local pack or manufacturer documentation; resolve route/strength/denominator and age or formulation conflict before product-specific advice.",
+    "For preparation storage require exact formulation/manufacturer evidence, before/after preparation conditions and discard period; no comparator inheritance.",
+    "Photo references and form illustrations do not imply approved packshots. Exact Iranian pack verification or explicitly reviewed reconstruction is separate.",
+    "Direct full UpToDate/Medscape review has not been established for all profiles; independent pharmacist sign-off and device/privacy/release checks remain separate.",
+    "No public deployment, no automatic dose or product approval."
+  ]
+}
