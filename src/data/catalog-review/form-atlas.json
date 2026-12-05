@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "kind": "generated_dosage_form_illustration",
-  "width": 288,
+  "width": 384,
   "height": 288,
-  "sha256": "433ce51084014079a0a5ee3e9d1066e51afe758d609aacd1db3553738efc5d20",
+  "sha256": "94d4de2b67dcd91a1e3c5075445f68067f49309fa675f7651244c38e44356e7f",
   "forms": {
     "سوسپانسیون خوراکی": "liquid",
     "محلول خوراکی": "liquid",
@@ -32,7 +32,8 @@
     "لوسیون موضعی": "carton",
     "کپسول خوراکی": "carton",
     "پودر تهیه محلول خوراکی": "carton",
-    "گرانول انتریک کوتد خوراکی": "sachet"
+    "گرانول انتریک کوتد خوراکی": "sachet",
+    "شیاف مقعدی": "rectalSuppository"
   },
   "regions": {
     "liquid": [
@@ -94,6 +95,12 @@
       8,
       39,
       84
+    ],
+    "rectalSuppository": [
+      288,
+      0,
+      96,
+      96
     ]
   },
   "note": "Synthetic generic form images only. No product, manufacturer, quantity or clinical identification. Real local photo takes precedence. Render reported active/form/strength as separate text."

@@ -33,7 +33,7 @@ class InternationalClinicalDossierTest {
     )
 
   @Test
-  fun all74PendingEligibleProductsHaveFailClosedInternationalClinicalDossiers() {
+  fun all83PendingEligibleProductsHaveFailClosedInternationalClinicalDossiers() {
     val dossierRegistry = loadClinicalJson("international-clinical-dossiers.json")
     val legacyRegistry = loadClinicalJson("ingredient-clinical-review.json")
     val unifiedRows = loadClinicalJson("unified-product-review.json").getJSONArray("items")
@@ -50,19 +50,19 @@ class InternationalClinicalDossierTest {
       .map { queueItems.getJSONObject(it).getString("productKey") }
 
     assertEquals(reconciliation.getJSONObject("counts").getInt("pending"), pendingKeys.size)
-    assertEquals(75, pendingKeys.size)
-    assertEquals(542, byKey.size)
+    assertEquals(83, pendingKeys.size)
+    assertEquals(550, byKey.size)
     val dossiers = dossierRegistry.getJSONArray("dossiers")
-    assertEquals(30, dossiers.length())
+    assertEquals(33, dossiers.length())
     val dossierKeys = (0 until dossiers.length()).flatMap { i ->
       val keys = dossiers.getJSONObject(i).getJSONArray("productKeys")
       (0 until keys.length()).map { keys.getString(it) }
     }
-    assertEquals(75, dossierKeys.size)
-    assertEquals(75, dossierKeys.toSet().size)
+    assertEquals(83, dossierKeys.size)
+    assertEquals(83, dossierKeys.toSet().size)
     assertEquals(pendingKeys.toSet(), dossierKeys.toSet())
     assertEquals(327, byKey.values.count { ingredientReviewFor(legacyRegistry, it) != null })
-    assertEquals(75, byKey.values.count { internationalDossierFor(dossierRegistry, it) != null })
+    assertEquals(83, byKey.values.count { internationalDossierFor(dossierRegistry, it) != null })
 
     for (key in pendingKeys) {
       val product = byKey[key]

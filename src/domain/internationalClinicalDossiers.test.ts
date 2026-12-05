@@ -9,15 +9,15 @@ import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
 import { catalogIdentityConflict, productStorageEvidence } from './catalogStorageBrandReview.ts';
 
-test('75 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
+test('83 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
   assert.equal(validateInternationalDossierRegistry(), true);
   const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
   const expected = queue.items.map(x => x.productKey).sort();
   const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
-  assert.equal(unifiedProductReview.items.length, 542);
-  assert.equal(queue.counts.pending, 75);
-  assert.equal(registry.dossiers.length, 30);
-  assert.equal(new Set(actual).size, 75);
+  assert.equal(unifiedProductReview.items.length, 550);
+  assert.equal(queue.counts.pending, 83);
+  assert.equal(registry.dossiers.length, 33);
+  assert.equal(new Set(actual).size, 83);
   assert.deepEqual(actual, expected);
   assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
   const pending = new Set(expected);
@@ -32,7 +32,7 @@ test('75 pending keys have exactly one locked review-only dossier; 327 linked pr
     assert.ok(dossier.sources.length >= 2);
     assert.ok(dossier.warningsFa.length >= 2);
   }
-  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 75);
+  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 83);
 });
 
 test('tampering with approvals, URL, source count or exact key invalidates the complete registry', () => {

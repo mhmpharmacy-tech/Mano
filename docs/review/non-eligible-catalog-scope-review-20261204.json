@@ -4,10 +4,10 @@
   "reviewDate": "2026-12-04",
   "purpose": "Category-specific clinical governance, conflict reconciliation, lactose-free formula reconciliation, Iranian storage boundary tracking, and specialized pediatric age-restriction audit for records outside the medicine/supplement/cough ingredient-linkage scope. Review-only; zero clinical approvals, zero verified labels, zero executable doses.",
   "counts": {
-    "totalCatalog": 542,
-    "ingredientLinkageEligible": 402,
+    "totalCatalog": 550,
+    "ingredientLinkageEligible": 410,
     "ingredientLinkageCompleted": 327,
-    "ingredientLinkagePending": 75,
+    "ingredientLinkagePending": 83,
     "nonEligibleReviewed": 140,
     "legacySpecialtyFormulasInStandardGroup": 7,
     "nonEligibleSourceConflicts": 4,
