@@ -31,7 +31,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":455,"missing_pack":47,"missing_manufacturer":478,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":456,"missing_pack":47,"missing_manufacturer":478,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -416,4 +416,9 @@ test('shelf reconciliation preserves distinct strengths and variants',()=>{
 
 test('NAN AR Iran 370 g stays independent, review-only and physician-supervised',()=>{
  const p=d.items.find(x=>x.key==='family:nan-ar-iran-370');assert.ok(p);assert.equal(p.group,'special_formula');assert.equal(p.reportedIdentity?.pack,'370 گرم');assert.equal(p.reportedIdentity?.manufacturer,'نستله ایران');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(compare([p.key,'family:nan-comfort']),null);assert.equal(compare([p.key,'family:nan-expertpro-lf']),null);
+});
+
+
+test('new Forte is deliberately counted as missing its exact packshot, not an approved substitute',()=>{
+ const key='family:dayonix-irofix-forte-drops-30';const p=d.items.find(x=>x.key===key);assert.ok(p);assert.equal(p.photoReference,null);assert.equal(p.photoApproved,false);assert.ok(search('','all','all','all','missing_photo').some(x=>x.key===key));assert.ok(!search('','all','all','linked').some(x=>x.key===key));
 });
