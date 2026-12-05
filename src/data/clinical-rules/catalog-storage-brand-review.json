@@ -1005,6 +1005,43 @@
       "sources": [
         "https://shafacenter.com/product/osteokinon-syrup/"
       ]
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "before": "گزارش داروخانه ایرانی برای مدل زینک کیدز: محل خشک، دور از نور و زیر ۲۵ درجه. بروشور بسته باید تطبیق داده شود.",
+      "after": "برای همین مدل، داروخانه نگهداری در یخچال پس از باز شدن را ذکر می‌کند.",
+      "discard": "۳ ماه پس از باز شدن طبق منبع داروخانه؛ مهلت بسته ایران مستقلاً تأیید نشده است.",
+      "sources": [
+        "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/"
+      ]
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "before": "داروخانه ایرانی برای شربت امگا ۳ سانستول زیر ۲۵ درجه و دور از نور گزارش می‌کند.",
+      "after": "منبع داروخانه نگهداری در یخچال پس از باز شدن را ذکر می‌کند. دستور نسخه‌های دیگر سانستول جدا بررسی شود.",
+      "discard": "حداکثر یک ماه پس از باز شدن طبق منبع داروخانه؛ نیازمند تطبیق با بطری ایران.",
+      "sources": [
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
+      ]
+    },
+    {
+      "key": "base:pediabest-omega3",
+      "before": "برای بطری لیمویی ۱۵۰ میلی‌لیتری، محل خشک و خنک در منبع داروخانه ذکر شده است.",
+      "after": "اطلاعات عمومی برند و منبع ایرانی، پس از باز شدن نگهداری در یخچال را ذکر می‌کنند.",
+      "discard": "۳۰ روز پس از باز شدن طبق اطلاعات برند. دستور بطری ایران باید تطبیق داده شود.",
+      "sources": [
+        "https://www.pediabest.com/omega-3/",
+        "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/"
+      ]
+    },
+    {
+      "key": "base:eternivit-omega3",
+      "before": "صفحه برند برای بطری پرتقالی محل خشک با دمای زیر ۲۵ درجه ذکر می‌کند.",
+      "after": "برند تغییر احتمالی بوی فرآورده پس از باز شدن را ذکر کرده است. دما یا الزام یخچال برای بطری بازشده مشخص نشده است.",
+      "discard": "مهلت اختصاصی پس از باز شدن در منبع برند مشخص نشده است.",
+      "sources": [
+        "https://eternivit.com/product/omega-3/"
+      ]
     }
   ],
   "identityConflicts": [
@@ -1118,6 +1155,26 @@
       "sources": [
         "https://hivaj.com/product/holistica-osteo-quinone-syrup-300-ml/",
         "https://shafacenter.com/product/osteokinon-syrup/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "reason": "حکیمان طب در معرفی فارسی همین مدل، در بخش ویژگی‌ها طعم پرتقال و در مشخصات بطری ۲۰۰ میلی‌لیتری طعم لیمو نوشته است. طعم و عکس هر بسته باید جدا تطبیق داده شود.",
+      "sources": [
+        "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "reason": "جدول دیجی‌فارماسی با وجود معرفی شربت ۱۵۵ میلی‌لیتری، مبنا را «یک کپسول» و مجموع امگا ۳ را ۶۰۰۰ میلی‌گرم نوشته است. دو منبع دیگر ۶۰۰ میلی‌گرم امگا ۳ در ۲۰۰۰ میلی‌گرم روغن گزارش می‌کنند. تا رؤیت برچسب، غلظت شربت تأیید نشده است.",
+      "sources": [
+        "https://digionlinepharmacy.com/product/sanostol-omega-3/",
+        "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
       ],
       "status": "unresolved",
       "clinicalApproved": false

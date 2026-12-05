@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "INTERNAL REVIEW ONLY. 74 pending product keys, 26 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 17 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
+  "policy": "INTERNAL REVIEW ONLY. 74 pending product keys, 29 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 17 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
@@ -361,26 +361,22 @@
       "doseCalculationEligible": false
     },
     {
-      "id": "pediatric_omega3_dha_epa",
-      "classNameFa": "مکمل امگا ۳ (EPA و DHA) مایع کودکان",
-      "scopeFa": "مرجع بین‌المللی ایمنی شربت‌های روغن ماهی و اسیدهای چرب امگا ۳ در کودکان، به‌ویژه در فرآورده‌های ترکیبی حاوی زینک یا ویتامین‌های محلول در چربی.",
+      "id": "iran_omega3_zinc_kids",
+      "classNameFa": "امگا ۳ پلاس زینک کیدز یوروویتال، ۲۰۰ میلی‌لیتر",
+      "scopeFa": "جدول حکیمان طب در هر ۵ میلی‌لیتر ۵۷۰ میلی‌گرم امگا ۳ شامل ۲۸۸ میلی‌گرم EPA و ۱۷۵ میلی‌گرم DHA گزارش می‌کند. جرم کل روغن ماهی در جدول مشخص نشده است.",
       "productKeys": [
-        "base:eurhovital-omega3-zinc-kids",
-        "base:sanostol-omega3",
-        "base:pediabest-omega3",
-        "base:eternivit-omega3"
+        "base:eurhovital-omega3-zinc-kids"
       ],
-      "ageRestrictionFa": "بررسی حداقل سن درج‌شده روی برچسب ایران و سابقه حساسیت به ماهی یا غذاهای دریایی پیش از مصرف الزامی است.",
+      "ageRestrictionFa": "حکیمان طب برای مدل پلاس زینک کیدز سن ۴ سال به بالا را ذکر می‌کند. حد سن مدل امگا ۳ پلاس ساده به این بطری منتقل نشود.",
       "warningsFa": [
-        "در کودکان دارای حساسیت شناخته‌شده به ماهی یا فرآورده‌های دریایی با احتیاط کامل و نظر پزشک مصرف شود.",
-        "بسیاری از شربت‌های امگا ۳ کودکان حاوی ویتامین‌های A، D، E یا زینک هستند؛ برای جلوگیری از هم‌پوشانی و تجاوز از سقف UL با سایر مکمل‌ها جمع زده شود.",
-        "دوزهای بالای امگا ۳ در اختلالات خونریزی‌دهنده یا پیش از جراحی نیازمند اطلاع به پزشک است."
+        "در همان حجم، ۳ میلی‌گرم روی و ۴۰۰ واحد ویتامین D3 گزارش شده است؛ هم‌پوشانی با شربت زینک یا قطره A+D بررسی شود.",
+        "در کودک دارای سابقه حساسیت به ماهی، منبع روغن و هشدار آلرژن همین بطری با داروساز یا پزشک بررسی شود.",
+        "در مرجع تغذیه‌ای آمریکا، دریافت کافی از یک‌سالگی برای آلفا لینولنیک اسید (ALA) تعریف شده است. این مقدار مبنای تعیین حجم شربت EPA یا DHA برای کودک نیست."
       ],
       "interactionsFa": [
-        "داروهای ضدانعقاد یا ضدپلاکت (در صورت مصرف هم‌زمان ممکن است خطر خونریزی را افزایش دهند).",
-        "در فرآورده‌های ترکیبی با زینک یا ویتامین D، تداخلات همان ریزمغذی‌ها نیز باید لحاظ شود."
+        "در مصرف وارفارین، شروع یا تغییر مقدار مکمل با تیم درمان بررسی شود. اثر ضدپلاکتی احتمالی در مقادیر بالا به معنی اثبات خونریزی بالینی با این شربت در کودکان نیست."
       ],
-      "administrationFa": "بهتر است همراه غذا مصرف شود تا طعم ماهی و ناراحتی گوارشی کمتر شود؛ دمای نگهداری پس از باز کردن بطری را از برچسب بسته ایران کنترل کنید.",
+      "administrationFa": "مشخصات مدل زینک کیدز و جدول بطری ایران تطبیق شود. حجم مرجع جدول، دستور مصرف کودک نیست.",
       "sources": [
         {
           "authority": "NIH ODS",
@@ -388,14 +384,139 @@
           "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
         },
         {
-          "authority": "Medscape",
-          "title": "Omega-3 Fatty Acids Drug Reference",
-          "url": "https://reference.medscape.com/drug/fish-oil-omega-3-polyunsaturated-fatty-acids-344460"
+          "authority": "Hakiman Teb",
+          "title": "Omega-3 Plus Zinc Kids per 5 mL",
+          "url": "https://hakimanteb.com/en/products/omega-3-plus-zinc-kids/"
         },
         {
-          "authority": "UpToDate",
-          "title": "Dietary Recommendations for Toddlers, Preschool, and School-Age Children",
-          "url": "https://www.uptodate.com/contents/dietary-recommendations-for-toddlers-preschool-and-school-age-children"
+          "authority": "Hakiman Teb",
+          "title": "Local product identity and age listing",
+          "url": "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_omega3_sanostol",
+      "classNameFa": "سانستول امگا ۳، ۱۵۵ میلی‌لیتر",
+      "scopeFa": "دو جدول داروخانه‌ای ۲۰۰۰ میلی‌گرم روغن ماهی تن و ۶۰۰ میلی‌گرم امگا ۳ گزارش می‌کنند. در یکی EPA برابر ۱۰۰ و DHA برابر ۵۰۰ میلی‌گرم است. یک جدول مبنا را «وعده روزانه» نوشته است؛ حجم مبنای برچسب ایران تأیید نشده است.",
+      "productKeys": [
+        "base:sanostol-omega3"
+      ],
+      "ageRestrictionFa": "داروخانه‌ها مصرف بالای ۳ سال را گزارش کرده‌اند. حد سن و شکل فرآورده از روی همان بطری بررسی شود.",
+      "warningsFa": [
+        "عدد ۶۰۰۰ میلی‌گرم و عنوان «هر کپسول» در یک جدول فروشگاهی با شکل شربت و مقادیر منابع دیگر ناسازگار است. از آن برای محاسبه یا جایگزینی استفاده نشود.",
+        "در کودک دارای سابقه حساسیت به ماهی، منبع روغن و هشدار آلرژن همین بطری با داروساز یا پزشک بررسی شود.",
+        "در مرجع تغذیه‌ای آمریکا، دریافت کافی از یک‌سالگی برای آلفا لینولنیک اسید (ALA) تعریف شده است. این مقدار مبنای تعیین حجم شربت EPA یا DHA برای کودک نیست."
+      ],
+      "interactionsFa": [
+        "در مصرف وارفارین، شروع یا تغییر مقدار مکمل با تیم درمان بررسی شود. اثر ضدپلاکتی احتمالی در مقادیر بالا به معنی اثبات خونریزی بالینی با این شربت در کودکان نیست.",
+        "در صورت مصرف وارفارین، وجود ویتامین K1 گزارش‌شده در این مدل نیز بررسی شود؛ دریافت ویتامین‌های A و D از سایر مکمل‌ها در نظر گرفته شود."
+      ],
+      "administrationFa": "روغن ماهی، مجموع امگا ۳ و اجزای EPA و DHA را در جدول همان بطری جدا بخوانید. مقادیر به نسخه ساده، آهن‌دار یا زینک‌دار سانستول منتقل نشوند.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Omega-3 Fatty Acids — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        },
+        {
+          "authority": "Iranian pharmacy",
+          "title": "Daily serving and ingredients",
+          "url": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF/"
+        },
+        {
+          "authority": "Iranian pharmacy",
+          "title": "Tuna oil, EPA and DHA table",
+          "url": "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-155-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+        },
+        {
+          "authority": "Conflicting retailer table",
+          "title": "Capsule header and inconsistent total in syrup listing",
+          "url": "https://digionlinepharmacy.com/product/sanostol-omega-3/"
+        },
+        {
+          "authority": "NIH ODS",
+          "title": "Vitamin K and vitamin K antagonists",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_omega3_pediabest_lemon",
+      "classNameFa": "امگا ۳ پدیابست لیمویی، ۱۵۰ میلی‌لیتر",
+      "scopeFa": "برند برای این مدل DHA حاصل از روغن ماهی و ویتامین‌های محلول در چربی را معرفی می‌کند. مقدار روغن ماهی، مجموع امگا ۳، EPA و DHA در شواهد قابل بررسی این مدل مشخص نشد.",
+      "productKeys": [
+        "base:pediabest-omega3"
+      ],
+      "ageRestrictionFa": "صفحه برند گروه سنی ۴ تا ۶ سال را ذکر می‌کند؛ یک داروخانه ایرانی «بالای ۳ سال» نوشته است. برای حد سن به بسته همان بازار مراجعه شود.",
+      "warningsFa": [
+        "فهرست و مقدار ویتامین‌های همراه باید با سایر مکمل‌ها تطبیق داده شود. برای EPA یا DHA عددی از برند یا طعم دیگر وارد نشود.",
+        "در کودک دارای سابقه حساسیت به ماهی، منبع روغن و هشدار آلرژن همین بطری با داروساز یا پزشک بررسی شود.",
+        "در مرجع تغذیه‌ای آمریکا، دریافت کافی از یک‌سالگی برای آلفا لینولنیک اسید (ALA) تعریف شده است. این مقدار مبنای تعیین حجم شربت EPA یا DHA برای کودک نیست."
+      ],
+      "interactionsFa": [
+        "در مصرف وارفارین، شروع یا تغییر مقدار مکمل با تیم درمان بررسی شود. اثر ضدپلاکتی احتمالی در مقادیر بالا به معنی اثبات خونریزی بالینی با این شربت در کودکان نیست."
+      ],
+      "administrationFa": "روش نگهداری پیش و پس از باز شدن را برای بطری لیمویی بررسی کنید. اعداد مربوط به گروه سنی یا حجم بطری، غلظت ماده مؤثره را تعیین نمی‌کنند.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Omega-3 Fatty Acids — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        },
+        {
+          "authority": "PediaBest",
+          "title": "Lemon 150 mL, public indexed product information",
+          "url": "https://www.pediabest.com/omega-3/"
+        },
+        {
+          "authority": "Iranian pharmacy",
+          "title": "Lemon product and reported storage",
+          "url": "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/"
+        },
+        {
+          "authority": "Iranian pharmacy",
+          "title": "Reported age for lemon product",
+          "url": "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/"
+        }
+      ],
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "iran_omega3_eternivit_orange",
+      "classNameFa": "امگا ۳ اترنیویت پرتقالی، ۱۵۰ میلی‌لیتر",
+      "scopeFa": "جدول برند در هر ۵ میلی‌لیتر ۷۰۰ میلی‌گرم امگا ۳، ۳۶۰ میلی‌گرم EPA و ۲۴۰ میلی‌گرم DHA ذکر می‌کند. مجموع دو جزء ۶۰۰ میلی‌گرم است. جرم کل روغن ماهی در این جدول درج نشده است.",
+      "productKeys": [
+        "base:eternivit-omega3"
+      ],
+      "ageRestrictionFa": "اولین گروه سنی صفحه برند ۴ تا ۶ سال است. محدوده سنی بسته ایران پیش از هر توصیه باید تطبیق داده شود.",
+      "warningsFa": [
+        "اختلاف میان مجموع EPA و DHA و کل امگا ۳ را به ماده مشخصی نسبت ندهید. مقدار سایر روغن‌ها و مواد همراه باید روی برچسب خوانده شود.",
+        "در کودک دارای سابقه حساسیت به ماهی، منبع روغن و هشدار آلرژن همین بطری با داروساز یا پزشک بررسی شود.",
+        "در مرجع تغذیه‌ای آمریکا، دریافت کافی از یک‌سالگی برای آلفا لینولنیک اسید (ALA) تعریف شده است. این مقدار مبنای تعیین حجم شربت EPA یا DHA برای کودک نیست."
+      ],
+      "interactionsFa": [
+        "در مصرف وارفارین، شروع یا تغییر مقدار مکمل با تیم درمان بررسی شود. اثر ضدپلاکتی احتمالی در مقادیر بالا به معنی اثبات خونریزی بالینی با این شربت در کودکان نیست."
+      ],
+      "administrationFa": "منبع برند برای نگهداری عمومی، محل خشک زیر ۲۵ درجه را ذکر می‌کند. دستور اختصاصی یخچال یا مهلت پس از باز شدن تأیید نشده است.",
+      "sources": [
+        {
+          "authority": "NIH ODS",
+          "title": "Omega-3 Fatty Acids — Health Professional Fact Sheet",
+          "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+        },
+        {
+          "authority": "Eternivit",
+          "title": "Orange Omega-3 liquid, supplement facts and storage",
+          "url": "https://eternivit.com/product/omega-3/"
         }
       ],
       "iranLabelVerified": false,
