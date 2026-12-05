@@ -702,13 +702,13 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "ORIGINAL_ACQUIRED_FRONT_AND_STORAGE_INSPECTED_NOT_IMPORTED",
+      "status": "ORIGINAL_ACQUIRED_FRONT_AND_STORAGE_PANEL_INSPECTED_NOT_IMPORTED",
       "visualEvidence": {
-        "reviewDate": "2026-12-04",
+        "reviewDate": "2026-12-05",
         "sourceRole": "manufacturer_reference",
         "imageUrl": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
         "sourcePageUrl": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
-        "observed": "Official manufacturer pack image shows strawberry flavour, 120 mL, 24 servings, Fefol Kids + Immunity. Persian side panel specifies dry cool place below 25 C, away from heat/light and freezing, maximum 30 days, refrigerate after opening; physical package and full nutrient table not verified.",
+        "observed": "Manufacturer rendered front and Persian side panel: Fefol Kids + Immunity strawberry, 120 mL, 24 servings; Intrapharm and Ofogh Darou. Full quantitative composition and physical label remain unverified.",
         "originalAcquired": true,
         "originalVisuallyInspected": true,
         "candidatePrepared": false,
@@ -722,8 +722,9 @@
         "height": 1438,
         "sourceRun": 47494985507,
         "sourceArtifact": 15922585445,
-        "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d",
-        "archiveDigestVerified": true
+        "archiveDigestVerified": true,
+        "storagePanelObserved": "Store dry and cool below 25 C, away from heat and light; protect from freezing; consume within a maximum of 30 days and refrigerate after opening. No numerical refrigerator range stated. Strawberry variant only.",
+        "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d"
       },
       "alternateManufacturerPage": "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/",
       "alternateReferenceNote": "صفحه رسمی برند نام Immuniner و بسته ۱۲۰ میلی‌لیتری را گزارش می‌کند؛ تطبیق با نام Immunity و تصویر واقعی نیازمند بازبینی. تصویر جایگزین هنوز مشاهده و وارد نشده است."
