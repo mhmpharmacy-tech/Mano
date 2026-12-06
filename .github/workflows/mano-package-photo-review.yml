@@ -61,7 +61,7 @@ jobs:
                   for encoded in re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',p.read_text(encoding='utf8')):
                       hashes.add(hashlib.sha256(base64.b64decode(encoded)).hexdigest())
           manifests=(('family-photo-library.json','entries'),('photo-approvals.json','approved'),
-                     ('photo-candidates.json','candidates'),('family-photo-candidates.json','candidates'))
+                     ('photo-candidates.json','candidates'),('family-photo-candidates.json','candidates'),('family-reference-photos.json','entries'))
           for name,field in manifests:
               entries=json.loads((root/name).read_text())[field]
               missing=[r['id'] for r in entries if r['sha256'] not in hashes]

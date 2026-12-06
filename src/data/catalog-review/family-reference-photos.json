@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "status": "exact_product_reference_review_only",
+  "entries": [
+    {
+      "category": "supplement",
+      "id": "bsk-liposofer-forte-30",
+      "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "originalSha256": "2602312ec6cffc82a27481f45dfdf4cc4667c0eab40803413ac9695479572ad2",
+      "sourceImageUrl": "https://bsk.ir/wp-content/uploads/2025/10/liposofer-fort.png",
+      "cropXYXY": null,
+      "scope": "exact_product_reference_only",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "category": "medicine",
+      "id": "chymublock-kimazi-5",
+      "sha256": "f8dad0513d7e217f2ec871e1bc479b93f2ae1395479814065b4bbcf69734eda4",
+      "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "sourceImageUrl": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+      "cropXYXY": [
+        375,
+        225,
+        610,
+        420
+      ],
+      "scope": "exact_product_reference_only",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "category": "medicine",
+      "id": "chymublock-kimazi-10",
+      "sha256": "926e189465dc2ea6ae18adc7c17fbdaba56e63f89f97073bbf8ce0a1dba0f303",
+      "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "sourceImageUrl": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+      "cropXYXY": [
+        8,
+        205,
+        375,
+        448
+      ],
+      "scope": "exact_product_reference_only",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "category": "supplement",
+      "id": "vivakids-multivitamin-drops-30",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "originalSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+      "cropXYXY": null,
+      "scope": "exact_product_reference_only",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}

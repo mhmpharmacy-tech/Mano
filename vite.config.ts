@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
       }
     },
     load(id) {
-      if (id === '\0mano-empty-review-photo-assets') return 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {};';
+      if (id === '\0mano-empty-review-photo-assets') return 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {};';
     },
   }, react(), tailwindcss()],
   build: {
