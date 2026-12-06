@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-269-triaged-v15-review.zip",
+  "baselineSha256": "eeda2cbc8a21af7773e9d0aa0de9dfaa19e37047a2cbc9fd4e0fa715f6b15c51",
+  "rows": [
+    {
+      "productKey": "base:kharazmi-adsol",
+      "scope": "ADSol A+D Kharazmi 30 mL only; 15 mL separate; do not infer dose",
+      "pages": [
+        "https://daroohome.com/p/قطره-ویتامین-آ-د-آدسول-خوارزمی/"
+      ],
+      "identityCheck": "Exact product and net content; reject watermark, non-product icons and same-file duplicates; source metadata not clinical evidence. Full label/reuse/production permission pending.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "scope": "Calcicare oral suspension Kharazmi 200 mL; distinguish other calcium suspension and record existing duplicate candidate family:kharazmi-calcicare-200; no alias or automatic merging",
+      "pages": [
+        "https://ebneyamin.ir/Store/calcicare-oral-suspension-200-ml/",
+        "https://mer30daru.com/product/93361/kharazmi-calcicare-200ml-syrup/"
+      ],
+      "identityCheck": "Exact product and net content; reject watermark, non-product icons and same-file duplicates; source metadata not clinical evidence. Full label/reuse/production permission pending.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "scope": "PediaBest Cough syrup 150 mL Iran package; no other PediaBest variants; manufacturer pack must match market version",
+      "pages": [
+        "https://www.pediabest.com/cough/",
+        "https://www.davacenter.com/product/pedia-best-cough-syrup-150-ml/",
+        "https://darunet.com/product/کاف-پدیابست/"
+      ],
+      "identityCheck": "Exact product and net content; reject watermark, non-product icons and same-file duplicates; source metadata not clinical evidence. Full label/reuse/production permission pending.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "scope": "Artiman thyme syrup 120 mL; distinguish Zingavish and Zingaman, inspect honey variant and actual label",
+      "pages": [
+        "https://www.davacenter.com/product/avishan-s-g-artiman-syrup-avishanhoney-120ml/",
+        "https://baladdaroo.com/product/salamat-gostar-artiman-avishan-syrup/"
+      ],
+      "identityCheck": "Exact product and net content; reject watermark, non-product icons and same-file duplicates; source metadata not clinical evidence. Full label/reuse/production permission pending.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "offlineImportVerification": {
+    "fixtureArtifactId": 16015472656,
+    "fixtureCommit": "576903ab096d71f432aa956a541f8dcc6ce68372",
+    "fixtureCount": 50,
+    "importerSha256": "333c4dd383bebd5ff17c80ea8c14d8ab161da153058e1b36589939642f0673c4",
+    "verifiedImages": 269,
+    "staged": 233,
+    "aliases": 30,
+    "held": 25,
+    "overlaySha256": "b7eac7c726a51349d60d5f68e36cfcfba7d254aea3fca7a2fba63abc6cbe45be",
+    "overlayBytes": 8362977,
+    "unitTestsPassed": 6,
+    "gitIgnored": true,
+    "repeatRejected": true,
+    "allHashesVerified": true,
+    "limitation": "Private local overlay only, not full app rendering or clinical approval."
+  }
+}
