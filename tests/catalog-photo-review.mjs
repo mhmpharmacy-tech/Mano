@@ -250,6 +250,28 @@ try {
       }
       assert.equal(await schematic.locator('img').count(),0);
       assert.equal(await unifiedFallback.getByTestId('intake-photo-'+fallbackProduct.id).count(),0);
+      // Tamavir local suspension has no verified packshot. A foreign 6 mg/mL
+      // image or a 75 mg capsule must never be shown as its package.
+      const tamavir = unifiedData.items.find(p => p.key === 'family:tamavir-60-75');
+      assert.ok(tamavir, 'Tamavir market-reference record must remain available');
+      assert.equal(tamavir.photoReference, null);
+      assert.equal(tamavir.reportedIdentity.strength, '60 mg/5 mL');
+      assert.equal(tamavir.reportedIdentity.pack, '75 میلی‌لیتر');
+      assert.equal(tamavir.labelVerified, false);
+      assert.equal(tamavir.clinicalApproved, false);
+      assert.equal(tamavir.photoApproved, false);
+      assert.ok(!familyRegistry.representatives?.[tamavir.id], 'Unverified Tamavir strength cannot inherit a representative photo');
+      await unifiedFallback.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(tamavir.id);
+      await unifiedFallback.getByRole('button',{name:tamavir.name,exact:true}).click();
+      const tamavirDetail = unifiedFallback.getByTestId('unified-detail-family:' + tamavir.id);
+      const tamavirSchematic = tamavirDetail.getByTestId('medicine-identity-' + tamavir.id);
+      await tamavirSchematic.waitFor();
+      assert.match(await tamavirSchematic.textContent(), /عکس واقعی نیست/);
+      assert.match(await tamavirSchematic.textContent(), /نیازمند تأیید داروساز/);
+      assert.ok((await tamavirSchematic.textContent()).includes('60 mg/5 mL'));
+      assert.equal(await tamavirDetail.getByTestId('intake-photo-' + tamavir.id).count(),0);
+      assert.equal(await tamavirSchematic.locator('img').count(),0);
+      console.log(name + ': unverified Tamavir remains schematic-only with reported strength and no photo approval');
       assert.deepEqual(duplicateKeys, [], 'Product evidence views must have unique sibling keys');
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
