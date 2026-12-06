@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "catalogBase": "79b230ed62bc80236e006869d56c795282dfc703",
+  "mode": "reported_identity_and_unresolved_evidence",
+  "records": [
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "source": "https://pillix.ir/medicine/med-7bcb",
+      "manufacturerPage": "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+      "reportedManufacturer": "کیهان دارو شیمی",
+      "reportedAuthorizationHolder": "کیمیاکالای رازی",
+      "reportedStrength": "5 mg",
+      "historicalReportedPack": "28 ساشه",
+      "reportedLicenseExpiryPersian": "1403/09/24",
+      "disposition": "record historical reported manufacturer and holder only; current pack unknown",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "source": "https://pillix.ir/medicine/med-s0nr",
+      "disposition": "related listing only; direct exact 10 mg record not retrieved; do not inherit manufacturer or pack from 5 mg",
+      "currentLicenseVerified": false
+    },
+    {
+      "productKey": "family:nystatin-emad",
+      "source": "https://pillix.ir/medicine/med-puis",
+      "reportedManufacturer": "عماد درمان پارس",
+      "reportedAuthorizationHolder": "عماد درمان پارس",
+      "reportedStrength": "100000 IU/mL",
+      "reportedLicenseExpiryPersian": "1406/01/30",
+      "reportedPack": "one bottle in one box; volume absent",
+      "disposition": "hold structured identity change pending exact 12 mL pack match",
+      "currentLicenseVerified": false
+    },
+    {
+      "productKey": "family:nystatin-kimazi",
+      "source": "https://kimiakalarazi.com/nistatin/",
+      "disposition": "official product page reconfirms existing provisional storage evidence; no stage-specific post-preparation temperature or discard limit. Leaflet images and pack image inaccessible on recheck. Manufacturer vs holder not explicitly separated; no identity promotion.",
+      "unavailableAssets": [
+        "https://kimiakalarazi.com/wp-content/uploads/2025/05/Leaflet-Nystatin-1.jpg",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/05/Leaflet-Nystatin-2.jpg",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/05/nistatin-image.webp"
+      ]
+    }
+  ],
+  "manufacturerCountBefore": 96,
+  "manufacturerCountAfter": 97,
+  "policy": "No new SKU, storage approval, current license, pack verification, dose, photo or clinical approval. Historical source is supplementary; original product page remains unchanged."
+}

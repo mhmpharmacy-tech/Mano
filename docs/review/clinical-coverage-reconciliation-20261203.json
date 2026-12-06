@@ -5769,8 +5769,8 @@
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کیهان دارو شیمی",
+        "authorizationHolder": "کیمیاکالای رازی"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5786,7 +5786,20 @@
       "identityEvidenceReview": {
         "status": "REPORTED_NOT_VERIFIED",
         "note": "New shelf intake: reported identity, not a verified local label. No clinical profile linked.",
-        "integrationBlocker": "Exact local packaging, composition and clinical reference review required."
+        "integrationBlocker": "Exact local packaging, composition and clinical reference review required.",
+        "reportedManufacturerFollowup20261206": {
+          "source": "https://pillix.ir/medicine/med-7bcb",
+          "reportedManufacturer": "کیهان دارو شیمی",
+          "reportedAuthorizationHolder": "کیمیاکالای رازی",
+          "reportedLicenseExpiryPersian": "1403/09/24",
+          "status": "REPORTED_NOT_VERIFIED",
+          "note": "Historical secondary registry entry only; current license, exact local pack and storage unverified. Do not transfer to 10 mg strength.",
+          "verifiedLocalLabel": false,
+          "eligibleForClinicalMapping": false,
+          "clinicalApproved": false,
+          "labelVerified": false,
+          "dose": null
+        }
       }
     },
     {
