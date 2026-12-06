@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_medicine_candidates",
+  "baseCommit": "40432a20dedc1c2b73735812f835a049b5244ae4",
+  "baseline": {
+    "archive": "MANO-254-triaged-v8-review.zip",
+    "sha256": "1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe",
+    "count": 254,
+    "medicineUnits": 96,
+    "medicineCandidateUnits": 10,
+    "medicineAbsentFromArchive": 86
+  },
+  "rows": [
+    {
+      "productKey": "family:clobiotic-sina-5",
+      "scope": "Chloramphenicol ophthalmic solution 0.5%, 5 mL; check exact size",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/"
+      ],
+      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ciprosonate-sina-otic",
+      "scope": "Ciprofloxacin 0.3% + dexamethasone 0.1% otic suspension; not ophthalmic",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-گوشی-سیپروزونیت-0-3-0-1-ciprosonate-0-3-0-1-otic-drop/"
+      ],
+      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "scope": "Hydrocortisone 1% + acetic acid 2%, otic solution 10 mL; retailer title 1.2% is ambiguous",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-گوشی-اوتیسپت-1-2-oticept-1-2-otic-drop/"
+      ],
+      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:minophen-minoo",
+      "scope": "Acetaminophen oral solution 120 mg/5 mL, 60 mL; verify form and concentration, retailer says syrup",
+      "pages": [
+        "https://daroomaroo.com/product/شربت-استامینوفن-مینو-60-میلی-لیتر-acetaminophen-minoo-60ml-syrup/"
+      ],
+      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
