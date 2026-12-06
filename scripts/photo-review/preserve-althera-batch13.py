@@ -20,6 +20,7 @@ def validate(r,b):
     require(r["productKey"]==KEY and r["sourceImageUrl"]==URL and r["artifactId"]==ARTIFACT and r["archiveSha256"]==ARCHIVE,"source mismatch")
     require(all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","currentPackVerified")),"review boundary violated")
     require(0<len(b)<=12000000 and len(b)==r["bytes"] and sha(b)==r["sha256"],"invalid image bytes")
+    require((r["sha256"],r["width"],r["height"])==("cbfabebe625c3f8be393b0890619299df42c5816469045c9a00ae2755a5f9c2b",1280,720),"pinned source mismatch")
     with Image.open(io.BytesIO(b)) as img:
         require(img.format==FORMATS[Path(name).suffix] and img.size==(r["width"],r["height"]) and min(img.size)>=100 and img.width*img.height<=20000000,"invalid image dimensions or format")
         img.verify()
