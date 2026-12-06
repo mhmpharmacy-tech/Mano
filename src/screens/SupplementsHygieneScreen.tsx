@@ -16,6 +16,7 @@ import {
   Pill,
   Search,
   ShieldAlert,
+  ShieldCheck,
   Smile,
   Sparkles,
   Stethoscope,
