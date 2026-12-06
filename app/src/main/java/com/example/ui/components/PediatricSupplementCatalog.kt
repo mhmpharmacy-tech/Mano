@@ -669,6 +669,9 @@ object PediatricSupplementCatalog {
       "hyg_oral_teeth", "rec_oral_care" -> PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH
       "hyg_nose_eye_ear", "rec_nose_eye_ear" -> PediatricHygieneCatalogData.HYGIENE_NOSE_EYE_EAR
       "hyg_hands_nails_bottles", "rec_hands_nails_bottles" -> PediatricHygieneCatalogData.HYGIENE_HANDS_BOTTLES
+      "hyg_sun_eczema_scalp", "rec_sun_eczema_scalp" -> PediatricHygieneExtendedCatalogData.HYGIENE_SUN_ECZEMA_SCALP
+      "hyg_anti_lice", "rec_anti_lice" -> PediatricHygieneExtendedCatalogData.HYGIENE_ANTI_LICE
+      "hyg_feeding_baby_gear", "rec_feeding_baby_gear" -> PediatricHygieneExtendedCatalogData.HYGIENE_FEEDING_BABY_GEAR
       else -> null
     }
 
@@ -678,9 +681,12 @@ object PediatricSupplementCatalog {
       IranianCompareCategory("cmp_multi", "مولتی‌ویتامین و زینک", false, MULTIVITAMIN_AND_ZINC.variants),
       IranianCompareCategory("cmp_probiotic", "پروبیوتیک کودک", false, PROBIOTICS_DROPS_AND_SACHETS.variants),
       IranianCompareCategory("cmp_vit_ad", "ویتامین A+D و D3", false, VITAMIN_AD_D3.variants),
+      IranianCompareCategory("cmp_sun_eczema", "ضدآفتاب و اگزما", true, PediatricHygieneExtendedCatalogData.HYGIENE_SUN_ECZEMA_SCALP.variants),
+      IranianCompareCategory("cmp_anti_lice", "ضدشپش ایمن", true, PediatricHygieneExtendedCatalogData.HYGIENE_ANTI_LICE.variants),
       IranianCompareCategory("cmp_diaper", "کرم سوختگی پا", true, PediatricHygieneCatalogData.HYGIENE_DIAPER_BARRIER.variants),
-      IranianCompareCategory("cmp_bath", "شامپو و شوینده کودک", true, PediatricHygieneCatalogData.HYGIENE_BATH_SHAMPOO.variants),
-      IranianCompareCategory("cmp_oral", "خمیردندان کودک", true, PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH.variants),
+      IranianCompareCategory("cmp_bath", "شامپو، سیندت و مو", true, PediatricHygieneCatalogData.HYGIENE_BATH_SHAMPOO.variants),
+      IranianCompareCategory("cmp_oral", "مسواک و خمیردندان", true, PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH.variants),
+      IranianCompareCategory("cmp_feeding_gear", "شیشه‌شیر و پستانک", true, PediatricHygieneExtendedCatalogData.HYGIENE_FEEDING_BABY_GEAR.variants),
       IranianCompareCategory("cmp_saline", "بینی و سالین ۰٫۹٪", true, PediatricHygieneCatalogData.HYGIENE_NOSE_EYE_EAR.variants),
       IranianCompareCategory("cmp_bottle", "شیشه‌شوی و دست", true, PediatricHygieneCatalogData.HYGIENE_HANDS_BOTTLES.variants),
     )

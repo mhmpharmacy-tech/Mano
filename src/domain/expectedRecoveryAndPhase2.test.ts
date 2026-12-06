@@ -85,9 +85,9 @@ test('Phase 2 parent medication guards, device administration guides, and safe s
 
 test('Supplement topic filters, unified daily timing slots, and Base 1-3 vs Specialty formula filters stay consistent', () => {
   assert.equal(SUPPLEMENT_TOPIC_FILTERS.length, 6);
-  assert.equal(HYGIENE_TOPIC_FILTERS.length, 6);
+  assert.equal(HYGIENE_TOPIC_FILTERS.length, 9);
   assert.equal(new Set(SUPPLEMENT_TOPIC_FILTERS.map((t) => t.iconKey)).size, 6);
-  assert.equal(new Set(HYGIENE_TOPIC_FILTERS.map((t) => t.iconKey)).size, 6);
+  assert.equal(new Set(HYGIENE_TOPIC_FILTERS.map((t) => t.iconKey)).size, 9);
 
   const guideIds = new Set(SUPPLEMENTS_AND_HYGIENE_GUIDES.map((g) => g.id));
   for (const topic of SUPPLEMENT_TOPIC_FILTERS) {

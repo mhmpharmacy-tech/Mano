@@ -218,6 +218,216 @@
       "reviewVersion": "2026-12-03.pending",
       "reviewedAt": null,
       "displayAllowed": false
+    },
+    {
+      "productId": "acetaminophen-pediatric",
+      "displayNameFa": "استامینوفن خوراکی کودکان (قطره / شربت)",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_acetaminophen_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_acetaminophen_ir.jpg",
+      "sha256": "62dd6cb041a4d6b2e00ed253da732b0a843f99f27efe2ab88054b8e4428e5074",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric medication educational reference asset (physical Iranian brand cartons audited separately)",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی جهت آشنایی با گروه استامینوفن کودکان است؛ غلظت قطره (۱۰۰ mg/mL) و شربت (۱۲۰ mg/5mL) را همیشه روی بطری واقعی تطبیق دهید."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "ibuprofen-pediatric",
+      "displayNameFa": "ایبوپروفن خوراکی کودکان (سوسپانسیون)",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_ibuprofen_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_ibuprofen_ir.jpg",
+      "sha256": "ad48f62ff30d354f85a99b1d80a567b606c5cb224109d3fb0e12ec92269f492c",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric medication educational reference asset (100 vs 200 mg/5mL Iranian suspensions require bottle check)",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی سوسپانسیون ایبوپروفن کودکان است؛ غلظت بطری واقعی (۱۰۰ یا ۲۰۰ mg/5mL) را پیش از کشیدن با سرنگ بررسی کنید."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "ors-oral-rehydration",
+      "displayNameFa": "محلول خوراکی جبران کم‌آبی (ORS)",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_ors_sachet_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_ors_sachet_ir.jpg",
+      "sha256": "edfb59047c6d3228bf28de5b25511fb99ec8b435746ac66456302901ddb9fca1",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric ORS educational reference asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی ساشه ORS است؛ حجم دقیق آب جوشیده سردشده (۲۵۰ mL یا ۱ لیتر) را روی بسته واقعی خود بخوانید."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "otc-cough-cold-caution",
+      "displayNameFa": "داروهای سرفه و سرماخوردگی بدون نسخه (محدودیت سنی)",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_cough_caution_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_cough_caution_ir.jpg",
+      "sha256": "be379195853f9555f6edbaa543d964871da9cd935f33a089103219afd28cebc0",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric cough/cold safety reference asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی گروه هشدار شربت‌های سرماخوردگی و سرفه کودکان است و توصیه به مصرف خودسرانه محسوب نمی‌شود."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "antibiotic-suspensions-pediatric",
+      "displayNameFa": "سوسپانسیون‌های آنتی‌بیوتیک کودکان (نیازمند نسخه)",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_antibiotic_susp_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_antibiotic_susp_ir.jpg",
+      "sha256": "b4a43bb03de5cd2fa008b270fba8ed4d2c0274fe5d4278fa24f89cd6cad487ad",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric antibiotic suspension educational reference asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی گروه سوسپانسیون‌های آنتی‌بیوتیک نسخه‌ای است؛ نوع آنتی‌بیوتیک، شرایط یخچالی و طول دوره را فقط از روی نسخه و برچسب بطری تطبیق دهید."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "cetirizine-antihistamine-pediatric",
+      "displayNameFa": "سیتیریزین و آنتی‌هیستامین‌های نسل دوم کودکان",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_cetirizine_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_cetirizine_ir.jpg",
+      "sha256": "d2c0c2b3c6ca3ecd513a560dbd27ba4aa3241695376279c6e181ff40d69372f6",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric cetirizine/antihistamine educational reference asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی گروه شربت/قطره آنتی‌هیستامین کودکان است؛ نام ژنریک و حداقل سن مجاز روی بطری خود را بررسی کنید."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "saline-nasal-drops-spray",
+      "displayNameFa": "قطره و اسپری سدیم کلراید بینی کودک (سرم شست‌وشو)",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_saline_nasal_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_saline_nasal_ir.jpg",
+      "sha256": "551be2b1b59f6abb8a5aa4578721da6e8d44f2a4c6c9c980edae0cd2a8b5200e",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric saline nasal educational reference asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی سرم سدیم کلراید ۰٫۹٪ بینی است؛ مطمئن شوید روی بطری فقط Sodium Chloride 0.9% درج شده و داروی ضداحتقان ندارد."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "simethicone-dimethicone-drops",
+      "displayNameFa": "قطره سایمتیکون / دایمتیکون ضدنفخ شیرخوار",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_med_simethicone_ir.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_med_simethicone_ir.jpg",
+      "sha256": "fa8a35bac524f3d5b574243d74d92dd80815970fce4a1ccd37c0c9b1a586ac9e",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android pediatric simethicone educational reference asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر آموزشی قطره ضدنفخ سایمتیکون است؛ هرگز با قطره‌های ضداسپاسم ممنوع زیر ۶ ماه مانند دی‌سیکلومین اشتباه نشود."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "vitamin-d3-iron-drops",
+      "displayNameFa": "قطره‌های ویتامین D3 و آهن کودکان",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_prod_iron_liposomal.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_prod_iron_liposomal.jpg",
+      "sha256": "d601d6cafcd1200259222d502d14fc5286184ab55b4a33f5b1add08932922b15",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android representative iron/vitamin D3 drops educational asset (verified individual packshots exist in supplement catalog)",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر نمونه گروه قطره‌های ویتامین D3 و آهن است؛ میزان IU و mg آهن المنتال هر برند ایرانی روی بطری متفاوت است."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
+    },
+    {
+      "productId": "topical-zinc-vs-steroid-cream",
+      "displayNameFa": "کرم محافظ زینک اکساید در برابر پمادهای دارویی پوستی",
+      "category": "pediatric_medication",
+      "webPath": "/assets/images/img_hyg_diaper_cream.jpg",
+      "androidAssetPath": "app/src/main/res/drawable/img_hyg_diaper_cream.jpg",
+      "sha256": "f8fa347de18b234d17d188d2ac93e7a0e85c400f51f65811797c8a910f36ddba",
+      "imageOrigin": "educational_medical_illustration",
+      "confidenceTier": "educational_approved",
+      "sourceReference": "MANO Kid synced Web + Android representative topical barrier cream educational asset",
+      "representativeMapping": {
+        "isRepresentative": true,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": "تصویر نمونه کرم محافظ پوستی (زینک اکساید) است و جایگزین برچسب پمادهای نسخه‌ای کورتونی یا ضدقارچ نیست."
+      },
+      "reviewVersion": "2026-12-06.1",
+      "reviewedAt": "2026-12-06",
+      "displayAllowed": true
     }
   ]
 }

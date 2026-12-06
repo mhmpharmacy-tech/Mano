@@ -11,11 +11,14 @@ enum class SupplementTopicFilter(val id: String, val labelFa: String, val iconKe
 
 enum class HygieneTopicFilter(val id: String, val labelFa: String, val iconKey: String) {
   ALL("all", "همه بهداشت", "all"),
-  ORAL("hyg_oral_teeth", "دهان و دندان", "oral"),
-  SKIN_BATH("hyg_bath_skin", "حمام و بند ناف", "bath"),
+  SUN_ECZEMA("hyg_sun_eczema_scalp", "ضدآفتاب و اگزما", "sun_skin"),
+  ANTI_LICE("hyg_anti_lice", "ضدشپش ایمن", "anti_lice"),
+  ORAL("hyg_oral_teeth", "دهان و مسواک", "oral"),
+  FEEDING_GEAR("hyg_feeding_baby_gear", "شیشه‌شیر و پستانک", "feeding"),
+  SKIN_BATH("hyg_bath_skin", "حمام و مو", "bath"),
   DIAPER("hyg_diaper", "بهداشت پوشک", "diaper"),
   EAR_NOSE("hyg_nose_eye_ear", "بینی، چشم و گوش", "ear_nose"),
-  SANITATION("hyg_hands_nails_bottles", "دست، ناخن و شیشه", "sanitation"),
+  SANITATION("hyg_hands_nails_bottles", "وسایل و شست‌وشو", "sanitation"),
 }
 
 data class SupplementTimingScheduleSlot(

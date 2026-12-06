@@ -44,6 +44,11 @@ import {
   type DosageFormFilterId,
   type MedicationClinicalCategoryId,
 } from '../domain/productDisambiguation.ts';
+import {
+  SAFETY_TIER_FILTERS,
+  getMedicationBridgeBySlug,
+  type MedicationSafetyTier,
+} from '../domain/medicationClinicalBridge.ts';
 
 function ClinicalCategoryIcon({
   categoryId,
@@ -98,25 +103,37 @@ export const MedicinesScreen: React.FC = () => {
   const [query, setQuery] = useState('');
   const [clinicalCategoryFilter, setClinicalCategoryFilter] = useState<MedicationClinicalCategoryId>('all');
   const [dosageFormFilter, setDosageFormFilter] = useState<DosageFormFilterId>('all');
+  const [safetyTierFilter, setSafetyTierFilter] = useState<'all' | MedicationSafetyTier>('all');
   const [firstSlug, setFirstSlug] = useState(ALL_MEDICATIONS[0].slug);
   const [secondSlug, setSecondSlug] = useState(ALL_MEDICATIONS[2].slug);
 
   const filteredMeds = useMemo(() => {
     return ALL_MEDICATIONS.filter((m) => {
+      const bridge = getMedicationBridgeBySlug(m.slug);
       if (
         clinicalCategoryFilter !== 'all' &&
         resolveMedicationClinicalCategory(m.categoryFa, m.slug) !== clinicalCategoryFilter
       ) {
         return false;
       }
+      if (safetyTierFilter !== 'all' && bridge?.safetyTier !== safetyTierFilter) {
+        return false;
+      }
       const formHaystack = `${m.nameFa} ${m.genericNameEn} ${m.categoryFa} ${m.shortSummaryFa} ${m.aliasesSearchTermsFa.join(' ')}`;
       if (!matchesDosageFormFilter(formHaystack, dosageFormFilter)) return false;
       if (!query.trim()) return true;
       return (
-        scoreMatch(query, [m.nameFa, m.genericNameEn, m.categoryFa, ...m.aliasesSearchTermsFa]) > 0
+        scoreMatch(query, [
+          m.nameFa,
+          m.genericNameEn,
+          m.categoryFa,
+          ...m.aliasesSearchTermsFa,
+          ...(bridge?.searchableKeywordsFa ?? []),
+          bridge?.canonicalId ?? '',
+        ]) > 0
       );
     });
-  }, [query, clinicalCategoryFilter, dosageFormFilter]);
+  }, [query, clinicalCategoryFilter, dosageFormFilter, safetyTierFilter]);
 
   const firstMed = ALL_MEDICATIONS.find((m) => m.slug === firstSlug) ?? ALL_MEDICATIONS[0];
   const secondMed = ALL_MEDICATIONS.find((m) => m.slug === secondSlug) ?? ALL_MEDICATIONS[1];
@@ -260,12 +277,31 @@ export const MedicinesScreen: React.FC = () => {
               </button>
             ))}
           </div>
+
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-safety-tier-filters">
+            {SAFETY_TIER_FILTERS.map((tier) => (
+              <button
+                key={tier.id}
+                type="button"
+                data-testid={`med-tier-filter-${tier.id}`}
+                onClick={() => setSafetyTierFilter(tier.id)}
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+                  safetyTierFilter === tier.id
+                    ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-info)]/50'
+                }`}
+              >
+                <span>{tier.labelFa}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {filteredMeds.map((med) => {
             const clinicalCategory = resolveMedicationClinicalCategory(med.categoryFa, med.slug);
             const provenance = resolveAssetProvenance(med.slug, med.photoPath);
+            const bridge = getMedicationBridgeBySlug(med.slug);
             const differentiators = extractVariantDifferentiators(
               `${med.nameFa} ${med.shortSummaryFa} ${med.aliasesSearchTermsFa.join(' ')}`,
             ).slice(0, 3);
@@ -275,6 +311,12 @@ export const MedicinesScreen: React.FC = () => {
                 : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
                   ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
+            const tierBadgeClass =
+              bridge?.safetyTier === 'CRITICAL'
+                ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
+                : bridge?.safetyTier === 'CAUTION'
+                  ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                  : 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]';
 
             return (
               <button
@@ -290,6 +332,7 @@ export const MedicinesScreen: React.FC = () => {
                       src={med.photoPath}
                       alt={`تصویر نمونه داروی ${med.nameFa}`}
                       loading="lazy"
+                      decoding="async"
                       className="h-20 w-24 shrink-0 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] object-cover"
                     />
                   ) : (
@@ -327,6 +370,14 @@ export const MedicinesScreen: React.FC = () => {
                       >
                         {provenance.labelFa}
                       </span>
+                      {bridge ? (
+                        <span
+                          data-testid={`med-tier-badge-${med.slug}`}
+                          className={`rounded-md border px-2 py-0.5 text-xs font-bold ${tierBadgeClass}`}
+                        >
+                          {bridge.safetyTierLabelFa}
+                        </span>
+                      ) : null}
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}
@@ -358,6 +409,7 @@ export const MedicinesScreen: React.FC = () => {
               onClick={() => {
                 setClinicalCategoryFilter('all');
                 setDosageFormFilter('all');
+                setSafetyTierFilter('all');
                 setQuery('');
               }}
               className="mano-btn-primary text-xs"

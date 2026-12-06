@@ -89,6 +89,12 @@ function HygieneTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { ico
       return <Bath className={className} aria-hidden="true" />;
     case 'diaper':
       return <Baby className={className} aria-hidden="true" />;
+    case 'sun_skin':
+      return <Sun className={className} aria-hidden="true" />;
+    case 'anti_lice':
+      return <ShieldCheck className={className} aria-hidden="true" />;
+    case 'feeding':
+      return <Baby className={className} aria-hidden="true" />;
     case 'ear_nose':
       return <Ear className={className} aria-hidden="true" />;
     case 'sanitation':
@@ -114,6 +120,12 @@ function GuideTopicIcon({ guideId, className = 'h-3.5 w-3.5 shrink-0' }: { guide
       return <HygieneTopicIcon iconKey="bath" className={className} />;
     case 'hyg_diaper':
       return <HygieneTopicIcon iconKey="diaper" className={className} />;
+    case 'hyg_sun_eczema_scalp':
+      return <HygieneTopicIcon iconKey="sun_skin" className={className} />;
+    case 'hyg_anti_lice':
+      return <HygieneTopicIcon iconKey="anti_lice" className={className} />;
+    case 'hyg_feeding_baby_gear':
+      return <HygieneTopicIcon iconKey="feeding" className={className} />;
     case 'hyg_nose_eye_ear':
       return <HygieneTopicIcon iconKey="ear_nose" className={className} />;
     case 'hyg_hands_nails_bottles':

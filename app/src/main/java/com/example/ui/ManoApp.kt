@@ -1627,6 +1627,9 @@ fun ManoApp(
                   onBack = { navController.popBackStack() },
                   onNavigateAskPharmacist = { navController.navigate(AskPharmacistRoute("otc")) { launchSingleTop = true } },
                   onShowFeedback = viewModel::showToast,
+                  currentUser = currentUser,
+                  staffAccess = staffAccessStatus,
+                  onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
                 )
               }
 

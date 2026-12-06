@@ -188,7 +188,7 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 7);
+  assert.equal(report.verifiedCount, 17);
   assert.equal(report.pendingCount, 3);
 
   // Verify Bebelac 3 & Supramil 2 remain blocked from erroneous reconstructions

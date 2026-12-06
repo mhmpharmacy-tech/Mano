@@ -1,3 +1,10 @@
+import {
+  EXTENDED_BATH_SKIN_VARIANTS,
+  EXTENDED_DIAPER_VARIANTS,
+  EXTENDED_HYGIENE_CATALOGS,
+  EXTENDED_ORAL_TEETH_VARIANTS,
+} from './iranianPediatricHygieneExtended.ts';
+
 export interface PediatricIngredientRow {
   nameFa: string;
   amountPerDoseFa: string;
@@ -512,10 +519,11 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         storageOrSafetyNoteFa: 'پس از باز شدن در تیوب محکم بسته شود؛ جایگزین ضدقارچ تجویزی پزشک نیست.',
         searchAliases: 'هیدرودرم Hydroderm Baby کرم سوختگی پوشک پری بیوتیک',
       },
+      ...EXTENDED_DIAPER_VARIANTS,
     ],
   },
   hyg_bath_skin: {
-    formsBadgeFa: 'شامپو و شوینده کودک (فیروز، هیدرودرم بیبی، بیبی فرست)',
+    formsBadgeFa: 'شامپو، سیندت، لوسیون و گره‌بازکن (فیروز، هیدرودرم، سیوند، ایروکس، الیوکس)',
     timingHeadlineFa: 'حمام کوتاه ۵ تا ۱۰ دقیقه‌ای با آب ولرم ۳۷ درجه (۲ تا ۳ بار در هفته)',
     timingDetailsFa:
       'شوینده‌های سندت (Syndet) بدون سولفات و با pH خنثی حدود ۵٫۵ سد چربی پوست نوزاد را حفظ می‌کنند. ظرف ۳ دقیقه پس از خشک‌کردن ملایم، مرطوب‌کننده بدون عطر بزنید.',
@@ -578,10 +586,11 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         storageOrSafetyNoteFa: 'هرگز کودک را حتی یک لحظه در وان تنها نگذارید و دمای آب را با پشت مچ دست تست کنید.',
         searchAliases: 'بیبی فرست Baby First سی گل شامپو بدن کودک نوزاد',
       },
+      ...EXTENDED_BATH_SKIN_VARIANTS,
     ],
   },
   hyg_oral_teeth: {
-    formsBadgeFa: 'خمیردندان و مراقبت دهان (فیروز، بیبی فرست / سی‌گل)',
+    formsBadgeFa: 'خمیردندان، مسواک کودک و محافظ (فیروز، سی‌گل، بیبی‌لند)',
     timingHeadlineFa: 'روزی ۲ بار (صبح و به‌ویژه شب پیش از خواب پس از آخرین وعده)',
     timingDetailsFa:
       'طبق راهنمای AAPD و AAP، با رویش اولین دندان شیری تا ۳ سالگی مقدار خمیردندان فلورایددار در حد «یک دانه برنج» و از ۳ تا ۶ سالگی «یک نخود کوچک» با نظارت والدین توصیه می‌شود.',
@@ -625,6 +634,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         storageOrSafetyNoteFa: 'هرگز کودک را با شیشه‌شیر یا آبمیوه نخوابانید؛ این مهم‌ترین عامل پوسیدگی زودرس دندان‌های شیری است.',
         searchAliases: 'سی گل بیبی فرست Seagull Baby First خمیردندان ژل دندان نوزاد زایلیتول',
       },
+      ...EXTENDED_ORAL_TEETH_VARIANTS,
     ],
   },
   hyg_nose_eye_ear: {
@@ -718,6 +728,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
       },
     ],
   },
+  ...EXTENDED_HYGIENE_CATALOGS,
 };
 
 const GUIDE_ID_ALIASES: Record<string, string> = {
@@ -731,6 +742,9 @@ const GUIDE_ID_ALIASES: Record<string, string> = {
   rec_oral_care: 'hyg_oral_teeth',
   rec_nose_eye_ear: 'hyg_nose_eye_ear',
   rec_hands_nails_bottles: 'hyg_hands_nails_bottles',
+  rec_sun_eczema_scalp: 'hyg_sun_eczema_scalp',
+  rec_anti_lice: 'hyg_anti_lice',
+  rec_feeding_baby_gear: 'hyg_feeding_baby_gear',
 };
 
 export function getIranianCatalogForGuideId(id: string): IranianGuideProductCatalog | undefined {
@@ -760,9 +774,12 @@ export const IRANIAN_COMPARE_CATEGORIES: IranianCompareCategory[] = [
   { id: 'cmp_multi', labelFa: 'مولتی‌ویتامین و زینک', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_zinc_multi.variants },
   { id: 'cmp_probiotic', labelFa: 'پروبیوتیک کودک', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_probiotic.variants },
   { id: 'cmp_vit_ad', labelFa: 'ویتامین A+D و D3', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_vit_ad_d3.variants },
+  { id: 'cmp_sun_eczema', labelFa: 'ضدآفتاب و اگزما', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_sun_eczema_scalp.variants },
+  { id: 'cmp_anti_lice', labelFa: 'ضدشپش ایمن', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_anti_lice.variants },
   { id: 'cmp_diaper', labelFa: 'کرم سوختگی پا', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_diaper.variants },
-  { id: 'cmp_bath', labelFa: 'شامپو و شوینده کودک', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_bath_skin.variants },
-  { id: 'cmp_oral', labelFa: 'خمیردندان کودک', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_oral_teeth.variants },
+  { id: 'cmp_bath', labelFa: 'شامپو، سیندت و مو', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_bath_skin.variants },
+  { id: 'cmp_oral', labelFa: 'مسواک و خمیردندان', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_oral_teeth.variants },
+  { id: 'cmp_feeding_gear', labelFa: 'شیشه‌شیر و پستانک', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_feeding_baby_gear.variants },
   { id: 'cmp_saline', labelFa: 'بینی و سالین ۰٫۹٪', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_nose_eye_ear.variants },
   { id: 'cmp_bottle', labelFa: 'شیشه‌شوی و دست', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_hands_nails_bottles.variants },
 ];
