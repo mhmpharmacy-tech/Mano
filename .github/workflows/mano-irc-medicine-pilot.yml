@@ -1,0 +1,28 @@
+name: MANO IRC medicine packaging pilot
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261206-irc-medicine-pilot.json'
+      - 'scripts/photo-review/acquire-irc-medicine-pilot.py'
+      - '.github/workflows/mano-irc-medicine-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-irc-medicine-pilot.py "$RUNNER_TEMP/irc-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: irc-medicine-packshots-unverified
+          path: ${{ runner.temp }}/irc-review/
+          retention-days: 7
+          if-no-files-found: error
