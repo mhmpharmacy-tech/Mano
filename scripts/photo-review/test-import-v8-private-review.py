@@ -33,4 +33,18 @@ class OverlayTests(unittest.TestCase):
         rows=[{"productKey":"family:a"}]
         self.assertEqual(m.add_representatives(rows,[p,q],set()),0)
         self.assertNotIn("representativeFor",rows[0])
+    def test_calcicare_only_pinned_exact_source_and_no_override(self):
+        pin="6b4b0986c227d5a2c0c5e61e39f385acc3ad40eadc1276111755842313882269"
+        a={"key":m.CALCICARE_SOURCE,"name":"Calcicare","group":"supplement","reportedIdentity":{"pack":"200 میلی‌لیتر"},"duplicateCandidates":[m.CALCICARE_TARGET]}
+        b={"key":m.CALCICARE_TARGET,"name":"Calcicare legacy","group":"supplement","pack":"200 mL","duplicateCandidates":[m.CALCICARE_SOURCE]}
+        def rows():return [{"productKey":m.CALCICARE_SOURCE,"originalSha256":m.CALCICARE_ORIGINAL}]
+        r=rows()
+        self.assertEqual(m.add_calcicare_reference(r,[a,b],set(),set(),pin),1)
+        self.assertEqual(r[0]["representativeFor"],[m.CALCICARE_TARGET])
+        for prior,held,pkg in [({m.CALCICARE_TARGET},set(),pin),(set(),{m.CALCICARE_TARGET},pin),(set(),set(),"other")]:
+            self.assertEqual(m.add_calcicare_reference(rows(),[a,b],prior,held,pkg),0)
+        self.assertEqual(m.add_calcicare_reference([{"productKey":m.CALCICARE_SOURCE,"originalSha256":"wrong"}],[a,b],set(),set(),pin),0)
+        self.assertEqual(m.add_calcicare_reference(rows(),[a,dict(b,pack="150 mL")],set(),set(),pin),0)
+        self.assertEqual(m.add_calcicare_reference(rows(),[a,dict(b,sourceStatus="conflict")],set(),set(),pin),0)
+        self.assertEqual(m.add_calcicare_reference(rows()+[{"productKey":m.CALCICARE_TARGET}],[a,b],set(),set(),pin),0)
 if __name__=="__main__":unittest.main()

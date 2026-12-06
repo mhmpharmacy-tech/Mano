@@ -46,6 +46,27 @@ def medicine_identity(p):
     i=p.get("reportedIdentity") or {}
     fields=tuple(i.get(k) for k in ("active","form","strength"))
     return fields if all(isinstance(v,str) and v.strip() for v in fields) else None
+CALCICARE_SOURCE="family:kharazmi-calcicare-200"
+CALCICARE_TARGET="base:kharazmi-calcicare"
+CALCICARE_ORIGINAL="b8fdae66e1fcedb3229083b583f58bc2859539dd9b2f398d1786e3bfcc3a036d"
+def add_calcicare_reference(rows,items,prior,held,package_sha):
+    # Narrow image-evidence mapping only; no clinical or catalog identity merge.
+    if package_sha!="6b4b0986c227d5a2c0c5e61e39f385acc3ad40eadc1276111755842313882269":return 0
+    by_key={p["key"]:p for p in items}
+    a,b=by_key.get(CALCICARE_SOURCE),by_key.get(CALCICARE_TARGET)
+    if not a or not b:return 0
+    direct={r["productKey"] for r in rows}|prior|held
+    if CALCICARE_TARGET in direct:return 0
+    if any(CALCICARE_TARGET in r.get("representativeFor",[]) for r in rows):return 0
+    if a.get("group")!="supplement" or b.get("group")!="supplement" or a.get("sourceStatus")=="conflict" or b.get("sourceStatus")=="conflict":return 0
+    if b.get("pack")!="200 mL" or (a.get("reportedIdentity") or {}).get("pack")!="200 میلی‌لیتر":return 0
+    if CALCICARE_TARGET not in a.get("duplicateCandidates",[]) or CALCICARE_SOURCE not in b.get("duplicateCandidates",[]):return 0
+    for r in rows:
+        if r["productKey"]==CALCICARE_SOURCE and r.get("originalSha256")==CALCICARE_ORIGINAL:
+            r["representativeFor"]=[CALCICARE_TARGET]
+            r["representativeName"]=a["name"]
+            return 1
+    return 0
 def add_representatives(rows,items,prior):
     by_key={p["key"]:p for p in items}
     direct={r["productKey"] for r in rows}|prior
@@ -69,7 +90,7 @@ def verify(package,root):
     catalog={r["key"] for r in items}
     need(len(catalog)==len(items),"duplicate catalog identity")
     prior=existing(root)
-    payload={}; rows=[]; keys=set(); hashes=set(); counts={}
+    payload={}; rows=[]; keys=set(); hashes=set(); counts={}; held=set()
     Image.MAX_IMAGE_PIXELS=20_000_000
     with ZipFile(package) as z:
         names=z.namelist()
@@ -90,11 +111,13 @@ def verify(package,root):
                 im.load()
             keys.add(k);hashes.add(h)
             outcome=eligible(r,catalog,prior);counts[outcome]=counts.get(outcome,0)+1
+            if outcome=="held":held.add(k)
             if outcome!="stage":continue
             payload[name]=raw
             rows.append(dict(r,productionDisplayAllowed=False,visualDisposition="packshot_candidate",relativePath=name))
     need(len(keys)==len(hashes)==expected_count and counts.get("held")==HOLD_COUNTS.get(package_sha,26) and counts.get("unmapped_hygiene")==7,"archive scope mismatch")
-    counts["representativeAliases"]=add_representatives(rows,items,prior)
+    counts["representativeAliases"]=add_representatives(rows,items,prior|held)
+    counts["representativeAliases"]+=add_calcicare_reference(rows,items,prior,held,package_sha)
     return {"schemaVersion":1,"mode":"private_bulk_packshot_review_only","packageSha256":package_sha,"entries":rows},payload,counts
 def stage(package,root,write=False):
     manifest,payload,counts=verify(package,root)
