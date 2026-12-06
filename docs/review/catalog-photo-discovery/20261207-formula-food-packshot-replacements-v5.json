@@ -150,5 +150,56 @@
       "medicineAbsentFromArchive": 88
     },
     "limitations": "Review only. Age markings match prior front pack; not a clinical feeding recommendation. Different artwork; full formulation, weight, label and reuse permission pending. Archive coverage is not runtime coverage. Old bytes preserved."
+  },
+  "followupArchiveRecovery": {
+    "archive": "MANO-253-triaged-v7-review.zip",
+    "sha256": "a50d45a87faa807cfac9023720133384b7c888a5c38547b6158d059814a388ac",
+    "bytes": 10982423,
+    "imageBytes": 8775256,
+    "count": 253,
+    "uniqueFileHashes": 253,
+    "uniqueOriginalHashes": 252,
+    "candidateReviewOnly": 227,
+    "held": 26,
+    "sourceArtifactId": 15845813965,
+    "sourceRunId": 47344069785,
+    "recovered": [
+      {
+        "key": "family:bsk-liposofer-forte-30",
+        "sha256": "4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:chymublock-kimazi-5",
+        "sha256": "bb95ac32edffb3403bf7c4853621f1cf23c6cc88f7db236fca2e961060f86741",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:chymublock-kimazi-10",
+        "sha256": "680769a759d55bceb5bffa07199b236d0fb206d7c86ea8ea910290b144e77c35",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "groupCoverage": {
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 220,
+      "held": 26,
+      "absentFromArchive": 149,
+      "additionalUnmappedHygieneKeys": 7,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 10,
+      "medicineAbsentFromArchive": 86
+    },
+    "limitations": "Three prior review derivatives recovered, not newly acquired original photographs. Chymublock 5 and 10 are distinct strength-specific crops of one shared original; original bytes were not independently reverified in this stage. No reuse permission, full label approval, clinical approval or runtime import."
   }
 }
