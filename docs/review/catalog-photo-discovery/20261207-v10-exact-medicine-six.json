@@ -14,7 +14,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:behzinc-behvazan-oint-30",
@@ -26,7 +26,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:rhinop-spray-09",
@@ -77,5 +77,70 @@
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "runId": 47710424446,
+    "artifactId": 16013012305,
+    "attempted": 6,
+    "acquired": 2,
+    "added": 1,
+    "excluded": [
+      {
+        "key": "family:pimoderm-tehranchemie-cream-30",
+        "reason": "retailer watermark"
+      },
+      {
+        "key": "family:rhinop-spray-09",
+        "reason": "not acquired"
+      },
+      {
+        "key": "family:dicolic-gut-kharazmi",
+        "reason": "not acquired"
+      },
+      {
+        "key": "family:trimizan-behvazan-oint-15",
+        "reason": "not acquired"
+      },
+      {
+        "key": "family:airokast-abidi-5-chew",
+        "reason": "not acquired"
+      }
+    ],
+    "archive": "MANO-261-triaged-v11-review.zip",
+    "sha256": "91cd5c44c3c0d7bb02011fd8198421412dd204faf65975956ca7cc4be019a4f9",
+    "bytes": 12984543,
+    "imageBytes": 9463414,
+    "candidateReviewOnly": 235,
+    "held": 26,
+    "addedEntry": {
+      "productKey": "family:behzinc-behvazan-oint-30",
+      "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "originalSha256": "80a903ad84d8309921b399726a8d862ed09642537eb4620885a909af9eee9ddd",
+      "bytes": 38436,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    "coverage": {
+      "imageUnits": 395,
+      "candidate": 228,
+      "held": 26,
+      "absent": 141,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 16,
+      "medicineAbsent": 80
+    }
+  },
+  "offlineImportVerification": {
+    "fixtureArtifactId": 16012384047,
+    "importerSha256": "a0155410053149031913830018868eedd0bdd70a45151c216eba244589e9eaba",
+    "unitTestsPassed": 6,
+    "staged": 224,
+    "aliases": 29,
+    "overlayBytes": 8009714,
+    "overlaySha256": "5885a83d084ca54f989230568b650c6406929c5e05227396c9f55166235ebf40",
+    "limitations": "Verified tracked-input fixture, not full build; no approvals or deployment."
+  }
 }
