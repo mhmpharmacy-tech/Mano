@@ -134,5 +134,20 @@
       "absent": 138
     },
     "limitations": "Archive integrity verified offline; full label/reuse and runtime approval pending."
+  },
+  "offlineImportVerification": {
+    "fixtureArtifactId": 16015157518,
+    "importerSha256": "fc0f374b507b9ef6ebe27546c8307edd0f0fdc037a1e435ddbf55294d46cb923",
+    "staged": 228,
+    "aliases": 30,
+    "vioneStaged": true,
+    "imageBytes": 8152402,
+    "overlayBytes": 8189860,
+    "overlaySha256": "1f676b8a53052f36094fa2f2a9039b3973aa91a95e5c920d7437bff05c56896b",
+    "unitTestsPassed": 6,
+    "gitIgnored": true,
+    "repeatRejected": true,
+    "allHashesVerified": true,
+    "limitation": "Actual pinned archive and locally patched importer on 50 verified tracked inputs, not a full browser or Android test. Prior fixed hold-count assumption rejected V14; now V14 requires exactly 25 held images."
   }
 }
