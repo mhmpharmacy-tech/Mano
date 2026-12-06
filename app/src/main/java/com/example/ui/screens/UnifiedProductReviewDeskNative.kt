@@ -369,7 +369,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
   }
  }
  val standardDosing=remember(p,registry){
-  if(p.opt("clinicalApproved")==true&&p.opt("labelVerified")==true) iranianStandardDosingMatch(p,registry) else null
+  if(p.opt("clinicalApproved")==true&&p.opt("labelVerified")==true) iranianStandardDosingMatch(p,registry,items) else null
  }
  if(standardDosing!=null){
   Surface(
