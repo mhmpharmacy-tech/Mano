@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-06",
+  "items": [
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "sourcePage": "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+      "references": [
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/08/c7830b-150x150.webp",
+          "role": "front_carton",
+          "observed": "White carton with green and dark-blue panels, Persian Plus branding."
+        },
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/08/3c5579-150x150.webp",
+          "role": "carton_and_bottle",
+          "observed": "Peliom+ Plus and dark bottle with white cap; green/dark-blue layout."
+        },
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/08/df8a5c-150x150.webp",
+          "role": "side_panel",
+          "observed": "Small-print panel not readable at available resolution."
+        }
+      ],
+      "alternateReference": {
+        "url": "https://rx1.ir/wp-content/uploads/2025/01/generated-644e46f1105d4dec9a9c4b19c508226f.watermarked.webp",
+        "observed": "Large retailer-served image shows 120 mL and Plus, but generated filename and distorted small print suggest possible reconstruction; not independent physical pack evidence."
+      },
+      "limitation": "No readable quantitative extract label. Existing P0 identity conflict remains."
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "sourcePage": "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
+      "references": [
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
+          "role": "front_carton",
+          "observed": "Red Dayonix Irofix Drops carton; no visible Forte designation; exact volume and strengths not established from thumbnail."
+        },
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/11/a14385-150x150.webp",
+          "role": "back_panel",
+          "observed": "Supplement information panel; small text not reliably legible."
+        }
+      ],
+      "limitation": "Do not infer dose, strength or interchangeability with Forte from colour or thumbnail."
+    }
+  ],
+  "acquisition": "150x150 retailer images visually inspected in web view; direct larger URL candidates not accessible. No image bytes downloaded or persisted, no reconstruction performed.",
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false
+}

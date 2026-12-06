@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "feroglobin-b12-front",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-b12-liquid-200"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2025/01/87adce-150x150.webp",
+      "page": "https://darunex.com/product/ferroglobin-b-12-syrup/",
+      "observed": "Red and white B12 carton, no green Plus band. Front thumbnail only."
+    },
+    {
+      "id": "feroglobin-b12-back",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-b12-liquid-200"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2025/01/1989cb-768x768.webp",
+      "page": "https://darunex.com/product/ferroglobin-b-12-syrup/",
+      "observed": "200 mL back panel, iron 20 mg per 10 mL, below 25 C, do not refrigerate, use within 3 months after opening."
+    },
+    {
+      "id": "feroglobin-plus-front",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-plus-liquid-200"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2025/01/8fd0e9-600x600.webp",
+      "page": "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/",
+      "observed": "Feroglobin Liquid PLUS with green band, Biotin & Choline, distinct from B12."
+    },
+    {
+      "id": "feroglobin-plus-side",
+      "productKeys": [
+        "family:vitabiotics-feroglobin-plus-liquid-200"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2025/01/d3ba4d-768x768.webp",
+      "page": "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/",
+      "observed": "Side panel Persian Plus lettering, 200 mL, green band."
+    }
+  ],
+  "scope": "Distinct Iranian-market retail packaging evidence; not current physical pack verification or approval."
+}
