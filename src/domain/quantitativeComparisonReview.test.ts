@@ -23,9 +23,9 @@ test('quantitative comparisons use exact recorded names, units, volume basis and
   if(matches.length)expected.push({leftId:a.id,rightId:b.id,leftKey:a.productKey,rightKey:b.productKey,matches});
  }
  assert.deepEqual(comparison.pairs,expected);
- assert.equal(comparison.pairs.length,7);
- assert.equal(new Set(comparison.pairs.map(p=>[p.leftKey,p.rightKey].sort().join('|'))).size,5);
- assert.equal(comparison.pairs.reduce((n,p)=>n+p.matches.length,0),24);
+ assert.equal(comparison.pairs.length,5);
+ assert.equal(new Set(comparison.pairs.map(p=>[p.leftKey,p.rightKey].sort().join('|'))).size,3);
+ assert.equal(comparison.pairs.reduce((n,p)=>n+p.matches.length,0),22);
  for(const p of comparison.pairs){
   assert.ok(compareUnifiedProducts([p.rightKey,p.leftKey]));
   const l=display.rows.find(r=>r.id===p.leftId)!,r=display.rows.find(r=>r.id===p.rightId)!;
@@ -50,7 +50,8 @@ test('unknowns, ranges, CFU, unmatched volume and ambiguous chemical forms never
 
 test('excluded conflict comparisons retain original evidence rows and cannot be reopened by reversing keys',()=>{
  const removed=comparison.identityGateReconciliation.excludedPairs;
- assert.equal(removed.length,7);assert.equal(removed.reduce((n,p)=>n+p.matchCount,0),17);
+ assert.equal(removed.length,9);assert.equal(removed.reduce((n,p)=>n+p.matchCount,0),19);
+ assert.equal(removed.filter(p=>p.blockedKeys.includes('base:sanostol-plus-iron')).length,2);
  for(const p of removed){
   assert.ok(p.blockedKeys.length);assert.equal(compareUnifiedProducts([p.leftKey,p.rightKey]),null);assert.equal(compareUnifiedProducts([p.rightKey,p.leftKey]),null);
   for(const [id,key] of [[p.leftId,p.leftKey],[p.rightId,p.rightKey]]){assert.ok(display.rows.some(r=>r.id===id&&r.productKey===key));assert.ok(unifiedProductReview.items.some(r=>r.key===key));}
