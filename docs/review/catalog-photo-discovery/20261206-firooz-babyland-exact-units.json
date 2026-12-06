@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "mode": "candidate_units_only",
+  "baseCommit": "a849b2f91c3515efe051d7a72112f8b8ec5e4a3f",
+  "rows": [
+    {
+      "productKey": "hyg_babyland_brush_378",
+      "parentCatalogId": "hyg_babyland_brush_0_2",
+      "scope": "Babyland learning toothbrush 378, 0–2 years",
+      "pages": [
+        "https://mer30daru.com/product/3557/baby-land-kids-learning-toothbrush/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_babyland_brush_379",
+      "parentCatalogId": "hyg_babyland_brush_2_5",
+      "scope": "Babyland Kids toothbrush 379, 3–5 years",
+      "pages": [
+        "https://ebneyamin.ir/Store/مسواک-کودک-بی-بی-لند-5_3/",
+        "https://darumika.com/product/مسواک-کودک-کد-379-kids-toothbrush-code-379/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_firooz_plain_oil_200",
+      "parentCatalogId": "hyg_firooz_lotion_oil",
+      "scope": "Firooz plain baby oil, 200 mL",
+      "pages": [
+        "https://sabads.com/product/firooz-moisturizing-baby-oil/",
+        "https://daroozhi.com/product/firooz-baby-body-oil-200ml/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_firooz_lotion_200",
+      "parentCatalogId": "hyg_firooz_lotion_oil",
+      "scope": "Firooz baby lotion 200 mL; distinguish from shea/cocoa variant",
+      "pages": [
+        "https://digionlinepharmacy.com/product/لوسیون-بچه-فیروز/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_firooz_lavender_oil_200",
+      "parentCatalogId": "hyg_firooz_lotion_oil",
+      "scope": "Firooz lavender baby oil 200 mL",
+      "pages": [
+        "https://rx1.ir/product/روغن-بدن-کودک-فیروز-حاوی-عصاره-اسطوخود/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_babyland_bottle_cleanser_500",
+      "parentCatalogId": "hyg_babyland_nipple_toy_care",
+      "scope": "Babyland baby bottle and dish cleanser 500 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/مایع-شوینده-شیشه-شیر-و-ظروف-کودک-بیبی-لن/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_babyland_toy_cleanser_500",
+      "parentCatalogId": "hyg_babyland_nipple_toy_care",
+      "scope": "Babyland surface and toy cleaner 500 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/محلول-پاک-کننده-سطوح-و-اسباب-بازی-کودک-ب/"
+      ],
+      "identityCheck": "Check exact product name, model, size, age label where applicable; reject shelf and other variants. Candidate key is not a new runtime SKU.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "policy": "Preserve existing catalog IDs. Candidate keys for combined product rows require separate catalog migration and label review before runtime import. The code 379 age label is corrected to 3–5 years in both clients; current sources are retailers, full label verification pending."
+}

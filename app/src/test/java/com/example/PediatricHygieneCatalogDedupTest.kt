@@ -129,4 +129,11 @@ class PediatricHygieneCatalogDedupTest {
       assertEquals("Unverified image for $id", 0, variant.photoResId)
     }
   }
+  @Test
+  fun babylandCode379HasExactAgeRange() {
+    val variant = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }.first { it.id == "hyg_babyland_brush_2_5" }
+    assertEquals("۳ تا ۵ سال", variant.ageRangeFa)
+    assertTrue(variant.brandMakerFa.contains("کد ۳۷۹"))
+    assertTrue(!variant.nameFa.contains("+۶"))
+  }
 }

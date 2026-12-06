@@ -159,3 +159,12 @@ test('conflicting hygiene packshots remain unavailable until exact identity is v
     assert.equal(variant.photoPath, '', `Unverified image for ${id}`);
   }
 });
+
+
+test('Babyland code 379 is scoped to ages 3–5 while retaining the existing catalog ID', () => {
+  const variant = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap(c => c.variants).find(v => v.id === 'hyg_babyland_brush_2_5');
+  assert.ok(variant);
+  assert.equal(variant.ageRangeFa, '۳ تا ۵ سال');
+  assert.ok(variant.brandMakerFa.includes('کد ۳۷۹'));
+  assert.ok(!variant.nameFa.includes('+۶'));
+});
