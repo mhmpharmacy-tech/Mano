@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "sourcePackageSha256": "277db3dec79d9a9a2f7e05d50ded6fecd0030dab37511feb7f0ab4d56bfd4f62",
+  "optimizedPackage": {
+    "filename": "MANO-214-static-webp-optimized.zip",
+    "sha256": "741fe9de558c3f36909aa8bc3782007b0f51894eed99b2ea02bdaa996d5b7b03",
+    "bytes": 7173058,
+    "location": "local_package_not_committed"
+  },
+  "summary": {
+    "count": 214,
+    "beforeBytes": 11497046,
+    "afterBytes": 6862226,
+    "savedPercent": 40.31,
+    "reencoded": 208,
+    "retained": 6,
+    "minPSNR": 36.23,
+    "medianBytes": 26877,
+    "maxBytes": 117132,
+    "gifFiles": 0,
+    "animatedFiles": 0,
+    "duplicateDigests": 0
+  },
+  "policy": {
+    "displayFormat": "static WebP only for new bulk derivatives",
+    "dimensions": "preserve existing dimensions; do not upscale",
+    "quality": "PSNR >=36 dB; strong-edge mean absolute error <=5 for re-encoded images",
+    "theme": "warm neutral (#FBF9F4) shared design-token viewer frame, object-contain; no recoloring or invented packaging",
+    "dedup": "SHA256 exact duplicates blocked; visually similar variants require identity review",
+    "approval": "All unapproved, Iranian pack identity and rights pending; no public asset commits"
+  }
+}
