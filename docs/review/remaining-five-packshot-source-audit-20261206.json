@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "mode": "review_only",
+  "acquisition": {
+    "runId": 47627057950,
+    "artifactId": 15977639014,
+    "archiveSha256": "41d2c5c38535df590a73ed45a26437b1d530771db31c82a2129dd4713645bec5",
+    "result": "ALL_THREE_HTTP_403",
+    "filesAcquired": 0,
+    "decision": "Stop repeating failed official image downloads; use independent exact local pack evidence or explicitly identified reconstruction for review."
+  },
+  "remaining": [
+    {
+      "key": "family:nan-ar-iran-370",
+      "source": "https://www.nestle.ir/fa/brands/nan-ar",
+      "referenceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "evidence": "Manufacturer table: 370 g, Iran. Source image visually accessible via indexed image result: white tin, blue band, Persian NAN AR branding. No source bytes transferred; direct local network DNS failed. Reject 400g foreign alternative.",
+      "status": "EXACT_REFERENCE_VISIBLE_FILE_UNAVAILABLE"
+    },
+    {
+      "key": "family:nan-comfort",
+      "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "alternate": "https://rotbe1.ir/shop/شیر-خشک-کامفورت-نان نستله-400-گرم/product_10437439",
+      "evidence": "Manufacturer: 400 g Iran. Retail listing matches mass but not verified image. Egyptian Comfort image is not exact Iranian Expertpro evidence.",
+      "status": "SOURCE_CONFIRMED_FILE_UNAVAILABLE"
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "source": "https://www.nestle.ir/fa/brands/nan-lf",
+      "alternate": "https://daroomaroo.com/product/شیر-خشک-نان-اکسپرت-پرو-ال-اف-فاقد-لاکتو/",
+      "evidence": "Manufacturer: 400 g Netherlands. Retailer reports Swiss maker; actual package origin unverified. Do not equate with AL110.",
+      "status": "SOURCE_CONFLICT_FILE_UNAVAILABLE"
+    },
+    {
+      "key": "family:nan-althera",
+      "source": "https://daroomaroo.com/importer/نستله-ایران/",
+      "alternate": "https://www.nahdionline.com/en-sa/althera-cows-milk-protein-allergy-400g/pdp/101748051",
+      "evidence": "Iran listing names Althera by NAN. Saudi Althera 400g with Arabic/English artwork is not proven Iranian variant. Retain existing formulation conflict.",
+      "status": "LOCAL_PACKAGE_UNVERIFIED"
+    },
+    {
+      "key": "family:tamavir-60-75",
+      "source": "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+      "alternate": "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/",
+      "evidence": "Local listing reports oseltamivir powder for suspension 60 mg/5 mL, 75 mL, Tosee Bazargani Darouei Sobhan. Foreign Tamivir 6 mg/mL 60 mL is not interchangeable evidence. Exact carton unknown; no reconstruction from an unrelated box.",
+      "status": "LOCAL_PACKAGE_UNVERIFIED"
+    }
+  ],
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "reconstructedAssets": 0
+}
