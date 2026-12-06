@@ -33,6 +33,7 @@ def verify():
     require(m["schemaVersion"] == 1 and m["mode"] == "review_only" and len(m["entries"]) == 1, "bad manifest")
     r = m["entries"][0]
     require(r["productKey"] == KEY and r["file"] == NAME and r["sourceImageUrl"] == URL and r["artifactId"] == ARTIFACT and r["archiveSha256"] == ARCHIVE, "provenance mismatch")
+    require(r["sha256"] == "2f5bafa7fe66bce500024b41f1f5fcdb6e9e8c56ab648883629e8b34c0bd01aa" and (r["width"], r["height"]) == (600,600), "pinned source mismatch")
     require(all(r[f] is False for f in ("photoApproved","labelVerified","clinicalApproved","runtimeImported")), "review-only boundary violated")
     require({p.name for p in OUT.iterdir()} == {NAME,"manifest.json"}, "unexpected files")
     validate_image((OUT/NAME).read_bytes(), r)
