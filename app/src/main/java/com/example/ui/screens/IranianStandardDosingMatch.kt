@@ -18,7 +18,7 @@ internal data class IranianStandardDosingMatch(
   val ageLimitFa: String,
   val intervalFa: String,
   val safetyNoteFa: String,
-  val requiresPharmacistApproval: Boolean = false,
+  val requiresPharmacistApproval: Boolean = true,
   val calibratedFormulationId: LiquidFormulationId? = null,
 )
 
@@ -53,7 +53,15 @@ private val IRON_15_ML = Regex("""15\s*mg\s*/\s*(?:1\s*)?ml""")
 internal fun iranianStandardDosingMatch(
   p: JSONObject,
   conflictRegistry: JSONObject?,
+  validatedRows: List<JSONObject> = emptyList(),
 ): IranianStandardDosingMatch? {
+  // Product-specific dosing is not permitted by a reported identity or caller-supplied flags.
+  if (p.opt("clinicalApproved") != true || p.opt("labelVerified") != true ||
+    !nativeIdentityRegistryReady(conflictRegistry, validatedRows)) return null
+  val canonical = validatedRows.singleOrNull { it.optString("key") == p.optString("key") } ?: return null
+  if (canonical.opt("clinicalApproved") != true || canonical.opt("labelVerified") != true ||
+    canonical.optString("group") != p.optString("group") || canonical.optString("sourceStatus") != p.optString("sourceStatus") ||
+    canonical.optJSONObject("reportedIdentity")?.toString() != p.optJSONObject("reportedIdentity")?.toString()) return null
   if (p.optString("group") !in setOf("medicine", "supplement")) return null
   if (p.optString("sourceStatus") in setOf("conflict", "pending")) return null
   if (nativeCatalogIdentityConflict(p.optString("key"), conflictRegistry) != null) return null
@@ -66,7 +74,7 @@ internal fun iranianStandardDosingMatch(
   if (active.contains("+") || active.contains(" و ") || active.contains("،")) return null
 
   if (active == "استامینوفن") {
-    if (ACET_100.containsMatchIn(strength) && form.contains("قطره")) {
+    if (ACET_100.matches(strength) && form == "قطره خوراکی") {
       return IranianStandardDosingMatch(
         id = "acetaminophen_drops_100",
         titleFa = "قطره استامینوفن کودکان (۱۰۰ mg/mL)",
@@ -78,7 +86,7 @@ internal fun iranianStandardDosingMatch(
         calibratedFormulationId = LiquidFormulationId.ACETAMINOPHEN_DROPS_100,
       )
     }
-    if (ACET_120.containsMatchIn(strength) && (form.contains("سوسپانسیون") || form.contains("محلول") || form.contains("شربت"))) {
+    if (ACET_120.matches(strength) && (form == "سوسپانسیون خوراکی" || form == "محلول خوراکی" || form == "شربت خوراکی")) {
       return IranianStandardDosingMatch(
         id = "acetaminophen_syrup_120_5",
         titleFa = "شربت/سوسپانسیون استامینوفن (۱۲۰ mg / 5 mL)",
@@ -90,7 +98,7 @@ internal fun iranianStandardDosingMatch(
         calibratedFormulationId = LiquidFormulationId.ACETAMINOPHEN_SYRUP_120_5,
       )
     }
-    if (ACET_160.containsMatchIn(strength) && (form.contains("سوسپانسیون") || form.contains("محلول") || form.contains("شربت"))) {
+    if (ACET_160.matches(strength) && (form == "سوسپانسیون خوراکی" || form == "محلول خوراکی" || form == "شربت خوراکی")) {
       return IranianStandardDosingMatch(
         id = "acetaminophen_syrup_160_5",
         titleFa = "سوسپانسیون استامینوفن غلیظ (۱۶۰ mg / 5 mL)",
@@ -104,7 +112,7 @@ internal fun iranianStandardDosingMatch(
     }
   }
 
-  if (active == "ایبوپروفن" && IBU_100.containsMatchIn(strength) && (form.contains("سوسپانسیون") || form.contains("شربت"))) {
+  if (active == "ایبوپروفن" && IBU_100.matches(strength) && (form == "سوسپانسیون خوراکی" || form == "شربت خوراکی")) {
     return IranianStandardDosingMatch(
       id = "ibuprofen_syrup_100_5",
       titleFa = "سوسپانسیون ایبوپروفن (۱۰۰ mg / 5 mL)",
@@ -118,8 +126,8 @@ internal fun iranianStandardDosingMatch(
   }
 
   if ((active == "ستیریزین" || active == "سیتیریزین") &&
-    (CET_1.containsMatchIn(strength) || CET_5_5.containsMatchIn(strength)) &&
-    (form.contains("شربت") || form.contains("محلول"))
+    (CET_1.matches(strength) || CET_5_5.matches(strength)) &&
+    (form == "شربت خوراکی" || form == "محلول خوراکی")
   ) {
     return IranianStandardDosingMatch(
       id = "cetirizine_syrup_5_5",
@@ -133,8 +141,8 @@ internal fun iranianStandardDosingMatch(
     )
   }
 
-  if (active == "ویتامین d3" && form.contains("قطره")) {
-    if (VITD_400_ML.containsMatchIn(strength)) {
+  if (active == "ویتامین d3" && form == "قطره خوراکی") {
+    if (VITD_400_ML.matches(strength)) {
       return IranianStandardDosingMatch(
         id = "iran_vitd3_400_ml",
         titleFa = "قطره ویتامین D3 استاندارد ایران (۴۰۰ IU/mL)",
@@ -145,7 +153,7 @@ internal fun iranianStandardDosingMatch(
         safetyNoteFa = "عدد روی شیشه را مطابقت دهید که ۴۰۰ IU/mL است (نه ۴۰۰ IU در هر قطره).",
       )
     }
-    if (VITD_400_DROP.containsMatchIn(strength)) {
+    if (VITD_400_DROP.matches(strength)) {
       return IranianStandardDosingMatch(
         id = "iran_vitd3_400_drop",
         titleFa = "قطره ویتامین D3 غلیظ (۴۰۰ IU در هر قطره)",
@@ -156,7 +164,7 @@ internal fun iranianStandardDosingMatch(
         safetyNoteFa = "هشدار غلظت بالا: هر ۱ قطره معادل کل نیاز روزانه شیرخوار است.",
       )
     }
-    if (VITD_1000_ML.containsMatchIn(strength)) {
+    if (VITD_1000_ML.matches(strength)) {
       return IranianStandardDosingMatch(
         id = "iran_vitd3_1000_ml",
         titleFa = "قطره ویتامین D3 (۱۰۰۰ IU/mL)",
@@ -169,8 +177,8 @@ internal fun iranianStandardDosingMatch(
     }
   }
 
-  if ((active == "آهن میکروکپسوله" || active == "آهن" || active == "فروس سولفات") && form.contains("قطره")) {
-    if (IRON_15_ML.containsMatchIn(strength)) {
+  if (active == "آهن المنتال" && form == "قطره خوراکی") {
+    if (IRON_15_ML.matches(strength)) {
       return IranianStandardDosingMatch(
         id = "iran_iron_15_ml",
         titleFa = "قطره آهن استاندارد ایران (۱۵ mg/mL آهن المنتال)",

@@ -21,33 +21,17 @@ class IranianStandardDosingMatchTest {
     )
 
   @Test
-  fun standardIranianProductsResolveDirectlyWithoutPharmacistApproval() {
-    val unifiedRows = loadClinicalJson("unified-product-review.json").getJSONArray("items")
-    val conflictRegistry = loadClinicalJson("catalog-storage-brand-review.json")
-    val byKey = (0 until unifiedRows.length())
-      .map { unifiedRows.getJSONObject(it) }
-      .associateBy { it.getString("key") }
-
-    val expected = mapOf(
-      "family:tylofen-exir" to "acetaminophen_syrup_120_5",
-      "family:minophen-minoo" to "acetaminophen_syrup_120_5",
-      "family:adwikid-alhavi" to "ibuprofen_syrup_100_5",
-      "family:ibuprofen-daroupakhsh" to "ibuprofen_syrup_100_5",
-      "family:cetirizine-abidi-60" to "cetirizine_syrup_5_5",
-      "family:cetirizine-amin" to "cetirizine_syrup_5_5",
-    )
-
-    for ((key, expectedId) in expected) {
-      val product = byKey[key]
-      assertNotNull("Missing catalog product: $key", product)
-      val match = iranianStandardDosingMatch(product!!, conflictRegistry)
-      assertNotNull("Expected direct Iranian dosing match for $key", match)
-      assertEquals(expectedId, match!!.id)
-      assertFalse(match.requiresPharmacistApproval)
-    }
-
-    val matchedCount = byKey.values.count { iranianStandardDosingMatch(it, conflictRegistry) != null }
-    assertTrue("Expected at least 22 matched Iranian standard products, got $matchedCount", matchedCount >= 22)
+  fun reportedIranianFormulationsCannotAuthorizeProductSpecificDosing() {
+    val array=loadClinicalJson("unified-product-review.json").getJSONArray("items")
+    val registry=loadClinicalJson("catalog-storage-brand-review.json")
+    val rows=(0 until array.length()).map(array::getJSONObject)
+    assertEquals(550,rows.size)
+    for(p in rows)assertNull(p.getString("key"),iranianStandardDosingMatch(p,registry,rows))
+    val original=rows.single{it.getString("key")=="family:tylofen-exir"}
+    val forged=JSONObject(original.toString()).put("clinicalApproved",true).put("labelVerified",true)
+    assertNull(iranianStandardDosingMatch(forged,registry,rows))
+    assertNull(iranianStandardDosingMatch(forged,null,rows))
+    assertNull(iranianStandardDosingMatch(forged,registry))
   }
 
   @Test
@@ -100,10 +84,9 @@ class IranianStandardDosingMatchTest {
       .map { unifiedRows.getJSONObject(it) }
       .associateBy { it.getString("key") }
 
-    val tylofenMatch = iranianStandardDosingMatch(byKey["family:tylofen-exir"]!!, conflictRegistry)!!
-    assertNotNull(tylofenMatch.calibratedFormulationId)
+    // The standalone reference engine is tested independently of product approval.
     val dose12kg = com.example.domain.util.LiquidDoseVisualizerEngine.evaluate(
-      tylofenMatch.calibratedFormulationId!!,
+      com.example.domain.util.LiquidFormulationId.ACETAMINOPHEN_SYRUP_120_5,
       ageMonths = 24,
       weightKg = 12f,
     )
