@@ -17,7 +17,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:stadin-g-raha-200",
@@ -43,7 +43,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:cerelac-wheat-date-pieces",
@@ -56,7 +56,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "base:biomil-2",
@@ -69,7 +69,72 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "runId": 47707799936,
+    "artifactId": 16012550169,
+    "attempted": 5,
+    "acquired": 4,
+    "added": 2,
+    "excluded": [
+      {
+        "productKey": "family:cerelac-wheat-date-pieces",
+        "reason": "visible diagonal retailer watermark"
+      },
+      {
+        "productKey": "base:biomil-2",
+        "reason": "visible diagonal retailer watermark"
+      },
+      {
+        "productKey": "family:stadin-g-raha-200",
+        "reason": "not acquired"
+      }
+    ],
+    "archive": "MANO-260-triaged-v10-review.zip",
+    "sha256": "fea34df17bd76f7c0e2f0fec504b8f2b1d1a9fb652d9a66223430039a9524997",
+    "bytes": 12788703,
+    "imageBytes": 9424978,
+    "count": 260,
+    "candidateReviewOnly": 234,
+    "held": 26,
+    "uniqueDisplayHashes": 260,
+    "uniqueOriginalHashes": 259,
+    "addedEntries": [
+      {
+        "productKey": "family:tacril-tehranchemie-01-30",
+        "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+        "bytes": 8036,
+        "front": "0.1%, 30 g, topical ointment",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:cerelac-wheat-date-milk",
+        "sha256": "ef1eac2a5e4e07cadd186f6f01c231e5ec038b880916351abe80a7f5502879c8",
+        "bytes": 501832,
+        "front": "Wheat & Date with milk, 7 months; 400g reported on source page",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "coverage": {
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 227,
+      "held": 26,
+      "absentFromArchive": 142,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 15,
+      "medicineAbsentFromArchive": 81
+    },
+    "limitations": "Front pack inspection only; full label and reuse permission unverified. Rejected original bytes preserved as evidence outside image count. No clinical approval or runtime import."
+  }
 }
