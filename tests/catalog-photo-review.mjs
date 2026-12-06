@@ -265,7 +265,10 @@ try {
         assert.equal(await images.count(),refs.length,'Archive image count mismatch '+key);
         const expected=new Map(refs.map(r=>[r.sha256,r]));
         for(const img of await images.all()){
-          const actual=await img.evaluate(async el=>{await el.decode();return {src:el.src,width:el.naturalWidth,height:el.naturalHeight};});
+          await img.scrollIntoViewIfNeeded();
+          await img.evaluate(el=>{el.loading='eager';});
+          await img.evaluate(el=>new Promise((resolve,reject)=>{if(el.complete&&el.naturalWidth>0)return resolve(null);const timer=setTimeout(()=>reject(new Error('Archived image load timeout: '+el.src)),10000);el.addEventListener('load',()=>{clearTimeout(timer);resolve(null);},{once:true});el.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('Archived image load error: '+el.src));},{once:true});}));
+          const actual=await img.evaluate(el=>({src:el.currentSrc||el.src,width:el.naturalWidth,height:el.naturalHeight}));
           const response=await page.request.get(actual.src);
           assert.ok(response.ok());
           const hash=createHash('sha256').update(await response.body()).digest('hex');
