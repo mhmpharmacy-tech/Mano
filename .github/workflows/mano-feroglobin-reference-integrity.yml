@@ -1,0 +1,26 @@
+name: MANO preserved Feroglobin reference integrity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/review/packshots/20261206-batch10/**'
+      - 'scripts/photo-review/preserve-feroglobin-batch10.py'
+      - 'scripts/photo-review/iran-retail-packshots-batch10.json'
+      - 'src/data/catalog-review/**'
+      - '.github/workflows/mano-feroglobin-reference-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/preserve-feroglobin-batch10.py --verify
