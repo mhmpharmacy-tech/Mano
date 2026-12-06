@@ -7509,11 +7509,12 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/"
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/",
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3"
       ],
-      "sourceStatus": "market_reference",
+      "sourceStatus": "conflict",
       "photoReference": null,
-      "note": null,
+      "note": "تعارض وزن بسته: عنوان مرجع فروشگاه ۴۰۰ گرم است، اما وزن روی قوطی و جدول کاتالوگ بهستان بهداشت (صفحه 3 فایل PDF) هر دو ۳۶۰ گرم هستند. وجود نسخه مستقل ۴۰۰ گرمی هنوز تأیید نشده است. شناسه و وزن ادعایی قبلی برای حفظ پیوستگی رکورد نگه داشته شده‌اند؛ تصویر ۳۶۰ گرمی به رکورد ۴۰۰ گرمی متصل نشود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -7543,11 +7544,12 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/"
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/",
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4"
       ],
-      "sourceStatus": "market_reference",
+      "sourceStatus": "conflict",
       "photoReference": null,
-      "note": null,
+      "note": "تعارض وزن بسته: عنوان مرجع فروشگاه ۴۰۰ گرم است، اما وزن روی قوطی و جدول کاتالوگ بهستان بهداشت (صفحه 4 فایل PDF) هر دو ۳۶۰ گرم هستند. وجود نسخه مستقل ۴۰۰ گرمی هنوز تأیید نشده است. شناسه و وزن ادعایی قبلی برای حفظ پیوستگی رکورد نگه داشته شده‌اند؛ تصویر ۳۶۰ گرمی به رکورد ۴۰۰ گرمی متصل نشود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,

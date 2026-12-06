@@ -17,7 +17,8 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
     },
     {
       "productKey": "family:pre-nan-400",
@@ -31,7 +32,8 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
     },
     {
       "productKey": "family:nan-comfort",
@@ -45,7 +47,8 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
     },
     {
       "productKey": "family:similac-total-comfort-1-400",
@@ -58,7 +61,8 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "acquisitionDisposition": "rejected_weight_conflict_and_watermark"
     },
     {
       "productKey": "family:similac-total-comfort-2-400",
@@ -71,7 +75,8 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "acquisitionDisposition": "rejected_weight_conflict_and_watermark"
     },
     {
       "productKey": "base:irox-sweet-sleep-shampoo",
@@ -84,7 +89,61 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "acquisitionDisposition": "not_acquired"
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "runId": 47712635507,
+    "artifactId": 16014182453,
+    "attempted": 6,
+    "acquired": 2,
+    "addedToLibrary": 0,
+    "baselineUnchanged": true,
+    "excluded": [
+      {
+        "productKey": "family:similac-total-comfort-1-400",
+        "originalSha256": "f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584",
+        "observedNetWeightGrams": 360,
+        "expectedNetWeightGrams": 400,
+        "reason": "visible retailer watermark and exact net-weight mismatch",
+        "corroboratingDistributorCatalog": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "productKey": "family:similac-total-comfort-2-400",
+        "originalSha256": "2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc",
+        "observedNetWeightGrams": 360,
+        "expectedNetWeightGrams": 400,
+        "reason": "visible retailer watermark and exact net-weight mismatch",
+        "corroboratingDistributorCatalog": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "failures": [
+      {
+        "productKey": "family:nan-ar-iran-370",
+        "httpStatus": 403
+      },
+      {
+        "productKey": "family:pre-nan-400",
+        "httpStatus": 403
+      },
+      {
+        "productKey": "family:nan-comfort",
+        "httpStatus": 403
+      },
+      {
+        "productKey": "base:irox-sweet-sleep-shampoo",
+        "httpStatus": 404
+      }
+    ],
+    "limitations": "The distributor catalog confirms 360g packs, not the absence of all 400g variants. Preserve existing IDs pending exact variant reconciliation. No new approved photos."
+  }
 }
