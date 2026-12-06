@@ -1,0 +1,28 @@
+name: MANO held packshot replacements 250 round 2
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261206-held-packshot-replacements-250-round2.json'
+      - 'scripts/photo-review/acquire-held-packshot-replacements-250-round2.py'
+      - '.github/workflows/mano-held-packshot-replacements-250-round2.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-held-packshot-replacements-250-round2.py "$RUNNER_TEMP/held-replacement-round2"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: held-packshot-replacements-250-round2-unverified
+          path: ${{ runner.temp }}/held-replacement-round2/
+          retention-days: 7
+          if-no-files-found: error

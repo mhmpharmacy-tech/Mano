@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "baseline": {
+    "archive": "MANO-250-triaged-v2-review.zip",
+    "sha256": "d080f4987265de72969608aa9ae930f3b35e9b3a3689d310c21dae0d6916fbb5",
+    "count": 250,
+    "candidateReviewOnly": 212,
+    "held": 38
+  },
+  "rows": [
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "scope": "BabyJuice Eurho Vital drops; exact pack volume and label",
+      "pages": [
+        "https://hakimanteb.com/en/products/babyjuice-drops/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "scope": "Zist Takhmir PediLact oral drops 15 mL; confirm flavor",
+      "pages": [
+        "https://ebneyamin.ir/Store/قطره-پدی-لاکت-زیست-تخمیر-15-میلی-لیتر/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "scope": "Multi Sanostol iron syrup 155 mL; not zinc or plain",
+      "pages": [
+        "https://daroohome.com/p/شربت-مولتی-سانستول-آهن/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "scope": "Alhavi Zitokid oral drops 15 mL; no reflective product background if possible",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-زیتو-کید-الحاوی-۱۵-میلی-لیتر/",
+        "https://darunet.com/product/قطره-زیتوکید-الحاوی-۱۵-میلی-لیتری/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
