@@ -201,5 +201,49 @@
       "medicineAbsentFromArchive": 86
     },
     "limitations": "Three prior review derivatives recovered, not newly acquired original photographs. Chymublock 5 and 10 are distinct strength-specific crops of one shared original; original bytes were not independently reverified in this stage. No reuse permission, full label approval, clinical approval or runtime import."
+  },
+  "followupV8": {
+    "archive": "MANO-254-triaged-v8-review.zip",
+    "sha256": "1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe",
+    "bytes": 11630700,
+    "imageBytes": 8790738,
+    "count": 254,
+    "uniqueFileHashes": 254,
+    "uniqueOriginalHashes": 253,
+    "candidateReviewOnly": 228,
+    "held": 26,
+    "added": {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "sourceArtifactId": 15851304403,
+      "sourceOriginalBytesVerified": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    "reverifiedOriginalKeys": [
+      "family:bsk-liposofer-forte-30",
+      "family:chymublock-kimazi-10",
+      "family:chymublock-kimazi-5"
+    ],
+    "heldReferenceOnly": [
+      "family:alltone-folimax-30",
+      "family:dayonix-irofix-syrup-150",
+      "family:vitane-vitaglobin-tonic-200",
+      "family:fefol-kids-immunity-120",
+      "family:nan-comfort"
+    ],
+    "groupCoverage": {
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 221,
+      "held": 26,
+      "absentFromArchive": 148,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 10,
+      "medicineAbsentFromArchive": 86
+    },
+    "limitations": "Recovered original archive bytes; five held references excluded from primary counts. No production import, label or clinical approval, reuse permission unverified. Archive coverage is not runtime coverage."
   }
 }
