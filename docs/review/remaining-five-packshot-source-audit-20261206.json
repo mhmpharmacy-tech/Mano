@@ -22,8 +22,11 @@
       "key": "family:nan-comfort",
       "source": "https://www.nestle.ir/fa/brands/nan-comfort",
       "alternate": "https://rotbe1.ir/shop/شیر-خشک-کامفورت-نان نستله-400-گرم/product_10437439",
-      "evidence": "Manufacturer: 400 g Iran. Retail listing matches mass but not verified image. Egyptian Comfort image is not exact Iranian Expertpro evidence.",
-      "status": "SOURCE_CONFIRMED_FILE_UNAVAILABLE"
+      "evidence": "Manufacturer source image visually inspected 2026-12-06: white/silver tin, silver lid, blue NAN and Persian نان, green COMFORT/کامفورت band, green curved stripe, 400 g in Persian. Official manufacturer table states Nestle Iran 400 g. Exact fine print not transcribed. Aggregator links to Digikala product 10437439; both product and API retrieval unavailable in current session.",
+      "status": "EXACT_REFERENCE_VISIBLE_FILE_UNAVAILABLE",
+      "referenceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-comfort.png",
+      "alternateProductUrl": "https://www.digikala.com/product/dkp-10437439/",
+      "alternateApiUrl": "https://api.digikala.com/v2/product/10437439/"
     },
     {
       "key": "family:nan-expertpro-lf",
@@ -43,7 +46,7 @@
       "key": "family:tamavir-60-75",
       "source": "https://www.darooha.com/brands/tamavir-60-mg-5ml",
       "alternate": "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/",
-      "evidence": "Local listing reports oseltamivir powder for suspension 60 mg/5 mL, 75 mL, Tosee Bazargani Darouei Sobhan. Foreign Tamivir 6 mg/mL 60 mL is not interchangeable evidence. Exact carton unknown; no reconstruction from an unrelated box.",
+      "evidence": "Local listing reports oseltamivir powder for suspension 60 mg/5 mL, 75 mL, Tosee Bazargani Darouei Sobhan. Foreign Tamivir 6 mg/mL 60 mL is not interchangeable evidence. Exact carton unknown; no reconstruction from an unrelated box. On 2026-12-06 Daroomaroo product page image-enlargement link returned the same page without accessible packshot; Darooha independently lists powder for suspension 60 mg/5 mL and Sobhan as marketer, not a verified physical label.",
       "status": "LOCAL_PACKAGE_UNVERIFIED"
     }
   ],
@@ -51,5 +54,25 @@
   "labelVerified": false,
   "clinicalApproved": false,
   "runtimeImported": false,
-  "reconstructedAssets": 0
+  "reconstructedAssets": 0,
+  "reconstructionPolicy": {
+    "status": "NO_ASSETS_GENERATED",
+    "purpose": "Visual identification draft only, not a real package photograph or clinical evidence.",
+    "eligible": [
+      "family:nan-ar-iran-370",
+      "family:nan-comfort",
+      "family:nan-expertpro-lf"
+    ],
+    "requirements": [
+      "Use variant-specific observed front artwork and verified nominal package mass.",
+      "Do not synthesize preparation instructions, dosage, ingredients, barcode, license, lot or expiry.",
+      "Record actual reference and reconstruction provenance in internal metadata.",
+      "Require independent visual check before family-facing use; no clinical or label approval follows from reconstruction."
+    ],
+    "excluded": [
+      "family:nan-althera",
+      "family:tamavir-60-75"
+    ],
+    "exclusionReason": "No exact Iranian package visually confirmed."
+  }
 }
