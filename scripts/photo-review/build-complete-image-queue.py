@@ -75,7 +75,7 @@ def build(root=ROOT):
                "archived_reference" if evidence else
                "screened_link" if any(r["visuallyScreened"] for r in links) else
                "unreviewed_link" if links else "needs_source")
-        rows.append(dict(group=list(group),members=[dict(key=p["key"],name=p["name"],category=p["group"],company=p.get("company"),productPages=list(dict.fromkeys(u for u in p["sources"] if https(u) and urlparse(u).hostname!="github.com")),sourceImage=sources[p["key"]],archiveFiles=archives[p["key"]]) for p in members],status=state,imageLinks=links))
+        rows.append(dict(group=list(group),members=[dict(key=p["key"],name=p["name"],category=p["group"],company=p.get("company"),productPages=list(dict.fromkeys(u for u in p["sources"] if https(u) and urlparse(u).hostname!="github.com")),sourceImage=sources[p["key"]],archiveFiles=archives.get(p["key"],[])) for p in members],status=state,imageLinks=links))
     counts=Counter(r["status"] for r in rows)
     require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
     return dict(schemaVersion=1,mode="source_acquisition_review_only",catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
