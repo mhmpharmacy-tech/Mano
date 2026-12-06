@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "internal_release_blocker_snapshot",
   "reviewDate": "2026-12-06",
-  "catalogBase": "d0c7eb4f9e0ef6d3fbbef2ef4c5f53083a44e27c",
+  "catalogBase": "72d6daaee6d718fa1d185085a97c7165d33efb1f",
   "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
   "counts": {
     "catalog": 550,
@@ -22,16 +22,16 @@
       "cough": 15,
       "medicine": 11
     },
-    "unresolvedIdentity": 18,
+    "unresolvedIdentity": 19,
     "storageRecords": 59,
     "oralPreparationScoped": 42,
     "storageNoExactRecord": 28,
     "storageComparatorOnly": 11,
     "storagePhysicalPackPending": 3,
-    "priorityQueueUnique": 129,
+    "priorityQueueUnique": 130,
     "priorityByLevel": {
       "P1_RECONCILE_EVIDENCE": 83,
-      "P0_EXACT_IDENTITY_OR_STORAGE": 46
+      "P0_EXACT_IDENTITY_OR_STORAGE": 47
     },
     "catalogLabelVerified": 0,
     "catalogClinicalApproved": 0,
@@ -465,6 +465,17 @@
       "group": "supplement",
       "reasons": [
         "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "group": "supplement",
+      "reasons": [
         "UNRESOLVED_PRODUCT_IDENTITY"
       ],
       "priority": "P0_EXACT_IDENTITY_OR_STORAGE",

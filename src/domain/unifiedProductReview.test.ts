@@ -516,7 +516,8 @@ test('identity conflict registry rejects absent, empty, duplicate, malformed and
  const {readIdentityConflictKeys}=await import('./identityConflictGate.ts');
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
  const keys=readIdentityConflictKeys(d.items);
- assert.equal(keys?.size,18);
+ assert.equal(keys?.size,19);
+ assert.ok(keys?.has('base:sanostol-plus-iron'));
  for(const key of ['family:similac-total-comfort-1-400','family:similac-total-comfort-2-400','family:similac-neosure-400']){
   assert.ok(keys?.has(key),key);
   const product=d.items.find(p=>p.key===key);

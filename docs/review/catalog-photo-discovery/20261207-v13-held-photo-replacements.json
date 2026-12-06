@@ -32,7 +32,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:vione-bubblegum-60",
@@ -45,7 +45,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:cerelac-wheat-milk",
@@ -58,7 +58,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:biomil-lf-400",
@@ -84,5 +84,55 @@
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "runId": 47714473349,
+    "artifactId": 16015111238,
+    "attempted": 5,
+    "acquired": 3,
+    "replaced": 1,
+    "archive": "MANO-264-triaged-v14-review.zip",
+    "sha256": "fd370dcad1ff4f2b11c057dc44210bfbec67fe5204ede2673dbe378920155ce7",
+    "bytes": 13725093,
+    "count": 264,
+    "candidateReviewOnly": 239,
+    "held": 25,
+    "imageBytes": 9595620,
+    "replacement": {
+      "productKey": "family:vione-bubblegum-60",
+      "sha256": "76732300be977219bbe59fd1db8de4138bc6acb239314afc612e7e2907989f00",
+      "bytes": 21774,
+      "visualObservation": "Blue +2 tube matches old carton artwork. No obvious retailer mark. 60g and bubblegum reported by source only, not readable on front.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    "excluded": [
+      {
+        "productKey": "base:sanostol-plus-iron",
+        "reason": "Possible 5 mg/5 mL versus 10 mg/5 mL iron discrepancy; preserve hold",
+        "originalSha256": "b27a51406b838aadb273231faf2e6a5468a7e39f0f81546aa20cea4f2a4ce2bb"
+      },
+      {
+        "productKey": "family:cerelac-wheat-milk",
+        "reason": "Visible AseelKala watermark"
+      },
+      {
+        "productKey": "family:biomil-lf-400",
+        "reason": "Cross-host CDN candidate skipped"
+      },
+      {
+        "productKey": "family:kidssi-appetite",
+        "reason": "No candidate link"
+      }
+    ],
+    "coverage": {
+      "candidate": 232,
+      "held": 25,
+      "absent": 138
+    },
+    "limitations": "Archive integrity verified offline; full label/reuse and runtime approval pending."
+  }
 }
