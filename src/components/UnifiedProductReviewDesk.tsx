@@ -4,6 +4,7 @@ import overlapRegistry from '../data/clinical-rules/ingredient-overlap-review.js
 import quantitativeComparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
 import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
+import {PreservedPackshotEvidence} from './PreservedPackshotEvidence.tsx';
 import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
@@ -107,6 +108,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  {conflict&&<section role="alert" data-testid="product-identity-conflict" className="space-y-1 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]"><h5 className="font-bold">هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده</h5><p className="leading-6">{conflict.reason}</p><p className="font-bold">تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.</p>{conflict.sources.map((url,i)=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض {i+1}</a>)}</section>}
  {standardDosing&&<section data-testid="iranian-standard-dosing-ready" className="space-y-1 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-xs text-[var(--mano-ink)]"><h5 className="font-bold text-[var(--mano-primary)]">مرجع دوز استاندارد — کنترل بالینی و برچسب الزامی</h5><p className="font-semibold">{standardDosing.titleFa} · غلظت: {standardDosing.concentrationFa}</p><p className="leading-6">{standardDosing.dosingRuleFa}</p><p className="leading-6">فاصله مصرف: {standardDosing.intervalFa}</p><p className="leading-6">حد سنی: {standardDosing.ageLimitFa}</p><p className="leading-6 opacity-90">{standardDosing.safetyNoteFa}</p>{standardDosing.calibratedFormulation&&<InlineIranianSyringeCalculator formulation={standardDosing.calibratedFormulation}/>}</section>}
  <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
+  <PreservedPackshotEvidence productKey={p.key}/>
  {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
  <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
  <p>سایر نام‌های تجاری و شرکت‌های گزارش‌شده:</p>

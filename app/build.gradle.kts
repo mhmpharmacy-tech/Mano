@@ -47,6 +47,8 @@ android {
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
+    // Archived sources are isolated from regular builds, not registered as product photos.
+    sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("docs/review/packshots"))
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
