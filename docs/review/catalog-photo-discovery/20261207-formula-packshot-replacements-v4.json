@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "baseline": {
+    "archive": "MANO-250-triaged-v4-review.zip",
+    "sha256": "5e0fa66fccc1f545eb569f319f4677e60ca2f97f623af81d34644fcb3f212d2b",
+    "count": 250,
+    "candidateReviewOnly": 217,
+    "held": 33
+  },
+  "rows": [
+    {
+      "productKey": "base:bebelac-1",
+      "scope": "Bebelac 1 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-۱-میلوپا-مناسب-از-بدو-تولد/",
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-1-bebelac-1-milk-powder/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-2",
+      "scope": "Bebelac 2 400 g; not 200 g mini",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-۲-میلوپا-از-۶-تا-۱۲-ماهگی-۴/",
+        "https://rx1.ir/product/شیر-خشک-ببلاک2-400-گرمی/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:truvital-1-400",
+      "scope": "Truevital 1 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-تروویتال-1-truevital-1-milk-powder/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:truvital-2-400",
+      "scope": "Truevital 2 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-تروویتال-۲-مناسب-۶-ماه-به-بعد-۴۰/",
+        "https://khayyampharmacy.com/product/شیر-خشک-تروویتال-۲-مناسب-شیرخواران-۶-ما/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:truvital-3-400",
+      "scope": "Truevital 3 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-تروویتال-۳-از-۱۲-ماهگی-به-بعد-۴۰/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:biomil-ar-400",
+      "scope": "Biomil AR 400 g; not LF or ordinary",
+      "pages": [
+        "https://khayyampharmacy.com/product/شیر-خشک-بیومیل-ای-آر-فاسکا-۴۰۰-گرم/",
+        "https://daroohome.com/p/شیر-خشک-بیومیل-ای-آر-فاسکا/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "scope": "Biomil LF 400 g; not AR or soy",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-بیومیل-ال-اف-biomil-lf-milk-powder/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
