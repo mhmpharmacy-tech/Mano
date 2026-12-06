@@ -5,6 +5,7 @@ on:
     branches: [main, fix/release-build-recovery-20261202]
     paths:
       - 'scripts/photo-review/**'
+      - 'docs/review/packshots/**'
       - 'scripts/*photo*'
       - 'src/data/catalog-review/**'
       - 'src/data/clinical-rules/**'
@@ -38,6 +39,7 @@ jobs:
           python3 scripts/photo-review/test_offline_iran_packshot_import.py
           python3 scripts/photo-review/test_recover_review_archive.py
           python3 scripts/photo-review/verify-preserved-packshots-20261206.py
+          python3 scripts/photo-review/preserve-three-packshots-20261206.py --verify
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
