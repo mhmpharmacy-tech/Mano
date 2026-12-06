@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "althera-iran-launch-400",
+      "productKeys": [
+        "family:nan-althera"
+      ],
+      "url": "https://behdasht.news/images/news/287752/thumbs/287752.jpg",
+      "page": "https://behdasht.news/news/287752/",
+      "observed": "Iran launch image indexed and visually inspected: gold/yellow lid, white tin, Nestle Health Science Althéra by NAN, Persian آلترا, HMO mark, 400 g, pink/green circles. Front refers to extensively hydrolysed formula, dietary management of cow milk protein allergy and purified lactose; not milk-protein-free. Exact physical pack, current lot, composition and reuse rights remain unverified."
+    }
+  ],
+  "scope": "Unmodified launch press image for internal review; visual front evidence only. No clinical approval, no current pack or full formulation verification.",
+  "context": "https://safhefarda.ir/نستله-ایران-از-شیرخشک-درمانی-نان-آلترا/"
+}
