@@ -104,5 +104,29 @@
       "base:sanostol-plus-iron"
     ],
     "limitations": "Review only. Old bytes preserved. Zitokid carton not shown. Reuse permission, full label verification and runtime import pending. Android build failed resolving Kotlin Compose compiler plugin 2.2.10; no merge."
+  },
+  "followupVisualReview": {
+    "archive": "MANO-250-triaged-v4-review.zip",
+    "sha256": "5e0fa66fccc1f545eb569f319f4677e60ca2f97f623af81d34644fcb3f212d2b",
+    "bytes": 9950510,
+    "imageBytes": 8597096,
+    "count": 250,
+    "candidateReviewOnly": 217,
+    "held": 33,
+    "retailerMarks": 32,
+    "registryHolds": 2,
+    "designHolds": 0,
+    "reclassified": [
+      {
+        "key": "family:farabiotic-atoflor-drops-5",
+        "sha256": "7473590b63fb316ffc0b324660cccd59dd487e7fd11345d50d03b91795cb01f9"
+      },
+      {
+        "key": "family:farabiotic-ramnoflor-sachet-10",
+        "sha256": "93d2b2dc7c71bd90544e5bda728fcf14f5c577d163671f24451f19da9c1b26f0"
+      }
+    ],
+    "reason": "Full-size review: manufacturer-colored backgrounds without visible retailer marks. Exact image bytes preserved, review-candidate status only.",
+    "approvalBoundary": "No photo, label, clinical, reuse or production approval."
   }
 }
