@@ -33,3 +33,7 @@ firebase.web.generated.json
 
 # Generated from the canonical Android mascot during the web build.
 /public/assets/images/mano-orbit-transparent.png
+
+# Private review-only local image overlay; never commit third-party candidate bytes.
+/docs/review/packshots/20261206-bulkprivate/
+/docs/review/packshots/.bulkprivate-*/
