@@ -12,17 +12,22 @@ jobs:
   discover:
     if: github.event_name == 'workflow_dispatch' || github.head_ref == 'feature/complete-catalog-photo-library-20261206'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        offset: [0, 80, 160, 240]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: python3 scripts/photo-review/build-complete-image-queue.py --out "$RUNNER_TEMP/complete-image-queue.json"
-      - name: Discover at most 80 missing groups from their registered pages
-        run: python3 scripts/photo-review/discover-catalog-image-links.py "$RUNNER_TEMP/complete-image-queue.json" "$RUNNER_TEMP/discovered-image-links.json" --limit 80
+      - name: Discover disjoint batch of at most 80 missing groups
+        run: python3 scripts/photo-review/discover-catalog-image-links.py "$RUNNER_TEMP/complete-image-queue.json" "$RUNNER_TEMP/discovered-image-links.json" --limit 80 --offset ${{ matrix.offset }}
       - uses: actions/upload-artifact@v4
         with:
-          name: catalog-image-source-candidates
+          name: catalog-image-source-candidates-${{ matrix.offset }}
           path: ${{ runner.temp }}/discovered-image-links.json
           retention-days: 7
           if-no-files-found: error
