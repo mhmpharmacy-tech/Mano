@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import comparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import display from '../data/clinical-rules/quantitative-evidence-display.json';
-import {compareUnifiedProducts} from './unifiedProductReview.ts';
+import {compareUnifiedProducts,unifiedProductReview} from './unifiedProductReview.ts';
 
 const eligible=(r:typeof display.rows[number])=>['source_reported_not_verified','pictured_carton_transcription'].includes(r.scope)&&r.clinicalApproved===false&&r.labelVerified===false&&r.eligibleForDoseCalculation===false&&r.dose===null;
 const unit=(s:string)=>s.match(/^\d+(?:\.\d+)? (mg|mcg|IU|mcg RE|mg NE|mg alpha-TE)$/)?.[1];
@@ -23,9 +23,9 @@ test('quantitative comparisons use exact recorded names, units, volume basis and
   if(matches.length)expected.push({leftId:a.id,rightId:b.id,leftKey:a.productKey,rightKey:b.productKey,matches});
  }
  assert.deepEqual(comparison.pairs,expected);
- assert.equal(comparison.pairs.length,14);
- assert.equal(new Set(comparison.pairs.map(p=>[p.leftKey,p.rightKey].sort().join('|'))).size,8);
- assert.equal(comparison.pairs.reduce((n,p)=>n+p.matches.length,0),41);
+ assert.equal(comparison.pairs.length,7);
+ assert.equal(new Set(comparison.pairs.map(p=>[p.leftKey,p.rightKey].sort().join('|'))).size,5);
+ assert.equal(comparison.pairs.reduce((n,p)=>n+p.matches.length,0),24);
  for(const p of comparison.pairs){
   assert.ok(compareUnifiedProducts([p.rightKey,p.leftKey]));
   const l=display.rows.find(r=>r.id===p.leftId)!,r=display.rows.find(r=>r.id===p.rightId)!;
@@ -45,4 +45,16 @@ test('unknowns, ranges, CFU, unmatched volume and ambiguous chemical forms never
  ])assert.equal(match(a,b),false);
  const c=make('organism count','1000000000 CFU','5 mL');
  assert.equal(match(c,c),false);
+});
+
+
+test('excluded conflict comparisons retain original evidence rows and cannot be reopened by reversing keys',()=>{
+ const removed=comparison.identityGateReconciliation.excludedPairs;
+ assert.equal(removed.length,7);assert.equal(removed.reduce((n,p)=>n+p.matchCount,0),17);
+ for(const p of removed){
+  assert.ok(p.blockedKeys.length);assert.equal(compareUnifiedProducts([p.leftKey,p.rightKey]),null);assert.equal(compareUnifiedProducts([p.rightKey,p.leftKey]),null);
+  for(const [id,key] of [[p.leftId,p.leftKey],[p.rightId,p.rightKey]]){assert.ok(display.rows.some(r=>r.id===id&&r.productKey===key));assert.ok(unifiedProductReview.items.some(r=>r.key===key));}
+  assert.ok(!comparison.pairs.some(r=>r.leftId===p.leftId&&r.rightId===p.rightId));
+ }
+ assert.equal(comparison.identityGateReconciliation.retainedPairs,comparison.pairs.length);
 });

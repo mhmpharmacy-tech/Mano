@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "exact_reported_quantity_comparison_review_only",
   "generatedFromCommit": "fe9036b3894f8f21ed32caeae889a419a9a539a7",
-  "policy": "Only exact original nutrient names in the conservative allowlist, scalar quantities in the same recorded units and liquid-volume basis, matching evidence scope and catalog category. Unknown chemical forms and local labels are not established. No conversion, arithmetic, efficacy ranking, equivalence, substitution, or dose recommendation. Foreign-market, historical, ambiguous, marker and CFU observations excluded. Distinct sources remain distinct.",
+  "policy": "Only exact original nutrient names in the conservative allowlist, scalar quantities in the same recorded units and liquid-volume basis, matching evidence scope and catalog category. Unknown chemical forms and local labels are not established. No conversion, arithmetic, efficacy ranking, equivalence, substitution, or dose recommendation. Foreign-market, historical, ambiguous, marker and CFU observations excluded. Distinct sources remain distinct. Product identities with unresolved conflicts or explicit source conflict are excluded from comparison; original quantitative source rows remain available separately for review.",
   "allowedComponents": [
     "a",
     "b1",
@@ -51,34 +51,6 @@
     "dha"
   ],
   "pairs": [
-    {
-      "leftId": "panel:1",
-      "rightId": "panel:8",
-      "leftKey": "base:eurhovital-kinder-multivitamin",
-      "rightKey": "base:sandrous-multivitamin-zinc",
-      "matches": [
-        {
-          "leftEntry": 0,
-          "rightEntry": 5
-        },
-        {
-          "leftEntry": 5,
-          "rightEntry": 3
-        },
-        {
-          "leftEntry": 6,
-          "rightEntry": 4
-        },
-        {
-          "leftEntry": 7,
-          "rightEntry": 7
-        },
-        {
-          "leftEntry": 9,
-          "rightEntry": 6
-        }
-      ]
-    },
     {
       "leftId": "panel:9",
       "rightId": "panel:11",
@@ -168,102 +140,6 @@
       ]
     },
     {
-      "leftId": "panel:13",
-      "rightId": "panel:16",
-      "leftKey": "base:eurhovital-omega3-zinc-kids",
-      "rightKey": "base:eternivit-omega3",
-      "matches": [
-        {
-          "leftEntry": 1,
-          "rightEntry": 1
-        },
-        {
-          "leftEntry": 2,
-          "rightEntry": 2
-        }
-      ]
-    },
-    {
-      "leftId": "panel:13",
-      "rightId": "panel:17",
-      "leftKey": "base:eurhovital-omega3-zinc-kids",
-      "rightKey": "base:eternivit-omega3",
-      "matches": [
-        {
-          "leftEntry": 1,
-          "rightEntry": 1
-        },
-        {
-          "leftEntry": 2,
-          "rightEntry": 2
-        }
-      ]
-    },
-    {
-      "leftId": "panel:14",
-      "rightId": "panel:16",
-      "leftKey": "base:eurhovital-omega3-zinc-kids",
-      "rightKey": "base:eternivit-omega3",
-      "matches": [
-        {
-          "leftEntry": 1,
-          "rightEntry": 1
-        },
-        {
-          "leftEntry": 2,
-          "rightEntry": 2
-        }
-      ]
-    },
-    {
-      "leftId": "panel:14",
-      "rightId": "panel:17",
-      "leftKey": "base:eurhovital-omega3-zinc-kids",
-      "rightKey": "base:eternivit-omega3",
-      "matches": [
-        {
-          "leftEntry": 1,
-          "rightEntry": 1
-        },
-        {
-          "leftEntry": 2,
-          "rightEntry": 2
-        }
-      ]
-    },
-    {
-      "leftId": "panel:18",
-      "rightId": "panel:32",
-      "leftKey": "base:vitabiotics-osteocare",
-      "rightKey": "base:vitalogic-osteo-wellchild",
-      "matches": [
-        {
-          "leftEntry": 3,
-          "rightEntry": 3
-        },
-        {
-          "leftEntry": 4,
-          "rightEntry": 4
-        }
-      ]
-    },
-    {
-      "leftId": "panel:19",
-      "rightId": "panel:32",
-      "leftKey": "base:vitabiotics-osteocare",
-      "rightKey": "base:vitalogic-osteo-wellchild",
-      "matches": [
-        {
-          "leftEntry": 3,
-          "rightEntry": 3
-        },
-        {
-          "leftEntry": 4,
-          "rightEntry": 4
-        }
-      ]
-    },
-    {
       "leftId": "panel:28",
       "rightId": "panel:29",
       "leftKey": "base:multi-sanostol",
@@ -327,5 +203,84 @@
         }
       ]
     }
-  ]
+  ],
+  "identityGateReconciliation": {
+    "reviewDate": "2026-12-06",
+    "base": "7aaf95bdf13b9c9927b3d6decc5e2e71248abc5e",
+    "excludedPairs": [
+      {
+        "leftId": "panel:1",
+        "rightId": "panel:8",
+        "leftKey": "base:eurhovital-kinder-multivitamin",
+        "rightKey": "base:sandrous-multivitamin-zinc",
+        "blockedKeys": [
+          "base:eurhovital-kinder-multivitamin"
+        ],
+        "matchCount": 5
+      },
+      {
+        "leftId": "panel:13",
+        "rightId": "panel:16",
+        "leftKey": "base:eurhovital-omega3-zinc-kids",
+        "rightKey": "base:eternivit-omega3",
+        "blockedKeys": [
+          "base:eurhovital-omega3-zinc-kids"
+        ],
+        "matchCount": 2
+      },
+      {
+        "leftId": "panel:13",
+        "rightId": "panel:17",
+        "leftKey": "base:eurhovital-omega3-zinc-kids",
+        "rightKey": "base:eternivit-omega3",
+        "blockedKeys": [
+          "base:eurhovital-omega3-zinc-kids"
+        ],
+        "matchCount": 2
+      },
+      {
+        "leftId": "panel:14",
+        "rightId": "panel:16",
+        "leftKey": "base:eurhovital-omega3-zinc-kids",
+        "rightKey": "base:eternivit-omega3",
+        "blockedKeys": [
+          "base:eurhovital-omega3-zinc-kids"
+        ],
+        "matchCount": 2
+      },
+      {
+        "leftId": "panel:14",
+        "rightId": "panel:17",
+        "leftKey": "base:eurhovital-omega3-zinc-kids",
+        "rightKey": "base:eternivit-omega3",
+        "blockedKeys": [
+          "base:eurhovital-omega3-zinc-kids"
+        ],
+        "matchCount": 2
+      },
+      {
+        "leftId": "panel:18",
+        "rightId": "panel:32",
+        "leftKey": "base:vitabiotics-osteocare",
+        "rightKey": "base:vitalogic-osteo-wellchild",
+        "blockedKeys": [
+          "base:vitabiotics-osteocare"
+        ],
+        "matchCount": 2
+      },
+      {
+        "leftId": "panel:19",
+        "rightId": "panel:32",
+        "leftKey": "base:vitabiotics-osteocare",
+        "rightKey": "base:vitalogic-osteo-wellchild",
+        "blockedKeys": [
+          "base:vitabiotics-osteocare"
+        ],
+        "matchCount": 2
+      }
+    ],
+    "retainedPairs": 7,
+    "retainedProductPairs": 5,
+    "retainedMatches": 24
+  }
 }
