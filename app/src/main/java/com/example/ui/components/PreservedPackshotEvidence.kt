@@ -4,7 +4,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Color
+import com.example.ui.theme.WarmIvory
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -51,7 +51,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         inSampleSize=if(maxOf(ref.width,ref.height)>2000) 4 else if(maxOf(ref.width,ref.height)>1000) 2 else 1
                     })?.asImageBitmap()}
                 }.getOrNull()}
-                if(bitmap!=null) Surface(color=Color(0xFFFFFDF8),shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth()) {
+                if(bitmap!=null) Surface(color=WarmIvory,shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth()) {
                     Image(bitmap=bitmap,contentDescription="مرجع تصویری تأییدنشده برای تطبیق بسته",modifier=Modifier.padding(12.dp).fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
                 }
                 else Text("تصویر در دسترس نیست",style=MaterialTheme.typography.bodySmall)

@@ -44,6 +44,8 @@
 
   /* Foundational Identity Palette — Editorial Pediatric Sanctuary (1:1 Parity with Android ColorTheme.kt) */
   --mano-bg: #FBF9F4;
+  /* Keep the product photography viewing surface neutral in either color mode. */
+  --mano-packshot-bg: #FBF9F4;
   --mano-surface: #FFFFFF;
   --mano-soft-sage: #E1F3F0;
   --mano-sage-wash: #F1F7F5;

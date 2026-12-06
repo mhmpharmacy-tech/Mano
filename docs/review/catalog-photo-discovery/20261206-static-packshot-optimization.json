@@ -26,7 +26,7 @@
     "displayFormat": "static WebP only for new bulk derivatives",
     "dimensions": "preserve existing dimensions; do not upscale",
     "quality": "PSNR >=36 dB; strong-edge mean absolute error <=5 for re-encoded images",
-    "theme": "warm neutral (#fffdf8) viewer frame, object-contain; no recoloring or invented packaging",
+    "theme": "warm neutral (#FBF9F4) shared design-token viewer frame, object-contain; no recoloring or invented packaging",
     "dedup": "SHA256 exact duplicates blocked; visually similar variants require identity review",
     "approval": "All unapproved, Iranian pack identity and rights pending; no public asset commits"
   }

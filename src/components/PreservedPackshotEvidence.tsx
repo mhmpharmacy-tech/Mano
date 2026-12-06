@@ -19,7 +19,7 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
     <summary className="cursor-pointer font-bold text-sm">مراجع تصویری برای تطبیق ({rows.length})</summary>
     <p className="text-xs leading-6">فقط بازبینی داخلی داروساز؛ این تصاویر ممکن است تاریخی، کم‌وضوح یا مربوط به نسخه متفاوت بسته باشند. عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند.</p>
     {rows.map(({r,src,mode})=><figure key={src} className="space-y-1 border-t border-[var(--mano-border)] py-2">
-      <div className="flex items-center justify-center rounded-xl bg-[#fffdf8] p-3" data-testid="packshot-neutral-frame">
+      <div className="flex items-center justify-center rounded-xl bg-[var(--mano-packshot-bg)] p-3" data-testid="packshot-neutral-frame">
         <img src={src} alt="مرجع تصویری تأییدنشده برای تطبیق بسته" loading="lazy" decoding="async" className="mx-auto max-h-[360px] max-w-full object-contain"/>
       </div>
       <figcaption className="text-xs">در انتظار تطبیق · {r.width} × {r.height}{mode==='historical_review_only'?' · مرجع تاریخی':mode==='thumbnail_review_only'?' · تصویر کم‌وضوح':mode==='launch_press_review_only'?' · تصویر رونمایی':mode==='identification_only'?' · صرفاً شناسایی':''}</figcaption>
