@@ -14,7 +14,7 @@ REPORT=ROOT/"docs/review/catalog-photo-discovery/20261206-batch0.json"
 HOSTS={"asamdaroo.com","bsk.ir","daroomaroo.com","daroozhi.com","darumika.com","darunet.com","darunex.com","digionlinepharmacy.com","ebneyamin.ir","farabiotic.com","genesabz.com","hakimanteb.com","hivaj.com","mer30daru.com","payadaroo.com","rx1.ir","sabads.com","api.sabads.com","shafacenter.com","www.davacenter.com"}
 MAX_BYTES=8*1024*1024
 FORMATS={"JPEG":"jpg","PNG":"png","WEBP":"webp"}
-SKIP=re.compile(r"(?:molecule|placeholder|no[-_]?image|default[-_]?image|favicon|logo|banner|sprite|avatar|بروشور|جدول)",re.I)
+SKIP=re.compile(r"(?:molecule|placeholder|no[-_]?image|default[-_]?image|favicon|(?:^|[/_-])(?:apple-touch-icon|icon|site-icon)(?:[-_.0-9/]|$)|logo|banner|sprite|avatar|بروشور|جدول)",re.I)
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def normalized(url,allowed):

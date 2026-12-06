@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow
+      - run: python scripts/photo-review/test-medicine-packshots-v8.py
       - run: python scripts/photo-review/acquire-medicine-packshots-v8.py "$RUNNER_TEMP/medicine-v8-review"
       - uses: actions/upload-artifact@v4
         with:

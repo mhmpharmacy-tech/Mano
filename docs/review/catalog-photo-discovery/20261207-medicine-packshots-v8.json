@@ -126,5 +126,17 @@
     "directAssetAccess": "48242.png displayed as a small image in browser; direct container retrieval failed; three other asset links could not be rendered by browser. All require actual byte acquisition.",
     "distinctTargetGroups": 2,
     "previousFourMedicineTargetsRemainUnresolved": true
+  },
+  "registryAcquisition": {
+    "runId": 47703895653,
+    "artifactId": 16009947242,
+    "attempted": 4,
+    "downloadedFiles": 4,
+    "uniqueHashes": 1,
+    "usableProductPhotos": 0,
+    "rejectedSha256": "c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00",
+    "rejectedUrl": "https://boroshor.ir/icon-512.png",
+    "reason": "Every intended registry image failed existing format/dimension validation; all four subsequent fallback files were the same website icon. None admitted to archive.",
+    "correctiveAction": "Explicit direct image never falls back to page metadata. Reject icon paths and known icon hash; preserve existing size/format guard. Regression tests added."
   }
 }

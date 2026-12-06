@@ -14,6 +14,13 @@ HOSTS={"boroshor.ir"}
 discovery.HOSTS.update(HOSTS);acquisition.HOSTS.update(HOSTS)
 def need(ok,msg):
     if not ok:raise ValueError(msg)
+def select_candidates(item,candidates):
+    direct=item.get("directImage")
+    if direct:
+        # An explicit product-bound source must never fall back to a page-wide icon.
+        return [{"url":direct}]
+    return [c for c in candidates if not acquisition.SKIP.search(urlsplit(c["url"]).path)]
+
 def run(out):
     doc=json.loads((ROOT/"docs/review/catalog-photo-discovery/20261207-medicine-packshots-v8.json").read_text())
     catalog={r["key"] for r in json.loads((ROOT/"src/data/clinical-rules/unified-product-review.json").read_text(encoding="utf-8"))["items"]}
@@ -33,8 +40,7 @@ def run(out):
             need(host in HOSTS and "/product-category/" not in page,"not an exact source")
             try:
                 parsed=discovery.parse(page,discovery.fetch(page))
-                if item.get("directImage"):
-                    parsed["candidates"]=[{"url":item["directImage"]}]+[c for c in parsed["candidates"] if c["url"]!=item["directImage"]]
+                parsed["candidates"]=select_candidates(item,parsed["candidates"])
                 attempt=dict(page=page,pageTitle=parsed["pageTitle"],candidates=parsed["candidates"],errors=[])
                 r["attempts"].append(attempt)
                 for c in parsed["candidates"][:3]:
@@ -42,6 +48,7 @@ def run(out):
                     if urlsplit(url).hostname!=host and not (host=="sabads.com" and urlsplit(url).hostname=="api.sabads.com"):continue
                     try:
                         raw,fmt,w,h,final=acquisition.acquire(url,host)
+                        need(hashlib.sha256(raw).hexdigest()!="c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","known non-product site icon")
                         name="originals/"+k.replace(":","--")+"."+acquisition.FORMATS[fmt]
                         (out/name).write_bytes(raw)
                         r.update(status="candidate_unreviewed",page=page,sourceImageUrl=url,finalUrl=final,file=name,sha256=hashlib.sha256(raw).hexdigest(),width=w,height=h,format=fmt,bytes=len(raw))
