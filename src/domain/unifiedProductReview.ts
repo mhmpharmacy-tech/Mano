@@ -3,6 +3,7 @@ import base from '../data/clinical-rules/iran-product-evidence.json';
 import { validReviewGroup, baseReportedIdentity } from './iranProductEvidence.ts';
 import family from '../data/clinical-rules/family-care-intake.json';
 import {ingredientReviewFor} from './ingredientClinicalReview.ts';
+import {readIdentityConflictKeys} from './identityConflictGate.ts';
 type CatalogRow = typeof data.items[number];
 type ReportedIdentity = Record<keyof NonNullable<CatalogRow['reportedIdentity']>, string | null>;
 export type UnifiedProduct = Omit<CatalogRow, 'reportedIdentity' | 'duplicateCandidates'> & {
@@ -90,9 +91,10 @@ export function searchUnifiedProducts(query:string,group:string,status:string,ph
 }
 // Comparison is an identity/evidence comparison only; never rank or substitute products.
 export function compareUnifiedProducts(keys:string[]):UnifiedProduct[]|null{
- if(!registryValid||keys.length!==2||keys[0]===keys[1])return null;
+ const conflicts=readIdentityConflictKeys(data.items);
+ if(!registryValid||!conflicts||keys.length!==2||keys[0]===keys[1]||keys.some(k=>conflicts.has(k)))return null;
  const x=data.items.find(p=>p.key===keys[0]),y=data.items.find(p=>p.key===keys[1]);
- return x&&y&&x.group===y.group&&x.sourceCategory===y.sourceCategory&&x.drugGroup===y.drugGroup &&
+ return x&&y&&x.sourceStatus!=='conflict'&&y.sourceStatus!=='conflict'&&x.group===y.group&&x.sourceCategory===y.sourceCategory&&x.drugGroup===y.drugGroup &&
   !['formula','special_formula','special_nutrition'].includes(x.group)&&
   (x.group!=='medicine'||(x.reportedIdentity?.active && x.reportedIdentity.active===y.reportedIdentity?.active))&&
   (x.group!=='medicine'||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
@@ -118,13 +120,17 @@ export function productEvidenceLinks(sources: readonly string[], photo?: string|
 /** Related market records only; never evidence of therapeutic interchangeability. */
 export function relatedReportedMedicineBrands(p:UnifiedProduct, rows:readonly UnifiedProduct[]=unifiedProductReview.items):UnifiedProduct[]{
  const i=p.reportedIdentity;
- if(p.group!=='medicine'||p.sourceStatus==='conflict'||!p.company?.trim()||!i?.active?.trim()||!i.strength?.trim()||!i.form?.trim())return [];
- return rows.filter(q=>q.key!==p.key&&q.group==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company?.trim()&&q.company!==p.company&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.strength===i.strength&&q.reportedIdentity?.form===i.form);
+ const conflicts=readIdentityConflictKeys(data.items);
+ if(!conflicts||conflicts.has(p.key)||p.group!=='medicine'||p.sourceStatus==='conflict'||!p.company?.trim()||!i?.active?.trim()||!i.strength?.trim()||!i.form?.trim())return [];
+ return rows.filter(q=>q.key!==p.key&&!conflicts.has(q.key)&&q.group==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company?.trim()&&q.company!==p.company&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.strength===i.strength&&q.reportedIdentity?.form===i.form);
 }
 
 // Internal formulation inventory only. Equal reported fields are not proof of therapeutic equivalence.
-export function medicineFormulationGroups(rows:readonly UnifiedProduct[], conflicts:ReadonlySet<string>=new Set()){
+export function medicineFormulationGroups(rows:readonly UnifiedProduct[], extraConflicts:ReadonlySet<string>=new Set()){
+ const known=readIdentityConflictKeys(data.items);
+ const conflicts=new Set([...(known??[]),...extraConflicts]);
  const groups=new Map<string,{key:string;active:string;form:string;strength:string;members:UnifiedProduct[]}>();
+ if(!known)return [];
  const special=/فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended/i;
  for(const p of rows){
   if(p.group!=='medicine')continue;

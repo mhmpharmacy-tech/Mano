@@ -511,3 +511,20 @@ test('historical Chymublock 5 mg identity never transfers to 10 mg or promotes a
  for(const key of ['family:chymublock-kimazi-10','family:nystatin-emad','family:nystatin-kimazi']){const q=d.items.find(x=>x.key===key);assert.ok(q);assert.equal(q.reportedIdentity?.manufacturer,null);assert.equal(q.reportedIdentity?.authorizationHolder,null);assert.equal(q.clinicalApproved,false);}
  assert.equal(validate(),true);
 });
+
+test('identity conflict registry rejects absent, empty, duplicate, malformed and unknown-key entries', async()=>{
+ const {readIdentityConflictKeys}=await import('./identityConflictGate.ts');
+ const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
+ assert.equal(readIdentityConflictKeys(d.items)?.size,14);
+ for(const bad of [null,{}, {...registry,identityConflicts:[]}, {...registry,identityConflicts:[...registry.identityConflicts,registry.identityConflicts[0]]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],clinicalApproved:true}]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],key:'unknown'}]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],sources:['https://user:pass@example.com/']}] }])assert.equal(readIdentityConflictKeys(d.items,bad),null);
+});
+test('direct comparison and brand grouping cannot bypass recorded identity conflicts',()=>{
+ const adult='family:acetaminophen-daroupakhsh-rectal-325',child='family:acetaminophen-pharmachemi-rectal-325';
+ assert.equal(compare([adult,child]),null);assert.equal(compare([child,adult]),null);
+ const p=d.items.find(x=>x.key===adult)!,q=d.items.find(x=>x.key===child)!;
+ assert.deepEqual(relatedReportedMedicineBrands(p),[]);
+ assert.ok(!relatedReportedMedicineBrands(q).some(x=>x.key===adult));
+ const groups=medicineFormulationGroups(d.items);
+ assert.equal(groups.find(g=>g.members.some(x=>x.key===adult))?.members.length,1);
+ assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);
+});
