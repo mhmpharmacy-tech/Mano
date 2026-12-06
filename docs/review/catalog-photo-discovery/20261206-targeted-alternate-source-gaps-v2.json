@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "rows": [
+    {
+      "productKey": "family:matilda-atopic-cleanser",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://www.ramin24.com/products/84630"
+      ],
+      "identityCheck": "200 mL cleansing cream; distinguish from emollient",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:biomil-soy",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://genesabz.com/product/888/biomil-milk-powder-soy"
+      ],
+      "identityCheck": "Fasska soy 400 g",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:supramil-1",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://khayyampharmacy.com/product/شیر-خشک-سوپرامیل-۱-فاسکا-۴۰۰-گرم/",
+        "https://daroomaroo.com/product/شیر-خشک-سوپرامیل-۱-فاسکا-از-بدو-تولد-تا/"
+      ],
+      "identityCheck": "stage 1 400 g",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://mer30daru.com/product/465968/kharazmi-melatonin-vitamin-b6-drop/",
+        "https://ebneyamin.ir/Store/قطره-ملداکس-ملاتونین-و-ویتامین-b6-خوارزم/"
+      ],
+      "identityCheck": "Meldax 30 mL; exact front label",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:irox-kids-dental-banana",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://rx1.ir/product/خمیردندان-ژله-ای-کودک-ایروکس-طعم-موزی-و/",
+        "https://kimiapluss.ir/product/خمیر-دندان-ژله-ای-مخصوص-کودک-موز-ایروکس/"
+      ],
+      "identityCheck": "banana, not strawberry or generic two-flavor image",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:nan-optipro-3",
+      "scope": "missing_source",
+      "pages": [
+        "https://khayyampharmacy.com/product/شیرخشک-نان-یک-سال-به-بالا-نان-۳-نستله-۴۰/",
+        "https://nidomarket.com/product/nestle-nan-optipro-3-baby-formula-2/"
+      ],
+      "identityCheck": "Optipro stage 3 400 g; exact Iranian market pack not established",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "unresolved": [
+    {
+      "productKey": "base:bebelac-comfort",
+      "reason": "Existing two pages already failed; no distinct exact product page located in this pass."
+    }
+  ],
+  "exclusions": [
+    {
+      "keys": [
+        "family:similac-total-comfort-1-400",
+        "family:similac-total-comfort-2-400"
+      ],
+      "reason": "360 g source listings and pack labels conflict with 400 g record; hold unchanged."
+    }
+  ]
+}
