@@ -94,6 +94,20 @@ class UnifiedNativeCatalogValidationTest {
   registry.getJSONArray("brandGroups").put(JSONObject().put("representativeKey",a).put("keys",org.json.JSONArray(listOf(a,b))))
   for(key in listOf(a,b))assertTrue(com.example.ui.screens.nativeReportedBrandGroup(rows.single{it.getString("key")==key},rows,registry).isEmpty())
  }
+ @Test fun missingOrMalformedIdentityRegistryCannotEnableSharedRepresentatives(){
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val registry=read("catalog-storage-brand-review")
+  val p=rows.first{it.optString("key")=="family:tylofen-exir"}
+  assertTrue(com.example.ui.screens.nativeIdentityRegistryReady(registry,rows))
+  val missing=JSONObject(registry.toString()).apply{remove("identityConflicts")}
+  val empty=JSONObject(registry.toString()).put("identityConflicts",org.json.JSONArray())
+  val duplicate=JSONObject(registry.toString()).apply{val a=getJSONArray("identityConflicts");a.put(a.getJSONObject(0))}
+  val tampered=JSONObject(registry.toString()).apply{getJSONArray("identityConflicts").getJSONObject(0).put("clinicalApproved",true)}
+  for(bad in listOf(null,missing,empty,duplicate,tampered)){
+   assertFalse(com.example.ui.screens.nativeIdentityRegistryReady(bad,rows))
+   assertTrue(com.example.ui.screens.nativeReportedBrandGroup(p,rows,bad).isEmpty())
+  }
+ }
  @Test fun nonMedicineBrandsRetainIndependentIdentity(){
   val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
   val registry=read("catalog-storage-brand-review")
