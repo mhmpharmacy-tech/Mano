@@ -27,7 +27,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:pediabest-cough",
@@ -41,7 +41,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:artiman-thyme-120",
@@ -54,7 +54,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     }
   ],
   "offlineImportVerification": {
@@ -73,5 +73,82 @@
     "repeatRejected": true,
     "allHashesVerified": true,
     "limitation": "Private local overlay only, not full app rendering or clinical approval."
+  },
+  "completedAcquisition": {
+    "runId": 47716728095,
+    "artifactId": 16015212540,
+    "attempted": 4,
+    "acquired": 3,
+    "added": 2,
+    "archive": "MANO-271-triaged-v16-review.zip",
+    "sha256": "6b4b0986c227d5a2c0c5e61e39f385acc3ad40eadc1276111755842313882269",
+    "bytes": 14333009,
+    "count": 271,
+    "candidateReviewOnly": 246,
+    "held": 25,
+    "imageBytes": 9875252,
+    "entries": [
+      {
+        "productKey": "family:pediabest-cough",
+        "sha256": "f1df89dafcc787e6e4df8f7c28c45436ba2447903914e31896716daf0d085c7a",
+        "originalSha256": "e022d53d833ece70f24f8b37ade9915d143fb4ed728956c3856f05efc39acefd",
+        "bytes": 85690,
+        "observation": "150 mL, lemon, +3 Years Old printed; no clinical recommendation",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:artiman-thyme-120",
+        "sha256": "6ee9817e7f84a05f0c6f058b4706e09dcf880d2e1e288946372d0d8328fe272a",
+        "originalSha256": "20bc6ee23436780f0d5baf42ab6e9380973620636345b197a0c943e4db9778d3",
+        "bytes": 21954,
+        "observation": "120 mL, honey on pack; no formulation or age approval",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "productionDisplayAllowed": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "duplicateSource": {
+      "productKey": "base:kharazmi-calcicare",
+      "existingKey": "family:kharazmi-calcicare-200",
+      "originalSha256": "b8fdae66e1fcedb3229083b583f58bc2859539dd9b2f398d1786e3bfcc3a036d",
+      "disposition": "Do not duplicate image; exact original hash matches; canonical records unchanged; cross-record display mapping not implemented."
+    },
+    "failed": [
+      {
+        "productKey": "base:kharazmi-adsol",
+        "httpStatus": 403
+      }
+    ],
+    "coverage": {
+      "candidate": 239,
+      "held": 25,
+      "absent": 131
+    },
+    "limitations": "Full labels, reuse, and clinical approval pending. No public runtime import."
+  },
+  "v16OfflineImportVerification": {
+    "fixtureCommit": "576903ab096d71f432aa956a541f8dcc6ce68372",
+    "fixtureCount": 50,
+    "fixtureArtifactId": 16015472656,
+    "importerSha256": "64c048fa0a3f4b3a85d1513b9f2e95c1d619d496a3ef5d90286304697fdb6a55",
+    "verifiedImages": 271,
+    "staged": 235,
+    "aliases": 30,
+    "imageBytes": 8432034,
+    "overlaySha256": "ef9c3500dd9985fa0dc17250c4db64966e2bf306f3910466bb325f64fdc40662",
+    "overlayBytes": 8471615,
+    "unitTestsPassed": 6,
+    "gitIgnored": true,
+    "repeatRejected": true,
+    "allHashesVerified": true,
+    "limitation": "Locally patched pinned importer on 50 verified tracked inputs, no full app rendering."
   }
 }
