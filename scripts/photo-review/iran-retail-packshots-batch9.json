@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "mode": "download_originals_for_internal_review_only",
+  "sources": [
+    {
+      "id": "peliom-plus-behshad-120-front_carton",
+      "productKeys": [
+        "family:peliom-plus-behshad-120"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/08/c7830b-150x150.webp",
+      "page": "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+      "observed": "White carton with green and dark-blue panels, Persian Plus branding.",
+      "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
+    },
+    {
+      "id": "peliom-plus-behshad-120-carton_and_bottle",
+      "productKeys": [
+        "family:peliom-plus-behshad-120"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/08/3c5579-150x150.webp",
+      "page": "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+      "observed": "Peliom+ Plus and dark bottle with white cap; green/dark-blue layout.",
+      "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
+    },
+    {
+      "id": "peliom-plus-behshad-120-side_panel",
+      "productKeys": [
+        "family:peliom-plus-behshad-120"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/08/df8a5c-150x150.webp",
+      "page": "https://darunex.com/product/pelium-plus-behshad-daro-syrup/",
+      "observed": "Small-print panel not readable at available resolution.",
+      "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
+    },
+    {
+      "id": "dayonix-irofix-drops-30-front_carton",
+      "productKeys": [
+        "family:dayonix-irofix-drops-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/11/9617ce-150x150.webp",
+      "page": "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
+      "observed": "Red Dayonix Irofix Drops carton; no visible Forte designation; exact volume and strengths not established from thumbnail.",
+      "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
+    },
+    {
+      "id": "dayonix-irofix-drops-30-back_panel",
+      "productKeys": [
+        "family:dayonix-irofix-drops-30"
+      ],
+      "url": "https://darunex.com/wp-content/uploads/2024/11/a14385-150x150.webp",
+      "page": "https://darunex.com/product/aerofix-dynamics-pharma-drops/",
+      "observed": "Supplement information panel; small text not reliably legible.",
+      "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
+    }
+  ],
+  "scope": "Reference thumbnails only; no automatic reconstruction, approval or runtime import."
+}
