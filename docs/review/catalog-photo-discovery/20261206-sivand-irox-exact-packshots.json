@@ -13,7 +13,7 @@
     {
       "productKey": "hyg_sivand_cz_cream",
       "scope": "Sivand C-Z cream, 10% zinc oxide, 30 mL",
-      "identityCheck": "Not liquid syndet or lotion; confirm 30 mL on carton; some retailers report grams.",
+      "identityCheck": "Not liquid syndet or lotion; confirm 30 mL on carton; some retailers report grams. Source page title mentions SPF20; front label C-Z cream 10% zinc oxide 30 mL visible; reconcile page title against exact package before approval.",
       "pages": [
         "https://www.davacenter.com/product/sivand-c-z-cream-30ml/",
         "https://ebneyamin.ir/Store/sivand-calendula-cream-30ml/",
@@ -22,20 +22,23 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified"
     },
     {
       "productKey": "hyg_sivand_syndet",
       "scope": "Sivand Baby Liquid Syndet, 150 mL, zinc oxide 3%",
       "identityCheck": "Not C-Z cream or lotion; confirm exact front label and 150 mL.",
       "pages": [
+        "https://ebneyamin.ir/Store/sivand-baby-liquid-syndet-for-face-and-body-150ml/",
         "https://www.davacenter.com/product/sivand-baby-liquid-150ml/",
         "https://www.ramin24.com/products/86349"
       ],
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "reviewStatus": "retry_new_source"
     },
     {
       "productKey": "hyg_irox_vaseline_zinc",
@@ -47,12 +50,13 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified"
     },
     {
       "productKey": "hyg_irox_atopix",
       "scope": "Irox Atopix Eucerin, 3% urea, 75 g",
-      "identityCheck": "Not zinc vaseline. Manufacturer confirms 75 g; do not infer mL.",
+      "identityCheck": "Not zinc vaseline. Manufacturer confirms 75 g; do not infer mL. 75 g not visible in front view.",
       "pages": [
         "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
         "https://www.davacenter.com/product/irox-atopix-cream-urea-75g/",
@@ -61,7 +65,46 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified"
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "artifactId": 16004149827,
+    "runId": 47689523748,
+    "archiveSha256": "f56397af80e466f9012e794a87827faf8f36994ba1af587644d28f40c1361326",
+    "reviewArchive": "MANO-sivand-irox-three-review.zip",
+    "entries": [
+      {
+        "productKey": "hyg_sivand_cz_cream",
+        "originalSha256": "a178cd86e949c9cfcf3a5fde56eb47b1f51edbc90df684aae2861d3d9feeee20",
+        "reviewWebpSha256": "46d748d17695e7dc6970e257d98d43fd740cc4e833bea0937fbcfbd662737b57",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_vaseline_zinc",
+        "originalSha256": "7951dd7ec75dd11fd07d4178f8cb8c3e52ec38431bac479466b03e309dfebacc",
+        "reviewWebpSha256": "106d54d120a915230ee02941f531fdd4143b0fa2a4d16b7a14a9786aee439803",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_atopix",
+        "originalSha256": "3e2cd2182257e02b456681f11ecf676a67dfcf681c31d1faf4624608ac7023d1",
+        "reviewWebpSha256": "d836277b9943e486809de386ef9d4f29a4a3a44747dc6d0caab5d1feccd008ae",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "missing": [
+      "hyg_sivand_syndet"
+    ]
+  }
 }
