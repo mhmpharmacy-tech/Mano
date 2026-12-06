@@ -24,7 +24,8 @@ def run(out):
     for item in rows:
         k=item["productKey"]
         need(k in catalog and re.fullmatch(r"hyg_[a-z0-9_]+",k),"unknown key")
-        need(all(item.get(f) is False for f in ("photoApproved","labelVerified","clinicalApproved","bytesAcquired")),"invalid approval")
+        need(all(item.get(f) is False for f in ("photoApproved","labelVerified","clinicalApproved")),"invalid approval")
+        need(type(item.get("bytesAcquired")) is bool,"invalid acquisition status")
         r=dict(productKey=k,scope=item["scope"],identityCheck=item["identityCheck"],status="not_acquired",attempts=[],photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,reusePermission="not_verified")
         for page in item["pages"]:
             host=urlsplit(page).hostname
