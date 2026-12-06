@@ -10,6 +10,7 @@ PACKAGES={
 "891251120f2f259c7208e4eb16f00bc8f68a82a0414b33fcf71fb227fe972e0d":dict(size=16914423,total=115,display=103,hold=10,excluded=2,failed=15,unique=115,triage="20261206-combined-visual-triage.json"),
 "637e2f927e8af6b2bad54c406bd18191e8dc60accbe1431d8dc447d76116d7ff":dict(size=31297594,total=212,display=194,hold=16,excluded=2,failed=32,unique=211,triage="20261206-combined-visual-triage-v2.json"),
 }
+PACKAGES["277db3dec79d9a9a2f7e05d50ded6fecd0030dab37511feb7f0ab4d56bfd4f62"]=dict(size=32756026,total=232,display=214,hold=16,excluded=2,failed=12,unique=231,triage="20261206-combined-visual-triage-v3.json")
 FOLDER=Path("docs/review/packshots/20261206-bulkprivate")
 FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported")
 def need(ok,msg):
