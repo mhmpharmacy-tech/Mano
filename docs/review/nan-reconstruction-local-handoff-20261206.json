@@ -35,5 +35,44 @@
       "source": "https://safhefarda.ir/نستله-ایران-از-شیرخشک-درمانی-نان-آلترا/",
       "observed": "Iran launch reporting supports local market existence, not exact pack visual verification."
     }
+  },
+  "recoveredLocalArchiveV2": {
+    "archiveName": "MANO-NAN-three-reconstruction-review.zip",
+    "sha256": "b096f37ebc00f2aea3e731e2a64d0c35349efd337b23197b4f0784d9852d9790",
+    "bytes": 2832891,
+    "assetBytesInRepository": false,
+    "mode": "reconstructed_draft_review_only",
+    "entries": [
+      {
+        "productKey": "family:nan-ar-iran-370",
+        "file": "nan-ar-iran-370.png",
+        "sha256": "94456b7b73fdd7a6466764e732ca2a182dbb90eb3a8045998cf3b62f36aa38d8",
+        "sourcePage": "https://www.nestle.ir/fa/brands/nan-ar",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "productKey": "family:nan-comfort",
+        "file": "nan-comfort.png",
+        "sha256": "e567bf65f89e960224e3eed99534740844d49620fde64305476123ecf7ccdc84",
+        "sourcePage": "https://www.nestle.ir/fa/brands/nan-comfort",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "productKey": "family:nan-expertpro-lf",
+        "file": "nan-expertpro-lf.png",
+        "sha256": "9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6",
+        "sourcePage": "https://www.nestle.ir/fa/brands/nan-lf",
+        "width": 1254,
+        "height": 1254,
+        "sourceLibraryFilename": "NAN Lactose Free Formula Tin Render.png"
+      }
+    ],
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false,
+    "limitations": "Three existing AI-generated drafts recovered and their original bytes preserved in a local archive. Hashes, transparency and variant artwork were checked locally; exact Iranian physical packaging and LF origin not confirmed. No local-to-repository binary upload completed."
   }
 }

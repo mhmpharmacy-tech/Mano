@@ -56,7 +56,7 @@
   "runtimeImported": false,
   "reconstructedAssets": 0,
   "reconstructionPolicy": {
-    "status": "NO_ASSETS_GENERATED",
+    "status": "THREE_EXTERNAL_DRAFTS_AVAILABLE_REVIEW_ONLY",
     "purpose": "Visual identification draft only, not a real package photograph or clinical evidence.",
     "eligible": [
       "family:nan-ar-iran-370",
@@ -73,6 +73,11 @@
       "family:nan-althera",
       "family:tamavir-60-75"
     ],
-    "exclusionReason": "No exact Iranian package visually confirmed."
+    "exclusionReason": "No exact Iranian package visually confirmed.",
+    "externalDraftCount": 3,
+    "repositoryAssetCount": 0,
+    "handoffPath": "docs/review/nan-reconstruction-local-handoff-20261206.json",
+    "localArchiveSha256": "b096f37ebc00f2aea3e731e2a64d0c35349efd337b23197b4f0784d9852d9790",
+    "limitations": "Existing drafts recovered locally; not real photographs, not a local label, and no family-facing import. Althera and Tamavir remain excluded pending exact local packaging evidence."
   }
 }
