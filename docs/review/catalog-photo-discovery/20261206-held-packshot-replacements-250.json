@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "baseline": {
+    "archive": "MANO-250-triaged-review.zip",
+    "sha256": "3a445eb2163c793cfd11e8af14d5392a65ca3cfa38e563811b57d228d19361a3",
+    "candidateReviewOnly": 209,
+    "held": 41
+  },
+  "rows": [
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "scope": "Neozink Alhavi syrup 120 mL",
+      "pages": [
+        "https://asamdaroo.com/product/alhavi-neozink-120-ml/",
+        "https://sabads.com/product/alhavi-neozink/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "scope": "Pedilact Zist Takhmir drops 15 mL; check flavor and formulation",
+      "pages": [
+        "https://www.davacenter.com/product/zist-pedilact-drops-15ml/",
+        "https://sabads.com/product/zist-takhmir-pedilact-15ml-drops/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "scope": "Sanostol plus iron syrup 155 mL; not zinc or plain",
+      "pages": [
+        "https://www.davacenter.com/product/multi-sanostol-iron-syrup/",
+        "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:nan-optipro-1",
+      "scope": "NAN Optipro 1 400 g; exact Iranian market package",
+      "pages": [
+        "https://rx1.ir/product/شیر-خشک-نان-اوپتی-پرو-1-400-گرمی/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-milk",
+      "scope": "Cerelac wheat with milk 400 g; not 350 g sugar-free",
+      "pages": [
+        "https://www.davacenter.com/product/nestle-cerelac-with-milk-400gr/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "scope": "Zadiron drops 30 mL",
+      "pages": [
+        "https://hakimanteb.com/en/products/zadiron-2/",
+        "https://hivaj.com/product/eurho-vital-zadiron-oral-drops-30-ml/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "scope": "Arsham Baby Sleep syrup 120 mL",
+      "pages": [
+        "https://rx1.ir/product/شربت-بی-بی-اسلیپ-آرشام-دارو-حجم-120-میل-لی/"
+      ],
+      "identityCheck": "Exact Iranian front packaging and size; no retailer overlay, no logo-only or other formulation. Compare new source hash and visual content with held original before replacement.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
