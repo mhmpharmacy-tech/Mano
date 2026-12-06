@@ -16,8 +16,10 @@ COMPACT_SHA="34fd625985c8d37bd7ea1bc09bd506aa48441263b1b7951371a0cb777b06a787"
 COMPACT_SOURCE_SHA="e46024fbf1677a0dec0133100d4b2ee7e268966d26fc525a9d37b40e3fabab80"
 PACKAGES["53dc865ad78d3014a632c5a4843f50bbda437d88d1be1818e9eaad2a59731535"]=dict(size=35510162,total=245,display=219,hold=24,excluded=2,failed=12,unique=244,triage="20261206-combined-visual-triage-v5.json")
 PACKAGES["9fb3b8ac588f9731ccfcd0b50b815544faa76edfe2909b5c0efd4b17ab987503"]=dict(size=37520315,total=246,display=225,hold=19,excluded=2,failed=12,unique=246,triage="20261206-combined-visual-triage-v7.json")
+PACKAGES["dc518a5623122459a6562265d09bb93672eb4994ade8f269411ed1313ef1573f"]=dict(size=37530122,total=246,display=226,hold=18,excluded=2,failed=12,unique=246,triage="20261206-combined-visual-triage-v8.json")
 COMPACT_PACKAGES={COMPACT_SOURCE_SHA:dict(sha=COMPACT_SHA,size=7218659,count=215,bytes=6906920),"53dc865ad78d3014a632c5a4843f50bbda437d88d1be1818e9eaad2a59731535":dict(sha="e5de4fe9e07412a88deb246ff94c11415205896ec857164471dff137c88e635f",size=7317273,count=219,bytes=6999988)}
 COMPACT_PACKAGES["9fb3b8ac588f9731ccfcd0b50b815544faa76edfe2909b5c0efd4b17ab987503"]=dict(sha="d88888b20b66b04c048d7497e54cf7ac2f9742d66150a092bc5d377c7dcd2e3b",size=7581700,count=225,bytes=7256130)
+COMPACT_PACKAGES["dc518a5623122459a6562265d09bb93672eb4994ade8f269411ed1313ef1573f"]=dict(sha="93a1e80978ac20461494d4da6395cfa0e0f55e877b1559c3f3e270d75f8249ad",size=7598200,count=226,bytes=7271294)
 FOLDER=Path("docs/review/packshots/20261206-bulkprivate")
 FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported")
 def need(ok,msg):
