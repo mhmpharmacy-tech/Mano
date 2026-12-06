@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_exact_medicine_candidates",
+  "baseCommit": "a849b2f91c3515efe051d7a72112f8b8ec5e4a3f",
+  "rows": [
+    {
+      "productKey": "family:nystatin-kimazi",
+      "scope": "Nystatin 100000 IU/mL powder for oral suspension",
+      "pages": [
+        "https://kimiakalarazi.com/nistatin/"
+      ],
+      "directImage": "https://kimiakalarazi.com/wp-content/uploads/2025/05/nistatin-image.webp",
+      "identityCheck": "Manufacturer page identifies strength and form; verify front label and pack volume separately.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:lactulose-kimazi-120",
+      "scope": "Lactulose syrup 10 g/15 mL 120 mL",
+      "pages": [
+        "https://kimiakalarazi.com/لاکتولوز/"
+      ],
+      "identityCheck": "Check 120 mL and strength on packaging; reject other sizes.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:neotadine-abidi-120",
+      "scope": "Neotadin desloratadine syrup 2.5 mg/5 mL 120 mL",
+      "pages": [
+        "https://darunet.com/drugs/شربت-نئوتادین-عبیدی/",
+        "https://daroomaroo.com/product/شربت-نئوتادین-2-5-میلی-گرم-5-میلی-لیتر-neotadin-2-5mg-5ml-syrup/"
+      ],
+      "identityCheck": "Not tablets or other antihistamine. Verify 120 mL.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cetirizine-abidi-60",
+      "scope": "Cetirizine Abidi 1 mg/mL syrup 60 mL",
+      "pages": [
+        "https://darunet.com/drugs/شربت-ستیریزین-عبیدی/",
+        "https://daroomaroo.com/product/شربت-ستریزین-عبیدی-5میلی-گرم-5میلی-لیتر/"
+      ],
+      "identityCheck": "1 mg/mL equals 5 mg/5 mL; no substitution for drops or tablets.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "scope": "Tamavir oseltamivir powder for suspension 60 mg/5 mL 75 mL",
+      "pages": [
+        "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/"
+      ],
+      "identityCheck": "Distinguish 60 mg/5 mL from 30 mg/5 mL and capsules; final volume 75 mL.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "policy": "One representative for exact active ingredient/form/strength after label and photo review. Never infer package identity from a product page alone; no automatic publication."
+}

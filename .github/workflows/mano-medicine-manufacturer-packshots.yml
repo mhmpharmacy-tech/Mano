@@ -1,0 +1,28 @@
+name: MANO medicine manufacturer packshot recovery
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261206-medicine-manufacturer-packshots.json'
+      - 'scripts/photo-review/acquire-medicine-manufacturer-packshots.py'
+      - '.github/workflows/mano-medicine-manufacturer-packshots.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-medicine-manufacturer-packshots.py "$RUNNER_TEMP/medicine-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medicine-manufacturer-packshots-unverified
+          path: ${{ runner.temp }}/medicine-review/
+          retention-days: 7
+          if-no-files-found: error
