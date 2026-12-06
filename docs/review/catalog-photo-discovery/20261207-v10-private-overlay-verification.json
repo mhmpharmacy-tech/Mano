@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "fixtureSourceCommit": "c35629efe329efdd5691b4ca863fcffa592cef6e",
+  "fixtureArtifactId": 16010919129,
+  "verifiedTrackedInputs": 50,
+  "modifiedImporterSha256": "ebd4c1a7ee5931931dd7feb9e5592715b109c5adce0c86c6294ab3bc7e3a2f22",
+  "offlineTestsPassed": 4,
+  "results": [
+    {
+      "version": 8,
+      "verifiedImages": 254,
+      "alreadyRegistered": 4,
+      "held": 26,
+      "unmappedHygiene": 7,
+      "staged": 217,
+      "imageBytes": 7319786
+    },
+    {
+      "version": 9,
+      "verifiedImages": 258,
+      "alreadyRegistered": 4,
+      "held": 26,
+      "unmappedHygiene": 7,
+      "staged": 221,
+      "imageBytes": 7444158
+    },
+    {
+      "version": 10,
+      "verifiedImages": 260,
+      "alreadyRegistered": 4,
+      "held": 26,
+      "unmappedHygiene": 7,
+      "staged": 223,
+      "imageBytes": 7954026,
+      "overlayFile": "MANO-V10-private-overlay-223.zip",
+      "overlaySha256": "0f86b8272e95d85e30c42e2982f1852dae95d927f6bad5046d92dbee047bc07f",
+      "overlayBytes": 7989343
+    }
+  ],
+  "repeatRejected": true,
+  "gitIgnored": true,
+  "allStagedHashesVerified": true,
+  "limitations": "Actual importer executed locally using verified tracked inputs from GitHub fixture; no full client builds with private bytes. Seven hygiene assets not included in canonical overlay. No runtime or public approval."
+}
