@@ -844,12 +844,20 @@ fun PediatricPharmacyProductVariantsCard(
                     .aspectRatio(4f / 3f)
                     .testTag("variant_photo_${variant.id}"),
               ) {
-                Image(
-                  painter = painterResource(id = variant.photoResId),
-                  contentDescription = variant.nameFa,
-                  contentScale = ContentScale.Crop,
-                  modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
-                )
+                if (variant.photoResId != 0) {
+                  Image(
+                    painter = painterResource(id = variant.photoResId),
+                    contentDescription = variant.nameFa,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                  )
+                } else {
+                  Text(
+                    text = "تصویر در انتظار تأیید",
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(8.dp),
+                  )
+                }
               }
 
               Column(
@@ -870,7 +878,7 @@ fun PediatricPharmacyProductVariantsCard(
                 val provenance =
                   com.example.domain.util.ProductDisambiguation.resolveAssetProvenance(
                     productIdOrSlug = variant.id,
-                    hasEducationalDrawable = true,
+                    hasEducationalDrawable = variant.photoResId != 0,
                   )
                 val differentiators =
                   com.example.domain.util.ProductDisambiguation.extractVariantDifferentiators(

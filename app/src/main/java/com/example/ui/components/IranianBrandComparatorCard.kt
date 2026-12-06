@@ -518,12 +518,20 @@ private fun CompareProductHeaderTile(
         border = BorderStroke(1.dp, manoBorderColor()),
         modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
       ) {
-        Image(
-          painter = painterResource(id = variant.photoResId),
-          contentDescription = variant.nameFa,
-          contentScale = ContentScale.Crop,
-          modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)),
-        )
+        if (variant.photoResId != 0) {
+          Image(
+            painter = painterResource(id = variant.photoResId),
+            contentDescription = variant.nameFa,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)),
+          )
+        } else {
+          Text(
+            text = "تصویر در انتظار تأیید",
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(8.dp),
+          )
+        }
       }
       Text(
         text = variant.nameFa,

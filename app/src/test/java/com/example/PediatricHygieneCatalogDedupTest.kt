@@ -121,4 +121,12 @@ class PediatricHygieneCatalogDedupTest {
     val careKit = feedingVariants.first { it.id == "hyg_babyland_nipple_toy_care" }
     assertTrue(careKit.storageOrSafetyNoteFa.contains("مجرای داخلی گوش"))
   }
+  @Test
+  fun conflictingHygienePackshotsAreHeldUntilExactIdentityVerification() {
+    val variants = PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    listOf("hyg_sivand_cz_cream", "hyg_irox_vaseline_zinc", "hyg_sivand_syndet").forEach { id ->
+      val variant = variants.first { it.id == id }
+      assertEquals("Unverified image for $id", 0, variant.photoResId)
+    }
+  }
 }
