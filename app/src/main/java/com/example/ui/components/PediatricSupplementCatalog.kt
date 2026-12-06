@@ -280,7 +280,7 @@ object PediatricSupplementCatalog {
             brandMakerFa = "فارمانوترا • عرضه داروخانه‌ای ایران",
             dosageFormFa = "قطره سوکروزومیال",
             ageRangeFa = "۶ تا ۲۴ ماه (و زیر ۳ سال)",
-            photoResId = R.drawable.img_prod_iron_liposomal,
+            photoResId = R.drawable.pack_sideral_gocce,
             servingUnitFa = "در هر ۱ میلی‌لیتر (۱۰ قطره)",
             elementalPerMlFa = "۷ mg آهن خالص در ۱ mL",
             openedShelfLifeFa = "پس از ترکیب: تا ۳۰ روز در یخچال",

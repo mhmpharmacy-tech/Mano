@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "mode": "existing_approved_asset_sync_and_visual_review",
+  "baseCommit": "10da9fc89c924811e66ef9e5d82245ef76f1b919",
+  "entries": [
+    {
+      "productId": "var_iron_sideral",
+      "status": "existing_approved_original_synced",
+      "sourceBlob": "df9da6b3fb7a690a24b25179bd107d7cc5e9e482",
+      "androidPath": "app/src/main/res/drawable-nodpi/pack_sideral_gocce.webp",
+      "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324"
+    },
+    {
+      "productId": "var_iron_ferrofort",
+      "status": "replacement_required",
+      "reason": "visible repeated retailer watermark over product",
+      "alternativeReviewKey": "base:abidi-ferro-fort-children",
+      "replacementApproved": false
+    },
+    {
+      "productId": "var_iron_pediabest",
+      "status": "replacement_required",
+      "reason": "visible retailer logo above product",
+      "alternativeReviewKey": "family:pediabest-iron",
+      "replacementApproved": false
+    }
+  ],
+  "limitations": "No new photo approval; existing FerroFort and PediaBest display state not changed in this isolated sync; replacement candidates need identity and reuse review. No clinical changes."
+}
