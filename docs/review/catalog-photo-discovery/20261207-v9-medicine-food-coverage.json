@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-258-triaged-v9-review.zip",
+  "baselineSha256": "59cfb988b6c76b366ef0f522bc1711aa31e156fe93374847bbc960e4368547f6",
+  "sourceVerification": "Five exact catalog keys checked; source pages located. Image bytes not yet acquired. Stage and label distinctions are review gates.",
+  "excludedMismatch": "Cetadin D retailer page lists 120 mL while the targeted exact product is 200 mL. Do not silently substitute.",
+  "rows": [
+    {
+      "productKey": "family:tacril-tehranchemie-01-30",
+      "scope": "Tacril Tehran Chemie ointment 0.1%, 30 g; not 0.03%",
+      "pages": [
+        "https://ebneyamin.ir/Store/tacril-tacrolimus-01-30g/",
+        "https://digionlinepharmacy.com/product/tacril-0-1-topical-oint/"
+      ],
+      "identityCheck": "Actual image bytes and visual review required. Match exact formulation, form, strength or food variant, market and package. No retail overlay or shared icon. No clinical or display approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:stadin-g-raha-200",
+      "scope": "Cetadin G Raha 200 mL, 125+50+2.5 mg/5 mL; distinguish D and DC",
+      "pages": [
+        "https://rahapharmblog.blogfa.com/post/54/شربت-ستادین-جی-داروسازی-رها",
+        "https://daroomaroo.com/product/شربت-ستادین-جی-200-میلی-لیتر-cetadin-g-200-ml-syrup/"
+      ],
+      "identityCheck": "Actual image bytes and visual review required. Match exact formulation, form, strength or food variant, market and package. No retail overlay or shared icon. No clinical or display approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-milk",
+      "scope": "Cerelac wheat and date with milk, 400g; front age and no pieces wording must match",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-و-خرما-با-شیر-7-ماهگی-نستله-400-گ/",
+        "https://www.davacenter.com/product/nestle-cerelac-wheat-powder-400gr/"
+      ],
+      "identityCheck": "Actual image bytes and visual review required. Match exact formulation, form, strength or food variant, market and package. No retail overlay or shared icon. No clinical or display approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "scope": "Cerelac wheat and date pieces with milk; confirm pieces wording and front age, do not collapse with date",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-و-خرما-با-شیر-8-ماهگی-نستله-400-گ/",
+        "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/"
+      ],
+      "identityCheck": "Actual image bytes and visual review required. Match exact formulation, form, strength or food variant, market and package. No retail overlay or shared icon. No clinical or display approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:biomil-2",
+      "scope": "Fasska Biomil 2, 400g; do not substitute Biomil Plus 2 without label identity evidence",
+      "pages": [
+        "https://payadaroo.com/product/شیر-خشک-بیومیل-2-قوطی-400-گرمی/",
+        "https://daroomaroo.com/product/شیر-خشک-بیومیل-2-biomil-2-milk-powder/"
+      ],
+      "identityCheck": "Actual image bytes and visual review required. Match exact formulation, form, strength or food variant, market and package. No retail overlay or shared icon. No clinical or display approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
