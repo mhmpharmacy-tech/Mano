@@ -52,7 +52,24 @@ def verify():
     data = ROOT / "src/data/catalog-review"
     for fn,field in (("photo-approvals.json","approved"),("photo-candidates.json","candidates"),("family-photo-candidates.json","candidates"),("family-photo-library.json","entries")):
         require(not hashes.intersection(x["sha256"] for x in read(data/fn)[field]), "review image already present in runtime library without promotion")
-    print("Four durable review packshots verified; zero runtime promotions.")
+    # The distinct exact-reference namespace is allowed only in explicit review builds.
+    reference = read(data / "family-reference-photos.json")
+    require(reference["schemaVersion"] == 1 and reference["status"] == "exact_product_reference_review_only", "invalid review display registry")
+    by_key = {r["productKey"]:r for r in rows}
+    display = reference["entries"]
+    require(len(display) == 4 and len({r["id"] for r in display}) == 4, "invalid reference display scope")
+    expected_paths = set()
+    for r in display:
+        key = "family:" + r["id"]
+        e = by_key[key]
+        require(r["category"] == items[key]["group"] and r["scope"] == "exact_product_reference_only", "reference identity mismatch")
+        require(r["reusePermission"] == "owner_attested" and all(r.get(flag) is False for flag in ("photoApproved","labelVerified","clinicalApproved")), "approval boundary violated")
+        require(all(r[f] == e[f] for f in ("sha256","originalSha256","sourceImageUrl","cropXYXY")), "display provenance mismatch")
+        rel = Path(r["category"]) / (r["id"]+".webp")
+        expected_paths.add(rel)
+        require((data/"family-reference-photos"/rel).read_bytes() == (FOLDER/e["file"]).read_bytes(), "review display bytes differ from preserved reference")
+    require({p.relative_to(data/"family-reference-photos") for p in (data/"family-reference-photos").rglob("*") if p.is_file()} == expected_paths, "unexpected reference asset")
+    print("Four durable exact-product reference packshots verified; no approved-photo promotion.")
 
 if __name__ == "__main__":
     verify()

@@ -42,7 +42,7 @@ import org.json.JSONObject
 @Composable
 internal fun ApprovedPackagePhoto(category: String, productId: String, name: String, family: Boolean = false, identity: JSONObject? = null) {
   val context = LocalContext.current
-  val representative = remember(context, category, productId, family) {
+  val selectedRepresentative = remember(context, category, productId, family) {
     if (!family || category != "medicine" || !BuildConfig.CARE_REVIEW_BUILD) null else runCatching {
       val registry = context.assets.open("family-photo-library.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
       require(registry.getInt("schemaVersion") == 1)
@@ -54,31 +54,37 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
       }
     }.getOrNull()
   }
-  val imageProductId = representative?.first ?: productId
-  val imageName = representative?.second ?: name
+  val selectedImageProductId = selectedRepresentative?.first ?: productId
   var opened by remember(category, productId, family) { mutableStateOf(false) }
   var zoomed by remember(category, productId, family) { mutableStateOf(false) }
   val photo = remember(context, category, productId, family) {
     if (!BuildConfig.CARE_REVIEW_BUILD) null else {
-      fun readPhoto(registry: String, listName: String, folder: String, candidate: Boolean) = runCatching {
+      fun readPhoto(registry: String, listName: String, folder: String, candidate: Boolean, exactReference: Boolean = false) = runCatching {
         val root = context.assets.open(registry).bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
         require(root.getInt("schemaVersion") == 1)
-        if (candidate) require(root.getString("status") == "visual_review_only")
+        if (exactReference) require(root.getString("status") == "exact_product_reference_review_only")
+        else if (candidate) require(root.getString("status") == "visual_review_only")
+        val imageId = if (exactReference) productId else selectedImageProductId
         val list = root.getJSONArray(listName)
         val match = (0 until list.length()).any { i ->
           val entry = list.getJSONObject(i)
-          entry.getString("category") == category && entry.getString("id") == imageProductId
+          entry.getString("category") == category && entry.getString("id") == imageId && (!exactReference || (entry.optString("scope") == "exact_product_reference_only" && entry.optString("reusePermission") == "owner_attested" && entry.opt("photoApproved") == false && entry.opt("labelVerified") == false && entry.opt("clinicalApproved") == false))
         }
-        if (!match) null else context.assets.open("$folder/$category/$imageProductId.webp").use {
-          BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 4 })?.asImageBitmap()?.let { bitmap -> bitmap to candidate }
+        if (!match) null else context.assets.open("$folder/$category/$imageId.webp").use {
+          BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = if (exactReference) 1 else 4 })?.asImageBitmap()?.let { bitmap -> Triple(bitmap, candidate, folder) }
         }
       }.getOrNull()
       if (family) readPhoto("family-photo-library.json", "entries", "family-photos", false)
         ?: readPhoto("family-photo-candidates.json", "candidates", "family-candidate-photos", true)
+        ?: readPhoto("family-reference-photos.json", "entries", "family-reference-photos", true, true)
       else readPhoto("photo-approvals.json", "approved", "photos", false)
         ?: readPhoto("photo-candidates.json", "candidates", "candidate-photos", true)
     }
   }
+  val referenceOnly = photo?.third == "family-reference-photos"
+  val representative = if (referenceOnly) null else selectedRepresentative
+  val imageProductId = representative?.first ?: productId
+  val imageName = representative?.second ?: name
   val processed = remember(context, category, imageProductId, family, photo?.second) {
     if (!family || photo?.second != false) false else runCatching {
       val registry = context.assets.open("family-photo-library.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
@@ -158,7 +164,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }
   }
     if (photo != null) {
-      val status = if (photo.second) { if (reconstructed) "بازسازی تصویری · عکس واقعی نیست · تأیید نشده" else if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else if (processed) { if (representative != null) "عکس پردازش‌شده نماینده · تأییدشده" else "عکس پردازش‌شده · تأییدشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
+      val status = if (photo.second) { if (referenceOnly) "مرجع همین بسته · در انتظار تأیید" else if (reconstructed) "بازسازی تصویری · عکس واقعی نیست · تأیید نشده" else if (representative != null) "عکس نماینده · تأیید نشده" else "تصویر پیشنهادی · تأیید نشده" } else if (processed) { if (representative != null) "عکس پردازش‌شده نماینده · تأییدشده" else "عکس پردازش‌شده · تأییدشده" } else { if (representative != null) "عکس واقعی نماینده · تأییدشده" else "عکس واقعی · تأییدشده" }
       Text(status, style = MaterialTheme.typography.labelSmall,
         textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
     } else {
@@ -173,7 +179,7 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   if (opened && photo != null) {
     val full = remember(context, category, productId, family, photo.second) {
       runCatching {
-        val folder = if (family && !photo.second) "family-photos" else if (family) "family-candidate-photos" else if (photo.second) "candidate-photos" else "photos"
+        val folder = photo.third
         context.assets.open("$folder/$category/$imageProductId.webp").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
       }.getOrNull()
     }

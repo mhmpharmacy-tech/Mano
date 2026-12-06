@@ -10,7 +10,8 @@ from pathlib import Path
 root = Path('src/data/catalog-review')
 manifests = (('photo-candidates.json', 'candidates'),
              ('family-photo-candidates.json', 'candidates'),
-             ('family-photo-library.json', 'entries'))
+             ('family-photo-library.json', 'entries'),
+             ('family-reference-photos.json', 'entries'))
 
 
 def verify(mode, require_fixtures=False):
