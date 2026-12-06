@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { chromium, firefox } from 'playwright';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -229,25 +229,60 @@ try {
         assert.equal(await thumb.evaluate(el => el === document.activeElement),true);
       }
       console.log(name + ': five original exact-product references, hashes, sizes and zoom passed');
-      // Archived views remain separate from exact photo promotion.
-      const althera = exactCatalog.items.find(e => e.key === 'family:nan-althera');
-      assert.ok(althera);
-      await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(althera.id);
-      await exactView.getByRole('button',{name:althera.name,exact:true}).click();
-      const archivedDetail=exactView.getByTestId('unified-detail-family:'+althera.id);
-      const archived=archivedDetail.getByTestId('preserved-packshot-evidence');
-      await archived.locator('summary').click();
-      assert.match(await archived.textContent(),/عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند/);
-      assert.match(await archived.textContent(),/تصویر رونمایی/);
-      assert.equal(await archived.locator('img').count(),1);
-      const archivedImage=archived.locator('img');
-      const archivedSrc=await archivedImage.evaluate(async el=>{await el.decode();return el.src;});
-      const archivedResponse=await page.request.get(archivedSrc);
-      assert.ok(archivedResponse.ok());
-      assert.equal(createHash('sha256').update(await archivedResponse.body()).digest('hex'),'cbfabebe625c3f8be393b0890619299df42c5816469045c9a00ae2755a5f9c2b');
-      assert.equal(althera.photoApproved,false);
-      assert.equal(althera.labelVerified,false);
-      assert.equal(althera.clinicalApproved,false);
+      // Exercise every archived product, not just the Althera example.
+      const evidenceByKey = new Map();
+      const preservedRoot='docs/review/packshots';
+      for(const folder of (await readdir(preservedRoot,{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>d.name).sort()){
+        const manifest=JSON.parse(await readFile(preservedRoot+'/'+folder+'/manifest.json','utf8'));
+        for(const row of manifest.entries){
+          assert.equal(row.photoApproved,false);
+          assert.equal(row.labelVerified,false);
+          assert.equal(row.clinicalApproved,false);
+          assert.equal(row.runtimeImported,false);
+          if(exactRegistry.entries.some(e=>'family:'+e.id===row.productKey))continue;
+          const refs=evidenceByKey.get(row.productKey)??[];
+          refs.push({...row,mode:manifest.mode});
+          evidenceByKey.set(row.productKey,refs);
+        }
+      }
+      assert.equal(evidenceByKey.size,13,'Archived viewer must expose all remaining preserved priority products');
+      let checkedArchiveFiles=0;
+      for(const [key,refs] of evidenceByKey){
+        const product=exactCatalog.items.find(e=>e.key===key);
+        assert.ok(product,'Missing canonical product for '+key);
+        assert.equal(product.photoApproved,false);
+        assert.equal(product.labelVerified,false);
+        assert.equal(product.clinicalApproved,false);
+        await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(product.id);
+        await exactView.getByRole('button',{name:product.name,exact:true}).click();
+        const detail=exactView.getByTestId('unified-detail-'+key);
+        const archived=detail.getByTestId('preserved-packshot-evidence');
+        await archived.waitFor();
+        assert.equal(await archived.evaluate(el=>el.open),false,'Archive initially collapsed');
+        await archived.locator('summary').click();
+        assert.match(await archived.textContent(),/عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند/);
+        const images=archived.locator('img');
+        assert.equal(await images.count(),refs.length,'Archive image count mismatch '+key);
+        const expected=new Map(refs.map(r=>[r.sha256,r]));
+        for(const img of await images.all()){
+          const actual=await img.evaluate(async el=>{await el.decode();return {src:el.src,width:el.naturalWidth,height:el.naturalHeight};});
+          const response=await page.request.get(actual.src);
+          assert.ok(response.ok());
+          const hash=createHash('sha256').update(await response.body()).digest('hex');
+          const row=expected.get(hash);
+          assert.ok(row,'Wrong or repeated archived image for '+key);
+          assert.equal(actual.width,row.width);
+          assert.equal(actual.height,row.height);
+          expected.delete(hash);
+          checkedArchiveFiles++;
+        }
+        assert.equal(expected.size,0,'Missing archived source for '+key);
+        if(refs.some(r=>r.mode==='launch_press_review_only'))assert.match(await archived.textContent(),/تصویر رونمایی/);
+        if(refs.some(r=>r.mode==='historical_review_only'))assert.match(await archived.textContent(),/مرجع تاریخی/);
+        if(refs.some(r=>r.mode==='thumbnail_review_only'))assert.match(await archived.textContent(),/تصویر کم‌وضوح/);
+        if(refs.some(r=>r.mode==='identification_only'))assert.match(await archived.textContent(),/صرفاً شناسایی/);
+      }
+      console.log(name+': verified '+checkedArchiveFiles+' original archived files across '+evidenceByKey.size+' products');
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
