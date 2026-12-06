@@ -63,6 +63,19 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "category": "supplement",
+      "id": "fefol-kids-immunity-120",
+      "sha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+      "originalSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+      "sourceImageUrl": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+      "cropXYXY": null,
+      "scope": "exact_product_reference_only",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }

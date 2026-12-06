@@ -1,4 +1,4 @@
-"""Preserve original bytes for three reviewed packaging references; never promote to runtime."""
+"""Preserve original bytes; permit only the pinned Fefol reference in explicit review builds."""
 import hashlib
 import io
 import json
@@ -58,8 +58,14 @@ def verify(manifest):
     data=ROOT/"src/data/catalog-review"
     for filename,field in [("photo-approvals.json","approved"),("photo-candidates.json","candidates"),("family-photo-candidates.json","candidates"),("family-photo-library.json","entries"),("family-reference-photos.json","entries")]:
         registry=json.loads((data/filename).read_text())
-        require(not hashes.intersection(e["sha256"] for e in registry[field]),"review-only image found in runtime registry")
-    print("Three exact original references verified; no runtime promotion.")
+        overlap = hashes.intersection(e["sha256"] for e in registry[field])
+        if filename == "family-reference-photos.json":
+            allowed = [e for e in registry[field] if e["sha256"] in hashes]
+            require(allowed == [dict(category="supplement",id="fefol-kids-immunity-120",sha256="a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",originalSha256="a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",sourceImageUrl="https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",cropXYXY=None,scope="exact_product_reference_only",reusePermission="owner_attested",photoApproved=False,labelVerified=False,clinicalApproved=False)], "unexpected batch2 review display mapping")
+            require(overlap == {"a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c"},"unexpected batch2 review image")
+        else:
+            require(not overlap,"review-only image found in runtime registry")
+    print("Three original references verified; only pinned Fefol display in explicit review builds.")
 
 def main():
     manifest=validate()
