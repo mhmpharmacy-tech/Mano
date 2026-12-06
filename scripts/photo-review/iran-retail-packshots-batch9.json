@@ -3,7 +3,7 @@
   "mode": "download_originals_for_internal_review_only",
   "sources": [
     {
-      "id": "peliom-plus-behshad-120-front_carton",
+      "id": "peliom-plus-behshad-120-front-carton",
       "productKeys": [
         "family:peliom-plus-behshad-120"
       ],
@@ -13,7 +13,7 @@
       "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
     },
     {
-      "id": "peliom-plus-behshad-120-carton_and_bottle",
+      "id": "peliom-plus-behshad-120-carton-and-bottle",
       "productKeys": [
         "family:peliom-plus-behshad-120"
       ],
@@ -23,7 +23,7 @@
       "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
     },
     {
-      "id": "peliom-plus-behshad-120-side_panel",
+      "id": "peliom-plus-behshad-120-side-panel",
       "productKeys": [
         "family:peliom-plus-behshad-120"
       ],
@@ -33,7 +33,7 @@
       "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
     },
     {
-      "id": "dayonix-irofix-drops-30-front_carton",
+      "id": "dayonix-irofix-drops-30-front-carton",
       "productKeys": [
         "family:dayonix-irofix-drops-30"
       ],
@@ -43,7 +43,7 @@
       "limitation": "150px retailer thumbnail; unmodified evidence only, not a reconstruction or clinical label."
     },
     {
-      "id": "dayonix-irofix-drops-30-back_panel",
+      "id": "dayonix-irofix-drops-30-back-panel",
       "productKeys": [
         "family:dayonix-irofix-drops-30"
       ],
