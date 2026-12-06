@@ -47,7 +47,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "سیوند (Sivand) • ایران",
         dosageFormFa = "کرم موضعی التیام‌بخش صورت و بدن",
         ageRangeFa = "شیرخواران و کودکان (بدو تولد+)",
-        photoResId = R.drawable.img_hyg_sivand_syndet_cz,
+        photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
@@ -76,7 +76,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "ایران آوندفر (ایروکس) • ایران",
         dosageFormFa = "پماد محافظ غلیظ (پایه وازلین + زینک ۲۰٪)",
         ageRangeFa = "بدو تولد تا ۳ سال",
-        photoResId = R.drawable.img_hyg_irox_atopix,
+        photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
@@ -109,7 +109,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "سیوند (Sivand) • ایران",
         dosageFormFa = "پن مایع غیرصابونی (سیندت)",
         ageRangeFa = "نوزادان و کودکان با پوست خشک و حساس",
-        photoResId = R.drawable.img_hyg_sivand_syndet_cz,
+        photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
