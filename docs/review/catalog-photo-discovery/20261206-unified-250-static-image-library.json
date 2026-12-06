@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only_unapproved",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "archive": {
+    "name": "MANO-250-unified-static-review.zip",
+    "sha256": "69b56a90558aea502f88e0d666e4097cffa7d02edd3f8c66d8d20b71835e9680",
+    "bytes": 8982474,
+    "count": 250,
+    "imageBytes": 8592950,
+    "medianBytes": 27864,
+    "uniqueKeys": 250,
+    "uniqueFileSha256": 250,
+    "uniqueOriginalSha256": 250,
+    "decodedStaticWebp": 250,
+    "approvedPhotos": 0,
+    "priorVisualHolds": 44
+  },
+  "sources": [
+    {
+      "name": "MANO-243-static-review.zip",
+      "sha256": "a90127f5351274cbeb58f4bb6e3af584fbdb8372f2e2c9d54f6148ae4621ba6c"
+    },
+    {
+      "name": "MANO-hygiene-medicine-ten-review.zip",
+      "sha256": "02d3b3c30977198bd1d880644cb3daaf6e3ae437c753552fac5481cf703d7fd3"
+    }
+  ],
+  "sameSourceDuplicatesReconciled": [
+    "family:nystatin-kimazi",
+    "family:neotadine-abidi-120",
+    "family:cetirizine-abidi-60"
+  ],
+  "newKeys": [
+    "hyg_sivand_cz_cream",
+    "hyg_sivand_syndet",
+    "hyg_irox_vaseline_zinc",
+    "hyg_irox_atopix",
+    "hyg_firooz_plain_oil_200",
+    "hyg_babyland_bottle_cleanser_500",
+    "hyg_babyland_toy_cleanser_500"
+  ],
+  "limitations": "External review ZIP only. No binary upload, runtime import, clinical or label approval, or reuse permission granted. Candidate hygiene keys require explicit mapping. 44 prior visual holds remain and exact hash uniqueness is not semantic uniqueness."
+}
