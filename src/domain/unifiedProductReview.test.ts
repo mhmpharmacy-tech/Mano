@@ -516,7 +516,17 @@ test('identity conflict registry rejects absent, empty, duplicate, malformed and
  const {readIdentityConflictKeys}=await import('./identityConflictGate.ts');
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
  const keys=readIdentityConflictKeys(d.items);
- assert.equal(keys?.size,15);
+ assert.equal(keys?.size,17);
+ for(const key of ['family:similac-total-comfort-1-400','family:similac-total-comfort-2-400']){
+  assert.ok(keys?.has(key),key);
+  const product=d.items.find(p=>p.key===key);
+  assert.ok(product,key);
+  assert.equal(product.reportedIdentity?.pack,'400 گرم');
+  assert.equal(product.photoApproved,false);
+  assert.equal(product.labelVerified,false);
+  assert.equal(product.clinicalApproved,false);
+  assert.equal(compare([key,'family:nan-comfort']),null);
+ }
  assert.ok(keys?.has('family:peliom-plus-behshad-120'));
  const peliom=d.items.find(x=>x.key==='family:peliom-plus-behshad-120');
  assert.ok(peliom);
