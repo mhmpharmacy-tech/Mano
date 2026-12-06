@@ -23,7 +23,8 @@
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": true,
-      "reviewStatus": "packshot_candidate_original_verified"
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front C-Z, zinc oxide 10%, 30 mL; page title now matches."
     },
     {
       "productKey": "hyg_sivand_syndet",
@@ -37,8 +38,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false,
-      "reviewStatus": "retry_new_source"
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front Baby Liquid Syndet, 150 mL; zinc 3% not confirmed by front label."
     },
     {
       "productKey": "hyg_irox_vaseline_zinc",
@@ -51,7 +53,8 @@
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": true,
-      "reviewStatus": "packshot_candidate_original_verified"
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front 20% zinc oxide, 80 g."
     },
     {
       "productKey": "hyg_irox_atopix",
@@ -66,10 +69,63 @@
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": true,
-      "reviewStatus": "packshot_candidate_original_verified"
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front 3% urea and Eucerin; 75 g from source page."
     }
   ],
   "completedAcquisition": {
+    "artifactId": 16005440364,
+    "runId": 47690603338,
+    "sourceArtifactSha256": "7447f3d8d7641fff4e6a05614e2f306b5760e84f844db642895598c09262af93",
+    "reviewArchive": "MANO-sivand-irox-four-review.zip",
+    "reviewArchiveSha256": "12606e30b59ef9c1dc667b6dcb1c1c00050eb76e4bddb1ac64002ac0115e6dca",
+    "validated": 4,
+    "imageBytes": 163128,
+    "entries": [
+      {
+        "productKey": "hyg_sivand_cz_cream",
+        "originalSha256": "ed07ddaa9928f4be710b54d583abefcdea6fb2ea73727e511dd5a193e6b6a6e0",
+        "reviewWebpSha256": "901d69b2a522d8ffe430e5b03fbaed66181afdf83be9ee41e74d0b19b6a6fcd4",
+        "note": "Front C-Z, zinc oxide 10%, 30 mL; page title now matches.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_sivand_syndet",
+        "originalSha256": "a1bd32103f103865008c354f99a0cdc3e5125b9dc805e94f96ca1125c9578d7e",
+        "reviewWebpSha256": "c2dc2b7eafa58fe3bd33455559c478d1a56dba310480be80d9973a60a4fb9d7b",
+        "note": "Front Baby Liquid Syndet, 150 mL; zinc 3% not confirmed by front label.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_vaseline_zinc",
+        "originalSha256": "7951dd7ec75dd11fd07d4178f8cb8c3e52ec38431bac479466b03e309dfebacc",
+        "reviewWebpSha256": "106d54d120a915230ee02941f531fdd4143b0fa2a4d16b7a14a9786aee439803",
+        "note": "Front 20% zinc oxide, 80 g.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_atopix",
+        "originalSha256": "2bfc7fcc3f87802bb2bfba99d38f2be69b550f4d05f7847acac5beb55b1f0330",
+        "reviewWebpSha256": "55906ed8b0252ae77078ccd5c14c7060719406250b58c37df825d1f11b1e0f11",
+        "note": "Front 3% urea and Eucerin; 75 g from source page.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "missing": []
+  },
+  "previousAcquisition": {
     "artifactId": 16004149827,
     "runId": 47689523748,
     "archiveSha256": "f56397af80e466f9012e794a87827faf8f36994ba1af587644d28f40c1361326",
