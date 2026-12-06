@@ -74,5 +74,19 @@
     "clinicalApproved": false,
     "runtimeImported": false,
     "limitations": "Three existing AI-generated drafts recovered and their original bytes preserved in a local archive. Hashes, transparency and variant artwork were checked locally; exact Iranian physical packaging and LF origin not confirmed. No local-to-repository binary upload completed."
+  },
+  "verifiedRepack": {
+    "archiveName": "MANO-NAN-three-reconstruction-review-verified.zip",
+    "sha256": "4ef99d1946b1c67bc103773aed7a8bc6cfda3053c227dcefadaad24b54bf5d2f",
+    "bytes": 2832814,
+    "sourceImageHashesUnchanged": true,
+    "zipIntegrityChecked": true,
+    "transparentRGBA": true,
+    "lfGeneration": "f46cdcea-c474-45c1-95b1-bd00fe52f7b1",
+    "assetBytesInRepository": false,
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false
   }
 }
