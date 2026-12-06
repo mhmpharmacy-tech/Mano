@@ -15,7 +15,7 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
     });
   });
   if(!rows.length)return null;
-  return <details className="space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3" data-testid="preserved-packshot-evidence">
+  return <details key={productKey} className="space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3" data-testid="preserved-packshot-evidence">
     <summary className="cursor-pointer font-bold text-sm">مراجع تصویری برای تطبیق ({rows.length})</summary>
     <p className="text-xs leading-6">فقط بازبینی داخلی داروساز؛ این تصاویر ممکن است تاریخی، کم‌وضوح یا مربوط به نسخه متفاوت بسته باشند. عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند.</p>
     {rows.map(({r,src,mode})=><figure key={src} className="space-y-1 border-t border-[var(--mano-border)] py-2">
