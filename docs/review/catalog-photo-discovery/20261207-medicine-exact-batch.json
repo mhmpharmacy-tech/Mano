@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_medicine_candidates",
+  "baselineArchive": "MANO-254-triaged-v8-review.zip",
+  "sourceVerification": "Exact retailer product pages identified; manufacturer/formulation label confirmation pending. No image yet acquired.",
+  "rows": [
+    {
+      "productKey": "family:stadex-raha-200",
+      "scope": "Cetadex 200 mL; dextromethorphan 10 mg + guaifenesin 100 mg + phenylephrine 5 mg/5 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/شربت-ستادکس-رها-200-میلی-لیتر/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:stadin-dc-raha-200",
+      "scope": "Cetadin DC 200 mL; acetaminophen 160 mg + chlorpheniramine 1 mg + dextromethorphan 5 mg + phenylephrine 2.5 mg/5 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/cetadin-dc-syrup-200ml/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ketoconazole-behvazan-shampoo-100",
+      "scope": "Behvazan ketoconazole 2% shampoo, 100 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/شامپو-کتوکونازول-2-درصد-بهوزان-100-میلی-لی/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-003-30",
+      "scope": "Tehran Chemie Tacril 0.03% ointment, 30 g; not 0.1%",
+      "pages": [
+        "https://ebneyamin.ir/Store/tacril-003-30g/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
