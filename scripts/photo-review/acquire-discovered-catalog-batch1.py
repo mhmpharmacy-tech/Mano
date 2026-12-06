@@ -1,7 +1,7 @@
 """Acquire the 114 previously unattempted image units from consolidated discovery.
 Preserve files only as unapproved source evidence, with cross-archive duplicate detection.
 """
-import argparse, hashlib, importlib.util, io, json, re, time
+import argparse, base64, hashlib, importlib.util, io, json, re, time
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -22,28 +22,16 @@ def read(path):return json.loads(path.read_text(encoding="utf-8"))
 def require(ok,msg):
     if not ok:raise ValueError(msg)
 def key(r):return json.dumps(r["group"],ensure_ascii=False,separators=(",",":"))
-def previous_hashes(folder):
-    hashes=defaultdict(set)
-    for aid,digest,n in PREVIOUS:
-        path=folder/(str(aid)+".zip")
-        require(path.stat().st_size<=100_000_000 and hashlib.sha256(path.read_bytes()).hexdigest()==digest,"previous archive digest mismatch")
-        with ZipFile(path) as z:
-            names=[name for name in z.namelist() if name.endswith("acquisition-report.json")]
-            require(len(names)==1 and z.getinfo(names[0]).file_size<=2_000_000,"previous report missing")
-            report=json.loads(z.read(names[0]))
-            require(report["originalFilesAcquired"]==n,"previous acquisition count mismatch")
-            count=0
-            for r in report["rows"]:
-                sha=r.get("originalSha256") if aid==15982013319 else r.get("sha256")
-                if sha:
-                    require(re.fullmatch(r"[a-f0-9]{64}",sha) and isinstance(r["productKey"],str),"invalid previous source entry")
-                    hashes[sha].add(r["productKey"]);count+=1
-            require(count==n,"previous hash count mismatch")
+def previous_hashes():
+    ledger=json.loads((REPORT_DIR/"20261206-original-digest-ledger.json").read_text())
+    raw=base64.b64decode(ledger["sortedSha256BytesBase64"],validate=True)
+    require(len(raw)==115*32 and hashlib.sha256(raw).hexdigest()=="f955313a1fcc2f294125683a210cbf384b6d930f1eb2fd59e636c85a371481b2","validated original digest ledger mismatch")
+    hashes={raw[i:i+32].hex() for i in range(0,len(raw),32)}
     require(len(hashes)==115,"previous originals not unique")
     return hashes
 
-def run(folder,output,offset,limit):
-    previous=previous_hashes(folder)
+def run(output,offset,limit):
+    previous=previous_hashes()
     old=read(REPORT_DIR/"20261206-batch0.json")
     merged=read(REPORT_DIR/"20261206-consolidated-discovery.json")
     require(merged["mode"]=="consolidated_unverified_source_metadata_only" and merged["unitsWithCandidateLinks"]==163 and merged["newUnitsBeyondFirst49"]==114,"unexpected source report")
@@ -92,13 +80,13 @@ def run(folder,output,offset,limit):
         if "sha256" in r:hashes[r["sha256"]].add(r["productKey"])
     for r in rows:
         if "sha256" in r:
-            same=(hashes[r["sha256"]]|previous.get(r["sha256"],set()))-{r["productKey"]}
-            if same:r.update(status="duplicate_needs_identity_review",sameImageAs=sorted(same))
+            same=hashes[r["sha256"]]-{r["productKey"]}
+            if r["sha256"] in previous or same:r.update(status="duplicate_needs_identity_review",matchesPriorArchive=r["sha256"] in previous,sameImageAs=sorted(same))
     counts=Counter(r["status"] for r in rows)
     result=dict(schemaVersion=1,mode="unverified_originals_only",offset=offset,attemptedUnits=len(rows),originalFilesAcquired=sum("sha256" in r for r in rows),uniqueUnreviewedCandidates=counts["candidate_unreviewed"],duplicateNeedsReview=counts["duplicate_needs_identity_review"],failed=counts["not_acquired"],approvedPhotos=0,rows=rows)
     (output/"acquisition-report.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="rows"},indent=2))
 if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("previous",type=Path);p.add_argument("output",type=Path);p.add_argument("--offset",type=int,required=True);p.add_argument("--limit",type=int,default=60);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("output",type=Path);p.add_argument("--offset",type=int,required=True);p.add_argument("--limit",type=int,default=60);a=p.parse_args()
     require(a.output.resolve()!=ROOT and ROOT not in a.output.resolve().parents and a.offset in (0,60) and 1<=a.limit<=60,"unsafe acquisition scope")
-    run(a.previous,a.output,a.offset,a.limit)
+    run(a.output,a.offset,a.limit)
