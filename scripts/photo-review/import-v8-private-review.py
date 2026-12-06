@@ -1,0 +1,97 @@
+"""Import pinned V8 or V9 archives into the ignored review overlay, never runtime."""
+import argparse, hashlib, io, json, re, shutil, subprocess, tempfile
+from pathlib import Path
+from zipfile import ZipFile
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[2]
+PIN="1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe"
+SIZE=11630700
+PACKAGES={PIN:(SIZE,254),"59cfb988b6c76b366ef0f522bc1711aa31e156fe93374847bbc960e4368547f6":(11932270,258)}
+FOLDER=Path("docs/review/packshots/20261206-bulkprivate")
+FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported")
+HYGIENE={"hyg_babyland_bottle_cleanser_500","hyg_babyland_toy_cleanser_500","hyg_firooz_plain_oil_200","hyg_irox_atopix","hyg_irox_vaseline_zinc","hyg_sivand_cz_cream","hyg_sivand_syndet"}
+def need(ok,msg):
+    if not ok: raise ValueError(msg)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def load(p): return json.loads(p.read_text(encoding="utf-8"))
+def existing(root):
+    data=root/"src/data/catalog-review"
+    keys=set()
+    for file,field,origin,folder in (
+        ("photo-approvals.json","approved","base","photos"),
+        ("family-photo-library.json","entries","family","family-photos"),
+        ("photo-candidates.json","candidates","base","candidate-photos"),
+        ("family-photo-candidates.json","candidates","family","family-candidate-photos"),
+        ("family-reference-photos.json","entries","family","family-reference-photos")):
+        for r in load(data/file)[field]:
+            p=data/folder/r["category"]/(r["id"]+".webp")
+            need(p.is_file() and sha(p.read_bytes())==r["sha256"],"registered image integrity")
+            keys.add(origin+":"+r["id"])
+    for mf in (root/"docs/review/packshots").glob("*/manifest.json"):
+        for r in load(mf)["entries"]:
+            need(Path(r["file"]).name==r["file"],"prior path mismatch")
+            p=mf.parent/r["file"]
+            need(p.is_file() and sha(p.read_bytes())==r["sha256"],"prior image integrity")
+            keys.add(r["productKey"])
+    return keys
+def eligible(r,catalog,prior):
+    k=r["productKey"]
+    if r["triageStatus"]=="hold": return "held"
+    if k in HYGIENE: return "unmapped_hygiene"
+    need(k in catalog,"unknown product")
+    return "already_registered" if k in prior else "stage"
+def verify(package,root):
+    package_sha=sha(package.read_bytes())
+    spec=PACKAGES.get(package_sha)
+    need(spec is not None and package.stat().st_size==spec[0],"review archive checksum mismatch")
+    expected_count=spec[1]
+    catalog={r["key"] for r in load(root/"src/data/clinical-rules/unified-product-review.json")["items"]}
+    prior=existing(root)
+    payload={}; rows=[]; keys=set(); hashes=set(); counts={}
+    Image.MAX_IMAGE_PIXELS=20_000_000
+    with ZipFile(package) as z:
+        names=z.namelist()
+        need(len(names)==len(set(names)) and z.testzip() is None,"ZIP integrity")
+        m=json.loads(z.read("manifest.json"))
+        need(m["schemaVersion"]==1 and m["mode"]=="triaged_static_review_only" and len(m["entries"])==expected_count,"manifest scope")
+        for r in m["entries"]:
+            k=r["productKey"]; name=r["file"]; status=r["triageStatus"]
+            need((k in catalog or k in HYGIENE) and k not in keys,"unknown or repeated identity")
+            need(all(r.get(f) is False for f in FLAGS) and r.get("productionDisplayAllowed",False) is False and r["reusePermission"]=="not_verified","approval boundary")
+            need(status in ("hold","candidate_review_only"),"invalid triage")
+            prefix="held-images/" if status=="hold" else "candidate-images/"
+            need(name==k.replace(":","--")+".webp" and r["relativePath"]==prefix+name,"archive path mismatch")
+            raw=z.read(prefix+name); h=sha(raw)
+            need(h==r["sha256"] and h not in hashes and len(raw)==r["bytes"] and len(raw)<=1024*1024,"image integrity")
+            with Image.open(io.BytesIO(raw)) as im:
+                need(im.format=="WEBP" and im.n_frames==1 and im.size==(r["width"],r["height"]),"image geometry")
+                im.load()
+            keys.add(k);hashes.add(h)
+            outcome=eligible(r,catalog,prior);counts[outcome]=counts.get(outcome,0)+1
+            if outcome!="stage":continue
+            payload[name]=raw
+            rows.append(dict(r,productionDisplayAllowed=False,visualDisposition="packshot_candidate",relativePath=name))
+    need(len(keys)==len(hashes)==expected_count and counts.get("held")==26 and counts.get("unmapped_hygiene")==7,"archive scope mismatch")
+    return {"schemaVersion":1,"mode":"private_bulk_packshot_review_only","packageSha256":package_sha,"entries":rows},payload,counts
+def stage(package,root,write=False):
+    manifest,payload,counts=verify(package,root)
+    print(json.dumps(counts,sort_keys=True))
+    if not write:return
+    dest=root/FOLDER
+    need(not dest.exists() and not dest.is_symlink(),"refusing existing overlay")
+    need(subprocess.run(["git","check-ignore","-q",str(FOLDER/"manifest.json")],cwd=root).returncode==0,"overlay not ignored")
+    need(not subprocess.check_output(["git","ls-files","--",str(FOLDER)],cwd=root).strip(),"overlay tracked")
+    parent=dest.parent
+    need(parent.is_dir() and not parent.is_symlink() and parent.resolve().is_relative_to(root.resolve()),"unsafe destination")
+    tmp=Path(tempfile.mkdtemp(prefix=".bulkprivate-",dir=parent))
+    try:
+        for name,raw in payload.items():(tmp/name).write_bytes(raw)
+        (tmp/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        need(not dest.exists(),"overlay appeared")
+        tmp.rename(dest)
+    finally:
+        if tmp.exists():shutil.rmtree(tmp)
+    print("Private review only. No runtime or Git import.")
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("package",type=Path);p.add_argument("--stage-local",action="store_true");a=p.parse_args()
+    stage(a.package,ROOT,a.stage_local)
