@@ -282,17 +282,17 @@ object PediatricHygieneExtendedCatalogData {
       ),
       PediatricPharmacyProductVariant(
         id = "hyg_babyland_brush_2_5",
-        nameFa = "مسواک کودک بیبی‌لند ۲ تا ۵ سال و +۶ سال (Babyland Kids 2–5 / +6)",
-        brandMakerFa = "بیبی‌لند (Babyland) • ایران (کد ۳۷۹ و مدل‌های مدرسه‌ای)",
+        nameFa = "مسواک کودک بیبی‌لند ۳ تا ۵ سال (Babyland Kids 3–5)",
+        brandMakerFa = "بیبی‌لند (Babyland) • ایران (کد ۳۷۹)",
         dosageFormFa = "مسواک کودک با برس نرم و درپوش محافظ",
-        ageRangeFa = "۲ تا ۵ سال (و رده +۶ سال برای دندان‌های دائمی اول)",
+        ageRangeFa = "۳ تا ۵ سال",
         photoResId = R.drawable.img_hyg_babyland_toothbrush,
         servingUnitFa = "ویژگی‌های طراحی ایمن",
         ingredients =
           listOf(
             PediatricIngredientRow(
               "الیاف نرم (Soft) با چیدمان چندسطحی",
-              "متناسب با قوس فکی ۲–۵ و +۶ سال",
+              "متناسب با رده سنی ۳ تا ۵ سال",
               "دسترسی آسان به دندان‌های آسیاب شیری که بیشترین خطر پوسیدگی را دارند",
             ),
             PediatricIngredientRow(
@@ -307,7 +307,7 @@ object PediatricHygieneExtendedCatalogData {
         timingFa = "روزی ۲ بار به مدت ۲ دقیقه؛ به‌ویژه شب پیش از خواب.",
         storageOrSafetyNoteFa =
           "پیش از گذاشتن درپوش روی سر مسواک، اجازه دهید برس در هوای آزاد خشک شود تا رطوبت محبوس باعث رشد قارچ و باکتری نشود.",
-        searchAliases = "مسواک بیبی لند ۲ تا ۵ سال ۶ سال Babyland Kids 2-5 +3 +6 کد ۳۷۹ مسواک کودک",
+        searchAliases = "مسواک بیبی لند ۳ تا ۵ سال Babyland Kids 3-5 کد ۳۷۹ مسواک کودک",
       ),
       PediatricPharmacyProductVariant(
         id = "hyg_doctors_brush_protector",
