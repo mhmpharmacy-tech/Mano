@@ -85,7 +85,7 @@ def fetch(page):
         if len(raw)>MAX_PAGE:raise ValueError("page size limit")
         return raw.decode(res.headers.get_content_charset() or "utf-8",errors="replace")
 
-def run(queue,limit):
+def run(queue,limit,offset=0):
     # At most one page per product group per pass; choose existing non-directory pages first.
     pages=defaultdict(list)
     for unit in queue["units"]:
@@ -98,12 +98,14 @@ def run(queue,limit):
             pages[urlparse(page).hostname].append((key,page,unit["group"]))
     selected=defaultdict(list)
     n=0
-    # Round-robin hosts; bounded request rate, no duplicate page fetches per host.
+    eligible=sum(len(v) for v in pages.values())
+    # Stable round-robin ordering, partitioned without repeating the first batch.
     for i in range(max((len(v) for v in pages.values()),default=0)):
         for host,rows in sorted(pages.items()):
-            if i>=len(rows) or n>=limit:continue
-            selected[host].append(rows[i]);n+=1
-        if n>=limit:break
+            if i>=len(rows) or n>=offset+limit:continue
+            if n>=offset:selected[host].append(rows[i])
+            n+=1
+        if n>=offset+limit:break
     def host_worker(rows):
         out=[]
         cache={}
@@ -117,15 +119,17 @@ def run(queue,limit):
         return out
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows=[r for batch in pool.map(host_worker,selected.values()) for r in batch]
-    return dict(schemaVersion=1,mode="unverified_source_metadata_only",attemptedGroups=len(rows),
+    return dict(schemaVersion=1,mode="unverified_source_metadata_only",eligibleGroups=eligible,offset=offset,attemptedGroups=len(rows),
                 groupsWithCandidateLinks=sum(bool(r["candidates"]) for r in rows),imageFilesAcquired=0,rows=rows)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("queue",type=Path);p.add_argument("out",type=Path)
     p.add_argument("--limit",type=int,default=80)
+    p.add_argument("--offset",type=int,default=0)
     a=p.parse_args()
     if not 1<=a.limit<=80:raise SystemExit("limit must be 1..80")
-    report=run(json.loads(a.queue.read_text()),a.limit)
+    if a.offset<0:raise SystemExit("offset must be nonnegative")
+    report=run(json.loads(a.queue.read_text()),a.limit,a.offset)
     a.out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="rows"},indent=2))
