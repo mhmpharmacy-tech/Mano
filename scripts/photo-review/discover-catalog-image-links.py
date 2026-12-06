@@ -4,7 +4,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlsplit, urlunsplit, quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 HOSTS={"pillix.ir","www.davacenter.com","ebneyamin.ir","sabads.com","daroomaroo.com","payadaroo.com","digionlinepharmacy.com","darunex.com","darunet.com","hakimanteb.com","bsk.ir","daroohome.com","www.nestle.ir","www.daroosazi.com","asamdaroo.com","iroxcare.com","mer30daru.com","hivaj.com","kimiakalarazi.com","shafacenter.com","www.ramin24.com","rx1.ir","darumika.com","multikade.ir","daroozhi.com","genesabz.com","firooz.com","farabiotic.com"}
@@ -78,7 +78,9 @@ def parse(page,html):
 
 def fetch(page):
     if not valid_url(page) or urlparse(page).hostname not in HOSTS:raise ValueError("unapproved page")
-    req=Request(page,headers={"User-Agent":"MANO catalog reference audit/1.0","Accept":"text/html,application/xhtml+xml"})
+    parts=urlsplit(page)
+    encoded=urlunsplit((parts.scheme,parts.netloc,quote(parts.path,safe="/%:@!req=Request(page,headers='()*+,;=-._~"),quote(parts.query,safe="%=&/:?+,-._~"),""))
+    req=Request(encoded,headers={"User-Agent":"MANO catalog reference audit/1.0","Accept":"text/html,application/xhtml+xml"})
     with build_opener(NoRedirect()).open(req,timeout=12) as res:
         if res.headers.get_content_type() not in ("text/html","application/xhtml+xml"):raise ValueError("not a product HTML page")
         raw=res.read(MAX_PAGE+1)
