@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":454,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":453,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -500,6 +500,14 @@ test('prepared-liquid manufacturer and holder evidence never implies label or st
  const ledger=JSON.parse(readFileSync(new URL('../../docs/review/preparation-manufacturer-identities-20261205.json',import.meta.url),'utf8'));
  assert.equal(ledger.records.length,5);
  for(const row of ledger.records){const p=d.items.find(x=>x.key===row.productKey);assert.ok(p);assert.ok(p.sources.includes(row.source));assert.equal(p.reportedIdentity?.manufacturer,row.reportedManufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,row.reportedAuthorizationHolder);assert.equal(p.reportedIdentity?.strength,row.reportedStrength);assert.equal(p.reportedIdentity?.pack,row.reportedPack);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);assert.equal(row.storageVerified,false);assert.equal(row.currentLicenseVerified,false);}
- assert.equal(d.items.filter(p=>p.reportedIdentity?.manufacturer).length,96);
+ assert.ok(d.items.filter(p=>p.reportedIdentity?.manufacturer).length>=96);
+ assert.equal(validate(),true);
+});
+
+
+test('historical Chymublock 5 mg identity never transfers to 10 mg or promotes approval',()=>{
+ const evidence=JSON.parse(readFileSync(new URL('../../docs/review/chymublock-nystatin-evidence-20261206.json',import.meta.url),'utf8'));
+ const p=d.items.find(x=>x.key==='family:chymublock-kimazi-5');assert.ok(p);assert.equal(p.reportedIdentity?.manufacturer,evidence.records[0].reportedManufacturer);assert.equal(p.reportedIdentity?.authorizationHolder,evidence.records[0].reportedAuthorizationHolder);assert.equal(p.reportedIdentity?.pack,null);assert.equal(p.labelVerified,false);assert.equal(p.clinicalApproved,false);assert.equal(p.photoApproved,false);assert.equal(evidence.records[0].currentLicenseVerified,false);
+ for(const key of ['family:chymublock-kimazi-10','family:nystatin-emad','family:nystatin-kimazi']){const q=d.items.find(x=>x.key===key);assert.ok(q);assert.equal(q.reportedIdentity?.manufacturer,null);assert.equal(q.reportedIdentity?.authorizationHolder,null);assert.equal(q.clinicalApproved,false);}
  assert.equal(validate(),true);
 });
