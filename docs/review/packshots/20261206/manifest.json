@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "entries": [
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "file": "bsk-liposofer-forte-30.webp",
+      "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "originalSha256": "2602312ec6cffc82a27481f45dfdf4cc4667c0eab40803413ac9695479572ad2",
+      "sourceImageUrl": "https://bsk.ir/wp-content/uploads/2025/10/liposofer-fort.png",
+      "artifactId": 15845813965,
+      "cropXYXY": null,
+      "width": 600,
+      "height": 572,
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "file": "chymublock-kimazi-5.webp",
+      "sha256": "f8dad0513d7e217f2ec871e1bc479b93f2ae1395479814065b4bbcf69734eda4",
+      "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "sourceImageUrl": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+      "artifactId": 15845813965,
+      "cropXYXY": [
+        375,
+        225,
+        610,
+        420
+      ],
+      "width": 235,
+      "height": 195,
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "file": "chymublock-kimazi-10.webp",
+      "sha256": "926e189465dc2ea6ae18adc7c17fbdaba56e63f89f97073bbf8ce0a1dba0f303",
+      "originalSha256": "2b1264c0d4913eb8475f156630215cdf32aec1fab54d950ea1ba2e45cc118542",
+      "sourceImageUrl": "https://kimiakalarazi.com/wp-content/uploads/2022/10/7.png",
+      "artifactId": 15845813965,
+      "cropXYXY": [
+        8,
+        205,
+        375,
+        448
+      ],
+      "width": 367,
+      "height": 243,
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "file": "vivakids-multivitamin-drops-30.webp",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "originalSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M40V5DAGWE0EMAC0J4HZRVDZ/variants/product_main/5dc41541e508ce6a2947080f27ec7673",
+      "artifactId": 15851304403,
+      "cropXYXY": null,
+      "width": 720,
+      "height": 720,
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}
