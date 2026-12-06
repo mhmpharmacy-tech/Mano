@@ -149,3 +149,13 @@ test('clinical safety guardrails are preserved across new hygiene entries and co
   assert.ok(cmpIds.includes('cmp_anti_lice'));
   assert.ok(cmpIds.includes('cmp_feeding_gear'));
 });
+
+
+test('conflicting hygiene packshots remain unavailable until exact identity is verified', () => {
+  const variants = Object.values(IRANIAN_GUIDE_CATALOGS).flatMap((catalog) => catalog.variants);
+  for (const id of ["hyg_sivand_cz_cream","hyg_irox_vaseline_zinc","hyg_sivand_syndet"]) {
+    const variant = variants.find((item) => item.id === id);
+    assert.ok(variant, `Missing held product ${id}`);
+    assert.equal(variant.photoPath, '', `Unverified image for ${id}`);
+  }
+});

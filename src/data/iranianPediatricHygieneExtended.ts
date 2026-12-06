@@ -34,7 +34,7 @@ export const EXTENDED_DIAPER_VARIANTS: IranianPharmacyProductVariant[] = [
     brandMakerFa: 'سیوند (Sivand) • ایران',
     dosageFormFa: 'کرم موضعی التیام‌بخش صورت و بدن',
     ageRangeFa: 'شیرخواران و کودکان (بدو تولد+)',
-    photoPath: '/assets/images/img_hyg_sivand_syndet_cz.jpg',
+    photoPath: '',
     servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
     ingredients: [
       { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: '۱۰٪', roleOrNoteFa: 'محافظت تنفس‌پذیر و کاهش سوزش پوست ناحیه پوشک و چین‌ها' },
@@ -52,7 +52,7 @@ export const EXTENDED_DIAPER_VARIANTS: IranianPharmacyProductVariant[] = [
     brandMakerFa: 'ایران آوندفر (ایروکس) • ایران',
     dosageFormFa: 'پماد محافظ غلیظ (پایه وازلین + زینک ۲۰٪)',
     ageRangeFa: 'بدو تولد تا ۳ سال',
-    photoPath: '/assets/images/img_hyg_irox_atopix.jpg',
+    photoPath: '',
     servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
     ingredients: [
       { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: '۲۰٪ (غلظت بالا)', roleOrNoteFa: 'عایق رطوبتی قوی برای سوختگی‌های مقاوم یا اسهال حاد کودک' },
@@ -73,7 +73,7 @@ export const EXTENDED_BATH_SKIN_VARIANTS: IranianPharmacyProductVariant[] = [
     brandMakerFa: 'سیوند (Sivand) • ایران',
     dosageFormFa: 'پن مایع غیرصابونی (سیندت)',
     ageRangeFa: 'نوزادان و کودکان با پوست خشک و حساس',
-    photoPath: '/assets/images/img_hyg_sivand_syndet_cz.jpg',
+    photoPath: '',
     servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
     ingredients: [
       { nameFa: 'زینک اکساید و عصاره کالاندولا', amountPerDoseFa: 'زینک ۳٪ + کالاندولا و گل ختمی', roleOrNoteFa: 'ضدالتهاب، آرامش‌بخش خارش و مناسب پوست مستعد اگزما' },
