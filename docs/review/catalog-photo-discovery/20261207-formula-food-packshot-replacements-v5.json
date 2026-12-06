@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "40432a20dedc1c2b73735812f835a049b5244ae4",
+  "baseline": {
+    "archive": "MANO-250-triaged-v5-review.zip",
+    "sha256": "d84c2eeec537b02d4ef323a608be9c929fb991efb6d7bc9ca4d17da35a3430e6",
+    "count": 250,
+    "candidateReviewOnly": 222,
+    "held": 28
+  },
+  "rows": [
+    {
+      "productKey": "base:aptamil-1",
+      "scope": "Aptamil 1, 400 g; Iranian market stage 1",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-1-aptamil-1-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "scope": "Aptamil Pepti 1, exact stage; not Pepti 2 or Junior",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-1-aptamil-pepti-1-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:aptamil-pepti-junior-400",
+      "scope": "Aptamil Pepti Junior 400 g; not ordinary Pepti 1",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-جونیور-aptamil-pepti-junior-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-ar",
+      "scope": "Bebelac AR, exact formula and pack",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-ا-آر-bebelac-ar-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:bebelac-lf",
+      "scope": "Bebelac LF, exact formula and pack",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-ال-اف-bebelac-lf-milk-powder/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-banana-milk",
+      "scope": "Cerelac wheat banana with milk 400 g; check minimum age on pack, not website alone",
+      "pages": [
+        "https://daroomaroo.com/product/سرلاک-گندم-و-موز-به-همراه-شیر-نستله-از-پ/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-honey-milk",
+      "scope": "Cerelac wheat honey with milk 400 g; 12 months or older; reject younger age/honey discrepancies",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-و-عسل-به-همراه-شیر-نستله-400-گرم/",
+        "https://daroomaroo.com/product/سرلاک-گندم-و-عسل-به-همراه-شیر-نستله-مناس/"
+      ],
+      "identityCheck": "Match held original front pack, exact Iranian market formulation, size and age/stage. Reject retailer marks, wrong variants and unverified age conflicts; no clinical recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
