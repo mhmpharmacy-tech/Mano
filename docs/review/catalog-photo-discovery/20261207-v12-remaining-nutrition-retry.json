@@ -15,7 +15,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false,
+      "bytesAcquired": true,
       "directImage": "https://dkstatics-public.digikala.com/digikala-products/bffd77564164e88c472157c25920fd57780cdc1f_1673720449.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
     },
     {
@@ -29,7 +29,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     }
   ],
   "previousAcquisition": {
@@ -49,6 +49,56 @@
         "originalSha256": "17d9dda61993a7a0d6f6cfc6310f332d8a7ec147f727a9be7c0a43ed73cc3b3d",
         "reason": "Actual front is hair and body 2-in-1; already represented by base:irox-sweet-sleep-hair-body in V12. Do not map to hair-only record."
       }
+    ]
+  },
+  "completedAcquisition": {
+    "runId": 47713340027,
+    "artifactId": 16013159359,
+    "attempted": 2,
+    "acquired": 2,
+    "added": 2,
+    "archive": "MANO-264-triaged-v13-review.zip",
+    "sha256": "dbb6dc6e44a93ae63ba20280abe36614605961364c813411827e025451c5252d",
+    "bytes": 13312658,
+    "imageBytes": 9601580,
+    "candidateReviewOnly": 238,
+    "held": 26,
+    "entries": [
+      {
+        "productKey": "family:nan-comfort",
+        "sha256": "f9141eda02acd66fe3c406c7434b3713559bc2838a57422f7347a132c0dc4be0",
+        "bytes": 39836,
+        "observed": "Persian front, 400 g; full formula pending",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "base:irox-sweet-sleep-shampoo",
+        "sha256": "d08077411df7b51fd81028fa384829d7f914869c0bc2813ce3e2a109bc36ee95",
+        "bytes": 85458,
+        "observed": "Hair-only Baby Shampoo front; weight reported by retailer, not independently readable",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "archiveCoverage": {
+      "candidate": 231,
+      "held": 26,
+      "absent": 138
+    }
+  },
+  "registryCorrection": {
+    "reason": "Unified registry must exactly project its two canonical sources. Restore canonical projection from main; preserve disputed Similac weights in existing unresolved identity-conflict gate. NAN and Irox observations remain source evidence pending coordinated canonical updates.",
+    "priorFailedRuns": [
+      47713340039,
+      47713340002,
+      47713340020
     ]
   }
 }
