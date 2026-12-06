@@ -17,6 +17,8 @@ def validate(r,b):
     require(ident in SOURCES and Path(name).name==name and Path(name).stem==ident and Path(name).suffix in FORMATS,"unsafe image path")
     require(r["productKey"]==SOURCES[ident]["productKeys"][0] and r["sourceImageUrl"]==SOURCES[ident]["url"],"source mismatch")
     require(r["artifactId"]==ARTIFACT and r["archiveSha256"]==ARCHIVE,"provenance mismatch")
+    pinned={"peliom-plus-behshad-120-front-carton":"cd69875b7b875be33fd004f2ab422be83fbf65564d676075607de4fa722e853e","peliom-plus-behshad-120-carton-and-bottle":"205739cfcf8c8196170bd5a0b7c89b86c425f287079d7302d1d582ca43dbbd35","peliom-plus-behshad-120-side-panel":"da868d221f3614bcff7c294020c845445e04d00342040f035695be1e2ebd728e","dayonix-irofix-drops-30-front-carton":"dc10995084076c56ec7decf0fb6c4371df3deb6ee08f0f60fb104896fb07a4ec","dayonix-irofix-drops-30-back-panel":"83696a0099c845e26583fe92b264b25f8be0dc4b515b210777147a08a01c2982"}
+    require(r["sha256"]==pinned[ident],"pinned source mismatch")
     require(all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","currentPackVerified")),"review boundary violated")
     require(0<len(b)<=1024*1024 and len(b)==r["bytes"] and sha(b)==r["sha256"],"invalid image bytes")
     with Image.open(io.BytesIO(b)) as img:
