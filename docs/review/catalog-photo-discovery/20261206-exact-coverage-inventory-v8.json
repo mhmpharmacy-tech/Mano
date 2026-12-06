@@ -1,0 +1,4191 @@
+{
+  "schemaVersion": 1,
+  "mode": "coverage_inventory_not_approval",
+  "catalogCommit": "c0760bbac4415d4e908da0bcfc5d9c29a6217624",
+  "sourcePackageSha256": "dc518a5623122459a6562265d09bb93672eb4994ade8f269411ed1313ef1573f",
+  "archiveRecords": 246,
+  "catalogProducts": 550,
+  "imageUnits": 395,
+  "counts": {
+    "compact_review_candidate": 226,
+    "registered_approved": 1,
+    "no_local_reference": 130,
+    "hold": 18,
+    "excluded": 2,
+    "registered_reference": 5,
+    "tracked_review_reference": 13
+  },
+  "categoryCounts": {
+    "supplement": {
+      "total": 138,
+      "no_local_reference": 7,
+      "needs_replacement": 9
+    },
+    "appetite_growth": {
+      "total": 7,
+      "no_local_reference": 2,
+      "needs_replacement": 0
+    },
+    "skin_care": {
+      "total": 18,
+      "no_local_reference": 2,
+      "needs_replacement": 1
+    },
+    "formula": {
+      "total": 29,
+      "no_local_reference": 4,
+      "needs_replacement": 0
+    },
+    "special_formula": {
+      "total": 21,
+      "no_local_reference": 10,
+      "needs_replacement": 2
+    },
+    "food": {
+      "total": 25,
+      "no_local_reference": 10,
+      "needs_replacement": 1
+    },
+    "cough": {
+      "total": 21,
+      "no_local_reference": 7,
+      "needs_replacement": 3
+    },
+    "medicine": {
+      "total": 96,
+      "no_local_reference": 86,
+      "needs_replacement": 1
+    },
+    "colic_support": {
+      "total": 4,
+      "no_local_reference": 0,
+      "needs_replacement": 0
+    },
+    "teething": {
+      "total": 2,
+      "no_local_reference": 0,
+      "needs_replacement": 1
+    },
+    "oral_care": {
+      "total": 5,
+      "no_local_reference": 0,
+      "needs_replacement": 1
+    },
+    "diaper_care": {
+      "total": 7,
+      "no_local_reference": 0,
+      "needs_replacement": 0
+    },
+    "baby_cleanser": {
+      "total": 12,
+      "no_local_reference": 1,
+      "needs_replacement": 1
+    },
+    "sun_care": {
+      "total": 8,
+      "no_local_reference": 0,
+      "needs_replacement": 0
+    },
+    "special_nutrition": {
+      "total": 2,
+      "no_local_reference": 1,
+      "needs_replacement": 0
+    }
+  },
+  "limitations": "Repository manifest registrations and archive key inventory only; no new verification of registered bytes, label identity, rights or public runtime availability. Group by exact active/form/strength for family medicines only. Hold/excluded separate from no reference.",
+  "unresolved": [
+    {
+      "group": [
+        "individual",
+        "base:kharazmi-adsol"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:kharazmi-adsol",
+          "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+          "category": "supplement",
+          "sourcePages": [
+            "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+            "https://daroomaroo.com/product/%D8%A2%D8%AF-%D9%88%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:zisttakhmir-kidilact-zinc"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:zisttakhmir-kidilact-zinc",
+          "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
+          "category": "supplement",
+          "sourcePages": [
+            "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+            "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+            "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:biogaia-drops"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "base:biogaia-drops",
+          "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+          "category": "supplement",
+          "sourcePages": [
+            "https://www.biogaia.com/products/protectis-baby-drops",
+            "https://nidomarket.com/product/biogaia-protectis-drops/",
+            "https://uk.biogaia.com/pages/compare-our-products",
+            "https://ca.biogaia.com/products/protectis-baby-drops"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:gmp-prokid-sachet"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:gmp-prokid-sachet",
+          "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+          "category": "supplement",
+          "sourcePages": [
+            "https://daroozhi.com/brand/gostaresh-milad-pharmed/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:gmp-protect-pouya"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:gmp-protect-pouya",
+          "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+          "category": "supplement",
+          "sourcePages": [
+            "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:parsilact-kidiflora"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:parsilact-kidiflora",
+          "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+          "category": "supplement",
+          "sourcePages": [
+            "https://www.parsilact.com/product/life5/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:kharazmi-calcicare"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "base:kharazmi-calcicare",
+          "name": "شربت کلسی کر خوارزمی",
+          "category": "supplement",
+          "sourcePages": [
+            "https://sabads.com/product/kharazmi-calcicare/",
+            "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C-%DA%A9%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%84%D8%B3%DB%8C%D9%85%D8%8C-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85%D8%8C-%D8%B2%DB%8C%D9%86%DA%A9-%D9%88/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:kinder-l-arginine-plus"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:kinder-l-arginine-plus",
+          "name": "شربت ال آرژنین پلاس کیندر",
+          "category": "appetite_growth",
+          "sourcePages": [
+            "https://www.ramin24.com/products/77530"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:kharazmi-meldox"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "base:kharazmi-meldox",
+          "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+          "category": "supplement",
+          "sourcePages": [
+            "https://sabads.com/product/kharazmi-melatonin-vitamin-b6/",
+            "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3%D8%8C-%D8%AE%D9%88%D8%A7%D8%A8-%D8%A2%D9%88%D8%B1-meldax-30-ml-drop/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:irox-nappy-cream-20"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:irox-nappy-cream-20",
+          "name": "کرم محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)",
+          "category": "skin_care",
+          "sourcePages": [
+            "https://www.davacenter.com/product/کرم-محافظ-پای-بچه-ایروکس-حاوی-10-درصد-زین/",
+            "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-سبز/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:mustela-vitamin-barrier-123"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:mustela-vitamin-barrier-123",
+          "name": "کرم محافظ پای کودک موستلا ویتامین بریر 1-2-3 (۵۰ میلی‌لیتر)",
+          "category": "skin_care",
+          "sourcePages": [
+            "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/changing-diapers/",
+            "https://bizdanal.org/product-category/%DA%A9%D9%88%D8%AF%DA%A9-%D9%88-%D9%86%D9%88%D8%B2%D8%A7%D8%AF/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%AA-%D8%A7%D8%B2-%D9%BE%D9%88%D8%B3%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9/%DA%A9%D8%B1%D9%85%D9%87%D8%A7%DB%8C-%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D8%AA%DB%8C-%D9%BE%D9%88%D8%B3%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=popularity"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:irox-sweet-sleep-shampoo"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "base:irox-sweet-sleep-shampoo",
+          "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+          "category": "skin_care",
+          "sourcePages": [
+            "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+            "https://www.ramin24.com/products/83086",
+            "https://ebneyamin.ir/Store/irox-sweet-sleep-hair-and-body-baby-shampoo-2-in-1-200-g/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:aptamil-pepti-2"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:aptamil-pepti-2",
+          "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+          "category": "formula",
+          "sourcePages": [
+            "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:nan-al110"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:nan-al110",
+          "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
+          "category": "formula",
+          "sourcePages": [
+            "https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:bebelac-comfort"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:bebelac-comfort",
+          "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+          "category": "formula",
+          "sourcePages": [
+            "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+            "https://www.daroosazi.com/drug-brands/bebelac-comfort-milk-powder/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "base:biomil-2"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "base:biomil-2",
+          "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)",
+          "category": "formula",
+          "sourcePages": [
+            "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:cerelac-rice-milk"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cerelac-rice-milk",
+          "name": "سرلاک فرنی برنج همراه شیر ۴۰۰ گرم",
+          "category": "food",
+          "sourcePages": [
+            "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:cerelac-wheat-date-milk"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cerelac-wheat-date-milk",
+          "name": "سرلاک گندم و خرما همراه شیر ۴۰۰ گرم",
+          "category": "food",
+          "sourcePages": [
+            "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:tru-vital-rice-milk"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:tru-vital-rice-milk",
+          "name": "تروویتال سرآل برنج به همراه شیر",
+          "category": "food",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-nutrition/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:trulac-wheat-milk"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:trulac-wheat-milk",
+          "name": "ترولاک گندم و شیر",
+          "category": "food",
+          "sourcePages": [
+            "https://daroomaroo.com/product-category/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:pediabest-cough"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:pediabest-cough",
+          "name": "شربت کاف پدیابست",
+          "category": "cough",
+          "sourcePages": [
+            "https://hivaj.com/product/pediabest-cough-syrup/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:tylofen-exir",
+          "name": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-b161"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:acetaminophen-soha",
+          "name": "استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-quu7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:acetaminophen-emad",
+          "name": "استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-c8kf"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:acetaminophen-kharazmi-susp",
+          "name": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-o6o5"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:sasfen-pharmachemi",
+          "name": "ساسفن — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-lmto"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:novafen-children-alhavi",
+          "name": "نوافن کودکان — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-dl8m"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:acetaminophen-hakim",
+          "name": "استامینوفن حکیم — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-u0ji"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "محلول خوراکی",
+        "120 mg/5mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:minophen-minoo",
+          "name": "مینوفن، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-s020"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:volotil-kharazmi",
+          "name": "ولوتیل، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-l3df"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:acetaminophen-shafa",
+          "name": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bawh"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:zingavish-artiman"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:zingavish-artiman",
+          "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:bronchotidi-toliddaru"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:bronchotidi-toliddaru",
+          "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:pelargin-drops"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:pelargin-drops",
+          "name": "قطره پلارژین ۳۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:asmavit-vitabiotics"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:asmavit-vitabiotics",
+          "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:bb-cold-goldaru"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:bb-cold-goldaru",
+          "name": "پماد ب ب کلد ۳۰ گرم",
+          "category": "cough",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:ivoramy-kids-ahura"
+      ],
+      "status": "excluded",
+      "members": [
+        {
+          "key": "family:ivoramy-kids-ahura",
+          "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
+          ],
+          "state": "excluded"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:respovit-vitane"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:respovit-vitane",
+          "name": "شربت رسپوویت ۲۰۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:cerelac-multigrain-fruit"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:cerelac-multigrain-fruit",
+          "name": "سرلاک چند غله چند میوه همراه شیر ۴۰۰ گرم",
+          "category": "food",
+          "sourcePages": [
+            "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:cerelac-almond-puree"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cerelac-almond-puree",
+          "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+          "category": "food",
+          "sourcePages": [
+            "https://www.nestle.ir/fa/brands/cerelac-6-months"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:cerelac-nutribiscuit"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cerelac-nutribiscuit",
+          "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+          "category": "food",
+          "sourcePages": [
+            "https://www.nestle.ir/fa/brands/nutribiscuit"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "100 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:adwikid-alhavi",
+          "name": "ادوی کید — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-94u6"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ibukim-hakim",
+          "name": "ایبوکیم — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bbmc"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ibuprofen-kharazmi",
+          "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-amd6"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ibuprofen-daroupakhsh",
+          "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-rvda"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ibuprofen-pharmachemi-100",
+          "name": "ایبوپروفن فارماشیمی — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-pwsq"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کتوتیفن",
+        "شربت خوراکی",
+        "1 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ketotifen-alborz",
+          "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-p3e6"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amiten-amin",
+          "name": "آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-hifx"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ketotifen-kharazmi-60",
+          "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-gpmq"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ketotifen-abidi",
+          "name": "کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ea9p"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:zadikid-alhavi",
+          "name": "زادی کید — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-4thj"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ketof-behestan",
+          "name": "کتوف — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ftk9"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:amoxicillin-kowsar",
+          "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-oo0p"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amoxicillin-farabi",
+          "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-mys7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amoxicillin-loghman",
+          "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-1qgb"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amorax-dana",
+          "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-xlhx"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:afamox-afachemi",
+          "name": "آفاموکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-69x5"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amoxil-jaber",
+          "name": "آموکسیل — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-i6sn"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آموکسی‌سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "400 mg + 57 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:clavicillin-kowsar",
+          "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-g30o"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:clavonate-arad",
+          "name": "کلاوونات — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-f53m"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:coamoxiclav-jaber",
+          "name": "کوآموکسی کلاو — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-skpz"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آزیترومایسین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:zimexir-exir",
+          "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-0lic"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:azithromycin-toliddaru",
+          "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bvdj"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:azithromycin-farabi",
+          "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wjia"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "اندانسترون",
+        "محلول خوراکی",
+        "4 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ondansetron-exir",
+          "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-1qy5"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ondansetron-asa",
+          "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-0mij"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ondansetron-daroupakhsh",
+          "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ur14"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:simethicone-amin",
+          "name": "دایمتیکون امین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-tlmr"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dimetin-toliddaru",
+          "name": "دایمتین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-fve8"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dimetimax-shahrdaru",
+          "name": "دایمتیمکس — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-b8c6"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dicolic-kharazmi",
+          "name": "دای کولیک — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2bxt"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dicolic-gut-kharazmi",
+          "name": "دای کولیک گات — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wt20"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:salinal-sehat",
+          "name": "سالینال — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-a25u"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فاموتیدین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "40 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:famotidine-shayegan",
+          "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-eq9s"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "مترونیدازول",
+        "سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:metronidazole-emad",
+          "name": "مترونیدازول عماد — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ze53"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:metronidazole-pakdaru",
+          "name": "مترونیدازول پاک دارو — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-4ase"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:metromax-tehranchemie",
+          "name": "متروماکس — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-4krm"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:metronidazole-alhavi",
+          "name": "مترونیدازول الحاوی — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wqd6"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.65%"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:saline-ani-spray-065",
+          "name": "سدیم کلراید — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2nti"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:normonix-jaber",
+          "name": "نورمونیکس — سدیم کلراید اسپری بینی 0.65%، 25 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bkbu"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:soloride-kharazmi",
+          "name": "سولوراید — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wnti"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:db-saline-spray",
+          "name": "دی بی سالین — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-i9za"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:rhinop-spray-065",
+          "name": "راینوپ — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ycby"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سدیم کلراید",
+        "قطره بینی",
+        "0.65%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:saline-ramo-drop-065",
+          "name": "سدیم کلراید — سدیم کلراید قطره بینی 0.65%، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-um0a"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:rhinop-drop-065",
+          "name": "راینوپ — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ewgn"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:saline-toliddaru-drop",
+          "name": "سدیم کلراید — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-50m8"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:saline-amin-drop",
+          "name": "سدیم کلراید — سدیم کلراید قطره بینی 0.65%، 18 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-3kqr"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:rinosaltin-sina",
+          "name": "رینوسالتین — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-7xlz"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.9%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:saline-ani-spray-09",
+          "name": "سدیم کلراید — سدیم کلراید اسپری بینی 0.9%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-hyjd"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:rhinop-spray-09",
+          "name": "راینوپ — سدیم کلراید اسپری بینی 0.9%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-5vno"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:pediabest-appetite"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:pediabest-appetite",
+          "name": "شربت پدیابست اپتایت ۱۵۰ میلی‌لیتر",
+          "category": "appetite_growth",
+          "sourcePages": [
+            "https://sabads.com/product/pedia-best-appetite/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:dentikid-barij"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:dentikid-barij",
+          "name": "ژل دنتی کید ۵ گرم",
+          "category": "teething",
+          "sourcePages": [
+            "https://www.davacenter.com/product/barij-dentikid-gel-5g/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:matilda-atopic-cleanser"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:matilda-atopic-cleanser",
+          "name": "پاک‌کننده کرمی ماتیلدا مدل آتوپیک",
+          "category": "baby_cleanser",
+          "sourcePages": [
+            "https://sabads.com/product/%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:similac-total-comfort-1-400"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:similac-total-comfort-1-400",
+          "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۴۰۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:similac-total-comfort-2-400"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:similac-total-comfort-2-400",
+          "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۴۰۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:majan-grains-date"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:majan-grains-date",
+          "name": "پوره چندغله با خرما ماجان",
+          "category": "food",
+          "sourcePages": [
+            "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:amorax-dana-125",
+          "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wk0f"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amoxicillin-tehranchemie-125",
+          "name": "آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wu33"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:amoxicillin-loghman-125",
+          "name": "آموکسی‌سیلین لقمان — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ejo8"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آموکسی‌سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg + 31.25 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:coamoxiclav-tehranchemie-125",
+          "name": "کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-hy2i"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:coamoxiclav-shafa-125",
+          "name": "کوآموکسی‌کلاو شفا — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-1kf5"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:coamoxiclav-afachemi-125",
+          "name": "کوآموکسی‌کلاو آفا شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-nped"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:faramox-bd-200",
+          "name": "فاراموکس بی دی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 70 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-98oj"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:simorgh-ferrosomal-30"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:simorgh-ferrosomal-30",
+          "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+          "category": "supplement",
+          "sourcePages": [
+            "https://www.davacenter.com/product/ferrosomal-drop-30ml/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:vitane-immusense-30"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:vitane-immusense-30",
+          "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+          "category": "supplement",
+          "sourcePages": [
+            "https://www.davacenter.com/product/immusense-drop-vitane/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:alhavi-zitokid-15"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:alhavi-zitokid-15",
+          "name": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر",
+          "category": "supplement",
+          "sourcePages": [
+            "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فکسوفنادین هیدروکلراید",
+        "سوسپانسیون خوراکی",
+        "30 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:fexofenadine-shayegan-120",
+          "name": "فکسوفنادین شایگان — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-atys"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:fexofenadine-kharazmi-120",
+          "name": "فکسوفنادین خوارزمی — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-7j70"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:fexofenadine-amin-120",
+          "name": "فکسوفنادین امین — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-9uv2"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:kidofast-alhavi-120",
+          "name": "کیدوفست الحاوی — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ij99"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:allerband-darudarman-120",
+          "name": "آلربند — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-j3qh"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:allegrax-omid-100",
+          "name": "الگراکس — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-lyoc"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "لوراتادین",
+        "شربت خوراکی",
+        "5 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:loratadine-tehranchemie-60",
+          "name": "لوراتادین تهران شیمی — لوراتادین شربت خوراکی 5 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-kjdm"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:loratadine-nixada-60",
+          "name": "لوراتادین نیکسادا — لوراتادین شربت خوراکی 5 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-36h8"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "دومپریدون",
+        "سوسپانسیون خوراکی",
+        "1 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:domperidone-sinapishgam-120",
+          "name": "دومپریدون سینا پیشگام — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-rax7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:domperidone-nona-100",
+          "name": "دومپریدون نونا — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-zcvn"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:motilomid-omid-100",
+          "name": "موتیلومید — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-j89d"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:domperidone-ofogh-200",
+          "name": "دومپریدون افق دارو — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 200 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2tvv"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:metoclopramide-daroupakhsh-15",
+          "name": "متوکلوپرامید داروپخش — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-yhfw"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:metoclopramide-amin-15",
+          "name": "متوکلوپرامید امین — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-e8n7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:metoclopramide-behsa-15",
+          "name": "متوکلوپرامید بهسا — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-7zia"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:metoclopramide-hakim-15",
+          "name": "متوکلوپرامید حکیم — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-0lzg"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:plamid-gut-kharazmi-15",
+          "name": "پلامید گات — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-zkre"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:plazilin-zahravi-15",
+          "name": "پلازیلین — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-1up9"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سدیم پیکوسولفات",
+        "قطره خوراکی",
+        "7.5 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:picolaxin-behsa-15",
+          "name": "پیکولاکسین — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-pyq9"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:picodrop-nona-15",
+          "name": "پیکودراپ — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-50al"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سالبوتامول (به صورت سولفات)",
+        "شربت خوراکی",
+        "2 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:salbutamol-daroupakhsh-120",
+          "name": "سالبوتامول داروپخش — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-c72l"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:salbutamol-kharazmi-120",
+          "name": "سالبوتامول خوارزمی — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bemz"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:salbudic-caspian-120",
+          "name": "سالبودیک — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-gxg4"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:salbutamol-emad-120",
+          "name": "سالبوتامول عماد — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-b2bd"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "برم هگزین هیدروکلراید",
+        "محلول خوراکی",
+        "4 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:bromhexine-kharazmi-60",
+          "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-31ci"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:bromhexine-kharazmi-120",
+          "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-6tna"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:bromhexine-ramo-60",
+          "name": "برم هگزین رامو — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-b2k7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mucolin-toliddaru-60",
+          "name": "موکولین — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-f9b0"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:bromosil-daroupakhsh-60",
+          "name": "برومسیل — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-erbo"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "دکسترومتورفان هیدروبروماید",
+        "شربت خوراکی",
+        "15 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:dextromethorphan-exir-60",
+          "name": "دکسترومتورفان اکسیر — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-1t5s"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dextromethorphan-exir-120",
+          "name": "دکسترومتورفان اکسیر — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-1z8e"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dextromethorphan-amin-60",
+          "name": "دکسترومتورفان امین — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-jzyc"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dex-debet-alhavi-60",
+          "name": "دکسترومتورفان دی بت — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-9oh1"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dex-debet-alhavi-120",
+          "name": "دکس دیبت — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-mytw"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "گایافنزین",
+        "شربت خوراکی",
+        "100 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:guaiaphax-kharazmi-60",
+          "name": "گایافکس — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-l4pp"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:guaifenesin-amin-60",
+          "name": "گایافنزین امین — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-4xuz"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:guaifenesin-ramo-60",
+          "name": "گایافنزین رامو — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ixv7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:guaifenesin-shahrdaru-60",
+          "name": "گایافنزین شهردارو — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-dwjn"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "گایافنزین + کلرفنیرآمین + فنیل افرین",
+        "شربت خوراکی",
+        "100 mg + 2 mg + 5 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cofex-toliddaru-60",
+          "name": "کوفکس — گایافنزین + کلرفنیرآمین + فنیل افرین شربت خوراکی 100 mg + 2 mg + 5 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-mzf3"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن + گایافنزین + فنیل افرین",
+        "شربت خوراکی",
+        "125 mg + 50 mg + 2.5 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:stadin-g-raha-200",
+          "name": "ستادین جی — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-20sw"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:tidiflu-toliddaru-120",
+          "name": "تیدی فلو — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-8keb"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سالبوتامول (به صورت سولفات)",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "100 µg/dose"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:salbutamol-jaber-mdi-200",
+          "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-hrf3"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:asmasol-arang-mdi-200",
+          "name": "آزماسول — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-dqzm"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:starix-pars-mdi-200",
+          "name": "استاریکس — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wdd8"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سالبوتامول (به صورت سولفات)",
+        "محلول استنشاقی نبولایزر",
+        "2.5 mg/2.5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:salbutamol-ghazi-neb-2p5",
+          "name": "سالبوتامول شهید قاضی — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 20 واحد در جعبه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-zj13"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:astalin-rayan-neb-2p5",
+          "name": "آستالین رسپیولز — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 40 واحد در جعبه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-tzcb"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "بودزوناید",
+        "سوسپانسیون استنشاقی نبولایزر",
+        "0.5 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:pulmicort-cobel-neb-05",
+          "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-3fk8"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:budecort-koushan-neb-05",
+          "name": "بودکورت رسپیول — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد؛ 40 واحد در جعبه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-49jj"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "بودزوناید",
+        "سوسپانسیون استنشاقی نبولایزر",
+        "0.25 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:pulmicort-cobel-neb-025",
+          "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.25 mg/mL، 2 میلی‌لیتر در واحد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-9ugn"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+        "محلول استنشاقی نبولایزر",
+        "200 µg + 1 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:iprasal-sina-neb-2p5",
+          "name": "ایپراسال — ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 200 µg + 1 mg/mL، 2.5 میلی‌لیتر در واحد؛ 20 واحد در جعبه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-5pn8"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:combiprasal-pars-neb-2p5",
+          "name": "کامبی پراسال — ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 200 µg + 1 mg/mL، 2.5 میلی‌لیتر در واحد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-xuit"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "شربت خوراکی",
+        "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:stadin-dc-raha-200",
+          "name": "ستادین دی‌سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-t782"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dextacold-c-amin-60",
+          "name": "دکستا کلد سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-wvcf"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:fourcold-tidi-120",
+          "name": "فور کلد تیدی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-k4g8"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن + دیفن هیدرامین + فنیل افرین",
+        "شربت خوراکی",
+        "160 mg + 12.5 mg + 2.5 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:stadin-d-raha-200",
+          "name": "ستادین دی — استامینوفن + دیفن هیدرامین + فنیل افرین شربت خوراکی 160 mg + 12.5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-sf57"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "دکسترومتورفان + گایافنزین + فنیل افرین",
+        "شربت خوراکی",
+        "10 mg + 100 mg + 5 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:stadex-raha-200",
+          "name": "ستادکس — دکسترومتورفان + گایافنزین + فنیل افرین شربت خوراکی 10 mg + 100 mg + 5 mg/5 mL، 200 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-6o36"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "مونته لوکاست (به صورت سدیم)",
+        "گرانول خوراکی",
+        "4 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:loterix-kimazi-4-gran",
+          "name": "لوتریکس — مونته لوکاست (به صورت سدیم) گرانول خوراکی 4 mg، 14 ساشه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2cw3"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:actolukast-4-gran",
+          "name": "اکتولوکاست — مونته لوکاست (به صورت سدیم) گرانول خوراکی 4 mg، 30 ساشه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-oude"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "مونته لوکاست (به صورت سدیم)",
+        "قرص جویدنی خوراکی",
+        "5 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:montelukast-daroupakhsh-5-chew",
+          "name": "مونته لوکاست داروپخش — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص در بطری",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-fgu4"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:montex-aburaihan-5-chew",
+          "name": "مونتکس — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ht03"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:actolukast-5-chew",
+          "name": "اکتولوکاست — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-owmc"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:airokast-abidi-5-chew",
+          "name": "ایروکاست — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2l8u"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "مومتازون فوروآت",
+        "اسپری سوسپانسیون بینی",
+        "0.05%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:momenix-jaber-nasal-15",
+          "name": "مومنیکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-irvm"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mometomax-nasal-20",
+          "name": "مومتومکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2ke9"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:megacort-nasal-15",
+          "name": "مگاکورت — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ipvh"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ravizone-raha-nasal-20",
+          "name": "راویزون — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-zp46"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:restanex-sina-nasal-20",
+          "name": "رستانکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-l5gp"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فلوتیکازون پروپیونات",
+        "اسپری بینی",
+        "50 µg/puff"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:fluticomax-nasal-200",
+          "name": "فلوتیکومکس — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 200 پاف",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bkqz"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:apo-fluticasone-osveh-nasal-120",
+          "name": "آپو فلوتیکازون — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 120 پاف",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-m9e4"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فلوتیکازون پروپیونات",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "50 µg/dose"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:flutizox-jaber-mdi-50",
+          "name": "فلوتیزوکس — فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 50 µg/dose، 120 پاف",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bv3b"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فلوتیکازون پروپیونات",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "125 µg/dose"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:flixotide-armad-mdi-125",
+          "name": "فلیکسوتاید — فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 125 µg/dose، 120 پاف",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-tecc"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "25 µg + 125 µg/dose"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:catosin-plus-sina-mdi-25-125",
+          "name": "کاتوسین پلاس — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-buxr"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:seroflo-koushan-mdi-25-125",
+          "name": "سروفلو — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-23sm"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کلرامفنیکل",
+        "محلول قطره چشمی",
+        "0.5%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:clobiotic-sina-5",
+          "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2isl"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:clobiotic-sina-10",
+          "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-b54k"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "محلول قطره چشمی",
+        "0.3%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ciplex-sina-5",
+          "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ldf7"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ciplex-sina-10",
+          "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-d5hp"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ciprofloxacin-dana-unitdose-05",
+          "name": "سیپروفلوکساسین دانا — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 20 ویال یک‌بار مصرف؛ 0.5 میلی‌لیتر در واحد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-i7zs"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "پماد چشمی",
+        "0.3%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ciprofloxacin-irandarou-ointment-5",
+          "name": "سیپروفلوکساسین ایران دارو — سیپروفلوکساسین (به صورت هیدروکلراید) پماد چشمی 0.3%، 5 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-tbzr"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کتوتیفن (به صورت فومارات)",
+        "محلول قطره چشمی",
+        "0.025%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ketoftalmic-sina-5",
+          "name": "کتوفتالمیک — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-z20e"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ketozifen-behvazan-5",
+          "name": "کتوزیفن — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-zvmf"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ketson-toliddaru-5",
+          "name": "کتسون — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-h9zf"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "اولوپاتادین (به صورت هیدروکلراید)",
+        "محلول قطره چشمی",
+        "0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:olantin-sina-5",
+          "name": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ewd1"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "پلی وینیل الکل",
+        "محلول قطره چشمی",
+        "14 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:sinatears-sina-10",
+          "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-2n8k"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کربومر",
+        "ژل چشمی",
+        "0.2%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:carbomer-sina-gel-10",
+          "name": "اشک مصنوعی کربومر سینا — کربومر ژل چشمی 0.2%، 10 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-k9cy"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "توبرامایسین + دگزامتازون",
+        "سوسپانسیون قطره چشمی",
+        "0.3% + 0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:combistil-sinapishgam-5",
+          "name": "کامبیستیل — توبرامایسین + دگزامتازون سوسپانسیون قطره چشمی 0.3% + 0.1%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-3wvh"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:tobradex-reza-5",
+          "name": "توبرادکس — توبرامایسین + دگزامتازون سوسپانسیون قطره چشمی 0.3% + 0.1%، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-c5vo"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فنل + گلیسرین",
+        "محلول قطره گوشی",
+        "6.4 g / 93.6 g"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:phenolglycerin-kimiagar-10",
+          "name": "گلیسیرین فنیکه کیمیاگر طوس — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ih96"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:phenolglycerin-hannan-10",
+          "name": "گلیسیرین فنیکه حنان — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-j12w"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+        "سوسپانسیون قطره گوشی",
+        "10000 IU + 5 mg + 10 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:mixacort-sina-5",
+          "name": "میکساکورت — پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون سوسپانسیون قطره گوشی 10000 IU + 5 mg + 10 mg/mL، 5 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-joij"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "هیدروکورتیزون + استیک اسید",
+        "محلول قطره گوشی",
+        "1% + 2%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:otisept-sina-10",
+          "name": "اوتیسپت — هیدروکورتیزون + استیک اسید محلول قطره گوشی 1% + 2%، 10 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-41a9"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سیپروفلوکساسین + دگزامتازون",
+        "سوسپانسیون قطره گوشی",
+        "0.3% + 0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ciprosonate-sina-otic",
+          "name": "سیپروزونیت — سیپروفلوکساسین + دگزامتازون سوسپانسیون قطره گوشی 0.3% + 0.1%، حجم نامشخص",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-s139"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "هیدروکورتیزون استات",
+        "کرم موضعی",
+        "1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:hydrocortisone-irandarou-cream-15",
+          "name": "هیدروکورتیزون ایران دارو — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-e6fp"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:hydrocortisone-toliddaru-cream-15",
+          "name": "هیدروکورتیزون تولید دارو — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-nucc"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:dermid-pouber-cream-15",
+          "name": "درمید — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-kr8z"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "بتامتازون والرات",
+        "کرم موضعی",
+        "0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:betamethasone-aburaihan-cream-15",
+          "name": "بتامتازون ابوریحان — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ovcd"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:betamethasone-behsa-cream-15",
+          "name": "بتامتازون بهسا — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-f760"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "بتامتازون والرات",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:betazone-caspian-oint-15",
+          "name": "بتازون — بتامتازون والرات پماد موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-6b6o"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:betamethasone-behsa-oint-15",
+          "name": "بتامتازون بهسا — بتامتازون والرات پماد موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-yy4s"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "مومتازون فوروآت",
+        "کرم موضعی",
+        "0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:mometasone-irandarou-cream-15",
+          "name": "مومتازون ایران دارو — مومتازون فوروآت کرم موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-gnlr"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "دزوناید",
+        "پماد موضعی",
+        "0.05%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:janonide-desonide-oint-15",
+          "name": "ژانوناید — دزوناید پماد موضعی 0.05%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-jz29"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "تریامسینولون استوناید",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:triamcinolone-irandarou-oint-15",
+          "name": "تریامسینولون ایران دارو — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-hsfq"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:trimizan-behvazan-oint-15",
+          "name": "تریمیزان — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-3ilw"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کلوتریمازول",
+        "کرم موضعی",
+        "1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:clotrimazole-tehranchemie-cream-15",
+          "name": "کلوتریمازول تهران شیمی — کلوتریمازول کرم موضعی 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-8s95"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:clotrimazole-parsdaru-cream-15",
+          "name": "کلوتریمازول پارس دارو — کلوتریمازول کرم موضعی 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-p6jp"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کلوتریمازول",
+        "محلول موضعی",
+        "1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:clotrimazole-pakdaru-sol-20",
+          "name": "کلوتریمازول پاک دارو — کلوتریمازول محلول موضعی 1%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-do9i"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کلوتریمازول + هیدروکورتیزون استات",
+        "کرم موضعی",
+        "1% + 1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:clotrimazole-hydrocortisone-tolid-15",
+          "name": "کلوتریمازول / هیدروکورتیزون — کلوتریمازول + هیدروکورتیزون استات کرم موضعی 1% + 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-keqt"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کلوتریمازول + بتامتازون دی‌پروپیونات",
+        "کرم موضعی",
+        "1% + 0.05%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:clotrimazole-betamethasone-caspian-15",
+          "name": "کلوتریمازول / بتامتازون — کلوتریمازول + بتامتازون دی‌پروپیونات کرم موضعی 1% + 0.05%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-iikw"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کتوکونازول",
+        "کرم موضعی",
+        "2%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ketoconazole-daroupakhsh-cream-30",
+          "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-m6ck"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کتوکونازول",
+        "شامپو موضعی",
+        "2%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ketoconazole-behvazan-shampoo-100",
+          "name": "کتوزانول — کتوکونازول شامپو موضعی 2%، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-oxfs"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "کتوکونازول",
+        "لوسیون موضعی",
+        "2%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ketoconazole-daroupakhsh-lotion-20",
+          "name": "کتوکونازول داروپخش — کتوکونازول لوسیون موضعی 2%، 20 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-3u5i"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "فوزیدیک اسید",
+        "کرم موضعی",
+        "2%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:fusidin-behestan-cream-15",
+          "name": "فوسیدین — فوزیدیک اسید کرم موضعی 2%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-gedt"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:fusicid-tehranchemie-cream-15",
+          "name": "فوزیسید — فوزیدیک اسید کرم موضعی 2%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-3qxh"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:fusirem-irandarou-cream-15",
+          "name": "فوزیرم — فوزیدیک اسید کرم موضعی 2%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-85a8"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "زینک اکساید",
+        "پماد موضعی",
+        "25%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:zinc-irandarou-oint-30",
+          "name": "زینک اکساید ایران دارو — زینک اکساید پماد موضعی 25%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ogmm"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:zinc-sobhan-oint-30",
+          "name": "زینک اکساید سبحان — زینک اکساید پماد موضعی 25%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-yuy9"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:behzinc-behvazan-oint-30",
+          "name": "بهزینک — زینک اکساید پماد موضعی 25%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-rll8"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "پیمکرولیموس",
+        "کرم موضعی",
+        "1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:exidel-aburaihan-cream-30",
+          "name": "اگزیدل — پیمکرولیموس کرم موضعی 1%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-krg5"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:pimoderm-tehranchemie-cream-15",
+          "name": "پیمودرم — پیمکرولیموس کرم موضعی 1%، 15 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-qjty"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:pimoderm-tehranchemie-cream-30",
+          "name": "پیمودرم — پیمکرولیموس کرم موضعی 1%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-d6t1"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "تاکرولیموس",
+        "پماد موضعی",
+        "0.03%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:tacril-tehranchemie-003-30",
+          "name": "تاکریل — تاکرولیموس پماد موضعی 0.03%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ewau"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "تاکرولیموس",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:tacril-tehranchemie-01-30",
+          "name": "تاکریل — تاکرولیموس پماد موضعی 0.1%، 30 گرم",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-cnyj"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "مبندازول",
+        "قرص جویدنی خوراکی",
+        "100 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:mebendazole-mehr-100",
+          "name": "مبندازول مهردارو — مبندازول قرص جویدنی خوراکی 100 mg، 100 قرص در 20 نوار",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-s1qd"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mebendazole-rouz-100",
+          "name": "مبندازول روزدارو — مبندازول قرص جویدنی خوراکی 100 mg، 120 قرص در 10 بلیستر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-h2si"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mebendazole-modava-100",
+          "name": "مبندازول مداوا — مبندازول قرص جویدنی خوراکی 100 mg، بسته نامشخص",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-18nx"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mebendazole-nikan-100",
+          "name": "مبندازول طب مفید نیکان — مبندازول قرص جویدنی خوراکی 100 mg، 120 قرص در 10 بلیستر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-uxuh"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آلبندازول",
+        "قرص جویدنی خوراکی",
+        "400 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:albendazole-cipla-400",
+          "name": "آلبندازول سیپلا — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در بطری",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-vc0m"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:alenda-sina-400",
+          "name": "آلندا — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در بطری",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-giof"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:kingazole-rayan-400",
+          "name": "کینگازول — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در 10 بلیستر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-r30p"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آسیکلوویر",
+        "سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cloviraz-razan-120",
+          "name": "کلوویراز — آسیکلوویر سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-qot1"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "آسیکلوویر",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:zoviramin-amin-120",
+          "name": "زوویرامین — آسیکلوویر پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر؛ یک ساشه",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-g8ss"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "کپسول خوراکی",
+        "75 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:asflu-dorna-75",
+          "name": "اسفلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 75 mg، 20 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-c21n"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:influvir-fakhr-75",
+          "name": "اینفلوویر — اسلتامیویر (به صورت فسفات) کپسول خوراکی 75 mg، 10 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-l2on"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:tamiflu-roche-75",
+          "name": "تامی فلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 75 mg، 10 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-x0jx"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mahbaflu-75",
+          "name": "مهبافلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 75 mg، 10 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-erxq"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "کپسول خوراکی",
+        "30 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:tamiflu-rojin-30",
+          "name": "تامی فلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 30 mg، 10 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-bjsu"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:flubaan-tehrandaru-30",
+          "name": "فلو بان — اسلتامیویر (به صورت فسفات) کپسول خوراکی 30 mg، 10 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-jcdp"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:mahbaflu-30",
+          "name": "مهبافلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 30 mg، 10 کپسول",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-oj5b"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "پودر تهیه محلول خوراکی",
+        "30 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:oseltamivir-mahhakim-60",
+          "name": "اسلتامیویر ماه داروی حکیم — اسلتامیویر (به صورت فسفات) پودر تهیه محلول خوراکی 30 mg/5 mL، 60 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-yo77"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:magnum-immumax-200"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:magnum-immumax-200",
+          "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+          "category": "supplement",
+          "sourcePages": [
+            "https://www.ramin24.com/products/87599"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:majan-wheat-135"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:majan-wheat-135",
+          "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+          "category": "food",
+          "sourcePages": [
+            "https://www.daromaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:majan-almond-135"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:majan-almond-135",
+          "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+          "category": "food",
+          "sourcePages": [
+            "https://daroomaroo.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:behestan-prospan-cherry-100"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:behestan-prospan-cherry-100",
+          "name": "شربت پروسپان بهستان بهداشت طعم گیلاس ۱۰۰ میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:pre-nan-400"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:pre-nan-400",
+          "name": "پری نان نستله — ۴۰۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://www.nestle.ir/fa/brands/pre-nan"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:pre-aptamil-400"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:pre-aptamil-400",
+          "name": "پره آپتامیل — ۴۰۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%87-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:aptamil-fms"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:aptamil-fms",
+          "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+          "category": "special_nutrition",
+          "sourcePages": [
+            "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:nan-ha-2"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:nan-ha-2",
+          "name": "نان HA2 — بسته نامشخص",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://www.daroosazi.com/drug-brands/nan-ha2-nestle-milk-powder/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:truvital-ar"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:truvital-ar",
+          "name": "تروویتال AR — بسته نامشخص",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:alfamino-400-recall-review"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:alfamino-400-recall-review",
+          "name": "آلفامینو ۴۰۰ گرم — سابقه فراخوان سری ساخت؛ بررسی شماره سری و اطلاعیه جاری الزامی",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://www.tasnimnews.ir/fa/news/1404/11/01/3498124/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A7%D8%B2-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:bebelac-ha-400"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:bebelac-ha-400",
+          "name": "ببلاک HA — ۴۰۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:aptamil-ha1-400"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:aptamil-ha1-400",
+          "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:farabiotic-ramnoflor-sachet-10"
+      ],
+      "status": "excluded",
+      "members": [
+        {
+          "key": "family:farabiotic-ramnoflor-sachet-10",
+          "name": "ساشه رامنوفلور فرابیوتیک — 10 ساشه",
+          "category": "supplement",
+          "sourcePages": [
+            "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/"
+          ],
+          "state": "excluded"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:farabiotic-atoflor-drops-5"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:farabiotic-atoflor-drops-5",
+          "name": "قطره آتوفلور فرابیوتیک — 5 میلی‌لیتر",
+          "category": "supplement",
+          "sourcePages": [
+            "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:farabiotic-sabular-sachet-10"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:farabiotic-sabular-sachet-10",
+          "name": "ساشه سابولار فرابیوتیک — 10 ساشه",
+          "category": "supplement",
+          "sourcePages": [
+            "https://ebneyamin.ir/Store/farabiotic-sabular-250-mg-10-sachets/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:arta-baby-synbiotic-30"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:arta-baby-synbiotic-30",
+          "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+          "category": "supplement",
+          "sourcePages": [
+            "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:lovesea-kids-hairbody-pink-300"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:lovesea-kids-hairbody-pink-300",
+          "name": "شامپو سر و بدن کودک لاوسی دخترانه — 300 میلی‌لیتر",
+          "category": "baby_cleanser",
+          "sourcePages": [
+            "https://www.davacenter.com/product/love-sea-kids-hair-body-pink/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:artiman-thyme-120"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:artiman-thyme-120",
+          "name": "شربت آویشن سلامت گستر آرتیمان — 120 میلی‌لیتر",
+          "category": "cough",
+          "sourcePages": [
+            "https://ebneyamin.ir/Store/%D8%A2%D9%88%DB%8C%D8%B4%D9%86-120%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86-%D8%B4/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سفالکسین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cephalexin-dana-125",
+          "name": "سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-r99p"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:cephalexin-jaber-125",
+          "name": "کفالکس جابر ابن حیان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-jlpu"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:cephalexin-loghman-125",
+          "name": "سفالکسین لقمان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ugvl"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:cephalexin-kowsar-125",
+          "name": "سفالکسین کوثر — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-mksd"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "سفالکسین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cephalexin-dana-250",
+          "name": "سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-8z3x"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:cephalexin-jaber-250",
+          "name": "کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-0suo"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:cephalexin-loghman-250",
+          "name": "سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-fwnt"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:cephalexin-kowsar-250",
+          "name": "سفلکس کوثر — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-nt4u"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:irox-kids-dental-banana"
+      ],
+      "status": "hold",
+      "members": [
+        {
+          "key": "family:irox-kids-dental-banana",
+          "name": "ژل دندان بچه ایروکس — موز",
+          "category": "oral_care",
+          "sourcePages": [
+            "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price"
+          ],
+          "state": "hold"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:cerelac-wheat-date-pieces"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:cerelac-wheat-date-pieces",
+          "name": "سرلاک گندم و تکه‌های خرما",
+          "category": "food",
+          "sourcePages": [
+            "https://www.nestle.ir/fa/brands/cerelac-8months"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "60 mg/5 mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:tamavir-60-75",
+          "name": "تاماویر — اسلتامیویر 60 mg/5 mL، حجم نهایی ۷۵ میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:nan-comfort"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:nan-comfort",
+          "name": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://www.nestle.ir/fa/brands/nan-comfort"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:nan-expertpro-lf"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:nan-expertpro-lf",
+          "name": "شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "individual",
+        "family:nan-ar-iran-370"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:nan-ar-iran-370",
+          "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+          "category": "special_formula",
+          "sourcePages": [
+            "https://www.nestle.ir/fa/brands/nan-ar"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "قطره خوراکی",
+        "100 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:acetagrophen-drops-100",
+          "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-ecmh"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "40 mg/mL"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:ibuprofen-kharazmi-40",
+          "name": "ایبوپروفن خوارزمی — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-qut1"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:ibuprofen-daroupakhsh-40",
+          "name": "ایبوپروفن داروپخش — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-7frq"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:bropain-amin-40",
+          "name": "بروپین — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-kcx1"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "شیاف مقعدی",
+        "125 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:acetaminophen-pharmachemi-rectal-125",
+          "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-qf07"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    },
+    {
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "شیاف مقعدی",
+        "325 mg"
+      ],
+      "status": "no_local_reference",
+      "members": [
+        {
+          "key": "family:acetaminophen-pharmachemi-rectal-325",
+          "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-eopu"
+          ],
+          "state": "no_local_reference"
+        },
+        {
+          "key": "family:acetaminophen-daroupakhsh-rectal-325",
+          "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+          "category": "medicine",
+          "sourcePages": [
+            "https://pillix.ir/medicine/med-9fmd"
+          ],
+          "state": "no_local_reference"
+        }
+      ]
+    }
+  ]
+}
