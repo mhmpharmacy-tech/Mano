@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { chromium, firefox } from 'playwright';
@@ -172,6 +173,54 @@ try {
         assert.equal(paths[0],paths[1],'Identical drug group must use the same local image URL');
         console.log(name + ': representative medicine photo alias and explicit brand warning passed');
       }
+      // Exercise the real exact-product references, not just synthetic fixtures.
+      const exactRegistry = JSON.parse(await readFile('src/data/catalog-review/family-reference-photos.json','utf8'));
+      const exactManifest = JSON.parse(await readFile('docs/review/packshots/20261206/manifest.json','utf8'));
+      const exactCatalog = JSON.parse(await readFile('src/data/clinical-rules/unified-product-review.json','utf8'));
+      const exactIds = ['bsk-liposofer-forte-30','chymublock-kimazi-5','chymublock-kimazi-10','vivakids-multivitamin-drops-30'];
+      const exactView = page.getByTestId('unified-product-review');
+      if (!(await exactView.evaluate(el => el.open))) await exactView.locator('summary').click();
+      const exactHashes = new Set();
+      for (const id of exactIds) {
+        const entry = exactRegistry.entries.find(e => e.id === id);
+        const source = exactManifest.entries.find(e => e.productKey === 'family:' + id);
+        const product = exactCatalog.items.find(e => e.key === 'family:' + id);
+        assert.ok(entry && source && product, 'Missing exact reference: ' + id);
+        assert.equal(entry.sha256, source.sha256);
+        assert.equal(entry.photoApproved, false);
+        assert.equal(entry.labelVerified, false);
+        assert.equal(entry.clinicalApproved, false);
+        await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(id);
+        await exactView.getByRole('button', {name:product.name,exact:true}).click();
+        const detail = exactView.getByTestId('unified-detail-family:' + id);
+        const thumb = detail.getByTestId('intake-photo-' + id);
+        await thumb.waitFor();
+        assert.equal(await detail.getByText('مرجع همین بسته · در انتظار تأیید',{exact:true}).count(),1);
+        const image = thumb.locator('img');
+        const src = await image.evaluate(async el => { await el.decode(); return el.src; });
+        assert.equal(new URL(src).origin, fixtureOrigin);
+        const response = await page.request.get(src);
+        assert.ok(response.ok());
+        const hash = createHash('sha256').update(await response.body()).digest('hex');
+        assert.equal(hash, source.sha256, 'Incorrect actual image bytes for ' + id);
+        assert.ok(!exactHashes.has(hash), 'Different exact products must not share image bytes');
+        exactHashes.add(hash);
+        await thumb.click();
+        const modal = page.getByRole('dialog',{name:/تصویر پیشنهادی برای بازبینی/});
+        await modal.waitFor();
+        const full = modal.locator('img');
+        await full.evaluate(async el => { await el.decode(); });
+        assert.equal(await full.evaluate(el => el.naturalWidth),source.width);
+        assert.equal(await full.evaluate(el => el.naturalHeight),source.height);
+        assert.equal(await full.evaluate(el => el.src),src);
+        assert.match(await modal.textContent(),/این تصویر مجوز مصرف نیست/);
+        await modal.getByRole('button',{name:'بزرگ‌نمایی جزئیات'}).click();
+        assert.equal(await modal.getByRole('button',{name:'نمایش متناسب با صفحه'}).getAttribute('aria-pressed'),'true');
+        await page.keyboard.press('Escape');
+        await modal.waitFor({state:'hidden'});
+        assert.equal(await thumb.evaluate(el => el === document.activeElement),true);
+      }
+      console.log(name + ': four original exact-product references, hashes, sizes and zoom passed');
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
