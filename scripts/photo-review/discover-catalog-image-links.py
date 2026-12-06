@@ -79,7 +79,7 @@ def parse(page,html):
 def fetch(page):
     if not valid_url(page) or urlparse(page).hostname not in HOSTS:raise ValueError("unapproved page")
     parts=urlsplit(page)
-    encoded=urlunsplit((parts.scheme,parts.netloc,quote(parts.path,safe="/%:@!req=Request(page,headers='()*+,;=-._~"),quote(parts.query,safe="%=&/:?+,-._~"),""))
+    encoded=urlunsplit((parts.scheme,parts.netloc,quote(parts.path,safe="/%:@!$&'()*+,;=-._~"),quote(parts.query,safe="%=&/:?+,-._~"),""))
     req=Request(encoded,headers={"User-Agent":"MANO catalog reference audit/1.0","Accept":"text/html,application/xhtml+xml"})
     with build_opener(NoRedirect()).open(req,timeout=12) as res:
         if res.headers.get_content_type() not in ("text/html","application/xhtml+xml"):raise ValueError("not a product HTML page")

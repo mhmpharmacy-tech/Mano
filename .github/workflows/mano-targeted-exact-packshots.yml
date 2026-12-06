@@ -1,0 +1,42 @@
+name: MANO targeted exact packshot source recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/acquire-targeted-exact-packshots.py'
+      - '.github/workflows/mano-targeted-exact-packshots.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.head_ref == 'review/exact-packshot-source-gaps-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Verify Persian URL encoding without network access
+        run: |
+          python - <<'PY'
+          import runpy
+          from unittest.mock import patch
+          from urllib.parse import urlsplit
+          m=runpy.run_path('scripts/photo-review/discover-catalog-image-links.py')
+          with patch.dict(m['fetch'].__globals__, {'Request':lambda url, **kw: (_ for _ in ()).throw(RuntimeError(url))}):
+              try: m['fetch']('https://ebneyamin.ir/Store/آزمایش/')
+              except RuntimeError as e:
+                  assert urlsplit(str(e)).path=='/Store/%D8%A2%D8%B2%D9%85%D8%A7%DB%8C%D8%B4/'
+              else: raise AssertionError('request was not intercepted')
+          PY
+      - run: python scripts/photo-review/acquire-targeted-exact-packshots.py "$RUNNER_TEMP/targeted-packshots"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: targeted-exact-packshots-unverified
+          path: ${{ runner.temp }}/targeted-packshots/
+          retention-days: 3
+          if-no-files-found: error
