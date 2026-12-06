@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-05.8"
+    "family": "2026-12-06.1"
   },
   "groups": {
     "medicine": "دارو",
@@ -17900,8 +17900,8 @@
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کیهان دارو شیمی",
+        "authorizationHolder": "کیمیاکالای رازی"
       }
     },
     {

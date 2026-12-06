@@ -71,8 +71,9 @@ private fun extractSignals(p: JSONObject): IngredientSignals {
 }
 
 internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): List<HiddenOverlapFinding> {
-  if (products.size < 2) return emptyList()
-  val signals = products.map(::extractSignals)
+  val distinct = products.filter { it.optString("key").isNotBlank() }.distinctBy { it.optString("key") }
+  if (distinct.size < 2) return emptyList()
+  val signals = distinct.map(::extractSignals)
   val findings = mutableListOf<HiddenOverlapFinding>()
 
   if (signals.count { it.acetaminophen } >= 2) {
@@ -81,8 +82,8 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "hidden_acetaminophen_duplication",
         isDanger = true,
         titleFa = "خطر بحرانی هم‌پوشانی استامینوفن (مسمومیت کبدی)",
-        detailFa = "هر دو فرآورده انتخاب‌شده حاوی استامینوفن هستند (از جمله استامینوفن پنهان در شربت‌های ترکیبی سرماخوردگی).",
-        actionFa = "هرگز هم‌زمان داده نشوند؛ مجموع دوز استامینوفن از همه منابع باید از سقف ۲۴ ساعته کمتر باشد.",
+        detailFa = "نام یا ترکیبات گزارش‌شده نشان‌دهنده احتمال وجود استامینوفن در هر دو فرآورده است؛ برچسب هر دو بسته بررسی شود.",
+        actionFa = "پیش از مصرف هم‌زمان، داروساز ماده مؤثره و مجموع دریافت را بررسی کند. در احتمال مصرف بیش‌ازحد، حتی بدون علامت، ارزیابی فوری پزشکی لازم است.",
       ),
     )
   }
@@ -93,8 +94,8 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "duplicate_ibuprofen",
         isDanger = true,
         titleFa = "هشدار مصرف تکراری ایبوپروفن (NSAID)",
-        detailFa = "هر دو فرآورده حاوی ایبوپروفن هستند و مصرف هم‌زمان خطر آسیب معده و کلیه کودک را افزایش می‌دهد.",
-        actionFa = "فقط یک برند ایبوپروفن با فاصله حداقل ۶ تا ۸ ساعت استفاده شود.",
+        detailFa = "احتمال تکرار ایبوپروفن وجود دارد؛ مصرف تکراری می‌تواند خطر آسیب گوارشی و کلیوی را افزایش دهد.",
+        actionFa = "تا بررسی برچسب و دستور پزشک یا داروساز، فرآورده‌ها هم‌زمان داده نشوند؛ این هشدار تعیین فاصله یا دوز نیست.",
       ),
     )
   }
@@ -105,7 +106,7 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "duplicate_antihistamine",
         isDanger = true,
         titleFa = "هشدار تجمیع آنتی‌هیستامین (خواب‌آلودگی شدید یا بی‌قراری)",
-        detailFa = "هر دو فرآورده دارای جزء آنتی‌هیستامین هستند (مثل ستیریزین + شربت سرماخوردگی حاوی کلرفنیرآمین/دیفن‌هیدرامین).",
+        detailFa = "احتمال وجود آنتی‌هیستامین در هر دو فرآورده از نام یا ترکیبات گزارش‌شده مطرح است؛ ترکیبات واقعی بررسی شوند.",
         actionFa = "بدون تجویز پزشک هم‌زمان مصرف نشوند.",
       ),
     )
@@ -117,8 +118,8 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "cumulative_vitamin_d",
         isDanger = false,
         titleFa = "هشدار تجمیع ویتامین D از دو فرآورده",
-        detailFa = "هر دو فرآورده منبع ویتامین D (یا مولتی‌ویتامین/قطره A+D/شربت کلسیم حاوی D3) هستند.",
-        actionFa = "مجموع واحد روزانه ویتامین D از همه مکمل‌ها و شیرخشک را بررسی کنید تا از سقف مجاز سنی (NIH UL) فراتر نرود.",
+        detailFa = "احتمال هم‌پوشانی ویتامین D وجود دارد؛ همه مولتی‌ویتامین‌ها و فرآورده‌های کلسیم الزاماً حاوی D3 نیستند.",
+        actionFa = "داروساز ترکیب، واحد، سن و مجموع دریافت از منابع مختلف را بررسی کند؛ مقدار نامعلوم را صفر فرض نکنید.",
       ),
     )
   }
@@ -129,7 +130,7 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "cumulative_vitamin_a",
         isDanger = false,
         titleFa = "هشدار تجمیع ویتامین A محلول در چربی",
-        detailFa = "هر دو فرآورده حاوی ویتامین A هستند؛ ویتامین A در بدن ذخیره می‌شود و مصرف هم‌زمان قطره A+D و مولتی‌ویتامین خطر تجمع دارد.",
+        detailFa = "احتمال هم‌پوشانی ویتامین A وجود دارد؛ وجود و شکل شیمیایی آن در هر بسته باید بررسی شود.",
         actionFa = "قطره A+D و مولتی‌ویتامین حاوی ویتامین A را بدون هماهنگی پزشک هم‌زمان ندهید.",
       ),
     )
@@ -141,8 +142,8 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "cumulative_iron",
         isDanger = true,
         titleFa = "هشدار تجمیع آهن المنتال",
-        detailFa = "هر دو فرآورده حاوی آهن هستند؛ تجمیع آهن می‌تواند باعث مسمومیت گوارشی و سیستمیک در کودکان شود.",
-        actionFa = "مجموع میلی‌گرم آهن المنتال روزانه را بررسی کرده و فقط یک مکمل آهن طبق نظر پزشک استفاده کنید.",
+        detailFa = "احتمال هم‌پوشانی آهن مطرح است؛ وجود آهن و مقدار المنتال آن در هر بسته باید بررسی شود. مصرف بیش‌ازحد آهن می‌تواند مسمومیت جدی ایجاد کند.",
+        actionFa = "پیش از مصرف هم‌زمان، داروساز مقدار آهن المنتال و دستور درمان را بررسی کند؛ در احتمال مسمومیت، ارزیابی فوری پزشکی لازم است.",
       ),
     )
   }
@@ -153,20 +154,20 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "cumulative_zinc",
         isDanger = false,
         titleFa = "هشدار تجمیع زینک (روی)",
-        detailFa = "هر دو فرآورده حاوی زینک هستند؛ مصرف مداوم بیش از سقف مجاز سنی می‌تواند باعث تهوع و اختلال جذب مس شود.",
-        actionFa = "مجموع میلی‌گرم روی در ۲۴ ساعت را از جدول هر دو بسته جمع بزنید.",
+        detailFa = "احتمال هم‌پوشانی زینک مطرح است؛ وجود و مقدار المنتال آن روی هر دو بسته بررسی شود.",
+        actionFa = "داروساز مجموع دریافت و واحدهای هم‌ارز را بررسی کند؛ این هشدار محاسبه مقدار مصرف نیست.",
       ),
     )
   }
 
-  if (signals.any { it.iron } && signals.any { it.calcium }) {
+  if (signals.indices.any { i -> signals[i].iron && signals.indices.any { j -> i != j && signals[j].calcium } }) {
     findings.add(
       HiddenOverlapFinding(
         id = "iron_calcium_absorption",
         isDanger = false,
         titleFa = "تداخل جذبی کلسیم و آهن",
-        detailFa = "کلسیم جذب خوراکی آهن را در روده کاهش می‌دهد.",
-        actionFa = "بین مصرف مکمل آهن و شربت کلسیم (یا لبنیات) دست‌کم ۲ ساعت فاصله بگذارید.",
+        detailFa = "در صورت تأیید وجود آهن و کلسیم در دو فرآورده مستقل، احتمال تداخل جذب نیازمند بررسی است.",
+        actionFa = "فاصله مصرف براساس فرآورده، شکل آهن و دستور پزشک یا داروساز تعیین شود؛ فاصله ثابت از نام تجاری استنباط نشود.",
       ),
     )
   }
@@ -177,7 +178,7 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
         id = "duplicate_sleep_aid",
         isDanger = true,
         titleFa = "هشدار مصرف هم‌زمان دو فرآورده خواب‌آور / ملاتونین",
-        detailFa = "هر دو فرآورده از گروه خواب‌آور یا ملاتونین کودکان هستند و ریسک خواب‌آلودگی بیش‌ازحد دارند.",
+        detailFa = "نام یا ترکیبات گزارش‌شده احتمال هم‌پوشانی فرآورده‌های خواب‌آور را مطرح می‌کند؛ وجود ملاتونین یا ترکیب گیاهی در هر بسته تأیید نشده است.",
         actionFa = "هم‌زمان مصرف نشوند و تنها زیر نظر پزشک اطفال بررسی شوند.",
       ),
     )
@@ -189,7 +190,7 @@ internal fun evaluateNativeCatalogHiddenOverlap(products: List<JSONObject>): Lis
 @androidx.compose.runtime.Composable
 internal fun NativeCatalogHiddenOverlapPanel(products: List<JSONObject>) {
   val findings = androidx.compose.runtime.remember(products) { evaluateNativeCatalogHiddenOverlap(products) }
-  if (findings.isEmpty()) return
+  if (products.map { it.optString("key") }.filter { it.isNotBlank() }.distinct().size < 2) return
 
   androidx.compose.material3.Surface(
     color = androidx.compose.material3.MaterialTheme.colorScheme.errorContainer,
@@ -208,6 +209,7 @@ internal fun NativeCatalogHiddenOverlapPanel(products: List<JSONObject>) {
         fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         color = androidx.compose.material3.MaterialTheme.colorScheme.onErrorContainer,
       )
+      androidx.compose.material3.Text("این غربالگری احتمالی بر پایه نام و داده‌های گزارش‌شده است؛ نبود هشدار به معنی بی‌خطر بودن مصرف هم‌زمان نیست. ترکیب واقعی هر بسته و نظر داروساز لازم است.", style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
       findings.forEach { finding ->
         androidx.compose.material3.Surface(
           color = if (finding.isDanger) {

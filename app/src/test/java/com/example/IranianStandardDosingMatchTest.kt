@@ -65,6 +65,18 @@ class IranianStandardDosingMatchTest {
   }
 
   @Test
+  fun heuristicOverlapRequiresDistinctProductsAndNeverInfersConfirmedIngredients(){
+    val a=JSONObject().put("key","synthetic:a").put("name","آهن و کلسیم")
+    val b=JSONObject().put("key","synthetic:b").put("name","نمونه")
+    assertTrue(com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(listOf(a,a)).isEmpty())
+    assertTrue(com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(listOf(a,b)).none{it.id=="iron_calcium_absorption"})
+    val c=JSONObject().put("key","synthetic:c").put("name","ایبوپروفن")
+    val d=JSONObject().put("key","synthetic:d").put("name","ایبوپروفن")
+    val finding=com.example.ui.screens.evaluateNativeCatalogHiddenOverlap(listOf(c,d)).single{it.id=="duplicate_ibuprofen"}
+    assertTrue(finding.detailFa.contains("احتمال"));assertTrue(finding.actionFa.contains("تعیین فاصله یا دوز نیست"))
+  }
+
+  @Test
   fun hiddenOverlapAuditorDetectsIranianHouseholdRisksAndSyringeFormulationLinksCleanly() {
     val unifiedRows = loadClinicalJson("unified-product-review.json").getJSONArray("items")
     val conflictRegistry = loadClinicalJson("catalog-storage-brand-review.json")

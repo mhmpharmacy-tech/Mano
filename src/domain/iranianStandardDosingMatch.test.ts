@@ -74,3 +74,16 @@ test('hidden-overlap auditor catches dangerous real-world Iranian household comb
   ]);
   assert.ok(ironCalc.some(f => f.id === 'iron_calcium_absorption'));
 });
+
+
+test('heuristic overlap requires distinct products and does not infer a cross-product interaction from one combination',async()=>{
+ const {evaluateCatalogHiddenOverlap}=await import('./catalogHiddenOverlapAudit.ts');
+ const acet=unifiedProductReview.items.find(p=>p.key==='family:tylofen-exir')!;
+ const combined={...acet,key:'synthetic:iron-calcium',name:'آهن و کلسیم',ingredients:['آهن','کلسیم'],reportedIdentity:null,sourceCategory:'medicine'};
+ const unrelated={...acet,key:'synthetic:unrelated',name:'نمونه',ingredients:[],reportedIdentity:null,sourceCategory:'medicine'};
+ assert.deepEqual(evaluateCatalogHiddenOverlap([acet,acet]),[]);
+ assert.ok(!evaluateCatalogHiddenOverlap([combined,unrelated]).some(f=>f.id==='iron_calcium_absorption'));
+ const ibu=unifiedProductReview.items.find(p=>p.key==='family:adwikid-alhavi')!;
+ const ibu2=unifiedProductReview.items.find(p=>p.key==='family:ibukim-hakim')!;
+ const finding=evaluateCatalogHiddenOverlap([ibu,ibu2]).find(f=>f.id==='duplicate_ibuprofen');assert.ok(finding);assert.match(finding.detailFa,/احتمال/);assert.match(finding.actionFa,/تعیین فاصله یا دوز نیست/);
+});

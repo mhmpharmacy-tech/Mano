@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-05.8",
+  "revision": "2026-12-06.1",
   "retrievedOn": "2026-12-05",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
@@ -10551,8 +10551,8 @@
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کیهان دارو شیمی",
+        "authorizationHolder": "کیمیاکالای رازی"
       }
     },
     {
