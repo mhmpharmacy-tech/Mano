@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_medicine_candidates",
+  "baselineArchive": "MANO-260-triaged-v10-review.zip",
+  "baselineSha256": "fea34df17bd76f7c0e2f0fec504b8f2b1d1a9fb652d9a66223430039a9524997",
+  "rows": [
+    {
+      "productKey": "family:pimoderm-tehranchemie-cream-30",
+      "scope": "Pimecrolimus 1% topical cream 30g Tehran Chemie",
+      "pages": [
+        "https://digionlinepharmacy.com/product/pimoderm-1-topical-cream-2/"
+      ],
+      "identityCheck": "Check actual front pack, exact brand, dosage form and strength. No generic icons, no retailer watermark, no guessed label or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:behzinc-behvazan-oint-30",
+      "scope": "Behzinc 25% ointment 30g Behvazan",
+      "pages": [
+        "https://ebneyamin.ir/Store/behzinc-zinc-oxide-25-percent-30g-ointment/"
+      ],
+      "identityCheck": "Check actual front pack, exact brand, dosage form and strength. No generic icons, no retailer watermark, no guessed label or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:rhinop-spray-09",
+      "scope": "Rhinop nasal spray sodium chloride 0.9% 20mL; not 0.65%",
+      "pages": [
+        "https://iranavandfar.com/product/راینوپ-9-0-سدیم-کلراید/",
+        "https://daroomaroo.com/product/اسپری-بینی-راینوپ-0-9-20-میلی-لیتر-rhinop-0-9-20-ml-nasal-spray/"
+      ],
+      "identityCheck": "Check actual front pack, exact brand, dosage form and strength. No generic icons, no retailer watermark, no guessed label or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:dicolic-gut-kharazmi",
+      "scope": "Dicolic Gut oral suspension drops 40 mg/mL 30mL",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-خوراکی-دای-کولیک-گات-40-میلی-گرم-میلی-لیتر/"
+      ],
+      "identityCheck": "Check actual front pack, exact brand, dosage form and strength. No generic icons, no retailer watermark, no guessed label or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:trimizan-behvazan-oint-15",
+      "scope": "Trimizan 0.1% ointment 15g Behvazan",
+      "pages": [
+        "https://daroomaroo.com/product/پماد-موضعی-تریمیزان-0-1-15-گرم-trimizan-0-1-15-gr-topical-ointment/"
+      ],
+      "identityCheck": "Check actual front pack, exact brand, dosage form and strength. No generic icons, no retailer watermark, no guessed label or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:airokast-abidi-5-chew",
+      "scope": "Airokast 5mg chewable tablets Abidi; not 10mg",
+      "pages": [
+        "https://daroomaroo.com/product/قرص-جویدنی-ایروکاست-5-میلی-گرم-airokast-5mg-chewable-tab/"
+      ],
+      "identityCheck": "Check actual front pack, exact brand, dosage form and strength. No generic icons, no retailer watermark, no guessed label or clinical approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "completedAcquisition": {
+    "runId": 47710424446,
+    "artifactId": 16013012305,
+    "attempted": 6,
+    "acquired": 2,
+    "added": 1,
+    "excluded": [
+      {
+        "key": "family:pimoderm-tehranchemie-cream-30",
+        "reason": "retailer watermark"
+      },
+      {
+        "key": "family:rhinop-spray-09",
+        "reason": "not acquired"
+      },
+      {
+        "key": "family:dicolic-gut-kharazmi",
+        "reason": "not acquired"
+      },
+      {
+        "key": "family:trimizan-behvazan-oint-15",
+        "reason": "not acquired"
+      },
+      {
+        "key": "family:airokast-abidi-5-chew",
+        "reason": "not acquired"
+      }
+    ],
+    "archive": "MANO-261-triaged-v11-review.zip",
+    "sha256": "91cd5c44c3c0d7bb02011fd8198421412dd204faf65975956ca7cc4be019a4f9",
+    "bytes": 12984543,
+    "imageBytes": 9463414,
+    "candidateReviewOnly": 235,
+    "held": 26,
+    "addedEntry": {
+      "productKey": "family:behzinc-behvazan-oint-30",
+      "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "originalSha256": "80a903ad84d8309921b399726a8d862ed09642537eb4620885a909af9eee9ddd",
+      "bytes": 38436,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    "coverage": {
+      "imageUnits": 395,
+      "candidate": 228,
+      "held": 26,
+      "absent": 141,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 16,
+      "medicineAbsent": 80
+    }
+  },
+  "offlineImportVerification": {
+    "fixtureArtifactId": 16012384047,
+    "importerSha256": "a0155410053149031913830018868eedd0bdd70a45151c216eba244589e9eaba",
+    "unitTestsPassed": 6,
+    "staged": 224,
+    "aliases": 29,
+    "overlayBytes": 8009714,
+    "overlaySha256": "5885a83d084ca54f989230568b650c6406929c5e05227396c9f55166235ebf40",
+    "limitations": "Verified tracked-input fixture, not full build; no approvals or deployment."
+  }
+}
