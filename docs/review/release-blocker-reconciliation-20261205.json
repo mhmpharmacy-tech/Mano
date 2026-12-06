@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "internal_release_blocker_snapshot",
   "reviewDate": "2026-12-06",
-  "catalogBase": "ea9ef0a3d55905cc1b1ee6f3822bd55d45a07441",
+  "catalogBase": "d0c7eb4f9e0ef6d3fbbef2ef4c5f53083a44e27c",
   "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
   "counts": {
     "catalog": 550,
@@ -22,16 +22,16 @@
       "cough": 15,
       "medicine": 11
     },
-    "unresolvedIdentity": 17,
+    "unresolvedIdentity": 18,
     "storageRecords": 59,
     "oralPreparationScoped": 42,
     "storageNoExactRecord": 28,
     "storageComparatorOnly": 11,
     "storagePhysicalPackPending": 3,
-    "priorityQueueUnique": 128,
+    "priorityQueueUnique": 129,
     "priorityByLevel": {
       "P1_RECONCILE_EVIDENCE": 83,
-      "P0_EXACT_IDENTITY_OR_STORAGE": 45
+      "P0_EXACT_IDENTITY_OR_STORAGE": 46
     },
     "catalogLabelVerified": 0,
     "catalogClinicalApproved": 0,
@@ -1346,6 +1346,17 @@
         "NEEDS_FORMULATION_RECONCILIATION"
       ],
       "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:similac-neosure-400",
+      "group": "special_formula",
+      "reasons": [
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
       "clinicalApproved": false,
       "labelVerified": false,
       "doseCalculationEligible": false

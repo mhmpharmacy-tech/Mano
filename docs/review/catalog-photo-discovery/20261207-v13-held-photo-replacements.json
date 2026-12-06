@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-264-triaged-v13-review.zip",
+  "baselineSha256": "dbb6dc6e44a93ae63ba20280abe36614605961364c813411827e025451c5252d",
+  "heldImageAudit": {
+    "total": 26,
+    "retailerMarks": 25,
+    "registryHolds": 2,
+    "overlap": 1,
+    "heldKeysProtected": [
+      "base:bebelac-3",
+      "base:supramil-2"
+    ]
+  },
+  "identityConflict": {
+    "productKey": "family:similac-neosure-400",
+    "expectedPackGrams": 400,
+    "distributorReportedPackGrams": 370,
+    "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2",
+    "disposition": "keep hold and existing ID; no mismatched image mapping"
+  },
+  "rows": [
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "scope": "Multi Sanostol plus iron syrup 155 mL; Iranian pack",
+      "pages": [
+        "https://darunet.com/product/شربت-مولتی-سانستول-آهن-دار-155-میلی-لیتری/",
+        "https://fardamarket.com/product/1005960/multivitamin-plus-iron-syrup-155-ml-sunstol"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:vione-bubblegum-60",
+      "scope": "Vi-One bubblegum kids toothpaste 60 g; age variant must match old pack",
+      "pages": [
+        "https://daroozhi.com/product/vi-one-2-plus-toothpaste-for-kids-60-g/",
+        "https://www.davacenter.com/product/vi-one-toothpaste-kids-2-blue-60g/"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-milk",
+      "scope": "Iranian Cerelac wheat and milk 400 g, end of 6 months, not wheat and fruit",
+      "pages": [
+        "https://ebneyamin.ir/Store/سرلاک-گندم-با-شیر-6ماهگی-نسله-400گرم/",
+        "https://www.davacenter.com/product/nestle-cerelac-with-milk-400gr/"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "scope": "Biomil LF 400 g; exact Iranian Fasska/Fassbel variant review required",
+      "pages": [
+        "https://rotbe1.ir/shop/شیر-خشک-ال-اف-فاسبل-بیومیل-400-گرم/product_7849787"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:kidssi-appetite",
+      "scope": "Kidssi Appetite syrup Dayonix, exact Iran product front",
+      "pages": [
+        "https://daroomaroo.com/product/شربت-کیدزی-اپتایت-دایونیکس-kidssi-appetite-syrup/"
+      ],
+      "identityCheck": "Replacement for held archive photo; match actual old product variant, reject retailer marks, generic images, duplicates and mismatched package. Preserve existing holds pending review. No clinical, label, reuse or production approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
