@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "mode": "initial_visual_triage_unapproved",
+  "reviewedOn": "2026-12-06",
+  "archives": [
+    {
+      "id": 15982013319,
+      "runId": 47637213575,
+      "sha256": "a1ed9ecfd913fb5004247d5ec9804b091b77a2d266276bbb1feb3d6055aa990e",
+      "attempted": 81,
+      "acquired": 70
+    },
+    {
+      "id": 15982955094,
+      "runId": 47637521927,
+      "sha256": "11e654c9d23d24befa3e92a7defa886d447327ad9327c8bdb8e17a26b12a8567",
+      "attempted": 49,
+      "acquired": 45
+    },
+    {
+      "id": 15984316509,
+      "runId": 47641275936,
+      "sha256": "6285bb8f49733b2b4c289d53259e6178d9f3d0f2bcf525301bae4cdec7a378c7",
+      "attempted": 60,
+      "acquired": 49
+    },
+    {
+      "id": 15984461999,
+      "runId": 47641275936,
+      "sha256": "6c47ff7c1f1e1c2bf9ccd5f5dce0f12906e04c13b8932d2ba7893fd87c84316b",
+      "attempted": 54,
+      "acquired": 48
+    },
+    {
+      "id": 15985064701,
+      "runId": 47644473768,
+      "sha256": "1c7648d6a5329bd3100b4baf98581e7dd32174c99d245d0bd7712ee2c764cac4",
+      "attempted": 20,
+      "acquired": 20,
+      "recoveryOfPreviouslyFailedUnits": true
+    },
+    {
+      "id": 15986170612,
+      "runId": 47645243499,
+      "sha256": "86b10fb184ff2556d9d7974885ec5b7bbda58a1a2ef3d83e066cea56db159522",
+      "attempted": 8,
+      "acquired": 8
+    },
+    {
+      "id": 15987780878,
+      "runId": 47649247972,
+      "sha256": "b78ac4b70386eaa66c7dada5af704d593e3e07f13cb7660b1f26e0f4ca4e1741",
+      "attempted": 9,
+      "acquired": 7
+    },
+    {
+      "id": 15989141786,
+      "runId": 47653052365,
+      "sha256": "a69a8407ccffccfac1100f1809d0603dde05b36eb1251214963b52fd6988ec71",
+      "attempted": 6,
+      "acquired": 5
+    },
+    {
+      "id": 15989466144,
+      "runId": 47653275812,
+      "sha256": "235156f8885d8691ba508961fd0781f37422fad1b749ed75afb71363d494ab90",
+      "attempted": 6,
+      "acquired": 6
+    },
+    {
+      "id": 15989279803,
+      "runId": 47655567509,
+      "sha256": "89bd8d1594b5575a120f1587078e11952a9f0658ff14ee3e369a5500405fe316",
+      "attempted": 4,
+      "acquired": 2
+    },
+    {
+      "id": 15991494530,
+      "runId": 47660701202,
+      "sha256": "9de9fca54790a60ff915c197bb7f75368566d6bb740adce7fd0cffe99a6762d3",
+      "attempted": 5,
+      "acquired": 4
+    }
+  ],
+  "combinedReviewPackage": {
+    "filename": "MANO-250-reference-review-v9.zip",
+    "sha256": "8fc6b6212ccd9f14dc16169824ab9ddda0c6583091123a68cb458d6471d03672",
+    "bytes": 38380717,
+    "location": "local_review_package_not_committed",
+    "originals": 250,
+    "displayDerivatives": 229
+  },
+  "counts": {
+    "sourceFilesAcquiredCumulative": 264,
+    "filesAcquired": 250,
+    "uniqueOriginalDigests": 250,
+    "packshotCandidate": 229,
+    "hold": 19,
+    "excludeDisplay": 2,
+    "failed": 12,
+    "additionalDiscoveryFailures": 6,
+    "photoApproved": 0
+  },
+  "rule": "Historical sources remain in preceding archives. Six candidates added since v5; five resolved holds and one new unit. Three exact repeats in held-source round rejected. Closest dHash comparisons of three newest candidates visually inspected, no new duplicate found. Broader perceptual audit and exact local label/reuse verification remain incomplete. All approval flags false. Round 4: replacement Sleep 150 mL bottle visible, no retailer overlay; prior original in v7. Sabular source still promotional, hold unchanged. Cerelac multigrain and Cough acquisition failed. Not label or rights approved. Nonmedicine supplement pass: three new static packshot candidates; four originals compared with all 246 prior originals by exact digest and nearest three dHash matches inspected visually. Ferrosomal held for strength mismatch risk and retailer logo. No clinical or label approval. Printed children on Kidiflora carton are part of actual packaging, not added stock imagery.",
+  "hold": {
+    "base:biogaia-drops": "Foreign-looking English presentation; exact Iranian market carton not established.",
+    "family:alhavi-zitokid-15": "Pack occupies small fraction of image; label cannot be read in overview.",
+    "family:behestan-prospan-cherry-100": "Prospan brand visible; cherry variant and local distributor not established.",
+    "family:cerelac-multigrain-fruit": "Exact cereal and fruit variant needs higher-detail front check.",
+    "family:dentikid-barij": "Very small product in frame; exact variant/label unreadable in overview.",
+    "family:farabiotic-atoflor-drops-5": "Promotional card with NEW badge; seek clean source.",
+    "family:farabiotic-sabular-sachet-10": "Wide image with small product panel; exact pack identity needs better detail.",
+    "family:pediabest-cough": "Product photographed on staged pedestal; clean source preferred.",
+    "family:rhinop-spray-065": "Narrow carton view; exact reported concentration and volume need detailed check.",
+    "base:irox-sweet-sleep-shampoo": "Hair-only identity remains unresolved. Separate readable 2-in-1 200 g pack retained for hair/body record only; no clinical merge.",
+    "family:arta-baby-synbiotic-30": "Small side/back-facing pack, front identity not established.",
+    "family:vitane-immusense-30": "Small box and bottle, exact label unreadable in overview.",
+    "family:matilda-atopic-cleanser": "Near-identical visible pack compared with other Matilda atopic record; exact model/label requires independent reconciliation.",
+    "base:kharazmi-meldox": "Small pack within frame; exact manufacturer and label unreadable in overview; hold for detailed identity check.",
+    "family:similac-total-comfort-1-400": "Front label reads NET 360 g, while the catalog record specifies 400 g. Also retailer watermark. Hold exact pack mismatch.",
+    "family:similac-total-comfort-2-400": "Front label reads NET 360 g, while the catalog record specifies 400 g. Also retailer watermark. Hold exact pack mismatch.",
+    "base:kharazmi-calcicare": "Same reported manufacturer, ingredients and 200 mL package as family:kharazmi-calcicare-200; both catalog records already declare a duplicate candidate. Retain the cleaner family photo for review; do not merge clinical records or auto-assign image.",
+    "family:irox-kids-dental-banana": "Retailer logo and flavor not legible; hold.",
+    "family:simorgh-ferrosomal-30": "Retailer branding and unresolved 11/15 mg strength; hold until exact package confirmed."
+  },
+  "excludeDisplay": {
+    "family:farabiotic-ramnoflor-sachet-10": "Promotional banner with person; not isolated product photo.",
+    "family:ivoramy-kids-ahura": "Store placeholder explicitly stating product has no image."
+  },
+  "flags": {
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false
+  },
+  "optimizedPackage": {
+    "filename": "MANO-229-static-webp-review.zip",
+    "sha256": "a9c6d84a372bd244f1da21a6e4bf94f403d28ed957d2fbb2b743f98075abc86b",
+    "bytes": 7746137,
+    "location": "local_review_package_not_committed",
+    "displayDerivatives": 229,
+    "summary": {
+      "count": 229,
+      "beforeBytes": 12375392,
+      "afterBytes": 7415040,
+      "savedPercent": 40.08,
+      "reencoded": 223,
+      "retained": 6,
+      "minPSNR": 36.23,
+      "medianBytes": 27042,
+      "maxBytes": 117132,
+      "gifFiles": 0,
+      "animatedFiles": 0,
+      "duplicateDigests": 0
+    }
+  },
+  "identityConflicts": [
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "reportedPack": "400 g",
+      "visiblePack": "360 g",
+      "disposition": "hold"
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "reportedPack": "400 g",
+      "visiblePack": "360 g",
+      "disposition": "hold"
+    },
+    {
+      "keys": [
+        "base:kharazmi-calcicare",
+        "family:kharazmi-calcicare-200"
+      ],
+      "reportedPack": "200 mL",
+      "disposition": "cleaner family photo retained for review; base photo held; no clinical merge"
+    }
+  ],
+  "newCandidates": [
+    "base:zisttakhmir-kidilact-zinc",
+    "base:parsilact-kidiflora",
+    "family:magnum-immumax-200"
+  ],
+  "additionalDiscoveryFailures": [
+    "base:bebelac-comfort",
+    "base:nan-optipro-3 (earlier pass, now recovered)",
+    "family:matilda-atopic-cleanser (alternate pass)",
+    "family:cerelac-multigrain-fruit",
+    "family:pediabest-cough",
+    "base:gmp-protect-pouya"
+  ],
+  "repeatRejected": [
+    "family:dentikid-barij",
+    "family:alhavi-zitokid-15",
+    "family:arta-baby-synbiotic-30"
+  ]
+}
