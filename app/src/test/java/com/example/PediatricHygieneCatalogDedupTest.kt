@@ -136,4 +136,16 @@ class PediatricHygieneCatalogDedupTest {
     assertTrue(variant.brandMakerFa.contains("کد ۳۷۹"))
     assertTrue(!variant.nameFa.contains("+۶"))
   }
+  @Test
+  fun v8HygieneUnitsAreSeparateAndUnapprovedPhotosUnavailable() {
+    val variants=PediatricSupplementCatalog.allCompareCategories().flatMap { it.variants }
+    listOf("hyg_sivand_cz_cream", "hyg_sivand_syndet", "hyg_irox_vaseline_zinc", "hyg_irox_atopix", "hyg_firooz_plain_oil_200", "hyg_babyland_bottle_cleanser_500", "hyg_babyland_toy_cleanser_500", "hyg_firooz_lotion_oil", "hyg_babyland_nipple_toy_care").forEach { id ->
+      val matches=variants.filter { it.id==id }
+      assertEquals(id,1,matches.size)
+      assertEquals(id,0,matches.single().photoResId)
+    }
+    listOf("hyg_firooz_plain_oil_200", "hyg_babyland_bottle_cleanser_500", "hyg_babyland_toy_cleanser_500").forEach { id ->
+      assertTrue(variants.first { it.id==id }.ingredients.isEmpty())
+    }
+  }
 }
