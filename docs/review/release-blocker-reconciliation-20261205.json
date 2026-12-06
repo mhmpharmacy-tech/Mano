@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "mode": "internal_release_blocker_snapshot",
-  "reviewDate": "2026-12-05",
-  "catalogBase": "081c2aef5e147ac04e8b9f7ce6364693f03dc105",
+  "reviewDate": "2026-12-06",
+  "catalogBase": "5f2f8e79f3396807c0a050c1609e65cc90e03fda",
   "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
   "counts": {
     "catalog": 550,
@@ -22,7 +22,7 @@
       "cough": 15,
       "medicine": 11
     },
-    "unresolvedIdentity": 14,
+    "unresolvedIdentity": 15,
     "storageRecords": 59,
     "oralPreparationScoped": 42,
     "storageNoExactRecord": 28,
@@ -30,8 +30,8 @@
     "storagePhysicalPackPending": 3,
     "priorityQueueUnique": 126,
     "priorityByLevel": {
-      "P1_RECONCILE_EVIDENCE": 84,
-      "P0_EXACT_IDENTITY_OR_STORAGE": 42
+      "P1_RECONCILE_EVIDENCE": 83,
+      "P0_EXACT_IDENTITY_OR_STORAGE": 43
     },
     "catalogLabelVerified": 0,
     "catalogClinicalApproved": 0,
@@ -1320,9 +1320,10 @@
       "productKey": "family:peliom-plus-behshad-120",
       "group": "cough",
       "reasons": [
-        "NEEDS_FORMULATION_RECONCILIATION"
+        "NEEDS_FORMULATION_RECONCILIATION",
+        "UNRESOLVED_PRODUCT_IDENTITY"
       ],
-      "priority": "P1_RECONCILE_EVIDENCE",
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
       "clinicalApproved": false,
       "labelVerified": false,
       "doseCalculationEligible": false

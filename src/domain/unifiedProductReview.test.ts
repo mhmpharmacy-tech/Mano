@@ -515,7 +515,13 @@ test('historical Chymublock 5 mg identity never transfers to 10 mg or promotes a
 test('identity conflict registry rejects absent, empty, duplicate, malformed and unknown-key entries', async()=>{
  const {readIdentityConflictKeys}=await import('./identityConflictGate.ts');
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
- assert.equal(readIdentityConflictKeys(d.items)?.size,14);
+ const keys=readIdentityConflictKeys(d.items);
+ assert.equal(keys?.size,15);
+ assert.ok(keys?.has('family:peliom-plus-behshad-120'));
+ const peliom=d.items.find(x=>x.key==='family:peliom-plus-behshad-120');
+ assert.ok(peliom);
+ assert.equal(peliom.clinicalApproved,false);
+ assert.equal(peliom.labelVerified,false);
  for(const bad of [null,{}, {...registry,identityConflicts:[]}, {...registry,identityConflicts:[...registry.identityConflicts,registry.identityConflicts[0]]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],clinicalApproved:true}]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],key:'unknown'}]}, {...registry,identityConflicts:[{...registry.identityConflicts[0],sources:['https://user:pass@example.com/']}] }])assert.equal(readIdentityConflictKeys(d.items,bad),null);
 });
 test('direct comparison and brand grouping cannot bypass recorded identity conflicts',()=>{
