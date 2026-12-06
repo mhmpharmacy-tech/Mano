@@ -3,6 +3,8 @@ package com.example.ui.components
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -49,7 +51,9 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         inSampleSize=if(maxOf(ref.width,ref.height)>2000) 4 else if(maxOf(ref.width,ref.height)>1000) 2 else 1
                     })?.asImageBitmap()}
                 }.getOrNull()}
-                if(bitmap!=null) Image(bitmap=bitmap,contentDescription="مرجع تصویری تأییدنشده برای تطبیق بسته",modifier=Modifier.fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
+                if(bitmap!=null) Surface(color=Color(0xFFFFFDF8),shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth()) {
+                    Image(bitmap=bitmap,contentDescription="مرجع تصویری تأییدنشده برای تطبیق بسته",modifier=Modifier.padding(12.dp).fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
+                }
                 else Text("تصویر در دسترس نیست",style=MaterialTheme.typography.bodySmall)
                 Text("در انتظار تطبیق · "+ref.width+" × "+ref.height+when(ref.mode){"historical_review_only"->" · مرجع تاریخی";"thumbnail_review_only"->" · تصویر کم‌وضوح";"launch_press_review_only"->" · تصویر رونمایی";"identification_only"->" · صرفاً شناسایی";else->""},style=MaterialTheme.typography.labelSmall)
             }
