@@ -52,3 +52,25 @@ if len(group) < 2:
 record = stage('family-candidate-photos', 'medicine', representative['id'], 'FIXTURE B')
 family.write_text(json.dumps(dict(schemaVersion=1, status='visual_review_only', candidates=[record], representatives=group), ensure_ascii=False, indent=2)+'\n')
 print('Staged two explicitly synthetic test images; no actual product photos were verified.')
+
+# Exercise the separate private archive viewer using labelled synthetic bytes.
+# This is the same directory/mode as the real ignored overlay; never upload it.
+private = root / "docs/review/packshots/20261206-bulkprivate"
+if private.exists():
+    raise SystemExit("Refusing to overwrite a local private overlay")
+private.mkdir()
+canonical = json.loads((root / "src/data/clinical-rules/unified-product-review.json").read_text())["items"]
+by_key = {p["key"]:p for p in canonical}
+primary = by_key["family:lactulose-kimazi-120"]
+alias = by_key["family:lactulose-exir"]
+exact = by_key["family:lactulose-shahrdaru"]
+assert all(primary["reportedIdentity"][k] == alias["reportedIdentity"][k] == exact["reportedIdentity"][k] for k in fields)
+def archived(p, label, aliases=()):
+    key=p["key"]
+    raw=picture(label)
+    name=key.replace(":","--")+".webp"
+    (private/name).write_bytes(raw)
+    return dict(productKey=key,file=name,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False,representativeName=p["name"],representativeFor=list(aliases),triageStatus="candidate_review_only")
+entries=[archived(primary,"PRIVATE FIXTURE C",[alias["key"],exact["key"]]),archived(exact,"PRIVATE FIXTURE D")]
+(private/"manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=entries),ensure_ascii=False,indent=2)+"\n")
+print("Staged two additional synthetic private archive images; no product approval.")

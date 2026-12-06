@@ -286,6 +286,42 @@ try {
         if(refs.some(r=>r.mode==='identification_only'))assert.match(await archived.textContent(),/صرفاً شناسایی/);
       }
       console.log(name+': verified '+checkedArchiveFiles+' original archived files across '+evidenceByKey.size+' products');
+      // The private overlay is separate from the candidate photo registry.
+      const privateManifest=JSON.parse(await readFile('docs/review/packshots/20261206-bulkprivate/manifest.json','utf8'));
+      const representative=privateManifest.entries[0];
+      const direct=privateManifest.entries[1];
+      for(const [key,expectedHash,isAlias] of [
+        [representative.productKey,representative.sha256,false],
+        ['family:lactulose-exir',representative.sha256,true],
+        [direct.productKey,direct.sha256,false],
+      ]){
+        const product=exactCatalog.items.find(p=>p.key===key);
+        assert.ok(product);
+        await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(product.id);
+        await exactView.getByRole('button',{name:product.name,exact:true}).click();
+        const detail=exactView.getByTestId('unified-detail-'+key);
+        const archive=detail.getByTestId('preserved-packshot-evidence');
+        await archive.waitFor();
+        if(!(await archive.evaluate(el=>el.open)))await archive.locator('summary').click();
+        assert.equal(await archive.locator('img').count(),1,'Exact archive takes precedence over alias');
+        const image=archive.locator('img');
+        await image.evaluate(async el=>{el.loading='eager';await el.decode();});
+        const src=await image.evaluate(el=>el.currentSrc||el.src);
+        const response=await page.request.get(src);
+        assert.ok(response.ok());
+        assert.equal(createHash('sha256').update(await response.body()).digest('hex'),expectedHash);
+        const warning=archive.getByTestId('preserved-representative-warning');
+        assert.equal(await warning.count(),isAlias?1:0);
+        if(isAlias){
+          assert.match(await warning.textContent(),/برند و حجم بسته ممکن است متفاوت باشد/);
+          assert.ok((await warning.textContent()).includes(representative.representativeName));
+        }
+      }
+      const unrelated=exactCatalog.items.find(p=>p.key==='family:stadex-raha-200');
+      await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(unrelated.id);
+      await exactView.getByRole('button',{name:unrelated.name,exact:true}).click();
+      assert.equal(await exactView.getByTestId('unified-detail-'+unrelated.key).getByTestId('preserved-representative-warning').count(),0);
+      console.log(name+': private archive alias, exact precedence, image hashes and disclosure verified');
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
