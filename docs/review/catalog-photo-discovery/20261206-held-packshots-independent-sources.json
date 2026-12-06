@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "rows": [
+    {
+      "productKey": "base:irox-sweet-sleep-hair-body",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://www.davacenter.com/product/شامپو-سر-و-بدن-بچه-ایروکس-سوییت-اسلیپ-2-د/",
+        "https://kimiapluss.ir/product/شامپو-سر-و-بدن-سوییت-اسلیپ-ایروکس/"
+      ],
+      "identityCheck": "Sweet Sleep 2-in-1; verify pack unit; do not assign to hair-only record",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:dentikid-barij",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
+        "https://ebneyamin.ir/Store/bariessence-dentikid-gingival-gel-5-g/"
+      ],
+      "identityCheck": "gingival gel 5 g",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/",
+        "https://ebneyamin.ir/Store/قطره-خوراکی-زیتوکید-الحاوی-15-میلی-لیتر/"
+      ],
+      "identityCheck": "Zitokid zinc, not Vitokid, 15 mL",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:babyskin-kids-sun-35-50",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://ebneyamin.ir/Store/baby-skin-kids-mineral-sunscreen-cream-for-face-and-body-spf35-50-ml/"
+      ],
+      "identityCheck": "SPF35, 50 mL",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:pediabest-multivitamin-drops-30",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://darunex.com/product/pediabest-multivitamin-drops/",
+        "https://shafacenter.com/product/pedia-best-multi-vitamin/"
+      ],
+      "identityCheck": "30 mL multivitamin not A+D",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "scope": "hold_replacement",
+      "pages": [
+        "https://ebneyamin.ir/Store/ساشه-پروبیوتیک-آرتا-بیوتیک-بی-بی-سین/"
+      ],
+      "identityCheck": "30 sachets baby synbiotic",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "identityConflict": {
+    "key": "base:irox-sweet-sleep-shampoo",
+    "possibleDuplicateOf": "base:irox-sweet-sleep-hair-body",
+    "manufacturerPage": "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
+    "disposition": "Manufacturer identifies hair and body, no independent hair-only package established. Do not assign same image twice or merge catalog records automatically."
+  },
+  "unresolved": [
+    "base:bebelac-comfort",
+    "family:vitane-immusense-30"
+  ]
+}
