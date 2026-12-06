@@ -14,7 +14,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Official manufacturer packshot. 100000 IU/mL powder for oral suspension (drops). Final pack volume not visible."
     },
     {
       "productKey": "family:lactulose-kimazi-120",
@@ -26,7 +28,8 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "reviewStatus": "not_acquired"
     },
     {
       "productKey": "family:neotadine-abidi-120",
@@ -39,7 +42,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front desloratadine 2.5 mg/5 mL syrup, 120 mL, fruit flavor."
     },
     {
       "productKey": "family:cetirizine-abidi-60",
@@ -52,7 +57,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front cetirizine hydrochloride 5 mg/5 mL syrup 60 mL."
     },
     {
       "productKey": "family:tamavir-60-75",
@@ -64,8 +71,55 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "reviewStatus": "not_acquired"
     }
   ],
-  "policy": "One representative for exact active ingredient/form/strength after label and photo review. Never infer package identity from a product page alone; no automatic publication."
+  "policy": "One representative for exact active ingredient/form/strength after label and photo review. Never infer package identity from a product page alone; no automatic publication.",
+  "completedAcquisition": {
+    "artifactId": 16006856428,
+    "runId": 47695553988,
+    "sourceArtifactSha256": "94c919c0aa0f798a21ee2e54611b45fe27fd8f69f087db081e7505f3db874a42",
+    "reviewArchive": "MANO-hygiene-medicine-ten-review.zip",
+    "reviewArchiveSha256": "02d3b3c30977198bd1d880644cb3daaf6e3ae437c753552fac5481cf703d7fd3",
+    "validated": 10,
+    "imageBytes": 1132036,
+    "entries": [
+      {
+        "productKey": "family:nystatin-kimazi",
+        "originalSha256": "9be28d296572c513497762d98aab0b3bfc5721d080cfebf803f5feb40ccf51e3",
+        "reviewWebpSha256": "b5451b45c47aad2d295b9364afa26dfc9fc6562b4bb96a2ee31cf2d8fc847a38",
+        "note": "Official manufacturer packshot. 100000 IU/mL powder for oral suspension (drops). Final pack volume not visible.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:neotadine-abidi-120",
+        "originalSha256": "c510a13728b6c6e79c79f7823c57d5ba9d81e513dee743de5fd1d7d44132c243",
+        "reviewWebpSha256": "62fd87a79c25a3ef1fd441697d1e79ccd00d98b944c9f012fe1a4f0a5d7678e7",
+        "note": "Front desloratadine 2.5 mg/5 mL syrup, 120 mL, fruit flavor.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:cetirizine-abidi-60",
+        "originalSha256": "d64d63e10e9a47fe0fbb18e37e3c9b8c175c15130c3962d885288c727f6ddeb6",
+        "reviewWebpSha256": "c720c3087795c017438a9333abf36dcc8d3789d981e5e1bc0b84f944f842fee2",
+        "note": "Front cetirizine hydrochloride 5 mg/5 mL syrup 60 mL.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "missing": [
+      "family:lactulose-kimazi-120",
+      "family:tamavir-60-75"
+    ],
+    "limitations": "Prior 243-image archive unavailable for cross-library checks; no full label/reuse approval or runtime import."
+  }
 }
