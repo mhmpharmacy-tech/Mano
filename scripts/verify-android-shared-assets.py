@@ -52,7 +52,32 @@ def verify(apk, source):
     print('Shared review assets match the source; approved photos:', len(json.loads((source / 'photo-approvals.json').read_text())['approved']))
 
 
+def verify_standard(apk, source):
+    """Review-only registries and image payloads must not ship in a standard APK."""
+    reference = json.loads((source / 'family-reference-photos.json').read_text())
+    if reference.get('status') != 'exact_product_reference_review_only':
+        raise ValueError('Invalid exact-reference registry')
+    restricted_hashes = {entry['sha256'] for entry in reference['entries']}
+    if not restricted_hashes:
+        raise ValueError('Missing review-only reference checksums')
+    with zipfile.ZipFile(apk) as archive:
+        for info in archive.infolist():
+            name = info.filename
+            if info.is_dir():
+                continue
+            if name in {'assets/' + p for p in fixed} or any(
+                name.startswith('assets/' + folder + '/') for _, _, folder in registries
+            ):
+                raise ValueError(f'Review-only asset leaked into standard APK: {name}')
+            if name.startswith('assets/') and hashlib.sha256(archive.read(info)).hexdigest() in restricted_hashes:
+                raise ValueError(f'Exact-reference image leaked under a different asset name: {name}')
+    print('Standard APK excludes review-only registries and exact reference image bytes')
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        raise SystemExit('Usage: verify-android-shared-assets.py <review.apk>')
-    verify(sys.argv[1], root)
+    if len(sys.argv) == 3 and sys.argv[1] == '--standard':
+        verify_standard(sys.argv[2], root)
+    elif len(sys.argv) == 2:
+        verify(sys.argv[1], root)
+    else:
+        raise SystemExit('Usage: verify-android-shared-assets.py [--standard] <apk>')
