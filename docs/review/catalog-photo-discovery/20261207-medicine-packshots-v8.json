@@ -12,52 +12,119 @@
   },
   "rows": [
     {
-      "productKey": "family:clobiotic-sina-5",
-      "scope": "Chloramphenicol ophthalmic solution 0.5%, 5 mL; check exact size",
+      "productKey": "family:ibuprofen-daroupakhsh",
+      "scope": "100 mg/5 mL oral suspension, 120 mL",
       "pages": [
-        "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/"
+        "https://boroshor.ir/drug/ibuprofen/"
       ],
-      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "directImage": "https://boroshor.ir/assets/registry/48242.png",
+      "identityCheck": "Source page lists manufacturer and strength; direct image link associated with that entry. Independently check original image, route, formulation, exact strength and packaging; no approval or mapping before visual review. Two strengths, four brand candidates.",
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": false
     },
     {
-      "productKey": "family:ciprosonate-sina-otic",
-      "scope": "Ciprofloxacin 0.3% + dexamethasone 0.1% otic suspension; not ophthalmic",
+      "productKey": "family:ibuprofen-pharmachemi-100",
+      "scope": "100 mg/5 mL oral suspension, 120 mL",
       "pages": [
-        "https://daroomaroo.com/product/قطره-گوشی-سیپروزونیت-0-3-0-1-ciprosonate-0-3-0-1-otic-drop/"
+        "https://boroshor.ir/drug/ibuprofen/"
       ],
-      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "directImage": "https://boroshor.ir/assets/registry/41289.png",
+      "identityCheck": "Source page lists manufacturer and strength; direct image link associated with that entry. Independently check original image, route, formulation, exact strength and packaging; no approval or mapping before visual review. Two strengths, four brand candidates.",
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": false
     },
     {
-      "productKey": "family:otisept-sina-10",
-      "scope": "Hydrocortisone 1% + acetic acid 2%, otic solution 10 mL; retailer title 1.2% is ambiguous",
+      "productKey": "family:ibuprofen-kharazmi-40",
+      "scope": "40 mg/mL oral suspension, 30 mL (pack volume must be confirmed)",
       "pages": [
-        "https://daroomaroo.com/product/قطره-گوشی-اوتیسپت-1-2-oticept-1-2-otic-drop/"
+        "https://boroshor.ir/drug/ibuprofen/"
       ],
-      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "directImage": "https://boroshor.ir/assets/registry/45373.png",
+      "identityCheck": "Source page lists manufacturer and strength; direct image link associated with that entry. Independently check original image, route, formulation, exact strength and packaging; no approval or mapping before visual review. Two strengths, four brand candidates.",
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": false
     },
     {
-      "productKey": "family:minophen-minoo",
-      "scope": "Acetaminophen oral solution 120 mg/5 mL, 60 mL; verify form and concentration, retailer says syrup",
+      "productKey": "family:ibuprofen-daroupakhsh-40",
+      "scope": "40 mg/mL oral suspension, 30 mL (pack volume must be confirmed)",
       "pages": [
-        "https://daroomaroo.com/product/شربت-استامینوفن-مینو-60-میلی-لیتر-acetaminophen-minoo-60ml-syrup/"
+        "https://boroshor.ir/drug/ibuprofen/"
       ],
-      "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+      "directImage": "https://boroshor.ir/assets/registry/44956.png",
+      "identityCheck": "Source page lists manufacturer and strength; direct image link associated with that entry. Independently check original image, route, formulation, exact strength and packaging; no approval or mapping before visual review. Two strengths, four brand candidates.",
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "previousAcquisition": {
+    "runId": 47703229385,
+    "artifactId": 16010480312,
+    "attempted": 4,
+    "acquired": 0,
+    "reason": "All four exact Daroomaroo pages loaded, but returned no eligible image candidates.",
+    "rows": [
+      {
+        "productKey": "family:clobiotic-sina-5",
+        "scope": "Chloramphenicol ophthalmic solution 0.5%, 5 mL; check exact size",
+        "pages": [
+          "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/"
+        ],
+        "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "bytesAcquired": false
+      },
+      {
+        "productKey": "family:ciprosonate-sina-otic",
+        "scope": "Ciprofloxacin 0.3% + dexamethasone 0.1% otic suspension; not ophthalmic",
+        "pages": [
+          "https://daroomaroo.com/product/قطره-گوشی-سیپروزونیت-0-3-0-1-ciprosonate-0-3-0-1-otic-drop/"
+        ],
+        "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "bytesAcquired": false
+      },
+      {
+        "productKey": "family:otisept-sina-10",
+        "scope": "Hydrocortisone 1% + acetic acid 2%, otic solution 10 mL; retailer title 1.2% is ambiguous",
+        "pages": [
+          "https://daroomaroo.com/product/قطره-گوشی-اوتیسپت-1-2-oticept-1-2-otic-drop/"
+        ],
+        "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "bytesAcquired": false
+      },
+      {
+        "productKey": "family:minophen-minoo",
+        "scope": "Acetaminophen oral solution 120 mg/5 mL, 60 mL; verify form and concentration, retailer says syrup",
+        "pages": [
+          "https://daroomaroo.com/product/شربت-استامینوفن-مینو-60-میلی-لیتر-acetaminophen-minoo-60ml-syrup/"
+        ],
+        "identityCheck": "Confirm original Iranian packaging, route, exact strength and dosage form. Reject unrelated or generic illustrations; candidate only, no clinical approval. A different pack size or formulation requires separate review.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "bytesAcquired": false
+      }
+    ]
+  },
+  "sourceAssessment": {
+    "source": "https://boroshor.ir/drug/ibuprofen/",
+    "directAssetAccess": "48242.png displayed as a small image in browser; direct container retrieval failed; three other asset links could not be rendered by browser. All require actual byte acquisition.",
+    "distinctTargetGroups": 2,
+    "previousFourMedicineTargetsRemainUnresolved": true
+  }
 }

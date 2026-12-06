@@ -10,7 +10,7 @@ def load(name,path):
     m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 discovery=load("discovery","discover-catalog-image-links.py")
 acquisition=load("acquisition","acquire-discovered-catalog-batch0.py")
-HOSTS={"daroomaroo.com"}
+HOSTS={"boroshor.ir"}
 discovery.HOSTS.update(HOSTS);acquisition.HOSTS.update(HOSTS)
 def need(ok,msg):
     if not ok:raise ValueError(msg)
