@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "archive": "MANO-V8-private-overlay-217.zip",
+  "sha256": "4da2bf297390f6055fe425748daf46f1f6f84d1c2bbd974050396ad424f4b9af",
+  "bytes": 7368422,
+  "imageBytes": 7319786,
+  "sourceArchiveSha256": "1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe",
+  "repoSnapshot": "136cb0d18b1d5f171c2690f5d85b3d7f854a52bf",
+  "sourceQueueArtifact": 16007179934,
+  "verifiedSourceImages": 254,
+  "stagedInTemporaryGitRepository": 217,
+  "heldExcluded": 26,
+  "previouslyRegisteredExcluded": 4,
+  "unmappedHygieneExcluded": 7,
+  "groupCoverage": {
+    "units": 395,
+    "registeredOrPrivateCandidate": 236,
+    "heldOnly": 26,
+    "absentFromExaminedSources": 133,
+    "medicineUnits": 96,
+    "medicineCovered": 10,
+    "medicineAbsent": 86
+  },
+  "limitations": "Independent validation and temporary Git fixture staging; not a full checkout or end-to-end execution of the exact PR importer. Existing registered byte hashes not revalidated in local fixture; prior registered keys obtained from repository manifests. No runtime import, approval or public release."
+}
