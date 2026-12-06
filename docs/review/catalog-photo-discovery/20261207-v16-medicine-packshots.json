@@ -115,5 +115,43 @@
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "runId": 47717805851,
+    "artifactId": 16016252158,
+    "attempted": 7,
+    "acquired": 0,
+    "added": 0,
+    "results": [
+      {
+        "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "result": "direct manufacturer image HTTP 404"
+      },
+      {
+        "productKey": "family:ciplex-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:clobiotic-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:ketoftalmic-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:olantin-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:exidel-aburaihan-cream-30",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:betamethasone-aburaihan-cream-15",
+        "result": "no candidates in metadata-only parser"
+      }
+    ],
+    "limitations": "Product gallery images were not read by metadata-only parser. A later reviewed Pillix page exposed packaging links to irc.fda.gov.ir; actual attachment bytes remain unverified. Do not repeat the identical metadata-only queries."
+  }
 }
