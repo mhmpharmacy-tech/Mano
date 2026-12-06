@@ -14,6 +14,8 @@ PACKAGES["277db3dec79d9a9a2f7e05d50ded6fecd0030dab37511feb7f0ab4d56bfd4f62"]=dic
 PACKAGES["e46024fbf1677a0dec0133100d4b2ee7e268966d26fc525a9d37b40e3fabab80"]=dict(size=33391064,total=240,display=215,hold=23,excluded=2,failed=12,unique=239,triage="20261206-combined-visual-triage-v4.json")
 COMPACT_SHA="34fd625985c8d37bd7ea1bc09bd506aa48441263b1b7951371a0cb777b06a787"
 COMPACT_SOURCE_SHA="e46024fbf1677a0dec0133100d4b2ee7e268966d26fc525a9d37b40e3fabab80"
+PACKAGES["53dc865ad78d3014a632c5a4843f50bbda437d88d1be1818e9eaad2a59731535"]=dict(size=35510162,total=245,display=219,hold=24,excluded=2,failed=12,unique=244,triage="20261206-combined-visual-triage-v5.json")
+COMPACT_PACKAGES={COMPACT_SOURCE_SHA:dict(sha=COMPACT_SHA,size=7218659,count=215,bytes=6906920),"53dc865ad78d3014a632c5a4843f50bbda437d88d1be1818e9eaad2a59731535":dict(sha="e5de4fe9e07412a88deb246ff94c11415205896ec857164471dff137c88e635f",size=7317273,count=219,bytes=6999988)}
 FOLDER=Path("docs/review/packshots/20261206-bulkprivate")
 FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported")
 def need(ok,msg):
@@ -68,17 +70,19 @@ def verify_package(package,root):
 def verify_compact(package,manifest,payload):
     # The compact ZIP is a separately pinned derivative of the audited source package.
     # Require identical canonical identities, provenance, dimensions and alpha; no new approvals.
-    need(manifest["packageSha256"]==COMPACT_SOURCE_SHA,"compact source package mismatch")
-    need(package.stat().st_size==7218659 and digest(package.read_bytes())==COMPACT_SHA,"compact ZIP checksum mismatch")
+    source_sha=manifest["packageSha256"]
+    spec=COMPACT_PACKAGES.get(source_sha)
+    need(spec is not None,"compact source package mismatch")
+    need(package.stat().st_size==spec["size"] and digest(package.read_bytes())==spec["sha"],"compact ZIP checksum mismatch")
     prefix=str(FOLDER)+"/"
     original={r["productKey"]:r for r in manifest["entries"]}
     result=[];files={};hashes=set()
     with ZipFile(package) as z:
         names=z.namelist()
-        need(len(names)==len(set(names))==216 and z.testzip() is None,"invalid compact archive")
+        need(len(names)==len(set(names))==spec["count"]+1 and z.testzip() is None,"invalid compact archive")
         m=json.loads(z.read(prefix+"manifest.json"))
-        need(m["schemaVersion"]==1 and m["mode"]=="private_bulk_packshot_review_only" and m["sourcePackageSha256"]==COMPACT_SOURCE_SHA,"compact provenance mismatch")
-        need(len(m["entries"])==len(original)==215,"compact count mismatch")
+        need(m["schemaVersion"]==1 and m["mode"]=="private_bulk_packshot_review_only" and m["sourcePackageSha256"]==source_sha,"compact provenance mismatch")
+        need(len(m["entries"])==len(original)==spec["count"],"compact count mismatch")
         for r in m["entries"]:
             key=r["productKey"]
             need(key in original,"unexpected compact key")
@@ -98,8 +102,8 @@ def verify_compact(package,manifest,payload):
             hashes.add(h);files[r["file"]]=raw
             result.append(dict(old,sha256=h,previousDisplaySha256=old["sha256"],bytes=len(raw),format="WEBP",frames=1,encodingQuality=r["encodingQuality"],psnrDb=r["psnrDb"],edgeMeanAbsoluteError=r["edgeMeanAbsoluteError"]))
         need(not original and set(names)=={prefix+"manifest.json"}|{prefix+k for k in files},"compact key or file inventory mismatch")
-    need(sum(len(v) for v in files.values())==6906920,"compact total bytes mismatch")
-    return dict(manifest,compactPackageSha256=COMPACT_SHA,entries=result),files
+    need(sum(len(v) for v in files.values())==spec["bytes"],"compact total bytes mismatch")
+    return dict(manifest,compactPackageSha256=spec["sha"],entries=result),files
 
 def stage(package,root,write=False,compact=None):
     manifest,payload=verify_package(package,root)
