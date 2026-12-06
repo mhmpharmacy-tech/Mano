@@ -1,0 +1,29 @@
+name: MANO nonmedicine food formula next seven
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/acquire-nonmedicine-food-formula-next-seven.py'
+      - '.github/workflows/mano-nonmedicine-food-formula-next-seven.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.head_ref == 'review/nonmedicine-formula-food-next-seven-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/acquire-nonmedicine-food-formula-next-seven.py "$RUNNER_TEMP/food-formula-next-seven"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: food-formula-next-seven-unverified
+          path: ${{ runner.temp }}/food-formula-next-seven/
+          retention-days: 7
+          if-no-files-found: error
