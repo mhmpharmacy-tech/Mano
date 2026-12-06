@@ -1,4 +1,4 @@
-"""Import pinned V8 through V11 archives into the ignored review overlay, never runtime."""
+"""Import pinned V8 through V12 archives into the ignored review overlay, never runtime."""
 import argparse, hashlib, io, json, re, shutil, subprocess, tempfile
 from pathlib import Path
 from zipfile import ZipFile
@@ -6,7 +6,7 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 PIN="1dc542c2a60028288951173db40b3c70768f8b059aa0f95aed0c21394d9778fe"
 SIZE=11630700
-PACKAGES={PIN:(SIZE,254),"59cfb988b6c76b366ef0f522bc1711aa31e156fe93374847bbc960e4368547f6":(11932270,258),"fea34df17bd76f7c0e2f0fec504b8f2b1d1a9fb652d9a66223430039a9524997":(12788703,260),"91cd5c44c3c0d7bb02011fd8198421412dd204faf65975956ca7cc4be019a4f9":(12984543,261)}
+PACKAGES={PIN:(SIZE,254),"59cfb988b6c76b366ef0f522bc1711aa31e156fe93374847bbc960e4368547f6":(11932270,258),"fea34df17bd76f7c0e2f0fec504b8f2b1d1a9fb652d9a66223430039a9524997":(12788703,260),"91cd5c44c3c0d7bb02011fd8198421412dd204faf65975956ca7cc4be019a4f9":(12984543,261),"97bcf17d522f6054190ef201299b3e89053c67dc1dfbf1e316c85a491f56a708":(13055296,262)}
 FOLDER=Path("docs/review/packshots/20261206-bulkprivate")
 FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported")
 HYGIENE={"hyg_babyland_bottle_cleanser_500","hyg_babyland_toy_cleanser_500","hyg_firooz_plain_oil_200","hyg_irox_atopix","hyg_irox_vaseline_zinc","hyg_sivand_cz_cream","hyg_sivand_syndet"}

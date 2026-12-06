@@ -20,7 +20,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:dicolic-gut-kharazmi",
@@ -71,5 +71,43 @@
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "runId": 47711052006,
+    "artifactId": 16013551568,
+    "attempted": 5,
+    "acquired": 1,
+    "added": 1,
+    "archive": "MANO-262-triaged-v12-review.zip",
+    "sha256": "97bcf17d522f6054190ef201299b3e89053c67dc1dfbf1e316c85a491f56a708",
+    "bytes": 13055296,
+    "imageBytes": 9476286,
+    "count": 262,
+    "candidateReviewOnly": 236,
+    "held": 26,
+    "entry": {
+      "productKey": "family:rhinop-spray-09",
+      "sha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "originalSha256": "923f109d7b86c84100fb0add44b687bc54076e8af6468e547ad18756f98c6d84",
+      "sourceImageUrl": "https://iranavandfarpharma.com/wp-content/uploads/2021/05/Rhnop-0.9-.png",
+      "width": 600,
+      "height": 600,
+      "bytes": 12872,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    "coverage": {
+      "imageUnits": 395,
+      "candidate": 229,
+      "held": 26,
+      "absent": 140,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 17,
+      "medicineAbsent": 79
+    },
+    "limitations": "Manufacturer bottle front confirms sodium chloride 0.9 g/100 mL, nasal use; volume not readable, manufacturer page metadata conflicts. No clinical/reuse approval or runtime import. Four alternative sources did not yield files."
+  }
 }
