@@ -58,4 +58,14 @@ class RecallReviewTest {
    assertEquals("unavailable",checkHistoricalRecall(data,key,"1Y51550017"))
   }
  }
+ @Test fun babySleepHistoricalRecallIsLotSpecific(){
+  val data=registry()
+  val product="base:arsham-baby-sleep"
+  assertEquals("reported_match",checkHistoricalRecall(data,product," ۲۴۸۵۰۳ "))
+  assertEquals("reported_match",checkHistoricalRecall(data,product,"٢٤٨٥٠٣"))
+  assertEquals("not_listed",checkHistoricalRecall(data,product,"248504"))
+  assertEquals("invalid",checkHistoricalRecall(data,product,"248 503"))
+  assertEquals("not_listed",checkHistoricalRecall(data,key,"248503"))
+  assertTrue(recallResultLabel("not_listed").contains("مجوز عرضه"))
+ }
 }

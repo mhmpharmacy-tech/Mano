@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "historical_review_only",
-  "checkedDate": "2026-12-02",
+  "checkedDate": "2026-12-06",
   "notices": [
     {
       "productKey": "family:alfamino-400-recall-review",
@@ -23,6 +23,19 @@
         "https://behdasht.news/news/290673/%D9%81%D8%B1%D8%A7%D8%AE%D9%88%D8%A7%D9%86-%D8%B3%D8%A7%D8%B2%D9%85%D8%A7%D9%86-%D8%BA%D8%B0%D8%A7-%D9%88-%D8%AF%D8%A7%D8%B1%D9%88-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AC%D9%85%D8%B9%E2%80%8C%D8%A2%D9%88%D8%B1%DB%8C-%DB%8C%DA%A9-%D9%86%D9%88%D8%B9-%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9/",
         "https://www.pezeshkanoghanoon.ir/print/041101143043223",
         "https://eghtesadsalamat.com/7593/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D8%AA%D9%88%D9%82%D9%81-%D9%81%D8%B1%D9%88%D8%B4-%D9%88-%D8%AC%D9%85%D8%B9%E2%80%8C%D8%A2%D9%88%D8%B1%DB%8C-%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D9%81/"
+      ]
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "noticeDate": "2025-09-17",
+      "market": "IR",
+      "confirmedInMultipleReports": [
+        "248503"
+      ],
+      "additionalReported": [],
+      "sources": [
+        "https://www.pezeshkanoghanoon.ir/040626103141844/%DB%B2-%D9%81%D8%B1%D8%A2%D9%88%D8%B1%D8%AF%D9%87-%D8%BA%DB%8C%D8%B1%D9%85%D8%AC%D8%A7%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%85%DB%8C-%D8%B4%D9%88%D9%86%D8%AF",
+        "https://purson.ir/fa/content/1046391/%D9%81%D8%B1%D8%A7%D8%AE%D9%88%D8%A7%D9%86-%D9%81%D9%88%D8%B1%DB%8C-%D8%B3%D8%A7%D8%B2%D9%85%D8%A7%D9%86-%D8%BA%D8%B0%D8%A7-%D9%88-%D8%AF%D8%A7%D8%B1%D9%88-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D8%AF%D9%88"
       ]
     }
   ]

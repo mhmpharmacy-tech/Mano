@@ -40,3 +40,19 @@ test('malformed recall evidence never yields a not-listed result',()=>{
  for(const corrupt of corruptions){const d=fresh();corrupt(d);assert.equal(validateRecallRegistry(d),false);assert.equal(checkHistoricalRecall(key,'1Y51550018',d),'unavailable');assert.equal(checkHistoricalRecall(key,'1Y51550017',d),'unavailable');}
  assert.equal(checkHistoricalRecall(key,'1Y51550017',null),'unavailable');
 });
+
+
+test('Baby Sleep historical ethanol nonconformity is limited to the reported lot',()=>{
+ const key='base:arsham-baby-sleep';
+ const notice=recallNotices.find(n=>n.productKey===key);
+ assert.ok(notice);
+ assert.equal(notice.noticeDate,'2025-09-17');
+ assert.deepEqual(notice.confirmedInMultipleReports,['248503']);
+ assert.ok(unifiedProductReview.items.some(p=>p.key===key&&!p.clinicalApproved));
+ assert.equal(checkHistoricalRecall(key,' ۲۴۸۵۰۳ '),'reported_match');
+ assert.equal(checkHistoricalRecall(key,'٢٤٨٥٠٣'),'reported_match');
+ assert.equal(checkHistoricalRecall(key,'248504'),'not_listed');
+ assert.equal(checkHistoricalRecall(key,'248 503'),'invalid');
+ assert.equal(checkHistoricalRecall('family:alfamino-400-recall-review','248503'),'not_listed');
+ assert.ok(recallLabels.not_listed.includes('مجوز عرضه'));
+});
