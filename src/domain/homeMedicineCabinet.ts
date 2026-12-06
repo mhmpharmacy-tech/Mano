@@ -71,31 +71,31 @@ export const CABINET_GROUP_PRESETS: CabinetGroupPreset[] = [
     group: 'acetaminophen',
     labelFa: 'استامینوفن (قطره/شربت)',
     exampleNameFa: 'قطره یا شربت استامینوفن ایرانی',
-    iranianStandardDosingMatch: true,
+    iranianStandardDosingMatch: false,
   },
   {
     group: 'ibuprofen',
     labelFa: 'ایبوپروفن (شربت ۱۰۰/۵)',
     exampleNameFa: 'شربت ایبوپروفن ۱۰۰ میلی‌گرم در ۵ سی‌سی',
-    iranianStandardDosingMatch: true,
+    iranianStandardDosingMatch: false,
   },
   {
     group: 'vitamin_d3',
     labelFa: 'قطره ویتامین D3',
     exampleNameFa: 'قطره ویتامین D3 (۴۰۰ واحد)',
-    iranianStandardDosingMatch: true,
+    iranianStandardDosingMatch: false,
   },
   {
     group: 'iron',
     labelFa: 'قطره یا شربت آهن',
     exampleNameFa: 'قطره آهن کودکان (۱۵ میلی‌گرم در سی‌سی)',
-    iranianStandardDosingMatch: true,
+    iranianStandardDosingMatch: false,
   },
   {
     group: 'cetirizine',
     labelFa: 'شربت ستیریزین (۵/۵)',
     exampleNameFa: 'شربت ستیریزین کودکان',
-    iranianStandardDosingMatch: true,
+    iranianStandardDosingMatch: false,
   },
   {
     group: 'zinc_supplement',
@@ -266,7 +266,8 @@ export function evaluateCabinetItem(
     reasonFa = `کمتر از ۲ ماه تا پایان تاریخ انقضا (${expiryLabelFa}) باقی است.`;
   }
 
-  const standardMatch = isStandardIranianDosingGroup(item.ingredientGroup);
+  // A family-entered group and expiry confirmation do not establish clinical authorization.
+  const standardMatch = false;
   return {
     item,
     status,
@@ -274,9 +275,7 @@ export function evaluateCabinetItem(
     reasonFa,
     expiryLabelFa,
     iranianStandardDosingMatch: standardMatch,
-    dosingBadgeFa: standardMatch
-      ? 'دوز استاندارد محصول ایرانی — بدون نیاز به تأیید داروساز'
-      : 'نیازمند بررسی برچسب یا نظر داروساز',
+    dosingBadgeFa: 'ثبت خانگی؛ دوز و غلظت نیازمند تطبیق برچسب و نظر داروساز است.',
   };
 }
 

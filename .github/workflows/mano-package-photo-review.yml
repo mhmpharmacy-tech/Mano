@@ -37,6 +37,7 @@ jobs:
           python3 scripts/photo-review/test_family_packshot_coverage.py
           python3 scripts/photo-review/test_offline_iran_packshot_import.py
           python3 scripts/photo-review/test_recover_review_archive.py
+          python3 scripts/photo-review/verify-preserved-packshots-20261206.py
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
