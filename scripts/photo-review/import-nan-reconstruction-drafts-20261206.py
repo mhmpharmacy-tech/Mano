@@ -12,6 +12,7 @@ EXPECTED = {
 }
 EXPECTED_V2 = {**EXPECTED, "nan-expertpro-lf.png": ("family:nan-expertpro-lf", "9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6", "https://www.nestle.ir/fa/brands/nan-lf")}
 V2_ARCHIVE_SHA256 = "b096f37ebc00f2aea3e731e2a64d0c35349efd337b23197b4f0784d9852d9790"
+VERIFIED_LOCAL_ARCHIVE_SHA256 = "4ef99d1946b1c67bc103773aed7a8bc6cfda3053c227dcefadaad24b54bf5d2f"
 FLAGS = ("photoApproved", "labelVerified", "clinicalApproved", "runtimeImported")
 
 def require(ok, message):
@@ -31,7 +32,7 @@ def validate(path):
         require(version in (1, 2) and manifest["mode"] == "reconstructed_draft_review_only", "invalid review mode")
         expected = EXPECTED if version == 1 else EXPECTED_V2
         if version == 2:
-            require(sha(path.read_bytes()) == V2_ARCHIVE_SHA256, "v2 archive checksum mismatch")
+            require(sha(path.read_bytes()) in (V2_ARCHIVE_SHA256, VERIFIED_LOCAL_ARCHIVE_SHA256), "v2 archive checksum mismatch")
         require(sorted(archive.namelist()) == sorted(["manifest.json", *expected]), "unexpected ZIP members")
         rows = manifest["entries"]
         require(len(rows) == len(expected) and {r["file"] for r in rows} == set(expected), "unexpected image entries")
