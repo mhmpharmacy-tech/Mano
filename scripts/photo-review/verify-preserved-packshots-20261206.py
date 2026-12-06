@@ -57,7 +57,11 @@ def verify():
     require(reference["schemaVersion"] == 1 and reference["status"] == "exact_product_reference_review_only", "invalid review display registry")
     by_key = {r["productKey"]:r for r in rows}
     display = reference["entries"]
-    require(len(display) == 4 and len({r["id"] for r in display}) == 4, "invalid reference display scope")
+    batch2 = ROOT / "docs/review/packshots/20261206-batch2"
+    fefol = next(r for r in read(batch2/"manifest.json")["entries"] if r["productKey"] == "family:fefol-kids-immunity-120")
+    require(fefol["sha256"] == "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c" and fefol["reusePermission"] == "owner_attested" and all(fefol.get(flag) is False for flag in ("photoApproved","labelVerified","clinicalApproved","runtimeImported")), "invalid Fefol provenance")
+    by_key[fefol["productKey"]] = dict(fefol, originalSha256=fefol["sha256"], cropXYXY=None)
+    require(len(display) == 5 and {"family:" + r["id"] for r in display} == set(by_key), "invalid reference display scope")
     expected_paths = set()
     for r in display:
         key = "family:" + r["id"]
@@ -67,9 +71,10 @@ def verify():
         require(all(r[f] == e[f] for f in ("sha256","originalSha256","sourceImageUrl","cropXYXY")), "display provenance mismatch")
         rel = Path(r["category"]) / (r["id"]+".webp")
         expected_paths.add(rel)
-        require((data/"family-reference-photos"/rel).read_bytes() == (FOLDER/e["file"]).read_bytes(), "review display bytes differ from preserved reference")
+        origin = batch2 if key == fefol["productKey"] else FOLDER
+        require((data/"family-reference-photos"/rel).read_bytes() == (origin/e["file"]).read_bytes(), "review display bytes differ from preserved reference")
     require({p.relative_to(data/"family-reference-photos") for p in (data/"family-reference-photos").rglob("*") if p.is_file()} == expected_paths, "unexpected reference asset")
-    print("Four durable exact-product reference packshots verified; no approved-photo promotion.")
+    print("Five durable exact-product reference packshots verified; no approved-photo promotion.")
 
 if __name__ == "__main__":
     verify()

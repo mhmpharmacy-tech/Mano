@@ -38,6 +38,7 @@ jobs:
           python3 scripts/photo-review/test_family_packshot_coverage.py
           python3 scripts/photo-review/test_offline_iran_packshot_import.py
           python3 scripts/photo-review/test_recover_review_archive.py
+          python3 scripts/photo-review/test_nan_reconstruction_import.py
           python3 scripts/photo-review/verify-preserved-packshots-20261206.py
           python3 scripts/photo-review/preserve-three-packshots-20261206.py --verify
           python3 scripts/photo-review/preserve-thymex-plus-20261206.py --verify

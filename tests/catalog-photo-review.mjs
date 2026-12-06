@@ -176,8 +176,10 @@ try {
       // Exercise the real exact-product references, not just synthetic fixtures.
       const exactRegistry = JSON.parse(await readFile('src/data/catalog-review/family-reference-photos.json','utf8'));
       const exactManifest = JSON.parse(await readFile('docs/review/packshots/20261206/manifest.json','utf8'));
+      const extraManifest = JSON.parse(await readFile('docs/review/packshots/20261206-batch2/manifest.json','utf8'));
+      exactManifest.entries.push(extraManifest.entries.find(e => e.productKey === 'family:fefol-kids-immunity-120'));
       const exactCatalog = JSON.parse(await readFile('src/data/clinical-rules/unified-product-review.json','utf8'));
-      const exactIds = ['bsk-liposofer-forte-30','chymublock-kimazi-5','chymublock-kimazi-10','vivakids-multivitamin-drops-30'];
+      const exactIds = ['bsk-liposofer-forte-30','chymublock-kimazi-5','chymublock-kimazi-10','vivakids-multivitamin-drops-30','fefol-kids-immunity-120'];
       const exactView = page.getByTestId('unified-product-review');
       if (!(await exactView.evaluate(el => el.open))) await exactView.locator('summary').click();
       const exactHashes = new Set();
@@ -190,6 +192,12 @@ try {
         assert.equal(entry.photoApproved, false);
         assert.equal(entry.labelVerified, false);
         assert.equal(entry.clinicalApproved, false);
+        if (id === 'fefol-kids-immunity-120') {
+          assert.match(product.name,/ترکیب آهن نیازمند تطبیق/);
+          assert.equal(product.labelVerified,false);
+          assert.equal(product.clinicalApproved,false);
+          assert.equal(product.photoApproved,false);
+        }
         await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(id);
         await exactView.getByRole('button', {name:product.name,exact:true}).click();
         const detail = exactView.getByTestId('unified-detail-family:' + id);
@@ -220,7 +228,7 @@ try {
         await modal.waitFor({state:'hidden'});
         assert.equal(await thumb.evaluate(el => el === document.activeElement),true);
       }
-      console.log(name + ': four original exact-product references, hashes, sizes and zoom passed');
+      console.log(name + ': five original exact-product references, hashes, sizes and zoom passed');
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
