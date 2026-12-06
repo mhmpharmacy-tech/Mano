@@ -1,0 +1,29 @@
+name: MANO nonmedicine formula source recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/acquire-nonmedicine-special-formula.py'
+      - '.github/workflows/mano-nonmedicine-special-formula.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.head_ref == 'review/nonmedicine-special-formula-gap-recovery-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/acquire-nonmedicine-special-formula.py "$RUNNER_TEMP/formula-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nonmedicine-special-formula-unverified
+          path: ${{ runner.temp }}/formula-review/
+          retention-days: 7
+          if-no-files-found: error
