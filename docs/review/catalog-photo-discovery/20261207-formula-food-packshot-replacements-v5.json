@@ -80,7 +80,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:cerelac-wheat-honey-milk",
@@ -93,7 +93,62 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "artifactId": 16009299136,
+    "runId": 47702035034,
+    "attempted": 7,
+    "acquired": 2,
+    "replaced": 2,
+    "notAcquired": 5,
+    "reviewArchive": "MANO-250-triaged-v6-review.zip",
+    "sha256": "38320c1afbccc918c5f089692c5c3f7e201dc939fef1365f19dfbc7550b7779c",
+    "bytes": 10304055,
+    "imageBytes": 8585788,
+    "count": 250,
+    "candidateReviewOnly": 224,
+    "held": 26,
+    "replacements": [
+      {
+        "key": "family:cerelac-wheat-banana-milk",
+        "sha256": "fd77eda4ccc8dbfa6b487c2ad52bb981a8d7a117fabf2111b1b27cd2700dc8ca",
+        "frontPackAgeMonths": 7,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:cerelac-wheat-honey-milk",
+        "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a",
+        "frontPackAgeMonths": 12,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "notAcquiredKeys": [
+      "base:aptamil-1",
+      "base:aptamil-pepti-1",
+      "family:aptamil-pepti-junior-400",
+      "base:bebelac-ar",
+      "base:bebelac-lf"
+    ],
+    "groupCoverage": {
+      "sourceArtifactId": 16007179934,
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 217,
+      "held": 26,
+      "absentFromArchive": 152,
+      "additionalUnmappedHygieneKeys": 7,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 8,
+      "medicineAbsentFromArchive": 88
+    },
+    "limitations": "Review only. Age markings match prior front pack; not a clinical feeding recommendation. Different artwork; full formulation, weight, label and reuse permission pending. Archive coverage is not runtime coverage. Old bytes preserved."
+  }
 }
