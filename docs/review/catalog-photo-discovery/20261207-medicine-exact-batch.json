@@ -14,7 +14,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:stadin-dc-raha-200",
@@ -26,7 +26,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:ketoconazole-behvazan-shampoo-100",
@@ -38,7 +38,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:tacril-tehranchemie-003-30",
@@ -50,7 +50,77 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "artifactId": 16011641044,
+    "runId": 47706931432,
+    "attempted": 4,
+    "acquired": 4,
+    "added": 4,
+    "archive": "MANO-258-triaged-v9-review.zip",
+    "sha256": "59cfb988b6c76b366ef0f522bc1711aa31e156fe93374847bbc960e4368547f6",
+    "bytes": 11932270,
+    "imageBytes": 8915110,
+    "count": 258,
+    "candidateReviewOnly": 232,
+    "held": 26,
+    "uniqueDisplayHashes": 258,
+    "uniqueOriginalHashes": 257,
+    "addedEntries": [
+      {
+        "productKey": "family:stadex-raha-200",
+        "sha256": "d21d54469c7a91545152ba7fa72a69e6fba4b70f143c60021172d0151b8128b3",
+        "bytes": 20870,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:stadin-dc-raha-200",
+        "sha256": "ff5b5247ed05bfa4758ea15c3d7791ba3eea80c4dee9e9900fddfd4370a07601",
+        "bytes": 37370,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:ketoconazole-behvazan-shampoo-100",
+        "sha256": "b5d7515489e25b9b53361cb926747096773bc34d33f098be6bf65f22e621b0dd",
+        "bytes": 17934,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:tacril-tehranchemie-003-30",
+        "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+        "bytes": 48198,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "coverage": {
+      "sourceArtifactId": 16007179934,
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 225,
+      "held": 26,
+      "absentFromArchive": 144,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 14,
+      "medicineAbsentFromArchive": 82
+    },
+    "limitations": "Front pack visual match only; small label text and reuse permission not fully confirmed. V9 is not supported yet by the V8 pinned local importer. No runtime import or deployment."
+  }
 }
