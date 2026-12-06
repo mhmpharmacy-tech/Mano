@@ -20,7 +20,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "base:zisttakhmir-pedilact",
@@ -58,7 +58,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:cerelac-wheat-milk",
@@ -70,7 +70,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "family:zadiron-30",
@@ -83,7 +83,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "base:arsham-baby-sleep",
@@ -97,5 +97,57 @@
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "artifactId": 16007652284,
+    "runId": 47696839276,
+    "attempted": 7,
+    "acquired": 4,
+    "replaced": 3,
+    "rejected": [
+      {
+        "key": "family:cerelac-wheat-milk",
+        "reason": "Retailer logo, reflection and age discrepancy (6 vs 7 months); exact variant requires confirmation."
+      }
+    ],
+    "notAcquired": [
+      "base:zisttakhmir-pedilact",
+      "base:sanostol-plus-iron",
+      "base:arsham-baby-sleep"
+    ],
+    "reviewArchive": "MANO-250-triaged-v2-review.zip",
+    "sha256": "d080f4987265de72969608aa9ae930f3b35e9b3a3689d310c21dae0d6916fbb5",
+    "bytes": 9757441,
+    "imageBytes": 8511556,
+    "count": 250,
+    "candidateReviewOnly": 212,
+    "held": 38,
+    "replacements": [
+      {
+        "key": "base:alhavi-neo-zinc",
+        "sha256": "f6c4198d7c7b2ddb7fef59d830fc1f4bac7768484977e79b7a07415cfc2c86fc",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "base:nan-optipro-1",
+        "sha256": "fe6a70390bbc2f962d509cc81a947bd2e39e1eb2d9b3c0973b59a5ae69fdbdf8",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:zadiron-30",
+        "sha256": "9ac0876f4316a6e50287dd724f22bf8655caf4846963d4b48218fe8542d60ff4",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "limitations": "Archive review only; old bytes retained as evidence, no production approval or binary runtime import."
+  }
 }
