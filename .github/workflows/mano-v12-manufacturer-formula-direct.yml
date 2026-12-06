@@ -1,0 +1,28 @@
+name: MANO V12 manufacturer direct formula sources
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261207-v12-manufacturer-formula-direct.json'
+      - 'scripts/photo-review/acquire-v12-manufacturer-formula-direct.py'
+      - '.github/workflows/mano-v12-manufacturer-formula-direct.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-v12-manufacturer-formula-direct.py "$RUNNER_TEMP/v12-formula-direct"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v12-manufacturer-formula-unverified
+          path: ${{ runner.temp }}/v12-formula-direct/
+          retention-days: 7
+          if-no-files-found: error
