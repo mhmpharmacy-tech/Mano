@@ -1,0 +1,89 @@
+"""One queue for the entire MANO catalog. Source links are not approvals."""
+import argparse, hashlib, json
+from collections import defaultdict, Counter
+from pathlib import Path
+from urllib.parse import urlparse
+ROOT=Path(__file__).resolve().parents[2]
+
+def read(p): return json.loads(p.read_text(encoding="utf-8"))
+def require(ok,msg):
+    if not ok: raise ValueError(msg)
+def https(v):
+    if not isinstance(v,str): return False
+    try:
+        u=urlparse(v)
+        return u.scheme=="https" and bool(u.hostname) and not u.username and not u.password and u.port in (None,443)
+    except ValueError: return False
+def group_key(p):
+    ident=p.get("reportedIdentity") or {}
+    fields=tuple(ident.get(k) for k in ("active","form","strength"))
+    if p["origin"]=="family" and p["group"]=="medicine" and all(isinstance(v,str) and v.strip() for v in fields):
+        return ("medicine",*fields)
+    return ("individual",p["key"])
+
+def build(root=ROOT):
+    data=root/"src/data"
+    review=data/"catalog-review"
+    items=read(data/"clinical-rules/unified-product-review.json")["items"]
+    keys=[p["key"] for p in items]
+    require(len(keys)==len(set(keys)), "duplicate canonical product")
+    by_key={p["key"]:p for p in items}
+    groups=defaultdict(list)
+    for p in items: groups[group_key(p)].append(p)
+    sources={}
+    for origin,filename in (("family","family-care-intake.json"),("base","iran-product-evidence.json")):
+        for p in read(data/"clinical-rules"/filename)["products"]:
+            key=origin+":"+p["id"]
+            require(key in by_key and key not in sources,"source catalog mismatch")
+            ref=p.get("photoReference")
+            url=ref.get("image") if isinstance(ref,dict) else ref
+            sources[key]=url if https(url) else None
+    require(set(sources)==set(keys),"incomplete source coverage")
+    approved=set()
+    exact=set()
+    candidate=set()
+    for filename,field,origin,folder,dest in (
+        ("photo-approvals.json","approved","base","photos",approved),
+        ("family-photo-library.json","entries","family","family-photos",approved),
+        ("photo-candidates.json","candidates","base","candidate-photos",candidate),
+        ("family-photo-candidates.json","candidates","family","family-candidate-photos",candidate),
+        ("family-reference-photos.json","entries","family","family-reference-photos",exact)):
+        for r in read(review/filename)[field]:
+            key=origin+":"+r["id"]
+            require(key in by_key,"unknown registered image")
+            path=review/folder/r["category"]/(r["id"]+".webp")
+            require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r["sha256"],"registered image bytes mismatch")
+            dest.add(key)
+    archives=defaultdict(list)
+    for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
+        for r in read(mf)["entries"]:
+            key=r["productKey"]
+            require(key in by_key and Path(r["file"]).name==r["file"],"archive identity/path mismatch")
+            require(all(r.get(k) is False for k in ("photoApproved","clinicalApproved","labelVerified","runtimeImported")),"archive cannot claim approval")
+            path=mf.parent/r["file"]
+            require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r["sha256"],"archive checksum mismatch")
+            archives[key].append(str(path.relative_to(root)))
+    screened={r["id"]:r["image"] for r in read(review/"family-photo-visual-screen.json")["entries"] if r["status"]=="single_product_packshot_candidate"}
+    rows=[]
+    for group,members in groups.items():
+        ids=[p["key"] for p in members]
+        links=[{"productKey":k,"url":sources[k],"visuallyScreened":k.startswith("family:") and screened.get(by_key[k]["id"])==sources[k]} for k in ids if sources[k]]
+        evidence=[k for k in ids if k in archives]
+        state=("approved_asset" if any(k in approved for k in ids) else
+               "exact_review_asset" if any(k in exact for k in ids) else
+               "candidate_asset" if any(k in candidate for k in ids) else
+               "archived_reference" if evidence else
+               "screened_link" if any(r["visuallyScreened"] for r in links) else
+               "unreviewed_link" if links else "needs_source")
+        rows.append(dict(group=list(group),members=[dict(key=p["key"],name=p["name"],category=p["group"],company=p.get("company"),productPages=list(dict.fromkeys(u for u in p["sources"] if https(u) and urlparse(u).hostname!="github.com")),sourceImage=sources[p["key"]],archiveFiles=archives.get(p["key"],[])) for p in members],status=state,imageLinks=links))
+    counts=Counter(r["status"] for r in rows)
+    require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
+    return dict(schemaVersion=1,mode="source_acquisition_review_only",catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out",type=Path)
+    args=parser.parse_args()
+    result=build()
+    if args.out: args.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({k:v for k,v in result.items() if k!="units"},ensure_ascii=False,indent=2))
