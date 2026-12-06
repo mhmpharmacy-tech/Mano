@@ -7,7 +7,7 @@
   "rows": [
     {
       "productKey": "family:nan-comfort",
-      "scope": "NAN Comfort 400g; exact Iranian pack, not foreign variant",
+      "scope": "NAN Comfort 400 g per Nestle Iran official product page; visual match to Iranian package required",
       "pages": [
         "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%86%D8%A7%D9%86%C2%A0%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_10437439"
       ],
@@ -15,14 +15,15 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": false,
+      "directImage": "https://dkstatics-public.digikala.com/digikala-products/bffd77564164e88c472157c25920fd57780cdc1f_1673720449.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
     },
     {
       "productKey": "base:irox-sweet-sleep-shampoo",
-      "scope": "Sweet Sleep 2-in-1 head/body wash 200g, not creamy body-only variant; canonical hair-only wording still needs resolution",
+      "scope": "Sweet Sleep baby hair shampoo 200 g; reject 2-in-1 and creamy body-only pack. Two retailers distinguish hair-only model; manufacturer confirmation pending.",
       "pages": [
-        "https://ebneyamin.ir/Store/irox-sweet-sleep-hair-and-body-baby-shampoo-2-in-1-200-g/",
-        "https://www.davacenter.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-2-%D8%AF/"
+        "https://ebneyamin.ir/Store/شامپو-بچه-خواب-شیرین-200گرم-ایروکس/",
+        "https://daroomaroo.com/product/شامپو-بچه-سوئیت-اسلیپ-ایروکس-200-گرم/"
       ],
       "identityCheck": "Review actual pack, exact variant and size, no generic icon or retailer watermark. No clinical, reuse or publication approval.",
       "photoApproved": false,
@@ -30,5 +31,24 @@
       "clinicalApproved": false,
       "bytesAcquired": false
     }
-  ]
+  ],
+  "previousAcquisition": {
+    "runId": 47713114449,
+    "artifactId": 16014620265,
+    "attempted": 2,
+    "acquired": 1,
+    "added": 0,
+    "rows": [
+      {
+        "productKey": "family:nan-comfort",
+        "reason": "Exact product JSON-LD points at Digikala CDN, previously skipped by same-host rule",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/bffd77564164e88c472157c25920fd57780cdc1f_1673720449.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+      },
+      {
+        "productKey": "base:irox-sweet-sleep-shampoo",
+        "originalSha256": "17d9dda61993a7a0d6f6cfc6310f332d8a7ec147f727a9be7c0a43ed73cc3b3d",
+        "reason": "Actual front is hair and body 2-in-1; already represented by base:irox-sweet-sleep-hair-body in V12. Do not map to hair-only record."
+      }
+    ]
+  }
 }

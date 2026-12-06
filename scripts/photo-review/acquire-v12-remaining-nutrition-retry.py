@@ -10,7 +10,7 @@ def load(name,path):
     m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 discovery=load("discovery","discover-catalog-image-links.py")
 acquisition=load("acquisition","acquire-discovered-catalog-batch0.py")
-HOSTS={"rotbe1.ir","ebneyamin.ir","www.davacenter.com"}
+HOSTS={"rotbe1.ir","ebneyamin.ir","www.davacenter.com","daroomaroo.com","dkstatics-public.digikala.com"}
 discovery.HOSTS.update(HOSTS);acquisition.HOSTS.update(HOSTS)
 def need(ok,msg):
     if not ok:raise ValueError(msg)
@@ -45,9 +45,13 @@ def run(out):
                 r["attempts"].append(attempt)
                 for c in parsed["candidates"][:3]:
                     url=c["url"]
-                    if urlsplit(url).hostname!=host and not (host=="sabads.com" and urlsplit(url).hostname=="api.sabads.com"):continue
+                    image_host=urlsplit(url).hostname
+                    explicit_cdn=(k=="family:nan-comfort" and host=="rotbe1.ir" and item.get("directImage")==url and url=="https://dkstatics-public.digikala.com/digikala-products/bffd77564164e88c472157c25920fd57780cdc1f_1673720449.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90" and image_host=="dkstatics-public.digikala.com")
+                    if image_host!=host and not explicit_cdn:
+                        attempt["errors"].append(dict(url=url,reason="cross-host image not allowlisted"))
+                        continue
                     try:
-                        raw,fmt,w,h,final=acquisition.acquire(url,host)
+                        raw,fmt,w,h,final=acquisition.acquire(url,image_host if explicit_cdn else host)
                         need(hashlib.sha256(raw).hexdigest()!="c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","known non-product site icon")
                         name="originals/"+k.replace(":","--")+"."+acquisition.FORMATS[fmt]
                         (out/name).write_bytes(raw)
