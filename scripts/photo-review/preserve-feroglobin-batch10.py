@@ -17,6 +17,8 @@ def validate(r,b):
     require(ident in SOURCES and Path(name).name==name and Path(name).stem==ident and Path(name).suffix in FORMATS,"unsafe image path")
     require(r["productKey"]==SOURCES[ident]["productKeys"][0] and r["sourceImageUrl"]==SOURCES[ident]["url"],"source mismatch")
     require(r["artifactId"]==ARTIFACT and r["archiveSha256"]==ARCHIVE,"provenance mismatch")
+    pinned={"feroglobin-b12-front":["8c929f866c7138acd2cfcbbedfc6047222179007a3ce9219cbe75bd5398870b4",150,150],"feroglobin-b12-back":["8a7bec3c2c9819937845414faf29e1b500e9ac95f42c36c4aa32099263563ec7",768,768],"feroglobin-plus-front":["e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",600,600],"feroglobin-plus-side":["30358682efd0e9c86eea8f10b3a4fe771ed2f8741dd6b1b1cc844163b52a9335",768,768]}
+    require([r["sha256"],r["width"],r["height"]]==pinned[ident],"pinned source mismatch")
     require(all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","currentPackVerified")),"review boundary violated")
     require(0<len(b)<=12000000 and len(b)==r["bytes"] and sha(b)==r["sha256"],"invalid image bytes")
     with Image.open(io.BytesIO(b)) as img:
