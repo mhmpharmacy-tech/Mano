@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Bookmark,
   BookmarkCheck,
@@ -34,6 +34,13 @@ function safetyTierBadgeClasses(tier: MedicationSafetyTier): string {
 }
 
 export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
+  const { session } = useOnline();
+  // Remount local UI state synchronously when identity, authorization or medicine changes.
+  const identityKey = JSON.stringify([slug, session.user?.uid ?? null, session.generation, canAccessPharmacistMedicationReference(session)]);
+  return <MedicineDetailContent key={identityKey} slug={slug} />;
+};
+
+const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
   const { navigate, bookmarkedSlugs, toggleBookmark } = useMano();
   const { session } = useOnline();
   const [activeTab, setActiveTab] = useState<'family' | 'pharmacist'>('family');
@@ -42,12 +49,6 @@ export const MedicineDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
   const med = getMedicationBySlug(slug);
   const bridge = getMedicationBridgeBySlug(slug);
   const isVerifiedPharmacist = canAccessPharmacistMedicationReference(session);
-
-  // Reset to Family view whenever active medication, authenticated user identity, or staff verification changes
-  useEffect(() => {
-    setActiveTab('family');
-    setImageFailed(false);
-  }, [slug, session.user?.uid, session.generation, isVerifiedPharmacist]);
 
   if (!med) {
     return (

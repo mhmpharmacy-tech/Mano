@@ -63,6 +63,13 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            // Robolectric decodes the expanded catalog's drawable resources in the test JVM.
+            // Bound memory and isolate test classes without excluding any safety tests.
+            all {
+                it.maxHeapSize = "2048m"
+                it.maxParallelForks = 1
+                it.forkEvery = 1
+            }
         }
     }
 }
