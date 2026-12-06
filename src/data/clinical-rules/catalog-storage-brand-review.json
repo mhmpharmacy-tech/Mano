@@ -1278,6 +1278,26 @@
       ],
       "status": "unresolved",
       "clinicalApproved": false
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "reason": "کاتالوگ رسمی بهستان بهداشت، صفحه ۲ فایل PDF، تصویر قوطی فارسی سیمیلاک نئوشور ۳۷۰ گرم و متن وزن ۳۷۰ گرم را نشان می‌دهد؛ رکورد بازار ۴۰۰ گرم گزارش شده است. وجود نسخه مستقل ۴۰۰ گرمی رد یا تأیید نشده. اتصال تصویر ۳۷۰ گرم به رکورد ۴۰۰ گرم، ادغام نسخه‌ها یا استنتاج فرمولاسیون و توصیه بالینی مجاز نیست.",
+      "sources": [
+        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1/",
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "reason": "تصویر جایگزین Multi-Sanostol with Iron با طرح جعبه متفاوت، مقدار آهن ظاهراً ۵ mg در ۵ mL در جدول جانبی نشان می‌دهد؛ رکورد رونویسی قبلی ۱۰ mg/5 mL ثبت کرده است. خوانایی محدود است و تفاوت نسخه یا مبنای اعلام آهن هنوز حل نشده. از انتقال تصویر، محاسبه دوز آهن یا ادغام فرمولاسیون تا تطبیق بسته واقعی و سازنده خودداری شود.",
+      "sources": [
+        "https://darunet.com/wp-content/uploads/2023/10/jaja-29.jpg",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
     }
   ]
 }

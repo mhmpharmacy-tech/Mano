@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "internal_release_blocker_snapshot",
   "reviewDate": "2026-12-06",
-  "catalogBase": "ea9ef0a3d55905cc1b1ee6f3822bd55d45a07441",
+  "catalogBase": "72d6daaee6d718fa1d185085a97c7165d33efb1f",
   "scope": "Clinical catalog review readiness only. Not a complete product release, clinical sign-off, real-device or privacy audit.",
   "counts": {
     "catalog": 550,
@@ -22,16 +22,16 @@
       "cough": 15,
       "medicine": 11
     },
-    "unresolvedIdentity": 17,
+    "unresolvedIdentity": 19,
     "storageRecords": 59,
     "oralPreparationScoped": 42,
     "storageNoExactRecord": 28,
     "storageComparatorOnly": 11,
     "storagePhysicalPackPending": 3,
-    "priorityQueueUnique": 128,
+    "priorityQueueUnique": 130,
     "priorityByLevel": {
       "P1_RECONCILE_EVIDENCE": 83,
-      "P0_EXACT_IDENTITY_OR_STORAGE": 45
+      "P0_EXACT_IDENTITY_OR_STORAGE": 47
     },
     "catalogLabelVerified": 0,
     "catalogClinicalApproved": 0,
@@ -465,6 +465,17 @@
       "group": "supplement",
       "reasons": [
         "NEEDS_STRUCTURED_IDENTITY",
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "group": "supplement",
+      "reasons": [
         "UNRESOLVED_PRODUCT_IDENTITY"
       ],
       "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
@@ -1346,6 +1357,17 @@
         "NEEDS_FORMULATION_RECONCILIATION"
       ],
       "priority": "P1_RECONCILE_EVIDENCE",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:similac-neosure-400",
+      "group": "special_formula",
+      "reasons": [
+        "UNRESOLVED_PRODUCT_IDENTITY"
+      ],
+      "priority": "P0_EXACT_IDENTITY_OR_STORAGE",
       "clinicalApproved": false,
       "labelVerified": false,
       "doseCalculationEligible": false
