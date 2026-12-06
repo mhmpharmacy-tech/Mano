@@ -17,6 +17,8 @@ def validate(r,b):
     require(ident in SOURCES and Path(name).name==name and Path(name).stem==ident and Path(name).suffix in FORMATS,"unsafe image path")
     require(r["productKey"]==SOURCES[ident]["productKeys"][0] and r["sourceImageUrl"]==SOURCES[ident]["url"],"source mismatch")
     require(r["artifactId"]==ARTIFACT and r["archiveSha256"]==ARCHIVE,"provenance mismatch")
+    pinned={"sam-health-front":["48e7c99fad9663c0c3f41a1637c8df045e6e8350bb9a0fb372ee0d4da37df9c1",150,148],"sam-health-side":["3feda4f58305ec91cdaeb2cdc2292e3e412d98221e41968b7cdb4000f0ed110d",150,133],"sam-health-back":["2fe9792e180587c29c40d253ed3e34dba75baa166951b9def2e4acf24ab5940d",150,136],"thymex-standard-bottle":["4201ce1d1394735c5cce2a3880b49e091bf9940aa0b9c0016da4ee3147598b7b",150,150],"thymex-standard-carton":["be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65",150,150]}
+    require([r["sha256"],r["width"],r["height"]]==pinned[ident],"pinned source mismatch")
     require(all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","currentPackVerified")),"review boundary violated")
     require(0<len(b)<=1024*1024 and len(b)==r["bytes"] and sha(b)==r["sha256"],"invalid image bytes")
     with Image.open(io.BytesIO(b)) as img:
