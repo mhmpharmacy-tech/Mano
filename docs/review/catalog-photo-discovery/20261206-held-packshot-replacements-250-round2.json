@@ -20,7 +20,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "base:zisttakhmir-pedilact",
@@ -32,7 +32,7 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     },
     {
       "productKey": "base:sanostol-plus-iron",
@@ -57,7 +57,52 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "bytesAcquired": false
+      "bytesAcquired": true
     }
-  ]
+  ],
+  "completedAcquisition": {
+    "artifactId": 16007902680,
+    "runId": 47699294426,
+    "attempted": 4,
+    "acquired": 3,
+    "replaced": 3,
+    "notAcquired": 1,
+    "reviewArchive": "MANO-250-triaged-v3-review.zip",
+    "sha256": "0609c475dbb85105bdea6da48377562b3c527ca15ecffcc5b9d574327ab3bf17",
+    "bytes": 9934291,
+    "imageBytes": 8597096,
+    "count": 250,
+    "candidateReviewOnly": 215,
+    "held": 35,
+    "replacements": [
+      {
+        "key": "base:eurhovital-baby-juice",
+        "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "base:zisttakhmir-pedilact",
+        "sha256": "dce1ddd07519078a89e8db970810d9dac29b768b54155a98a86f6509868c0aa0",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:alhavi-zitokid-15",
+        "sha256": "a9add5016ea54c207dede9f1e9d966d3ed17e4235f0185567dcdf6df1b699b33",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "notAcquiredKeys": [
+      "base:sanostol-plus-iron"
+    ],
+    "limitations": "Review only. Old bytes preserved. Zitokid carton not shown. Reuse permission, full label verification and runtime import pending. Android build failed resolving Kotlin Compose compiler plugin 2.2.10; no merge."
+  }
 }
