@@ -1,0 +1,1491 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_metadata_only",
+  "attemptedGroups": 80,
+  "groupsWithCandidateLinks": 49,
+  "imageFilesAcquired": 0,
+  "rows": [
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "group": [
+        "individual",
+        "base:intrapharm-fefol-kids"
+      ],
+      "page": "https://asamdaroo.com/product/interpharm-fefol-kids-drops/",
+      "pageTitle": "قطره ففول کیدز اینترافارم با طعم پرتقال - داروخانه آنلاین آسام دارو",
+      "candidates": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/09/Fefol-Kids1.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ففول کیدز اینترافارم با طعم پرتقال - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/09/Fefol-Kids2.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ففول کیدز اینترافارم با طعم پرتقال - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/09/Fefol-Kids3.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ففول کیدز اینترافارم با طعم پرتقال - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "group": [
+        "individual",
+        "base:vitabiotics-osteocare"
+      ],
+      "page": "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+      "pageTitle": "شربت استئوکر ویتابیوتیکس 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+      "candidates": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/10/Vitabiotics-Osteocare-Orginal-Liquid-200-ml-2.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکر ویتابیوتیکس 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/10/Vitabiotics-Osteocare-Orginal-Liquid-200-ml-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکر ویتابیوتیکس 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/10/Vitabiotics-Osteocare-Orginal-Liquid-ml.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکر ویتابیوتیکس 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "group": [
+        "individual",
+        "base:vitalogic-osteo-wellchild"
+      ],
+      "page": "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+      "pageTitle": "شربت استئو ول چایلد ویتالوژیک 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+      "candidates": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitabiotics-Osteowell-child-Orginal-Liquid-200-ml.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئو ول چایلد ویتالوژیک 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/09/Osteo-Wellchild-syrup-Vitalogic.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئو ول چایلد ویتالوژیک 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/09/Osteo-Wellchild-syrup-Vitalogic2.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئو ول چایلد ویتالوژیک 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "group": [
+        "individual",
+        "base:vitaviva-melatonight"
+      ],
+      "page": "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+      "pageTitle": "قطره ملاتونایت ویتاویوا 30 میلی لیتری - داروخانه آنلاین آسام دارو",
+      "candidates": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/11/Melatonight-Melatonin-Drop1.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ملاتونایت ویتاویوا 30 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/11/Melatonight-Melatonin-Drop3.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ملاتونایت ویتاویوا 30 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/11/Melatonight-Melatonin-Drop2.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ملاتونایت ویتاویوا 30 میلی لیتری - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "group": [
+        "individual",
+        "base:yomogi-capsule"
+      ],
+      "page": "https://asamdaroo.com/product/irenic-yomogi-20-caps/",
+      "pageTitle": "کپسول یوموگی آیریانیک 20 عددی - داروخانه آنلاین آسام دارو",
+      "candidates": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/12/Irenic-Yomogi-20-Caps.jpg.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "کپسول یوموگی آیریانیک 20 عددی - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2025/12/Irenic-Yomogi-20-Cap.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "کپسول یوموگی آیریانیک 20 عددی - داروخانه آنلاین آسام دارو",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "group": [
+        "individual",
+        "base:bsk-liposofer"
+      ],
+      "page": "https://bsk.ir/products/قطره-لیپوزوفر/",
+      "errorType": "UnicodeEncodeError",
+      "httpStatus": null,
+      "candidates": []
+    },
+    {
+      "productKey": "family:bsk-dear-bear-d3-60",
+      "group": [
+        "individual",
+        "family:bsk-dear-bear-d3-60"
+      ],
+      "page": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/",
+      "pageTitle": "پاستیل خرسی ویتامین D3 | مکمل استخوان و دندان کودکان",
+      "candidates": [
+        {
+          "url": "https://bsk.ir/wp-content/uploads/2026/02/dear-bear-d3.png",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:bebelac-comfort",
+      "group": [
+        "individual",
+        "base:bebelac-comfort"
+      ],
+      "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "base:nan-al110",
+      "group": [
+        "individual",
+        "base:nan-al110"
+      ],
+      "page": "https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "base:nan-optipro-3",
+      "group": [
+        "individual",
+        "base:nan-optipro-3"
+      ],
+      "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-%DB%8C%DA%A9-%D8%B3%D8%A7%D9%84-%D8%A8%D9%87-%D8%A8%D8%A7%D9%84%D8%A7-%D9%86%D8%B3%D8%AA%D9%84/",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "base:supramil-1",
+      "group": [
+        "individual",
+        "base:supramil-1"
+      ],
+      "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7/",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "group": [
+        "individual",
+        "base:zisttakhmir-kidilact"
+      ],
+      "page": "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+      "errorType": "UnicodeEncodeError",
+      "httpStatus": null,
+      "candidates": []
+    },
+    {
+      "productKey": "base:aptamil-2",
+      "group": [
+        "individual",
+        "base:aptamil-2"
+      ],
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%B1%D8%A7%D9%86-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7/",
+      "errorType": "HTTPError",
+      "httpStatus": 404,
+      "candidates": []
+    },
+    {
+      "productKey": "base:aptamil-3",
+      "group": [
+        "individual",
+        "base:aptamil-3"
+      ],
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B3-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%A8/",
+      "pageTitle": "قیمت و خرید شیر خشک آپتامیل ۳ نوتریشیا از ۱۲ ماهگی به بعد ۴۰۰ گرم | دارومارو",
+      "candidates": [
+        {
+          "url": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8a2d9bed8aad8a7d985db8cd984-dbb3-d986d988d8aad8b1db8cd8b4db8cd8a7-d8a7d8b2-dbb1dbb2-d985d8a7d987daafdb8c-d8a8_655ceadf2a04c.jpeg",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:biomil-plus-1",
+      "group": [
+        "individual",
+        "base:biomil-plus-1"
+      ],
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B1-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%DB%B0-%D8%AA%D8%A7-%DB%B6-%D9%85%D8%A7%D9%87-%DB%B4%DB%B0/",
+      "pageTitle": "قیمت و خرید شیر خشک بیومیل پلاس ۱ فاسبل ۰ تا ۶ ماه ۴۰۰ گرم | دارومارو",
+      "candidates": [
+        {
+          "url": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d8a8db8cd988d985db8cd984-d9bed984d8a7d8b3-dbb1-d981d8a7d8b3d8a8d984-dbb0-d8aad8a7-dbb6-d985d8a7d987-dbb4dbb0_6556bb715daf5.jpeg",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:biomil-soy",
+      "group": [
+        "individual",
+        "base:biomil-soy"
+      ],
+      "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%B3%D9%88%DB%8C-biomil-soy-milk-powder/",
+      "pageTitle": "قیمت و خرید شیر خشک بیومیل سوی | دارومارو",
+      "candidates": []
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "group": [
+        "individual",
+        "base:dayonix-kidssi-ad"
+      ],
+      "page": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/",
+      "errorType": "TimeoutError",
+      "httpStatus": null,
+      "candidates": []
+    },
+    {
+      "productKey": "base:abyan-liqo-zinc",
+      "group": [
+        "individual",
+        "base:abyan-liqo-zinc"
+      ],
+      "page": "https://daroozhi.com/product/abian-pharmed-liqo-zinc-syrup/",
+      "pageTitle": "شربت لیکو زینک ابیان فارمد تقویت کننده رشد و ایمنی",
+      "candidates": [
+        {
+          "url": "https://daroozhi.com/wp-content/uploads/2026/06/d8b4d8b1d8a8d8aa-d984db8cdaa9d988-d8b2db8cd986daa9-d8a7d8a8db8cd8a7d986-d981d8a7d8b1d985d8af-250-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت لیکو زینک ابیان فارمد تقویت کننده رشد و ایمنی",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:amivital-melatonin-25",
+      "group": [
+        "individual",
+        "base:amivital-melatonin-25"
+      ],
+      "page": "https://daroozhi.com/product/amivital-melatonin-2-5-mg-oral-drop/",
+      "pageTitle": "قطره ملاتونین 2.5 میلی گرم امی ویتال بهبود کیفیت خواب",
+      "candidates": [
+        {
+          "url": "https://daroozhi.com/wp-content/uploads/2026/06/d982d8b7d8b1d987-d985d984d8a7d8aad988d986db8cd986-2-5-d985db8cd984db8c-daafd8b1d985-d8a7d985db8c-d988db8cd8aad8a7d984-30-d985db8cd984db8c.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ملاتونین 2.5 میلی گرم امی ویتال بهبود کیفیت خواب",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "group": [
+        "individual",
+        "base:gmp-prokid-sachet"
+      ],
+      "page": "https://daroozhi.com/brand/gostaresh-milad-pharmed/",
+      "pageTitle": "خرید محصولات گسترش میلاد فارمد | کپسول مکمل | داروژی",
+      "candidates": []
+    },
+    {
+      "productKey": "base:firooz-nappy-cream-calendula",
+      "group": [
+        "individual",
+        "base:firooz-nappy-cream-calendula"
+      ],
+      "page": "https://darumika.com/product/کرم-محافظ-پای-کودک-حاوی-عصاره-کالندولا/",
+      "errorType": "UnicodeEncodeError",
+      "httpStatus": null,
+      "candidates": []
+    },
+    {
+      "productKey": "base:irox-baby-body-lotion",
+      "group": [
+        "individual",
+        "base:irox-baby-body-lotion"
+      ],
+      "page": "https://darumika.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-100-%DA%AF%D8%B1%D9%85%DB%8C-baby-body-lotion-100-g/",
+      "pageTitle": "لوسیون بدن بچه 100 گرمی (Baby Body Lotion 100 g) - 62235900",
+      "candidates": [
+        {
+          "url": "https://darumika.com/wp-content/uploads/2024/04/Irox-Baby-Lotion.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "لوسیون بدن بچه 100 گرمی (Baby Body Lotion 100 g)",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:meyer-mim-syrup",
+      "group": [
+        "individual",
+        "base:meyer-mim-syrup"
+      ],
+      "page": "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/",
+      "pageTitle": "شربت میم اورنج (Mimorange Li) - 62235900",
+      "candidates": [
+        {
+          "url": "https://darumika.com/wp-content/uploads/2024/01/33-23.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت میم اورنج (Mimorange Li)",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "group": [
+        "individual",
+        "base:eurhovital-kinder-multivitamin"
+      ],
+      "page": "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/",
+      "errorType": "UnicodeEncodeError",
+      "httpStatus": null,
+      "candidates": []
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "group": [
+        "individual",
+        "base:osteo-quinone-syrup"
+      ],
+      "page": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88%DA%A9%DB%8C%D9%86%D9%88%D9%86/",
+      "pageTitle": "شربت استئوکینون آرین سلامت سینا - دارونت",
+      "candidates": [
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/12/شربت-استئوکینون-3.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکینون آرین سلامت سینا - دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/12/شربت-استئوکینون-2.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکینون آرین سلامت سینا - دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/12/جدول-شربت-استئوکینون-5.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکینون آرین سلامت سینا - دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/12/بروشور-شربت-استئوکینون-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکینون آرین سلامت سینا - دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/12/شربت-استئوکینون-4.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوکینون آرین سلامت سینا - دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "group": [
+        "individual",
+        "base:takgene-biolact"
+      ],
+      "page": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7/",
+      "pageTitle": "قطره بایولاکت تک ژن فارما 15ml - دارونت",
+      "candidates": [
+        {
+          "url": "https://darunet.com/wp-content/uploads/2023/11/46.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره بایولاکت تک ژن فارما 15ml -  دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2023/11/47.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره بایولاکت تک ژن فارما 15ml -  دارونت",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "group": [
+        "individual",
+        "base:vivakids-ferosis-liposomal"
+      ],
+      "page": "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "pageTitle": "شربت فروسیس لیپوزومال لیکوئید ویواکیدز",
+      "candidates": [
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/06/فروسیس-لیپوزومال-لیکوئید-ویواکیدز-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت فروسیس لیپوزومال لیکوئید ویواکیدز",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/06/فروسیس-لیپوزومال-لیکوئید-ویواکیدز-2.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت فروسیس لیپوزومال لیکوئید ویواکیدز",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://darunet.com/wp-content/uploads/2024/06/فروسیس-لیپوزومال-لیکوئید-ویواکیدز-3.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت فروسیس لیپوزومال لیکوئید ویواکیدز",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "group": [
+        "individual",
+        "base:alhavi-adokid"
+      ],
+      "page": "https://darunex.com/product/drops-of-adokide-vitamin-a-d/",
+      "pageTitle": "قطره آدوکید ویتامین آ + د الحاوی 30 میلی لیتر – داروخانه آنلاین دارونکس",
+      "candidates": [
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/11/IMG_3306.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره آدوکید ویتامین آ + د الحاوی 30 میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "group": [
+        "individual",
+        "base:eurhovital-ad-drops"
+      ],
+      "page": "https://darunex.com/product/eurovital-drops/",
+      "pageTitle": "قطره آ د یوروویتال 30 میلی لیتر – داروخانه آنلاین دارونکس",
+      "candidates": [
+        {
+          "url": "https://darunex.com/wp-content/uploads/2025/04/Eurho-Vital-A-D-Drops-30-ml-1.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره آ د یوروویتال 30 میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "group": [
+        "individual",
+        "base:eurhovital-omega3-zinc-kids"
+      ],
+      "page": "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/",
+      "pageTitle": "شربت امگا ۳ پلاس زینک کیدز یوروویتال 200 میل لیتر – داروخانه آنلاین دارونکس",
+      "candidates": [
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/12/شربت-امگا-3-پلاس-زینک-کیدز-یوروویتال.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت امگا ۳ پلاس زینک کیدز یوروویتال 200 میل لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:healthaid-argitall",
+      "group": [
+        "individual",
+        "base:healthaid-argitall"
+      ],
+      "page": "https://darunex.com/product/argital-health-aid-syrup/",
+      "pageTitle": "شربت آرژیتال هلث اید 250 میلی لیتر – داروخانه آنلاین دارونکس",
+      "candidates": [
+        {
+          "url": "https://darunex.com/wp-content/uploads/2024/12/شربت-آرژیتال-هلث-اید-scaled.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت آرژیتال هلث اید 250 میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "group": [
+        "individual",
+        "base:alhavi-neo-zinc"
+      ],
+      "page": "https://digionlinepharmacy.com/product/neo-zinc/",
+      "pageTitle": "نئوزینک دیجی فارماسی",
+      "candidates": [
+        {
+          "url": "https://digionlinepharmacy.com/wp-content/uploads/2025/06/Neo-Zinc.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "نئوزینک",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:aptamil-1",
+      "group": [
+        "individual",
+        "base:aptamil-1"
+      ],
+      "page": "https://digionlinepharmacy.com/product/aptamil-1-infant-milk-formula/",
+      "pageTitle": "شیر خشک آپتامیل 1 | Aptamil 1 Infant Milk Formula دیجی فارماسی",
+      "candidates": [
+        {
+          "url": "https://digionlinepharmacy.com/wp-content/uploads/2021/06/Aptamil-1-Infant-Milk-Front.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شیر خشک آپتامیل 1 | Aptamil 1 Infant Milk Formula",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "group": [
+        "individual",
+        "base:arsham-baby-sleep"
+      ],
+      "page": "https://digionlinepharmacy.com/product/baby-sleep/",
+      "pageTitle": "بی بی اسلیپ",
+      "candidates": [
+        {
+          "url": "https://digionlinepharmacy.com/wp-content/uploads/2024/04/Baby-Sleep-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "بی بی اسلیپ",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "group": [
+        "individual",
+        "base:eurhovital-baby-juice"
+      ],
+      "page": "https://digionlinepharmacy.com/product/baby-juice/",
+      "pageTitle": "قطره بیبی جویس یوروویتال دیجی فارماسی",
+      "candidates": [
+        {
+          "url": "https://digionlinepharmacy.com/wp-content/uploads/2022/01/baby-juice-drops.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره بیبی جویس یوروویتال",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "group": [
+        "individual",
+        "base:abidi-ferro-fort-children"
+      ],
+      "page": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/",
+      "pageTitle": "قطره آهن فروفورت کودکان عبیدی (30 میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+      "candidates": [
+        {
+          "url": "https://ebneyamin.ir/wp-content/uploads/2024/10/Abidi-Ferro-Fort-Liposomal-Iron-Drop-30-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره آهن فروفورت کودکان عبیدی (30 میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:alborzdarou-zinc-sulfate",
+      "group": [
+        "individual",
+        "base:alborzdarou-zinc-sulfate"
+      ],
+      "page": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "pageTitle": "خرید شربت زینک سولفات البرز دارو (120 میل)-داروخانه ابن یمین",
+      "candidates": [
+        {
+          "url": "https://ebneyamin.ir/wp-content/uploads/2024/09/Alborzdarou-zinc-sulfate-120-ml.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "خرید شربت زینک سولفات البرز دارو (120 میل)-داروخانه ابن یمین",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eternivit-omega3",
+      "group": [
+        "individual",
+        "base:eternivit-omega3"
+      ],
+      "page": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+      "pageTitle": "خرید شربت امگا 3 اترنیویت (150 میلی لیتری) داروخانه ابن یمین",
+      "candidates": [
+        {
+          "url": "https://ebneyamin.ir/wp-content/uploads/2024/06/Eternivit-Omega-3-Syrup-150-Ml.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "خرید شربت امگا 3 اترنیویت (150 میلی لیتری) داروخانه ابن یمین",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "group": [
+        "individual",
+        "base:eurhovital-zinc-plus"
+      ],
+      "page": "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/",
+      "pageTitle": "خرید شربت زینک پلاس یوروویتال 200 میل - داروخانه ابن یمین",
+      "candidates": [
+        {
+          "url": "https://ebneyamin.ir/wp-content/uploads/2024/09/EuRho-Vital-Zink-Plus-Juice-200-ml-1-600x600-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "خرید شربت زینک پلاس یوروویتال 200 میل - داروخانه ابن یمین",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://ebneyamin.ir/wp-content/uploads/2024/09/EuRho-Vital-Zink-Plus-Juice.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "خرید شربت زینک پلاس یوروویتال 200 میل - داروخانه ابن یمین",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        },
+        {
+          "url": "https://ebneyamin.ir/wp-content/uploads/2024/09/EuRho-Vital-Zink-Plus-Juice-200.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "خرید شربت زینک پلاس یوروویتال 200 میل - داروخانه ابن یمین",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:farabiotic-atoflor-drops-5",
+      "group": [
+        "individual",
+        "family:farabiotic-atoflor-drops-5"
+      ],
+      "page": "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/",
+      "pageTitle": "قطره آتوفلور ® - موارد مصرف، طریق مصرف، خرید",
+      "candidates": [
+        {
+          "url": "https://farabiotic.com/wp-content/uploads/2023/08/3-2.webp",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-sachet-10",
+      "group": [
+        "individual",
+        "family:farabiotic-ramnoflor-sachet-10"
+      ],
+      "page": "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/",
+      "pageTitle": "ساشه رامنوفلور - Fara Daru Fanavar Mehr - farabiotic",
+      "candidates": [
+        {
+          "url": "https://farabiotic.com/wp-content/uploads/2023/12/Ramno-s.Fa_.jpg",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "group": [
+        "individual",
+        "base:eurhovital-osteo-juice"
+      ],
+      "page": "https://genesabz.com/product/14916/eurovital-osteojuice",
+      "pageTitle": "شربت استئوجویس یوروویتال ۲۰۰ میلی لیتر + خرید قسطی و ارسال رایگان",
+      "candidates": [
+        {
+          "url": "https://genesabz.com/storage/uploads/all/2023/02/1-2.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت استئوجویس یوروویتال ۲۰۰ میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:nan-optipro-1",
+      "group": [
+        "individual",
+        "base:nan-optipro-1"
+      ],
+      "page": "https://genesabz.com/product/898/nan-1-opti-pro-milk-powder",
+      "pageTitle": "شیر خشک نان 1 اوپتی پرو نستله مناسب نوزادان 0 تا 6 ماه",
+      "candidates": [
+        {
+          "url": "https://genesabz.com/storage/uploads/all/2022/08/nan1.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شیر خشک نان 1 اوپتی پرو نستله مناسب نوزادان 0 تا 6 ماه",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "group": [
+        "individual",
+        "base:eurhovital-ferrokids"
+      ],
+      "page": "https://hakimanteb.com/en/products/ferrokids-drops/",
+      "pageTitle": "FerroKids- Drops - حکیمان طب",
+      "candidates": [
+        {
+          "url": "https://hakimanteb.com/wp-content/uploads/2024/10/عکس-2-3.jpg",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "group": [
+        "individual",
+        "base:eurhovital-omega3-plus"
+      ],
+      "page": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+      "pageTitle": "شربت امگا 3 پلاس / Omega-3 Plus - حکیمان طب",
+      "candidates": [
+        {
+          "url": "https://hakimanteb.com/wp-content/uploads/2024/07/شربت-امگا-3-مکس-5-5-1400.jpg",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "group": [
+        "individual",
+        "family:pediabest-iron"
+      ],
+      "page": "https://hivaj.com/product/pediabest-iron-drops/",
+      "pageTitle": "قطره آهن پدیابست | هیواژ",
+      "candidates": [
+        {
+          "url": "https://hivaj.com/wp-content/uploads/2026/07/Pedia-Iron-Drop-30-ml.jpg.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره آهن پدیابست | هیواژ",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:irox-nappy-cream-20",
+      "group": [
+        "individual",
+        "base:irox-nappy-cream-20"
+      ],
+      "page": "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-سبز/",
+      "errorType": "UnicodeEncodeError",
+      "httpStatus": null,
+      "candidates": []
+    },
+    {
+      "productKey": "family:irox-kids-dental-banana",
+      "group": [
+        "individual",
+        "family:irox-kids-dental-banana"
+      ],
+      "page": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price",
+      "errorType": "HTTPError",
+      "httpStatus": 404,
+      "candidates": []
+    },
+    {
+      "productKey": "family:irox-kids-dental-strawberry",
+      "group": [
+        "individual",
+        "family:irox-kids-dental-strawberry"
+      ],
+      "page": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+      "errorType": "HTTPError",
+      "httpStatus": 404,
+      "candidates": []
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "group": [
+        "individual",
+        "base:kimiakala-lipiferr-forte"
+      ],
+      "page": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+      "pageTitle": "قطره آهن نانو لیپوزومال لیپیفر® فورت – شرکت داروسازی کیمیا کالای رازی",
+      "candidates": []
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "group": [
+        "individual",
+        "base:vivakids-ad-drops"
+      ],
+      "page": "https://mer30daru.com/product-category/nutrition-supplements/vitamins/vitamin-a/",
+      "pageTitle": "ویتامین آ - مرسی دارو",
+      "candidates": []
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "group": [
+        "individual",
+        "family:behestan-prospan-cherry-100"
+      ],
+      "page": "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/",
+      "pageTitle": "شربت ضد سرفه پروسپان بهستان بهداشت 100ml - مرسی دارو",
+      "candidates": [
+        {
+          "url": "https://mer30daru.com/wp-content/uploads/2023/11/Mer30daru-behestan-behdasht-prospan-cough-syrup.jpg",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "group": [
+        "individual",
+        "base:aptamil-pepti-2"
+      ],
+      "page": "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
+      "pageTitle": "شیر خشک از 6 ماهگی تا یکسال Archives - پایادارو",
+      "candidates": []
+    },
+    {
+      "productKey": "base:bebelac-1",
+      "group": [
+        "individual",
+        "base:bebelac-1"
+      ],
+      "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-1/",
+      "pageTitle": "شیر خشک ببلاک 1 میلوپا 400 گرم - پایادارو",
+      "candidates": [
+        {
+          "url": "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-ببلاک-1-Bebelac-Infant-Formula-1-Milk-Powder.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شیر خشک ببلاک 1 میلوپا 400 گرم",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:bebelac-2",
+      "group": [
+        "individual",
+        "base:bebelac-2"
+      ],
+      "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-2/",
+      "pageTitle": "شیر خشک ببلاک 2 میلوپا 400 گرم - پایادارو",
+      "candidates": [
+        {
+          "url": "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-ببلاک-2-Bebelac-Infant-Formula-2-Milk-Powder-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شیر خشک ببلاک 2 میلوپا 400 گرم",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:bebelac-ar",
+      "group": [
+        "individual",
+        "base:bebelac-ar"
+      ],
+      "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/",
+      "pageTitle": "شیر خشک ببلاک ای آر میلوپا 400 گرم - پایادارو",
+      "candidates": [
+        {
+          "url": "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-ببلاک-ای-آر-Bebelac-AR-Milk-Powder-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شیر خشک ببلاک ای آر میلوپا 400 گرم",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:acetagrophen-drops-100",
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "قطره خوراکی",
+        "100 mg/mL"
+      ],
+      "page": "https://pillix.ir/medicine/med-ecmh",
+      "pageTitle": "استاگروفن - استامینوفن محلول، قطره خوراکی 100 mg/1mL 15میلی لیتر 【دارویی و نهاده های زاگرس دارو پارسیان】 - پیلیکس",
+      "candidates": []
+    },
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "شیاف مقعدی",
+        "125 mg"
+      ],
+      "page": "https://pillix.ir/medicine/med-qf07",
+      "pageTitle": "استامینوفن - استامینوفن شیاف مقعدی 125 mg 【فارماشیمی】 - پیلیکس",
+      "candidates": []
+    },
+    {
+      "productKey": "family:acetaminophen-daroupakhsh-rectal-325",
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "شیاف مقعدی",
+        "325 mg"
+      ],
+      "page": "https://pillix.ir/medicine/med-9fmd",
+      "pageTitle": "استامینوفن - استامینوفن شیاف مقعدی 325 mg 【کارخانجات دارو پخش】 - پیلیکس",
+      "candidates": []
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "group": [
+        "medicine",
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "100 mg/5 mL"
+      ],
+      "page": "https://pillix.ir/medicine/med-94u6",
+      "pageTitle": "ادوی کید - ایبوپروفن سوسپانسیون خوراکی 100 mg/5mL 120میلی لیتر 【الحاوی】 - پیلیکس",
+      "candidates": []
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "group": [
+        "individual",
+        "base:kharazmi-calcicare"
+      ],
+      "page": "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C-%DA%A9%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%84%D8%B3%DB%8C%D9%85%D8%8C-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85%D8%8C-%D8%B2%DB%8C%D9%86%DA%A9-%D9%88/",
+      "pageTitle": "شربت کلسی کر مکمل کلسیم، منیزیم، زینک و ویتامین D3 - حجم ۲۰۰ میلی‌لیتر - داروخانه آنلاین نسخه اول",
+      "candidates": [
+        {
+          "url": "https://rx1.ir/wp-content/uploads/2026/07/out-2514-in00-hero.webp",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "group": [
+        "individual",
+        "base:alhavi-vitokid"
+      ],
+      "page": "https://sabads.com/product/alhavi-vitokid/",
+      "pageTitle": "قطره مولتی ویتامین ویتوکید الحاوی 15 میلی لیتر | داروخانه آنلاین صبا",
+      "candidates": [
+        {
+          "url": "https://sabads.com/api/v1/media/01KXWJ2D5DG3E782S289SCNR4W/variants/product_main",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره مولتی ویتامین ویتوکید الحاوی 15 میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "group": [
+        "individual",
+        "base:pediabest-ad-drops"
+      ],
+      "page": "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/",
+      "pageTitle": "قطره ویتامین آ+د پدیابست 30 میلی لیتر | داروخانه آنلاین صبا",
+      "candidates": [
+        {
+          "url": "https://sabads.com/api/v1/media/01KXWJ2ER4Z1C9CTW6A25GH11R/variants/product_main",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "قطره ویتامین آ+د پدیابست 30 میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spray-spf50",
+      "group": [
+        "individual",
+        "base:seagull-kids-sunscreen-spray-spf50"
+      ],
+      "page": "https://sabads.com/product/seagull-sunscreen-lotion-spray-spf50/",
+      "pageTitle": "اسپری لوسیون ضد آفتاب SPF50 سی گل مدل بیبی فرست 200 میلی لیتر | داروخانه آنلاین صبا",
+      "candidates": [
+        {
+          "url": "https://sabads.com/api/v1/media/01KXWH78K0EJJCPVGGZH0XSA7C/variants/product_main",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "اسپری لوسیون ضد آفتاب SPF50 سی گل مدل بیبی فرست 200 میلی لیتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:adt-baby-vanilla",
+      "group": [
+        "individual",
+        "family:adt-baby-vanilla"
+      ],
+      "page": "https://sabads.com/product/baby-adt-gel/",
+      "pageTitle": "ژل دهانی بچه ای دی تی با طعم وانیل | داروخانه آنلاین صبا",
+      "candidates": [
+        {
+          "url": "https://sabads.com/api/v1/media/01KXWGZBEYAF4PQ57J4M98Q0ZV/variants/product_main",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "ژل دهانی بچه ای دی تی با طعم وانیل 15 گرم",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:pediabest-sleep",
+      "group": [
+        "individual",
+        "base:pediabest-sleep"
+      ],
+      "page": "https://shafacenter.com/product/syrup-pdyabst-aslyp-volume-150-ml/",
+      "pageTitle": "خرید شربت پدیابست اسلیپ حجم ۱۵۰ میلی‌لیتر | شفا سنتر",
+      "candidates": [
+        {
+          "url": "https://shafacenter.com/wp-content/uploads/2025/11/348-شربت-پدیابست-اسلیپ-حجم-۱۵۰-میلی_لیتر.webp",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "خرید شربت پدیابست اسلیپ حجم ۱۵۰ میلی‌لیتر | شفا سنتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "group": [
+        "individual",
+        "family:ivoramy-kids-ahura"
+      ],
+      "page": "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/",
+      "pageTitle": "خرید شربت ضد سرفه کودکان آیورا می اهورا دارو - 60 میلی لیتر | شفا سنتر",
+      "candidates": [
+        {
+          "url": "https://shafacenter.com/wp-content/uploads/2026/10/1111-.webp",
+          "sourceKind": "page_metadata",
+          "reportedProductName": "",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:aptamil-fms",
+      "group": [
+        "individual",
+        "family:aptamil-fms"
+      ],
+      "page": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+      "pageTitle": "شیر خشک آپتامیل اف ام اس - APTAMIL FMS Milk Powder - داروسازی",
+      "candidates": []
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "group": [
+        "individual",
+        "family:nan-ha-2"
+      ],
+      "page": "https://www.daroosazi.com/drug-brands/nan-ha2-nestle-milk-powder/",
+      "pageTitle": "شیر خشک نان اچ آ 2 - NAN HA2 Nestle Milk Powder - داروسازی",
+      "candidates": []
+    },
+    {
+      "productKey": "family:truvital-ar",
+      "group": [
+        "individual",
+        "family:truvital-ar"
+      ],
+      "page": "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/",
+      "pageTitle": "شیر خشک تروویتال ای آر - Truevital AR Milk Powder - داروسازی",
+      "candidates": []
+    },
+    {
+      "productKey": "base:sandrous-multivitamin-zinc",
+      "group": [
+        "individual",
+        "base:sandrous-multivitamin-zinc"
+      ],
+      "page": "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/",
+      "pageTitle": "شربت مولتی ویتامین و زینک با طعم شکلات سندروس 200ml - دواسنتر",
+      "candidates": [
+        {
+          "url": "https://www.davacenter.com/wp-content/uploads/2020/06/sandrous-multivitamin-zinc-syrup-200ml.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شربت مولتی ویتامین و زینک با طعم شکلات سندروس 200ml - دواسنتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spf30",
+      "group": [
+        "individual",
+        "base:seagull-kids-sunscreen-spf30"
+      ],
+      "page": "https://www.davacenter.com/product/seagull-baby-first-sunscreen-spf-30-cream/",
+      "pageTitle": "کرم ضد آفتاب SPF 30 بیبی فرست سی گل 50 میلی لیتر - دواسنتر",
+      "candidates": [
+        {
+          "url": "https://www.davacenter.com/wp-content/uploads/2022/07/Seagull-Sunscreen-Cream-For-Children-SPF30-1.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "کرم ضد آفتاب SPF 30 بیبی فرست سی گل 50 میلی لیتر - دواسنتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "group": [
+        "individual",
+        "base:takgene-biokid"
+      ],
+      "page": "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
+      "pageTitle": "پودر پروبیوتیک کودکان بایوکید تک ژن فارما 15 ساشه ای - دواسنتر",
+      "candidates": [
+        {
+          "url": "https://www.davacenter.com/wp-content/uploads/2021/03/biokid-sachet-pro-for-kids.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "پودر پروبیوتیک کودکان بایوکید تک ژن فارما 15 ساشه ای - دواسنتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:adra-baby-gel-250",
+      "group": [
+        "individual",
+        "family:adra-baby-gel-250"
+      ],
+      "page": "https://www.davacenter.com/product/adra-baby-gel-250ml/",
+      "pageTitle": "شامپو بدن بچه آدرا 250 میلی لیتر - دواسنتر",
+      "candidates": [
+        {
+          "url": "https://www.davacenter.com/wp-content/uploads/2020/11/adra-baby-bath-gel-shampoo-250ml.jpg",
+          "sourceKind": "product_jsonld",
+          "reportedProductName": "شامپو بدن بچه آدرا 250 میلی لیتر - دواسنتر",
+          "photoApproved": false,
+          "labelVerified": false,
+          "clinicalApproved": false,
+          "bytesAcquired": false
+        }
+      ]
+    },
+    {
+      "productKey": "family:cerelac-almond-puree",
+      "group": [
+        "individual",
+        "family:cerelac-almond-puree"
+      ],
+      "page": "https://www.nestle.ir/fa/brands/cerelac-6-months",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "group": [
+        "individual",
+        "family:cerelac-nutribiscuit"
+      ],
+      "page": "https://www.nestle.ir/fa/brands/nutribiscuit",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "group": [
+        "individual",
+        "family:cerelac-wheat-date-pieces"
+      ],
+      "page": "https://www.nestle.ir/fa/brands/cerelac-8months",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "group": [
+        "individual",
+        "family:nan-ar-iran-370"
+      ],
+      "page": "https://www.nestle.ir/fa/brands/nan-ar",
+      "errorType": "HTTPError",
+      "httpStatus": 403,
+      "candidates": []
+    },
+    {
+      "productKey": "base:kinder-l-arginine-plus",
+      "group": [
+        "individual",
+        "base:kinder-l-arginine-plus"
+      ],
+      "page": "https://www.ramin24.com/products/77530",
+      "pageTitle": "",
+      "candidates": []
+    },
+    {
+      "productKey": "family:magnum-immumax-200",
+      "group": [
+        "individual",
+        "family:magnum-immumax-200"
+      ],
+      "page": "https://www.ramin24.com/products/87599",
+      "pageTitle": "",
+      "candidates": []
+    }
+  ],
+  "provenance": {
+    "artifactId": 15982690476,
+    "archiveSha256": "2dd4ab934d5c30a13670cddc7f4c6b15f9cd5a441d5f78cb6dff1e32421b1141",
+    "runId": 47636386562
+  }
+}
