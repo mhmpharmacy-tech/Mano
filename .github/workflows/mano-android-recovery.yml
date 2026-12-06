@@ -63,6 +63,7 @@ jobs:
           apk=$(find app/build/outputs/apk/debug -name '*.apk' -type f -print -quit)
           test -n "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          python3 scripts/verify-android-shared-assets.py --standard "$apk"
       - name: Build isolated installable review APK with synthetic origin
         run: |
           set -euo pipefail
