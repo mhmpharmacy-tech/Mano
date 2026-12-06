@@ -229,6 +229,25 @@ try {
         assert.equal(await thumb.evaluate(el => el === document.activeElement),true);
       }
       console.log(name + ': five original exact-product references, hashes, sizes and zoom passed');
+      // Archived views remain separate from exact photo promotion.
+      const althera = exactCatalog.items.find(e => e.key === 'family:nan-althera');
+      assert.ok(althera);
+      await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(althera.id);
+      await exactView.getByRole('button',{name:althera.name,exact:true}).click();
+      const archivedDetail=exactView.getByTestId('unified-detail-family:'+althera.id);
+      const archived=archivedDetail.getByTestId('preserved-packshot-evidence');
+      await archived.locator('summary').click();
+      assert.match(await archived.textContent(),/عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند/);
+      assert.match(await archived.textContent(),/تصویر رونمایی/);
+      assert.equal(await archived.locator('img').count(),1);
+      const archivedImage=archived.locator('img');
+      const archivedSrc=await archivedImage.evaluate(async el=>{await el.decode();return el.src;});
+      const archivedResponse=await page.request.get(archivedSrc);
+      assert.ok(archivedResponse.ok());
+      assert.equal(createHash('sha256').update(await archivedResponse.body()).digest('hex'),'cbfabebe625c3f8be393b0890619299df42c5816469045c9a00ae2755a5f9c2b');
+      assert.equal(althera.photoApproved,false);
+      assert.equal(althera.labelVerified,false);
+      assert.equal(althera.clinicalApproved,false);
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();

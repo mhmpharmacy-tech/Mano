@@ -49,6 +49,11 @@ def verify(apk, source):
             actual = [n.removeprefix('assets/') for n in names if n.startswith('assets/' + folder + '/') and not n.endswith('/')]
             if len(actual) != len(expected) or set(actual) != expected:
                 raise ValueError(f'Unexpected or missing APK files in {folder}')
+        for path in (source.parents[2] / 'docs/review/packshots').glob('*/*'):
+            if path.is_file():
+                name = 'assets/' + path.parent.name + '/' + path.name
+                if names.count(name) != 1 or archive.read(name) != path.read_bytes():
+                    raise ValueError(f'Archived review asset mismatch: {name}')
     print('Shared review assets match the source; approved photos:', len(json.loads((source / 'photo-approvals.json').read_text())['approved']))
 
 
@@ -58,6 +63,8 @@ def verify_standard(apk, source):
     if reference.get('status') != 'exact_product_reference_review_only':
         raise ValueError('Invalid exact-reference registry')
     restricted_hashes = {entry['sha256'] for entry in reference['entries']}
+    archived = source.parents[2] / 'docs/review/packshots'
+    restricted_hashes.update(hashlib.sha256(p.read_bytes()).hexdigest() for p in archived.glob('*/*') if p.is_file())
     if not restricted_hashes:
         raise ValueError('Missing review-only reference checksums')
     with zipfile.ZipFile(apk) as archive:
@@ -65,7 +72,7 @@ def verify_standard(apk, source):
             name = info.filename
             if info.is_dir():
                 continue
-            if name in {'assets/' + p for p in fixed} or any(
+            if name.startswith('assets/20261206') or name in {'assets/' + p for p in fixed} or any(
                 name.startswith('assets/' + folder + '/') for _, _, folder in registries
             ):
                 raise ValueError(f'Review-only asset leaked into standard APK: {name}')

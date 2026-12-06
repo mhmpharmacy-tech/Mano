@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.example.domain.util.validateBaseReportedIdentity
 import com.example.ui.components.SectionCard
 import com.example.ui.components.ApprovedPackagePhoto
+import com.example.ui.components.PreservedPackshotEvidence
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import org.json.JSONArray
@@ -394,6 +395,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  val representative=related.firstOrNull()?:p
  val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
  ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
+ PreservedPackshotEvidence(p.optString("key"))
  if(related.size>1){
   Text("نماینده پیشنهادی گروه (در انتظار تطبیق عکس): "+representative.optString("name"),fontWeight=FontWeight.Bold)
   Text("سایر نام‌های تجاری و شرکت‌های گزارش‌شده",fontWeight=FontWeight.Bold)
