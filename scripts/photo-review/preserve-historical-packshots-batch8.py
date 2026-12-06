@@ -29,6 +29,8 @@ def validate(r,b):
     require(ident in IDS and Path(name).stem==ident and Path(name).suffix in FORMATS and name==Path(name).name,"unexpected file name")
     require(r["productKey"]=="family:"+ident and SOURCES[ident]["url"]==r["sourceImageUrl"],"incorrect source")
     require(r["artifactId"]==ARTIFACT and r["archiveSha256"]==ARCHIVE,"incorrect provenance")
+    pinned={"peliom-behshad":("a88955b1905678f2a48d4939220ba95f9c91e145df24416a243c6dbff7b6ffd5",800,800),"dayonix-irofix-forte-drops-30":("0a054d067562f31f94c4901dd3df70d577e8efbc3f747d076d9b132059856344",555,700)}
+    require((r["sha256"],r["width"],r["height"])==pinned[ident],"pinned source mismatch")
     require(all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","currentPackVerified")),"review boundary violated")
     require(0<len(b)<=12000000 and len(b)==r["bytes"] and sha(b)==r["sha256"],"invalid image bytes")
     with Image.open(io.BytesIO(b)) as img:
