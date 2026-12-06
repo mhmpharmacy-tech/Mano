@@ -1,0 +1,28 @@
+name: MANO complete catalog image inventory
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/build-complete-image-queue.py'
+      - 'src/data/catalog-review/**'
+      - 'src/data/clinical-rules/**'
+      - 'docs/review/packshots/**'
+      - '.github/workflows/mano-complete-image-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/photo-review/build-complete-image-queue.py --out "$RUNNER_TEMP/complete-image-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-catalog-image-queue
+          path: ${{ runner.temp }}/complete-image-queue.json
+          retention-days: 7
+          if-no-files-found: error
