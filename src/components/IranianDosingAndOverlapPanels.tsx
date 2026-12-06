@@ -127,7 +127,7 @@ export function CatalogHiddenOverlapPanel({
 }) {
   if (products.length < 2) return null;
   const findings = evaluateCatalogHiddenOverlap(products);
-  if (findings.length === 0) return null;
+  if (new Set(products.map(p=>p.key).filter(k=>k.trim())).size < 2) return null;
 
   return (
     <section
@@ -137,6 +137,7 @@ export function CatalogHiddenOverlapPanel({
       className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]"
     >
       <h5 className="font-bold">هشدار هوشمند تجمیع و هم‌پوشانی پنهان ({findings.length.toLocaleString('fa-IR')} مورد)</h5>
+      <p className="leading-6">این غربالگری احتمالی بر پایه نام و داده‌های گزارش‌شده است؛ نبود هشدار به معنی بی‌خطر بودن مصرف هم‌زمان نیست. ترکیب واقعی هر بسته و نظر داروساز لازم است.</p>
       <ul className="space-y-2">
         {findings.map(f => (
           <li
