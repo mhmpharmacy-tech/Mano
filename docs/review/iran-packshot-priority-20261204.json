@@ -441,10 +441,10 @@
         "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%88-%D8%AE%D9%84/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "VISUAL_REFERENCE_INSPECTED_PACK_VOLUME_UNRESOLVED",
+      "status": "EXACT_VARIANT_REFERENCE_INSPECTED_PENDING_ACQUISITION",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "imageUrl": "https://darukala.ir/image/catalog/Brands/Iran%20Darouk/Thymex-Plus/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9.jpg",
@@ -452,6 +452,19 @@
         "originalVisuallyInspected": true,
         "note": "Yellow/white Thymex Plus carton and amber bottle, honey marking, Iran Darouk. Exact 140 mL volume not independently legible; reference page access blocked (403). No reconstruction or exact SKU approval.",
         "referenceImageInspected": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false
+      },
+      "visualEvidence": {
+        "reviewDate": "2026-12-06",
+        "sourceRole": "iranian_retail_reference",
+        "sourcePageUrl": "https://rx1.ir/product/شربت-تیمکس-پلاس-ایران-داروک-ضد-سرفه-و-خل/",
+        "imageUrl": "https://rx1.ir/wp-content/uploads/2026/10/out-7079-in00-hero-600x600.webp",
+        "observed": "Visible yellow-white Iran Darouk Thymex Plus carton and amber bottle with white cap; Persian Plus name, garden thyme, honey and 140 mL visible on both front labels. Retailer watermark visible; do not remove. Retailer image is not physical pack verification; original bytes not acquired or hashed.",
+        "originalAcquired": false,
+        "originalVisuallyInspected": true,
+        "candidatePrepared": false,
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
