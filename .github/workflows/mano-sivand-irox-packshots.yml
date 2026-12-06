@@ -1,0 +1,28 @@
+name: MANO Sivand Irox exact packshot recovery
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261206-sivand-irox-exact-packshots.json'
+      - 'scripts/photo-review/acquire-sivand-irox-exact-packshots.py'
+      - '.github/workflows/mano-sivand-irox-packshots.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-sivand-irox-exact-packshots.py "$RUNNER_TEMP/exact-hygiene-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sivand-irox-exact-packshots-unverified
+          path: ${{ runner.temp }}/exact-hygiene-review/
+          retention-days: 7
+          if-no-files-found: error

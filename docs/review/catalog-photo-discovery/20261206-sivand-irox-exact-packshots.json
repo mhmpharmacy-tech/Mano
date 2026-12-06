@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "mode": "exact_source_candidates_not_approval",
+  "baseCommit": "10da9fc89c924811e66ef9e5d82245ef76f1b919",
+  "priorIrcAttempt": {
+    "run": 47684582614,
+    "artifact": 16002043046,
+    "attempted": 6,
+    "acquired": 0,
+    "reason": "timeout for all six attachment requests"
+  },
+  "rows": [
+    {
+      "productKey": "hyg_sivand_cz_cream",
+      "scope": "Sivand C-Z cream, 10% zinc oxide, 30 mL",
+      "identityCheck": "Not liquid syndet or lotion; confirm 30 mL on carton; some retailers report grams.",
+      "pages": [
+        "https://www.davacenter.com/product/sivand-c-z-cream-30ml/",
+        "https://ebneyamin.ir/Store/sivand-calendula-cream-30ml/",
+        "https://sabads.com/product/sivand-calendula-cream/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_sivand_syndet",
+      "scope": "Sivand Baby Liquid Syndet, 150 mL, zinc oxide 3%",
+      "identityCheck": "Not C-Z cream or lotion; confirm exact front label and 150 mL.",
+      "pages": [
+        "https://www.davacenter.com/product/sivand-baby-liquid-150ml/",
+        "https://www.ramin24.com/products/86349"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_irox_vaseline_zinc",
+      "scope": "Irox Enriched Vaseline, 20% zinc oxide, 80 g",
+      "identityCheck": "Not Atopix or 10% diaper cream. Verify cream/ointment terminology against manufacturer.",
+      "pages": [
+        "https://ebneyamin.ir/Store/وازلین-ویتامینه-20-حاوی-زینک-اکساید-80گرم/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "hyg_irox_atopix",
+      "scope": "Irox Atopix Eucerin, 3% urea, 75 g",
+      "identityCheck": "Not zinc vaseline. Manufacturer confirms 75 g; do not infer mL.",
+      "pages": [
+        "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
+        "https://www.davacenter.com/product/irox-atopix-cream-urea-75g/",
+        "https://ebneyamin.ir/Store/atopix-eucerine-ure-3/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}
