@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import org.json.JSONObject
 
-private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String)
+private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String,val representativeName:String?=null)
 
 @Composable internal fun PreservedPackshotEvidence(productKey:String) {
     if (!BuildConfig.CARE_REVIEW_BUILD) return
@@ -29,15 +29,20 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                     val manifest=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
                     require(manifest.getInt("schemaVersion")==1)
                     val entries=manifest.getJSONArray("entries")
+                    val mode=manifest.getString("mode")
                     (0 until entries.length()).mapNotNull{index->
                         val r=entries.getJSONObject(index)
                         val file=r.optString("file")
-                        if(r.optString("productKey")!=productKey || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
-                        else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),manifest.getString("mode"))
+                        val isExact=r.optString("productKey")==productKey
+                        val aliases=r.optJSONArray("representativeFor")
+                        val representativeName=r.optString("representativeName")
+                        val isAlias=mode=="private_bulk_packshot_review_only" && r.opt("productionDisplayAllowed")==false && representativeName.isNotBlank() && aliases!=null && (0 until aliases.length()).any{aliases.optString(it)==productKey}
+                        if((!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
+                        else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),mode,if(isExact)null else representativeName)
                     }
                 }.getOrDefault(emptyList<ArchiveReference>())
             }
-        }.getOrDefault(emptyList<ArchiveReference>())
+        }.getOrDefault(emptyList<ArchiveReference>()).let { rows -> rows.filter{it.representativeName==null}.ifEmpty{rows} }
     }
     if(refs.isEmpty())return
     var expanded by remember(productKey){mutableStateOf(false)}
@@ -55,6 +60,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                     Image(bitmap=bitmap,contentDescription="مرجع تصویری تأییدنشده برای تطبیق بسته",modifier=Modifier.padding(12.dp).fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
                 }
                 else Text("تصویر در دسترس نیست",style=MaterialTheme.typography.bodySmall)
+                ref.representativeName?.let{Text("تصویر نماینده: "+it+"؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست.",style=MaterialTheme.typography.bodySmall)}
                 Text("در انتظار تطبیق · "+ref.width+" × "+ref.height+when(ref.mode){"historical_review_only"->" · مرجع تاریخی";"thumbnail_review_only"->" · تصویر کم‌وضوح";"launch_press_review_only"->" · تصویر رونمایی";"identification_only"->" · صرفاً شناسایی";else->""},style=MaterialTheme.typography.labelSmall)
             }
         }

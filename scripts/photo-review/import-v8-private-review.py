@@ -1,4 +1,4 @@
-"""Import pinned V8 or V9 archives into the ignored review overlay, never runtime."""
+"""Import pinned V8, V9 or V10 archives into the ignored review overlay, never runtime."""
 import argparse, hashlib, io, json, re, shutil, subprocess, tempfile
 from pathlib import Path
 from zipfile import ZipFile
@@ -40,12 +40,33 @@ def eligible(r,catalog,prior):
     if k in HYGIENE: return "unmapped_hygiene"
     need(k in catalog,"unknown product")
     return "already_registered" if k in prior else "stage"
+def medicine_identity(p):
+    if p.get("origin")!="family" or p.get("group")!="medicine": return None
+    i=p.get("reportedIdentity") or {}
+    fields=tuple(i.get(k) for k in ("active","form","strength"))
+    return fields if all(isinstance(v,str) and v.strip() for v in fields) else None
+def add_representatives(rows,items,prior):
+    by_key={p["key"]:p for p in items}
+    direct={r["productKey"] for r in rows}|prior
+    assigned=set()
+    for r in sorted(rows,key=lambda x:x["productKey"]):
+        p=by_key[r["productKey"]]
+        ident=medicine_identity(p)
+        if ident is None:continue
+        aliases=sorted(q["key"] for q in items if q["key"] not in direct and q["key"] not in assigned and medicine_identity(q)==ident)
+        if aliases:
+            r["representativeFor"]=aliases
+            r["representativeName"]=p["name"]
+            assigned.update(aliases)
+    return len(assigned)
 def verify(package,root):
     package_sha=sha(package.read_bytes())
     spec=PACKAGES.get(package_sha)
     need(spec is not None and package.stat().st_size==spec[0],"review archive checksum mismatch")
     expected_count=spec[1]
-    catalog={r["key"] for r in load(root/"src/data/clinical-rules/unified-product-review.json")["items"]}
+    items=load(root/"src/data/clinical-rules/unified-product-review.json")["items"]
+    catalog={r["key"] for r in items}
+    need(len(catalog)==len(items),"duplicate catalog identity")
     prior=existing(root)
     payload={}; rows=[]; keys=set(); hashes=set(); counts={}
     Image.MAX_IMAGE_PIXELS=20_000_000
@@ -72,6 +93,7 @@ def verify(package,root):
             payload[name]=raw
             rows.append(dict(r,productionDisplayAllowed=False,visualDisposition="packshot_candidate",relativePath=name))
     need(len(keys)==len(hashes)==expected_count and counts.get("held")==26 and counts.get("unmapped_hygiene")==7,"archive scope mismatch")
+    counts["representativeAliases"]=add_representatives(rows,items,prior)
     return {"schemaVersion":1,"mode":"private_bulk_packshot_review_only","packageSha256":package_sha,"entries":rows},payload,counts
 def stage(package,root,write=False):
     manifest,payload,counts=verify(package,root)
