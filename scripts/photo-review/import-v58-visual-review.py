@@ -61,7 +61,7 @@ def verify(package,root):
             need(re.fullmatch(r"assets/[a-f0-9]{64}\.(?:webp|jpg|jpeg|png)",path) and Path(path).stem==digest,"unsafe image path")
             raw=z.read(path);need(sha(raw)==digest and len(raw)<=1024*1024,"asset integrity")
             with Image.open(io.BytesIO(raw)) as im:
-                need(im.format in ("JPEG","PNG","WEBP") and im.n_frames==1 and im.size==(primary["width"],primary["height"]),"image geometry")
+                need(im.format in ("JPEG","PNG","WEBP") and getattr(im,"n_frames",1)==1 and im.size==(primary["width"],primary["height"]),"image geometry")
                 im.load()
             if k in prior or g in groups:
                 decisions.append(dict(key=k,status="existing_reference_retained"));continue
