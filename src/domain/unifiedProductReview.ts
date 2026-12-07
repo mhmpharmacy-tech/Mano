@@ -150,3 +150,19 @@ export function medicineFormulationGroups(rows:readonly UnifiedProduct[], extraC
  }
  return [...groups.values()].map(g=>({...g,verifiedBrands:g.members.filter(p=>p.labelVerified===true&&p.sourceStatus!=='conflict'&&!conflicts.has(p.key)&&!!p.reportedIdentity?.manufacturer?.trim())}));
 }
+
+// Display-only aggregation of exact formulation groups; never infer equivalence across strengths.
+export function compactMedicineCards(rows:readonly UnifiedProduct[],extraConflicts:ReadonlySet<string>=new Set()){
+ const groups=medicineFormulationGroups(rows,extraConflicts);
+ const cards=new Map<string,{key:string;title:string;active:string;form:string;strengths:typeof groups;additionalStrengths:typeof ownerScope.compactCatalogPolicy.additionalStrengthEvidence}>();
+ for(const g of groups){
+  const separate=JSON.parse(g.key)[3]!==null;
+  const key=JSON.stringify([g.active,g.form,separate?g.key:null]);
+  const alias=ownerScope.compactCatalogPolicy.displayAlias.find(a=>a.active===g.active&&a.form===g.form);
+  const card=cards.get(key)??{key,title:alias?.label??g.active+' ('+g.form+')',active:g.active,form:g.form,strengths:[],additionalStrengths:[]};
+  card.strengths.push(g);cards.set(key,card);
+  if(!separate)card.additionalStrengths=ownerScope.compactCatalogPolicy.additionalStrengthEvidence.filter(e=>e.active===g.active&&e.form===g.form&&!card.strengths.some(s=>s.strength===e.strength));
+ }
+ return [...cards.values()];
+}
+export function reportedBrandLabels(members:readonly UnifiedProduct[]):string[]{return [...new Set(members.map(p=>p.name.split(/ — |،/)[0].trim()).filter(Boolean))];}
