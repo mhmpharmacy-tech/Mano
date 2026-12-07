@@ -63,8 +63,10 @@ def verify(package,root):
             with Image.open(io.BytesIO(raw)) as im:
                 need(im.format in ("JPEG","PNG","WEBP") and im.n_frames==1 and im.size==(r["width"],r["height"]),"image geometry")
                 im.load()
-            if k in prior or g in groups or digest in hashes:
+            if k in prior or g in groups:
                 decisions.append(dict(key=k,status="existing_reference_retained"));continue
+            if digest in hashes:
+                decisions.append(dict(key=k,status="hold_cross_group_digest_collision"));continue
             name=k.replace(":","--")+Path(path).suffix
             need(name not in payload,"filename collision")
             payload[name]=raw;groups.add(g);hashes.add(digest)
