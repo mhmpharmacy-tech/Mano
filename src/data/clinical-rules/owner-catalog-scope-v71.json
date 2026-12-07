@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "stage": "V82",
+  "stage": "V83",
   "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
   "excludedKeys": [
     "family:ciprofloxacin-irandarou-ointment-5",
@@ -169,7 +169,8 @@
       "family:kidofast-alhavi-120",
       "family:pulmicort-cobel-neb-025",
       "family:pulmicort-cobel-neb-05",
-      "family:salbutamol-jaber-mdi-200"
+      "family:salbutamol-jaber-mdi-200",
+      "family:metromax-tehranchemie"
     ],
     "additionalStrengthEvidence": [
       {
@@ -366,7 +367,7 @@
     "clinicalApproved": false,
     "productionDisplayAllowed": false,
     "repositoryImagePath": null,
-    "productKey": null,
+    "productKey": "family:metromax-tehranchemie",
     "note": "Exact catalog identity must be resolved; do not attach this brand image to another product as exact reference. Owner approved last displayed reconstruction only."
   },
   "v80PackshotsOwnerReview": {
@@ -463,7 +464,91 @@
     "reportedStrength": "120 mg/5 mL",
     "reportedPack": "120 mL",
     "origin": "reference_reconstruction",
-    "ownerVisualApproved": null,
-    "note": "Owner proceeded to next product; no explicit approval of suspension reconstruction recorded."
+    "ownerVisualApproved": true,
+    "note": "Owner explicitly confirmed visual acceptance; exact catalog record not present and reconstruction is not clinical label evidence."
+  },
+  "v83ArchiveReview": {
+    "archive": "MANO-V83-approved-review.zip",
+    "status": "local_private_review_only",
+    "entries": [
+      {
+        "key": "family:adwikid-alhavi",
+        "file": "family--adwikid-alhavi.png",
+        "sha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:kidofast-alhavi-120",
+        "file": "family--kidofast-alhavi-120.png",
+        "sha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:mahbaflu-75",
+        "file": "mahbaflu-75.png",
+        "sha256": "7684bd259b0f2fbf8d8c00770a55890d4c683a69857db2076f55d95895d40976",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:metromax-tehranchemie",
+        "file": "metromax-preview.png",
+        "sha256": "981166092f7ebb7b82862936f4fab7d35d5f632851b8aab108a1fe653ffa7b09",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:salbutamol-jaber-mdi-200",
+        "file": "salbutrex-jaber-mdi.png",
+        "sha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": null,
+        "file": "parakid-suspension-preview.png",
+        "sha256": "f8edf1749234ce125eee466292e09b719252171a572eae0e08c7759ddbb9eca8",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      }
+    ],
+    "pending": [
+      {
+        "name": "ParaKID drops",
+        "ownerVisualApproved": true,
+        "reason": "image bytes unavailable; exact catalog record absent"
+      },
+      {
+        "name": "ParaKID suspension",
+        "reason": "exact catalog record absent"
+      }
+    ],
+    "note": "Five exact catalog keys confirmed, six local files hashed; no binary repository transfer in this commit."
   }
 }
