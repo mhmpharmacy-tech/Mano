@@ -144,3 +144,16 @@ filename = "family--zingavish-artiman.webp"
 (v96 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v96 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V97 fixture is synthetic only; never commit or deploy its bytes.
+v97 = root / "docs/review/packshots/20261206-v97private"
+if v97.exists():
+    raise SystemExit("Refusing to overwrite V97 private overlay")
+v97.mkdir()
+key = "family:farabiotic-ramnoflor-drops-5"
+assert key in by_key
+raw = picture("PRIVATE V97 FIXTURE J")
+filename = "family--farabiotic-ramnoflor-drops-5.webp"
+(v97 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v97 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")

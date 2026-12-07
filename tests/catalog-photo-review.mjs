@@ -380,6 +380,16 @@ try {
       const v96Response=await page.request.get(v96Src);
       assert.ok(v96Response.ok());
       assert.equal(createHash('sha256').update(await v96Response.body()).digest('hex'),v96Manifest.entries[0].sha256);
+      const v97Manifest=JSON.parse(await readFile('docs/review/packshots/20261206-v97private/manifest.json','utf8'));
+      assert.equal(v97Manifest.syntheticTestOnly,true);
+      await v83View.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill('قطره رامنوفلور');
+      const v97Photo=v83View.getByTestId('private-compact-packshot').filter({hasText:'تطبیق بصری داخلی؛ تأیید انتشار ندارد'});
+      await v97Photo.waitFor();
+      assert.equal(await v97Photo.count(),1);
+      const v97Src=await v97Photo.locator('img').evaluate(async el=>{el.loading='eager';await el.decode();return el.src;});
+      const v97Response=await page.request.get(v97Src);
+      assert.ok(v97Response.ok());
+      assert.equal(createHash('sha256').update(await v97Response.body()).digest('hex'),v97Manifest.entries[0].sha256);
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();

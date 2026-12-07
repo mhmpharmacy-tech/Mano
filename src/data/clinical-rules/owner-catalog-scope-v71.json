@@ -658,5 +658,72 @@
     "archiveBytesTransferredToRepository": false,
     "scope": "Do not remove label pixels or watermark, do not invent strength or relax owner visual constraints. Hold unresolved identity, printed human photo, readability and background issues. All accepted files remain local private references.",
     "referenceFilesInspected": 98
+  },
+  "v97RemainingCandidateReview": {
+    "archive": "MANO-V97-reviewed-overlay.zip",
+    "sha256": "84e4a004dec1b6bca61aeddb8c64e7d43284e222f3db9c7a238bda08842eecaf",
+    "reviewed": 66,
+    "internalVisualMatches": 37,
+    "additionalPrivateFiles": 35,
+    "existingReferencesRetained": [
+      "family:bsk-liposofer-forte-30",
+      "family:vivakids-multivitamin-drops-30"
+    ],
+    "holds": 29,
+    "heldKeys": [
+      "family:aptakid-pronutra-3plus-400",
+      "family:biomil-plus-junior-400",
+      "family:kidowit-junior-vitap-500",
+      "family:farabiotic-ramnoflor-sachet-10",
+      "family:farabiotic-atoflor-drops-5",
+      "family:farabiotic-sabular-sachet-10",
+      "family:zist-wellgut-d3-15",
+      "family:zist-wellgut-one-15",
+      "family:zist-wellgut-eczema-30",
+      "family:zist-wellgut-gum-gut-30",
+      "family:zist-wellgut-multi-kids-30",
+      "family:vanda-bonizom-plus-150",
+      "family:apovital-omega3-150",
+      "family:dana-omega3-plus-kids-100",
+      "family:eurhovital-omega3-max-200",
+      "family:apovital-calcium-saft-150",
+      "family:abian-liquo-up-250",
+      "family:meyer-kidicare-200",
+      "family:hydroderm-diaper-75",
+      "family:seagull-babyfirst-urea-6-100",
+      "family:stemcell-kids-hairbody-250",
+      "family:ardene-solaris-newgen-kids-100",
+      "family:hydroderm-baby-sun-spray-100",
+      "family:elvina-kids-sun-spray-150",
+      "family:sina-icough-kids-60",
+      "family:bsk-colief-30",
+      "family:bsk-klevikids-30",
+      "family:chymublock-kimazi-10",
+      "family:nan-comfort"
+    ],
+    "remainingHoldCards": 120,
+    "missingCards": 78,
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Visual review only. Existing exact references retained rather than duplicated. No altered label pixels. Hold unreadable amounts, form/variant mismatch, non-white background, printed human photo, and scientific identity conflicts.",
+    "evidenceLeads": [
+      {
+        "key": "family:farabiotic-ramnoflor-drops-5",
+        "source": "https://farabiotic.com/fa_ir/ramnoflor/",
+        "reported": "50 billion active lyophilized L. rhamnosus per 10 drops; storage claims need current package leaflet reconciliation",
+        "status": "manufacturer_text_corroborated_visual_identity_only"
+      },
+      {
+        "key": "family:farabiotic-sabular-sachet-10",
+        "source": "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "status": "current manufacturer page reports 5 billion active cells per 1 g sachet; reconcile older leaflet and exact marketed label before approving quantitative identity"
+      },
+      {
+        "key": "family:vanda-bonizom-plus-150",
+        "source": "https://ebneyamin.ir/brand/vanda-pharmed/",
+        "status": "carton says oral suspension while market record says syrup; retain pending exact form validation"
+      }
+    ]
   }
 }
