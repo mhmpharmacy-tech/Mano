@@ -1,0 +1,25 @@
+{
+  "stage": "V61",
+  "scope": "30 held groups before 95 missing groups",
+  "rows": [
+    {
+      "key": "base:nan-ha-1",
+      "sourcePage": "https://www.nestle.ir/fa/brands/nan-ha1",
+      "sourceImageUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-h1.png",
+      "observed": "Official Iran site: 400 g; visually inspected Expertpro HA pack with Persian label and 400 g. Direct byte download failed.",
+      "decision": "hold_pending_private_byte_acquisition",
+      "sha256": null
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "sourcePage": "https://fefolfamily.com/products/liposomal/",
+      "observed": "Official 15 mL, two different strengths 7 and 14 mg; exact archived pack strength and flavor still unresolved.",
+      "decision": "hold_pending_strength_and_flavor"
+    }
+  ],
+  "newImages": 0,
+  "clearedHolds": 0,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": false,
+  "reusePermission": "not_independently_verified"
+}
