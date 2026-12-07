@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_source_candidates",
+  "baselineArchive": "MANO-271-triaged-v16-review.zip",
+  "baselineSha256": "6b4b0986c227d5a2c0c5e61e39f385acc3ad40eadc1276111755842313882269",
+  "combinedCoverage": {
+    "catalogProducts": 550,
+    "units": 395,
+    "archiveCandidateUnits": 239,
+    "existingReferences": 15,
+    "calcicareSharedReference": 1,
+    "heldUnits": 25,
+    "missingUnits": 115,
+    "missingMedicineUnits": 79
+  },
+  "verifiedImport": {
+    "fixtureArtifactId": 16016171643,
+    "fixtureCommit": "79e9ff89ebb167a22cc8b0f644025136ce26536f",
+    "fixtureCount": 50,
+    "importerSha256": "0571b3f0b48077dc764aeecf0d7decca156fe609abd4b13e7ceda058b9f43c97",
+    "staged": 235,
+    "aliases": 31,
+    "unitTestsPassed": 7,
+    "overlaySha256": "24247710f00fe239d467f398193de9b6d85a9a752762445adac507603963e8f1",
+    "overlayBytes": 8471658
+  },
+  "rows": [
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+      "scope": "Darou Pakhsh ketoconazole topical cream 2% 30 g; actual manufacturer pack front observed, not shampoo/lotion",
+      "pages": [
+        "https://dppharma.com/products/detail/ketoconazole-cream2-/"
+      ],
+      "directImage": "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%88%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
+      "sourceVisualReviewed": true,
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ciplex-sina-5",
+      "scope": "Ciplex ophthalmic drops 0.3% 5 mL; do not accept ophthalmic ointment or 10 mL pack for exact identity",
+      "pages": [
+        "https://pillix.ir/medicine/med-ldf7",
+        "https://www.daroosazi.com/drug-brands/ciplex-oph-drop/"
+      ],
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:clobiotic-sina-5",
+      "scope": "Chlobiotic 0.5% ophthalmic drops 5 mL; not 10 mL",
+      "pages": [
+        "https://pillix.ir/medicine/med-31kb",
+        "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/"
+      ],
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:ketoftalmic-sina-5",
+      "scope": "Ketoftalmic ophthalmic drops 0.025% 5 mL; not oral ketotifen",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-کتوفتالمیک-0-25-میلی-گرم-میلی-لیتر-5-می/",
+        "https://pillix.ir/medicine/med-z20e"
+      ],
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:olantin-sina-5",
+      "scope": "Olantin ophthalmic drops 0.1% 5 mL",
+      "pages": [
+        "https://www.daroosazi.com/drug-brands/olantin-5mg-5ml-oph-drop/",
+        "https://pillix.ir/medicine/med-ewd1"
+      ],
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "scope": "Exidel pimecrolimus 1% cream 30 g Aburaihan; no Pimoderm substitution",
+      "pages": [
+        "https://pillix.ir/medicine/med-5tq6"
+      ],
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:betamethasone-aburaihan-cream-15",
+      "scope": "Betamethasone valerate cream 0.1% 15 g Aburaihan; not ointment or other ester",
+      "pages": [
+        "https://pillix.ir/medicine/med-ojo5"
+      ],
+      "identityCheck": "Review actual package image and strength/form/net content. Reject non-product icons, generic diagrams, retailer marks and wrong variants. No clinical, label, rights or public runtime approval.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "completedAcquisition": {
+    "runId": 47717805851,
+    "artifactId": 16016252158,
+    "attempted": 7,
+    "acquired": 0,
+    "added": 0,
+    "results": [
+      {
+        "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "result": "direct manufacturer image HTTP 404"
+      },
+      {
+        "productKey": "family:ciplex-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:clobiotic-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:ketoftalmic-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:olantin-sina-5",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:exidel-aburaihan-cream-30",
+        "result": "no candidates in metadata-only parser"
+      },
+      {
+        "productKey": "family:betamethasone-aburaihan-cream-15",
+        "result": "no candidates in metadata-only parser"
+      }
+    ],
+    "limitations": "Product gallery images were not read by metadata-only parser. A later reviewed Pillix page exposed packaging links to irc.fda.gov.ir; actual attachment bytes remain unverified. Do not repeat the identical metadata-only queries."
+  }
+}
