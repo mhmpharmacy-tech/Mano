@@ -103,7 +103,23 @@ import org.json.JSONObject
     Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
     if(!identityRegistryReady)Text("رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.",style=MaterialTheme.typography.bodySmall)
     TextButton(enabled=identityRegistryReady,onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای فشرده همه دسته‌ها")}
-    if(formulationView&&identityRegistryReady){
+    if(chosen.isNotEmpty()){
+     Text("انتخاب فعلی: "+chosen.mapNotNull{k->items.find{it.optString("key")==k}?.optString("name")}.joinToString(" / "),style=MaterialTheme.typography.bodySmall)
+     TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}
+    }
+    if (!identityRegistryReady) { /* Keep selection and comparisons locked until the identity registry is valid. */ }
+    else if (chosen.any{k->nativeCatalogIdentityConflict(k,catalogRegistry)!=null||items.none{it.optString("key")==k&&it.optString("sourceStatus")!="conflict"}}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
+    else if (chosen.size == 2) {
+     val chosenProducts = chosen.mapNotNull{k->items.find{it.optString("key")==k}}
+     NativeIngredientOverlap(chosenProducts)
+     NativeCatalogHiddenOverlapPanel(chosenProducts)
+     val pair = chosenProducts
+     if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
+      NativeEvidenceComparison(pair, states)
+     } else Text("مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.")
+    }
+    val exactLookup=rows.any{it.optString("id").equals(query.trim(),ignoreCase=true)}
+    if(formulationView&&identityRegistryReady&&!exactLookup){
      val exactReferences=remember(context){runCatching{JSONObject(context.assets.open("family-reference-photos.json").bufferedReader().use{it.readText()})}.getOrNull()}
      val formulations=remember(rows,catalogRegistry,ownerScope){nativeCompactCatalogEntries(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet(),ownerScope)}
      Text("${formulations.size} کارت؛ داروها گروه‌بندی شده و سایر فرآورده‌ها مستقل هستند. فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
@@ -124,6 +140,7 @@ import org.json.JSONObject
       members.forEach{p->
        val key=p.getString("key")
        TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.optString("name"),fontWeight=if(g==null)FontWeight.Bold else FontWeight.Normal)}
+       Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&p.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
        if(detail==key) androidx.compose.runtime.key(key) {
         UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),sourceItems,items)
         manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
@@ -140,26 +157,11 @@ import org.json.JSONObject
     Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
     if(gap in setOf("clinical_unlinked","linked_missing_strength")&&clinicalGaps==null)Text("رجیستر علمی در دسترس یا معتبر نیست؛ صف علمی قابل محاسبه نیست.")
     else if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
-    if(chosen.isNotEmpty()){
-     Text("انتخاب فعلی: "+chosen.mapNotNull{k->items.find{it.optString("key")==k}?.optString("name")}.joinToString(" / "),style=MaterialTheme.typography.bodySmall)
-     TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}
-    }
-    if (!identityRegistryReady) { /* Keep selection and comparisons locked until the identity registry is valid. */ }
-    else if (chosen.any{nativeCatalogIdentityConflict(it,catalogRegistry)!=null}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
-    else if (chosen.size == 2) {
-     val chosenProducts = chosen.mapNotNull{k->items.find{it.optString("key")==k}}
-     NativeIngredientOverlap(chosenProducts)
-     NativeCatalogHiddenOverlapPanel(chosenProducts)
-     val pair = chosenProducts
-     if (pair.size == 2 && comparableEvidence(pair[0], pair[1])) {
-      NativeEvidenceComparison(pair, states)
-     } else Text("مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.")
-    }
     rows.drop(page*12).take(12).forEach{p->
      val key=p.getString("key")
      TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.getString("name"),fontWeight=FontWeight.Bold)}
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
-     Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
+     Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&p.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
       UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),sourceItems,items)
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }

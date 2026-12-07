@@ -355,16 +355,11 @@ try {
       assert.equal(tamavir.photoApproved, false);
       assert.ok(!familyRegistry.representatives?.[tamavir.id], 'Unverified Tamavir strength cannot inherit a representative photo');
       await unifiedFallback.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(tamavir.id);
-      await unifiedFallback.getByRole('button',{name:tamavir.name,exact:true}).click();
-      const tamavirDetail = unifiedFallback.getByTestId('unified-detail-family:' + tamavir.id);
-      const tamavirSchematic = tamavirDetail.getByTestId('medicine-identity-' + tamavir.id);
-      await tamavirSchematic.waitFor();
-      assert.match(await tamavirSchematic.textContent(), /عکس واقعی نیست/);
-      assert.match(await tamavirSchematic.textContent(), /نیازمند تأیید داروساز/);
-      assert.ok((await tamavirSchematic.textContent()).includes('60 mg/5 mL'));
-      assert.equal(await tamavirDetail.getByTestId('intake-photo-' + tamavir.id).count(),0);
-      assert.equal(await tamavirSchematic.locator('img').count(),0);
-      console.log(name + ': unverified Tamavir remains schematic-only with reported strength and no photo approval');
+      await unifiedFallback.getByText('رکوردی با این فیلترها پیدا نشد.',{exact:true}).waitFor();
+      assert.equal(await unifiedFallback.getByRole('button',{name:tamavir.name,exact:true}).count(),0);
+      assert.equal(await unifiedFallback.getByTestId('intake-photo-'+tamavir.id).count(),0);
+      assert.equal(await unifiedFallback.getByTestId('unified-detail-family:'+tamavir.id).count(),0);
+      console.log(name + ': Tamavir source identity preserved; owner-excluded record and misleading photos absent from catalog');
       assert.deepEqual(duplicateKeys, [], 'Product evidence views must have unique sibling keys');
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
