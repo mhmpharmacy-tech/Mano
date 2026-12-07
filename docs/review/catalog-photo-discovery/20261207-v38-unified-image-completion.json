@@ -20,9 +20,9 @@
   ],
   "counts": {
     "identity_hold": 5,
-    "no_file": 86,
-    "selected_private": 25,
-    "watermark_hold": 27
+    "no_file": 85,
+    "selected_private": 27,
+    "watermark_hold": 26
   },
   "rows": [
     {
@@ -1606,19 +1606,27 @@
         "family:ketoconazole-daroupakhsh-cream-30"
       ],
       "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
-      "state": "no_file",
+      "state": "selected_private",
       "sourcePages": [
         "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
         "https://pillix.ir/medicine/med-m6ck"
       ],
-      "evidence": null,
-      "newDirectSource": {
-        "url": "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
-        "page": "https://dppharma.com/products/detail/ketoconazole-cream2-/",
-        "observed": "Official manufacturer pack photograph: Ketoconazole 2%, topical cream, 30 grams, Darou Pakhsh; no external watermark visible.",
-        "state": "web_visually_inspected_bytes_not_acquired",
-        "photoApproved": false
-      }
+      "evidence": [
+        {
+          "key": "family:ketoconazole-daroupakhsh-cream-30",
+          "sha256": "ef5fa04baffb4ecd96c82f61fcb292c68ab359e2398153bbc42a2949bb0fb32c",
+          "width": 507,
+          "height": 436,
+          "sourceImageUrl": "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
+          "observed": "Darou Pakhsh, topical cream 2%, 30 grams visible",
+          "decision": "selected_private",
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "runtimeImported": false,
+          "sourceArtifact": 16058600921,
+          "sourceRun": 47816081712
+        }
+      ]
     },
     {
       "key": "family:ketoconazole-behvazan-shampoo-100",
@@ -2890,7 +2898,7 @@
       "memberKeys": [
         "base:sanostol-plus-iron"
       ],
-      "state": "watermark_hold",
+      "state": "selected_private",
       "sourcePages": [
         "https://api.sabads.com/api/v1/media/01KXWHWKMVGAQKWP5XNA490FXJ/variants/product_main",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
@@ -2907,15 +2915,22 @@
           "labelVerified": false,
           "clinicalApproved": false,
           "runtimeImported": false
+        },
+        {
+          "key": "base:sanostol-plus-iron",
+          "sha256": "a54fcb8616a3b3268541b5d02d72b23eb749f63e8c203b59f376fdbe9dcea748",
+          "width": 720,
+          "height": 720,
+          "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWHWKMVGAQKWP5XNA490FXJ/variants/product_main",
+          "observed": "Persian Sanostol Plus Iron 155 mL carton, no external watermark; human figures are printed carton artwork only",
+          "decision": "selected_private",
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "runtimeImported": false,
+          "sourceArtifact": 16058600921,
+          "sourceRun": 47816081712
         }
-      ],
-      "newDirectSource": {
-        "url": "https://api.sabads.com/api/v1/media/01KXWHWKMVGAQKWP5XNA490FXJ/variants/product_main",
-        "page": "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
-        "observed": "Persian pack, Sanostol multivitamin with iron (Plus), 155 mL, orange carton. No external watermark visible. Human figures only as printed artwork on original carton.",
-        "state": "web_visually_inspected_bytes_not_acquired",
-        "photoApproved": false
-      }
+      ]
     },
     {
       "key": "family:bb-cold-goldaru",
@@ -3207,5 +3222,10 @@
     "newApprovedImages": 0,
     "newDirectPackReferences": 1,
     "reason": "LF wrong indication and unrelated collage with unsupported strengths. Prior 13 reconstruction candidates remain private."
+  },
+  "latestReconciliation": {
+    "stage": "V48",
+    "basedOn": "V47",
+    "sourceArtifact": 16058600921
   }
 }
