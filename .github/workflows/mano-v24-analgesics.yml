@@ -1,0 +1,67 @@
+name: MANO V24 analgesic references
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261207-v24-analgesic-packshots.json'
+      - '.github/workflows/mano-v24-analgesics.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: |
+          python - <<'PY'
+          import json, hashlib, importlib.util, os
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from concurrent.futures import ThreadPoolExecutor
+          spec=importlib.util.spec_from_file_location("acquire",Path("scripts/photo-review/acquire-discovered-catalog-batch0.py"))
+          a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+          allowed={"dppharma.com","kimiakalarazi.com"}
+          a.HOSTS.update(allowed)
+          d=json.loads(Path("docs/review/catalog-photo-discovery/20261207-v24-analgesic-packshots.json").read_text())
+          catalog={x["key"]:x for x in json.loads(Path("src/data/clinical-rules/unified-product-review.json").read_text())["items"]}
+          assert len(d["rows"])==len({r["key"] for r in d["rows"]})==6
+          def group(key):
+              i=catalog[key]["reportedIdentity"]
+              return (i["active"],i["form"],i["strength"])
+          assert len({group(r["key"]) for r in d["rows"]})==6
+          out=Path(os.environ["RUNNER_TEMP"])/"v24"
+          (out/"originals").mkdir(parents=True)
+          def fetch(pair):
+              i,r=pair
+              assert r["key"] in catalog and all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported"))
+              assert not r.get("sourceKey") or r["sourceKey"] in catalog
+              r=dict(r,status="identity_only")
+              if not r.get("url"):return r
+              h=urlsplit(r["page"]).hostname
+              assert h in allowed and urlsplit(r["url"]).hostname==h
+              try:
+                  raw,fmt,w,ht,final=a.acquire(r["url"],h)
+                  if hashlib.sha256(raw).hexdigest()!=r["originalSha256"]:raise ValueError("source changed since visual verification")
+                  if min(w,ht)<300:raise ValueError("insufficient resolution")
+                  name="originals/"+str(i)+"-"+r["key"].replace(":","--")+"."+a.FORMATS[fmt]
+                  (out/name).write_bytes(raw)
+                  r.update(file=name,sha256=hashlib.sha256(raw).hexdigest(),width=w,height=ht,finalUrl=final,status="private_candidate_unreviewed")
+              except (OSError,ValueError) as e:r.update(status="not_acquired",error=str(e)[:250])
+              return r
+          with ThreadPoolExecutor(max_workers=3) as pool:rows=list(pool.map(fetch,enumerate(d["rows"])))
+          report=dict(mode="private_review_only",groupCount=6,originalFilesAcquired=sum("file" in r for r in rows),approvedPhotos=0,rows=rows)
+          (out/"acquisition-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({k:v for k,v in report.items() if k!="rows"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v24-analgesic-private
+          path: ${{ runner.temp }}/v24/
+          retention-days: 7
+          if-no-files-found: error
