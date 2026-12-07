@@ -1,0 +1,70 @@
+name: MANO V33 repository-wide image duplicate audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v33-image-duplicate-audit.yml'
+      - 'docs/review/catalog-photo-discovery/20261207-v33-front-identity-verification.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Compare exact and perceptual hashes against tracked raster assets
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          from collections import defaultdict
+          from PIL import Image, ImageOps
+          Image.MAX_IMAGE_PIXELS=20_000_000
+          refs={
+              "base:guigoz-1":("9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e","0f3b3b290f333b2b"),
+              "family:supramil-3-400":("dd243ad55198fb51022bb61e0796f4f4b4c6224bda7b3c272aef36a7a926db61","0f97971717070f00"),
+          }
+          paths=[Path(os.fsdecode(p)) for p in subprocess.check_output(["git","ls-files","-z"]).split(b"\0") if p]
+          paths=[p for p in paths if p.suffix.lower() in {".jpg",".jpeg",".png",".webp",".gif",".bmp",".avif",".tif",".tiff"}]
+          digests=defaultdict(list)
+          matches={key:{"exact":[],"near":[]} for key in refs}
+          skipped=[]; decoded=0
+          for p in paths:
+              try:
+                  if p.is_symlink() or p.stat().st_size>30_000_000:raise ValueError("symlink or size limit")
+                  raw=p.read_bytes()
+                  if raw.startswith(b"version https://git-lfs.github.com/spec/v1"):raise ValueError("LFS pointer, bytes absent")
+                  sha=hashlib.sha256(raw).hexdigest()
+                  digests[sha].append(str(p))
+                  with Image.open(p) as original:
+                      im=ImageOps.exif_transpose(original).convert("RGBA")
+                      bg=Image.new("RGBA",im.size,"white");bg.alpha_composite(im)
+                      g=bg.convert("L").resize((9,8),Image.Resampling.LANCZOS)
+                      px=list(g.getdata())
+                      dh=sum((px[y*9+x]>px[y*9+x+1])<<(y*8+x) for y in range(8) for x in range(8))
+                  decoded+=1
+                  for key,(target,h) in refs.items():
+                      if sha==target:matches[key]["exact"].append(str(p))
+                      distance=(dh^int(h,16)).bit_count()
+                      if distance<=8:matches[key]["near"].append({"path":str(p),"distance":distance})
+              except (OSError,ValueError,Image.DecompressionBombError) as e:
+                  skipped.append({"path":str(p),"reason":str(e)[:160]})
+          result={"mode":"private_review_only","trackedRasterFiles":len(paths),"decoded":decoded,"skipped":skipped,"matches":matches,"repositoryExactDuplicateSets":[v for v in digests.values() if len(v)>1],"limitations":["Only tracked raster bytes in checked-out repository; external archives and LFS pointers are not included.","Perceptual similarity is a review flag, not proof of identity.","No automatic deduplication, deletion, or runtime approval."]}
+          out=Path(os.environ["RUNNER_TEMP"])/"v33-duplicate-audit.json"
+          out.write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps({"tracked":len(paths),"decoded":decoded,"skipped":len(skipped),"matches":matches},ensure_ascii=False))
+          assert paths and decoded, "No image evidence available"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v33-repository-image-duplicate-audit
+          path: ${{ runner.temp }}/v33-duplicate-audit.json
+          if-no-files-found: error
+          retention-days: 7
