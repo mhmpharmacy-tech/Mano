@@ -115,4 +115,35 @@ class UnifiedNativeCatalogValidationTest {
   assertTrue(nonMedicines.any{it.optString("group")=="supplement"})
   for(row in nonMedicines)assertTrue(com.example.ui.screens.nativeReportedBrandGroup(row,rows,registry).isEmpty())
  }
+ @Test fun compactCardsKeepStrengthsSeparateAndSourceEvidenceExplicit(){
+  val scope=read("owner-catalog-scope-v71")
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val visible=com.example.ui.screens.ownerScopedNativeCatalogRows(rows,scope)
+  assertEquals(538,visible.size)
+  val cards=com.example.ui.screens.nativeCompactMedicineCards(visible,emptySet(),scope)
+  val card=cards.first{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:mahbaflu-30"}}}
+  assertTrue(card.strengths.any{it.strength=="30 mg"})
+  assertTrue(card.strengths.any{it.strength=="75 mg"})
+  assertTrue(card.additionalStrengths.any{it.optString("strength")=="45 mg"})
+  val drops=cards.single{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:simethicone-amin"}}}
+  assertEquals("دایمتیکون (قطره خوراکی)",drops.title)
+  assertEquals(550,rows.size)
+ }
+ @Test fun compactCatalogRetainsEveryVisibleRecordInAllCategories(){
+  val scope=read("owner-catalog-scope-v71")
+  val source=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val rows=com.example.ui.screens.ownerScopedNativeCatalogRows(source,scope)
+  val registry=read("catalog-storage-brand-review")
+  val conflicts=registry.getJSONArray("identityConflicts")
+  val keys=(0 until conflicts.length()).map{conflicts.getJSONObject(it).getString("key")}.toSet()
+  for(group in listOf("all")+rows.map{it.optString("group")}.distinct()){
+   val filtered=rows.filter{group=="all"||it.optString("group")==group}
+   val entries=com.example.ui.screens.nativeCompactCatalogEntries(filtered,keys,scope)
+   val actual=entries.flatMap{e->e.card?.strengths?.flatMap{it.members}?:listOfNotNull(e.product)}
+   assertEquals(filtered.map{it.getString("key")}.sorted(),actual.map{it.getString("key")}.sorted())
+   assertEquals(filtered.count{it.optString("group")!="medicine"},entries.count{it.product!=null&&it.product.optString("group")!="medicine"})
+  }
+  assertTrue(com.example.ui.screens.nativeCompactCatalogEntries(rows,keys,scope).size<rows.size)
+  assertEquals(550,source.size)
+ }
 }

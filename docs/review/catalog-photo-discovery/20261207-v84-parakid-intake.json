@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "stage": "V84",
+  "mode": "pending_intake_review_only",
+  "products": [
+    {
+      "id": "parakid-alhavi-susp-120",
+      "key": "family:parakid-alhavi-susp-120",
+      "category": "medicine",
+      "name": "پاراکید الحاوی — استامینوفن سوسپانسیون خوراکی 120 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "الحاوی",
+      "drugGroup": "analgesic",
+      "source": "https://pillix.ir/medicine/med-hx2g",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "الحاوی"
+      },
+      "reportedLicenseExpiry": "1404/10/20",
+      "licenseCurrentVerified": false,
+      "irc": null,
+      "stock": "unknown",
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "photoApproval": null,
+      "ownerVisualApproved": true,
+      "imageOrigin": "reference_reconstruction",
+      "localReviewFilename": "parakid-suspension-preview.png",
+      "repositoryImagePath": null,
+      "productionDisplayAllowed": false
+    },
+    {
+      "id": "parakid-alhavi-drops-15",
+      "key": "family:parakid-alhavi-drops-15",
+      "category": "medicine",
+      "name": "پاراکید الحاوی — استامینوفن سوسپانسیون قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "brand": "الحاوی",
+      "drugGroup": "analgesic",
+      "source": "https://pillix.ir/medicine/med-xrig",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "100 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "الحاوی"
+      },
+      "reportedLicenseExpiry": "1405/12/27",
+      "licenseCurrentVerified": false,
+      "irc": null,
+      "stock": "unknown",
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "photoApproval": null,
+      "ownerVisualApproved": true,
+      "imageOrigin": "reported_real_packshot",
+      "localReviewFilename": null,
+      "repositoryImagePath": null,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "notes": [
+    "Reported expiry for suspension is past; independent current authorization check required before promotion.",
+    "Keep drops suspension distinct from solution drops. No runtime import; source count remains 550.",
+    "Public repository; private image files not committed."
+  ]
+}

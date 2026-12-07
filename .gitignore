@@ -40,3 +40,7 @@ firebase.web.generated.json
 
 # V58 visual-match private overlay (legacy date prefix for native viewer compatibility).
 /docs/review/packshots/20261206-v58private/
+
+# V83 visual review only; keep candidate bytes private.
+/docs/review/packshots/20261207-v83private/
+/docs/review/packshots/.v83private-*/

@@ -545,3 +545,43 @@ test('direct comparison and brand grouping cannot bypass recorded identity confl
  assert.equal(groups.find(g=>g.members.some(x=>x.key===adult))?.members.length,1);
  assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);
 });
+
+import {ownerCatalogVisibleProducts} from './unifiedProductReview.ts';
+test('owner catalog scope hides only requested records without modifying source evidence',()=>{
+ const visible=ownerCatalogVisibleProducts(d.items);
+ assert.equal(d.items.length,550);
+ assert.equal(visible.length,538);
+ assert.ok(!visible.some(p=>p.key==='family:ciprofloxacin-irandarou-ointment-5'||p.key==='family:cofex-toliddaru-60'||p.key==='family:ibuprofen-kharazmi-40'));
+ assert.ok(visible.some(p=>p.key==='family:tobradex-reza-5'));
+ assert.ok(visible.some(p=>p.key==='family:combiprasal-pars-neb-2p5'));
+ assert.ok(visible.find(p=>p.key==='family:ciplex-sina-5')?.name.startsWith('سیپروفلوکساسین'));
+ assert.equal(visible.find(p=>p.key==='family:ciplex-sina-5')?.reportedIdentity,d.items.find(p=>p.key==='family:ciplex-sina-5')?.reportedIdentity);
+ assert.equal(validate(),true);
+});
+
+import {compactMedicineCards} from './unifiedProductReview.ts';
+test('compact medication display preserves strength and identity boundaries',()=>{
+ const cards=compactMedicineCards(ownerCatalogVisibleProducts(d.items));
+ const c=cards.find(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:mahbaflu-30')));assert.ok(c);
+ assert.ok(c.strengths.some(g=>g.strength==='30 mg'));assert.ok(c.strengths.some(g=>g.strength==='75 mg'));
+ assert.ok(c.additionalStrengths.some(e=>e.strength==='45 mg'&&e.status==='manufacturer_reference_not_yet_catalog_record'));
+ const drops=cards.filter(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:simethicone-amin')));assert.equal(drops.length,1);assert.equal(drops[0].title,'دایمتیکون (قطره خوراکی)');
+ const c2=cards.find(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:clavicillin-kowsar')));assert.ok(c2);assert.equal(c2.strengths.length,2);
+ assert.equal(validate(),true);
+});
+
+import {compactCatalogEntries,compactCardRepresentative} from './unifiedProductReview.ts';
+test('compact catalog covers every visible record in all categories exactly once',()=>{
+ const visible=ownerCatalogVisibleProducts(d.items);
+ for(const filter of ['all',...Object.keys(d.groups)]){
+  const rows=visible.filter(p=>filter==='all'||p.group===filter);
+  const entries=compactCatalogEntries(rows);
+  const represented=entries.flatMap(e=>e.kind==='individual'?[e.product]:e.card.strengths.flatMap(g=>g.members));
+  assert.deepEqual(represented.map(p=>p.key).sort(),rows.map(p=>p.key).sort());
+  assert.equal(new Set(entries.map(e=>e.key)).size,entries.length);
+  assert.equal(entries.filter(e=>e.kind==='individual'&&e.product.group!=='medicine').length,rows.filter(p=>p.group!=='medicine').length);
+  for(const e of entries){const rep=compactCardRepresentative(e);if(rep){assert.equal(e.kind,'medicine');assert.ok(e.kind==='medicine'&&e.card.strengths.some(g=>g.members.some(p=>p.key===rep.key)));assert.equal(rep.photoApproved,false);}}
+ }
+ const entries=compactCatalogEntries(visible);assert.ok(entries.length<visible.length);
+ assert.equal(validate(),true);
+});

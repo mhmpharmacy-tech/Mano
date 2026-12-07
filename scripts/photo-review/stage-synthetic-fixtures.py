@@ -74,3 +74,21 @@ def archived(p, label, aliases=()):
 entries=[archived(primary,"PRIVATE FIXTURE C",[alias["key"],exact["key"]]),archived(exact,"PRIVATE FIXTURE D")]
 (private/"manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=entries),ensure_ascii=False,indent=2)+"\n")
 print("Staged two additional synthetic private archive images; no product approval.")
+
+# V83 compact-card fixture: explicitly synthetic, never upload or deploy.
+v83 = root / "docs/review/packshots/20261207-v83private"
+if v83.exists():
+    raise SystemExit("Refusing to overwrite V83 local private overlay")
+v83.mkdir()
+key = "family:mahbaflu-75"
+assert key in by_key
+with Image.open(BytesIO(picture("PRIVATE V83 FIXTURE E"))) as img:
+    img = img.resize((800, 800))
+    buf = BytesIO()
+    img.save(buf, "PNG")
+raw = buf.getvalue()
+filename = "synthetic-compact-fixture.png"
+(v83 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=800,height=800,sha256=hashlib.sha256(raw).hexdigest(),origin="owner_approved_reconstruction_preview",ownerVisualApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v83 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+print("Staged explicitly synthetic V83 fixture for compact-card rendering and production bundle exclusion.")

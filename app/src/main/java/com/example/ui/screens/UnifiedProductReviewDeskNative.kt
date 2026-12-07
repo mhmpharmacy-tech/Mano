@@ -13,6 +13,7 @@ import com.example.domain.util.validateBaseReportedIdentity
 import com.example.ui.components.SectionCard
 import com.example.ui.components.ApprovedPackagePhoto
 import com.example.ui.components.PreservedPackshotEvidence
+import com.example.ui.components.PrivateCompactPackshot
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import org.json.JSONArray
@@ -22,7 +23,7 @@ import org.json.JSONObject
  val context=LocalContext.current
  val data=remember(context){runCatching{JSONObject(context.assets.open("unified-product-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  var expanded by remember{mutableStateOf(false)}
- var formulationView by remember{mutableStateOf(false)}
+ var formulationView by remember{mutableStateOf(true)}
  var query by remember{mutableStateOf("")}
  var group by remember{mutableStateOf("all")}
  var menu by remember{mutableStateOf(false)}
@@ -37,11 +38,13 @@ import org.json.JSONObject
  var chosen by remember{mutableStateOf(emptyList<String>())}
  val base=remember(context){runCatching{JSONObject(context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val family=remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val items=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+ val sourceItems=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+ val ownerScope=remember(context){runCatching{JSONObject(context.assets.open("owner-catalog-scope-v71.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val items=remember(sourceItems,ownerScope){ownerScopedNativeCatalogRows(sourceItems,ownerScope)}
  val catalogRegistry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val identityRegistryReady=remember(catalogRegistry,items){nativeIdentityRegistryReady(catalogRegistry,items)}
+ val identityRegistryReady=remember(catalogRegistry,sourceItems){nativeIdentityRegistryReady(catalogRegistry,sourceItems)}
  val clinicalRegistry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val clinicalGaps=remember(items,clinicalRegistry){nativeClinicalReviewGaps(items,clinicalRegistry)}
+ val clinicalGaps=remember(sourceItems,clinicalRegistry){nativeClinicalReviewGaps(sourceItems,clinicalRegistry)}
 
  val manufacturerFacts = remember(family,items) {
   val sources = family?.optJSONArray("products")
@@ -92,7 +95,7 @@ import org.json.JSONObject
   if(expanded){
    if(items.isEmpty())Text("رجیستر در دسترس یا معتبر نیست.")
    else {
-    Text("${items.size} رکورد منبع؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
+    Text("${items.size} رکورد نمایشی؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
     OutlinedTextField(query,{query=it.take(100);page=0;detail=""},label={Text("جست‌وجوی نام، ترکیب، غلظت یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
     Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;detail="";menu=false})}}}
     Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;detail="";statusMenu=false})}}}
@@ -100,28 +103,13 @@ import org.json.JSONObject
     Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;detail="";gapMenu=false})}}}
     Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
     if(!identityRegistryReady)Text("رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.",style=MaterialTheme.typography.bodySmall)
-    TextButton(enabled=identityRegistryReady,onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای ساده‌شده گروه‌های دارویی")}
-    if(formulationView&&identityRegistryReady){
-     val formulations=remember(rows,catalogRegistry){nativeMedicineFormulationGroups(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet())}
-     Text("${formulations.size} گروه دارویی در فیلتر فعلی؛ فقط بازبینی، نه فهرست تأییدشده برای مصرف.",style=MaterialTheme.typography.bodySmall)
-     formulations.drop(page*12).take(12).forEach{g->
-      Text(g.active+" · "+g.form+" · "+g.strength,fontWeight=FontWeight.Bold)
-      Text("${g.members.size} رکورد منبع",style=MaterialTheme.typography.bodySmall)
-      Text(g.verifiedBrands.mapNotNull{it.optJSONObject("reportedIdentity")?.opt("manufacturer") as? String}.distinct().joinToString("، ").ifBlank{"هنوز شرکت دارای برچسب تأییدشده ثبت نشده است."},style=MaterialTheme.typography.bodySmall)
-      Text("عکس نماینده: در انتظار تطبیق؛ شرایط نگهداری و آماده‌سازی هر فرآورده مستقل است.",style=MaterialTheme.typography.bodySmall)
-      HorizontalDivider()
-     }
-     Row{TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<formulations.size,onClick={page++}){Text("بعدی")}}
-    }else{
-    Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
-    if(gap in setOf("clinical_unlinked","linked_missing_strength")&&clinicalGaps==null)Text("رجیستر علمی در دسترس یا معتبر نیست؛ صف علمی قابل محاسبه نیست.")
-    else if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
+    TextButton(enabled=identityRegistryReady,onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای فشرده همه دسته‌ها")}
     if(chosen.isNotEmpty()){
      Text("انتخاب فعلی: "+chosen.mapNotNull{k->items.find{it.optString("key")==k}?.optString("name")}.joinToString(" / "),style=MaterialTheme.typography.bodySmall)
      TextButton(onClick={chosen=emptyList()}){Text("پاک کردن انتخاب")}
     }
     if (!identityRegistryReady) { /* Keep selection and comparisons locked until the identity registry is valid. */ }
-    else if (chosen.any{nativeCatalogIdentityConflict(it,catalogRegistry)!=null}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
+    else if (chosen.any{k->nativeCatalogIdentityConflict(k,catalogRegistry)!=null||items.none{it.optString("key")==k&&it.optString("sourceStatus")!="conflict"}}) Text("مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.")
     else if (chosen.size == 2) {
      val chosenProducts = chosen.mapNotNull{k->items.find{it.optString("key")==k}}
      NativeIngredientOverlap(chosenProducts)
@@ -131,13 +119,55 @@ import org.json.JSONObject
       NativeEvidenceComparison(pair, states)
      } else Text("مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.")
     }
+    val exactLookup=rows.any{it.optString("id").equals(query.trim(),ignoreCase=true)}
+    if(formulationView&&identityRegistryReady&&!exactLookup){
+     val exactReferences=remember(context){runCatching{JSONObject(context.assets.open("family-reference-photos.json").bufferedReader().use{it.readText()})}.getOrNull()}
+     val formulations=remember(rows,catalogRegistry,ownerScope){nativeCompactCatalogEntries(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet(),ownerScope)}
+     Text("${formulations.size} کارت؛ داروها گروه‌بندی شده و سایر فرآورده‌ها مستقل هستند. فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
+     formulations.drop(page*12).take(12).forEach{entry->
+      val g=entry.card
+      val members=if(g==null)listOfNotNull(entry.product) else g.strengths.flatMap{it.members}
+      if(g!=null){
+       Text(g.title,fontWeight=FontWeight.Bold)
+       val representative=nativeCompactCardRepresentative(entry,exactReferences,ownerScope)
+       if(representative!=null){
+        ApprovedPackagePhoto(category=representative.optString("sourceCategory"),productId=representative.optString("id"),name=representative.optString("name"),family=true,identity=representative.optJSONObject("reportedIdentity"))
+        Text("مرجع بسته نماینده: "+representative.optJSONObject("reportedIdentity")?.optString("strength").orEmpty()+"؛ نه تصویر تمام قدرت‌ها.",style=MaterialTheme.typography.bodySmall)
+       }else {
+        val preferred=ownerScope?.optJSONObject("compactCatalogPolicy")?.optJSONArray("preferredRepresentativeKeys")
+        PrivateCompactPackshot(members,(0 until (preferred?.length()?:0)).mapNotNull{preferred?.optString(it)})
+       }
+       g.strengths.forEach{v->Text(v.strength+" — "+v.members.map{it.optString("name").substringBefore(" — ").substringBefore("،").trim()}.filter{it.isNotBlank()}.distinct().joinToString("، "),style=MaterialTheme.typography.bodySmall)}
+       g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
+       Text("قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
+      }
+      members.forEach{p->
+       val key=p.getString("key")
+       TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.optString("name"),fontWeight=if(g==null)FontWeight.Bold else FontWeight.Normal)}
+       Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&p.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
+       if(detail==key) androidx.compose.runtime.key(key) {
+        UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),sourceItems,items)
+        manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
+        HistoricalRecallPanel(key)
+        QuantitativeEvidenceNative(key)
+        IngredientReferenceNative(p)
+        CounselingReviewDeskNative(productName=p.getString("name"))
+       }
+      }
+      HorizontalDivider()
+     }
+     Row{TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<formulations.size,onClick={page++}){Text("بعدی")}}
+    }else{
+    Text("${rows.size} نتیجه؛ هیچ عکس یا دوز جدیدی تأیید نشده",style=MaterialTheme.typography.bodySmall)
+    if(gap in setOf("clinical_unlinked","linked_missing_strength")&&clinicalGaps==null)Text("رجیستر علمی در دسترس یا معتبر نیست؛ صف علمی قابل محاسبه نیست.")
+    else if(rows.isEmpty())Text("رکوردی با این فیلترها پیدا نشد.")
     rows.drop(page*12).take(12).forEach{p->
      val key=p.getString("key")
      TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.getString("name"),fontWeight=FontWeight.Bold)}
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
-     Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
+     Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&p.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
-      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),items)
+      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),sourceItems,items)
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
       HistoricalRecallPanel(key)
       QuantitativeEvidenceNative(key)
@@ -346,7 +376,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  return (0 until rows.length()).mapNotNull{rows.optJSONObject(it)}.firstOrNull{r->r.optString("key")==key&&r.optString("status")=="unresolved"&&r.opt("clinicalApproved")==false&&r.optString("reason").isNotBlank()&&r.optJSONArray("sources")?.let{refs->refs.length()>0&&(0 until refs.length()).all{refs.optString(it).startsWith("https://")}}==true}
 }
 
-@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>){
+@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>,visibleItems:List<JSONObject>){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
@@ -391,7 +421,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
    }
   }
  }
- val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
+ val related=remember(p,items,registry,visibleItems){val byKey=visibleItems.associateBy{it.optString("key")};nativeReportedBrandGroup(p,items,registry).mapNotNull{byKey[it.optString("key")]}}
  val representative=related.firstOrNull()?:p
  val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
  ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
@@ -714,4 +744,55 @@ internal fun nativeIdentityRegistryReady(registry:JSONObject?,rows:List<JSONObje
   if(key !in keys||!seen.add(key)||nativeCatalogIdentityConflict(key,registry)==null)return false
  }
  return true
+}
+
+
+// The owner scope affects the catalog view only; source evidence stays intact.
+internal fun ownerScopedNativeCatalogRows(rows:List<JSONObject>,scope:JSONObject?):List<JSONObject>{
+ if(scope?.optInt("schemaVersion")!=1||scope.optString("mode")!="review_only")return emptyList()
+ val excluded=scope.optJSONArray("excludedKeys")?:return emptyList()
+ val names=scope.optJSONObject("displayNames")?:return emptyList()
+ val keys=rows.map{it.optString("key")}.toSet()
+ val omitted=mutableSetOf<String>()
+ for(i in 0 until excluded.length()){val key=excluded.optString(i);if(key !in keys||!omitted.add(key))return emptyList()}
+ val renamed=names.keys().asSequence().toList()
+ if(renamed.any{it !in keys||it in omitted||names.optString(it).isBlank()})return emptyList()
+ return rows.filter{it.optString("key") !in omitted}.map{p->val key=p.optString("key");if(names.has(key))JSONObject(p.toString()).put("name",names.getString(key)) else p}
+}
+
+
+internal data class NativeCompactMedicineCard(val title:String,val strengths:List<NativeMedicineFormulation>,val additionalStrengths:List<JSONObject>)
+internal fun nativeCompactMedicineCards(rows:List<JSONObject>,conflicts:Set<String>,scope:JSONObject?):List<NativeCompactMedicineCard>{
+ val policy=scope?.optJSONObject("compactCatalogPolicy")
+ val aliases=policy?.optJSONArray("displayAlias")
+ val extras=policy?.optJSONArray("additionalStrengthEvidence")
+ val special=Regex("""فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended""",RegexOption.IGNORE_CASE)
+ val grouped=nativeMedicineFormulationGroups(rows,conflicts).groupBy{g->
+  val separate=g.members.any{p->p.optString("sourceStatus")=="conflict"||p.optString("key") in conflicts||special.containsMatchIn(p.optString("name"))}
+  listOf(g.active,g.form,if(separate)g.members.first().optString("key") else "")
+ }
+ return grouped.map{(key,groups)->
+  val alias=(0 until (aliases?.length()?:0)).mapNotNull{aliases?.optJSONObject(it)}.firstOrNull{it.optString("active")==key[0]&&it.optString("form")==key[1]}
+  val additional=if(key[2].isEmpty())(0 until (extras?.length()?:0)).mapNotNull{extras?.optJSONObject(it)}.filter{e->e.optString("active")==key[0]&&e.optString("form")==key[1]&&groups.none{it.strength==e.optString("strength")}} else emptyList()
+  NativeCompactMedicineCard(alias?.optString("label")?:key[0]+" ("+key[1]+")",groups,additional)
+ }
+}
+
+
+internal data class NativeCompactCatalogEntry(val card:NativeCompactMedicineCard?=null,val product:JSONObject?=null)
+internal fun nativeCompactCatalogEntries(rows:List<JSONObject>,conflicts:Set<String>,scope:JSONObject?):List<NativeCompactCatalogEntry>{
+ val cards=nativeCompactMedicineCards(rows,conflicts,scope)
+ val byKey=mutableMapOf<String,Int>()
+ cards.forEachIndexed{index,c->c.strengths.forEach{g->g.members.forEach{p->byKey[p.optString("key")]=index}}}
+ val seen=mutableSetOf<Int>()
+ return buildList{for(p in rows){val index=byKey[p.optString("key")];if(index==null)add(NativeCompactCatalogEntry(product=p)) else if(seen.add(index))add(NativeCompactCatalogEntry(card=cards[index]))}}
+}
+internal fun nativeCompactCardRepresentative(entry:NativeCompactCatalogEntry,references:JSONObject?,scope:JSONObject?):JSONObject?{
+ if(references?.optInt("schemaVersion")!=1||references.optString("status")!="exact_product_reference_review_only")return null
+ val list=references.optJSONArray("entries")?:return null
+ val members=entry.card?.strengths?.flatMap{it.members}?:return null
+ val exact=members.filter{p->p.optString("origin")=="family"&&(0 until list.length()).mapNotNull{list.optJSONObject(it)}.any{e->e.optString("category")==p.optString("sourceCategory")&&e.optString("id")==p.optString("id")&&e.optString("scope")=="exact_product_reference_only"&&e.optString("reusePermission")=="owner_attested"&&e.opt("photoApproved")==false&&e.opt("labelVerified")==false&&e.opt("clinicalApproved")==false}}
+ val preferred=scope?.optJSONObject("compactCatalogPolicy")?.optJSONArray("preferredRepresentativeKeys")
+ val keys=(0 until (preferred?.length()?:0)).map{preferred?.optString(it)}.toSet()
+ return exact.firstOrNull{it.optString("key") in keys}?:exact.firstOrNull()
 }

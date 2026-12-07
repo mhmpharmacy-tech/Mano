@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import org.json.JSONObject
 
-private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String,val representativeName:String?=null)
+private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String,val representativeName:String?=null,val origin:String="")
 
 @Composable internal fun PreservedPackshotEvidence(productKey:String) {
     if (!BuildConfig.CARE_REVIEW_BUILD) return
@@ -24,7 +24,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
         runCatching {
             val exact=context.assets.open("family-reference-photos.json").bufferedReader().use{JSONObject(it.readText())}.getJSONArray("entries")
             if((0 until exact.length()).any{"family:"+exact.getJSONObject(it).getString("id")==productKey}) emptyList<ArchiveReference>()
-            else context.assets.list("").orEmpty().filter{it.matches(Regex("20261206(?:-[a-zA-Z0-9]+)?"))}.sorted().flatMap{folder->
+            else context.assets.list("").orEmpty().filter{it=="20261207-v83private"||it.matches(Regex("20261206(?:-[a-zA-Z0-9]+)?"))}.sorted().flatMap{folder->
                 runCatching {
                     val manifest=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
                     require(manifest.getInt("schemaVersion")==1)
@@ -37,8 +37,8 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         val aliases=r.optJSONArray("representativeFor")
                         val representativeName=r.optString("representativeName")
                         val isAlias=mode=="private_bulk_packshot_review_only" && r.opt("productionDisplayAllowed")==false && representativeName.isNotBlank() && aliases!=null && (0 until aliases.length()).any{aliases.optString(it)==productKey}
-                        if((!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
-                        else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),mode,if(isExact)null else representativeName)
+                        if((folder=="20261207-v83private"&&!eligibleV83(r)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
+                        else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),mode,if(isExact)null else representativeName,r.optString("origin"))
                     }
                 }.getOrDefault(emptyList<ArchiveReference>())
             }
@@ -61,8 +61,38 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                 }
                 else Text("تصویر در دسترس نیست",style=MaterialTheme.typography.bodySmall)
                 ref.representativeName?.let{Text("تصویر نماینده: "+it+"؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست.",style=MaterialTheme.typography.bodySmall)}
-                Text("در انتظار تطبیق · "+ref.width+" × "+ref.height+when(ref.mode){"historical_review_only"->" · مرجع تاریخی";"thumbnail_review_only"->" · تصویر کم‌وضوح";"launch_press_review_only"->" · تصویر رونمایی";"identification_only"->" · صرفاً شناسایی";else->""},style=MaterialTheme.typography.labelSmall)
+                Text("در انتظار تطبیق · "+ref.width+" × "+ref.height+originLabel(ref.origin)+when(ref.mode){"historical_review_only"->" · مرجع تاریخی";"thumbnail_review_only"->" · تصویر کم‌وضوح";"launch_press_review_only"->" · تصویر رونمایی";"identification_only"->" · صرفاً شناسایی";else->""},style=MaterialTheme.typography.labelSmall)
             }
         }
     }
+}
+
+private fun originLabel(origin:String)=when(origin){
+ "owner_approved_reconstruction_preview"->" · بازسازی تصویری؛ عکس واقعی نیست"
+ "processed_source_candidate"->" · مرجع پردازش‌شده؛ نیازمند تطبیق"
+ else->""
+}
+private fun eligibleV83(r:JSONObject):Boolean = r.opt("productKey") is String && r.opt("ownerVisualApproved")==true && r.opt("productionDisplayAllowed")==false && listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} && r.optString("origin") in setOf("owner_approved_reconstruction_preview","processed_source_candidate") && r.optString("file").matches(Regex("[a-zA-Z0-9._-]+[.]png")) && r.optInt("width")==800 && r.optInt("height")==800
+
+@Composable internal fun PrivateCompactPackshot(members:List<JSONObject>,preferredKeys:List<String>){
+ val context=LocalContext.current
+ val folder="20261207-v83private"
+ val selected=remember(context,members,preferredKeys){
+  if(!BuildConfig.CARE_REVIEW_BUILD)null else runCatching{
+   val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
+   require(m.getInt("schemaVersion")==1&&m.getString("mode")=="private_bulk_packshot_review_only")
+   val entries=m.getJSONArray("entries")
+   val rows=(0 until entries.length()).map{entries.getJSONObject(it)}.filter{r->eligibleV83(r)&&members.any{it.optString("key")==r.optString("productKey")}}
+   val chosen=preferredKeys.firstNotNullOfOrNull{k->rows.firstOrNull{it.optString("productKey")==k}}?:rows.firstOrNull()
+   chosen?.let{r->
+    val p=members.first{it.optString("key")==r.optString("productKey")}
+    context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,r.optString("origin"),p.optString("name"))}
+   }
+  }.getOrNull()
+ }
+ if(selected==null){Text("تصویر نماینده در انتظار تطبیق",style=MaterialTheme.typography.bodySmall);return}
+ Surface(color=androidx.compose.ui.graphics.Color.White,shape=RoundedCornerShape(8.dp)){
+  Image(bitmap=selected.first,contentDescription="مرجع تصویری برای بازبینی داروساز",modifier=Modifier.size(80.dp),contentScale=ContentScale.Fit)
+ }
+ Text(originLabel(selected.second).removePrefix(" · ")+" · "+selected.third+"؛ فقط برای بازبینی، نه تصویر سایر قدرت‌ها یا تأیید مصرف.",style=MaterialTheme.typography.bodySmall)
 }

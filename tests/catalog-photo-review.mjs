@@ -322,6 +322,24 @@ try {
       await exactView.getByRole('button',{name:unrelated.name,exact:true}).click();
       assert.equal(await exactView.getByTestId('unified-detail-'+unrelated.key).getByTestId('preserved-representative-warning').count(),0);
       console.log(name+': private archive alias, exact precedence, image hashes and disclosure verified');
+      // The V83 private image is a single labelled representative in a compact card.
+      const v83Manifest=JSON.parse(await readFile('docs/review/packshots/20261207-v83private/manifest.json','utf8'));
+      assert.equal(v83Manifest.syntheticTestOnly,true);
+      const v83View=page.getByTestId('unified-product-review');
+      await v83View.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill('مهبافلو');
+      const v83Card=v83View.getByTestId('medicine-formulation-review');
+      const v83Photo=v83Card.getByTestId('private-compact-packshot');
+      await v83Photo.waitFor();
+      assert.equal(await v83Photo.count(),1);
+      assert.match(await v83Photo.textContent(),/بازسازی تصویری؛ عکس واقعی نیست/);
+      assert.match(await v83Photo.textContent(),/75 mg/);
+      const v83Src=await v83Photo.locator('img').evaluate(async el=>{el.loading='eager';await el.decode();return el.src;});
+      const v83Response=await page.request.get(v83Src);
+      assert.ok(v83Response.ok());
+      assert.equal(createHash('sha256').update(await v83Response.body()).digest('hex'),v83Manifest.entries[0].sha256);
+      assert.match(await v83Card.textContent(),/30 mg/);
+      assert.match(await v83Card.textContent(),/75 mg/);
+      console.log(name+': V83 compact representative bytes, strength labels and reconstruction disclosure verified');
       // A schematic never becomes a photo or contains a guessed brand/pack.
       const unifiedFallback = page.getByTestId('unified-product-review');
       if (!(await unifiedFallback.evaluate(el => el.open))) await unifiedFallback.locator('summary').click();
@@ -355,16 +373,11 @@ try {
       assert.equal(tamavir.photoApproved, false);
       assert.ok(!familyRegistry.representatives?.[tamavir.id], 'Unverified Tamavir strength cannot inherit a representative photo');
       await unifiedFallback.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(tamavir.id);
-      await unifiedFallback.getByRole('button',{name:tamavir.name,exact:true}).click();
-      const tamavirDetail = unifiedFallback.getByTestId('unified-detail-family:' + tamavir.id);
-      const tamavirSchematic = tamavirDetail.getByTestId('medicine-identity-' + tamavir.id);
-      await tamavirSchematic.waitFor();
-      assert.match(await tamavirSchematic.textContent(), /عکس واقعی نیست/);
-      assert.match(await tamavirSchematic.textContent(), /نیازمند تأیید داروساز/);
-      assert.ok((await tamavirSchematic.textContent()).includes('60 mg/5 mL'));
-      assert.equal(await tamavirDetail.getByTestId('intake-photo-' + tamavir.id).count(),0);
-      assert.equal(await tamavirSchematic.locator('img').count(),0);
-      console.log(name + ': unverified Tamavir remains schematic-only with reported strength and no photo approval');
+      await unifiedFallback.getByText('رکوردی با این فیلترها پیدا نشد.',{exact:true}).waitFor();
+      assert.equal(await unifiedFallback.getByRole('button',{name:tamavir.name,exact:true}).count(),0);
+      assert.equal(await unifiedFallback.getByTestId('intake-photo-'+tamavir.id).count(),0);
+      assert.equal(await unifiedFallback.getByTestId('unified-detail-family:'+tamavir.id).count(),0);
+      console.log(name + ': Tamavir source identity preserved; owner-excluded record and misleading photos absent from catalog');
       assert.deepEqual(duplicateKeys, [], 'Product evidence views must have unique sibling keys');
       console.log(name + ': actual local photo, search, pagination, category filter, zoom and keyboard focus passed');
     } finally { await browser.close(); }
