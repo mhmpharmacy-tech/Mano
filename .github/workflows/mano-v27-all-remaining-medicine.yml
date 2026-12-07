@@ -1,0 +1,104 @@
+name: MANO V27 all remaining medicine references
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261207-v27-all-remaining-medicine.json'
+      - '.github/workflows/mano-v27-all-remaining-medicine.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: |
+          python - <<'PY'
+          import hashlib, importlib.util, json, os, re, threading, time
+          from pathlib import Path
+          from collections import Counter
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.parse import urlsplit, unquote
+          from PIL import Image
+          def load(name,file):
+              spec=importlib.util.spec_from_file_location(name,Path("scripts/photo-review")/file)
+              m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+          d=load("discovery","discover-catalog-image-links.py")
+          a=load("acquisition","acquire-discovered-catalog-batch0.py")
+          allowed={"kimiakalarazi.com","digionlinepharmacy.com","daroomaroo.com","darunet.com","pillix.ir","www.daroosazi.com"}
+          d.HOSTS.update(allowed);a.HOSTS.update(allowed)
+          q=json.loads(Path("docs/review/catalog-photo-discovery/20261207-v27-all-remaining-medicine.json").read_text())
+          catalog={x["key"]:x for x in json.loads(Path("src/data/clinical-rules/unified-product-review.json").read_text())["items"] if x.get("group")=="medicine"}
+          def group(x):return tuple(x["reportedIdentity"][k] for k in ("active","form","strength"))
+          assert len(q["rows"])==len({tuple(r["group"]) for r in q["rows"]})==70
+          assert len({group(x) for x in catalog.values()})==96
+          assert all(tuple(r["group"])==group(catalog[m["key"]]) for r in q["rows"] for m in r["members"])
+          out=Path(os.environ["RUNNER_TEMP"])/"v27"
+          (out/"originals").mkdir(parents=True)
+          locks={host:threading.Lock() for host in allowed}
+          bad_digests={"c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}
+          bad_path=re.compile(r"pic.replace|topical.semi.solid|oral.liquid|/assets/registry/|/drug-type/|molecule|logo|icon|placeholder|avatar|banner",re.I)
+          def bounded(host,fn,*args):
+              with locks[host]:
+                  try:return fn(*args)
+                  finally:time.sleep(.8)
+          def work(row):
+              r=dict(key=row["key"],group=row["group"],status="not_acquired",attempts=[],photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False)
+              choices=list(row["alternatives"])
+              source_pages=[]
+              for m in row["members"]:
+                  for page in m["pages"]:
+                      host=urlsplit(page).hostname
+                      if host in allowed and not bad_path.search(unquote(urlsplit(page).path)) and ("/medicine/" in page or "/drug-brands/" in page or "/drugs/" in page or "/product/" in page):
+                          source_pages.append(dict(page=page,member=m["key"],sourceKind="registered_product_page"))
+              source_pages.sort(key=lambda c:(urlsplit(c["page"]).hostname in {"pillix.ir","www.daroosazi.com"},c["page"]))
+              # Prefer different hosts; at most three exact pages in this pass.
+              used=set()
+              for c in source_pages:
+                  host=urlsplit(c["page"]).hostname
+                  if host not in used:choices.append(c);used.add(host)
+              seen=set()
+              for c in choices[:3]:
+                  page=c["page"];host=urlsplit(page).hostname
+                  if host not in allowed or page in seen:continue
+                  seen.add(page)
+                  try:
+                      if c.get("direct"):urls=[c["direct"]]
+                      else:
+                          meta=d.parse(page,bounded(host,d.fetch,page))
+                          # Do not accept social metadata from registry or generic information pages.
+                          urls=[x["url"] for x in meta["candidates"] if x["sourceKind"]=="product_jsonld" or host not in {"pillix.ir","www.daroosazi.com"}]
+                      for u in urls[:2]:
+                          if urlsplit(u).hostname!=host or bad_path.search(unquote(urlsplit(u).path)):continue
+                          try:
+                              raw,fmt,w,h,final=bounded(host,a.acquire,u,host)
+                              digest=hashlib.sha256(raw).hexdigest()
+                              if min(w,h)<250 or digest in bad_digests or bad_path.search(unquote(urlsplit(final).path)):raise ValueError("non-product, known bad digest or low resolution")
+                              path="originals/"+r["key"].replace(":","--")+"."+a.FORMATS[fmt]
+                              (out/path).write_bytes(raw)
+                              r.update(status="private_candidate_unreviewed",file=path,sha256=digest,width=w,height=h,sourceImageUrl=final,sourcePage=page,sourceMember=c.get("member"),sourceKind=c["sourceKind"])
+                              return r
+                          except (OSError,ValueError,Image.DecompressionBombError) as e:r["attempts"].append(dict(url=u,error=str(e)[:160]))
+                  except (OSError,ValueError,LookupError) as e:r["attempts"].append(dict(page=page,error=str(e)[:160]))
+              return r
+          with ThreadPoolExecutor(max_workers=8) as pool:rows=list(pool.map(work,q["rows"]))
+          counts=Counter(r["sha256"] for r in rows if "sha256" in r)
+          for r in rows:
+              if counts.get(r.get("sha256"),0)>1:r["status"]="duplicate_across_groups_hold"
+          report=dict(mode="private_unverified_candidates",attemptedGroups=70,originalFilesAcquired=sum("file" in r for r in rows),uniqueDigests=len(counts),statusCounts=dict(Counter(r["status"] for r in rows)),approvedPhotos=0,rows=rows)
+          (out/"acquisition-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({k:v for k,v in report.items() if k!="rows"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v27-all-remaining-medicine-private
+          path: ${{ runner.temp }}/v27/
+          retention-days: 7
+          if-no-files-found: error
