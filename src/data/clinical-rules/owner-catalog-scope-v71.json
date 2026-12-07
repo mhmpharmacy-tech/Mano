@@ -606,13 +606,14 @@
     "scope": "Private visual review only. Printed human images, unclear strengths/volume, uncertain brand, watermark and background issues held. Do not alter source package pixels."
   },
   "v96HeldCorrectionReview": {
-    "archive": "MANO-V96-corrected-review.zip",
-    "sha256": "f7d2c154da91ebd0f71484c0ba1ba39f84555fb60c35c90d6bbdedf3ef8d90f0",
+    "archive": "MANO-V96-corrected-overlay.zip",
+    "sha256": "6ec1fc5d1ab1fe7e3bda7846a1f9734995c09e410f9f6f275232e52c98f994d1",
     "reviewedHeldCards": 94,
-    "visualMatchesRecovered": 2,
-    "remainingHeldCards": 92,
+    "visualMatchesRecovered": 3,
+    "remainingHeldCards": 91,
     "recoveredKeys": [
       "family:zingavish-artiman",
+      "family:tussiyan-kids-goldaru",
       "family:bronchotidi-toliddaru"
     ],
     "replacementLeads": [
@@ -635,11 +636,27 @@
         "key": "family:ketoconazole-daroupakhsh-cream-30",
         "source": "https://dppharma.com/products/detail/ketoconazole-cream2-/",
         "status": "manufacturer_exact_identity_confirmed_white_background_reference_pending"
+      },
+      {
+        "key": "family:pediabest-d3-30",
+        "source": "https://www.kiansalamat.com/قطره-ویتامین-د3-پدیابست/",
+        "status": "manufacturer_reports_1000_IU_per_mL_retailer_text_conflicts_exact_variant_pending"
+      },
+      {
+        "key": "family:stadin-dc-raha-200",
+        "source": "https://pillix.ir/medicine/med-t782",
+        "status": "reported_strengths_corroborated_carton_oral_solution_registry_syrup_hold"
+      },
+      {
+        "key": "family:stadex-raha-200",
+        "source": "https://pillix.ir/medicine/med-6o36",
+        "status": "reported_strengths_corroborated_current_license_and_exact_label_pending"
       }
     ],
     "clinicalApproved": 0,
     "productionApproved": 0,
     "archiveBytesTransferredToRepository": false,
-    "scope": "Do not remove label pixels or watermark, do not invent strength or relax owner visual constraints. Hold unresolved identity, printed human photo, readability and background issues. All accepted files remain local private references."
+    "scope": "Do not remove label pixels or watermark, do not invent strength or relax owner visual constraints. Hold unresolved identity, printed human photo, readability and background issues. All accepted files remain local private references.",
+    "referenceFilesInspected": 98
   }
 }

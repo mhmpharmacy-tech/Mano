@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
-PIN="f7d2c154da91ebd0f71484c0ba1ba39f84555fb60c35c90d6bbdedf3ef8d90f0"
+PIN="6ec1fc5d1ab1fe7e3bda7846a1f9734995c09e410f9f6f275232e52c98f994d1"
 FOLDER=Path("docs/review/packshots/20261206-v96private")
 FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed")
 def need(ok,msg):
@@ -15,7 +15,7 @@ def git(root,*args): return subprocess.check_output(["git","-C",str(root),*args]
 def stage(package,root,write=False):
     root=root.resolve()
     need(Path(git(root,"rev-parse","--show-toplevel")).resolve()==root,"not repository root")
-    need(package.stat().st_size==58505 and sha(package.read_bytes())==PIN,"archive mismatch")
+    need(package.stat().st_size==86886 and sha(package.read_bytes())==PIN,"archive mismatch")
     products=load(root/"src/data/clinical-rules/unified-product-review.json")["items"]
     keys={p["key"]:p for p in products}
     need(len(keys)==len(products),"duplicate catalog identity")
@@ -34,9 +34,9 @@ def stage(package,root,write=False):
     entries=[];payload={};seen=set();seenkeys=set();groups=set();skipped=[]
     with ZipFile(package) as z:
         m=json.loads(z.read("manifest.json"))
-        need(m["stage"]=="V96" and m["mode"]=="private_bulk_packshot_review_only" and len(m["entries"])==2,"manifest")
+        need(m["stage"]=="V96" and m["mode"]=="private_bulk_packshot_review_only" and len(m["entries"])==3,"manifest")
         names=["assets/"+r["file"] for r in m["entries"]]+["manifest.json","review-decisions.json"]
-        need(len(z.namelist())==len(set(names))==4 and set(z.namelist())==set(names) and z.testzip() is None,"archive contents")
+        need(len(z.namelist())==len(set(names))==5 and set(z.namelist())==set(names) and z.testzip() is None,"archive contents")
         for r in m["entries"]:
             k=r["productKey"];name=r["file"];digest=r["sha256"]
             need(k in keys and k not in excluded and k not in conflicts and k not in seenkeys,"invalid or conflicting key: "+k)
@@ -79,4 +79,4 @@ if __name__=="__main__":
     p.add_argument("--stage-local",action="store_true")
     a=p.parse_args()
     r=stage(a.package,a.root,a.stage_local)
-    print(json.dumps(dict(validated=2,eligible=len(r["entries"]),staged=a.stage_local,existingReferencesRetained=r["existingReferencesRetained"],clinicalApproved=0,publicationApproved=0),ensure_ascii=False,indent=2))
+    print(json.dumps(dict(validated=3,eligible=len(r["entries"]),staged=a.stage_local,existingReferencesRetained=r["existingReferencesRetained"],clinicalApproved=0,publicationApproved=0),ensure_ascii=False,indent=2))
