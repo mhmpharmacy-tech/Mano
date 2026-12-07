@@ -115,4 +115,18 @@ class UnifiedNativeCatalogValidationTest {
   assertTrue(nonMedicines.any{it.optString("group")=="supplement"})
   for(row in nonMedicines)assertTrue(com.example.ui.screens.nativeReportedBrandGroup(row,rows,registry).isEmpty())
  }
+ @Test fun compactCardsKeepStrengthsSeparateAndSourceEvidenceExplicit(){
+  val scope=read("owner-catalog-scope-v71")
+  val rows=validatedNativeProductRows(read("unified-product-review"),read("iran-product-evidence"),read("family-care-intake"))
+  val visible=com.example.ui.screens.ownerScopedNativeCatalogRows(rows,scope)
+  assertEquals(538,visible.size)
+  val cards=com.example.ui.screens.nativeCompactMedicineCards(visible,emptySet(),scope)
+  val card=cards.first{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:mahbaflu-30"}}}
+  assertTrue(card.strengths.any{it.strength=="30 mg"})
+  assertTrue(card.strengths.any{it.strength=="75 mg"})
+  assertTrue(card.additionalStrengths.any{it.optString("strength")=="45 mg"})
+  val drops=cards.single{it.strengths.any{g->g.members.any{p->p.optString("key")=="family:simethicone-amin"}}}
+  assertEquals("دایمتیکون (قطره خوراکی)",drops.title)
+  assertEquals(550,rows.size)
+ }
 }
