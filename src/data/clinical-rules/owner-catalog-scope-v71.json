@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "stage": "V81",
+  "stage": "V82",
   "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
   "excludedKeys": [
     "family:ciprofloxacin-irandarou-ointment-5",
@@ -441,5 +441,29 @@
       "Acetaminophen drops"
     ],
     "note": "No binary import or independent verification of V80 file hashes in this commit. Metromax needs exact identity resolution; prior clinical and recall gates remain intact."
+  },
+  "parakidDropsPreviewReview": {
+    "brand": "ParaKID",
+    "reportedStrength": "100 mg/mL",
+    "reportedPack": "15 mL",
+    "sourcePage": "https://golestanpharma.com/product/قطره-خوراکی-استامینوفن-پاراکید-parakid-مناس/",
+    "ownerVisualApproved": true,
+    "productKey": null,
+    "origin": "reported_real_packshot",
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "productionDisplayAllowed": false,
+    "repositoryImagePath": null,
+    "sha256": null,
+    "note": "Latest explicit approval applies to the displayed drops reference only. Exact product identity and original binary remain pending; do not map to another brand as exact packshot."
+  },
+  "parakidSuspensionPreviewReview": {
+    "brand": "ParaKID",
+    "reportedStrength": "120 mg/5 mL",
+    "reportedPack": "120 mL",
+    "origin": "reference_reconstruction",
+    "ownerVisualApproved": null,
+    "note": "Owner proceeded to next product; no explicit approval of suspension reconstruction recorded."
   }
 }
