@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_analgesic_review",
+  "date": "2026-12-07",
+  "groupCount": 6,
+  "rows": [
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-125",
+      "brand": "Darou Pakhsh",
+      "scope": "group_reference_only_unlisted_brand",
+      "page": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "url": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20125%20copy.png",
+      "identity": "acetaminophen rectal 125 mg, 5 suppositories; manufacturer carton confirmed, not Pharmachemi",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-325",
+      "sourceKey": "family:acetaminophen-daroupakhsh-rectal-325",
+      "brand": "Darou Pakhsh",
+      "scope": "existing_group_member",
+      "page": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "url": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png",
+      "identity": "acetaminophen rectal 325 mg, 5 suppositories; adult marking on pack; no pediatric indication inferred",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:ibuprofen-kharazmi-40",
+      "brand": "Kimaprin 40 / Kimia Kala Razi",
+      "scope": "group_reference_only_unlisted_brand",
+      "page": "https://kimiakalarazi.com/kimaprin-40/",
+      "url": "https://kimiakalarazi.com/wp-content/uploads/2024/01/kimaprin-40.webp",
+      "identity": "ibuprofen oral drop suspension 40 mg/mL 30 mL; no substitution for 100 mg/5mL",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:acetaminophen-pharmachemi-rectal-125",
+      "brand": "Aficetamol / Iran Avandfar",
+      "scope": "alternate_pack_size_reference_only",
+      "page": "https://iranavandfarpharma.com/product/%D8%B4%DB%8C%D8%A7%D9%81-%D8%B1%DA%A9%D8%AA%D8%A7%D9%84-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A2%D9%81%DB%8C-%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-125/",
+      "url": "https://iranavandfarpharma.com/wp-content/uploads/2021/05/Aficetamol-125-Acetaminophen.png",
+      "identity": "125 mg rectal, 10 suppositories; not 5-unit package",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:acetagrophen-drops-100",
+      "brand": "Acetagrophen",
+      "scope": "identity_only",
+      "page": "https://pillix.ir/medicine/med-ecmh",
+      "identity": "acetaminophen oral drops 100 mg/mL 15 mL; no exact actual image verified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:minophen-minoo",
+      "brand": "Minophen",
+      "scope": "identity_only",
+      "page": "https://pillix.ir/medicine/med-s020",
+      "identity": "acetaminophen oral solution 120 mg/5mL 60 mL; not suspension",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:tylofen-exir",
+      "brand": "Tylophen",
+      "scope": "identity_only",
+      "page": "https://pillix.ir/medicine/med-b161",
+      "identity": "acetaminophen oral suspension 120 mg/5mL 120 mL; foreign Tylofen rejected",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}
