@@ -273,14 +273,13 @@
       "evidence": null,
       "newDirectSource": {
         "url": "https://daroosanj.com/uploads/drugs/2662532172317119/2-ec94ee9e-a3da-4c78-9778-507604068433.webp",
-        "alternateUrls": [
-          "https://daroosanj.com/uploads/drugs/2662532172317119/3-9e960319-fa96-4402-9a4a-bd92586edad6.webp"
-        ],
+        "alternateUrls": [],
         "page": "https://daroosanj.com/drug/azithromycin/zimexir-powder",
         "memberKey": "family:zimexir-exir",
-        "observed": "Two remaining images linked from same exact product page, not yet inspected. First image was print artwork only.",
+        "observed": "Second image from same exact product page timed out in run 47818994556; one retry only, no visual confirmation.",
         "state": "candidate_visual_identity_pending",
-        "photoApproved": false
+        "photoApproved": false,
+        "retryLimit": 1
       },
       "artworkEvidence": {
         "sha256": "80062fc323561070ce4313bc1d77f5b62eba6f16d37db7114e64ed7debf81c73",
@@ -289,12 +288,27 @@
         "sourceArtifact": 16059575875,
         "width": 800,
         "height": 573,
-        "observed": "Flat monochrome printed packaging panel; ZIMEXIR 200, Azithromycin, EXIR Pharmaceutical Co., bottles of 30 ml powder for oral suspension. Concentration denominator not printed on this panel. Not a product photo.",
+        "observed": "Bulk packaging label with blank bottle count, lot/expiry and control code fields; ZIMEXIR 200, Azithromycin, EXIR, 30 mL bottles of powder for oral suspension. Not a retail carton face; strength denominator and retail appearance unverified.",
         "decision": "artwork_reference_only",
         "photoApproved": false,
         "runtimeImported": false,
         "clinicalApproved": false
-      }
+      },
+      "additionalArtworkEvidence": [
+        {
+          "sha256": "878c37196d419c06156509b0a52060406558e0f38a3f3b2aee5844b4d58af406",
+          "sourceImageUrl": "https://daroosanj.com/uploads/drugs/2662532172317119/3-9e960319-fa96-4402-9a4a-bd92586edad6.webp",
+          "sourceRun": 47818994556,
+          "sourceArtifact": 16059562593,
+          "width": 566,
+          "height": 800,
+          "observed": "Monochrome shipping carton label with explicit Contains 24 Bottles of 30 ml; includes approval marks. Not a retail pack image, no retail reconstruction based on this alone.",
+          "decision": "bulk_carton_artwork_only",
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "runtimeImported": false
+        }
+      ]
     },
     {
       "key": "family:ondansetron-exir",
@@ -3309,5 +3323,13 @@
     "artworkAcquired": 1,
     "newProductPhotos": 0,
     "remainingAlternateUrls": 2
+  },
+  "v54Review": {
+    "sourceRun": 47818994556,
+    "sourceArtifact": 16059562593,
+    "additionalArtworkAcquired": 1,
+    "retailPhotosAcquired": 0,
+    "remainingSourceRetry": 1,
+    "countsUnchanged": true
   }
 }
