@@ -61,7 +61,7 @@ def verify(package,root):
             need(re.fullmatch(r"assets/[a-f0-9]{64}\.(?:webp|jpg|jpeg|png)",path) and Path(path).stem==digest,"unsafe image path")
             raw=z.read(path);need(sha(raw)==digest and len(raw)<=1024*1024,"asset integrity")
             with Image.open(io.BytesIO(raw)) as im:
-                need(im.format in ("JPEG","PNG","WEBP") and im.n_frames==1 and im.size==(r["width"],r["height"]),"image geometry")
+                need(im.format in ("JPEG","PNG","WEBP") and im.n_frames==1 and im.size==(primary["width"],primary["height"]),"image geometry")
                 im.load()
             if k in prior or g in groups:
                 decisions.append(dict(key=k,status="existing_reference_retained"));continue
@@ -70,8 +70,8 @@ def verify(package,root):
             name=k.replace(":","--")+Path(path).suffix
             need(name not in payload,"filename collision")
             payload[name]=raw;groups.add(g);hashes.add(digest)
-            entry=dict(productKey=k,file=name,sha256=digest,width=r["width"],height=r["height"],
-                       sourceImageUrl=r.get("sourceImageUrl"),sourcePage=r.get("source"),visualMatchApproved=True,
+            entry=dict(productKey=k,file=name,sha256=digest,width=primary["width"],height=primary["height"],
+                       sourceImageUrl=primary.get("sourceImageUrl"),sourcePage=primary.get("source"),visualMatchApproved=True,
                        reusePermission="not_independently_verified",visualDisposition="packshot_candidate",
                        **{f:False for f in FLAGS})
             if g[0]=="medicine":
