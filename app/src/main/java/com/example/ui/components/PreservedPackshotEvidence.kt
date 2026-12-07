@@ -37,7 +37,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         val aliases=r.optJSONArray("representativeFor")
                         val representativeName=r.optString("representativeName")
                         val isAlias=mode=="private_bulk_packshot_review_only" && r.opt("productionDisplayAllowed")==false && representativeName.isNotBlank() && aliases!=null && (0 until aliases.length()).any{aliases.optString(it)==productKey}
-                        if(((folder=="20261206-v93private"||folder=="20261206-v94private")&&!eligibleV93(r)) || (folder=="20261207-v83private"&&!eligibleV83(r)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
+                        if(((folder=="20261206-v93private"||folder=="20261206-v94private"||folder=="20261206-v95private")&&!eligibleV93(r)) || (folder=="20261207-v83private"&&!eligibleV83(r)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
                         else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),mode,if(isExact)null else representativeName,r.optString("origin"))
                     }
                 }.getOrDefault(emptyList<ArchiveReference>())
@@ -81,7 +81,7 @@ private fun eligibleV93(r:JSONObject):Boolean = r.opt("productKey") is String &&
  val context=LocalContext.current
  val selected=remember(context,members,preferredKeys){
   if(!BuildConfig.CARE_REVIEW_BUILD)null else {
-   val rows=listOf("20261207-v83private","20261206-v93private","20261206-v94private").flatMap{folder->
+   val rows=listOf("20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private").flatMap{folder->
     runCatching{
      val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
      require(m.getInt("schemaVersion")==1&&m.getString("mode")=="private_bulk_packshot_review_only")

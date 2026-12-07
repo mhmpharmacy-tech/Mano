@@ -572,5 +572,37 @@
     "productionApproved": 0,
     "archiveBytesTransferredToRepository": false,
     "scope": "Private visual review only. Two printed child photographs held pending style compliance; four labels need readable size. No modification of original package pixels. Display name corrected, not source identity or clinical approval."
+  },
+  "v95PackshotReview": {
+    "archive": "MANO-V95-reviewed-overlay.zip",
+    "sha256": "d45610699869bca95c5746f4d8356acda90622852c623608f8ea7acb7e832ee6",
+    "reviewed": 40,
+    "internalVisualMatches": 21,
+    "holds": 19,
+    "heldKeys": [
+      "family:vitabiotics-wellbaby-iron-30",
+      "family:vitane-vitaglobin-drops-30",
+      "family:vitane-kids-plus-drops-30",
+      "family:pediabest-d3-30",
+      "family:vitabiotics-ultra-d3-30",
+      "family:vitane-d-trol-30",
+      "family:vitane-immusense-30",
+      "family:vitane-multi-iron-zinc-30",
+      "family:stadin-dc-raha-200",
+      "family:stadex-raha-200",
+      "family:ketoconazole-daroupakhsh-cream-30",
+      "family:ketoconazole-behvazan-shampoo-100",
+      "family:vitalogic-immune-wellchild-200",
+      "family:vitabiotics-wellkid-liposomal-iron-200",
+      "family:majan-wheat-135",
+      "family:majan-almond-135",
+      "family:majan-kid-350",
+      "family:biomil-plus-2-400",
+      "family:bebelac-premature-400"
+    ],
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Private visual review only. Printed human images, unclear strengths/volume, uncertain brand, watermark and background issues held. Do not alter source package pixels."
   }
 }
