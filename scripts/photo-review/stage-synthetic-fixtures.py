@@ -92,3 +92,16 @@ filename = "synthetic-compact-fixture.png"
 entry = dict(productKey=key,file=filename,width=800,height=800,sha256=hashlib.sha256(raw).hexdigest(),origin="owner_approved_reconstruction_preview",ownerVisualApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v83 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 print("Staged explicitly synthetic V83 fixture for compact-card rendering and production bundle exclusion.")
+
+# V93 candidate fixture: synthetic only, never published or committed as image bytes.
+v93 = root / "docs/review/packshots/20261206-v93private"
+if v93.exists():
+    raise SystemExit("Refusing to overwrite V93 private overlay")
+v93.mkdir()
+key = "family:cerelac-wheat-apple-milk"
+assert key in by_key
+raw = picture("PRIVATE V93 FIXTURE F")
+filename = "family--cerelac-wheat-apple-milk.webp"
+(v93 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v93 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
