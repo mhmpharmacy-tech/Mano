@@ -1,3 +1,4 @@
+import exactPhotoReferences from '../data/catalog-review/family-reference-photos.json';
 import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import data from '../data/clinical-rules/unified-product-review.json';
 import base from '../data/clinical-rules/iran-product-evidence.json';
@@ -177,4 +178,14 @@ export function compactCatalogEntries(rows:readonly UnifiedProduct[],extraConfli
  const seen=new Set<string>();const entries:CompactCatalogEntry[]=[];
  for(const p of visible){const c=byMember.get(p.key);if(c){if(!seen.has(c.key)){seen.add(c.key);entries.push({kind:'medicine',key:'medicine:'+c.key,card:c});}}else entries.push({kind:'individual',key:'individual:'+p.key,product:p});}
  return entries;
+}
+
+// Only an exact, owner-attested reference can occupy the compact card's photo slot.
+// Preview decisions are intentionally not treated as file approvals.
+export function compactCardRepresentative(entry:CompactCatalogEntry):UnifiedProduct|undefined{
+ if(entry.kind!=='medicine')return undefined;
+ const members=entry.card.strengths.flatMap(g=>g.members);
+ const exact=members.filter(p=>p.origin==='family'&&exactPhotoReferences.entries.some(e=>e.category===p.sourceCategory&&e.id===p.id&&e.scope==='exact_product_reference_only'&&e.reusePermission==='owner_attested'&&!e.photoApproved&&!e.labelVerified&&!e.clinicalApproved));
+ const preferred=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys;
+ return exact.find(p=>preferred.includes(p.key))??exact[0];
 }
