@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "stage": "V79",
+  "stage": "V81",
   "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
   "excludedKeys": [
     "family:ciprofloxacin-irandarou-ointment-5",
@@ -368,5 +368,78 @@
     "repositoryImagePath": null,
     "productKey": null,
     "note": "Exact catalog identity must be resolved; do not attach this brand image to another product as exact reference. Owner approved last displayed reconstruction only."
+  },
+  "v80PackshotsOwnerReview": {
+    "ownerApproved": true,
+    "scope": "exact displayed V80 review bundle; approval of visual presentation only",
+    "archive": "MANO-V80-review-packshots.zip",
+    "entries": [
+      {
+        "key": "family:mahbaflu-75",
+        "file": "mahbaflu-75.png",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": "family:salbutamol-jaber-mdi-200",
+        "file": "salbutrex-jaber-mdi.png",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": null,
+        "brand": "Metromax",
+        "file": "metromax-preview.png",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": "family:kidofast-alhavi-120",
+        "file": "family--kidofast-alhavi-120.png",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": "family:adwikid-alhavi",
+        "file": "family--adwikid-alhavi.png",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      }
+    ],
+    "pending": [
+      "Parakid",
+      "Acetaminophen drops"
+    ],
+    "note": "No binary import or independent verification of V80 file hashes in this commit. Metromax needs exact identity resolution; prior clinical and recall gates remain intact."
   }
 }
