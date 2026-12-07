@@ -5,7 +5,7 @@ import argparse, hashlib, io, json, re, time
 from collections import defaultdict, Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit, quote
+from urllib.parse import urlsplit, urlunsplit, quote, unquote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from PIL import Image
 
@@ -17,9 +17,17 @@ FORMATS={"JPEG":"jpg","PNG":"png","WEBP":"webp"}
 SKIP=re.compile(r"(?:molecule|placeholder|no[-_]?image|default[-_]?image|favicon|(?:^|[/_-])(?:apple-touch-icon|icon|site-icon)(?:[-_.0-9/]|$)|logo|banner|sprite|avatar|بروشور|جدول)",re.I)
 def require(ok,msg):
     if not ok:raise ValueError(msg)
+# Visually inspected 2026-12-07: the first retail image is Fluticomex
+# (fluticasone), mislabeled as Mometomex (mometasone); the second is a person.
+# Do not reuse these misleading source URLs for any catalog acquisition.
+REJECTED_SOURCE_PATHS = {
+    ("darunet.com", "/wp-content/uploads/2024/04/اسپری-مومتومکس-20-میلی-لیتر-دنیای-بهشت.jpg"),
+    ("darunet.com", "/wp-content/uploads/2024/04/اسپری-مومتومکس-20-میلی-لیتر-750x750.jpg"),
+}
 def normalized(url,allowed):
     p=urlsplit(url)
     require(p.scheme=="https" and p.hostname in allowed and not p.username and not p.password and p.port in (None,443),"outside source HTTPS allowlist")
+    require((p.hostname, unquote(p.path)) not in REJECTED_SOURCE_PATHS,"visually rejected misleading source")
     require(not SKIP.search(p.path),"non-product or promotional path")
     return urlunsplit((p.scheme,p.netloc,quote(p.path,safe="/%:@!$&'()*+,;=-._~"),quote(p.query,safe="%=&/:?+,-._~"),""))
 class RestrictedRedirect(HTTPRedirectHandler):
