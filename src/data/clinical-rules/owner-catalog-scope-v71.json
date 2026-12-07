@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "stage": "V71",
+  "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
+  "excludedKeys": [
+    "family:ciprofloxacin-irandarou-ointment-5",
+    "family:cofex-toliddaru-60",
+    "family:combistil-sinapishgam-5",
+    "family:fusidin-behestan-cream-15",
+    "family:fusicid-tehranchemie-cream-15",
+    "family:fusirem-irandarou-cream-15",
+    "family:ibuprofen-kharazmi-40",
+    "family:ibuprofen-daroupakhsh-40",
+    "family:bropain-amin-40",
+    "family:iprasal-sina-neb-2p5",
+    "family:janonide-desonide-oint-15"
+  ],
+  "displayNames": {
+    "family:ciplex-sina-5": "سیپروفلوکساسین — قطره چشمی 0.3%، 5 میلی‌لیتر",
+    "family:ciplex-sina-10": "سیپروفلوکساسین — قطره چشمی 0.3%، 10 میلی‌لیتر",
+    "family:ciprofloxacin-dana-unitdose-05": "سیپروفلوکساسین — قطره چشمی 0.3%، ویال یک‌بار مصرف 0.5 میلی‌لیتر",
+    "family:exidel-aburaihan-cream-30": "اگزیدل (پیمکرولیموس) — کرم 1%، 30 گرم",
+    "family:flixotide-armad-mdi-125": "فلوتیکازون پروپیونات (فلیکسوتاید) — اسپری استنشاقی 125 µg/dose، 120 پاف",
+    "family:fluticomax-nasal-200": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 200 پاف",
+    "family:apo-fluticasone-osveh-nasal-120": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 120 پاف",
+    "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف"
+  },
+  "previewDecisions": {
+    "approvedNumbers": [
+      23,
+      24,
+      25,
+      28,
+      29,
+      30,
+      32,
+      37,
+      39,
+      46,
+      47
+    ],
+    "replacementNumbers": [
+      27,
+      31,
+      33,
+      34,
+      38,
+      40,
+      41,
+      42,
+      43,
+      44,
+      51,
+      52
+    ],
+    "excludedNumbers": [
+      26,
+      35,
+      36,
+      45,
+      48,
+      49,
+      50
+    ],
+    "remainingBrandsToReview": [
+      "family:tobradex-reza-5",
+      "family:combiprasal-pars-neb-2p5"
+    ],
+    "note": "Preview approvals are not approvals of stored image bytes. For 36 and 49 only named brand excluded; alternative brands remain pending. Flumix interpreted as displayed item 43."
+  }
+}
