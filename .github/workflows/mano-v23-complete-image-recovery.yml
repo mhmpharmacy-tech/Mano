@@ -49,8 +49,36 @@ jobs:
             'family:nan-ar-iran-370': 'https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png',
             'family:pre-nan-400': 'https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png',
           }
+          # V31: alternative exact product pages, not approved images.
           pages={
+            "base:aptamil-pepti-2": [
+              "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-2-aptamil-pepti-2-milk-powder/"
+            ],
+            "base:bebelac-comfort": [
+              "https://daroomaroo.com/product/شیر-خشک-ببلاک-کامفورت-bebelac-comfort-milk-powder/"
+            ],
+            "family:biomil-lf-400": [
+              "https://daroomaroo.com/product/شیر-خشک-بیومیل-ال-اف-biomil-lf-milk-powder/",
+              "https://www.daroosazi.com/drug-brands/biomil-lf-milk-powder/"
+            ],
+            "family:truvital-ar": [
+              "https://daroomaroo.com/product/شیر-خشک-تروویتال-ای-آر-truevital-ar-milk-powder/"
+            ],
+            "family:aptamil-pepti-junior-400": [
+              "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-جونیور-aptamil-pepti-junior-milk-powder/"
+            ],
+            "family:cerelac-wheat-fruit-milk": [
+              "https://digionlinepharmacy.com/product/cerelac-wheat-and-fruits-with-milk/"
+            ],
+            "family:supramil-3-400": [
+              "https://genesabz.com/product/873/supramil-milk-powder",
+              "https://daroomaroo.com/product/شیر-خشک-سوپرامیل-3-supramil-3-milk-powder/"
+            ]
           }
+          held_hashes=set(["f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584","2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc","a254b0bb849b26e9916ed491913c0bd55fdad4e9ec5e28d7f6fdd79e3daef00f","1db16dbe99b6d8ba57dc354738db313333c7210f6227852f55fa0d8477a60768","3851e32622312a3bb6228bea5c7d01939dda18e9375ace4889f4d0cd85842886","0a17e1d0fb326ee5c5100e9c156629d180d1a7f53332a35a6f2da156c993e1df","b9f63568251b83a1027763b8046720a6a4cf25662ce3001199dbcaebace84e27","8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24","e9d8f0765bb0c8a719e056aab9301a6296072fef5384d0769d88920c7399d64c","762b975ac7a69ff1215fbdaadffbe842107547823f41fa99a41f15c5d255c006","006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7","bd330be8f66466d1e7870f13e5302eae9a6a84ed8a9478f65ab6f4842fec4917","e913f21d3235c793b99bd9f27e0f9b37bb61a82226ce88654a160e8e1b175351","25b3b1e5d103ab4622f69b2c3a21323fc839ca7e315391d9d686de43ed87f943","6b0737048fde6b7251e6c629e114a6ff0ac96a388381eaefe5ed9c570197e5a4","67126ed3b71d544dc7e307b2eb65a1ce4aac4ee70f640f0ab0c875e3513f8c56","f27bc648208b13098d96ac7c0ee973e1844ae1fcc1fe8ab76fb510355198ce34","72184355e7383918d1e3dcb3738c5aee006fc5ed9a9197196a31cbaa48c3dc45","c4de7730ad9aafb442afb51d2d347a48c024d94971226f15ba90abf4465a8f49","3339d9ff5315e83055eab132e5628ec080c5c30dcb02a3d63d3578d670d396b1","159cac13408d4c09ada4be334ed4e03e44b98afab1cbd89bd495eee34446c415"])
+          assert len(held_hashes)==21
+          denied_urls=set(direct.values())  # Earlier explicit HTTP 403 responses; do not retry.
+          assert set(pages)<= {k for _,k in targets}
           out=Path(os.environ['RUNNER_TEMP'])/'v23-image-evidence';out.mkdir()
           locks=defaultdict(threading.Lock)
           def fetch_img(url):
@@ -67,6 +95,8 @@ jobs:
               urls=pages.get(key,[])+[u for u in c.get('sources',[]) if isinstance(u,str)]
               if key in direct: urls.insert(0,direct[key])
               urls=list(dict.fromkeys(urls))
+              urls=[u for u in urls if u not in denied_urls]
+              if not urls:r['attempts'].append(dict(result='no_eligible_new_source'))
               choices=[]
               for u in urls:
                   host=urlsplit(u).hostname
@@ -77,7 +107,8 @@ jobs:
                       # Avoid previously failed general category pages; no cross-site image scraping.
                       choices.append((u,None))
               # Prioritize actual source files, then alternate non-Pillix product pages.
-              choices.sort(key=lambda t:(t[1] is None,urlsplit(t[0]).hostname=='pillix.ir'))
+              alternatives=set(pages.get(key,[]))
+              choices.sort(key=lambda t:(t[0] not in alternatives,t[1] is None,urlsplit(t[0]).hostname=='pillix.ir'))
               for page,img in choices[:2]:
                   try:
                       if img: links=[img]
@@ -86,12 +117,14 @@ jobs:
                               parsed=d.parse(page,d.fetch(page))
                           links=[v['url'] for v in parsed['candidates'][:2]]
                           # Pull regulator attachment URLs from public product page only when referenced.
+                      if not links:r['attempts'].append(dict(url=page,result='no_image_metadata'))
                       for u in links:
                           try:
                               raw,fmt,w,h,final=fetch_img(u)
                               if hashlib.sha256(raw).hexdigest() in {'c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00','90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa'}:raise ValueError('known generic image')
                               if min(w,h)<200:raise ValueError('small image')
                               sha=hashlib.sha256(raw).hexdigest()
+                              if sha in held_hashes:raise ValueError('V30 visually held external watermark; retain original evidence only')
                               path=out/batch/(key.replace(':','--')+'-'+sha[:12]+'.'+a.FORMATS[fmt])
                               path.parent.mkdir(exist_ok=True)
                               path.write_bytes(raw)
@@ -101,6 +134,7 @@ jobs:
                   except (OSError,ValueError,LookupError) as e:
                       r['attempts'].append(dict(url=page,error=str(e)[:160]))
                   if r['candidates']:break
+              if not r['candidates'] and not r['attempts']:r['attempts'].append(dict(result='no_eligible_image_candidate'))
               r['status']='candidate_unreviewed' if r['candidates'] else 'not_acquired'
               return r
           # Stable batches, bounded worker pool and serialized per-host requests.
