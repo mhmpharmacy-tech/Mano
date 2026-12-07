@@ -51,7 +51,7 @@ jobs:
               m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
           d=load('discover','discover-catalog-image-links.py')
           a=load('acquire','acquire-discovered-catalog-batch0.py')
-          allowed=(a.HOSTS & d.HOSTS)|{'www.nestle.ir','daroomaroo.com','daroubank.com','www.alhavipharma.com','www.aburaihan.com','kimiakalarazi.com','dppharma.com','www.dppharma.com','nidomarket.com','witalife.com','digitandorost.com','rotbe1.ir','api.sabads.com'}
+          allowed=(a.HOSTS & d.HOSTS)|{'www.nestle.ir','daroomaroo.com','daroubank.com','www.alhavipharma.com','www.aburaihan.com','kimiakalarazi.com','dppharma.com','www.dppharma.com','nidomarket.com','witalife.com','digitandorost.com','rotbe1.ir','api.sabads.com','nininama.com','files.icib.co'}
           a.HOSTS.update(allowed);d.HOSTS.update(allowed)
           allowed-={'pillix.ir','www.daroosazi.com','irc.fda.gov.ir'}
           Image.MAX_IMAGE_PIXELS=20_000_000
