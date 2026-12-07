@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "stage": "V36",
+  "sourceRun": 47809142905,
+  "sourceArtifact": 16054748568,
+  "reviewedHead": "0e35b69a4601356a444afa3ea5f1278d9e4ca283",
+  "counts": {
+    "targetGroups": 11,
+    "groupsWithBytes": 3,
+    "verifiedSha256": 3,
+    "decoded": 3,
+    "watermarkHold": 3,
+    "noImage": 8,
+    "approvedPhotos": 0
+  },
+  "rows": [
+    {
+      "key": "family:biomil-lf-400",
+      "sha256": "d1f9f1ed0a64a6602fb9626a0237a6d08490c6353505021ad320ad43d26e56f3",
+      "sourcePage": "https://payadaroo.com/product/شیر-خشک-بیومیل-ال-اف/",
+      "observed": "Biomil LF Persian front, Payadaroo watermark; weight not verified.",
+      "decision": "hold_external_watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "sha256": "91fa15aaa2a64c15b77d0388ce296efe164357bf0c8c5e86c1b4234d52453370",
+      "sourcePage": "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
+      "observed": "Cerelac wheat and date pieces Persian front, retailer watermark.",
+      "decision": "hold_external_watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "sha256": "e915bcaa3a133e93ffe233b262aa9e884907df4dadb987a35bc5cd849f0bdc6e",
+      "sourcePage": "https://ebneyamin.ir/Store/سرلاک-گندم-با-شیر-6ماهگی-نسله-400گرم/",
+      "observed": "Cerelac wheat with milk, AseelKala.com watermark; Iranian pack and weight not confirmed.",
+      "decision": "hold_external_watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "failed": [
+    [
+      "base:bebelac-comfort",
+      "CDN host outside allowlist"
+    ],
+    [
+      "base:kharazmi-adsol",
+      "no image metadata / HTTP403"
+    ],
+    [
+      "family:aptamil-ha1-400",
+      "no image metadata"
+    ],
+    [
+      "family:nan-ha-2",
+      "HTTP403 / no image metadata"
+    ],
+    [
+      "base:biomil-2",
+      "timeout"
+    ],
+    [
+      "family:bb-cold-goldaru",
+      "HTTP404"
+    ],
+    [
+      "family:tru-vital-rice-milk",
+      "HTTP404"
+    ],
+    [
+      "base:mustela-vitamin-barrier-123",
+      "HTTP500"
+    ]
+  ],
+  "cumulativeNonmedicineReview": {
+    "targetGroups": 47,
+    "groupsWithEvidence": 28,
+    "noAcquiredFile": 19,
+    "watermarkHold": 26,
+    "cleanPrivateCandidates": 2,
+    "runtimeApproved": 0
+  },
+  "limitations": "Cumulative count is unique keys across V30,V32,V35 evidence, not main catalog coverage. No watermark alteration or inferred pack identity."
+}
