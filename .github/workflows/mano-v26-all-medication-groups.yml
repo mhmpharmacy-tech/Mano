@@ -1,0 +1,88 @@
+name: MANO V26 all medication groups
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v26-all-medication-groups.yml'
+      - 'docs/review/catalog-photo-discovery/20261207-v26-all-medication-groups.json'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: |
+          python - <<'PY'
+          import json,hashlib,importlib.util,os,re
+          from pathlib import Path
+          from collections import defaultdict,Counter
+          from urllib.parse import urlsplit,unquote
+          from concurrent.futures import ThreadPoolExecutor
+          def load(name,file):
+              spec=importlib.util.spec_from_file_location(name,Path("scripts/photo-review")/file)
+              m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+          a=load("acquire","acquire-discovered-catalog-batch0.py")
+          d=load("discovery","discover-catalog-image-links.py")
+          doc=json.loads(Path("docs/review/catalog-photo-discovery/20261207-v26-all-medication-groups.json").read_text())
+          catalog={x["key"]:x for x in json.loads(Path("src/data/clinical-rules/unified-product-review.json").read_text())["items"] if x["group"]=="medicine"}
+          def group(key):
+              i=catalog[key]["reportedIdentity"]
+              return tuple(i[k] for k in ("active","form","strength"))
+          groups=defaultdict(list)
+          for key in catalog:groups[group(key)].append(key)
+          assert len(catalog)==251 and len(groups)==96
+          keep={group(k) for k in doc["keep"]}
+          hold={group(k) for k in doc["hold"]}
+          assert len(keep)==19 and len(hold)==6 and not keep&hold
+          sources={group(s["key"]):s for s in doc["explicitSources"]}
+          assert len(sources)==len(doc["explicitSources"]) and not set(sources)&keep
+          allowed={"kimiakalarazi.com","www.dppharma.com","daroomaroo.com","www.daroosazi.com"}
+          a.HOSTS.update(allowed);d.HOSTS.update(allowed)
+          out=Path(os.environ["RUNNER_TEMP"])/"v26"
+          (out/"originals").mkdir(parents=True)
+          def fetch(item):
+              g,keys=item
+              r=dict(group=g,keys=keys,status="no_new_exact_pack_source",photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False)
+              if g in hold:r["status"]="existing_held_reference"
+              if g not in sources:return r
+              s=sources[g];r.update(source=s,errors=[])
+              page=s["page"];host=urlsplit(page).hostname
+              assert host in allowed
+              try:
+                  choices=[s["url"]] if s.get("url") else [x["url"] for x in d.parse(page,d.fetch(page))["candidates"]]
+                  for u in choices[:3]:
+                      if urlsplit(u).hostname!=host or re.search(r"pic.replace|drope\.png|logo|icon|banner|placeholder|molecule|avatar|sprite",unquote(u),re.I):continue
+                      try:
+                          raw,fmt,w,h,final=a.acquire(u,host)
+                          digest=hashlib.sha256(raw).hexdigest()
+                          if digest in {"c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}:raise ValueError("known generic image")
+                          if min(w,h)<250:raise ValueError("insufficient resolution")
+                          name="originals/"+s["key"].replace(":","--")+"."+a.FORMATS[fmt]
+                          (out/name).write_bytes(raw)
+                          r.update(file=name,sha256=digest,width=w,height=h,sourceImageUrl=u,finalUrl=final,status="candidate_unreviewed")
+                          break
+                      except (ValueError,OSError) as e:r["errors"].append(str(e)[:200])
+              except (ValueError,OSError,LookupError) as e:r["errors"].append(str(e)[:200])
+              return r
+          with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(fetch,[(g,ks) for g,ks in groups.items() if g not in keep]))
+          assert len(rows)==77
+          hashes=Counter(r["sha256"] for r in rows if "sha256" in r)
+          for r in rows:
+              if hashes.get(r.get("sha256"),0)>1:r["status"]="duplicate_across_groups_hold"
+          report=dict(mode="private_unverified_candidates",unresolvedGroups=77,distinctSourceGroups=len(sources),originalFilesAcquired=sum("file" in r for r in rows),approvedPhotos=0,rows=rows)
+          (out/"acquisition-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({k:v for k,v in report.items() if k!="rows"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v26-medication-private
+          path: ${{ runner.temp }}/v26/
+          retention-days: 7
+          if-no-files-found: error
