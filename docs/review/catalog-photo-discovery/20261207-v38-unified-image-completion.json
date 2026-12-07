@@ -2624,7 +2624,9 @@
       ],
       "state": "watermark_hold",
       "sourcePages": [
-        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/"
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/",
+        "https://daroohome.com/p/شیر-خشک-ببلاک-ال-اف-میلوپا/",
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-ال-اف-bebelac-lf-milk-powder/"
       ],
       "evidence": [
         {
@@ -2635,7 +2637,11 @@
           "clinicalApproved": false,
           "runtimeImported": false
         }
-      ]
+      ],
+      "reconstructionRejection": {
+        "generationId": "d335bbb4-6b15-4947-9270-c579b90691bf",
+        "reason": "Incorrect reflux indication copied from AR onto lactose-free LF pack; do not use or count."
+      }
     },
     {
       "key": "base:guigoz-1",
@@ -2886,6 +2892,7 @@
       ],
       "state": "watermark_hold",
       "sourcePages": [
+        "https://api.sabads.com/api/v1/media/01KXWHWKMVGAQKWP5XNA490FXJ/variants/product_main",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
         "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
         "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
@@ -2901,7 +2908,14 @@
           "clinicalApproved": false,
           "runtimeImported": false
         }
-      ]
+      ],
+      "newDirectSource": {
+        "url": "https://api.sabads.com/api/v1/media/01KXWHWKMVGAQKWP5XNA490FXJ/variants/product_main",
+        "page": "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
+        "observed": "Persian pack, Sanostol multivitamin with iron (Plus), 155 mL, orange carton. No external watermark visible. Human figures only as printed artwork on original carton.",
+        "state": "web_visually_inspected_bytes_not_acquired",
+        "photoApproved": false
+      }
     },
     {
       "key": "family:bb-cold-goldaru",
@@ -3106,7 +3120,9 @@
       ],
       "state": "watermark_hold",
       "sourcePages": [
-        "https://digionlinepharmacy.com/product/kidssi-appetite/"
+        "https://digionlinepharmacy.com/product/kidssi-appetite/",
+        "https://darunet.com/product/شربت-کیدزی-اپتایت-دایونیکس-فارما/",
+        "https://drugkade.com/product/کیدزی-اپتایت/"
       ],
       "evidence": [
         {
@@ -3119,7 +3135,12 @@
           "clinicalApproved": false,
           "runtimeImported": false
         }
-      ]
+      ],
+      "rejectedImageUrls": [
+        "https://darunet.com/wp-content/uploads/2023/10/150-ml-Kidzi-Optite-Dionyx-Pharma-syrup-750x500.jpg",
+        "https://darunet.com/wp-content/uploads/2023/10/150-ml-Kidzi-Optite-Dionyx-Pharma-syrup-1-750x688.jpg"
+      ],
+      "sourceIdentityNote": "Two retailer listings corroborate 150 mL, glass bottle, Dayonix/Omid Darou Salamat; not independent label or clinical approval. Two article photos show children, not product."
     },
     {
       "key": "base:mustela-vitamin-barrier-123",
@@ -3177,5 +3198,14 @@
     "priorUnifiedArtifact": 16054429349,
     "excludedGenericImage": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2FPIC%20Replace%2FTopical-Semi-Solid.png",
     "reason": "Same generic tube icon shown for betamethasone cream and ointment; not a pack photograph."
+  },
+  "v45Review": {
+    "rejectedGenerations": [
+      "d335bbb4-6b15-4947-9270-c579b90691bf",
+      "f3b4b4c5-be07-4b05-8c61-16855b5d4406"
+    ],
+    "newApprovedImages": 0,
+    "newDirectPackReferences": 1,
+    "reason": "LF wrong indication and unrelated collage with unsupported strengths. Prior 13 reconstruction candidates remain private."
   }
 }
