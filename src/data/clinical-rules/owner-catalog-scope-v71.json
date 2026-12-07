@@ -28,7 +28,8 @@
     "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف",
     "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص",
     "family:simethicone-amin": "دایمتیکون (قطره خوراکی) — 40 mg/mL، 30 میلی‌لیتر",
-    "family:sunsafe-kids-spf30": "کرم ضد آفتاب سان سیف کیدز SPF30+"
+    "family:sunsafe-kids-spf30": "کرم ضد آفتاب سان سیف کیدز SPF30+",
+    "family:meyer-kidicare-200": "کیدی کر مایر پلاس لیزین — ۲۰۰ میلی‌لیتر"
   },
   "previewDecisions": {
     "approvedNumbers": [
@@ -688,10 +689,8 @@
       "family:eurhovital-omega3-max-200",
       "family:apovital-calcium-saft-150",
       "family:abian-liquo-up-250",
-      "family:meyer-kidicare-200",
       "family:hydroderm-diaper-75",
       "family:seagull-babyfirst-urea-6-100",
-      "family:stemcell-kids-hairbody-250",
       "family:ardene-solaris-newgen-kids-100",
       "family:hydroderm-baby-sun-spray-100",
       "family:elvina-kids-sun-spray-150",
@@ -723,6 +722,37 @@
         "key": "family:vanda-bonizom-plus-150",
         "source": "https://ebneyamin.ir/brand/vanda-pharmed/",
         "status": "carton says oral suspension while market record says syrup; retain pending exact form validation"
+      }
+    ],
+    "supersededBy": "v98HeldCorrectionReview"
+  },
+  "v98HeldCorrectionReview": {
+    "archive": "MANO-V98-reviewed-overlay.zip",
+    "sha256": "f18c48e92a9b7c1683fbf70bbaeee9baafb3192da46f937da92964e644d6c09a",
+    "supersedes": "V97 private archive, 35 retained plus two recovered",
+    "privateFolder": "20261206-v97private",
+    "additionalVisualMatches": 2,
+    "acceptedKeys": [
+      "family:meyer-kidicare-200",
+      "family:stemcell-kids-hairbody-250"
+    ],
+    "remainingHeldCards": 118,
+    "missingCards": 78,
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "findings": [
+      {
+        "key": "family:meyer-kidicare-200",
+        "observed": "Kidicare Liquid + Lysine, Meyer, 200 mL on actual front package",
+        "source": "https://digionlinepharmacy.com/product/kidicare/",
+        "quantitativeConflict": "Retailer table reports 400 IU vitamin D per 5 mL but prose reports 100 IU; no dose or full formula approval."
+      },
+      {
+        "key": "family:stemcell-kids-hairbody-250",
+        "observed": "Stem Cell sulfate-free yellow bottle, 250 mL on actual archived front",
+        "source": "https://daroocheh.com/Product/stem-cell-kids-shampoo-hair-body-250-ml/",
+        "scope": "Independent market source corroborates hair/body use; full label unverified."
       }
     ]
   }

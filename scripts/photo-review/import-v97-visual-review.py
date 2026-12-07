@@ -1,10 +1,10 @@
-"""Install the exact V97 owner-authorized private review archive; no public or clinical approvals."""
+"""Install the exact V98 superseding owner-authorized private review archive; no public or clinical approvals."""
 import argparse, hashlib, io, json, re, subprocess, tempfile, shutil
 from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
-PIN="84e4a004dec1b6bca61aeddb8c64e7d43284e222f3db9c7a238bda08842eecaf"
+PIN="f18c48e92a9b7c1683fbf70bbaeee9baafb3192da46f937da92964e644d6c09a"
 FOLDER=Path("docs/review/packshots/20261206-v97private")
 FLAGS=("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed")
 def need(ok,msg):
@@ -15,7 +15,7 @@ def git(root,*args): return subprocess.check_output(["git","-C",str(root),*args]
 def stage(package,root,write=False):
     root=root.resolve()
     need(Path(git(root,"rev-parse","--show-toplevel")).resolve()==root,"not repository root")
-    need(package.stat().st_size==1073123 and sha(package.read_bytes())==PIN,"archive mismatch")
+    need(package.stat().st_size==1104140 and sha(package.read_bytes())==PIN,"archive mismatch")
     products=load(root/"src/data/clinical-rules/unified-product-review.json")["items"]
     keys={p["key"]:p for p in products}
     need(len(keys)==len(products),"duplicate catalog identity")
@@ -34,9 +34,9 @@ def stage(package,root,write=False):
     entries=[];payload={};seen=set();seenkeys=set();groups=set();skipped=[]
     with ZipFile(package) as z:
         m=json.loads(z.read("manifest.json"))
-        need(m["stage"]=="V97" and m["mode"]=="private_bulk_packshot_review_only" and len(m["entries"])==35,"manifest")
+        need(m["stage"]=="V98" and m["mode"]=="private_bulk_packshot_review_only" and len(m["entries"])==37,"manifest")
         names=["assets/"+r["file"] for r in m["entries"]]+["manifest.json","review-decisions.json"]
-        need(len(z.namelist())==len(set(names))==37 and set(z.namelist())==set(names) and z.testzip() is None,"archive contents")
+        need(len(z.namelist())==len(set(names))==39 and set(z.namelist())==set(names) and z.testzip() is None,"archive contents")
         for r in m["entries"]:
             k=r["productKey"];name=r["file"];digest=r["sha256"]
             need(k in keys and k not in excluded and k not in conflicts and k not in seenkeys,"invalid or conflicting key: "+k)
@@ -56,7 +56,7 @@ def stage(package,root,write=False):
             if k in existing_keys or digest in existing_hashes:
                 skipped.append(k);continue
             entries.append(r);payload[name]=raw
-    result=dict(schemaVersion=1,mode="private_bulk_packshot_review_only",stage="V97",packageSha256=PIN,entries=entries,existingReferencesRetained=skipped)
+    result=dict(schemaVersion=1,mode="private_bulk_packshot_review_only",stage="V98",packageSha256=PIN,entries=entries,existingReferencesRetained=skipped)
     if not write:return result
     dest=root/FOLDER
     need(not dest.exists() and not dest.is_symlink(),"destination exists")
@@ -79,4 +79,4 @@ if __name__=="__main__":
     p.add_argument("--stage-local",action="store_true")
     a=p.parse_args()
     r=stage(a.package,a.root,a.stage_local)
-    print(json.dumps(dict(validated=35,eligible=len(r["entries"]),staged=a.stage_local,existingReferencesRetained=r["existingReferencesRetained"],clinicalApproved=0,publicationApproved=0),ensure_ascii=False,indent=2))
+    print(json.dumps(dict(validated=37,eligible=len(r["entries"]),staged=a.stage_local,existingReferencesRetained=r["existingReferencesRetained"],clinicalApproved=0,publicationApproved=0),ensure_ascii=False,indent=2))
