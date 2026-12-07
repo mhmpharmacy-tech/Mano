@@ -135,12 +135,13 @@ import org.json.JSONObject
         Text("مرجع بسته نماینده: "+representative.optJSONObject("reportedIdentity")?.optString("strength").orEmpty()+"؛ نه تصویر تمام قدرت‌ها.",style=MaterialTheme.typography.bodySmall)
        }else {
         val preferred=ownerScope?.optJSONObject("compactCatalogPolicy")?.optJSONArray("preferredRepresentativeKeys")
-        PrivateCompactPackshot(members,(0 until (preferred?.length()?:0)).mapNotNull{preferred?.optString(it)})
+        PrivateCompactPackshot(members.filter{it.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)==null},(0 until (preferred?.length()?:0)).mapNotNull{preferred?.optString(it)})
        }
        g.strengths.forEach{v->Text(v.strength+" — "+v.members.map{it.optString("name").substringBefore(" — ").substringBefore("،").trim()}.filter{it.isNotBlank()}.distinct().joinToString("، "),style=MaterialTheme.typography.bodySmall)}
        g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
        Text("قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
       }
+      if(g==null)PrivateCompactPackshot(members.filter{it.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)==null},emptyList(),quiet=true)
       members.forEach{p->
        val key=p.getString("key")
        TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.optString("name"),fontWeight=if(g==null)FontWeight.Bold else FontWeight.Normal)}

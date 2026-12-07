@@ -2,19 +2,21 @@ import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import type {UnifiedProduct} from '../domain/unifiedProductReview.ts';
 import {preservedManifests,preservedFiles} from './reviewPhotoAssets.ts';
 import exactRegistry from '../data/catalog-review/family-reference-photos.json';
-type Evidence = {productKey:string|null;origin?:string;ownerVisualApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
+type Evidence = {productKey:string|null;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
 type Manifest = {schemaVersion:number;mode:string;entries:Evidence[]};
 const flags = (r:Evidence) => r.photoApproved===false && r.labelVerified===false && r.clinicalApproved===false && r.runtimeImported===false;
 const v83Path='../../docs/review/packshots/20261207-v83private/manifest.json';
 const v83Origin=(r:Evidence)=>r.origin==='owner_approved_reconstruction_preview'||r.origin==='processed_source_candidate';
 const v83Eligible=(r:Evidence)=>flags(r)&&r.productionDisplayAllowed===false&&r.ownerVisualApproved===true&&v83Origin(r)&&typeof r.productKey==='string'&&/^[a-zA-Z0-9._-]+\.png$/.test(r.file)&&r.width===800&&r.height===800;
+const v93Path='../../docs/review/packshots/20261206-v93private/manifest.json';
+const v93Eligible=(r:Evidence)=>flags(r)&&r.productionDisplayAllowed===false&&r.visualMatchApproved===true&&r.origin==='archived_source_candidate'&&typeof r.productKey==='string'&&/^[a-zA-Z0-9._-]+\.(webp|jpg|jpeg|png)$/.test(r.file)&&Number.isInteger(r.width)&&Number.isInteger(r.height)&&r.width>=250&&r.height>=250&&r.width<=4096&&r.height<=4096;
 const exactIds = new Set(exactRegistry.entries.map(e=>'family:'+e.id));
 export function PreservedPackshotEvidence({productKey}:{productKey:string}){
   if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true'||exactIds.has(productKey))return null;
   const found=Object.entries(preservedManifests).flatMap(([path,value])=>{
     const m=value as Manifest;
     if(m.schemaVersion!==1||!Array.isArray(m.entries))return [];
-    return m.entries.filter(r=>flags(r)&&(path!==v83Path||v83Eligible(r))&&(r.productKey===productKey||(m.mode==='private_bulk_packshot_review_only'&&r.productionDisplayAllowed===false&&Array.isArray(r.representativeFor)&&r.representativeFor.includes(productKey)&&typeof r.representativeName==='string'&&r.representativeName.length>0))&&/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(r.file)).flatMap(r=>{
+    return m.entries.filter(r=>flags(r)&&(path!==v83Path||v83Eligible(r))&&(path!==v93Path||v93Eligible(r))&&(r.productKey===productKey||(m.mode==='private_bulk_packshot_review_only'&&r.productionDisplayAllowed===false&&Array.isArray(r.representativeFor)&&r.representativeFor.includes(productKey)&&typeof r.representativeName==='string'&&r.representativeName.length>0))&&/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(r.file)).flatMap(r=>{
       const src=preservedFiles[path.replace(/manifest\.json$/,r.file)];
       return src?[{r,src,mode:m.mode,alias:r.productKey!==productKey}]:[];
     });
@@ -30,21 +32,23 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
         <img src={src} alt="مرجع تصویری تأییدنشده برای تطبیق بسته" loading="lazy" decoding="async" className="mx-auto max-h-[360px] max-w-full object-contain"/>
       </div>
       {alias&&<p className="text-xs" data-testid="preserved-representative-warning">تصویر نماینده: {r.representativeName}؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست.</p>}
-      <figcaption className="text-xs">در انتظار تطبیق · {r.width} × {r.height}{r.origin==='owner_approved_reconstruction_preview'?' · بازسازی تصویری؛ عکس واقعی نیست':r.origin==='processed_source_candidate'?' · مرجع پردازش‌شده؛ نیازمند تطبیق':''}{mode==='historical_review_only'?' · مرجع تاریخی':mode==='thumbnail_review_only'?' · تصویر کم‌وضوح':mode==='launch_press_review_only'?' · تصویر رونمایی':mode==='identification_only'?' · صرفاً شناسایی':''}</figcaption>
+      <figcaption className="text-xs">در انتظار تطبیق · {r.width} × {r.height}{r.origin==='owner_approved_reconstruction_preview'?' · بازسازی تصویری؛ عکس واقعی نیست':r.origin==='processed_source_candidate'?' · مرجع پردازش‌شده؛ نیازمند تطبیق':r.origin==='archived_source_candidate'?' · تطبیق بصری داخلی؛ تأیید انتشار ندارد':''}{mode==='historical_review_only'?' · مرجع تاریخی':mode==='thumbnail_review_only'?' · تصویر کم‌وضوح':mode==='launch_press_review_only'?' · تصویر رونمایی':mode==='identification_only'?' · صرفاً شناسایی':''}</figcaption>
     </figure>)}
   </details>;
 }
 
-// Only local, owner-reviewed V83 files are eligible; never promote to product photos.
-export function PrivateCompactPackshot({members}:{members:readonly UnifiedProduct[]}){
- const empty=<p className="text-xs">تصویر نماینده در انتظار تطبیق</p>;
+// Local review overlays only. Keep exact identity and origin; never grant product-photo approval.
+export function PrivateCompactPackshot({members,quiet=false}:{members:readonly UnifiedProduct[];quiet?:boolean}){
+ const empty=quiet?null:<p className="text-xs">تصویر نماینده در انتظار تطبیق</p>;
  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true')return empty;
- const m=preservedManifests[v83Path] as Manifest|undefined;
- if(!m||m.schemaVersion!==1||m.mode!=='private_bulk_packshot_review_only'||!Array.isArray(m.entries))return empty;
- const rows=m.entries.filter(r=>v83Eligible(r)&&members.some(p=>p.key===r.productKey)&&Boolean(preservedFiles[v83Path.replace(/manifest\.json$/,r.file)]));
- const chosen=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys.map(k=>rows.find(r=>r.productKey===k)).find(Boolean)??rows[0];
+ const rows=[v83Path,v93Path].flatMap(path=>{
+  const m=preservedManifests[path] as Manifest|undefined;
+  if(!m||m.schemaVersion!==1||m.mode!=='private_bulk_packshot_review_only'||!Array.isArray(m.entries))return [];
+  return m.entries.filter(r=>(path===v83Path?v83Eligible(r):v93Eligible(r))&&members.some(p=>p.key===r.productKey)&&Boolean(preservedFiles[path.replace(/manifest\.json$/,r.file)])).map(r=>({r,src:preservedFiles[path.replace(/manifest\.json$/,r.file)]}));
+ });
+ const chosen=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys.map(k=>rows.find(x=>x.r.productKey===k)).find(Boolean)??rows[0];
  if(!chosen)return empty;
- const p=members.find(p=>p.key===chosen.productKey)!;
- const src=preservedFiles[v83Path.replace(/manifest\.json$/,chosen.file)];
- return <figure className="flex items-start gap-2" data-testid="private-compact-packshot"><img src={src} alt="مرجع تصویری برای بازبینی داروساز" className="w-20 h-20 object-contain bg-white" loading="lazy"/><figcaption className="text-xs">{chosen.origin==='owner_approved_reconstruction_preview'?'بازسازی تصویری؛ عکس واقعی نیست':'مرجع پردازش‌شده؛ نیازمند تطبیق'} · {p.name} · فقط برای بازبینی، نه تصویر سایر قدرت‌ها یا تأیید مصرف.</figcaption></figure>;
+ const p=members.find(p=>p.key===chosen.r.productKey)!;
+ const origin=chosen.r.origin==='owner_approved_reconstruction_preview'?'بازسازی تصویری؛ عکس واقعی نیست':chosen.r.origin==='archived_source_candidate'?'تطبیق بصری داخلی؛ تأیید انتشار ندارد':'مرجع پردازش‌شده؛ نیازمند تطبیق';
+ return <figure className="flex items-start gap-2" data-testid="private-compact-packshot"><img src={chosen.src} alt="مرجع تصویری برای بازبینی داروساز" className="w-20 h-20 object-contain bg-white" loading="lazy"/><figcaption className="text-xs">{origin} · {p.name} · فقط برای بازبینی، نه تصویر سایر قدرت‌ها یا تأیید مصرف.</figcaption></figure>;
 }

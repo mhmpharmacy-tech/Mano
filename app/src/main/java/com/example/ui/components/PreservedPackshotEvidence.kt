@@ -37,7 +37,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         val aliases=r.optJSONArray("representativeFor")
                         val representativeName=r.optString("representativeName")
                         val isAlias=mode=="private_bulk_packshot_review_only" && r.opt("productionDisplayAllowed")==false && representativeName.isNotBlank() && aliases!=null && (0 until aliases.length()).any{aliases.optString(it)==productKey}
-                        if((folder=="20261207-v83private"&&!eligibleV83(r)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
+                        if((folder=="20261206-v93private"&&!eligibleV93(r)) || (folder=="20261207-v83private"&&!eligibleV83(r)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
                         else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),mode,if(isExact)null else representativeName,r.optString("origin"))
                     }
                 }.getOrDefault(emptyList<ArchiveReference>())
@@ -70,27 +70,33 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
 private fun originLabel(origin:String)=when(origin){
  "owner_approved_reconstruction_preview"->" · بازسازی تصویری؛ عکس واقعی نیست"
  "processed_source_candidate"->" · مرجع پردازش‌شده؛ نیازمند تطبیق"
+ "archived_source_candidate"->" · تطبیق بصری داخلی؛ تأیید انتشار ندارد"
  else->""
 }
 private fun eligibleV83(r:JSONObject):Boolean = r.opt("productKey") is String && r.opt("ownerVisualApproved")==true && r.opt("productionDisplayAllowed")==false && listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} && r.optString("origin") in setOf("owner_approved_reconstruction_preview","processed_source_candidate") && r.optString("file").matches(Regex("[a-zA-Z0-9._-]+[.]png")) && r.optInt("width")==800 && r.optInt("height")==800
 
-@Composable internal fun PrivateCompactPackshot(members:List<JSONObject>,preferredKeys:List<String>){
+private fun eligibleV93(r:JSONObject):Boolean = r.opt("productKey") is String && r.opt("visualMatchApproved")==true && r.opt("productionDisplayAllowed")==false && listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} && r.optString("origin")=="archived_source_candidate" && r.optString("file").matches(Regex("[a-zA-Z0-9._-]+[.](webp|jpg|jpeg|png)")) && r.optInt("width") in 250..4096 && r.optInt("height") in 250..4096
+
+@Composable internal fun PrivateCompactPackshot(members:List<JSONObject>,preferredKeys:List<String>,quiet:Boolean=false){
  val context=LocalContext.current
- val folder="20261207-v83private"
  val selected=remember(context,members,preferredKeys){
-  if(!BuildConfig.CARE_REVIEW_BUILD)null else runCatching{
-   val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
-   require(m.getInt("schemaVersion")==1&&m.getString("mode")=="private_bulk_packshot_review_only")
-   val entries=m.getJSONArray("entries")
-   val rows=(0 until entries.length()).map{entries.getJSONObject(it)}.filter{r->eligibleV83(r)&&members.any{it.optString("key")==r.optString("productKey")}}
-   val chosen=preferredKeys.firstNotNullOfOrNull{k->rows.firstOrNull{it.optString("productKey")==k}}?:rows.firstOrNull()
-   chosen?.let{r->
-    val p=members.first{it.optString("key")==r.optString("productKey")}
-    context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,r.optString("origin"),p.optString("name"))}
+  if(!BuildConfig.CARE_REVIEW_BUILD)null else {
+   val rows=listOf("20261207-v83private","20261206-v93private").flatMap{folder->
+    runCatching{
+     val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
+     require(m.getInt("schemaVersion")==1&&m.getString("mode")=="private_bulk_packshot_review_only")
+     val entries=m.getJSONArray("entries")
+     (0 until entries.length()).map{entries.getJSONObject(it)}.filter{r->(if(folder=="20261207-v83private")eligibleV83(r) else eligibleV93(r))&&members.any{it.optString("key")==r.optString("productKey")}}.map{folder to it}
+    }.getOrDefault(emptyList())
    }
-  }.getOrNull()
+   val chosen=preferredKeys.firstNotNullOfOrNull{k->rows.firstOrNull{it.second.optString("productKey")==k}}?:rows.firstOrNull()
+   chosen?.let{(folder,r)->
+    val p=members.first{it.optString("key")==r.optString("productKey")}
+    runCatching{context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,r.optString("origin"),p.optString("name"))}}.getOrNull()
+   }
+  }
  }
- if(selected==null){Text("تصویر نماینده در انتظار تطبیق",style=MaterialTheme.typography.bodySmall);return}
+ if(selected==null){if(!quiet)Text("تصویر نماینده در انتظار تطبیق",style=MaterialTheme.typography.bodySmall);return}
  Surface(color=androidx.compose.ui.graphics.Color.White,shape=RoundedCornerShape(8.dp)){
   Image(bitmap=selected.first,contentDescription="مرجع تصویری برای بازبینی داروساز",modifier=Modifier.size(80.dp),contentScale=ContentScale.Fit)
  }

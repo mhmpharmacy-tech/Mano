@@ -44,3 +44,7 @@ firebase.web.generated.json
 # V83 visual review only; keep candidate bytes private.
 /docs/review/packshots/20261207-v83private/
 /docs/review/packshots/.v83private-*/
+
+# V93 private reviewed packshots; never commit private bytes.
+/docs/review/packshots/20261206-v93private/
+/docs/review/packshots/.v93private-*/
