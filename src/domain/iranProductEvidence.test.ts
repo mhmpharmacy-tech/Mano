@@ -5,7 +5,11 @@ import {baseReportedIdentity,readProductEvidence,filterProductEvidence,buildProd
 test('review-only ledger retains unknowns and conflict',()=>{
  const d=readProductEvidence();assert.ok(d);assert.equal(d.products.length,97);
  assert.equal(filterProductEvidence(d.products,'','RESEARCHED').length,97);
- assert.equal(filterProductEvidence(d.products,'irox-nappy-cream-20','conflict').length,1);
+ assert.deepEqual(filterProductEvidence(d.products,'','conflict').map(p=>p.id).sort(),['eurhovital-ferrokids','eurhovital-kinder-multivitamin','irox-sweet-sleep-shampoo']);
+ for(const [id,status,pack] of [['irox-nappy-cream-20','manufacturer_reference','90 گرم'],['irox-baby-body-lotion','retail_reference','100 گرم'],['firooz-baby-moisturizing-cream','retail_reference','75 گرم']]){
+  const p=d.products.find(p=>p.id===id);assert.ok(p);assert.equal(p.status,status);assert.equal(p.pack,pack);
+  assert.equal(p.clinicalApproval,null);assert.equal(p.photoStatus,'not_matched');assert.equal(p.photoReference,null);assert.equal(p.irc,null);
+ }
  assert.equal(filterProductEvidence(d.products,'','pending').length,0);
 });
 test('rejects promoted or malformed evidence',()=>{

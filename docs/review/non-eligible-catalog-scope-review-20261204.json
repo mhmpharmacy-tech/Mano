@@ -10,7 +10,7 @@
     "ingredientLinkagePending": 83,
     "nonEligibleReviewed": 140,
     "legacySpecialtyFormulasInStandardGroup": 7,
-    "nonEligibleSourceConflicts": 4,
+    "nonEligibleSourceConflicts": 1,
     "byGroup": {
       "appetite_growth": 7,
       "skin_care": 18,
@@ -176,13 +176,14 @@
     {
       "productKey": "base:irox-nappy-cream-20",
       "group": "skin_care",
-      "sourceStatus": "conflict",
+      "sourceStatus": "manufacturer_reference",
       "governanceTrack": "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE",
-      "ageRestrictionReviewGate": "SOURCE_CONFLICT_BLOCKED_PENDING_LABEL",
+      "ageRestrictionReviewGate": "TOPICAL_COSMETIC_SKIN_AGE_AND_SENSITIVITY_GATE",
       "legacyGroupNeedsSpecialtyReclassification": false,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "sourceConflictReconciliation": "V103 exact package/weight evidence only; full label and clinical approval remain pending."
     },
     {
       "productKey": "base:firooz-nappy-cream-calendula",
@@ -242,13 +243,14 @@
     {
       "productKey": "base:irox-baby-body-lotion",
       "group": "skin_care",
-      "sourceStatus": "conflict",
+      "sourceStatus": "retail_reference",
       "governanceTrack": "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE",
-      "ageRestrictionReviewGate": "SOURCE_CONFLICT_BLOCKED_PENDING_LABEL",
+      "ageRestrictionReviewGate": "TOPICAL_COSMETIC_SKIN_AGE_AND_SENSITIVITY_GATE",
       "legacyGroupNeedsSpecialtyReclassification": false,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "sourceConflictReconciliation": "V103 exact package/weight evidence only; full label and clinical approval remain pending."
     },
     {
       "productKey": "base:firooz-baby-lotion",
@@ -264,13 +266,14 @@
     {
       "productKey": "base:firooz-baby-moisturizing-cream",
       "group": "skin_care",
-      "sourceStatus": "conflict",
+      "sourceStatus": "retail_reference",
       "governanceTrack": "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE",
-      "ageRestrictionReviewGate": "SOURCE_CONFLICT_BLOCKED_PENDING_LABEL",
+      "ageRestrictionReviewGate": "TOPICAL_COSMETIC_SKIN_AGE_AND_SENSITIVITY_GATE",
       "legacyGroupNeedsSpecialtyReclassification": false,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "sourceConflictReconciliation": "V103 exact package/weight evidence only; full label and clinical approval remain pending."
     },
     {
       "productKey": "base:seagull-kids-sunscreen-spf30",
@@ -1680,5 +1683,19 @@
       "labelVerified": false,
       "dose": null
     }
-  ]
+  ],
+  "reconciliationHistory": {
+    "stage": "V103",
+    "source": "docs/review/catalog-photo-discovery/20261207-v103-identity-corrections.json",
+    "priorNonEligibleSourceConflicts": 4,
+    "reconciledKeys": [
+      "base:irox-nappy-cream-20",
+      "base:irox-baby-body-lotion",
+      "base:firooz-baby-moisturizing-cream"
+    ],
+    "remainingNonEligibleSourceConflicts": 1,
+    "clinicalApproved": false,
+    "labelVerified": false,
+    "dose": null
+  }
 }
