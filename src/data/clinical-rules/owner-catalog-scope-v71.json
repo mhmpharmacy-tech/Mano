@@ -28,7 +28,8 @@
     "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف",
     "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص",
     "family:simethicone-amin": "دایمتیکون (قطره خوراکی) — 40 mg/mL، 30 میلی‌لیتر",
-    "family:sunsafe-kids-spf30": "کرم ضد آفتاب سان سیف کیدز SPF30+"
+    "family:sunsafe-kids-spf30": "کرم ضد آفتاب سان سیف کیدز SPF30+",
+    "family:meyer-kidicare-200": "کیدی کر مایر پلاس لیزین — ۲۰۰ میلی‌لیتر"
   },
   "previewDecisions": {
     "approvedNumbers": [
@@ -658,5 +659,101 @@
     "archiveBytesTransferredToRepository": false,
     "scope": "Do not remove label pixels or watermark, do not invent strength or relax owner visual constraints. Hold unresolved identity, printed human photo, readability and background issues. All accepted files remain local private references.",
     "referenceFilesInspected": 98
+  },
+  "v97RemainingCandidateReview": {
+    "archive": "MANO-V97-reviewed-overlay.zip",
+    "sha256": "84e4a004dec1b6bca61aeddb8c64e7d43284e222f3db9c7a238bda08842eecaf",
+    "reviewed": 66,
+    "internalVisualMatches": 37,
+    "additionalPrivateFiles": 35,
+    "existingReferencesRetained": [
+      "family:bsk-liposofer-forte-30",
+      "family:vivakids-multivitamin-drops-30"
+    ],
+    "holds": 29,
+    "heldKeys": [
+      "family:aptakid-pronutra-3plus-400",
+      "family:biomil-plus-junior-400",
+      "family:kidowit-junior-vitap-500",
+      "family:farabiotic-ramnoflor-sachet-10",
+      "family:farabiotic-atoflor-drops-5",
+      "family:farabiotic-sabular-sachet-10",
+      "family:zist-wellgut-d3-15",
+      "family:zist-wellgut-one-15",
+      "family:zist-wellgut-eczema-30",
+      "family:zist-wellgut-gum-gut-30",
+      "family:zist-wellgut-multi-kids-30",
+      "family:vanda-bonizom-plus-150",
+      "family:apovital-omega3-150",
+      "family:dana-omega3-plus-kids-100",
+      "family:eurhovital-omega3-max-200",
+      "family:apovital-calcium-saft-150",
+      "family:abian-liquo-up-250",
+      "family:hydroderm-diaper-75",
+      "family:seagull-babyfirst-urea-6-100",
+      "family:ardene-solaris-newgen-kids-100",
+      "family:hydroderm-baby-sun-spray-100",
+      "family:elvina-kids-sun-spray-150",
+      "family:sina-icough-kids-60",
+      "family:bsk-colief-30",
+      "family:bsk-klevikids-30",
+      "family:chymublock-kimazi-10",
+      "family:nan-comfort"
+    ],
+    "remainingHoldCards": 120,
+    "missingCards": 78,
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Visual review only. Existing exact references retained rather than duplicated. No altered label pixels. Hold unreadable amounts, form/variant mismatch, non-white background, printed human photo, and scientific identity conflicts.",
+    "evidenceLeads": [
+      {
+        "key": "family:farabiotic-ramnoflor-drops-5",
+        "source": "https://farabiotic.com/fa_ir/ramnoflor/",
+        "reported": "50 billion active lyophilized L. rhamnosus per 10 drops; storage claims need current package leaflet reconciliation",
+        "status": "manufacturer_text_corroborated_visual_identity_only"
+      },
+      {
+        "key": "family:farabiotic-sabular-sachet-10",
+        "source": "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "status": "current manufacturer page reports 5 billion active cells per 1 g sachet; reconcile older leaflet and exact marketed label before approving quantitative identity"
+      },
+      {
+        "key": "family:vanda-bonizom-plus-150",
+        "source": "https://ebneyamin.ir/brand/vanda-pharmed/",
+        "status": "carton says oral suspension while market record says syrup; retain pending exact form validation"
+      }
+    ],
+    "supersededBy": "v98HeldCorrectionReview"
+  },
+  "v98HeldCorrectionReview": {
+    "archive": "MANO-V98-reviewed-overlay.zip",
+    "sha256": "f18c48e92a9b7c1683fbf70bbaeee9baafb3192da46f937da92964e644d6c09a",
+    "supersedes": "V97 private archive, 35 retained plus two recovered",
+    "privateFolder": "20261206-v97private",
+    "additionalVisualMatches": 2,
+    "acceptedKeys": [
+      "family:meyer-kidicare-200",
+      "family:stemcell-kids-hairbody-250"
+    ],
+    "remainingHeldCards": 118,
+    "missingCards": 78,
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "findings": [
+      {
+        "key": "family:meyer-kidicare-200",
+        "observed": "Kidicare Liquid + Lysine, Meyer, 200 mL on actual front package",
+        "source": "https://digionlinepharmacy.com/product/kidicare/",
+        "quantitativeConflict": "Retailer table reports 400 IU vitamin D per 5 mL but prose reports 100 IU; no dose or full formula approval."
+      },
+      {
+        "key": "family:stemcell-kids-hairbody-250",
+        "observed": "Stem Cell sulfate-free yellow bottle, 250 mL on actual archived front",
+        "source": "https://daroocheh.com/Product/stem-cell-kids-shampoo-hair-body-250-ml/",
+        "scope": "Independent market source corroborates hair/body use; full label unverified."
+      }
+    ]
   }
 }
