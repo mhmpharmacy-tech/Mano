@@ -21,6 +21,7 @@ def require(ok,msg):
 # (fluticasone), mislabeled as Mometomex (mometasone); the second is a person.
 # Do not reuse these misleading source URLs for any catalog acquisition.
 REJECTED_SOURCE_PATHS = {
+    ("darunet.com", "/wp-content/uploads/2024/04/اسپری-بینی-رستانکس-20-میلی-لیتر-سینادارو-750x421.jpg"),
     ("darunet.com", "/wp-content/uploads/2024/04/اسپری-مومتومکس-20-میلی-لیتر-دنیای-بهشت.jpg"),
     ("darunet.com", "/wp-content/uploads/2024/04/اسپری-مومتومکس-20-میلی-لیتر-750x750.jpg"),
 }
