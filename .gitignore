@@ -56,3 +56,7 @@ firebase.web.generated.json
 # V95 private packshot review only.
 /docs/review/packshots/20261206-v95private/
 /docs/review/packshots/.v95private-*/
+
+# V96 private packshot review only.
+/docs/review/packshots/20261206-v96private/
+/docs/review/packshots/.v96private-*/
