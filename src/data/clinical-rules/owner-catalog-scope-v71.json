@@ -27,7 +27,8 @@
     "family:apo-fluticasone-osveh-nasal-120": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 120 پاف",
     "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف",
     "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص",
-    "family:simethicone-amin": "دایمتیکون (قطره خوراکی) — 40 mg/mL، 30 میلی‌لیتر"
+    "family:simethicone-amin": "دایمتیکون (قطره خوراکی) — 40 mg/mL، 30 میلی‌لیتر",
+    "family:sunsafe-kids-spf30": "کرم ضد آفتاب سان سیف کیدز SPF30+"
   },
   "previewDecisions": {
     "approvedNumbers": [
@@ -550,5 +551,26 @@
       }
     ],
     "note": "Five exact catalog keys confirmed, six local files hashed; no binary repository transfer in this commit."
+  },
+  "v94PackshotReview": {
+    "archive": "MANO-V94-reviewed-overlay.zip",
+    "sha256": "32d24a8f05374bdb6338bb937685e127847a48ddb2ec75a3eccd28e498c0c286",
+    "reviewed": 30,
+    "internalVisualMatches": 24,
+    "holds": 6,
+    "sourceForDisplayCorrection": "https://www.davacenter.com/product/sunsafe-kids-sunblock-cream-50g/",
+    "exactPackageMark": "SPF30+",
+    "heldKeys": [
+      "family:eczacin-atopy-control-50",
+      "family:biomil-plus-3-400",
+      "family:majan-rice-135",
+      "family:zadiron-30",
+      "family:majan-wheat-honey-135",
+      "family:vivakids-ferosis-drops-30"
+    ],
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Private visual review only. Two printed child photographs held pending style compliance; four labels need readable size. No modification of original package pixels. Display name corrected, not source identity or clinical approval."
   }
 }
