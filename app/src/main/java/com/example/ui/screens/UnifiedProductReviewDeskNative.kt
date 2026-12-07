@@ -13,6 +13,7 @@ import com.example.domain.util.validateBaseReportedIdentity
 import com.example.ui.components.SectionCard
 import com.example.ui.components.ApprovedPackagePhoto
 import com.example.ui.components.PreservedPackshotEvidence
+import com.example.ui.components.PrivateCompactPackshot
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import org.json.JSONArray
@@ -132,7 +133,10 @@ import org.json.JSONObject
        if(representative!=null){
         ApprovedPackagePhoto(category=representative.optString("sourceCategory"),productId=representative.optString("id"),name=representative.optString("name"),family=true,identity=representative.optJSONObject("reportedIdentity"))
         Text("مرجع بسته نماینده: "+representative.optJSONObject("reportedIdentity")?.optString("strength").orEmpty()+"؛ نه تصویر تمام قدرت‌ها.",style=MaterialTheme.typography.bodySmall)
-       }else Text("تصویر نماینده در انتظار تطبیق",style=MaterialTheme.typography.bodySmall)
+       }else {
+        val preferred=ownerScope?.optJSONObject("compactCatalogPolicy")?.optJSONArray("preferredRepresentativeKeys")
+        PrivateCompactPackshot(members,(0 until (preferred?.length()?:0)).mapNotNull{preferred?.optString(it)})
+       }
        g.strengths.forEach{v->Text(v.strength+" — "+v.members.map{it.optString("name").substringBefore(" — ").substringBefore("،").trim()}.filter{it.isNotBlank()}.distinct().joinToString("، "),style=MaterialTheme.typography.bodySmall)}
        g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
        Text("قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
