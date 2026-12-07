@@ -13,7 +13,7 @@ import {internationalDossierFor} from '../domain/internationalClinicalDossiers.t
 import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.ts';
 import {InlineIranianSyringeCalculator,CatalogHiddenOverlapPanel} from './IranianDosingAndOverlapPanels.tsx';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
-import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,medicineFormulationGroups,ownerCatalogVisibleProducts,isOwnerCatalogVisible,ownerCatalogDisplayProduct,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
+import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,compactMedicineCards,reportedBrandLabels,ownerCatalogVisibleProducts,isOwnerCatalogVisible,ownerCatalogDisplayProduct,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='mano-input';
 const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
@@ -228,7 +228,7 @@ export function UnifiedProductReviewDesk(){
  const pair=useMemo(()=>{if(conflictSelection)return null;const p=compareUnifiedProducts(selected);return p?p.map(ownerCatalogDisplayProduct):null;},[selected,conflictSelection]);
  const reset=()=>{setPage(0);setDetail('');};
  const current=results.slice(page*12,page*12+12);
- const formulations=useMemo(()=>medicineFormulationGroups(results,new Set(results.filter(p=>catalogIdentityConflict(p.key)).map(p=>p.key))),[results]);
+ const formulations=useMemo(()=>compactMedicineCards(results,new Set(results.filter(p=>catalogIdentityConflict(p.key)).map(p=>p.key))),[results]);
  return <details className="mano-card space-y-4 p-4" data-testid="unified-product-review">
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
  {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
@@ -238,7 +238,7 @@ export function UnifiedProductReviewDesk(){
  {!identityRegistryReady&&<p role="alert">رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.</p>}
  <button type="button" className="mano-btn-outline" disabled={!identityRegistryReady} aria-pressed={formulationView} onClick={()=>{setFormulationView(v=>!v);setSelected([]);reset();}}>{formulationView?'نمای کامل رکوردهای منبع':'نمای ساده‌شده گروه‌های دارویی'}</button>
  {formulationView&&identityRegistryReady?<section className="space-y-3" data-testid="medicine-formulation-review"><p className="text-xs">{formulations.length.toLocaleString('fa-IR')} گروه دارویی در فیلتر فعلی؛ فقط برنامه بازبینی، نه فهرست تأییدشده برای مصرف. مکمل و شیرخشک در نمای کامل مستقل باقی می‌مانند.</p>
- {formulations.slice(page*12,page*12+12).map(g=><article key={g.key} className="border-b py-3 space-y-1"><h4 className="font-bold">{g.active} · {g.form} · <bdi>{g.strength}</bdi></h4><p className="text-xs">{g.members.length.toLocaleString('fa-IR')} رکورد منبع</p><p className="text-xs">{g.verifiedBrands.length?g.verifiedBrands.map(p=>p.reportedIdentity?.manufacturer).filter((x,i,a)=>a.indexOf(x)===i).join('، '):'هنوز شرکت دارای برچسب تأییدشده ثبت نشده است.'}</p><p className="text-xs">عکس نماینده: در انتظار تطبیق؛ شرایط نگهداری و آماده‌سازی هر فرآورده مستقل است.</p></article>)}
+ {formulations.slice(page*12,page*12+12).map(g=><article key={g.key} className="border-b py-3 space-y-2"><h4 className="font-bold">{g.title}</h4>{g.strengths.map(v=><div key={v.key} className="text-xs"><bdi>{v.strength}</bdi><p>برندهای گزارش‌شده: {reportedBrandLabels(v.members).join('، ')}</p></div>)}{g.additionalStrengths.map(v=><p key={v.strength} className="text-xs"><bdi>{v.strength}</bdi> · {v.brand} — <a href={v.source} target="_blank" rel="noopener noreferrer">مرجع سازنده؛ هنوز رکورد مستقل مانو نیست</a></p>)}<p className="text-xs">تصویر نماینده در انتظار تطبیق؛ قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.</p></article>)}
  <div className="flex gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=formulations.length} onClick={()=>setPage(p=>p+1)}>بعدی</button></div></section>:<>
  <p role="status" className="text-xs">{results.length.toLocaleString('fa-IR')} نتیجه · تصاویر این نما تأیید انتشار ندارند</p>
  {results.length===0&&<p className="text-sm">رکوردی با این فیلترها پیدا نشد.</p>}
