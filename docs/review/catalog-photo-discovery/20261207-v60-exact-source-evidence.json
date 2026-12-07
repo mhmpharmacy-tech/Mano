@@ -7,13 +7,17 @@
     {
       "key": "family:bb-cold-goldaru",
       "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M5W54CS720KMFVQV95S80TFX/variants/product_main/988c2121162499d5358c6c4bcabf3bda",
-      "observed": "Goldaru Be.Be.Cold ointment tube; 30 g marked; clean white background. Do not equate 28 g listings.",
-      "decision": "direct_acquisition_pending",
+      "observed": "Owner rejected the proposed image. Prior assertion of exact 30 g packaging is withdrawn. Retail listings conflict (28 g versus 30 g); neither weight nor current package confirmed by manufacturer. Do not acquire or display this URL.",
+      "decision": "rejected_owner_visual_mismatch",
       "photoApproved": false,
       "clinicalApproved": false,
       "labelVerified": false,
       "runtimeImported": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "alternateProductPages": [
+        "https://rx1.ir/product/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88/",
+        "https://ebneyamin.ir/Store/%D9%BE%D9%85%D8%A7%D8%AF-%D8%A8-%D8%A8-%DA%A9%D9%84%D8%AF-%DA%AF%D9%84-%D8%AF%D8%A7%D8%B1%D9%88-28-%DA%AF%D8%B1%D9%85/"
+      ]
     },
     {
       "key": "family:tru-vital-rice-milk",
@@ -49,5 +53,5 @@
       "productionDisplayAllowed": false
     }
   ],
-  "policy": "No image approval or public upload; only the two exact direct URLs eligible for bounded acquisition."
+  "policy": "Only Truevital is eligible for acquisition; owner-rejected BB Cold URL explicitly blocked. No public image approval."
 }

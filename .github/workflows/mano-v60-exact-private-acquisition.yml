@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow
-      - name: Fetch two exact source images, privately
+      - name: Fetch only the remaining eligible source, privately
         run: |
           python - <<'PY'
           import hashlib, io, json, os, urllib.request, urllib.parse
@@ -30,7 +30,8 @@ jobs:
           q=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v60-exact-source-evidence.json').read_text())
           catalog={r['key'] for r in json.loads((root/'src/data/clinical-rules/unified-product-review.json').read_text())['items']}
           rows=[r for r in q['rows'] if r['decision']=='direct_acquisition_pending']
-          assert len(rows)==2 and len({r['key'] for r in rows})==2
+          assert len(rows)==1 and rows[0]['key']=='family:tru-vital-rice-milk'
+          assert all(r['key']!='family:bb-cold-goldaru' for r in rows)
           out=Path(os.environ['RUNNER_TEMP'])/'v60-private';out.mkdir()
           tracked={hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and not p.is_symlink() and p.suffix.lower() in {'.png','.jpg','.jpeg','.webp'} and p.stat().st_size<=5000000 and '.git' not in p.parts}
           Image.MAX_IMAGE_PIXELS=20000000
