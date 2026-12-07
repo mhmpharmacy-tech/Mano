@@ -1,0 +1,131 @@
+name: MANO V23 complete private image recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v23-complete-image-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Recover source bytes for private review only
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, hashlib, importlib.util, os, re, threading
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from concurrent.futures import ThreadPoolExecutor
+          from collections import Counter, defaultdict
+          from PIL import Image
+          root=Path.cwd()
+          def load(name, file):
+              spec=importlib.util.spec_from_file_location(name,root/'scripts/photo-review'/file)
+              m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+          a=load('acquire','acquire-discovered-catalog-batch0.py')
+          d=load('discover','discover-catalog-image-links.py')
+          extra_hosts={'www.nestle.ir','pillix.ir','irc.fda.gov.ir','www.alhavipharma.com','zibalife.ir','daroomaroo.com','daroubank.com','www.aburaihan.com'}
+          a.HOSTS.update(extra_hosts); d.HOSTS.update(extra_hosts)
+          Image.MAX_IMAGE_PIXELS=20_000_000
+          batches={
+          'V21-open-11': '''base:aptamil-pepti-2 base:bebelac-comfort base:kharazmi-adsol family:aptamil-ha1-400 family:bebelac-ha-400 family:nan-ar-iran-370 family:nan-expertpro-lf family:pre-aptamil-400 family:similac-total-comfort-1-400 family:similac-total-comfort-2-400 family:pre-nan-400''',
+          'V23-01': '''family:acetagrophen-drops-100 family:acetaminophen-pharmachemi-rectal-125 family:acetaminophen-pharmachemi-rectal-325 family:adwikid-alhavi family:albendazole-cipla-400 family:amorax-dana-125 family:amoxicillin-kowsar family:asflu-dorna-75 family:betamethasone-aburaihan-cream-15 family:betazone-caspian-oint-15 family:bromhexine-kharazmi-60 family:carbomer-sina-gel-10 family:catosin-plus-sina-mdi-25-125 family:cephalexin-dana-125 family:cephalexin-dana-250 family:ciplex-sina-5 family:ciprofloxacin-irandarou-ointment-5 family:ciprosonate-sina-otic family:clavicillin-kowsar family:clobiotic-sina-5''',
+          'V23-02': '''family:clotrimazole-betamethasone-caspian-15 family:clotrimazole-hydrocortisone-tolid-15 family:clotrimazole-pakdaru-sol-20 family:clotrimazole-tehranchemie-cream-15 family:cloviraz-razan-120 family:coamoxiclav-tehranchemie-125 family:cofex-toliddaru-60 family:combistil-sinapishgam-5 family:dextromethorphan-exir-60 family:domperidone-sinapishgam-120 family:exidel-aburaihan-cream-30 family:famotidine-shayegan family:faramox-bd-200 family:fexofenadine-shayegan-120 family:flixotide-armad-mdi-125 family:fluticomax-nasal-200 family:flutizox-jaber-mdi-50 family:fusidin-behestan-cream-15 family:guaiaphax-kharazmi-60 family:hydrocortisone-irandarou-cream-15''',
+          'V23-03': '''family:ibuprofen-kharazmi-40 family:iprasal-sina-neb-2p5 family:janonide-desonide-oint-15 family:ketoconazole-daroupakhsh-cream-30 family:ketoconazole-daroupakhsh-lotion-20 family:ketoftalmic-sina-5 family:ketotifen-alborz family:loratadine-tehranchemie-60 family:loterix-kimazi-4-gran family:mebendazole-mehr-100 family:metoclopramide-daroupakhsh-15 family:metronidazole-emad family:minophen-minoo family:mixacort-sina-5 family:mometasone-irandarou-cream-15 family:montelukast-daroupakhsh-5-chew family:olantin-sina-5 family:ondansetron-exir family:oseltamivir-mahhakim-60 family:otisept-sina-10''',
+          'V23-04': '''family:phenolglycerin-kimiagar-10 family:picolaxin-behsa-15 family:pulmicort-cobel-neb-025 family:pulmicort-cobel-neb-05 family:salbutamol-daroupakhsh-120 family:salbutamol-ghazi-neb-2p5 family:salbutamol-jaber-mdi-200 family:saline-ramo-drop-065 family:simethicone-amin family:sinatears-sina-10 family:stadin-d-raha-200 family:stadin-g-raha-200 family:tamavir-60-75 family:tamiflu-rojin-30 family:triamcinolone-irandarou-oint-15 family:tylofen-exir family:zimexir-exir family:zoviramin-amin-120 family:alfamino-400-recall-review family:nan-ha-2''',
+          'V23-05': '''family:truvital-ar base:aptamil-pepti-1 family:aptamil-ha2-400 family:aptamil-pdf-400 family:aptamil-pepti-junior-400 family:biomil-lf-400 family:similac-neosure-400 base:biomil-2 base:nan-al110 base:aptamil-1 base:bebelac-3 base:bebelac-ar base:bebelac-lf base:guigoz-1 base:nan-ha-1 base:supramil-2 family:sma-pro-1-400 family:sma-pro-2-400 family:truvital-1-400 base:biogaia-drops''',
+          'V23-06': '''base:arsham-baby-sleep base:meyer-mim-drops base:sanostol-plus-iron family:bb-cold-goldaru family:cerelac-wheat-date-pieces family:tru-vital-rice-milk family:bebjunior-400 family:cerelac-wheat-fruit-milk family:cerelac-wheat-milk family:supramil-3-400 family:aptamil-fms family:kidssi-appetite base:mustela-vitamin-barrier-123 base:sudocrem-125g'''
+          }
+          targets=[(b,k) for b,keys in batches.items() for k in keys.split()]
+          assert len(targets)==125 and len({k for _,k in targets})==125
+          catalog={r['key']:r for r in json.loads((root/'src/data/clinical-rules/unified-product-review.json').read_text(encoding='utf-8'))['items']}
+          direct={
+            'family:nan-ar-iran-370': 'https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png',
+            'family:pre-nan-400': 'https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png',
+            'family:adwikid-alhavi': 'https://www.alhavipharma.com/wp-content/uploads/2025/06/Advikid-final-1.png',
+          }
+          pages={
+            'family:adwikid-alhavi':['https://pillix.ir/medicine/med-26gn'],
+            'family:catosin-plus-sina-mdi-25-125':['https://zibalife.ir/drug-search/app/drug/24692/کاتوسین-پلاس','https://daroomaroo.com/product/اسپری-کاتوسین-پلاس-25-125-میکروگرم-دوز-catosin-plus-25-125-mcg/'],
+            'family:clobiotic-sina-5':['https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/'],
+            'family:bromhexine-kharazmi-60':['https://pillix.ir/medicine/med-ss5g'],
+            'family:cerelac-wheat-date-pieces':['https://www.nestle.ir/fa/brands/cerelac-8-months'],
+          }
+          out=Path(os.environ['RUNNER_TEMP'])/'v23-image-evidence';out.mkdir()
+          locks=defaultdict(threading.Lock)
+          def fetch_img(url):
+              host=urlsplit(url).hostname
+              with locks[host]:
+                  return a.acquire(url,host)
+          def work(item):
+              batch,key=item
+              r=dict(batch=batch,productKey=key,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False,attempts=[],candidates=[])
+              c=catalog.get(key)
+              if c is None:
+                  r['status']='catalog_key_missing';return r
+              r['name']=c.get('name')
+              urls=pages.get(key,[])+[u for u in c.get('sources',[]) if isinstance(u,str)]
+              if key in direct: urls.insert(0,direct[key])
+              urls=list(dict.fromkeys(urls))
+              choices=[]
+              for u in urls:
+                  host=urlsplit(u).hostname
+                  if host not in a.HOSTS and host not in d.HOSTS:continue
+                  if re.search(r'\.(?:png|jpe?g|webp)$',urlsplit(u).path,re.I) or host=='irc.fda.gov.ir':
+                      choices.append((u,u))
+                  elif host in d.HOSTS and '/product-category/' not in u and '/category/' not in u and not u.lower().endswith('.pdf'):
+                      # Avoid previously failed general category pages; no cross-site image scraping.
+                      choices.append((u,None))
+              # Prioritize actual source files, then alternate non-Pillix product pages.
+              choices.sort(key=lambda t:(t[1] is None,urlsplit(t[0]).hostname=='pillix.ir'))
+              for page,img in choices[:2]:
+                  try:
+                      if img: links=[img]
+                      else:
+                          with locks[urlsplit(page).hostname]:
+                              parsed=d.parse(page,d.fetch(page))
+                          links=[v['url'] for v in parsed['candidates'][:2]]
+                          # Pull regulator attachment URLs from public product page only when referenced.
+                      for u in links:
+                          try:
+                              raw,fmt,w,h,final=fetch_img(u)
+                              if min(w,h)<200:raise ValueError('small image')
+                              sha=hashlib.sha256(raw).hexdigest()
+                              path=out/batch/(key.replace(':','--')+'-'+sha[:12]+'.'+a.FORMATS[fmt])
+                              path.parent.mkdir(exist_ok=True)
+                              path.write_bytes(raw)
+                              r['candidates'].append(dict(path=str(path.relative_to(out)),sha256=sha,sourcePage=page,sourceImage=u,finalUrl=final,width=w,height=h,status='unreviewed'))
+                          except (OSError,ValueError,Image.DecompressionBombError) as e:
+                              r['attempts'].append(dict(url=u,error=str(e)[:160]))
+                  except (OSError,ValueError,LookupError) as e:
+                      r['attempts'].append(dict(url=page,error=str(e)[:160]))
+                  if r['candidates']:break
+              r['status']='candidate_unreviewed' if r['candidates'] else 'not_acquired'
+              return r
+          # Stable batches, bounded worker pool and serialized per-host requests.
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              rows=list(pool.map(work,targets))
+          counts=Counter(c['sha256'] for r in rows for c in r['candidates'])
+          for r in rows:
+              for c in r['candidates']:
+                  if counts[c['sha256']]>1:c['status']='duplicate_needs_review'
+          report=dict(mode='private_unreviewed_source_evidence',targetGroups=125,groupsWithBytes=sum(bool(r['candidates']) for r in rows),uniqueHashes=len(counts),statusCounts=dict(Counter(r['status'] for r in rows)),approvedPhotos=0,rows=rows)
+          (out/'acquisition-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mano-v23-private-source-evidence
+          path: ${{ runner.temp }}/v23-image-evidence
+          if-no-files-found: warn
+          retention-days: 7
