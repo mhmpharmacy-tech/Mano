@@ -1608,9 +1608,17 @@
       "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
       "state": "no_file",
       "sourcePages": [
+        "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
         "https://pillix.ir/medicine/med-m6ck"
       ],
-      "evidence": null
+      "evidence": null,
+      "newDirectSource": {
+        "url": "https://dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
+        "page": "https://dppharma.com/products/detail/ketoconazole-cream2-/",
+        "observed": "Official manufacturer pack photograph: Ketoconazole 2%, topical cream, 30 grams, Darou Pakhsh; no external watermark visible.",
+        "state": "web_visually_inspected_bytes_not_acquired",
+        "photoApproved": false
+      }
     },
     {
       "key": "family:ketoconazole-behvazan-shampoo-100",
@@ -3162,5 +3170,12 @@
     "skipAllPreviouslyLoggedURLs": true,
     "selectedPrivateNotFinal": true,
     "requireManualVisualReview": true
+  },
+  "additionalReview": {
+    "stage": "V39",
+    "priorUnifiedRun": 47810675156,
+    "priorUnifiedArtifact": 16054429349,
+    "excludedGenericImage": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2FPIC%20Replace%2FTopical-Semi-Solid.png",
+    "reason": "Same generic tube icon shown for betamethasone cream and ointment; not a pack photograph."
   }
 }
