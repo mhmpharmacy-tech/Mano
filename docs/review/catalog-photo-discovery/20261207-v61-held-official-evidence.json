@@ -1,5 +1,5 @@
 {
-  "stage": "V61",
+  "stage": "V64",
   "scope": "30 held groups before 95 missing groups",
   "rows": [
     {
@@ -13,8 +13,18 @@
     {
       "key": "base:intrapharm-fefol-kids",
       "sourcePage": "https://fefolfamily.com/products/liposomal/",
-      "observed": "Official 15 mL, two different strengths 7 and 14 mg; exact archived pack strength and flavor still unresolved.",
-      "decision": "hold_pending_strength_and_flavor"
+      "observed": "Owner explicitly rejected the prior Fefol image/identity match. Withdraw all inferred strength, volume and flavor claims for the Iranian catalog record; do not reuse the rejected image until a distinct exact Iranian reference is established.",
+      "decision": "owner_rejected_previous_visual_match_do_not_promote",
+      "visualMatchApproved": false
+    },
+    {
+      "key": "base:sudocrem-125g",
+      "sourcePage": "https://www.ubuy.com.jo/en/product/6M6IHHA6-sudocrem-120g-125g-antiseptic-healing-nappy-cream-sudo-sudocream-exp-082022",
+      "sourceImageUrl": "https://images-cdn.u-buy.co.uk/656389c747166662a941332c-sudocrem-antiseptic-healing-cream-125g.jpg",
+      "marketEvidence": "https://digionlinepharmacy.com/product/sudocrem-antiseptic-healing/",
+      "observed": "Search preview shows 125 g label and front pack, no visible shop logo. Candidate is from a foreign retailer; exact Iran pack and rights not independently established. Direct download failed.",
+      "decision": "hold_pending_private_byte_acquisition_and_market_match",
+      "sha256": null
     }
   ],
   "newImages": 0,
