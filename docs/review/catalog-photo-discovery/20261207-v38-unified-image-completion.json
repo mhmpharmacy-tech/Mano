@@ -271,16 +271,6 @@
         "https://pillix.ir/medicine/med-wjia"
       ],
       "evidence": null,
-      "newDirectSource": {
-        "url": "https://daroosanj.com/uploads/drugs/2662532172317119/2-ec94ee9e-a3da-4c78-9778-507604068433.webp",
-        "alternateUrls": [],
-        "page": "https://daroosanj.com/drug/azithromycin/zimexir-powder",
-        "memberKey": "family:zimexir-exir",
-        "observed": "Second image from same exact product page timed out in run 47818994556; one retry only, no visual confirmation.",
-        "state": "candidate_visual_identity_pending",
-        "photoApproved": false,
-        "retryLimit": 1
-      },
       "artworkEvidence": {
         "sha256": "80062fc323561070ce4313bc1d77f5b62eba6f16d37db7114e64ed7debf81c73",
         "sourceImageUrl": "https://daroosanj.com/uploads/drugs/2662532172317119/1-36fdd58b-ec5e-49d0-b972-94c85e171b27.webp",
@@ -307,8 +297,30 @@
           "photoApproved": false,
           "clinicalApproved": false,
           "runtimeImported": false
+        },
+        {
+          "sha256": "906be6cef73d035ae408e2d9c52452e041be8720341022a2340294cc31543723",
+          "sourceImageUrl": "https://daroosanj.com/uploads/drugs/2662532172317119/2-ec94ee9e-a3da-4c78-9778-507604068433.webp",
+          "sourceRun": 47819491840,
+          "sourceArtifact": 16059077341,
+          "width": 800,
+          "height": 582,
+          "observed": "Bottle label artwork with explicit ZIMEXIR 200, azithromycin as dihydrate 200 mg per 5 mL after reconstitution, powder for 30 mL oral suspension, EXIR. Printed dimensions 82 x 26 mm. Actual bottle geometry, carton design and marketed pack not established.",
+          "decision": "bottle_label_artwork_only",
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "runtimeImported": false
         }
-      ]
+      ],
+      "sourceExhausted": {
+        "urls": [
+          "https://daroosanj.com/uploads/drugs/2662532172317119/1-36fdd58b-ec5e-49d0-b972-94c85e171b27.webp",
+          "https://daroosanj.com/uploads/drugs/2662532172317119/3-9e960319-fa96-4402-9a4a-bd92586edad6.webp",
+          "https://daroosanj.com/uploads/drugs/2662532172317119/2-ec94ee9e-a3da-4c78-9778-507604068433.webp"
+        ],
+        "reason": "Three files acquired; two shipping carton labels and one bottle label artwork, no retail pack photo. Do not retry.",
+        "stage": "V55"
+      }
     },
     {
       "key": "family:ondansetron-exir",
@@ -3330,6 +3342,13 @@
     "additionalArtworkAcquired": 1,
     "retailPhotosAcquired": 0,
     "remainingSourceRetry": 1,
+    "countsUnchanged": true
+  },
+  "v55Review": {
+    "sourceRun": 47819491840,
+    "sourceArtifact": 16059077341,
+    "additionalArtworkAcquired": 1,
+    "retailPhotosAcquired": 0,
     "countsUnchanged": true
   }
 }
