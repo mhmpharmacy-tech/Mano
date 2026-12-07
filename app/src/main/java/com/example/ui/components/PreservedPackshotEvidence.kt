@@ -37,7 +37,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         val aliases=r.optJSONArray("representativeFor")
                         val representativeName=r.optString("representativeName")
                         val isAlias=mode=="private_bulk_packshot_review_only" && r.opt("productionDisplayAllowed")==false && representativeName.isNotBlank() && aliases!=null && (0 until aliases.length()).any{aliases.optString(it)==productKey}
-                        if(((folder=="20261206-v93private"||folder=="20261206-v94private"||folder=="20261206-v95private"||folder=="20261206-v96private"||folder=="20261206-v97private")&&!eligibleV93(r)) || (folder=="20261207-v83private"&&!eligibleV83(r)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
+                        if(((folder=="20261206-v93private"||folder=="20261206-v94private"||folder=="20261206-v95private"||folder=="20261206-v96private"||folder=="20261206-v97private")&&!eligibleV93(r)) || (folder=="20261207-v83private"&&!eligibleV83(r)) || (folder=="20261206-v102private"&&(!eligibleV102(r)||mode!="private_bulk_packshot_review_only"||!isExact)) || (!isExact && !isAlias) || !listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} || !file.matches(Regex("[a-zA-Z0-9._-]+[.](jpg|jpeg|png|webp)"))) null
                         else ArchiveReference("$folder/$file",r.getInt("width"),r.getInt("height"),mode,if(isExact)null else representativeName,r.optString("origin"))
                     }
                 }.getOrDefault(emptyList<ArchiveReference>())
@@ -77,16 +77,18 @@ private fun eligibleV83(r:JSONObject):Boolean = r.opt("productKey") is String &&
 
 private fun eligibleV93(r:JSONObject):Boolean = r.opt("productKey") is String && r.opt("visualMatchApproved")==true && r.opt("productionDisplayAllowed")==false && listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} && r.optString("origin")=="archived_source_candidate" && r.optString("file").matches(Regex("[a-zA-Z0-9._-]+[.](webp|jpg|jpeg|png)")) && r.optInt("width") in 250..4096 && r.optInt("height") in 250..4096
 
+private fun eligibleV102(r:JSONObject):Boolean = r.opt("productKey") is String && r.opt("visualMatchApproved")==true && r.opt("productionDisplayAllowed")==false && listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported").all{r.opt(it)==false} && r.optString("origin")=="processed_source_candidate" && r.optString("processingMethod")=="background_isolation_only" && r.optString("originalSha256").matches(Regex("[a-f0-9]{64}")) && r.optString("file").matches(Regex("[a-zA-Z0-9._-]+[.]png")) && r.optInt("width")==600 && r.optInt("height")==600 && !r.has("representativeFor")
+
 @Composable internal fun PrivateCompactPackshot(members:List<JSONObject>,preferredKeys:List<String>,quiet:Boolean=false){
  val context=LocalContext.current
  val selected=remember(context,members,preferredKeys){
   if(!BuildConfig.CARE_REVIEW_BUILD)null else {
-   val rows=listOf("20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private","20261206-v96private","20261206-v97private").flatMap{folder->
+   val rows=listOf("20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private","20261206-v96private","20261206-v97private","20261206-v102private").flatMap{folder->
     runCatching{
      val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
      require(m.getInt("schemaVersion")==1&&m.getString("mode")=="private_bulk_packshot_review_only")
      val entries=m.getJSONArray("entries")
-     (0 until entries.length()).map{entries.getJSONObject(it)}.filter{r->(if(folder=="20261207-v83private")eligibleV83(r) else eligibleV93(r))&&members.any{it.optString("key")==r.optString("productKey")}}.map{folder to it}
+     (0 until entries.length()).map{entries.getJSONObject(it)}.filter{r->(if(folder=="20261207-v83private")eligibleV83(r) else if(folder=="20261206-v102private")eligibleV102(r) else eligibleV93(r))&&members.any{it.optString("key")==r.optString("productKey")}}.map{folder to it}
     }.getOrDefault(emptyList())
    }
    val chosen=preferredKeys.firstNotNullOfOrNull{k->rows.firstOrNull{it.second.optString("productKey")==k}}?:rows.firstOrNull()
