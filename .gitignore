@@ -37,3 +37,6 @@ firebase.web.generated.json
 # Private review-only local image overlay; never commit third-party candidate bytes.
 /docs/review/packshots/20261206-bulkprivate/
 /docs/review/packshots/.bulkprivate-*/
+
+# V58 visual-match private overlay (legacy date prefix for native viewer compatibility).
+/docs/review/packshots/20261206-v58private/
