@@ -8,6 +8,17 @@ ROOT=Path(__file__).resolve().parents[2]
 HOST="www.alhavipharma.com"
 PAGE="https://www.alhavipharma.com/kids/"
 TARGETS={"ادوی کید":"family:adwikid-alhavi","زادی کید":"family:zadikid-alhavi","کیدوفست":"family:kidofast-alhavi-120"}
+# Only exact, previously observed manufacturer thumbnail paths may be expanded.
+THUMBNAILS={
+    "family:adwikid-alhavi":"Advikid-final-1-300x188.png",
+    "family:zadikid-alhavi":"zadikid-final-cover-1-300x188.png",
+    "family:kidofast-alhavi-120":"Kidofast-final-cover-1-300x187.png",
+}
+def resolution_options(key,url):
+    expected="https://"+HOST+"/wp-content/uploads/2025/06/"+THUMBNAILS.get(key,"")
+    if url!=expected:return [url]
+    return [re.sub(r"-300x(?:187|188)(?=\.png$)","",url),url]
+
 def norm(s):
     return "".join(c for c in unicodedata.normalize("NFKC",s).replace("ي","ی").replace("ك","ک") if not c.isspace() and c not in "\u200c\u200f\u200e")
 def load(name,file):
@@ -54,6 +65,10 @@ def self_test():
     assert not cards('<div><h3>ادوی کید</h3><img src="https://other.example/a.png"></div>')["family:adwikid-alhavi"]
     assert not cards('<div><h3>ادوی کید</h3><img src="/same.png"></div><div><h3>زادی کید</h3><img src="/same.png"></div>')["family:adwikid-alhavi"]
     assert not cards('<div><h3>ادوی کید</h3><img src="/one.png"><img src="/two.png"></div>')["family:adwikid-alhavi"]
+    thumb="https://www.alhavipharma.com/wp-content/uploads/2025/06/Kidofast-final-cover-1-300x187.png"
+    assert resolution_options("family:kidofast-alhavi-120",thumb)==[thumb.replace("-300x187",""),thumb]
+    assert resolution_options("family:adwikid-alhavi",thumb)==[thumb]
+    assert resolution_options("family:kidofast-alhavi-120",thumb+"?other=1")==[thumb+"?other=1"]
     print("Manufacturer card self-test passed")
 def run(out):
     self_test()
@@ -72,15 +87,21 @@ def run(out):
     for title,key in TARGETS.items():
         r=dict(productKey=key,manufacturerPage=PAGE,heading=title,expectedIdentity=catalog[key]["reportedIdentity"],candidateUrls=candidates.get(key,[]),status="not_acquired",photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,reusePermission="not_verified")
         if error:r["error"]=error
-        for url in r["candidateUrls"]:
+        r["attempts"]=[]
+        r["resolutionVerified"]=False
+        options=[(source,u) for source in r["candidateUrls"] for u in resolution_options(key,source)]
+        for source,url in options:
             try:
                 raw,fmt,w,h,final=a.acquire(url,HOST)
                 digest=hashlib.sha256(raw).hexdigest()
                 if digest in {"c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}:raise ValueError("known generic image")
+                if source!=url and (w<=300 or h<=188):raise ValueError("full-size path did not provide higher resolution")
                 name="originals/"+key.replace(":","--")+"."+a.FORMATS[fmt]
                 (out/name).write_bytes(raw)
-                r.update(status="candidate_unreviewed",sourceImageUrl=url,finalUrl=final,file=name,sha256=digest,width=w,height=h)
-            except (OSError,ValueError) as e:r["error"]=str(e)[:200]
+                r.update(status="candidate_unreviewed",sourceImageUrl=url,cardThumbnailUrl=source,finalUrl=final,file=name,sha256=digest,width=w,height=h,resolutionVerified=(source!=url and w>300 and h>188))
+                r["attempts"].append(dict(url=url,result="acquired"))
+                break
+            except (OSError,ValueError) as e:r["attempts"].append(dict(url=url,error=str(e)[:200]))
         rows.append(r)
     counts=Counter(r["sha256"] for r in rows if "sha256" in r)
     for r in rows:
