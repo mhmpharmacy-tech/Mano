@@ -26,11 +26,15 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           spec=importlib.util.spec_from_file_location("acquire",Path("scripts/photo-review/acquire-discovered-catalog-batch0.py"))
           a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
-          allowed={"dppharma.com","kimiakalarazi.com","iranavandfarpharma.com"}
+          allowed={"dppharma.com","kimiakalarazi.com"}
           a.HOSTS.update(allowed)
           d=json.loads(Path("docs/review/catalog-photo-discovery/20261207-v24-analgesic-packshots.json").read_text())
-          catalog={x["key"] for x in json.loads(Path("src/data/clinical-rules/unified-product-review.json").read_text())["items"]}
-          assert len({r["key"] for r in d["rows"]})==6
+          catalog={x["key"]:x for x in json.loads(Path("src/data/clinical-rules/unified-product-review.json").read_text())["items"]}
+          assert len(d["rows"])==len({r["key"] for r in d["rows"]})==6
+          def group(key):
+              i=catalog[key]["reportedIdentity"]
+              return (i["active"],i["form"],i["strength"])
+          assert len({group(r["key"]) for r in d["rows"]})==6
           out=Path(os.environ["RUNNER_TEMP"])/"v24"
           (out/"originals").mkdir(parents=True)
           def fetch(pair):
@@ -43,6 +47,7 @@ jobs:
               assert h in allowed and urlsplit(r["url"]).hostname==h
               try:
                   raw,fmt,w,ht,final=a.acquire(r["url"],h)
+                  if hashlib.sha256(raw).hexdigest()!=r["originalSha256"]:raise ValueError("source changed since visual verification")
                   if min(w,ht)<300:raise ValueError("insufficient resolution")
                   name="originals/"+str(i)+"-"+r["key"].replace(":","--")+"."+a.FORMATS[fmt]
                   (out/name).write_bytes(raw)
