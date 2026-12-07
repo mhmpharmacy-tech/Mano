@@ -262,11 +262,27 @@
       "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
       "state": "no_file",
       "sourcePages": [
+        "https://daroosanj.com/uploads/drugs/2662532172317119/1-36fdd58b-ec5e-49d0-b972-94c85e171b27.webp",
+        "https://daroosanj.com/uploads/drugs/2662532172317119/2-ec94ee9e-a3da-4c78-9778-507604068433.webp",
+        "https://daroosanj.com/uploads/drugs/2662532172317119/3-9e960319-fa96-4402-9a4a-bd92586edad6.webp",
+        "https://daroosanj.com/drug/azithromycin/zimexir-powder",
         "https://pillix.ir/medicine/med-0lic",
         "https://pillix.ir/medicine/med-bvdj",
         "https://pillix.ir/medicine/med-wjia"
       ],
-      "evidence": null
+      "evidence": null,
+      "newDirectSource": {
+        "url": "https://daroosanj.com/uploads/drugs/2662532172317119/1-36fdd58b-ec5e-49d0-b972-94c85e171b27.webp",
+        "alternateUrls": [
+          "https://daroosanj.com/uploads/drugs/2662532172317119/2-ec94ee9e-a3da-4c78-9778-507604068433.webp",
+          "https://daroosanj.com/uploads/drugs/2662532172317119/3-9e960319-fa96-4402-9a4a-bd92586edad6.webp"
+        ],
+        "page": "https://daroosanj.com/drug/azithromycin/zimexir-powder",
+        "memberKey": "family:zimexir-exir",
+        "observed": "Product-specific page lists three image links for IRC 2662532172317119; image bytes not accessible via web or local network. No visual verification yet. Confirm azithromycin 200 mg/5 mL, 30 mL, Exir on received pack.",
+        "state": "candidate_visual_identity_pending",
+        "photoApproved": false
+      }
     },
     {
       "key": "family:ondansetron-exir",
@@ -3267,5 +3283,12 @@
     "sourceType": "product photographs",
     "approvedPhotos": 0,
     "clinicalApproved": false
+  },
+  "v52Review": {
+    "newCandidateGroups": 1,
+    "directImageCandidates": 3,
+    "sourcePage": "https://daroosanj.com/drug/azithromycin/zimexir-powder",
+    "localDownloadError": "DNS resolution failure",
+    "photoApproved": false
   }
 }
