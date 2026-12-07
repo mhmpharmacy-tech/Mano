@@ -68,10 +68,14 @@ def verify(package,root):
             name=k.replace(":","--")+Path(path).suffix
             need(name not in payload,"filename collision")
             payload[name]=raw;groups.add(g);hashes.add(digest)
-            rows.append(dict(productKey=k,file=name,sha256=digest,width=r["width"],height=r["height"],
-                             sourceImageUrl=r.get("sourceImageUrl"),sourcePage=r.get("source"),visualMatchApproved=True,
-                             reusePermission="not_independently_verified",visualDisposition="packshot_candidate",
-                             **{f:False for f in FLAGS}))
+            entry=dict(productKey=k,file=name,sha256=digest,width=r["width"],height=r["height"],
+                       sourceImageUrl=r.get("sourceImageUrl"),sourcePage=r.get("source"),visualMatchApproved=True,
+                       reusePermission="not_independently_verified",visualDisposition="packshot_candidate",
+                       **{f:False for f in FLAGS})
+            if g[0]=="medicine":
+                aliases=sorted(q["key"] for q in items if q["key"]!=k and q["key"] not in prior and group(q)==g)
+                if aliases:entry.update(representativeFor=aliases,representativeName=p["name"])
+            rows.append(entry)
             decisions.append(dict(key=k,status="stage_private"))
     need(len(seen)==18 and len(rows)==len(payload),"incomplete review")
     return dict(schemaVersion=1,mode="private_bulk_packshot_review_only",packageSha256=PIN,entries=rows),payload,decisions
