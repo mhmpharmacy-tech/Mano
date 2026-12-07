@@ -20,8 +20,8 @@
   ],
   "counts": {
     "identity_hold": 5,
-    "no_file": 85,
-    "selected_private": 27,
+    "no_file": 84,
+    "selected_private": 28,
     "watermark_hold": 26
   },
   "rows": [
@@ -472,7 +472,7 @@
         "family:rinosaltin-sina"
       ],
       "name": "سدیم کلراید — سدیم کلراید قطره بینی 0.65%، 10 میلی‌لیتر",
-      "state": "no_file",
+      "state": "selected_private",
       "sourcePages": [
         "https://nininama.com/Uploads/Public/news/babay/Pediatrics/8ee4b3d0faf94156b3b6646e8cc8a9f6.jpg",
         "https://daroomaroo.com/product/rinosaltin-0-65-20ml-nasal-drop/",
@@ -482,16 +482,24 @@
         "https://pillix.ir/medicine/med-3kqr",
         "https://pillix.ir/medicine/med-7xlz"
       ],
-      "evidence": null,
-      "newDirectSource": {
-        "key": "family:saline-ramo-drop-065",
-        "memberKey": "family:rinosaltin-sina",
-        "url": "https://nininama.com/Uploads/Public/news/babay/Pediatrics/8ee4b3d0faf94156b3b6646e8cc8a9f6.jpg",
-        "page": "https://daroomaroo.com/product/rinosaltin-0-65-20ml-nasal-drop/",
-        "observed": "Actual Rinosaltin Sina Darou box and dropper, Sodium Chloride 0.65%, 20 mL nasal drops, not spray. Representative brand/volume must be shown as Sina Darou 20 mL, never attributed to 10 mL Ramopharmin.",
-        "state": "web_visually_inspected_bytes_not_acquired",
-        "photoApproved": false
-      }
+      "evidence": [
+        {
+          "memberKey": "family:rinosaltin-sina",
+          "brand": "Rinosaltin Sina Darou",
+          "pack": "20 mL",
+          "sha256": "97dc630dc839a94e9de8a2ad5ff24da30f85ab07d5fafc6efed23dff11fd903e",
+          "width": 450,
+          "height": 524,
+          "sourceImageUrl": "https://nininama.com/Uploads/Public/news/babay/Pediatrics/8ee4b3d0faf94156b3b6646e8cc8a9f6.jpg",
+          "sourceRun": 47817611249,
+          "sourceArtifact": 16058049833,
+          "decision": "selected_private",
+          "observed": "Sodium Chloride 0.65%, 20 mL nasal drops, Sina Darou, label and pack readable. Not Ramopharmin 10 mL and not nasal spray.",
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "runtimeImported": false
+        }
+      ]
     },
     {
       "key": "family:saline-ani-spray-09",
@@ -576,14 +584,17 @@
         "https://pillix.ir/medicine/med-98oj"
       ],
       "evidence": null,
-      "newDirectSource": {
+      "failedDirectSource": {
         "key": "family:faramox-bd-200",
         "memberKey": "family:faramox-bd-200",
         "url": "https://files.icib.co/files/1727260743_fwThdifoB8PwpvVbe6abKjKdbnN2m8FToK29cY5r.jpg",
         "page": "https://www.icib.co/en/products/faramox-bd",
         "observed": "Green and white Faramox BD carton and amber bottle. Exact strength, volume and market pack need inspection of downloaded original; no approval from thumbnail.",
         "state": "candidate_visual_identity_pending",
-        "photoApproved": false
+        "photoApproved": false,
+        "error": "HTTP 404",
+        "run": 47817611249,
+        "artifact": 16058049833
       }
     },
     {
@@ -3246,9 +3257,10 @@
     "reason": "LF wrong indication and unrelated collage with unsupported strengths. Prior 13 reconstruction candidates remain private."
   },
   "latestReconciliation": {
-    "stage": "V48",
-    "basedOn": "V47",
-    "sourceArtifact": 16058600921
+    "stage": "V51",
+    "sourceRun": 47817611249,
+    "sourceArtifact": 16058049833,
+    "newSelectedPrivate": 1
   },
   "v50Review": {
     "newCandidateSources": 2,
