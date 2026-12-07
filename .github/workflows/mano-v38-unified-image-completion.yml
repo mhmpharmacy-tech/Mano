@@ -1,0 +1,147 @@
+name: MANO V38 unified image completion
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v38-unified-image-completion.yml'
+      - 'docs/review/catalog-photo-discovery/20261207-v38-unified-image-completion.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mano-v38-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  reconcile-and-acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Recover prior acquisition ledgers without re-fetching sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/v38-prior"
+          for id in 16053377320 16052064141 16054065538 16054748568 16054153850; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/v38-prior/$id.zip"
+          done
+      - name: Single bounded pass over all outstanding groups
+        run: |
+          python - <<'PY'
+          import hashlib, importlib.util, json, os, re, threading, time, zipfile, subprocess
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          from collections import Counter, defaultdict
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image
+          root=Path.cwd()
+          q=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v38-unified-image-completion.json').read_text())
+          assert len(q['rows'])==len({r['key'] for r in q['rows']})==143
+          assert Counter(r['state'] for r in q['rows'])==q['counts']
+          assert sum(r['state']!='selected_private' for r in q['rows'])==118
+          def load(name,file):
+              spec=importlib.util.spec_from_file_location(name,root/'scripts/photo-review'/file)
+              m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+          d=load('discover','discover-catalog-image-links.py')
+          a=load('acquire','acquire-discovered-catalog-batch0.py')
+          allowed=(a.HOSTS & d.HOSTS)|{'www.nestle.ir','daroomaroo.com','daroubank.com','www.alhavipharma.com','www.aburaihan.com','kimiakalarazi.com','dppharma.com','www.dppharma.com','nidomarket.com','witalife.com','digitandorost.com','rotbe1.ir'}
+          a.HOSTS.update(allowed);d.HOSTS.update(allowed)
+          allowed-={'pillix.ir','www.daroosazi.com','irc.fda.gov.ir'}
+          Image.MAX_IMAGE_PIXELS=20_000_000
+          def norm(url):return unquote(url).rstrip('/')
+          prior_urls=set()
+          prior_hashes={'c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00','90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa'}
+          for id in q['priorArtifacts']:
+              with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'v38-prior'/f'{id}.zip') as z:
+                  member=z.getinfo('acquisition-report.json')
+                  assert member.file_size<8_000_000
+                  previous=json.loads(z.read(member))
+                  for r in previous['rows']:
+                      for v in [r]+r.get('attempts',[])+r.get('candidates',[]):
+                          for k in ('page','url','sourcePage','sourceImage','sourceImageUrl','finalUrl'):
+                              u=v.get(k)
+                              if isinstance(u,str) and u.startswith('https:'):prior_urls.add(norm(u))
+                          if v.get('sha256'):prior_hashes.add(v['sha256'])
+          for r in q['rows']:
+              ev=r.get('evidence')
+              for v in ev if isinstance(ev,list) else [ev] if isinstance(ev,dict) else []:
+                  if v.get('sha256'):prior_hashes.add(v['sha256'])
+          tracked=defaultdict(list)
+          for b in subprocess.check_output(['git','ls-files','-z']).split(b'\0'):
+              if not b:continue
+              p=Path(os.fsdecode(b))
+              if p.suffix.lower() not in {'.png','.jpg','.jpeg','.webp','.gif','.bmp','.avif','.tif','.tiff'}:continue
+              if p.is_symlink() or p.stat().st_size>30_000_000:continue
+              tracked[hashlib.sha256(p.read_bytes()).hexdigest()].append(str(p))
+          out=Path(os.environ['RUNNER_TEMP'])/'v38';(out/'originals').mkdir(parents=True)
+          bad=re.compile(r'molecule|placeholder|default[-_]?image|logo|banner|avatar|favicon|/category/|/product-category/|/assets/registry/|/drug-type/',re.I)
+          locks=defaultdict(threading.Lock); seen=set(prior_urls);guard=threading.Lock()
+          def claim(u):
+              with guard:
+                  k=norm(u)
+                  if k in seen:return False
+                  seen.add(k);return True
+          def bounded(host,fn,*args):
+              with locks[host]:
+                  try:return fn(*args)
+                  finally:time.sleep(.8)
+          def eligible(u):
+              p=urlsplit(u)
+              return d.valid_url(u) and p.hostname in allowed and p.path not in ('','/') and not bad.search(unquote(p.path)) and not p.path.lower().endswith('.pdf')
+          def work(row):
+              key=row['key']
+              r=dict(key=key,kind=row['kind'],previousState=row['state'],status='no_new_reference',attempts=[],photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False)
+              if row['state']=='selected_private':
+                  r['status']='preserved_private_reference';return r
+              choices=[p for p in row['sourcePages'] if eligible(p) and norm(p) not in prior_urls]
+              r['eligibleNewSourceCount']=len(choices)
+              for page in choices[:3]:
+                  if not claim(page):continue
+                  host=urlsplit(page).hostname
+                  try:
+                      if re.search(r'\.(jpg|jpeg|png|webp)$',urlsplit(page).path,re.I):
+                          links=[page]
+                      else:
+                          parsed=d.parse(page,bounded(host,d.fetch,page))
+                          links=[v['url'] for v in parsed['candidates'][:3]]
+                      if not links:r['attempts'].append(dict(page=page,result='no_product_image_metadata'))
+                      for u in links:
+                          if not eligible(u) or (u!=page and not claim(u)):continue
+                          try:
+                              raw,fmt,w,h,final=bounded(urlsplit(u).hostname,a.acquire,u,urlsplit(u).hostname)
+                              digest=hashlib.sha256(raw).hexdigest()
+                              if digest in prior_hashes:raise ValueError('already held or reviewed in earlier artifact')
+                              if digest in tracked:raise ValueError('identical file already exists in repository')
+                              if min(w,h)<200:raise ValueError('small image')
+                              file='originals/'+key.replace(':','--')+'.'+a.FORMATS[fmt]
+                              (out/file).write_bytes(raw)
+                              r.update(status='private_candidate_unreviewed',file=file,sha256=digest,width=w,height=h,sourcePage=page,sourceImageUrl=final)
+                              return r
+                          except (OSError,ValueError,Image.DecompressionBombError) as e:
+                              r['attempts'].append(dict(url=u,error=str(e)[:160]))
+                  except (OSError,ValueError,LookupError) as e:
+                      r['attempts'].append(dict(page=page,error=str(e)[:160]))
+              if not r['attempts']:r['attempts'].append(dict(result='no_untried_eligible_product_source'))
+              return r
+          with ThreadPoolExecutor(max_workers=8) as pool:rows=list(pool.map(work,q['rows']))
+          hashes=Counter(r['sha256'] for r in rows if 'sha256' in r)
+          for r in rows:
+              if hashes.get(r.get('sha256'),0)>1:r['status']='duplicate_across_groups_hold'
+          report=dict(mode='private_review_only',groups=len(rows),unresolvedInput=118,priorLoggedUrls=len(prior_urls),priorDigests=len(prior_hashes),trackedRasterDigests=len(tracked),statusCounts=dict(Counter(r['status'] for r in rows)),newFiles=sum('file' in r for r in rows),newUniqueHashes=len(hashes),approvedPhotos=0,rows=rows)
+          (out/'completion-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
+          assert len(rows)==143
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mano-v38-unified-private-review
+          path: ${{ runner.temp }}/v38/
+          retention-days: 7
+          if-no-files-found: error
