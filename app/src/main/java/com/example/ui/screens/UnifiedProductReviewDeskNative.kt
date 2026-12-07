@@ -37,11 +37,13 @@ import org.json.JSONObject
  var chosen by remember{mutableStateOf(emptyList<String>())}
  val base=remember(context){runCatching{JSONObject(context.assets.open("iran-product-evidence.json").bufferedReader().use{it.readText()})}.getOrNull()}
  val family=remember(context){runCatching{JSONObject(context.assets.open("family-care-intake.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val items=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+ val sourceItems=remember(data,base,family){validatedNativeProductRows(data,base,family)}
+ val ownerScope=remember(context){runCatching{JSONObject(context.assets.open("owner-catalog-scope-v71.json").bufferedReader().use{it.readText()})}.getOrNull()}
+ val items=remember(sourceItems,ownerScope){ownerScopedNativeCatalogRows(sourceItems,ownerScope)}
  val catalogRegistry=remember(context){runCatching{JSONObject(context.assets.open("catalog-storage-brand-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val identityRegistryReady=remember(catalogRegistry,items){nativeIdentityRegistryReady(catalogRegistry,items)}
+ val identityRegistryReady=remember(catalogRegistry,sourceItems){nativeIdentityRegistryReady(catalogRegistry,sourceItems)}
  val clinicalRegistry=remember(context){runCatching{JSONObject(context.assets.open("ingredient-clinical-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
- val clinicalGaps=remember(items,clinicalRegistry){nativeClinicalReviewGaps(items,clinicalRegistry)}
+ val clinicalGaps=remember(sourceItems,clinicalRegistry){nativeClinicalReviewGaps(sourceItems,clinicalRegistry)}
 
  val manufacturerFacts = remember(family,items) {
   val sources = family?.optJSONArray("products")
@@ -92,7 +94,7 @@ import org.json.JSONObject
   if(expanded){
    if(items.isEmpty())Text("رجیستر در دسترس یا معتبر نیست.")
    else {
-    Text("${items.size} رکورد منبع؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
+    Text("${items.size} رکورد نمایشی؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
     OutlinedTextField(query,{query=it.take(100);page=0;detail=""},label={Text("جست‌وجوی نام، ترکیب، غلظت یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
     Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;detail="";menu=false})}}}
     Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;detail="";statusMenu=false})}}}
@@ -137,7 +139,7 @@ import org.json.JSONObject
      Text(states[p.optString("sourceStatus")]?:"نامشخص",style=MaterialTheme.typography.bodySmall)
      Row{Checkbox(checked=key in chosen,enabled=identityRegistryReady&&nativeCatalogIdentityConflict(key,catalogRegistry)==null&&(key in chosen||chosen.size<2),onCheckedChange={v->chosen=if(v)chosen+key else chosen-key});Text("انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات")}
      if(detail==key) androidx.compose.runtime.key(key) {
-      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),items)
+      UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),sourceItems,items)
       manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
       HistoricalRecallPanel(key)
       QuantitativeEvidenceNative(key)
@@ -346,7 +348,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
  return (0 until rows.length()).mapNotNull{rows.optJSONObject(it)}.firstOrNull{r->r.optString("key")==key&&r.optString("status")=="unresolved"&&r.opt("clinicalApproved")==false&&r.optString("reason").isNotBlank()&&r.optJSONArray("sources")?.let{refs->refs.length()>0&&(0 until refs.length()).all{refs.optString(it).startsWith("https://")}}==true}
 }
 
-@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>){
+@Composable private fun UnifiedEvidenceNative(p:JSONObject,states:Map<String,String>,manufacturerSource:String?,items:List<JSONObject>,visibleItems:List<JSONObject>){
  val missing="نامشخص — نیازمند تطبیق"
  fun value(k:String)=if(p.isNull(k))missing else p.optString(k,missing)
  val ing=p.optJSONArray("ingredients")
@@ -391,7 +393,7 @@ internal fun nativeCatalogIdentityConflict(key:String,registry:JSONObject?):JSON
    }
   }
  }
- val related=remember(p,items,registry){nativeReportedBrandGroup(p,items,registry)}
+ val related=remember(p,items,registry,visibleItems){val byKey=visibleItems.associateBy{it.optString("key")};nativeReportedBrandGroup(p,items,registry).mapNotNull{byKey[it.optString("key")]}}
  val representative=related.firstOrNull()?:p
  val storage=remember(p,registry){nativeStorageEvidence(p.optString("key"),registry)}
  ApprovedPackagePhoto(category=p.optString("sourceCategory"),productId=p.optString("id"),name=p.optString("name"),family=p.optString("origin")=="family",identity=p.optJSONObject("reportedIdentity"))
@@ -714,4 +716,18 @@ internal fun nativeIdentityRegistryReady(registry:JSONObject?,rows:List<JSONObje
   if(key !in keys||!seen.add(key)||nativeCatalogIdentityConflict(key,registry)==null)return false
  }
  return true
+}
+
+
+// The owner scope affects the catalog view only; source evidence stays intact.
+internal fun ownerScopedNativeCatalogRows(rows:List<JSONObject>,scope:JSONObject?):List<JSONObject>{
+ if(scope?.optInt("schemaVersion")!=1||scope.optString("mode")!="review_only")return emptyList()
+ val excluded=scope.optJSONArray("excludedKeys")?:return emptyList()
+ val names=scope.optJSONObject("displayNames")?:return emptyList()
+ val keys=rows.map{it.optString("key")}.toSet()
+ val omitted=mutableSetOf<String>()
+ for(i in 0 until excluded.length()){val key=excluded.optString(i);if(key !in keys||!omitted.add(key))return emptyList()}
+ val renamed=names.keys().asSequence().toList()
+ if(renamed.any{it !in keys||it in omitted||names.optString(it).isBlank()})return emptyList()
+ return rows.filter{it.optString("key") !in omitted}.map{p->val key=p.optString("key");if(names.has(key))JSONObject(p.toString()).put("name",names.getString(key)) else p}
 }
