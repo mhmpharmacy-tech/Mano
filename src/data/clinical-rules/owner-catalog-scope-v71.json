@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "stage": "V72",
+  "stage": "V73",
   "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
   "excludedKeys": [
     "family:ciprofloxacin-irandarou-ointment-5",
@@ -26,7 +26,8 @@
     "family:fluticomax-nasal-200": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 200 پاف",
     "family:apo-fluticasone-osveh-nasal-120": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 120 پاف",
     "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف",
-    "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص"
+    "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص",
+    "family:simethicone-amin": "دایمتیکون (قطره خوراکی) — 40 mg/mL، 30 میلی‌لیتر"
   },
   "previewDecisions": {
     "approvedNumbers": [
@@ -145,5 +146,118 @@
       }
     ],
     "noNewImages": true
+  },
+  "compactCatalogPolicy": {
+    "groupBy": [
+      "reportedIdentity.active",
+      "reportedIdentity.form"
+    ],
+    "preserveStrengthSubgroups": true,
+    "excludeConflictsAndModifiedFormulationsFromAggregation": true,
+    "brandListing": "strength-specific; market identity only; no substitution or current stock assertion",
+    "displayAlias": [
+      {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "label": "دایمتیکون (قطره خوراکی)"
+      }
+    ],
+    "preferredRepresentativeKeys": [
+      "family:mahbaflu-30",
+      "family:clavicillin-kowsar",
+      "family:simethicone-amin",
+      "family:kidofast-alhavi-120"
+    ],
+    "additionalStrengthEvidence": [
+      {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "کپسول خوراکی",
+        "strength": "45 mg",
+        "brand": "فلو‌بان",
+        "manufacturer": "تهران دارو",
+        "source": "https://www.tehrandarou.com/en/products/332",
+        "status": "manufacturer_reference_not_yet_catalog_record"
+      }
+    ]
+  },
+  "batch04": {
+    "scope": "Owner decisions on displayed 40 previews; no image bytes verified",
+    "approvedPreviewNumbers": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      8,
+      12,
+      14,
+      17,
+      31,
+      33,
+      38,
+      51,
+      52,
+      61,
+      69,
+      70,
+      71
+    ],
+    "rejectedPreviewNumbers": [
+      9,
+      20,
+      34,
+      54,
+      56,
+      59,
+      65,
+      66,
+      76,
+      79
+    ],
+    "requestedImageEdits": [
+      {
+        "number": 83,
+        "task": "retain actual Mahbaflu package; remove large extraneous element above pack only"
+      },
+      {
+        "number": 95,
+        "task": "white background; isolate actual Parakid product"
+      },
+      {
+        "number": 7,
+        "task": "white background; isolate actual acetaminophen drops product"
+      },
+      {
+        "number": 44,
+        "task": "white background around actual fluticasone package"
+      },
+      {
+        "number": 57,
+        "task": "white background; isolate Metromax bottle only"
+      }
+    ],
+    "representativeReplacements": [
+      {
+        "number": 94,
+        "key": "family:simethicone-amin",
+        "task": "Dimethicone oral drops; no separate simethicone display card"
+      },
+      {
+        "number": 41,
+        "key": "family:kidofast-alhavi-120",
+        "task": "Kidofast exact Iranian package"
+      }
+    ],
+    "notes": [
+      "Cephalexin preview 20 incorrectly showed azithromycin; reject.",
+      "Parakid and Metromax require exact source match before edits.",
+      "User approvals attach to displayed previews only, not archived bytes or publication."
+    ],
+    "imageFilesSaved": 0
   }
 }
