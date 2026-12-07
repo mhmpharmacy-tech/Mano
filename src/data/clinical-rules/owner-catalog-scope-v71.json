@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "stage": "V74",
+  "stage": "V78",
   "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
   "excludedKeys": [
     "family:ciprofloxacin-irandarou-ointment-5",
@@ -163,12 +163,13 @@
       }
     ],
     "preferredRepresentativeKeys": [
-      "family:mahbaflu-30",
+      "family:mahbaflu-75",
       "family:clavicillin-kowsar",
       "family:simethicone-amin",
       "family:kidofast-alhavi-120",
       "family:pulmicort-cobel-neb-025",
-      "family:pulmicort-cobel-neb-05"
+      "family:pulmicort-cobel-neb-05",
+      "family:salbutamol-jaber-mdi-200"
     ],
     "additionalStrengthEvidence": [
       {
@@ -324,5 +325,32 @@
     "rejectedCardCount": 17,
     "policy": "Use exact original packaging only; do not approve generated drafts or alter label. Preserve recall gate and strength subgroups. Owner decisions concern displayed previews only.",
     "imageFilesSaved": 0
+  },
+  "reconstructedPreviewReview": {
+    "approved": [
+      {
+        "key": "family:mahbaflu-75",
+        "strength": "75 mg",
+        "ownerPreviewApproved": true
+      },
+      {
+        "key": "family:salbutamol-jaber-mdi-200",
+        "strength": "100 µg/dose",
+        "ownerPreviewApproved": true
+      }
+    ],
+    "origin": "reference_reconstruction",
+    "background": "white",
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "productionDisplayAllowed": false,
+    "imageFilesSaved": 0,
+    "pending": [
+      "Metromax",
+      "Parakid",
+      "Acetaminophen drops"
+    ],
+    "note": "Approval applies to last two displayed reconstructed package previews, not original manufacturer photo or clinical label."
   }
 }
