@@ -67,15 +67,18 @@ def run(out):
             host=urlsplit(page).hostname
             try:
                 parsed=d.parse(page,d.fetch(page))
-                attempt=dict(productKey=key,page=page,pageTitle=parsed["pageTitle"],errors=[])
+                attempt=dict(productKey=key,page=page,pageTitle=parsed["pageTitle"],candidateCount=len(parsed["candidates"]),errors=[])
                 r["attempts"].append(attempt)
                 for c in parsed["candidates"][:3]:
                     url=c["url"]
-                    if urlsplit(url).hostname != host or a.SKIP.search(urlsplit(url).path): continue
+                    if urlsplit(url).hostname != host or a.SKIP.search(urlsplit(url).path) or re.search(r"(?:^|/)(?:opengraph-image|twitter-image|og-image|social-preview)(?:[./_-]|$)", urlsplit(url).path, re.I):
+                        attempt["errors"].append(dict(url=url,reason="host or non-product path rejected"))
+                        continue
                     try:
                         raw,fmt,w,h,final=a.acquire(url,host)
                         digest=hashlib.sha256(raw).hexdigest()
-                        need(digest!="c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","known icon")
+                        need(digest not in {"c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00", "90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}, "known non-product image")
+                        need(not re.search(r"(?:^|/)(?:opengraph-image|twitter-image|og-image|social-preview)(?:[./_-]|$)", urlsplit(final).path, re.I), "generic redirect image")
                         name="originals/"+key.replace(":","--")+"."+a.FORMATS[fmt]
                         (out/name).write_bytes(raw)
                         r.update(status="candidate_unreviewed",productKey=key,page=page,sourceImageUrl=url,finalUrl=final,file=name,sha256=digest,width=w,height=h,bytes=len(raw))
