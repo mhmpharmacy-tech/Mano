@@ -104,13 +104,16 @@ import org.json.JSONObject
     if(!identityRegistryReady)Text("رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.",style=MaterialTheme.typography.bodySmall)
     TextButton(enabled=identityRegistryReady,onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای ساده‌شده گروه‌های دارویی")}
     if(formulationView&&identityRegistryReady){
-     val formulations=remember(rows,catalogRegistry){nativeMedicineFormulationGroups(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet())}
-     Text("${formulations.size} گروه دارویی در فیلتر فعلی؛ فقط بازبینی، نه فهرست تأییدشده برای مصرف.",style=MaterialTheme.typography.bodySmall)
+     val formulations=remember(rows,catalogRegistry,ownerScope){nativeCompactMedicineCards(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet(),ownerScope)}
+     Text("${formulations.size} گروه دارویی در فیلتر فعلی؛ فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
      formulations.drop(page*12).take(12).forEach{g->
-      Text(g.active+" · "+g.form+" · "+g.strength,fontWeight=FontWeight.Bold)
-      Text("${g.members.size} رکورد منبع",style=MaterialTheme.typography.bodySmall)
-      Text(g.verifiedBrands.mapNotNull{it.optJSONObject("reportedIdentity")?.opt("manufacturer") as? String}.distinct().joinToString("، ").ifBlank{"هنوز شرکت دارای برچسب تأییدشده ثبت نشده است."},style=MaterialTheme.typography.bodySmall)
-      Text("عکس نماینده: در انتظار تطبیق؛ شرایط نگهداری و آماده‌سازی هر فرآورده مستقل است.",style=MaterialTheme.typography.bodySmall)
+      Text(g.title,fontWeight=FontWeight.Bold)
+      g.strengths.forEach{v->
+       Text(v.strength,style=MaterialTheme.typography.bodySmall)
+       Text("برندهای گزارش‌شده: "+v.members.map{it.optString("name").substringBefore(" — ").substringBefore("،").trim()}.filter{it.isNotBlank()}.distinct().joinToString("، "),style=MaterialTheme.typography.bodySmall)
+      }
+      g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
+      Text("تصویر نماینده در انتظار تطبیق؛ قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
       HorizontalDivider()
      }
      Row{TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<formulations.size,onClick={page++}){Text("بعدی")}}
@@ -730,4 +733,22 @@ internal fun ownerScopedNativeCatalogRows(rows:List<JSONObject>,scope:JSONObject
  val renamed=names.keys().asSequence().toList()
  if(renamed.any{it !in keys||it in omitted||names.optString(it).isBlank()})return emptyList()
  return rows.filter{it.optString("key") !in omitted}.map{p->val key=p.optString("key");if(names.has(key))JSONObject(p.toString()).put("name",names.getString(key)) else p}
+}
+
+
+internal data class NativeCompactMedicineCard(val title:String,val strengths:List<NativeMedicineFormulation>,val additionalStrengths:List<JSONObject>)
+internal fun nativeCompactMedicineCards(rows:List<JSONObject>,conflicts:Set<String>,scope:JSONObject?):List<NativeCompactMedicineCard>{
+ val policy=scope?.optJSONObject("compactCatalogPolicy")
+ val aliases=policy?.optJSONArray("displayAlias")
+ val extras=policy?.optJSONArray("additionalStrengthEvidence")
+ val special=Regex("""فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended""",RegexOption.IGNORE_CASE)
+ val grouped=nativeMedicineFormulationGroups(rows,conflicts).groupBy{g->
+  val separate=g.members.any{p->p.optString("sourceStatus")=="conflict"||p.optString("key") in conflicts||special.containsMatchIn(p.optString("name"))}
+  listOf(g.active,g.form,if(separate)g.members.first().optString("key") else "")
+ }
+ return grouped.map{(key,groups)->
+  val alias=(0 until (aliases?.length()?:0)).mapNotNull{aliases?.optJSONObject(it)}.firstOrNull{it.optString("active")==key[0]&&it.optString("form")==key[1]}
+  val additional=if(key[2].isEmpty())(0 until (extras?.length()?:0)).mapNotNull{extras?.optJSONObject(it)}.filter{e->e.optString("active")==key[0]&&e.optString("form")==key[1]&&groups.none{it.strength==e.optString("strength")}} else emptyList()
+  NativeCompactMedicineCard(alias?.optString("label")?:key[0]+" ("+key[1]+")",groups,additional)
+ }
 }
