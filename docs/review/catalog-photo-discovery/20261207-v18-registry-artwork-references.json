@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_reference_discovery_only",
+  "baselineHead": "5ac653ff54417bea3eb6fed805dc090847404dc4",
+  "acquisitionRun": 47761790221,
+  "artifactId": 16034209118,
+  "attemptedPartitions": 16,
+  "originalFilesAcquired": 0,
+  "approvedPhotos": 0,
+  "coverageChangeClaimed": false,
+  "references": [
+    {
+      "productKey": "family:adwikid-alhavi",
+      "strength": "100 mg/5 mL",
+      "expectedVolumeMl": 120,
+      "sourcePage": "https://boroshor.ir/drug/ibuprofen/",
+      "sourceImageUrl": "https://boroshor.ir/assets/registry/45145.png",
+      "referenceType": "flat_pack_artwork",
+      "reviewStatus": "visual_reference_only",
+      "volumeVerified": false
+    },
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "strength": "250 mg/5 mL",
+      "expectedVolumeMl": 100,
+      "sourcePage": "https://boroshor.ir/drug/amoxicillin-trihydrate/",
+      "sourceImageUrl": "https://boroshor.ir/assets/registry/9753.png",
+      "referenceType": "flat_pack_artwork",
+      "reviewStatus": "visual_reference_only",
+      "volumeVerified": false
+    }
+  ],
+  "policy": "Not product photography. No runtime import, no pack-size inference, no clinical approval, no reuse authorization. Independently verify pack label, source bytes, provenance and full-library duplicates before staging."
+}
