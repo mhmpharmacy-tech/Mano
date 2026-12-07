@@ -108,47 +108,7 @@ jobs:
                   if not claim(page):continue
                   host=urlsplit(page).hostname
                   try:
-                      if page==source.get('url') or re.search(r'\.(jpg|jpeg|png|webp)
-                          links=[page]
-                      else:
-                          parsed=d.parse(page,bounded(host,d.fetch,page))
-                          links=[v['url'] for v in parsed['candidates'][:3]]
-                      if not links:r['attempts'].append(dict(page=page,result='no_product_image_metadata'))
-                      for u in links:
-                          if not eligible(u) or (u!=page and not claim(u)):continue
-                          try:
-                              raw,fmt,w,h,final=bounded(urlsplit(u).hostname,a.acquire,u,urlsplit(u).hostname)
-                              digest=hashlib.sha256(raw).hexdigest()
-                              if digest in prior_hashes:raise ValueError('already held or reviewed in earlier artifact')
-                              if digest in tracked:raise ValueError('identical file already exists in repository')
-                              if min(w,h)<200:raise ValueError('small image')
-                              file='originals/'+key.replace(':','--')+'.'+a.FORMATS[fmt]
-                              (out/file).write_bytes(raw)
-                              r.update(status='private_candidate_unreviewed',file=file,sha256=digest,width=w,height=h,sourcePage=page,sourceImageUrl=final)
-                              return r
-                          except (OSError,ValueError,Image.DecompressionBombError) as e:
-                              r['attempts'].append(dict(url=u,error=str(e)[:160]))
-                  except (OSError,ValueError,LookupError) as e:
-                      r['attempts'].append(dict(page=page,error=str(e)[:160]))
-              if not r['attempts']:r['attempts'].append(dict(result='no_untried_eligible_product_source'))
-              return r
-          with ThreadPoolExecutor(max_workers=8) as pool:rows=list(pool.map(work,q['rows']))
-          hashes=Counter(r['sha256'] for r in rows if 'sha256' in r)
-          for r in rows:
-              if hashes.get(r.get('sha256'),0)>1:r['status']='duplicate_across_groups_hold'
-          report=dict(mode='private_review_only',groups=len(rows),unresolvedInput=118,priorLoggedUrls=len(prior_urls),priorDigests=len(prior_hashes),trackedRasterDigests=len(tracked),statusCounts=dict(Counter(r['status'] for r in rows)),newFiles=sum('file' in r for r in rows),newUniqueHashes=len(hashes),approvedPhotos=0,rows=rows)
-          (out/'completion-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-          print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
-          assert len(rows)==143
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: mano-v38-unified-private-review
-          path: ${{ runner.temp }}/v38/
-          retention-days: 7
-          if-no-files-found: error
-,urlsplit(page).path,re.I):
+                      if page==source.get('url'):
                           links=[page]
                       else:
                           parsed=d.parse(page,bounded(host,d.fetch,page))
