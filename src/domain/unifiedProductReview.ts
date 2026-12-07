@@ -1,3 +1,4 @@
+import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import data from '../data/clinical-rules/unified-product-review.json';
 import base from '../data/clinical-rules/iran-product-evidence.json';
 import { validReviewGroup, baseReportedIdentity } from './iranProductEvidence.ts';
@@ -11,6 +12,12 @@ export type UnifiedProduct = Omit<CatalogRow, 'reportedIdentity' | 'duplicateCan
  duplicateCandidates: string[];
 };
 export const unifiedProductReview: Omit<typeof data, 'items'> & {items: UnifiedProduct[]} = data;
+const ownerExcludedKeys = new Set<string>(ownerScope.excludedKeys);
+const ownerDisplayNames: Readonly<Record<string,string>> = ownerScope.displayNames;
+export const isOwnerCatalogVisible = (key:string):boolean => !ownerExcludedKeys.has(key);
+export function ownerCatalogDisplayProduct(p:UnifiedProduct):UnifiedProduct { const name=ownerDisplayNames[p.key]; return name ? {...p,name} : p; }
+export function ownerCatalogVisibleProducts(rows:readonly UnifiedProduct[]):UnifiedProduct[] { return rows.filter(p=>isOwnerCatalogVisible(p.key)).map(ownerCatalogDisplayProduct); }
+
 export const normalizeProductSearch=(s:string)=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/[ـ\u200c\u200d]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
 export const sourceStatusLabels:Record<string,string>={pending:'منبع بررسی نشده',manufacturer_reference:'مرجع سازنده؛ اولیه',retail_reference:'مرجع فروشگاهی؛ اولیه',conflict:'تعارض منبع',market_reference:'مرجع بازار؛ اولیه'};
 const baseGroups:Record<string,string>={multivitamin:'supplement',iron:'supplement',zinc:'supplement',vitamin_ad:'supplement',probiotics:'supplement',omega3:'supplement',calcium_growth:'appetite_growth',sleep:'supplement',baby_care:'skin_care',infant_formula:'formula'};
