@@ -118,3 +118,16 @@ filename = "family--proderma-cicavest.webp"
 (v94 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v94 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V95 fixture is synthetic only; never commit or deploy its bytes.
+v95 = root / "docs/review/packshots/20261206-v95private"
+if v95.exists():
+    raise SystemExit("Refusing to overwrite V95 private overlay")
+v95.mkdir()
+key = "family:eadeh-sunactin-forte-30"
+assert key in by_key
+raw = picture("PRIVATE V95 FIXTURE H")
+filename = "family--eadeh-sunactin-forte-30.webp"
+(v95 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v95 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
