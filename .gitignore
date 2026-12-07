@@ -48,3 +48,7 @@ firebase.web.generated.json
 # V93 private reviewed packshots; never commit private bytes.
 /docs/review/packshots/20261206-v93private/
 /docs/review/packshots/.v93private-*/
+
+# V94 private packshot review only.
+/docs/review/packshots/20261206-v94private/
+/docs/review/packshots/.v94private-*/
