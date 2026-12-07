@@ -22,7 +22,7 @@ import org.json.JSONObject
  val context=LocalContext.current
  val data=remember(context){runCatching{JSONObject(context.assets.open("unified-product-review.json").bufferedReader().use{it.readText()})}.getOrNull()}
  var expanded by remember{mutableStateOf(false)}
- var formulationView by remember{mutableStateOf(false)}
+ var formulationView by remember{mutableStateOf(true)}
  var query by remember{mutableStateOf("")}
  var group by remember{mutableStateOf("all")}
  var menu by remember{mutableStateOf(false)}
@@ -102,18 +102,37 @@ import org.json.JSONObject
     Box{OutlinedButton(onClick={gapMenu=true}){Text("صف بازبینی: "+(gapStates[gap]?:"همه"))};DropdownMenu(expanded=gapMenu,onDismissRequest={gapMenu=false}){gapStates.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={gap=key;page=0;detail="";gapMenu=false})}}}
     Text("صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.",style=MaterialTheme.typography.bodySmall)
     if(!identityRegistryReady)Text("رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.",style=MaterialTheme.typography.bodySmall)
-    TextButton(enabled=identityRegistryReady,onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای ساده‌شده گروه‌های دارویی")}
+    TextButton(enabled=identityRegistryReady,onClick={formulationView=!formulationView;page=0;detail="";chosen=emptyList()}){Text(if(formulationView)"نمای کامل رکوردهای منبع" else "نمای فشرده همه دسته‌ها")}
     if(formulationView&&identityRegistryReady){
-     val formulations=remember(rows,catalogRegistry,ownerScope){nativeCompactMedicineCards(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet(),ownerScope)}
-     Text("${formulations.size} گروه دارویی در فیلتر فعلی؛ فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
-     formulations.drop(page*12).take(12).forEach{g->
-      Text(g.title,fontWeight=FontWeight.Bold)
-      g.strengths.forEach{v->
-       Text(v.strength,style=MaterialTheme.typography.bodySmall)
-       Text("برندهای گزارش‌شده: "+v.members.map{it.optString("name").substringBefore(" — ").substringBefore("،").trim()}.filter{it.isNotBlank()}.distinct().joinToString("، "),style=MaterialTheme.typography.bodySmall)
+     val exactReferences=remember(context){runCatching{JSONObject(context.assets.open("family-reference-photos.json").bufferedReader().use{it.readText()})}.getOrNull()}
+     val formulations=remember(rows,catalogRegistry,ownerScope){nativeCompactCatalogEntries(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet(),ownerScope)}
+     Text("${formulations.size} کارت؛ داروها گروه‌بندی شده و سایر فرآورده‌ها مستقل هستند. فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
+     formulations.drop(page*12).take(12).forEach{entry->
+      val g=entry.card
+      val members=if(g==null)listOfNotNull(entry.product) else g.strengths.flatMap{it.members}
+      if(g!=null){
+       Text(g.title,fontWeight=FontWeight.Bold)
+       val representative=nativeCompactCardRepresentative(entry,exactReferences,ownerScope)
+       if(representative!=null){
+        ApprovedPackagePhoto(category=representative.optString("sourceCategory"),productId=representative.optString("id"),name=representative.optString("name"),family=true,identity=representative.optJSONObject("reportedIdentity"))
+        Text("مرجع بسته نماینده: "+representative.optJSONObject("reportedIdentity")?.optString("strength").orEmpty()+"؛ نه تصویر تمام قدرت‌ها.",style=MaterialTheme.typography.bodySmall)
+       }else Text("تصویر نماینده در انتظار تطبیق",style=MaterialTheme.typography.bodySmall)
+       g.strengths.forEach{v->Text(v.strength+" — "+v.members.map{it.optString("name").substringBefore(" — ").substringBefore("،").trim()}.filter{it.isNotBlank()}.distinct().joinToString("، "),style=MaterialTheme.typography.bodySmall)}
+       g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
+       Text("قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
       }
-      g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
-      Text("تصویر نماینده در انتظار تطبیق؛ قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
+      members.forEach{p->
+       val key=p.getString("key")
+       TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.optString("name"),fontWeight=if(g==null)FontWeight.Bold else FontWeight.Normal)}
+       if(detail==key) androidx.compose.runtime.key(key) {
+        UnifiedEvidenceNative(p,states,manufacturerFacts[key]?.optString("source"),sourceItems,items)
+        manufacturerFacts[key]?.let { ManufacturerEvidenceNative(it) }
+        HistoricalRecallPanel(key)
+        QuantitativeEvidenceNative(key)
+        IngredientReferenceNative(p)
+        CounselingReviewDeskNative(productName=p.getString("name"))
+       }
+      }
       HorizontalDivider()
      }
      Row{TextButton(enabled=page>0,onClick={page--}){Text("قبلی")};TextButton(enabled=(page+1)*12<formulations.size,onClick={page++}){Text("بعدی")}}
@@ -751,4 +770,23 @@ internal fun nativeCompactMedicineCards(rows:List<JSONObject>,conflicts:Set<Stri
   val additional=if(key[2].isEmpty())(0 until (extras?.length()?:0)).mapNotNull{extras?.optJSONObject(it)}.filter{e->e.optString("active")==key[0]&&e.optString("form")==key[1]&&groups.none{it.strength==e.optString("strength")}} else emptyList()
   NativeCompactMedicineCard(alias?.optString("label")?:key[0]+" ("+key[1]+")",groups,additional)
  }
+}
+
+
+internal data class NativeCompactCatalogEntry(val card:NativeCompactMedicineCard?=null,val product:JSONObject?=null)
+internal fun nativeCompactCatalogEntries(rows:List<JSONObject>,conflicts:Set<String>,scope:JSONObject?):List<NativeCompactCatalogEntry>{
+ val cards=nativeCompactMedicineCards(rows,conflicts,scope)
+ val byKey=mutableMapOf<String,Int>()
+ cards.forEachIndexed{index,c->c.strengths.forEach{g->g.members.forEach{p->byKey[p.optString("key")]=index}}}
+ val seen=mutableSetOf<Int>()
+ return buildList{for(p in rows){val index=byKey[p.optString("key")];if(index==null)add(NativeCompactCatalogEntry(product=p)) else if(seen.add(index))add(NativeCompactCatalogEntry(card=cards[index]))}}
+}
+internal fun nativeCompactCardRepresentative(entry:NativeCompactCatalogEntry,references:JSONObject?,scope:JSONObject?):JSONObject?{
+ if(references?.optInt("schemaVersion")!=1||references.optString("status")!="exact_product_reference_review_only")return null
+ val list=references.optJSONArray("entries")?:return null
+ val members=entry.card?.strengths?.flatMap{it.members}?:return null
+ val exact=members.filter{p->p.optString("origin")=="family"&&(0 until list.length()).mapNotNull{list.optJSONObject(it)}.any{e->e.optString("category")==p.optString("sourceCategory")&&e.optString("id")==p.optString("id")&&e.optString("scope")=="exact_product_reference_only"&&e.optString("reusePermission")=="owner_attested"&&e.opt("photoApproved")==false&&e.opt("labelVerified")==false&&e.opt("clinicalApproved")==false}}
+ val preferred=scope?.optJSONObject("compactCatalogPolicy")?.optJSONArray("preferredRepresentativeKeys")
+ val keys=(0 until (preferred?.length()?:0)).map{preferred?.optString(it)}.toSet()
+ return exact.firstOrNull{it.optString("key") in keys}?:exact.firstOrNull()
 }
