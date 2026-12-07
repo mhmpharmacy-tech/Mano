@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "stage": "V71",
+  "stage": "V72",
   "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
   "excludedKeys": [
     "family:ciprofloxacin-irandarou-ointment-5",
@@ -14,7 +14,8 @@
     "family:ibuprofen-daroupakhsh-40",
     "family:bropain-amin-40",
     "family:iprasal-sina-neb-2p5",
-    "family:janonide-desonide-oint-15"
+    "family:janonide-desonide-oint-15",
+    "family:tamavir-60-75"
   ],
   "displayNames": {
     "family:ciplex-sina-5": "سیپروفلوکساسین — قطره چشمی 0.3%، 5 میلی‌لیتر",
@@ -24,7 +25,8 @@
     "family:flixotide-armad-mdi-125": "فلوتیکازون پروپیونات (فلیکسوتاید) — اسپری استنشاقی 125 µg/dose، 120 پاف",
     "family:fluticomax-nasal-200": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 200 پاف",
     "family:apo-fluticasone-osveh-nasal-120": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 120 پاف",
-    "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف"
+    "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف",
+    "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص"
   },
   "previewDecisions": {
     "approvedNumbers": [
@@ -68,5 +70,80 @@
       "family:combiprasal-pars-neb-2p5"
     ],
     "note": "Preview approvals are not approvals of stored image bytes. For 36 and 49 only named brand excluded; alternative brands remain pending. Flumix interpreted as displayed item 43."
+  },
+  "batch03": {
+    "approvedPreviewNumbers": [
+      53,
+      55,
+      60,
+      62,
+      63,
+      64,
+      68,
+      74,
+      75,
+      77,
+      78,
+      80,
+      81
+    ],
+    "replacementNumbers": [
+      54,
+      56,
+      57,
+      59,
+      61,
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      76,
+      79
+    ],
+    "conditionalOrDedupNumbers": [
+      58,
+      72,
+      73
+    ],
+    "excludedNumbers": [
+      82
+    ],
+    "representativeRequests": [
+      {
+        "number": 61,
+        "key": "family:actolukast-5-chew",
+        "source": "https://pillix.ir/medicine/med-owmc",
+        "decision": "prefer exact Iranian 5 mg chewable pack; preview not approved"
+      },
+      {
+        "number": 58,
+        "decision": "No stored image in the current missing group; Parakid 120 mg/5 mL is a suspension, not a solution; verify matching form and exact pack before new source record or representative mapping.",
+        "source": "https://pillix.ir/medicine/med-hx2g"
+      },
+      {
+        "number": 67,
+        "key": "family:oseltamivir-mahhakim-60",
+        "decision": "retain as unresolved 30 mg/5 mL oral powder; no other same-strength stored reference established; exclude Tamavir 60 mg/5 mL independently"
+      },
+      {
+        "numbers": [
+          72,
+          73
+        ],
+        "decision": "one representative per strength; preserve 0.25 and 0.5 mg/mL separately; avoid duplicate brands within 0.5 mg/mL",
+        "members": [
+          "family:pulmicort-cobel-neb-025",
+          "family:pulmicort-cobel-neb-05",
+          "family:budecort-koushan-neb-05"
+        ]
+      },
+      {
+        "number": 69,
+        "decision": "use actual pack background; do not force white"
+      }
+    ],
+    "noNewImages": true
   }
 }
