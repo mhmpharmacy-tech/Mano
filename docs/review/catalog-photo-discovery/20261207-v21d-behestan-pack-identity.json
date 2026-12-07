@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_source_identity_review",
+  "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf",
+  "date": "2026-12-07",
+  "sourceVisualReview": "PDF pages 3,4,14 visually inspected, not a current availability or clinical determination",
+  "conflicts": [
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "catalogWeightG": 400,
+      "officialCatalogWeightG": 360,
+      "pdfPage": 3,
+      "retailSource": "https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-1/",
+      "disposition": "do_not_assign_360g_pack_to_400g_record"
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "catalogWeightG": 400,
+      "officialCatalogWeightG": 360,
+      "pdfPage": 4,
+      "retailSource": "https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-2/",
+      "disposition": "do_not_assign_360g_pack_to_400g_record"
+    }
+  ],
+  "candidate": {
+    "key": "family:behestan-prospan-cherry-100",
+    "pdfPage": 14,
+    "reportedFlavor": "cherry",
+    "reportedVolumeMl": 100,
+    "brandVisual": "Prospan bilingual bottle and carton",
+    "disposition": "extract_embedded_original_for_private_visual_review"
+  },
+  "pending": [
+    {
+      "key": "family:aptamil-ha1-400",
+      "source": "https://daroubank.com/product/aptamil-ha-1/",
+      "weightCorroboration": "https://payadaroo.com/brand/nutricia/",
+      "labelWeightReadable": false,
+      "notes": "Prosyneo visible; verify exact formulation and weight, not automatic mapping"
+    },
+    {
+      "key": "family:bebjunior-400",
+      "source": "https://daroubank.com/product/شیر-خشک-ببجونیور-_-bebejunior/",
+      "weightCorroboration": "https://daroohome.com/p/شیر-خشک-ببجونیور-میلوپا/",
+      "labelWeightReadable": false,
+      "notes": "vanilla visible; corroborating listing does not prove exact photographed weight"
+    }
+  ],
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "coverageChangeClaimed": false
+}
