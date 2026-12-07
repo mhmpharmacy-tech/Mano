@@ -80,7 +80,7 @@ jobs:
               if p.is_symlink() or p.stat().st_size>30_000_000:continue
               tracked[hashlib.sha256(p.read_bytes()).hexdigest()].append(str(p))
           out=Path(os.environ['RUNNER_TEMP'])/'v38';(out/'originals').mkdir(parents=True)
-          bad=re.compile(r'molecule|placeholder|default[-_]?image|logo|banner|avatar|favicon|/category/|/product-category/|/assets/registry/|/drug-type/',re.I)
+          bad=re.compile(r'pic.replace|topical.semi.solid|oral.liquid|molecule|placeholder|default[-_]?image|logo|banner|avatar|favicon|/category/|/product-category/|/assets/registry/|/drug-type/',re.I)
           locks=defaultdict(threading.Lock); seen=set(prior_urls);guard=threading.Lock()
           def claim(u):
               with guard:
@@ -99,7 +99,10 @@ jobs:
               r=dict(key=key,kind=row['kind'],previousState=row['state'],status='no_new_reference',attempts=[],photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False)
               if row['state']=='selected_private':
                   r['status']='preserved_private_reference';return r
-              choices=[p for p in row['sourcePages'] if eligible(p) and norm(p) not in prior_urls]
+              # V38 acquisition was exhausted; only explicit new, visually inspected sources are eligible for this continuation.
+              source=row.get('newDirectSource') or {}
+              fresh=[source['url']] if source.get('url') else []
+              choices=[p for p in fresh if eligible(p) and norm(p) not in prior_urls]
               r['eligibleNewSourceCount']=len(choices)
               for page in choices[:3]:
                   if not claim(page):continue
