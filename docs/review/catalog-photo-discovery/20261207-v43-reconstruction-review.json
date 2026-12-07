@@ -1,0 +1,33 @@
+{
+  "stage": "V43",
+  "generationId": "079efb81-4b5a-4aa5-a3d5-7debfdf60b97",
+  "rows": [
+    {
+      "key": "base:aptamil-pepti-1",
+      "sha256": "79f39bd890f0b902ec7bf8d8a25b1e1eb6ae2a72922aca85c46105dba678e7bb",
+      "referenceSha256": "24c072116ded6837d4f2739309d845bc25dd605b199da5a4c0a6258604014462",
+      "supersedesCandidateSha256": "3cdc7cc8d7595992e4c821087c926de252c4816d9387c3983b44dd964d54a4b0",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "origin": "AI_reconstruction",
+      "decision": "hold_reference_mismatch",
+      "improved": [
+        "Persian brand visible",
+        "stage 1 and English age range visible",
+        "white lid and blue shield"
+      ],
+      "remaining": [
+        "Proportions and label layout differ from source",
+        "Small clinical text and Persian age text absent",
+        "Weight not verified",
+        "Not an authentic package photograph"
+      ],
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "approved": 0
+}
