@@ -569,3 +569,19 @@ test('compact medication display preserves strength and identity boundaries',()=
  const c2=cards.find(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:clavicillin-kowsar')));assert.ok(c2);assert.equal(c2.strengths.length,2);
  assert.equal(validate(),true);
 });
+
+import {compactCatalogEntries,compactCardRepresentative} from './unifiedProductReview.ts';
+test('compact catalog covers every visible record in all categories exactly once',()=>{
+ const visible=ownerCatalogVisibleProducts(d.items);
+ for(const filter of ['all',...Object.keys(d.groups)]){
+  const rows=visible.filter(p=>filter==='all'||p.group===filter);
+  const entries=compactCatalogEntries(rows);
+  const represented=entries.flatMap(e=>e.kind==='individual'?[e.product]:e.card.strengths.flatMap(g=>g.members));
+  assert.deepEqual(represented.map(p=>p.key).sort(),rows.map(p=>p.key).sort());
+  assert.equal(new Set(entries.map(e=>e.key)).size,entries.length);
+  assert.equal(entries.filter(e=>e.kind==='individual'&&e.product.group!=='medicine').length,rows.filter(p=>p.group!=='medicine').length);
+  for(const e of entries){const rep=compactCardRepresentative(e);if(rep){assert.equal(e.kind,'medicine');assert.ok(e.kind==='medicine'&&e.card.strengths.some(g=>g.members.some(p=>p.key===rep.key)));assert.equal(rep.photoApproved,false);}}
+ }
+ const entries=compactCatalogEntries(visible);assert.ok(entries.length<visible.length);
+ assert.equal(validate(),true);
+});
