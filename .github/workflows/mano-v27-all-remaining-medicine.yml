@@ -42,15 +42,24 @@ jobs:
           out=Path(os.environ["RUNNER_TEMP"])/"v27"
           (out/"originals").mkdir(parents=True)
           locks={host:threading.Lock() for host in allowed}
-          bad_digests={"c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}
+          bad_digests={"041f15d0a506615b0bb29671e05f94e420598d3c68d49c6427074a0fe8d3618e","c022200a5fe680f728f363e3897232c38ff4f087be26d7f330eda8549b708c00","90366ab60cc5494989a82bb1ddeac97c264e806058739e7b97469044d50156fa"}
           bad_path=re.compile(r"pic.replace|topical.semi.solid|oral.liquid|/assets/registry/|/drug-type/|molecule|logo|icon|placeholder|avatar|banner",re.I)
           def bounded(host,fn,*args):
               with locks[host]:
                   try:return fn(*args)
                   finally:time.sleep(.8)
+          # Independently corroborated product-specific pages; never treated as approved images.
+          extra_pages={
+              "family:stadin-g-raha-200":["https://daroomaroo.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%AC%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-cetadin-g-200-ml-syrup/"],
+              "family:clobiotic-sina-5":["https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%86%D8%B4%D9%85%DB%8C-%DA%A9%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-chlobiotic-0-5-oph-drop/"],
+              "family:simethicone-amin":["https://www.daroosazi.com/drug-brands/dimethicone-activated-amin-40mg-ml-oral-drop/","https://pillix.ir/medicine/med-bt6q"],
+              "family:bromhexine-kharazmi-60":["https://www.daroosazi.com/drug-brands/bromhexine-kharazmi-4mg-5ml-60ml-elixir/"],
+              "family:exidel-aburaihan-cream-30":["https://pillix.ir/medicine/med-5tq6"],
+          }
+          assert set(extra_pages)<= {r["key"] for r in q["rows"]}
           def work(row):
               r=dict(key=row["key"],group=row["group"],status="not_acquired",attempts=[],photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False)
-              choices=list(row["alternatives"])
+              choices=[dict(page=p,sourceKind="corroborated_product_page") for p in extra_pages.get(row["key"],[])] + list(row["alternatives"])
               source_pages=[]
               for m in row["members"]:
                   for page in m["pages"]:
@@ -63,19 +72,28 @@ jobs:
               for c in source_pages:
                   host=urlsplit(c["page"]).hostname
                   if host not in used:choices.append(c);used.add(host)
+              # Use same-host alternatives only after distinct-host choices; de-duplicate before applying cap.
+              choices.extend(source_pages)
               seen=set()
-              for c in choices[:3]:
+              attempted_pages=0
+              for c in choices:
+                  if attempted_pages>=3:break
                   page=c["page"];host=urlsplit(page).hostname
-                  if host not in allowed or page in seen:continue
+                  if page in seen:continue
+                  if host not in allowed:
+                      r["attempts"].append(dict(page=page,result="host_not_allowed"));continue
                   seen.add(page)
+                  attempted_pages+=1
                   try:
                       if c.get("direct"):urls=[c["direct"]]
                       else:
                           meta=d.parse(page,bounded(host,d.fetch,page))
                           # Do not accept social metadata from registry or generic information pages.
                           urls=[x["url"] for x in meta["candidates"] if x["sourceKind"]=="product_jsonld" or host not in {"pillix.ir","www.daroosazi.com"}]
+                      if not urls:r["attempts"].append(dict(page=page,result="no_eligible_product_metadata"))
                       for u in urls[:2]:
-                          if urlsplit(u).hostname!=host or bad_path.search(unquote(urlsplit(u).path)):continue
+                          if urlsplit(u).hostname!=host or bad_path.search(unquote(urlsplit(u).path)):
+                              r["attempts"].append(dict(page=page,url=u,result="host_or_path_rejected"));continue
                           try:
                               raw,fmt,w,h,final=bounded(host,a.acquire,u,host)
                               digest=hashlib.sha256(raw).hexdigest()
@@ -83,11 +101,14 @@ jobs:
                               path="originals/"+r["key"].replace(":","--")+"."+a.FORMATS[fmt]
                               (out/path).write_bytes(raw)
                               r.update(status="private_candidate_unreviewed",file=path,sha256=digest,width=w,height=h,sourceImageUrl=final,sourcePage=page,sourceMember=c.get("member"),sourceKind=c["sourceKind"])
+                              r["attempts"].append(dict(page=page,url=u,result="acquired_unreviewed"))
                               return r
                           except (OSError,ValueError,Image.DecompressionBombError) as e:r["attempts"].append(dict(url=u,error=str(e)[:160]))
                   except (OSError,ValueError,LookupError) as e:r["attempts"].append(dict(page=page,error=str(e)[:160]))
+              if not r["attempts"]:r["attempts"].append(dict(result="no_eligible_source_pages"))
               return r
           with ThreadPoolExecutor(max_workers=8) as pool:rows=list(pool.map(work,q["rows"]))
+          assert all(r["attempts"] for r in rows), "Every group needs auditable acquisition outcome"
           counts=Counter(r["sha256"] for r in rows if "sha256" in r)
           for r in rows:
               if counts.get(r.get("sha256"),0)>1:r["status"]="duplicate_across_groups_hold"
