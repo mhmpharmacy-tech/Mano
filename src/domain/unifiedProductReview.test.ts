@@ -558,3 +558,14 @@ test('owner catalog scope hides only requested records without modifying source 
  assert.equal(visible.find(p=>p.key==='family:ciplex-sina-5')?.reportedIdentity,d.items.find(p=>p.key==='family:ciplex-sina-5')?.reportedIdentity);
  assert.equal(validate(),true);
 });
+
+import {compactMedicineCards} from './unifiedProductReview.ts';
+test('compact medication display preserves strength and identity boundaries',()=>{
+ const cards=compactMedicineCards(ownerCatalogVisibleProducts(d.items));
+ const c=cards.find(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:mahbaflu-30')));assert.ok(c);
+ assert.ok(c.strengths.some(g=>g.strength==='30 mg'));assert.ok(c.strengths.some(g=>g.strength==='75 mg'));
+ assert.ok(c.additionalStrengths.some(e=>e.strength==='45 mg'&&e.status==='manufacturer_reference_not_yet_catalog_record'));
+ const drops=cards.filter(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:simethicone-amin')));assert.equal(drops.length,1);assert.equal(drops[0].title,'دایمتیکون (قطره خوراکی)');
+ const c2=cards.find(x=>x.strengths.some(g=>g.members.some(p=>p.key==='family:clavicillin-kowsar')));assert.ok(c2);assert.equal(c2.strengths.length,2);
+ assert.equal(validate(),true);
+});
