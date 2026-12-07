@@ -1,0 +1,62 @@
+name: MANO V26 official medication references
+on:
+  pull_request:
+    paths:
+      - 'docs/review/catalog-photo-discovery/20261207-v26-official-medication-batch.json'
+      - '.github/workflows/mano-v26-official-medication.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: |
+          python - <<'PY'
+          import hashlib, json, os, importlib.util
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          from concurrent.futures import ThreadPoolExecutor
+          spec=importlib.util.spec_from_file_location("acquire",Path("scripts/photo-review/acquire-discovered-catalog-batch0.py"))
+          a=importlib.util.module_from_spec(spec);spec.loader.exec_module(a)
+          allowed={"dppharma.com","www.dppharma.com","www.alhavipharma.com"}
+          a.HOSTS.update(allowed)
+          d=json.loads(Path("docs/review/catalog-photo-discovery/20261207-v26-official-medication-batch.json").read_text())
+          catalog={x["key"]:x for x in json.loads(Path("src/data/clinical-rules/unified-product-review.json").read_text())["items"]}
+          assert len({tuple(catalog[r["key"]]["reportedIdentity"][k] for k in ("active","form","strength")) for r in d["rows"]})==len(d["rows"])
+          out=Path(os.environ["RUNNER_TEMP"])/"v26"
+          (out/"originals").mkdir(parents=True)
+          def fetch(r):
+              r=dict(r,status="not_acquired")
+              assert all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported"))
+              host=urlsplit(r["page"]).hostname
+              assert host in allowed and urlsplit(r["url"]).hostname==host
+              assert "pic replace" not in unquote(r["url"]).lower()
+              try:
+                  raw,fmt,w,h,final=a.acquire(r["url"],host)
+                  if min(w,h)<250 or "pic replace" in unquote(final).lower():raise ValueError("insufficient resolution or placeholder")
+                  digest=hashlib.sha256(raw).hexdigest()
+                  if digest=="5568d11d14706480a5f6cb44432b272275afa7d5950f89a01ed89254397bdd84":raise ValueError("same prior Parakid thumbnail")
+                  name="originals/"+r["key"].replace(":","--")+"."+a.FORMATS[fmt]
+                  (out/name).write_bytes(raw)
+                  r.update(file=name,sha256=digest,width=w,height=h,finalUrl=final,status="private_candidate_unreviewed")
+              except (OSError,ValueError) as e:r["error"]=str(e)[:250]
+              return r
+          with ThreadPoolExecutor(max_workers=3) as pool:rows=list(pool.map(fetch,d["rows"]))
+          report=dict(mode="private_review_only",attemptedGroups=len(rows),originalFilesAcquired=sum("file" in r for r in rows),approvedPhotos=0,rows=rows)
+          (out/"acquisition-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({k:v for k,v in report.items() if k!="rows"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v26-official-medication-private
+          path: ${{ runner.temp }}/v26/
+          retention-days: 7
+          if-no-files-found: error
