@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "stage": "V33",
+  "sourceArtifact": 16054065538,
+  "sourceRun": 47805966083,
+  "reviewedCatalogRef": "82d340cf6c427f181a4d030f27c570e37b47fc6a",
+  "rows": [
+    {
+      "key": "base:guigoz-1",
+      "sha256": "9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e",
+      "width": 1200,
+      "height": 1200,
+      "decision": "private_front_identity_verified",
+      "visible": "Nestle Guigoz 1, 400 g, Persian label",
+      "sources": [
+        "https://genesabz.com/product/15900/guigoz-1-milk-powder",
+        "https://digionlinepharmacy.com/product/guigoz-1-milk-powder/"
+      ],
+      "weightVisible": true,
+      "shaVerified": true,
+      "externalWatermarkVisible": false,
+      "exactDuplicateInPriorV30NonmedicineAndV31MedicineArtifacts": false,
+      "globalDedupPending": true,
+      "reusePermission": "not_verified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "sha256": "dd243ad55198fb51022bb61e0796f4f4b4c6224bda7b3c272aef36a7a926db61",
+      "width": 600,
+      "height": 600,
+      "decision": "private_front_identity_verified_weight_pending_on_pack",
+      "visible": "Supramil 3, Persian label, growing-up milk",
+      "sources": [
+        "https://genesabz.com/product/873/supramil-milk-powder",
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-3/",
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%DB%B3-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7-%D8%A7%D8%B2-%DB%B1-%D8%B3%D8%A7%D9%84%DA%AF%DB%8C-%D8%A8%D9%87-%D8%A8/"
+      ],
+      "weightVisible": false,
+      "shaVerified": true,
+      "externalWatermarkVisible": false,
+      "exactDuplicateInPriorV30NonmedicineAndV31MedicineArtifacts": false,
+      "globalDedupPending": true,
+      "reusePermission": "not_verified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}
