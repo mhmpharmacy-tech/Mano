@@ -14,7 +14,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "runtimeImported": false
+      "runtimeImported": false,
+      "sourcePackVisualCheck": "Original acquired image inspected; strength and packaging count/volume readable.",
+      "originalSha256": "fba4582f4f3d30dcbd9e6b29279a07c797391d730a6a93377a52bd9a8eb7e74f"
     },
     {
       "key": "family:acetaminophen-pharmachemi-rectal-325",
@@ -27,7 +29,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "runtimeImported": false
+      "runtimeImported": false,
+      "sourcePackVisualCheck": "Original acquired image inspected; strength and packaging count/volume readable.",
+      "originalSha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2"
     },
     {
       "key": "family:ibuprofen-kharazmi-40",
@@ -39,19 +43,9 @@
       "photoApproved": false,
       "labelVerified": false,
       "clinicalApproved": false,
-      "runtimeImported": false
-    },
-    {
-      "key": "family:acetaminophen-pharmachemi-rectal-125",
-      "brand": "Aficetamol / Iran Avandfar",
-      "scope": "alternate_pack_size_reference_only",
-      "page": "https://iranavandfarpharma.com/product/%D8%B4%DB%8C%D8%A7%D9%81-%D8%B1%DA%A9%D8%AA%D8%A7%D9%84-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A2%D9%81%DB%8C-%D8%B3%D8%AA%D8%A7%D9%85%D9%88%D9%84-125/",
-      "url": "https://iranavandfarpharma.com/wp-content/uploads/2021/05/Aficetamol-125-Acetaminophen.png",
-      "identity": "125 mg rectal, 10 suppositories; not 5-unit package",
-      "photoApproved": false,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "runtimeImported": false
+      "runtimeImported": false,
+      "sourcePackVisualCheck": "Original acquired image inspected; strength and packaging count/volume readable.",
+      "originalSha256": "35311e1f44b66cedb249d46b8734253e4501b595cdc8a8170e67c92cfc0c0c87"
     },
     {
       "key": "family:acetagrophen-drops-100",
@@ -86,5 +80,11 @@
       "clinicalApproved": false,
       "runtimeImported": false
     }
-  ]
+  ],
+  "policy": "Exactly one reference image per active ingredient, route, dosage form and strength/concentration. Preserve source brand and pack count; no brand-specific image attribution to other manufacturers. Unlisted brands are held as group-only references pending identity mapping, not imported. 125 mg and 325 mg are distinct groups. Do not equate oral solution and suspension.",
+  "excludedDuplicateGroupReference": {
+    "brand": "Aficetamol 125",
+    "reason": "Same active, route, dosage form and strength as selected 125 mg reference; no additional display image.",
+    "originalSha256": "4fc3bc6e6c4c157a7d0837720851411a1a70ecf5fb5b97fb77677070e209b4e2"
+  }
 }
