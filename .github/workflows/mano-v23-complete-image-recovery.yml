@@ -33,7 +33,7 @@ jobs:
               m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
           a=load('acquire','acquire-discovered-catalog-batch0.py')
           d=load('discover','discover-catalog-image-links.py')
-          extra_hosts={'www.nestle.ir','pillix.ir','irc.fda.gov.ir','www.alhavipharma.com','zibalife.ir','daroomaroo.com','daroubank.com','www.aburaihan.com'}
+          extra_hosts={'rotbe1.ir','witalife.com','digitandorost.com','www.nestle.ir','pillix.ir','irc.fda.gov.ir','www.alhavipharma.com','zibalife.ir','daroomaroo.com','daroubank.com','www.aburaihan.com'}
           a.HOSTS.update(extra_hosts); d.HOSTS.update(extra_hosts)
           Image.MAX_IMAGE_PIXELS=20_000_000
           batches={
@@ -77,8 +77,55 @@ jobs:
           }
           held_hashes=set(["f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584","2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc","a254b0bb849b26e9916ed491913c0bd55fdad4e9ec5e28d7f6fdd79e3daef00f","1db16dbe99b6d8ba57dc354738db313333c7210f6227852f55fa0d8477a60768","3851e32622312a3bb6228bea5c7d01939dda18e9375ace4889f4d0cd85842886","0a17e1d0fb326ee5c5100e9c156629d180d1a7f53332a35a6f2da156c993e1df","b9f63568251b83a1027763b8046720a6a4cf25662ce3001199dbcaebace84e27","8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24","e9d8f0765bb0c8a719e056aab9301a6296072fef5384d0769d88920c7399d64c","762b975ac7a69ff1215fbdaadffbe842107547823f41fa99a41f15c5d255c006","006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7","bd330be8f66466d1e7870f13e5302eae9a6a84ed8a9478f65ab6f4842fec4917","e913f21d3235c793b99bd9f27e0f9b37bb61a82226ce88654a160e8e1b175351","25b3b1e5d103ab4622f69b2c3a21323fc839ca7e315391d9d686de43ed87f943","6b0737048fde6b7251e6c629e114a6ff0ac96a388381eaefe5ed9c570197e5a4","67126ed3b71d544dc7e307b2eb65a1ce4aac4ee70f640f0ab0c875e3513f8c56","f27bc648208b13098d96ac7c0ee973e1844ae1fcc1fe8ab76fb510355198ce34","72184355e7383918d1e3dcb3738c5aee006fc5ed9a9197196a31cbaa48c3dc45","c4de7730ad9aafb442afb51d2d347a48c024d94971226f15ba90abf4465a8f49","3339d9ff5315e83055eab132e5628ec080c5c30dcb02a3d63d3578d670d396b1","159cac13408d4c09ada4be334ed4e03e44b98afab1cbd89bd495eee34446c415"])
           assert len(held_hashes)==21
+          previous=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v32-nonmedicine-visual-audit.json').read_text())
+          held_hashes.update(r['sha256'] for r in previous['rows'] if r['decision']=='watermark')
+          assert len(held_hashes)==28
           denied_urls=set(direct.values())  # Earlier explicit HTTP 403 responses; do not retry.
           assert set(pages)<= {k for _,k in targets}
+          # V35: only newly researched product pages, not previous acquisition loops.
+          pages={
+            "base:bebelac-comfort": [
+              "https://rotbe1.ir/shop/شیرخشک- کامفورت-ببلاک-400-گرم/product_10436328"
+            ],
+            "base:kharazmi-adsol": [
+              "https://witalife.com/product/ویتامین-آ-د-آدسول-30-میلی-لیتری/",
+              "https://daroohome.com/p/قطره-ویتامین-آ-د-آدسول-خوارزمی/"
+            ],
+            "family:aptamil-ha1-400": [
+              "https://daroomaroo.com/product/شیر-خشک-آپتامیل-اچ-آ-1-aptamil-ha-1-milk-powder/"
+            ],
+            "family:nan-ha-2": [
+              "https://www.nestle.ir/fa/brands/nan-ha2",
+              "https://daroomaroo.com/product/شیر-خشک-نان-اچ-آ-2-nan-ha2-nestle-milk-powder/"
+            ],
+            "family:biomil-lf-400": [
+              "https://rotbe1.ir/shop/شیر-خشک-ال-اف-فاسبل-بیومیل-400-گرم/product_7849787",
+              "https://payadaroo.com/product/شیر-خشک-بیومیل-ال-اف/"
+            ],
+            "base:biomil-2": [
+              "https://payadaroo.com/product/شیر-خشک-بیومیل-2-قوطی-400-گرمی/"
+            ],
+            "family:bb-cold-goldaru": [
+              "https://sabads.com/product/پماد-ب-ب-کلد-گل-دارو-30-گرم/"
+            ],
+            "family:cerelac-wheat-date-pieces": [
+              "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
+              "https://sabads.com/product/غذای-مکمل-سرلاک-با-طعم-گندم-و-تکه-های-خرما-به-همراه-شیر/",
+              "https://ebneyamin.ir/Store/سرلاک-گندم-و-خرما-با-شیر-8-ماهگی-نستله-400-گ/"
+            ],
+            "family:tru-vital-rice-milk": [
+              "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/"
+            ],
+            "family:cerelac-wheat-milk": [
+              "https://sabads.com/product/غذای-مکمل-سرلاک-با-طعم-گندم-و-شیر/",
+              "https://ebneyamin.ir/Store/سرلاک-گندم-با-شیر-6ماهگی-نسله-400گرم/"
+            ],
+            "base:mustela-vitamin-barrier-123": [
+              "https://digitandorost.com/product/کرم-ویتامین-بریر-3-2-1-موستلا/"
+            ]
+          }
+          targets=[(b,k) for b,k in targets if k in pages]
+          assert len(targets)==11
           out=Path(os.environ['RUNNER_TEMP'])/'v23-image-evidence';out.mkdir()
           locks=defaultdict(threading.Lock)
           def fetch_img(url):
@@ -92,7 +139,7 @@ jobs:
               if c is None:
                   r['status']='catalog_key_missing';return r
               r['name']=c.get('name')
-              urls=pages.get(key,[])+[u for u in c.get('sources',[]) if isinstance(u,str)]
+              urls=pages[key]
               if key in direct: urls.insert(0,direct[key])
               urls=list(dict.fromkeys(urls))
               urls=[u for u in urls if u not in denied_urls]
@@ -109,7 +156,7 @@ jobs:
               # Prioritize actual source files, then alternate non-Pillix product pages.
               alternatives=set(pages.get(key,[]))
               choices.sort(key=lambda t:(t[0] not in alternatives,t[1] is None,urlsplit(t[0]).hostname=='pillix.ir'))
-              for page,img in choices[:2]:
+              for page,img in choices[:3]:
                   try:
                       if img: links=[img]
                       else:
@@ -144,7 +191,7 @@ jobs:
           for r in rows:
               for c in r['candidates']:
                   if counts[c['sha256']]>1:c['status']='duplicate_needs_review'
-          report=dict(mode='private_unreviewed_source_evidence',targetGroups=47,groupsWithBytes=sum(bool(r['candidates']) for r in rows),uniqueHashes=len(counts),statusCounts=dict(Counter(r['status'] for r in rows)),approvedPhotos=0,rows=rows)
+          report=dict(mode='private_unreviewed_source_evidence',targetGroups=len(targets),groupsWithBytes=sum(bool(r['candidates']) for r in rows),uniqueHashes=len(counts),statusCounts=dict(Counter(r['status'] for r in rows)),approvedPhotos=0,rows=rows)
           (out/'acquisition-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
           print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
           PY
