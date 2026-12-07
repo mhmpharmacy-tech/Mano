@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "stage": "V60",
+  "mode": "private_source_acquisition_only",
+  "baseArchive": "MANO-V59-unified-private-review.zip",
+  "rows": [
+    {
+      "key": "family:bb-cold-goldaru",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M5W54CS720KMFVQV95S80TFX/variants/product_main/988c2121162499d5358c6c4bcabf3bda",
+      "observed": "Goldaru Be.Be.Cold ointment tube; 30 g marked; clean white background. Do not equate 28 g listings.",
+      "decision": "direct_acquisition_pending",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "family:tru-vital-rice-milk",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWN73RYFT9N6SXBSAT4B05K/variants/product_main",
+      "observed": "Truevital Cereal Rice With Milk, five sachets of 50 g, from 6 months printed, no external watermark. Not wheat variant.",
+      "decision": "direct_acquisition_pending",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/11/Mer30daru-razak-zinc-sulphate-10mg-syrup.jpg",
+      "observed": "10 mg/5 mL, 120 mL, Razak readable; retailer logo adjacent to carton.",
+      "decision": "hold_external_watermark",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "sourcePage": "https://daroohome.com/p/قطره-ویتامین-آ-د-آدسول-خوارزمی/",
+      "observed": "Product page lists 30 mL; no accessible image bytes; both 15 and 30 mL exist.",
+      "decision": "hold_no_verified_image",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "policy": "No image approval or public upload; only the two exact direct URLs eligible for bounded acquisition."
+}

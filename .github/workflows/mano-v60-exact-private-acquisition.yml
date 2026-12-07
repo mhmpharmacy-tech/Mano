@@ -1,0 +1,64 @@
+name: MANO V60 exact private image acquisition
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v60-exact-private-acquisition.yml'
+      - 'docs/review/catalog-photo-discovery/20261207-v60-exact-source-evidence.json'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Fetch two exact source images, privately
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os, urllib.request, urllib.parse
+          from pathlib import Path
+          from PIL import Image
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          root=Path.cwd()
+          q=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v60-exact-source-evidence.json').read_text())
+          catalog={r['key'] for r in json.loads((root/'src/data/clinical-rules/unified-product-review.json').read_text())['items']}
+          rows=[r for r in q['rows'] if r['decision']=='direct_acquisition_pending']
+          assert len(rows)==2 and len({r['key'] for r in rows})==2
+          out=Path(os.environ['RUNNER_TEMP'])/'v60-private';out.mkdir()
+          tracked={hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and not p.is_symlink() and p.suffix.lower() in {'.png','.jpg','.jpeg','.webp'} and p.stat().st_size<=5000000 and '.git' not in p.parts}
+          Image.MAX_IMAGE_PIXELS=20000000
+          results=[]; seen=set()
+          for r in rows:
+              k=r['key'];u=r['sourceImageUrl'];p=urllib.parse.urlsplit(u)
+              assert k in catalog and p.scheme=='https' and p.netloc=='api.sabads.com' and p.path.startswith('/api/v1/media/') and '/variants/product_main' in p.path and not p.query
+              result=dict(r,status='no_file')
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'MANO private product review/1.0'})
+                  with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as response:
+                      raw=response.read(5000001)
+                  if not 0<len(raw)<=5000000:raise ValueError('size limit')
+                  h=hashlib.sha256(raw).hexdigest()
+                  if h in tracked or h in seen:raise ValueError('duplicate image')
+                  with Image.open(io.BytesIO(raw)) as im:
+                      if im.format not in {'JPEG','PNG','WEBP'} or min(im.size)<200 or getattr(im,'n_frames',1)!=1:raise ValueError('unsupported image')
+                      w,hgt=im.size;ext={'JPEG':'jpg','PNG':'png','WEBP':'webp'}[im.format];im.load()
+                  f=h+'.'+ext;(out/f).write_bytes(raw);seen.add(h)
+                  result.update(status='private_candidate_pending_byte_review',file=f,sha256=h,width=w,height=hgt)
+              except Exception as e:result['error']=str(e)[:250]
+              results.append(result)
+          (out/'acquisition-report.json').write_text(json.dumps({'mode':'private_review_only','rows':results},ensure_ascii=False,indent=2))
+          print(json.dumps([{k:v for k,v in r.items() if k in ('key','status','sha256','error')} for r in results],ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-v60-private-exact-references
+          path: ${{ runner.temp }}/v60-private/
+          retention-days: 7
+          if-no-files-found: error
