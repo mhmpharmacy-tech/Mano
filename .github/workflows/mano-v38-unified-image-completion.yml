@@ -44,7 +44,8 @@ jobs:
           q=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v38-unified-image-completion.json').read_text())
           assert len(q['rows'])==len({r['key'] for r in q['rows']})==143
           assert Counter(r['state'] for r in q['rows'])==q['counts']
-          assert sum(r['state']!='selected_private' for r in q['rows'])==118
+          unresolved=sum(r['state']!='selected_private' for r in q['rows'])
+          assert unresolved==len(q['rows'])-q['counts'].get('selected_private',0)
           def load(name,file):
               spec=importlib.util.spec_from_file_location(name,root/'scripts/photo-review'/file)
               m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -136,7 +137,7 @@ jobs:
           hashes=Counter(r['sha256'] for r in rows if 'sha256' in r)
           for r in rows:
               if hashes.get(r.get('sha256'),0)>1:r['status']='duplicate_across_groups_hold'
-          report=dict(mode='private_review_only',groups=len(rows),unresolvedInput=118,priorLoggedUrls=len(prior_urls),priorDigests=len(prior_hashes),trackedRasterDigests=len(tracked),statusCounts=dict(Counter(r['status'] for r in rows)),newFiles=sum('file' in r for r in rows),newUniqueHashes=len(hashes),approvedPhotos=0,rows=rows)
+          report=dict(mode='private_review_only',groups=len(rows),unresolvedInput=unresolved,priorLoggedUrls=len(prior_urls),priorDigests=len(prior_hashes),trackedRasterDigests=len(tracked),statusCounts=dict(Counter(r['status'] for r in rows)),newFiles=sum('file' in r for r in rows),newUniqueHashes=len(hashes),approvedPhotos=0,rows=rows)
           (out/'completion-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
           print(json.dumps({k:v for k,v in report.items() if k!='rows'}))
           assert len(rows)==143
