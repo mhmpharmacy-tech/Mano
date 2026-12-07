@@ -131,3 +131,16 @@ filename = "family--eadeh-sunactin-forte-30.webp"
 (v95 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v95 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V96 fixture is synthetic only; never commit or deploy its bytes.
+v96 = root / "docs/review/packshots/20261206-v96private"
+if v96.exists():
+    raise SystemExit("Refusing to overwrite V96 private overlay")
+v96.mkdir()
+key = "family:zingavish-artiman"
+assert key in by_key
+raw = picture("PRIVATE V96 FIXTURE I")
+filename = "family--zingavish-artiman.webp"
+(v96 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v96 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")

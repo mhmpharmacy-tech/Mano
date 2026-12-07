@@ -604,5 +604,42 @@
     "productionApproved": 0,
     "archiveBytesTransferredToRepository": false,
     "scope": "Private visual review only. Printed human images, unclear strengths/volume, uncertain brand, watermark and background issues held. Do not alter source package pixels."
+  },
+  "v96HeldCorrectionReview": {
+    "archive": "MANO-V96-corrected-review.zip",
+    "sha256": "f7d2c154da91ebd0f71484c0ba1ba39f84555fb60c35c90d6bbdedf3ef8d90f0",
+    "reviewedHeldCards": 94,
+    "visualMatchesRecovered": 2,
+    "remainingHeldCards": 92,
+    "recoveredKeys": [
+      "family:zingavish-artiman",
+      "family:bronchotidi-toliddaru"
+    ],
+    "replacementLeads": [
+      {
+        "key": "family:rinosaltin-sina",
+        "source": "https://darunet.com/drugs/قطره-بینی-رینوسالتین-سینادارو-20-میلی-لی/",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/04/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%DB%8C%D9%86%DB%8C-%D8%B1%DB%8C%D9%86%D9%88%D8%B3%D8%A7%D9%84%D8%AA%DB%8C%D9%86-%D8%B3%DB%8C%D9%86%D8%A7%D8%AF%D8%A7%D8%B1%D9%88-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.jpg",
+        "status": "white_background_exact_package_visually_inspected_download_failed",
+        "reportedIdentity": "0.65% sodium chloride nasal drops 20 mL; no substitution across other strengths or sprays"
+      },
+      {
+        "key": "family:cerelac-wheat-fruit-milk",
+        "sources": [
+          "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
+          "https://digionlinepharmacy.com/product/cerelac-wheat-and-fruits-with-milk/"
+        ],
+        "status": "400g_market_sources_match_weight_not_readable_on_alternate_image"
+      },
+      {
+        "key": "family:ketoconazole-daroupakhsh-cream-30",
+        "source": "https://dppharma.com/products/detail/ketoconazole-cream2-/",
+        "status": "manufacturer_exact_identity_confirmed_white_background_reference_pending"
+      }
+    ],
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Do not remove label pixels or watermark, do not invent strength or relax owner visual constraints. Hold unresolved identity, printed human photo, readability and background issues. All accepted files remain local private references."
   }
 }
