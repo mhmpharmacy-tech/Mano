@@ -14,7 +14,7 @@
       "displayNameFa": "قطره آهن سیدرال گوچه (SiderAL Gocce INT.)",
       "category": "iron",
       "webPath": "/assets/images/products/sideral-gocce.webp",
-      "androidAssetPath": null,
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_sideral_gocce.webp",
       "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
       "imageOrigin": "original_packaging",
       "confidenceTier": "approved_original",

@@ -241,3 +241,13 @@ test('validateCentralAssetRegistry rejects hotlinks, equivalence claims, and for
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('approved SiderAL packshot is mapped to identical Android and Web source bytes', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/catalog-review/central-asset-registry.json'), 'utf8'));
+  const record = registry.assets.find(a => a.productId === 'var_iron_sideral');
+  assert.equal(record.androidAssetPath, 'app/src/main/res/drawable-nodpi/pack_sideral_gocce.webp');
+  assert.deepEqual(fs.readFileSync(path.join(ROOT, record.androidAssetPath)), fs.readFileSync(path.join(ROOT, 'public', record.webPath.replace(/^\/+/, ''))));
+  const nativeCatalog = fs.readFileSync(path.join(ROOT, 'app/src/main/java/com/example/ui/components/PediatricSupplementCatalog.kt'), 'utf8');
+  const variant = nativeCatalog.split('id = "var_iron_sideral",')[1].split('PediatricPharmacyProductVariant(')[0];
+  assert.match(variant, /photoResId = R\.drawable\.pack_sideral_gocce,/);
+});
