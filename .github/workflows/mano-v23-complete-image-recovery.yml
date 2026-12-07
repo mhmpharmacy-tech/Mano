@@ -33,7 +33,7 @@ jobs:
               m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
           a=load('acquire','acquire-discovered-catalog-batch0.py')
           d=load('discover','discover-catalog-image-links.py')
-          extra_hosts={'rotbe1.ir','witalife.com','digitandorost.com','www.nestle.ir','pillix.ir','irc.fda.gov.ir','www.alhavipharma.com','zibalife.ir','daroomaroo.com','daroubank.com','www.aburaihan.com'}
+          extra_hosts={'nidomarket.com','nidomarket.ir','rotbe1.ir','witalife.com','digitandorost.com','www.nestle.ir','pillix.ir','irc.fda.gov.ir','www.alhavipharma.com','zibalife.ir','daroomaroo.com','daroubank.com','www.aburaihan.com'}
           a.HOSTS.update(extra_hosts); d.HOSTS.update(extra_hosts)
           Image.MAX_IMAGE_PIXELS=20_000_000
           batches={
@@ -80,52 +80,30 @@ jobs:
           previous=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v32-nonmedicine-visual-audit.json').read_text())
           held_hashes.update(r['sha256'] for r in previous['rows'] if r['decision']=='watermark')
           assert len(held_hashes)==28
+          v36=json.loads((root/'docs/review/catalog-photo-discovery/20261207-v36-nonmedicine-visual-audit.json').read_text())
+          held_hashes.update(r['sha256'] for r in v36['rows'])
+          assert len(held_hashes)==31
           denied_urls=set(direct.values())  # Earlier explicit HTTP 403 responses; do not retry.
           assert set(pages)<= {k for _,k in targets}
-          # V35: only newly researched product pages, not previous acquisition loops.
+          # V37: new product-specific source pages for four still-missing groups.
           pages={
-            "base:bebelac-comfort": [
-              "https://rotbe1.ir/shop/شیرخشک- کامفورت-ببلاک-400-گرم/product_10436328"
+            "family:aptamil-fms": [
+              "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+              "https://daroomaroo.com/product/شیر-خشک-آپتامیل-اف-ام-اس-aptamil-fms-milk-powder/"
             ],
-            "base:kharazmi-adsol": [
-              "https://witalife.com/product/ویتامین-آ-د-آدسول-30-میلی-لیتری/",
-              "https://daroohome.com/p/قطره-ویتامین-آ-د-آدسول-خوارزمی/"
+            "family:nan-expertpro-lf": [
+              "https://daroomaroo.com/product/شیر-خشک-نان-اکسپرت-پرو-ال-اف-فاقد-لاکتو/"
             ],
-            "family:aptamil-ha1-400": [
-              "https://daroomaroo.com/product/شیر-خشک-آپتامیل-اچ-آ-1-aptamil-ha-1-milk-powder/"
+            "family:bebelac-ha-400": [
+              "https://daroomaroo.com/product/شیر-خشک-ببلاک-اچ-آ-1-bebelac-ha-1-milk-powder/"
             ],
-            "family:nan-ha-2": [
-              "https://www.nestle.ir/fa/brands/nan-ha2",
-              "https://daroomaroo.com/product/شیر-خشک-نان-اچ-آ-2-nan-ha2-nestle-milk-powder/"
-            ],
-            "family:biomil-lf-400": [
-              "https://rotbe1.ir/shop/شیر-خشک-ال-اف-فاسبل-بیومیل-400-گرم/product_7849787",
-              "https://payadaroo.com/product/شیر-خشک-بیومیل-ال-اف/"
-            ],
-            "base:biomil-2": [
-              "https://payadaroo.com/product/شیر-خشک-بیومیل-2-قوطی-400-گرمی/"
-            ],
-            "family:bb-cold-goldaru": [
-              "https://sabads.com/product/پماد-ب-ب-کلد-گل-دارو-30-گرم/"
-            ],
-            "family:cerelac-wheat-date-pieces": [
-              "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
-              "https://sabads.com/product/غذای-مکمل-سرلاک-با-طعم-گندم-و-تکه-های-خرما-به-همراه-شیر/",
-              "https://ebneyamin.ir/Store/سرلاک-گندم-و-خرما-با-شیر-8-ماهگی-نستله-400-گ/"
-            ],
-            "family:tru-vital-rice-milk": [
-              "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/"
-            ],
-            "family:cerelac-wheat-milk": [
-              "https://sabads.com/product/غذای-مکمل-سرلاک-با-طعم-گندم-و-شیر/",
-              "https://ebneyamin.ir/Store/سرلاک-گندم-با-شیر-6ماهگی-نسله-400گرم/"
-            ],
-            "base:mustela-vitamin-barrier-123": [
-              "https://digitandorost.com/product/کرم-ویتامین-بریر-3-2-1-موستلا/"
+            "base:biogaia-drops": [
+              "https://nidomarket.com/product/biogaia-protectis-drops/",
+              "https://nidomarket.ir/product/biogaia-drops/"
             ]
           }
           targets=[(b,k) for b,k in targets if k in pages]
-          assert len(targets)==11
+          assert len(targets)==4
           out=Path(os.environ['RUNNER_TEMP'])/'v23-image-evidence';out.mkdir()
           locks=defaultdict(threading.Lock)
           def fetch_img(url):
@@ -162,7 +140,7 @@ jobs:
                       else:
                           with locks[urlsplit(page).hostname]:
                               parsed=d.parse(page,d.fetch(page))
-                          links=[v['url'] for v in parsed['candidates'][:2]]
+                          links=[v['url'] for v in parsed['candidates'] if v['sourceKind']=='product_jsonld' or urlsplit(page).hostname not in {'pillix.ir','www.daroosazi.com'}][:3]
                           # Pull regulator attachment URLs from public product page only when referenced.
                       if not links:r['attempts'].append(dict(url=page,result='no_image_metadata'))
                       for u in links:
