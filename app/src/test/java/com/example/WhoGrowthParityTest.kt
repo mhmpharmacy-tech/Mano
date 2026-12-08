@@ -92,4 +92,11 @@ class WhoGrowthParityTest {
       assertTrue(runCatching { WhoGrowthStandardsEngine.buildCurves(GrowthMetric.WEIGHT_FOR_AGE, ChildSex.BOY, stepMonths = step) }.isFailure)
     }
   }
+  @Test fun lengthCurveNeverCrossesStandingHeightBoundary() {
+    val end = 23.999999
+    val curve = WhoGrowthStandardsEngine.buildCurves(GrowthMetric.HEIGHT_FOR_AGE, ChildSex.BOY, 0.0, end, 1.0)
+    assertEquals(end, curve.agesMonths.last(), 0.0)
+    assertTrue(curve.agesMonths.all { it < 24.0 })
+    assertTrue(curve.agesMonths.zipWithNext().all { (a, b) -> a < b })
+  }
 }
