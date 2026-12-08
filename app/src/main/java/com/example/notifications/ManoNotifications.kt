@@ -23,6 +23,23 @@ private const val CHANNEL_HIGH_FEVER = "mano_high_fever_alerts"
 private const val CHANNEL_VACCINES = "mano_vaccine_reminders"
 private const val CHANNEL_TREATMENT = "mano_treatment_reminders"
 
+/** Public notification content is deliberately independent of the child's health records. */
+internal fun NotificationCompat.Builder.withPrivateHealthContent(
+  context: Context,
+  channelId: String,
+  urgent: Boolean = false,
+): NotificationCompat.Builder {
+  val publicSummary = NotificationCompat.Builder(context, channelId)
+    .setSmallIcon(if (urgent) android.R.drawable.ic_dialog_alert else android.R.drawable.ic_popup_reminder)
+    .setContentTitle(if (urgent) "هشدار فوری مانو کید" else "یادآور مانو کید")
+    .setContentText(
+      if (urgent) "هشدار سلامت نیازمند توجه فوری است؛ در صورت علائم خطر منتظر برنامه نمانید."
+      else "یک یادآور مراقبت دارید؛ برای جزئیات برنامه را باز کنید.",
+    )
+    .build()
+  return setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(publicSummary)
+}
+
 object HighFeverNotificationHelper {
   fun hasNotificationPermission(context: Context): Boolean =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -64,6 +81,7 @@ object HighFeverNotificationHelper {
       )
     val builder =
       NotificationCompat.Builder(context, CHANNEL_HIGH_FEVER)
+        .withPrivateHealthContent(context, CHANNEL_HIGH_FEVER, urgent = true)
         .setSmallIcon(android.R.drawable.ic_dialog_alert)
         .setContentTitle(alert.titleFa)
         .setContentText(alert.summaryFa)
@@ -129,6 +147,7 @@ object VaccineNotificationHelper {
       )
     val builder =
       NotificationCompat.Builder(context, CHANNEL_VACCINES)
+        .withPrivateHealthContent(context, CHANNEL_VACCINES)
         .setSmallIcon(android.R.drawable.ic_popup_reminder)
         .setContentTitle(title)
         .setContentText(body)
@@ -208,6 +227,7 @@ object TreatmentPlanNotificationHelper {
       )
     val builder =
       NotificationCompat.Builder(context, CHANNEL_TREATMENT)
+        .withPrivateHealthContent(context, CHANNEL_TREATMENT)
         .setSmallIcon(android.R.drawable.ic_popup_reminder)
         .setContentTitle(title)
         .setContentText(medsSummary)
