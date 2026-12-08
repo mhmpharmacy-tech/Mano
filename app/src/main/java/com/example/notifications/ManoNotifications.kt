@@ -23,6 +23,22 @@ private const val CHANNEL_HIGH_FEVER = "mano_high_fever_alerts"
 private const val CHANNEL_VACCINES = "mano_vaccine_reminders"
 private const val CHANNEL_TREATMENT = "mano_treatment_reminders"
 
+/** Use a generic public lock-screen notification without child or medication details. */
+internal fun NotificationCompat.Builder.withPrivateHealthContent(
+  context: Context,
+  channelId: String,
+  iconRes: Int,
+  urgent: Boolean = false,
+): NotificationCompat.Builder {
+  val publicNotice = NotificationCompat.Builder(context, channelId)
+    .setSmallIcon(iconRes)
+    .setContentTitle(if (urgent) "هشدار فوری مانو" else "یادآور مانو")
+    .setContentText(if (urgent) "برای بررسی اقدام لازم، مانو را باز کنید." else "برای مشاهده جزئیات، مانو را باز کنید.")
+    .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+    .build()
+  return setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(publicNotice)
+}
+
 object HighFeverNotificationHelper {
   fun hasNotificationPermission(context: Context): Boolean =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -65,6 +81,7 @@ object HighFeverNotificationHelper {
     val builder =
       NotificationCompat.Builder(context, CHANNEL_HIGH_FEVER)
         .setSmallIcon(android.R.drawable.ic_dialog_alert)
+        .withPrivateHealthContent(context, CHANNEL_HIGH_FEVER, android.R.drawable.ic_dialog_alert, urgent = true)
         .setContentTitle(alert.titleFa)
         .setContentText(alert.summaryFa)
         .setStyle(NotificationCompat.BigTextStyle().bigText(alert.summaryFa))
@@ -130,6 +147,7 @@ object VaccineNotificationHelper {
     val builder =
       NotificationCompat.Builder(context, CHANNEL_VACCINES)
         .setSmallIcon(android.R.drawable.ic_popup_reminder)
+        .withPrivateHealthContent(context, CHANNEL_VACCINES, android.R.drawable.ic_popup_reminder)
         .setContentTitle(title)
         .setContentText(body)
         .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -209,6 +227,7 @@ object TreatmentPlanNotificationHelper {
     val builder =
       NotificationCompat.Builder(context, CHANNEL_TREATMENT)
         .setSmallIcon(android.R.drawable.ic_popup_reminder)
+        .withPrivateHealthContent(context, CHANNEL_TREATMENT, android.R.drawable.ic_popup_reminder)
         .setContentTitle(title)
         .setContentText(medsSummary)
         .setStyle(NotificationCompat.BigTextStyle().bigText(medsSummary))
