@@ -170,7 +170,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
           <div className="text-[var(--mano-muted)]">واحد نمایش</div>
           <div className="mt-0.5 tabular-nums text-sm font-bold text-[var(--mano-ink)]">
-            میلی‌لیتر (mL)؛ تعداد قطره محاسبه نمی‌شود
+            حجم mL را به تعداد قطره تبدیل نکنید؛ اندازه قطره به فرآورده و قطره‌چکان وابسته است.
           </div>
         </div>
 
