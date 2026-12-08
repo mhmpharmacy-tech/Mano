@@ -242,3 +242,17 @@ filename = "family--farabiotic-sabular-sachet-10.webp"
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v113 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
+
+# V115 is synthetic, never a real package.
+v115 = root / "docs/review/packshots/20261208-v115private"
+if v115.exists():
+    raise SystemExit("Refusing to overwrite V115 private overlay")
+v115.mkdir()
+key = "base:vitaviva-melatonight"
+assert key in by_key
+raw = picture("PRIVATE V115 FIXTURE R")
+filename = "base--vitaviva-melatonight.webp"
+(v115 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v115 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
