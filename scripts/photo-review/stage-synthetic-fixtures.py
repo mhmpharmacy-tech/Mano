@@ -185,3 +185,16 @@ filename = "base--irox-baby-body-lotion.webp"
 (v103 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v103 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V105 is synthetic, never a real package.
+v105 = root / "docs/review/packshots/20261206-v105private"
+if v105.exists():
+    raise SystemExit("Refusing to overwrite V105 private overlay")
+v105.mkdir()
+key = "base:alhavi-vitokid"
+assert key in by_key
+raw = picture("PRIVATE V105 FIXTURE M")
+filename = "base--alhavi-vitokid.webp"
+(v105 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v105 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
