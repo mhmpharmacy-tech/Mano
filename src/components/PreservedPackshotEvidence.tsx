@@ -2,7 +2,7 @@ import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import type {UnifiedProduct} from '../domain/unifiedProductReview.ts';
 import {preservedManifests,preservedFiles} from './reviewPhotoAssets.ts';
 import exactRegistry from '../data/catalog-review/family-reference-photos.json';
-type Evidence = {productKey:string|null;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
+type Evidence = {productKey:string|null;processingMethod?:string;originalSha256?:string;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
 type Manifest = {schemaVersion:number;mode:string;entries:Evidence[]};
 const flags = (r:Evidence) => r.photoApproved===false && r.labelVerified===false && r.clinicalApproved===false && r.runtimeImported===false;
 const v83Path='../../docs/review/packshots/20261207-v83private/manifest.json';
@@ -13,14 +13,17 @@ const v94Path='../../docs/review/packshots/20261206-v94private/manifest.json';
 const v95Path='../../docs/review/packshots/20261206-v95private/manifest.json';
 const v96Path='../../docs/review/packshots/20261206-v96private/manifest.json';
 const v97Path='../../docs/review/packshots/20261206-v97private/manifest.json';
+const v102Path='../../docs/review/packshots/20261206-v102private/manifest.json';
+const v103Path='../../docs/review/packshots/20261206-v103private/manifest.json';
 const v93Eligible=(r:Evidence)=>flags(r)&&r.productionDisplayAllowed===false&&r.visualMatchApproved===true&&r.origin==='archived_source_candidate'&&typeof r.productKey==='string'&&/^[a-zA-Z0-9._-]+\.(webp|jpg|jpeg|png)$/.test(r.file)&&Number.isInteger(r.width)&&Number.isInteger(r.height)&&r.width>=250&&r.height>=250&&r.width<=4096&&r.height<=4096;
+const v102Eligible=(r:Evidence)=>flags(r)&&r.productionDisplayAllowed===false&&r.visualMatchApproved===true&&r.origin==='processed_source_candidate'&&r.processingMethod==='background_isolation_only'&&typeof r.originalSha256==='string'&&/^[a-f0-9]{64}$/.test(r.originalSha256)&&typeof r.productKey==='string'&&/^[a-zA-Z0-9._-]+\.png$/.test(r.file)&&r.width===600&&r.height===600&&!r.representativeFor;
 const exactIds = new Set(exactRegistry.entries.map(e=>'family:'+e.id));
 export function PreservedPackshotEvidence({productKey}:{productKey:string}){
   if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true'||exactIds.has(productKey))return null;
   const found=Object.entries(preservedManifests).flatMap(([path,value])=>{
     const m=value as Manifest;
     if(m.schemaVersion!==1||!Array.isArray(m.entries))return [];
-    return m.entries.filter(r=>flags(r)&&(path!==v83Path||v83Eligible(r))&&((path!==v93Path&&path!==v94Path&&path!==v95Path&&path!==v96Path&&path!==v97Path)||v93Eligible(r))&&(r.productKey===productKey||(m.mode==='private_bulk_packshot_review_only'&&r.productionDisplayAllowed===false&&Array.isArray(r.representativeFor)&&r.representativeFor.includes(productKey)&&typeof r.representativeName==='string'&&r.representativeName.length>0))&&/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(r.file)).flatMap(r=>{
+    return m.entries.filter(r=>flags(r)&&(path!==v83Path||v83Eligible(r))&&(path!==v102Path||(m.mode==='private_bulk_packshot_review_only'&&v102Eligible(r)&&r.productKey===productKey))&&((path!==v93Path&&path!==v94Path&&path!==v95Path&&path!==v96Path&&path!==v97Path&&path!==v103Path)||v93Eligible(r))&&(r.productKey===productKey||(m.mode==='private_bulk_packshot_review_only'&&r.productionDisplayAllowed===false&&Array.isArray(r.representativeFor)&&r.representativeFor.includes(productKey)&&typeof r.representativeName==='string'&&r.representativeName.length>0))&&/^[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/.test(r.file)).flatMap(r=>{
       const src=preservedFiles[path.replace(/manifest\.json$/,r.file)];
       return src?[{r,src,mode:m.mode,alias:r.productKey!==productKey}]:[];
     });
@@ -45,10 +48,10 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
 export function PrivateCompactPackshot({members,quiet=false}:{members:readonly UnifiedProduct[];quiet?:boolean}){
  const empty=quiet?null:<p className="text-xs">تصویر نماینده در انتظار تطبیق</p>;
  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true')return empty;
- const rows=[v83Path,v93Path,v94Path,v95Path,v96Path,v97Path].flatMap(path=>{
+ const rows=[v83Path,v93Path,v94Path,v95Path,v96Path,v97Path,v102Path,v103Path].flatMap(path=>{
   const m=preservedManifests[path] as Manifest|undefined;
   if(!m||m.schemaVersion!==1||m.mode!=='private_bulk_packshot_review_only'||!Array.isArray(m.entries))return [];
-  return m.entries.filter(r=>(path===v83Path?v83Eligible(r):v93Eligible(r))&&members.some(p=>p.key===r.productKey)&&Boolean(preservedFiles[path.replace(/manifest\.json$/,r.file)])).map(r=>({r,src:preservedFiles[path.replace(/manifest\.json$/,r.file)]}));
+  return m.entries.filter(r=>(path===v83Path?v83Eligible(r):path===v102Path?v102Eligible(r):v93Eligible(r))&&members.some(p=>p.key===r.productKey)&&Boolean(preservedFiles[path.replace(/manifest\.json$/,r.file)])).map(r=>({r,src:preservedFiles[path.replace(/manifest\.json$/,r.file)]}));
  });
  const chosen=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys.map(k=>rows.find(x=>x.r.productKey===k)).find(Boolean)??rows[0];
  if(!chosen)return empty;

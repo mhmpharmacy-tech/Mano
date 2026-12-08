@@ -157,3 +157,31 @@ filename = "family--farabiotic-ramnoflor-drops-5.webp"
 (v97 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v97 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V102 fixture: synthetic image, not a real package.
+v102 = root / "docs/review/packshots/20261206-v102private"
+if v102.exists():
+    raise SystemExit("Refusing to overwrite V102 private overlay")
+v102.mkdir()
+key = "family:rinosaltin-sina"
+assert key in by_key
+original = picture("PRIVATE V102 FIXTURE K")
+with Image.open(BytesIO(original)) as img:
+    buf=BytesIO();img.resize((600,600)).save(buf,"PNG");raw=buf.getvalue()
+filename = "family--rinosaltin-sina.png"
+(v102 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=600,height=600,sha256=hashlib.sha256(raw).hexdigest(),originalSha256=hashlib.sha256(original).hexdigest(),processingMethod="background_isolation_only",origin="processed_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v102 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V103 is synthetic, never a real package.
+v103 = root / "docs/review/packshots/20261206-v103private"
+if v103.exists():
+    raise SystemExit("Refusing to overwrite V103 private overlay")
+v103.mkdir()
+key = "base:irox-baby-body-lotion"
+assert key in by_key
+raw = picture("PRIVATE V103 FIXTURE L")
+filename = "base--irox-baby-body-lotion.webp"
+(v103 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v103 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")

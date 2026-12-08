@@ -64,3 +64,11 @@ firebase.web.generated.json
 # V97 private packshot review only.
 /docs/review/packshots/20261206-v97private/
 /docs/review/packshots/.v97private-*/
+
+# V102 background-only private corrections.
+/docs/review/packshots/20261206-v102private/
+/docs/review/packshots/.v102private-*/
+
+# V103 private references.
+/docs/review/packshots/20261206-v103private/
+/docs/review/packshots/.v103private-*/

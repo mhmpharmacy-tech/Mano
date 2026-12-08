@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {unifiedProductReview as d,validateUnifiedProductReview as validate,searchUnifiedProducts as search,compareUnifiedProducts as compare} from './unifiedProductReview.ts';
 test('unified review preserves 550 source records and rejects invented approval',()=>{assert.equal(validate(),true);assert.equal(d.items.length,550);assert.equal(d.items.filter(p=>p.origin==='base').length,97);assert.equal(d.items.filter(p=>p.origin==='family').length,453);const bad=JSON.parse(JSON.stringify(d));bad.items[0].clinicalApproved=true;assert.equal(validate(bad),false);bad.items[0].clinicalApproved=false;bad.items[0].name='fabricated';assert.equal(validate(bad),false);});
-test('unknowns and source conflicts remain explicit',()=>{assert.equal(search('','all','conflict','all').length,6);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
+test('unknowns and source conflicts remain explicit',()=>{assert.deepEqual(search('','all','conflict','all').map(p=>p.key).sort(),['base:eurhovital-ferrokids','base:eurhovital-kinder-multivitamin','base:irox-sweet-sleep-shampoo']);assert.equal(search('','all','pending','all').length,0);assert.equal(search('راینوپ','medicine','all','all').length,3);assert.ok(d.items.every(p=>p.irc===null&&p.stock==='unknown'&&!p.photoApproved));});
 test('comparison is limited to matching group and source category',()=>{assert.equal(compare(['family:tylofen-exir','family:minophen-minoo']),null);assert.equal(compare(['family:minophen-minoo','family:acetaminophen-shafa'])?.length,2);assert.equal(compare(['family:tylofen-exir','family:volotil-kharazmi']),null);assert.equal(compare(['family:tylofen-exir','family:cerelac-wheat-milk']),null);assert.equal(compare(['family:tylofen-exir','family:tylofen-exir']),null);});
 
 test('different antibiotics cannot be selected as a pair; strength variants retain their own label evidence', () => {
@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":47,"missing_manufacturer":453,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":44,"missing_manufacturer":453,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -79,9 +79,11 @@ test('BioGaia package reference distinguishes the vitamin D variant and cosmetic
  assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.labelVerified,false);
  assert.match(p.photoReference??'',/^https:\/\/www\.biogaia\.com\//);
  assert.match(p.note??'',/ویتامین D بسته جداگانه/);assert.equal(p.photoApproved,false);
- for(const id of ['irox-sweet-sleep-shampoo','irox-baby-body-lotion','firooz-baby-moisturizing-cream']){
- const p=d.items.find(p=>p.key==='base:'+id);assert.ok(p);assert.equal(p.sourceStatus,'conflict');assert.equal(p.pack,null);assert.equal(p.labelVerified,false);assert.equal(p.photoApproved,false);
+ const unresolved=d.items.find(p=>p.key==='base:irox-sweet-sleep-shampoo');assert.ok(unresolved);assert.equal(unresolved.sourceStatus,'conflict');assert.equal(unresolved.pack,null);assert.equal(unresolved.labelVerified,false);assert.equal(unresolved.photoApproved,false);
+ for(const [id,status,pack] of [['irox-nappy-cream-20','manufacturer_reference','90 گرم'],['irox-baby-body-lotion','retail_reference','100 گرم'],['firooz-baby-moisturizing-cream','retail_reference','75 گرم']]){
+  const row=d.items.find(p=>p.key==='base:'+id);assert.ok(row);assert.equal(row.sourceStatus,status);assert.equal(row.pack,pack);assert.equal(row.labelVerified,false);assert.equal(row.photoApproved,false);assert.equal(row.clinicalApproved,false);assert.equal(row.irc,null);assert.equal(row.photoReference,null);
  }
+ assert.equal(d.items.find(p=>p.key==='base:irox-nappy-cream-10')?.sourceStatus,'manufacturer_reference');
 });
 
 test('Iranian supplement references preserve product variants without approving images',()=>{
@@ -333,7 +335,7 @@ test('Sabular, Ramnoflor, BB Care and ArgiPlus have separately sourced packshot 
 });
 
 
-test('all 97 legacy packshot identities match the unified base catalog exactly',()=>{
+test('all 97 legacy packshot keys match; two explicitly sourced V103 display-name corrections preserve archive identity',()=>{
  const legacy=intakeCatalog.categories.flatMap(category=>category.products.map(p=>({id:p.id,name:p.nameFa,category:category.id})));
  const rows=d.items.filter(p=>p.origin==='base');
  assert.equal(legacy.length,97);
@@ -342,7 +344,14 @@ test('all 97 legacy packshot identities match the unified base catalog exactly',
  for(const p of legacy){
   const match=rows.filter(row=>row.id===p.id&&row.sourceCategory===p.category);
   assert.equal(match.length,1);
-  assert.equal(match[0].name,p.name);
+  // Keep the original intake archive unchanged; allow only two explicit, source-backed name corrections.
+  const corrections:Record<string,{old:string;current:string;source:string}> = {
+   'irox-nappy-cream-20':{old:'کرم محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)',current:'کرم پیش‌محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)',source:'https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/'},
+   'firooz-baby-moisturizing-cream':{old:'کرم مرطوب‌کننده کودک فیروز',current:'کرم مرطوب‌کننده صورت و بدن کودک فیروز (۷۵ گرم)',source:'https://golshidpharmacy.com/product/کرم-مرطوب-کننده-بدن-فیروز-مناسب-پوست-های-حساس/'}
+  };
+  const correction=corrections[p.id];
+  if(correction){assert.equal(p.name,correction.old);assert.equal(match[0].name,correction.current);assert.ok(match[0].sources.includes(correction.source));assert.equal(match[0].labelVerified,false);assert.equal(match[0].clinicalApproved,false);}
+  else assert.equal(match[0].name,p.name);
   assert.equal(match[0].photoApproved,false);
  }
 });
