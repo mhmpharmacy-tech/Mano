@@ -15,6 +15,12 @@ import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import org.json.JSONObject
 
+private val privateCompactPackshotFolders = listOf("20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private","20261206-v96private","20261206-v97private","20261206-v102private","20261206-v103private","20261206-v105private","20261208-v109private","20261208-v112private","20261208-v113private","20261208-v115private","20261208-v119private","20261208-v121private")
+
+// Explicitly include vetted newer private overlays; retain historical December 6 discovery.
+internal fun isPreservedPackshotFolder(folder: String): Boolean =
+    folder in privateCompactPackshotFolders || folder.matches(Regex("20261206(?:-[a-zA-Z0-9]+)?"))
+
 private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String,val representativeName:String?=null,val origin:String="")
 
 @Composable internal fun PreservedPackshotEvidence(productKey:String) {
@@ -24,7 +30,7 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
         runCatching {
             val exact=context.assets.open("family-reference-photos.json").bufferedReader().use{JSONObject(it.readText())}.getJSONArray("entries")
             if((0 until exact.length()).any{"family:"+exact.getJSONObject(it).getString("id")==productKey}) emptyList<ArchiveReference>()
-            else context.assets.list("").orEmpty().filter{it=="20261207-v83private"||it.matches(Regex("20261206(?:-[a-zA-Z0-9]+)?"))}.sorted().flatMap{folder->
+            else context.assets.list("").orEmpty().filter(::isPreservedPackshotFolder).sorted().flatMap{folder->
                 runCatching {
                     val manifest=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
                     require(manifest.getInt("schemaVersion")==1)
@@ -89,7 +95,7 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
  val context=LocalContext.current
  val selected=remember(context,members,preferredKeys){
   if(!BuildConfig.CARE_REVIEW_BUILD)null else {
-   val rows=listOf("20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private","20261206-v96private","20261206-v97private","20261206-v102private","20261206-v103private","20261206-v105private","20261208-v109private","20261208-v112private","20261208-v113private","20261208-v115private","20261208-v119private","20261208-v121private").flatMap{folder->
+   val rows=privateCompactPackshotFolders.flatMap{folder->
     runCatching{
      val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
      require(m.getInt("schemaVersion")==1&&m.getString("mode")=="private_bulk_packshot_review_only")
