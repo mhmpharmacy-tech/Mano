@@ -2635,11 +2635,13 @@
         "پروتئین وی به‌طور گسترده هیدرولیزشده"
       ],
       "sources": [
-        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/"
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1/",
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-1-aptamil-pepti-1-milk-powder/",
+        "https://www.nutricia.co.uk/hcp/products/aptamil-pepti-1/"
       ],
       "sourceStatus": "retail_reference",
       "photoReference": "https://payadaroo.com/wp-content/uploads/2022/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1-Nutricia-Aptamil-Pepti-1-Milk-Powder-400g.jpg",
-      "note": "نمای جعبه در مرجع داروخانه ایرانی «Pepti 1 Allergy Care» است. روی نمای قوطی در این مرجع عبارت SYNEO دیده نمی‌شود. تصویر آرشیوی نشان SYNEO دارد. عکس جدید برای مقایسه برچسب ثبت شده و نشان داروخانه روی آن دیده می‌شود. وزن ۴۰۰ گرم طبق صفحه محصول است.",
+      "note": "نمای جعبه در مرجع داروخانه ایرانی «Pepti 1 Allergy Care» است. روی نمای قوطی در این مرجع عبارت SYNEO دیده نمی‌شود. تصویر آرشیوی نشان SYNEO دارد. عکس جدید برای مقایسه برچسب ثبت شده و نشان داروخانه روی آن دیده می‌شود. وزن ۴۰۰ گرم طبق صفحه محصول است. | بازبینی ۲۰۲۶-۱۲-۰۸: روی قوطی دوزبانه مشاهده‌شده Pepti 1، Allergy Care و بدو تولد تا ۶ ماه درج شده؛ وزن ۴۰۰ گرم گزارش فروشگاه است. محصول خارجی Pepti 1، پپتی ۲، جونیور و SYNEO جایگزین تصویر این بسته نیستند. واترمارک روی قوطی باقی است؛ عکس برای انتشار یا کاربرد بالینی تأیید نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15367,11 +15369,13 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/",
+        "https://daroomaroo.com/product/قطره-ول-گات-وان-15-میلی-لیتر-ولگات-well-gut-one-15-ml-drop/",
+        "https://lifepulsepharma.com/product-category/mother-and-child/baby-food-supplements/digestive-supplement-for-children/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": null,
+      "note": "بازبینی ۲۰۲۶-۱۲-۰۸: روی بطری آرشیوی نام Wellgut One و عبارت Probiotic For Gums and Teeth Health خوانده می‌شود. حجم ۱۵ میلی‌لیتر در سه فهرست بازار گزارش شده و روی تصویر خوانا نیست. توضیح گوارشی و ادعای پری‌بیوتیک فروشگاه با هویت یا ترکیب روی بسته تطبیق داده نشده است؛ گونه/سویه، CFU، سن، اندیکاسیون، مصرف و شرایط نگهداری تأیید نشده‌اند. نسخه‌های AD3 و D3 مستقل هستند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15382,7 +15386,7 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": "پروبیوتیک + پری‌بیوتیک؛ ترکیب دقیق نیازمند تطبیق",
+        "active": "پروبیوتیک؛ گونه، سویه، CFU و وجود پری‌بیوتیک تأیید نشده",
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 میلی‌لیتر",
