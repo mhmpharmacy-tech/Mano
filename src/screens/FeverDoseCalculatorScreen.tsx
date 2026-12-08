@@ -39,7 +39,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
     const inferred = initialWeightKgFromProfile(childProfile);
     return inferred === null ? '' : String(inferred);
   });
-  const [labelConfirmed, setLabelConfirmed] = useState(false);
+  const [confirmedInputKey, setConfirmedInputKey] = useState<string | null>(null);
   const [administeredConfirmed, setAdministeredConfirmed] = useState(false);
   const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
   const weightKg = parseClinicalDecimal(weightInput);
@@ -48,12 +48,12 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
 
   const updateAge = (value: string) => {
     setAgeInput(value);
-    setLabelConfirmed(false);
+    setConfirmedInputKey(null);
     setAdministeredConfirmed(false);
   };
   const updateWeight = (value: string) => {
     setWeightInput(value);
-    setLabelConfirmed(false);
+    setConfirmedInputKey(null);
     setAdministeredConfirmed(false);
   };
 
@@ -62,7 +62,10 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
     [formulation, ageMonths, weightKg, profileAgeBlocked],
   );
 
-  const canRevealDose = labelConfirmed && !result.isBlocked;
+  const inputKey = JSON.stringify([formulation.id, ageMonths, weightKg]);
+  const labelConfirmed = confirmedInputKey === inputKey && !result.isBlocked;
+  const canRevealDose = labelConfirmed;
+  const setLabelConfirmed = (confirmed: boolean) => setConfirmedInputKey(confirmed ? inputKey : null);
 
   const handleSaveToTimeline = () => {
     if (!canRevealDose || !administeredConfirmed) return;
@@ -125,7 +128,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
                 data-testid={`formulation-btn-${item.id}`}
                 onClick={() => {
                   setFormulation(item);
-                  setLabelConfirmed(false);
+                  setConfirmedInputKey(null);
                   setAdministeredConfirmed(false);
                 }}
                 className={`rounded-2xl border p-3.5 text-right transition-colors ${
@@ -276,7 +279,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
             />
             <span>
-              برچسب روی بطری دارو را خوانده‌ام و مطمئن هستم دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
+              سن ({formatAgeFa(ageMonths)}) و وزن اندازه‌گیری‌شده ({formatKg(weightKg)}) کودک را تأیید می‌کنم. برچسب روی بطری را خوانده‌ام و مطمئن هستم دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
             </span>
           </label>
         </section>
