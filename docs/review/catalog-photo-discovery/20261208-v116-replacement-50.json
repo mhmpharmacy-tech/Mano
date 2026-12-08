@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "stage": "V116",
+  "batch": 2,
+  "mode": "private_unreviewed_replacement_acquisition",
+  "baseCommit": "f7e7c32e63d6683d449b86092aa5a0af34caffdd",
+  "rows": [
+    {
+      "number": 1,
+      "key": "family:supramil-3-400",
+      "name": "سوپرامیل ۳ — ۴۰۰ گرم",
+      "identity": {
+        "active": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-3/"
+      ]
+    },
+    {
+      "number": 2,
+      "key": "family:aptakid-pronutra-3plus-400",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم",
+      "identity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب کمی نیازمند تطبیق",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%DA%A9%DB%8C%D8%AF-%D9%BE%D8%B1%D9%88%D9%86%D9%88%D8%AA%D8%B1%D8%A7-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7/"
+      ]
+    },
+    {
+      "number": 3,
+      "key": "family:biomil-plus-junior-400",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد",
+      "identity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7/"
+      ]
+    },
+    {
+      "number": 4,
+      "key": "family:kidowit-junior-vitap-500",
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم",
+      "identity": {
+        "active": "پودر مکمل غذایی؛ جدول مواد مغذی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "500 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%DA%A9%DB%8C%D8%AF%D9%88%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%BE%DB%8C-500-%DA%AF%D8%B1%D9%85/"
+      ]
+    },
+    {
+      "number": 5,
+      "key": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
+      "identity": {
+        "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/zist-takhmir-wellgut-d3-drop-15ml/"
+      ]
+    },
+    {
+      "number": 6,
+      "key": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
+      "identity": {
+        "active": "پروبیوتیک + پری‌بیوتیک؛ ترکیب دقیق نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+      ]
+    },
+    {
+      "number": 7,
+      "key": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه",
+      "identity": {
+        "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/"
+      ]
+    },
+    {
+      "number": 8,
+      "key": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص",
+      "identity": {
+        "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/"
+      ]
+    },
+    {
+      "number": 9,
+      "key": "family:zist-wellgut-multi-kids-30",
+      "name": "ول گات مولتی کیدز — 30 قرص",
+      "identity": {
+        "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-multi-kids-30-tabs/"
+      ]
+    },
+    {
+      "number": 10,
+      "key": "family:apovital-omega3-150",
+      "name": "امگا ۳ آپوویتال — 150 میلی‌لیتر",
+      "identity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 1200 mg؛ EPA 450 mg؛ DHA 590 mg؛ A 250 µg؛ D 10 µg؛ E 10 mg / 5 mL",
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/apovital-omega3-syrup-150ml/"
+      ]
+    },
+    {
+      "number": 11,
+      "key": "family:dana-omega3-plus-kids-100",
+      "name": "امگا ۳ پلاس کودکان و نوجوانان دانا — 100 کپسول",
+      "identity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "کپسول خوراکی",
+        "strength": "EPA 9 mg؛ DHA 6 mg؛ A 800 IU؛ D3 400 IU؛ E 30 IU / کپسول (گزارش فروشگاهی؛ نیازمند تطبیق)",
+        "pack": "100 کپسول",
+        "manufacturer": "داروسازی دانا",
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A73-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A8%D8%B1%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86/"
+      ]
+    },
+    {
+      "number": 12,
+      "key": "family:eurhovital-omega3-max-200",
+      "name": "امگا ۳ مکس یوروویتال — 200 میلی‌لیتر",
+      "identity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 2880 mg؛ EPA 1240 mg؛ DHA 1090 mg؛ A 833 IU؛ D 400 IU؛ E 10 mg / 10 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/eurho-vital-omega-3-max-200-ml/"
+      ]
+    },
+    {
+      "number": 13,
+      "key": "family:apovital-calcium-saft-150",
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "identity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/calcium-saft-syrup-apovital/"
+      ]
+    },
+    {
+      "number": 14,
+      "key": "family:abian-liquo-up-250",
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "identity": {
+        "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%DA%A9%D9%88-%D8%A2%D9%BE-%D8%A7%D8%A8%DB%8C%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-250-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      ]
+    },
+    {
+      "number": 15,
+      "key": "family:hydroderm-diaper-75",
+      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر",
+      "identity": {
+        "active": "ترکیب دقیق نیازمند برچسب",
+        "form": "کرم موضعی",
+        "strength": null,
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/"
+      ]
+    },
+    {
+      "number": 16,
+      "key": "family:ardene-solaris-newgen-kids-100",
+      "name": "ضدآفتاب میلک نیوژن کودک آردن سولاریس — 100 میلی‌لیتر",
+      "identity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "لوسیون ضدآفتاب",
+        "strength": "SPF50+",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/"
+      ]
+    },
+    {
+      "number": 17,
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "name": "اسپری ضدآفتاب کودک هیدرودرم — 100 میلی‌لیتر",
+      "identity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "اسپری ضدآفتاب",
+        "strength": "SPF30",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/"
+      ]
+    },
+    {
+      "number": 18,
+      "key": "family:sina-icough-kids-60",
+      "name": "شربت آی کاف کودکان — 60 میلی‌لیتر",
+      "identity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C-%DA%A9%D8%A7%D9%81-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ]
+    },
+    {
+      "number": 19,
+      "key": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "identity": null,
+      "sourcePages": [
+        "https://daroomaroo.com/product/%D8%A2%D8%AF-%D9%88%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A/"
+      ]
+    },
+    {
+      "number": 20,
+      "key": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "identity": null,
+      "sourcePages": [
+        "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+        "https://www.daroosazi.com/drug-brands/bebelac-comfort-milk-powder/"
+      ]
+    },
+    {
+      "number": 21,
+      "key": "family:tylofen-exir",
+      "name": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "identity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-b161"
+      ]
+    },
+    {
+      "number": 22,
+      "key": "family:minophen-minoo",
+      "name": "مینوفن، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
+      "identity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "داروئی ارایشی وبهداشتی مینو",
+        "authorizationHolder": "داروئی ارایشی وبهداشتی مینو"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-s020"
+      ]
+    },
+    {
+      "number": 23,
+      "key": "family:ketotifen-alborz",
+      "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
+      "identity": {
+        "active": "کتوتیفن",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-p3e6"
+      ]
+    },
+    {
+      "number": 24,
+      "key": "family:amoxicillin-kowsar",
+      "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "identity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "داروسازی کوثر"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-oo0p"
+      ]
+    },
+    {
+      "number": 25,
+      "key": "family:clavicillin-kowsar",
+      "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "identity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "400 mg + 57 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "داروسازی کوثر"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-g30o"
+      ]
+    },
+    {
+      "number": 26,
+      "key": "family:zimexir-exir",
+      "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+      "identity": {
+        "active": "آزیترومایسین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "200 mg/5 mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-0lic"
+      ]
+    },
+    {
+      "number": 27,
+      "key": "family:ondansetron-exir",
+      "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "identity": {
+        "active": "اندانسترون",
+        "form": "محلول خوراکی",
+        "strength": "4 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-1qy5"
+      ]
+    },
+    {
+      "number": 28,
+      "key": "family:famotidine-shayegan",
+      "name": "فاموتیدین — پودر تهیه سوسپانسیون خوراکی 40 mg/5 mL، ۵۰ میلی‌لیتر",
+      "identity": {
+        "active": "فاموتیدین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "40 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": "تولید مواد داروئی درسا دارو",
+        "authorizationHolder": "دارو افشان شایگان"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-eq9s"
+      ]
+    },
+    {
+      "number": 29,
+      "key": "family:loratadine-tehranchemie-60",
+      "name": "لوراتادین تهران شیمی — لوراتادین شربت خوراکی 5 mg/5 mL، 60 میلی‌لیتر",
+      "identity": {
+        "active": "لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "5 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-kjdm"
+      ]
+    },
+    {
+      "number": 30,
+      "key": "family:domperidone-sinapishgam-120",
+      "name": "دومپریدون سینا پیشگام — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 120 میلی‌لیتر",
+      "identity": {
+        "active": "دومپریدون",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "1 mg/mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-rax7"
+      ]
+    },
+    {
+      "number": 31,
+      "key": "family:metoclopramide-daroupakhsh-15",
+      "name": "متوکلوپرامید داروپخش — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+      "identity": {
+        "active": "متوکلوپرامید هیدروکلراید",
+        "form": "قطره خوراکی",
+        "strength": "4 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-yhfw"
+      ]
+    },
+    {
+      "number": 32,
+      "key": "family:plamid-gut-kharazmi-15",
+      "name": "پلامید گات — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+      "identity": {
+        "active": "متوکلوپرامید هیدروکلراید",
+        "form": "قطره خوراکی",
+        "strength": "4 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-zkre"
+      ]
+    },
+    {
+      "number": 33,
+      "key": "family:picolaxin-behsa-15",
+      "name": "پیکولاکسین — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، 15 میلی‌لیتر",
+      "identity": {
+        "active": "سدیم پیکوسولفات",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-pyq9"
+      ]
+    },
+    {
+      "number": 34,
+      "key": "family:salbutamol-daroupakhsh-120",
+      "name": "سالبوتامول داروپخش — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+      "identity": {
+        "active": "سالبوتامول (به صورت سولفات)",
+        "form": "شربت خوراکی",
+        "strength": "2 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-c72l"
+      ]
+    },
+    {
+      "number": 35,
+      "key": "family:bromhexine-kharazmi-60",
+      "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "identity": {
+        "active": "برم هگزین هیدروکلراید",
+        "form": "محلول خوراکی",
+        "strength": "4 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-31ci"
+      ]
+    },
+    {
+      "number": 36,
+      "key": "family:dextromethorphan-exir-60",
+      "name": "دکسترومتورفان اکسیر — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
+      "identity": {
+        "active": "دکسترومتورفان هیدروبروماید",
+        "form": "شربت خوراکی",
+        "strength": "15 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-1t5s"
+      ]
+    },
+    {
+      "number": 37,
+      "key": "family:guaiaphax-kharazmi-60",
+      "name": "گایافکس — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+      "identity": {
+        "active": "گایافنزین",
+        "form": "شربت خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-l4pp"
+      ]
+    },
+    {
+      "number": 38,
+      "key": "family:stadin-g-raha-200",
+      "name": "ستادین جی — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "identity": {
+        "active": "استامینوفن + گایافنزین + فنیل افرین",
+        "form": "شربت خوراکی",
+        "strength": "125 mg + 50 mg + 2.5 mg/5 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-20sw"
+      ]
+    },
+    {
+      "number": 39,
+      "key": "family:salbutamol-ghazi-neb-2p5",
+      "name": "سالبوتامول شهید قاضی — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 20 واحد در جعبه",
+      "identity": {
+        "active": "سالبوتامول (به صورت سولفات)",
+        "form": "محلول استنشاقی نبولایزر",
+        "strength": "2.5 mg/2.5 mL",
+        "pack": "20 واحد در جعبه",
+        "manufacturer": "داروسازی شهید قاضی",
+        "authorizationHolder": "داروسازی شهید قاضی"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-zj13"
+      ]
+    },
+    {
+      "number": 40,
+      "key": "family:pulmicort-cobel-neb-05",
+      "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد",
+      "identity": {
+        "active": "بودزوناید",
+        "form": "سوسپانسیون استنشاقی نبولایزر",
+        "strength": "0.5 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-3fk8"
+      ]
+    },
+    {
+      "number": 41,
+      "key": "family:stadin-d-raha-200",
+      "name": "ستادین دی — استامینوفن + دیفن هیدرامین + فنیل افرین شربت خوراکی 160 mg + 12.5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "identity": {
+        "active": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+        "form": "شربت خوراکی",
+        "strength": "160 mg + 12.5 mg + 2.5 mg/5 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-sf57"
+      ]
+    },
+    {
+      "number": 42,
+      "key": "family:actolukast-5-chew",
+      "name": "اکتولوکاست — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+      "identity": {
+        "active": "مونته لوکاست (به صورت سدیم)",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "5 mg",
+        "pack": "30 قرص",
+        "manufacturer": "اکتوورکو",
+        "authorizationHolder": "اکتوورکو"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-owmc"
+      ]
+    },
+    {
+      "number": 43,
+      "key": "family:fluticomax-nasal-200",
+      "name": "فلوتیکومکس — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 200 پاف",
+      "identity": {
+        "active": "فلوتیکازون پروپیونات",
+        "form": "اسپری بینی",
+        "strength": "50 µg/puff",
+        "pack": "200 پاف",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-bkqz"
+      ]
+    },
+    {
+      "number": 44,
+      "key": "family:flutizox-jaber-mdi-50",
+      "name": "فلوتیزوکس — فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 50 µg/dose، 120 پاف",
+      "identity": {
+        "active": "فلوتیکازون پروپیونات",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "strength": "50 µg/dose",
+        "pack": "120 پاف",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-bv3b"
+      ]
+    },
+    {
+      "number": 45,
+      "key": "family:catosin-plus-sina-mdi-25-125",
+      "name": "کاتوسین پلاس — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+      "identity": {
+        "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "strength": "25 µg + 125 µg/dose",
+        "pack": "120 دوز",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-buxr"
+      ]
+    },
+    {
+      "number": 46,
+      "key": "family:seroflo-koushan-mdi-25-125",
+      "name": "سروفلو — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+      "identity": {
+        "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "strength": "25 µg + 125 µg/dose",
+        "pack": "120 دوز",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-23sm"
+      ]
+    },
+    {
+      "number": 47,
+      "key": "family:clobiotic-sina-5",
+      "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 5 میلی‌لیتر",
+      "identity": {
+        "active": "کلرامفنیکل",
+        "form": "محلول قطره چشمی",
+        "strength": "0.5%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-2isl"
+      ]
+    },
+    {
+      "number": 48,
+      "key": "family:ciplex-sina-5",
+      "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 5 میلی‌لیتر",
+      "identity": {
+        "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.3%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-ldf7"
+      ]
+    },
+    {
+      "number": 49,
+      "key": "family:ketoftalmic-sina-5",
+      "name": "کتوفتالمیک — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "identity": {
+        "active": "کتوتیفن (به صورت فومارات)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.025%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو",
+        "authorizationHolder": "لابراتوارهای سینا دارو"
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-z20e"
+      ]
+    },
+    {
+      "number": 50,
+      "key": "family:olantin-sina-5",
+      "name": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
+      "identity": {
+        "active": "اولوپاتادین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.1%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "sourcePages": [
+        "https://pillix.ir/medicine/med-ewd1"
+      ]
+    }
+  ],
+  "blockedHashes": [
+    "1279aba0a48f6cf7d7d8a29d2dd68cd2ea974a0eb90ab56f13455b49e80e0eef",
+    "e98512ea3d3e91786891f64030eb92f27819458bfebf8f502f1f9a9afd5d1efc",
+    "875d4412153dda4a41d6c8607b6cd5810121214fa77f68d7eac789d570c1d807",
+    "c219f25db190bb4009444fed6293380ddd45ac2b34e16e2aff3a4fe7934d1ce1",
+    "64a3db65a2c6afab8f07ec6fa67364a7d068ec93816242e4f1f53adb194ec87b",
+    "ab7ecd20e151bb822c8b185f37a72be7dce99cb12665b1f82f2bcb809d916811",
+    "43a89ad5794e83b83ad6c47d720f1fb193fd980966d4505c26a036f345ff2b45",
+    "830fff9363a0083fc561d2bb5a17abf74a8afcadf1edf5143efe58cd388ca6c0",
+    "161454f3cb566b9cfaa2dd44b6ebcc9e2387fce87962eff6265aa254e500ef0a",
+    "f4dc06fea9b454089682be8dea4b9c6fce8455573ffeaaede4c6379e4ea4c713",
+    "eac1770d0da8851715fc07a5c5ff652ab0fa90b38a4e8421fbb01b32b9376db2",
+    "43c84a25a827110ff3c7bce6a3a404f296a61615b3d201121095bf01aa33c797",
+    "284ca13281ce1af5a5e0b9a9479b971e4c818974440a320bb5505e6c3521633e",
+    "00387875b8225f04d1fdd9fab21475f8ebbcb21e8071855626d65cda9f368ed5",
+    "335ef34551d6f839295843647083c9602ae720692da9635b83341cf0aec4b9a3",
+    "b68b9f3b005feb21729101cdf63ba3a5ac18bbcce1a71318d5365c2446f82f67",
+    "b7fb31719d7b7baf05cf507bff5bac068bd6c6294cdbb3692710e7fb0bf18aad",
+    "5517fa60c4df08a59b2c932a712dfb3be402d3678a0ee9f91d0e5d253512b81e",
+    "805bd4a9f26fcf42ac7438fc0c15a73967315615e7cb6637df450a0aa0c61b45",
+    "557e554717bc4fda8cd8c2186cac12d220442d0054e50b5dddf080466aee2563",
+    "383a277234f6430b22480109f8a505201da3bceab1421eb8161d8f6274aeb00c",
+    "0508eb10783ea21f54683b50188e2c604d2dd8c16e71092c360ec69152a3468d",
+    "0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b",
+    "14f3cd648c3d05e5d6f4554ec7647525af4913094bccce3df5dccd30f4620a87",
+    "afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0",
+    "76732300be977219bbe59fd1db8de4138bc6acb239314afc612e7e2907989f00",
+    "664d84e03cfdcb750195bc28964740f347170937498abb749eca6875b7e69036",
+    "16b529304426d67d8797a65e0f19b3ce0c137d18fe23afbba494461eb1ca72c9",
+    "9ac0876f4316a6e50287dd724f22bf8655caf4846963d4b48218fe8542d60ff4",
+    "38d5605f944f2075fc6387b908fef9e39636ca0729bfd1a48331d44d4f84e67a",
+    "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+    "ce152a43540de73f754fc2603a7e23d1fe432edc68d10c407d6a03a5425c6122",
+    "0c33da1e981354de811e09b7c874e53a7c7d307861e45c8004902188e973f237",
+    "06c83616bb425dbd1468e9cd10ec6bfeb77bbba254272206432a244822baa29a",
+    "b7bef4bf692446684c6853410953c37f06a198d83b02eed0024bac5efe063a0b",
+    "a9ba3abc42e08a5416d7783e33cc8199f8bd084874bbe08b4ef616d5c0f44864",
+    "7313fd58c2a4279ee0e442ed37ac728c5facec30a3ebaf5e362b8bd1ad4a1a86",
+    "0f0dc79386c19d5a6f9fa02e082a8eb505ffdeccb6fe1cb7436d8dbcb78a0190",
+    "343b726527a82791edc08196f8f48e9f0a013f5d5ffcfc512824aa3d30be79b2",
+    "e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e",
+    "502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71",
+    "0b36d0b248f6da2b5197c347f0bf6adeda9d105e041752d104f08164cc89dd38",
+    "b3f34fac33de866b746eb918ee60ee5c9e26ea5762f3e7bea054ec7aa052e5ea",
+    "636197ceb0868474bdd8df91e2709e338a32fd87ef520473bd4726ab1605cd4a",
+    "87379713dcc7768aa12c4b4d2a80256effde4b40cf70525a881587ea4d1c5bfa",
+    "b3366417dd9ac394ae16c8da86bdc9c9d72702c667608606bff7ac4d76996dbf",
+    "12d91ad6e2656531ab98918757f9d9394e0217b4ddec04b7664102f28283ced5",
+    "ce276cdfd1786218775120b340516019472ed1332965b056b61b19aaa0e53b74",
+    "d21a8af2083aee3f8b0fd6c60c60d1c1179de0c498976a48baa49915a789a95c",
+    "f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610",
+    "a3f54de3f533eba889da976a6e6e635f4179f1b68f71e1f2ef11514be747eec1",
+    "77d4f4c5d85e5d6c91a30b64cb85c866c95b9d6e3930738e2f67429cc128c603",
+    "0baa8bf64c662fd5e791621c980e21533088c2f659c2a5da1e4c1774daa28689",
+    "14adc9411b161ec1c81608753c18041b024a706cfe69e5a5e312624b1d2e6f16",
+    "19e5644bddd549fc8886ee9679a5572245505c552e201ff1ac20678d9ddb33c5",
+    "1c1a4f0026a3a0f795250ecfd1e7c20a917078859cc12e26efd6a3bd3d6f53bd",
+    "1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d",
+    "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6",
+    "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66",
+    "3984aff601760fa7522d752dcd1072de14e2b654ac6dcc772fa2d05fe938761d",
+    "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d",
+    "609d4e6d2bfba4435fd97c54f16191e1ddef819f1c9e316a79831c6f79a31bbf",
+    "680769a759d55bceb5bffa07199b236d0fb206d7c86ea8ea910290b144e77c35",
+    "869f37e020ae8ca42c8b0cf32a0ac404d373cecf78e30208e82ef4b5ddf7b1a6",
+    "88fd114ce2fcfc95812a7ad523ef2d04aa5ab2142159d31b7215a0e857978fbc",
+    "8fee072c94ba8a800b86f3a4d621eff4b8dd452a9560039349bde8a303c0e8bb",
+    "918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13",
+    "926e189465dc2ea6ae18adc7c17fbdaba56e63f89f97073bbf8ce0a1dba0f303",
+    "a89b0c781fae306b35b12f4c1ea53bbacf5386d9722591819667a7c8cbaa4f75",
+    "ac98d51ac0d00797f416208c958c6f3bf5eabe957421f4213caf82044b2be05f",
+    "bb95ac32edffb3403bf7c4853621f1cf23c6cc88f7db236fca2e961060f86741",
+    "c9edbdd1072e067e7ac197d6b2d03534c151f221f54dc3d5f4d5a10d9ccaa1bd",
+    "f771fe640365d04aad2b4db5a7d2a8fd9b3c0ac3c71be5b2f534975ca247f264",
+    "f8dad0513d7e217f2ec871e1bc479b93f2ae1395479814065b4bbcf69734eda4",
+    "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a"
+  ],
+  "allowedHosts": [
+    "www.davacenter.com",
+    "ebneyamin.ir",
+    "sabads.com",
+    "api.sabads.com",
+    "daroomaroo.com",
+    "payadaroo.com",
+    "digionlinepharmacy.com",
+    "darunex.com",
+    "darunet.com",
+    "hakimanteb.com",
+    "bsk.ir",
+    "daroohome.com",
+    "www.nestle.ir",
+    "asamdaroo.com",
+    "iroxcare.com",
+    "mer30daru.com",
+    "shafacenter.com",
+    "rx1.ir",
+    "daroozhi.com",
+    "www.daromaroo.com",
+    "khayyampharmacy.com",
+    "farabiotic.com",
+    "pillix.ir",
+    "www.daroosazi.com"
+  ],
+  "policy": "50 distinct exact target keys, no automatic approval. Exclude prior batch keys, known held and accepted hashes, and known rejected source paths. Candidate-only. Group membership must be independently verified before any image assignment."
+}
