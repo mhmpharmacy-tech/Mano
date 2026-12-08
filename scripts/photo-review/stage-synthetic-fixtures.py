@@ -228,3 +228,17 @@ filename = "family--bsk-klevikids-30.webp"
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v112 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
+
+# V113 is synthetic, never a real package.
+v113 = root / "docs/review/packshots/20261208-v113private"
+if v113.exists():
+    raise SystemExit("Refusing to overwrite V113 private overlay")
+v113.mkdir()
+key = "family:farabiotic-sabular-sachet-10"
+assert key in by_key
+raw = picture("PRIVATE V113 FIXTURE Q")
+filename = "family--farabiotic-sabular-sachet-10.webp"
+(v113 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v113 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+

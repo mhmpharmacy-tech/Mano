@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stage": "V113",
+  "archive": "MANO-V113-sabular-recovered-packshot.zip",
+  "sha256": "2f3cba35b8a312288c323ccb4ecb3d221751a2b50f3742c828fafe418a840d3a",
+  "entries": [
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "sha256": "06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514",
+      "dimensions": [
+        499,
+        499
+      ],
+      "sources": [
+        "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "https://farabiotic.com/en/sabular-sachets/"
+      ],
+      "observation": "Sabular, Saccharomyces boulardii, 10 sachets readable on original. No verification of 250 mg from front."
+    }
+  ],
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "runtimeImported": 0,
+  "remainingCards": 180
+}

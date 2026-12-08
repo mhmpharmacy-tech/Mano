@@ -84,3 +84,7 @@ firebase.web.generated.json
 # V112 batch private exact references only
 /docs/review/packshots/20261208-v112private/
 /docs/review/packshots/.v112private-*/
+
+# V113 private exact Sabular packshot
+/docs/review/packshots/20261208-v113private/
+/docs/review/packshots/.v113private-*/
