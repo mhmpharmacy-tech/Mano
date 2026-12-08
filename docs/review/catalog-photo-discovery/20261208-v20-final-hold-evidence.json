@@ -8,29 +8,45 @@
       "sha256": "cc5f1ab9479544ecdef156d6d74f01cb509728d0142b03943a0799400804bd83",
       "observation": "Front carton visibly states 12000 IU per mL and 15 mL. Manufacturer page reports 1200 IU/mL; contradictory source not resolved. Do not enable dose conversion.",
       "sources": [
-        "https://bsk.ir/products/کید3-فورت/",
-        "https://multikade.ir/product/کید3-فورت-bsk/"
+        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+        "https://bsk.ir/en/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
       ],
       "hold": "unresolved_identity_conflict",
       "clinicalApproved": false,
       "photoApproved": false,
       "labelVerified": false,
       "runtimeImported": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "observedPack": {
+        "vitaminD3IUPerMl": 12000,
+        "volumeMl": 15,
+        "scope": "archived carton only; conflicting official text"
+      },
+      "originalImageSha256": "c77cdbcd27f472416560bcf957ea1af4f1dcc77dccccb7a74a4953e64515b9a1"
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
       "sha256": "79225798c6b4452afcecd5175959399283f92b7b2a382e0dfb9b18d211003f92",
-      "observation": "Front pack identifies Fefol Kids liposomal iron drops, orange flavor. The side panel in the archived image is not sufficient to independently validate elemental iron concentration. Existing 7 versus 14 mg conflict remains.",
+      "observation": "Original 900×900 source image side-panel crop shows serving size 1 mL, 15 servings per container, and 7 mg liposomal iron per serving. Manufacturer supplement-facts table independently confirms 7 mg/mL. This specific photographed variant is identified, not a generic approval of all Fefol Kids strengths. The 14 mg variant and generic catalog identity remain on hold.",
       "sources": [
-        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/"
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
+        "https://fefolfamily.com/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
       ],
       "hold": "unresolved_identity_conflict",
       "clinicalApproved": false,
       "photoApproved": false,
       "labelVerified": false,
       "runtimeImported": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "originalImageSha256": "276c89d85aa823872287970506b7684a3e35c29931a8c3ad3babd5b54bf9c7c2",
+      "observedPack": {
+        "ironMgPerMl": 7,
+        "volumeMl": 15,
+        "form": "oral drops",
+        "scope": "specific archived pack only"
+      },
+      "visualVariantIdentity": "matched_specific_7mg_per_ml_variant"
     },
     {
       "productKey": "base:vitabiotics-osteocare",
@@ -97,9 +113,10 @@
     {
       "productKey": "family:zist-wellgut-one-15",
       "sha256": "f13ce850836e30aa20cb1dde27d7fc996eb126e05b3fd6e848c90298e1ceff40",
-      "observation": "Bottle reads Wellgut One and references gum/teeth health; volume not reliably visible. Retail descriptions support 15 mL but do not reconcile indication or precise formulation. Do not infer clinical use from seller category.",
+      "observation": "Bottle reads Wellgut One and references gum/teeth health; volume not reliably visible. Retail descriptions support 15 mL but do not reconcile indication or precise formulation. Do not infer clinical use from seller category. Two Iranian listings independently report 15 mL oral drops; neither establishes exact photographed formulation or label indication. No dose or age claims imported.",
       "sources": [
-        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%DA%AF%D8%A7%D8%AA-%D9%88%D8%A7%D9%86-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D9%88%D9%84%DA%AF%D8%A7%D8%AA-well-gut-one-15-ml-drop/"
       ],
       "hold": "original_image_hold",
       "clinicalApproved": false,
