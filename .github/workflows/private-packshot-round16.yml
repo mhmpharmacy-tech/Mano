@@ -1,0 +1,69 @@
+name: Private packshot acquisition V16
+on:
+  push:
+    branches: ['review/packshot-round15-acquisition']
+    paths: ['.github/workflows/private-packshot-round16.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch independent product gallery references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, hashlib, json, re
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          pages=json.loads("{\"sudocrem-125g\":[\"https://bizdanal.org/product/کرم-ترمیم-کننده-سودوکرم-sudocrem-حجم-125-گرم/\",\"https://royalhyper.com/sudocrem-antiseptic-healing-cream/\",\"https://raminashop.com/product/پماد-سوختگی-125-گرمی-سودوکرم-sudocrem/\"],\"aptamil-pepti-1\":[\"https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-1-aptamil-pepti-1-milk-powder/\",\"https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/\"],\"wellgut-one-15\":[\"https://daroomaroo.com/product/قطره-ول-گات-وان-15-میلی-لیتر-ولگات-well-gut-one-15-ml-drop/\",\"https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/\"]}")
+          class Parser(HTMLParser):
+              def __init__(self): super().__init__(); self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='meta' and (a.get('property') or a.get('name')) in ('og:image','og:image:secure_url','twitter:image'):
+                      self.urls.append(a.get('content',''))
+                  if tag=='img' and ('wp-post-image' in a.get('class','') or a.get('data-large_image')):
+                      self.urls.append(a.get('data-large_image') or a.get('src',''))
+          def get(url,limit):
+              p=urllib.parse.urlsplit(url)
+              url=urllib.parse.urlunsplit((p.scheme,p.netloc,urllib.parse.quote(p.path,safe='/%'),p.query,''))
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'*/*'})
+              with urllib.request.urlopen(req,timeout=18) as r:
+                  data=r.read(limit+1)
+                  if len(data)>limit: raise ValueError('too large')
+                  return data
+          def process(task):
+              key,i,page=task
+              rec={'key':key,'page':page,'candidates':[],'productionDisplayAllowed':False}
+              try:
+                  parser=Parser(); parser.feed(get(page,3000000).decode('utf-8','replace'))
+                  urls=list(dict.fromkeys(urllib.parse.urljoin(page,u) for u in parser.urls if u.startswith(('https://','/'))))[:3]
+                  for j,url in enumerate(urls):
+                      c={'url':url,'status':'failed'}
+                      try:
+                          data=get(url,8000000)
+                          if data.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+                          elif data.startswith(b'\xff\xd8\xff'): ext='jpg'
+                          elif data[:4]==b'RIFF' and data[8:12]==b'WEBP': ext='webp'
+                          else: raise ValueError('not supported image')
+                          name=f'{key}-{i}-{j}.{ext}'
+                          (Path('review')/name).write_bytes(data)
+                          c.update(file=name,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),status='candidate_acquired',visualVerificationRequired=True)
+                      except Exception as e: c['error']=str(e)
+                      rec['candidates'].append(c)
+              except Exception as e: rec['error']=str(e)
+              return rec
+          Path('review').mkdir(exist_ok=True)
+          with ThreadPoolExecutor(max_workers=7) as pool:
+              report=list(pool.map(process,[(k,i,p) for k,ps in pages.items() for i,p in enumerate(ps)]))
+          Path('review/manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-packshot-round16
+          path: review/
+          retention-days: 7
