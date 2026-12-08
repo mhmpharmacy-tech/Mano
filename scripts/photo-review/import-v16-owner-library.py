@@ -47,7 +47,8 @@ def verify(archive):
         for row in rows:
             key = row["productKey"]
             member = row["normalizedFile"]
-            require(re.fullmatch(r"png/[0-9]{3}-[a-zA-Z0-9._-]+[.]png", member), "Unsafe path")
+            prefix = "pending" if key in HOLDS else "png"
+            require(re.fullmatch(prefix + r"/[0-9]{3}-[a-zA-Z0-9._-]+[.]png", member), "Unsafe path")
             data = z.read(member)
             digest = sha(data)
             require(digest == row["normalizedSha256"] and digest not in hashes, "Hash mismatch or duplicate")
