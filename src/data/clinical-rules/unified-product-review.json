@@ -15609,7 +15609,7 @@
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": null,
+      "note": "روی نمای اصلی بسته Oral suspension درج شده است؛ تطبیق برچسب کامل و مجوز بازنشر در انتظار بررسی.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -15621,7 +15621,7 @@
       "duplicateCandidates": [],
       "reportedIdentity": {
         "active": "کلسیم + منیزیم + زینک + ویتامین D3",
-        "form": "شربت خوراکی",
+        "form": "سوسپانسیون خوراکی",
         "strength": null,
         "pack": "150 میلی‌لیتر",
         "manufacturer": null,

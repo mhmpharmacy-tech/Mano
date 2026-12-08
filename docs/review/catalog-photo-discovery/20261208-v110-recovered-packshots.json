@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "stage": "V110",
+  "archive": "MANO-V110-recovered-packshots.zip",
+  "sha256": "14c84b91b41e1f3297ee84174ab7360ced0f596feb628928985b8b73aabebf95",
+  "entries": [
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "sha256": "21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212",
+      "source": "https://ebneyamin.ir/brand/vanda-pharmed/",
+      "observed": "Original archived front: Bonesom Plus Oral suspension 150 mL, calcium, magnesium, zinc, vitamin D3. Correct reported form; no quantitative label verification."
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "sha256": "0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a",
+      "source": "https://bsk.ir/products/کلوی-کیدز/",
+      "observed": "Original front DHA plus vitamins A+D, 30mL. Manufacturer table explicitly includes E; reported per mL DHA 40 mg, A 1500 IU, D3 600 IU, E 10 IU. Evidence only, not verified batch label or clinical advice."
+    }
+  ],
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "archiveBytesTransferredToRepository": false
+}

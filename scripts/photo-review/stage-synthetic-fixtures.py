@@ -198,3 +198,16 @@ filename = "base--alhavi-vitokid.webp"
 (v105 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v105 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+# V110 is synthetic, never a real package.
+v110 = root / "docs/review/packshots/20261208-v110private"
+if v110.exists():
+    raise SystemExit("Refusing to overwrite V110 private overlay")
+v110.mkdir()
+key = "family:bsk-klevikids-30"
+assert key in by_key
+raw = picture("PRIVATE V110 FIXTURE O")
+filename = "family--bsk-klevikids-30.webp"
+(v110 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v110 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
