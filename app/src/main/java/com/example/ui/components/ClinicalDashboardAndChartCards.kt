@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -46,7 +44,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.SymptomFlow
 import com.example.domain.util.ClinicalNumberInput
@@ -71,7 +68,6 @@ import com.example.ui.theme.SkyCare
 import com.example.ui.theme.SuccessEmerald
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
-import com.example.ui.theme.manoChartGridColor
 import com.example.ui.theme.manoSemanticAccent
 
 @Composable
@@ -148,37 +144,18 @@ fun ManoHealthStatusRingCard(
 fun WhoGrowthChartCard(
   childProfile: ChildProfileDemo?,
   savedHeightCm: String,
-  selectedAgeBand: AgeBand?,
   onOpen3DWeighingGuide: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val skyAccent = manoSemanticAccent(SkyCare, DarkSky)
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
-  val gridColor = manoChartGridColor()
-  val ageMonths =
-    remember(childProfile, selectedAgeBand) {
-      LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile) ?: when (selectedAgeBand) {
-        AgeBand.NEWBORN -> 1
-        AgeBand.INFANT_3_12M -> 6
-        AgeBand.TODDLER_1_3Y -> 24
-        AgeBand.PRESCHOOL_3_6Y -> 48
-        AgeBand.SCHOOL_6_PLUS -> 72
-        null -> 12
-      }
-    }
+  val ageMonths = remember(childProfile) {
+    LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile)
+  }
   val childWeight = remember(childProfile) { LiquidDoseVisualizerEngine.initialWeightKgFromProfile(childProfile) }
-  val heightVal = remember(savedHeightCm) { ClinicalNumberInput.decimal(savedHeightCm)?.toFloat() }
-  val referenceWeightKg =
-    remember(ageMonths) {
-      when {
-        ageMonths <= 1 -> 4.3f
-        ageMonths <= 6 -> 7.6f
-        ageMonths <= 12 -> 9.6f
-        ageMonths <= 24 -> 12.2f
-        ageMonths <= 36 -> 14.3f
-        else -> 18.2f
-      }
-    }
+  val heightVal = remember(savedHeightCm) {
+    ClinicalNumberInput.decimal(savedHeightCm)?.toFloat()?.takeIf { it.isFinite() && it > 0f }
+  }
 
   SectionCard(modifier = modifier.testTag("who_growth_chart_card")) {
     Row(
@@ -187,47 +164,21 @@ fun WhoGrowthChartCard(
     ) {
       Icon(Icons.Rounded.MonitorWeight, contentDescription = null, tint = skyAccent)
       Column(modifier = Modifier.weight(1f)) {
-        Text("نمای آموزشی شاخص‌های رشد WHO", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text("سوابق اندازه‌گیری رشد کودک", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text(
-          text = "مرجع تقریبی برای سن ${PersianNormalizer.toPersianDigits(ageMonths.toString())} ماهگی؛ تفسیر منحنی رشد با پزشک کودک است.",
+          text = if (ageMonths == null) "سن دقیق ثبت نشده؛ رده سنی برای محاسبه صدک کافی نیست." else "سن ثبت‌شده: ${PersianNormalizer.toPersianDigits(ageMonths.toString())} ماه؛ تفسیر رشد با پزشک کودک است.",
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
     }
 
-    Canvas(
-      modifier =
-        Modifier
-          .fillMaxWidth()
-          .height(110.dp),
-    ) {
-      val padX = 16.dp.toPx()
-      val padY = 14.dp.toPx()
-      val w = size.width - padX * 2f
-      val h = size.height - padY * 2f
-
-      for (i in 0..3) {
-        val y = padY + (h / 3f) * i
-        drawLine(color = gridColor, start = Offset(padX, y), end = Offset(padX + w, y), strokeWidth = 1.dp.toPx())
-      }
-
-      // Draw gentle WHO percentile bands (P15, P50, P85) as illustrative guides
-      val pts = 6
-      fun drawBand(offsetFraction: Float, color: Color, stroke: Float) {
-        var prev = Offset(padX, padY + h * (0.85f - offsetFraction))
-        for (i in 1..pts) {
-          val x = padX + w * (i.toFloat() / pts)
-          val y = padY + h * (0.85f - offsetFraction - (i.toFloat() / pts) * 0.45f)
-          val next = Offset(x, y.coerceIn(padY, padY + h))
-          drawLine(color = color, start = prev, end = next, strokeWidth = stroke, cap = StrokeCap.Round)
-          prev = next
-        }
-      }
-      drawBand(0.05f, skyAccent.copy(alpha = 0.35f), 2.dp.toPx())
-      drawBand(0.20f, tealAccent, 3.dp.toPx())
-      drawBand(0.35f, skyAccent.copy(alpha = 0.35f), 2.dp.toPx())
-    }
+    Text(
+      text = "صدک و منحنی مرجع WHO در این نمای Android تا اعتبارسنجی محاسبات نمایش داده نمی‌شوند.",
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+      modifier = Modifier.testTag("growth_reference_unavailable"),
+    )
 
     Row(
       modifier = Modifier.fillMaxWidth(),
@@ -248,7 +199,7 @@ fun WhoGrowthChartCard(
             color = tealAccent,
           )
           Text(
-            text = "میانه مرجع: ${FeverDoseCalculatorEngine.formatPersianDecimal(referenceWeightKg)} کیلوگرم",
+            text = "فقط اندازه‌گیری ثبت‌شده؛ بدون مقایسه با صدک",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
