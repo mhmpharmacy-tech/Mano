@@ -54,3 +54,11 @@ test('curve generation rejects invalid or unbounded stepping inputs', () => {
     assert.throws(() => buildWhoCurves('weight_for_age', 'boy', min, max, 2));
   }
 });
+
+test('length curve stops strictly before the standing-height boundary', () => {
+  const end = 23.999999;
+  const curve = buildWhoCurves('height_for_age', 'boy', 0, end, 1);
+  assert.equal(curve.agesMonths.at(-1), end);
+  assert.ok(curve.agesMonths.every(age => age < 24));
+  assert.ok(curve.agesMonths.every((age, i, ages) => i === 0 || ages[i - 1] < age));
+});
