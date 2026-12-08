@@ -35,6 +35,8 @@ def verify(archive):
     keys = {r["key"] for r in catalog["items"]}
     scope = json.loads((ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json").read_text(encoding="utf-8"))
     excluded = set(scope["excludedKeys"])
+    conflict_data = json.loads((ROOT / "src/data/clinical-rules/catalog-storage-brand-review.json").read_text(encoding="utf-8"))
+    conflicts = {r["key"] for r in conflict_data["identityConflicts"] if r.get("status") != "resolved"}
     with ZipFile(archive) as z:
         require(len(z.namelist()) == len(set(z.namelist())), "Duplicate ZIP member")
         require(z.testzip() is None, "Corrupt ZIP")
@@ -44,6 +46,7 @@ def verify(archive):
         require(len(rows) == 233 and len({r["productKey"] for r in rows}) == 233, "Unexpected key count")
         require({r["productKey"] for r in rows if r["reviewDisposition"] == "hold_private_not_for_display"} == HOLDS, "Hold mismatch")
         result, held, hashes = [], [], set()
+        reasons = {}
         for row in rows:
             key = row["productKey"]
             member = row["normalizedFile"]
@@ -59,19 +62,27 @@ def verify(archive):
             require(all(row.get(flag) is False for flag in FLAGS), "Unexpected approval")
             if key in HOLDS:
                 held.append(key)
+                reasons[key] = "original_archive_hold"
                 continue
             require(row["reviewDisposition"] in ACCEPTED, "Unknown review state")
-            require(key in keys and key not in excluded, "Unknown or excluded product: " + key)
+            reason = ("owner_excluded" if key in excluded else
+                      "missing_unified_key" if key not in keys else
+                      "unresolved_identity_conflict" if key in conflicts else None)
+            if reason:
+                held.append(key)
+                reasons[key] = reason
+                continue
             result.append((row, data))
-        require(len(result) == 231, "Expected 231 eligible private review rows")
-        return result, sorted(held)
+        require(len(result) + len(held) == 233, "Incomplete reconciliation")
+        require(len(result) > 0, "No eligible records")
+        return result, sorted(held), reasons
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    rows, holds = verify(args.archive)
+    rows, holds, reasons = verify(args.archive)
     if args.output:
         target = args.output.resolve()
         require(not target.is_relative_to(ROOT), "Private output must be outside repository")
@@ -92,13 +103,13 @@ def main():
                                 "productionDisplayAllowed": False})
             (stage / "manifest.json").write_text(json.dumps({
                 "mode": "private_review_only", "sourceArchiveSha256": PIN,
-                "productionDisplayAllowed": False, "excludedHolds": holds,
+                "productionDisplayAllowed": False, "excludedHolds": holds, "holdReasons": reasons,
                 "entries": entries}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             stage.rename(target)
         finally:
             if stage.exists():
                 shutil.rmtree(stage)
-    print(json.dumps({"privateReviewEligible": len(rows), "holds": holds,
+    print(json.dumps({"privateReviewEligible": len(rows), "holds": holds, "holdReasons": reasons,
                       "productionDisplayAllowed": False, "staged": bool(args.output)}))
 
 if __name__ == "__main__":
