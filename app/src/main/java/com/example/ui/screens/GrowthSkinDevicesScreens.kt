@@ -245,12 +245,11 @@ fun GrowthScreen(
         AgeSelectorRow(selectedAgeBand = selectedAgeBand, onSelect = onSelectAgeBand)
       }
 
-      // Educational monthly WHO table interpolation; review pending.
+      // Recorded measurements only until the native WHO reference engine is validated.
       item {
         WhoGrowthChartCard(
           childProfile = childProfile,
           savedHeightCm = savedHeightCm,
-          selectedAgeBand = selectedAgeBand,
           onOpen3DWeighingGuide = onOpen3DWeighingGuide,
         )
       }
