@@ -29,10 +29,27 @@ def require(condition, message):
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
+def hygiene_keys():
+    mapping = json.loads((ROOT / "docs/review/catalog-photo-discovery/20261207-v8-hygiene-exact-mapping.json").read_text(encoding="utf-8"))
+    web = (ROOT / "src/data/iranianPediatricHygieneExtended.ts").read_text(encoding="utf-8")
+    android = (ROOT / "app/src/main/java/com/example/ui/components/PediatricHygieneExtendedCatalogData.kt").read_text(encoding="utf-8")
+    return {r["productId"] for r in mapping["entries"]
+            if r["productId"] == r["archiveKey"]
+            and r["identityMapping"] in {"existing_exact_id", "new_exact_id"}
+            and len(re.findall(r"\bid\s*:\s*['\"]" + re.escape(r["productId"]) + r"['\"]", web)) == 1
+            and len(re.findall(r'\bid\s*=\s*"' + re.escape(r["productId"]) + '"', android)) == 1}
+
+def canonical_key(row):
+    # Exact archive-only alias: Protect Pouya, GMP, oral drops 15 mL.
+    if (row["productKey"] == "base:gmp-protect-pouya-0"
+            and row["normalizedSha256"] == "31cb3e27529246a0d995a80bf8633d15d9ec3489411e84e8184676ad200ce02b"):
+        return "base:gmp-protect-pouya"
+    return row["productKey"]
+
 def verify(archive):
     require(sha(archive.read_bytes()) == PIN, "Wrong V16 archive digest")
     catalog = json.loads((ROOT / "src/data/clinical-rules/unified-product-review.json").read_text(encoding="utf-8"))
-    keys = {r["key"] for r in catalog["items"]}
+    keys = {r["key"] for r in catalog["items"]} | hygiene_keys()
     scope = json.loads((ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json").read_text(encoding="utf-8"))
     excluded = set(scope["excludedKeys"])
     conflict_data = json.loads((ROOT / "src/data/clinical-rules/catalog-storage-brand-review.json").read_text(encoding="utf-8"))
@@ -47,6 +64,7 @@ def verify(archive):
         require({r["productKey"] for r in rows if r["reviewDisposition"] == "hold_private_not_for_display"} == HOLDS, "Hold mismatch")
         result, held, hashes = [], [], set()
         reasons = {}
+        mapped_keys = set()
         for row in rows:
             key = row["productKey"]
             member = row["normalizedFile"]
@@ -65,14 +83,18 @@ def verify(archive):
                 reasons[key] = "original_archive_hold"
                 continue
             require(row["reviewDisposition"] in ACCEPTED, "Unknown review state")
-            reason = ("owner_excluded" if key in excluded else
+            archive_key = key
+            key = canonical_key(row)
+            require(key not in mapped_keys, "Duplicate mapped identity: " + key)
+            mapped_keys.add(key)
+            reason = ("owner_excluded" if key in excluded or archive_key in excluded else
                       "missing_unified_key" if key not in keys else
-                      "unresolved_identity_conflict" if key in conflicts else None)
+                      "unresolved_identity_conflict" if key in conflicts or archive_key in conflicts else None)
             if reason:
                 held.append(key)
                 reasons[key] = reason
                 continue
-            result.append((row, data))
+            result.append((dict(row, productKey=key, archiveProductKey=archive_key), data))
         require(len(result) + len(held) == 233, "Incomplete reconciliation")
         require(len(result) > 0, "No eligible records")
         return result, sorted(held), reasons
@@ -94,7 +116,7 @@ def main():
             for row, data in rows:
                 filename = Path(row["normalizedFile"]).name
                 (stage / filename).write_bytes(data)
-                entries.append({"productKey": row["productKey"], "file": filename,
+                entries.append({"productKey": row["productKey"], "archiveProductKey": row["archiveProductKey"], "file": filename,
                                 "sha256": row["normalizedSha256"], "width": 600, "height": 600,
                                 "reviewDisposition": row["reviewDisposition"],
                                 "technicalReviewFlags": row.get("technicalReviewFlags", []),
