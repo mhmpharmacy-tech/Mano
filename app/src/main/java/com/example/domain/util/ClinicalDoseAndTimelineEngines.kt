@@ -137,34 +137,38 @@ object LiquidDoseVisualizerEngine {
   fun formatMl(value: Float): String = "${FeverDoseCalculatorEngine.formatPersianDecimal(value)} mL"
 
   fun parseAgeMonthsFromText(raw: String): Int? {
-    val clean = PersianNormalizer.normalize(raw)
-    if (clean.isEmpty()) return null
-    val monthsMatch = Regex("(\\d+)\\s*ماه").find(clean)
-    if (monthsMatch != null) return monthsMatch.groupValues[1].toIntOrNull()
-    val yearsMatch = Regex("(\\d+)\\s*سال").find(clean)
-    if (yearsMatch != null) return yearsMatch.groupValues[1].toIntOrNull()?.times(12)
-    return clean.toIntOrNull()
+    val clean = PersianNormalizer.toAsciiDigits(raw).trim()
+    // A plain integer is an explicit month entry; a range or prose is not.
+    if (clean.matches(Regex("""[0-9]{1,3}"""))) return clean.toIntOrNull()?.takeIf { it in 0..144 }
+    val parts = Regex("""(?:(\d{1,2})\s*سال)?(?:\s*(?:و\s*)?(\d{1,3})\s*ماه)?""").matchEntire(clean) ?: return null
+    if (parts.groupValues[1].isEmpty() && parts.groupValues[2].isEmpty()) return null
+    val years = parts.groupValues[1].toIntOrNull() ?: 0
+    val months = parts.groupValues[2].toIntOrNull() ?: 0
+    return (years * 12 + months).takeIf { it in 0..144 }
   }
 
   fun initialAgeMonthsFromProfile(
     profile: ChildProfileDemo?,
     birthDateEpochMs: Long? = null,
+    nowMs: Long = System.currentTimeMillis(),
   ): Int? {
-    if (birthDateEpochMs != null && birthDateEpochMs > 0L) {
-      val diffDays = ((System.currentTimeMillis() - birthDateEpochMs) / (24L * 3600L * 1000L)).coerceAtLeast(0L)
-      return (diffDays / 30L).toInt()
+    val exact = profile?.ageMonthsExact
+    if (exact != null && exact !in 0..144) return null
+    val textAge = profile?.birthDateOrAgeFa?.let { parseAgeMonthsFromText(it) }
+    if (exact != null && textAge != null && exact != textAge) return null
+    val explicit = exact ?: textAge
+    if (birthDateEpochMs != null) {
+      if (birthDateEpochMs <= 0L || birthDateEpochMs > nowMs) return null
+      val birth = java.util.Calendar.getInstance().apply { timeInMillis = birthDateEpochMs }
+      val now = java.util.Calendar.getInstance().apply { timeInMillis = nowMs }
+      var months = (now.get(java.util.Calendar.YEAR) - birth.get(java.util.Calendar.YEAR)) * 12 +
+        now.get(java.util.Calendar.MONTH) - birth.get(java.util.Calendar.MONTH)
+      if (now.get(java.util.Calendar.DAY_OF_MONTH) < birth.get(java.util.Calendar.DAY_OF_MONTH)) months--
+      if (months !in 0..144 || (explicit != null && explicit != months)) return null
+      return months
     }
-    if (profile?.ageMonthsExact != null) return profile.ageMonthsExact
-    val fromText = profile?.birthDateOrAgeFa?.let { parseAgeMonthsFromText(it) }
-    if (fromText != null) return fromText
-    return when (profile?.ageBand) {
-      AgeBand.NEWBORN -> 1
-      AgeBand.INFANT_3_12M -> 6
-      AgeBand.TODDLER_1_3Y -> 24
-      AgeBand.PRESCHOOL_3_6Y -> 48
-      AgeBand.SCHOOL_6_PLUS -> 72
-      null -> null
-    }
+    // Age bands are navigation categories, never exact clinical measurements.
+    return explicit
   }
 
   fun initialWeightKgFromProfile(profile: ChildProfileDemo?): Float? {
@@ -179,7 +183,7 @@ object LiquidDoseVisualizerEngine {
     customMgPerMl: Float? = null,
   ): ClinicalDoseCalculationResult {
     val effectiveMgPerMl = (customMgPerMl ?: formulation.mgPerMl).coerceAtLeast(0.1f)
-    if (ageMonths == null) {
+    if (ageMonths == null || ageMonths !in 0..144) {
       return ClinicalDoseCalculationResult(
         formulation = formulation,
         isBlocked = true,
@@ -209,7 +213,7 @@ object LiquidDoseVisualizerEngine {
       )
     }
 
-    if (weightKg == null || weightKg < 2.5f || weightKg > 75f) {
+    if (weightKg == null || !weightKg.isFinite() || weightKg < 2.5f || weightKg > 75f) {
       return ClinicalDoseCalculationResult(
         formulation = formulation,
         isBlocked = true,
