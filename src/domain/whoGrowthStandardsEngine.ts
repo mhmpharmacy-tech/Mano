@@ -164,8 +164,8 @@ export function buildWhoCurves(
   const ages: number[] = [];
   let cur = Math.min(60, Math.max(0, minMonth));
   const end = Math.min(60, Math.max(cur, maxMonth));
-  while (cur <= end + 1e-6) {
-    ages.push(Math.min(60, Number(cur.toFixed(4))));
+  while (cur < end) {
+    ages.push(cur);
     cur += stepMonths;
   }
   if (ages[ages.length - 1] !== end) {
