@@ -256,3 +256,17 @@ filename = "base--vitaviva-melatonight.webp"
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v115 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
+
+# V119 is synthetic, never a real package.
+v119 = root / "docs/review/packshots/20261208-v119private"
+if v119.exists():
+    raise SystemExit("Refusing to overwrite V119 private overlay")
+v119.mkdir()
+key = "family:bsk-colief-30"
+assert key in by_key
+raw = picture("PRIVATE V119 FIXTURE S")
+filename = "family--bsk-colief-30.webp"
+(v119 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v119 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
