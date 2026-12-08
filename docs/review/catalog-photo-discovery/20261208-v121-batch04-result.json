@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "stage": "V121",
+  "archive": "MANO-V121-batch04-accepted.zip",
+  "sha256": "431c3404db7ae045387047edbca09f23e4af5afba8b7cedaf44bc1bfb05435ce",
+  "sourceArtifacts": [
+    16154233927,
+    16153628284
+  ],
+  "sourcePRs": [
+    263,
+    264
+  ],
+  "attempts": 100,
+  "uniqueTargetKeys": 91,
+  "received": 34,
+  "uniqueCandidateHashes": 32,
+  "uniqueCandidateKeys": 31,
+  "accepted": 3,
+  "counts": {
+    "identity_or_scope_hold": 30,
+    "no_new_candidate": 36,
+    "hold_printed_human_photo": 12,
+    "hold_watermark": 7,
+    "hold_pack_legibility": 9,
+    "private_visual_match": 3,
+    "advertisement_wrong_market": 1,
+    "owner_rejected_variant": 1,
+    "back_label_only": 1
+  },
+  "entries": [
+    {
+      "productKey": "family:dentikid-barij",
+      "sha256": "703daf36342e4d5a4bdac29aa9964d22bac9cf0baabbd6b21275a8be18764d7d",
+      "source": "https://ebneyamin.ir/Store/bariessence-dentikid-gingival-gel-5-g/",
+      "observation": "Dentikid Barij gingival gel, 5 g visible."
+    },
+    {
+      "productKey": "family:olantin-sina-5",
+      "sha256": "c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e",
+      "source": "https://pillix.ir/medicine/med-ewd1",
+      "observation": "Olantin sterile ophthalmic drops 0.1%, 5 mL, Sina Darou visible."
+    },
+    {
+      "productKey": "base:seagull-kids-sunscreen-spf30",
+      "sha256": "8724f955bf2ec85080a14ab3d2ddc428bf9a443fe58086a0fe9ea02e919a39ac",
+      "source": "https://www.davacenter.com/product/seagull-baby-first-sunscreen-spf-30-cream/",
+      "observation": "Baby First SPF30 50mL visible; no formula reconciliation."
+    }
+  ],
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "runtimeImported": 0
+}

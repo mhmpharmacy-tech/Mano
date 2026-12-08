@@ -270,3 +270,17 @@ filename = "family--bsk-colief-30.webp"
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v119 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
+
+# V121 is synthetic, never a real package.
+v121 = root / "docs/review/packshots/20261208-v121private"
+if v121.exists():
+    raise SystemExit("Refusing to overwrite V121 private overlay")
+v121.mkdir()
+key = "family:dentikid-barij"
+assert key in by_key
+raw = picture("PRIVATE V121 FIXTURE T")
+filename = "family--dentikid-barij.webp"
+(v121 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v121 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+

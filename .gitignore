@@ -96,3 +96,7 @@ firebase.web.generated.json
 # V119 private exact references
 /docs/review/packshots/20261208-v119private/
 /docs/review/packshots/.v119private-*/
+
+# V121 private exact references
+/docs/review/packshots/20261208-v121private/
+/docs/review/packshots/.v121private-*/
