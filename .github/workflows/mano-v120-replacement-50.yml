@@ -1,0 +1,32 @@
+name: MANO V120 replacement batch 04 (50)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v120-replacement-50.yml'
+      - 'scripts/photo-review/acquire-v120-replacement-50.py'
+      - 'docs/review/catalog-photo-discovery/20261208-v120-replacement-50.json'
+permissions:
+  contents: read
+concurrency:
+  group: mano-v120-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  acquire-private-replacements:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-v120-replacement-50.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mano-v120-batch04-private-candidates
+          path: ${{ runner.temp }}/v120/
+          retention-days: 7
+          if-no-files-found: error
