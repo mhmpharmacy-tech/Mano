@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "stage": "V117",
+  "sourceArtifact": 16144599462,
+  "sourcePR": 259,
+  "attempted": 50,
+  "received": 14,
+  "visualMatch": 0,
+  "conditionalModelMatch": 8,
+  "watermark": 1,
+  "printedHumanPhoto": 5,
+  "noNewCandidate": 36,
+  "archive": "MANO-V117-batch02-conditional-references.zip",
+  "archiveSha256": "18e95700c806246043264d444f4f19f56c4cfedfbcec6832b938f378a641ec1e",
+  "conditionalKeys": [
+    "family:aptakid-pronutra-3plus-400",
+    "family:biomil-plus-junior-400",
+    "family:kidowit-junior-vitap-500",
+    "family:zist-wellgut-d3-15",
+    "family:zist-wellgut-one-15",
+    "family:zist-wellgut-eczema-30",
+    "family:zist-wellgut-gum-gut-30",
+    "family:zist-wellgut-multi-kids-30"
+  ],
+  "stagingAllowed": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "productionDisplayAllowed": false,
+  "runtimeImported": false
+}
