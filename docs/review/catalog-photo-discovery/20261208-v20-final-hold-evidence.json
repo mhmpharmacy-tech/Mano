@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_evidence_metadata_only",
+  "archiveSha256": "e97ba0281ea7384680d9a240c7e2bb88f03fa53387663a32910fd8e204ce22e5",
+  "entries": [
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "sha256": "cc5f1ab9479544ecdef156d6d74f01cb509728d0142b03943a0799400804bd83",
+      "observation": "Front carton visibly states 12000 IU per mL and 15 mL. Manufacturer page reports 1200 IU/mL; contradictory source not resolved. Do not enable dose conversion.",
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+        "https://bsk.ir/en/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/"
+      ],
+      "hold": "unresolved_identity_conflict",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "observedPack": {
+        "vitaminD3IUPerMl": 12000,
+        "volumeMl": 15,
+        "scope": "archived carton only; conflicting official text"
+      },
+      "originalImageSha256": "c77cdbcd27f472416560bcf957ea1af4f1dcc77dccccb7a74a4953e64515b9a1"
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "sha256": "79225798c6b4452afcecd5175959399283f92b7b2a382e0dfb9b18d211003f92",
+      "observation": "Original 900×900 source image side-panel crop shows serving size 1 mL, 15 servings per container, and 7 mg liposomal iron per serving. Manufacturer supplement-facts table independently confirms 7 mg/mL. This specific photographed variant is identified, not a generic approval of all Fefol Kids strengths. The 14 mg variant and generic catalog identity remain on hold.",
+      "sources": [
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
+        "https://fefolfamily.com/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
+      ],
+      "hold": "unresolved_identity_conflict",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "originalImageSha256": "276c89d85aa823872287970506b7684a3e35c29931a8c3ad3babd5b54bf9c7c2",
+      "observedPack": {
+        "ironMgPerMl": 7,
+        "volumeMl": 15,
+        "form": "oral drops",
+        "scope": "specific archived pack only"
+      },
+      "visualVariantIdentity": "matched_specific_7mg_per_ml_variant"
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "sha256": "98c1677f95a18333885a06b81acbb878811832f354286f151967da3776c79019",
+      "observation": "Osteocare Liquid Original front panel identifies calcium, magnesium, vitamin D and zinc; no readable quantitative composition table on the front. Market-specific calcium discrepancy remains.",
+      "sources": [],
+      "hold": "unresolved_identity_conflict",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "sha256": "b917aafa25065c613160bf1dae473374ccc37c0042383c6ce3a49a0a8c1559b6",
+      "observation": "Front pack identifies Osteo Quinone Liquid 300 mL, caramel vanilla. Serving-size and quantitative composition discrepancy remains.",
+      "sources": [],
+      "hold": "unresolved_identity_conflict",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "sha256": "b6ecb7eb7fc8dd5cb23433eb9aa0b634d24f677f3f49465cf08606f80ec3581f",
+      "observation": "Pack and sachets identify Artabiotic Baby. Strain, vitamin D amount and age guidance cannot be reliably established from this photo.",
+      "sources": [],
+      "hold": "unresolved_identity_conflict",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "sha256": "5b6daaee190097fb4602ac4d80c50803d10f492c79912f4c43942ae5ecfa9370",
+      "observation": "Front pack identifies Sanostol Omega 3 syrup. Quantitative omega-3 composition and serving basis not verified from this image.",
+      "sources": [],
+      "hold": "unresolved_identity_conflict",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "sha256": "9674b22c741e52dff61e91f49f3f9fa1266fd8174b1eacd5495b821a7185ca75",
+      "observation": "Iranian bilingual Pepti 1 can has a visible watermark over the package. Do not use the foreign variant or the generated approximation. Iranian retail listing supports 400 g; clean matching file still required.",
+      "sources": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/"
+      ],
+      "hold": "original_image_hold",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "sha256": "f13ce850836e30aa20cb1dde27d7fc996eb126e05b3fd6e848c90298e1ceff40",
+      "observation": "Bottle reads Wellgut One and references gum/teeth health; volume not reliably visible. Retail descriptions support 15 mL but do not reconcile indication or precise formulation. Do not infer clinical use from seller category. Two Iranian listings independently report 15 mL oral drops; neither establishes exact photographed formulation or label indication. No dose or age claims imported.",
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%DA%AF%D8%A7%D8%AA-%D9%88%D8%A7%D9%86-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D9%88%D9%84%DA%AF%D8%A7%D8%AA-well-gut-one-15-ml-drop/"
+      ],
+      "hold": "original_image_hold",
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "holdsReleased": 0,
+  "privateCatalogMatched": 225,
+  "productionDisplayAllowed": false
+}
