@@ -19,5 +19,6 @@
   ],
   "clinicalApproved": 0,
   "publicationApproved": 0,
-  "archiveBytesTransferredToRepository": false
+  "archiveBytesTransferredToRepository": false,
+  "integrationStatus": "Superseded by V112. Oral suspension observed on carton; canonical reported form remains unchanged until source catalog and linked scientific ledgers can be reconciled. No clinical link changes."
 }

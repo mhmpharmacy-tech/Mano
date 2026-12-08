@@ -199,15 +199,32 @@ filename = "base--alhavi-vitokid.webp"
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v105 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
-# V110 is synthetic, never a real package.
-v110 = root / "docs/review/packshots/20261208-v110private"
-if v110.exists():
-    raise SystemExit("Refusing to overwrite V110 private overlay")
-v110.mkdir()
+# V109 fixture: synthetic image, not a real package.
+v109 = root / "docs/review/packshots/20261208-v109private"
+if v109.exists():
+    raise SystemExit("Refusing to overwrite V109 private overlay")
+v109.mkdir()
+key = "family:farabiotic-atoflor-drops-5"
+assert key in by_key
+original = picture("PRIVATE V109 FIXTURE N")
+with Image.open(BytesIO(original)) as img:
+    buf=BytesIO();img.resize((670,670)).save(buf,"PNG");raw=buf.getvalue()
+filename = "family--farabiotic-atoflor-drops-5.png"
+(v109 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=670,height=670,sha256=hashlib.sha256(raw).hexdigest(),originalSha256=hashlib.sha256(original).hexdigest(),processingMethod="background_isolation_only",origin="processed_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v109 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
+
+# V112 is synthetic, never a real package.
+v112 = root / "docs/review/packshots/20261208-v112private"
+if v112.exists():
+    raise SystemExit("Refusing to overwrite V112 private overlay")
+v112.mkdir()
 key = "family:bsk-klevikids-30"
 assert key in by_key
-raw = picture("PRIVATE V110 FIXTURE O")
+raw = picture("PRIVATE V112 FIXTURE P")
 filename = "family--bsk-klevikids-30.webp"
-(v110 / filename).write_bytes(raw)
+(v112 / filename).write_bytes(raw)
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
-(v110 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+(v112 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+
