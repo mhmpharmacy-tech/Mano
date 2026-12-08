@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "stage": "V106",
+  "scope": "compact_display_only",
+  "sourceKeys": [
+    "base:kharazmi-calcicare",
+    "family:kharazmi-calcicare-200"
+  ],
+  "representativeKey": "family:kharazmi-calcicare-200",
+  "sources": [
+    "https://sabads.com/product/kharazmi-calcicare/",
+    "https://ebneyamin.ir/Store/calcicare-oral-suspension-200-ml/",
+    "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C-%DA%A9%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%84%D8%B3%DB%8C%D9%85%D8%8C-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85%D8%8C-%D8%B2%DB%8C%D9%86%DA%A9-%D9%88/"
+  ],
+  "observed": "CalciCare Oral Suspension, orange flavor, calcium magnesium zinc vitamin D3, 200 mL, Kharazmi. Existing 1024px private reference inspected.",
+  "existingPhotoSha256": "7c0296fae932123cbe1746ec8869a0b80039beb7d6fb1d5b34b501cd6a3a2bfa",
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "photoApproved": false,
+  "productionDisplayAllowed": false,
+  "retainBothSourceRecords": true,
+  "exactSearchUnchanged": true,
+  "duplicatePhotoBytesAdded": 0
+}

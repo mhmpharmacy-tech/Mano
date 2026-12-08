@@ -168,15 +168,25 @@ export function compactMedicineCards(rows:readonly UnifiedProduct[],extraConflic
 }
 export function reportedBrandLabels(members:readonly UnifiedProduct[]):string[]{return [...new Set(members.map(p=>p.name.split(/ — |،/)[0].trim()).filter(Boolean))];}
 
-// Every visible record belongs to exactly one display entry. Preserve independent non-drugs and incomplete identities.
-export type CompactCatalogEntry = {kind:'medicine';key:string;card:ReturnType<typeof compactMedicineCards>[number]}|{kind:'individual';key:string;product:UnifiedProduct};
+// Explicitly corroborated duplicate retail records share one display card, never one clinical identity.
+// Evidence: docs/review/catalog-photo-discovery/20261208-v106-calcicare-dedup.json.
+function calcicareDisplayPair(rows:readonly UnifiedProduct[],conflicts:ReadonlySet<string>):UnifiedProduct[] {
+ const a=rows.find(p=>p.key==='base:kharazmi-calcicare'),b=rows.find(p=>p.key==='family:kharazmi-calcicare-200');
+ if(!a||!b||[a,b].some(p=>p.group!=='supplement'||p.sourceStatus==='conflict'||conflicts.has(p.key)))return [];
+ const i=b.reportedIdentity;
+ if(a.company!=='داروسازی خوارزمی'||a.pack!=='200 mL'||b.company!=='خوارزمی'||i?.pack!=='200 میلی‌لیتر'||i.form!=='سوسپانسیون خوراکی'||i.active!=='کلسیم + منیزیم + زینک + ویتامین D3'||JSON.stringify(a.ingredients)!==JSON.stringify(['کلسیم','منیزیم','روی','ویتامین D3'])||!a.duplicateCandidates.includes(b.key)||!b.duplicateCandidates.includes(a.key))return [];
+ return [b,a];
+}
+// Every visible record belongs to exactly one display entry. Other non-drugs and incomplete identities remain independent.
+export type CompactCatalogEntry = {kind:'medicine';key:string;card:ReturnType<typeof compactMedicineCards>[number]}|{kind:'individual';key:string;product:UnifiedProduct;members:UnifiedProduct[]};
 export function compactCatalogEntries(rows:readonly UnifiedProduct[],extraConflicts:ReadonlySet<string>=new Set()):CompactCatalogEntry[]{
  const visible=ownerCatalogVisibleProducts(rows);
  const cards=compactMedicineCards(visible,extraConflicts);
  const byMember=new Map<string,typeof cards[number]>();
  for(const c of cards)for(const g of c.strengths)for(const p of g.members)byMember.set(p.key,c);
  const seen=new Set<string>();const entries:CompactCatalogEntry[]=[];
- for(const p of visible){const c=byMember.get(p.key);if(c){if(!seen.has(c.key)){seen.add(c.key);entries.push({kind:'medicine',key:'medicine:'+c.key,card:c});}}else entries.push({kind:'individual',key:'individual:'+p.key,product:p});}
+ const pair=calcicareDisplayPair(visible,extraConflicts);
+ for(const p of visible){const c=byMember.get(p.key);if(c){if(!seen.has(c.key)){seen.add(c.key);entries.push({kind:'medicine',key:'medicine:'+c.key,card:c});}}else if(pair.some(m=>m.key===p.key)){const key='individual:'+pair[0].key;if(!seen.has(key)){seen.add(key);entries.push({kind:'individual',key,product:pair[0],members:pair});}}else entries.push({kind:'individual',key:'individual:'+p.key,product:p,members:[p]});}
  return entries;
 }
 

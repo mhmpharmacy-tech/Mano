@@ -585,12 +585,19 @@ test('compact catalog covers every visible record in all categories exactly once
  for(const filter of ['all',...Object.keys(d.groups)]){
   const rows=visible.filter(p=>filter==='all'||p.group===filter);
   const entries=compactCatalogEntries(rows);
-  const represented=entries.flatMap(e=>e.kind==='individual'?[e.product]:e.card.strengths.flatMap(g=>g.members));
+  const represented=entries.flatMap(e=>e.kind==='individual'?e.members:e.card.strengths.flatMap(g=>g.members));
   assert.deepEqual(represented.map(p=>p.key).sort(),rows.map(p=>p.key).sort());
   assert.equal(new Set(entries.map(e=>e.key)).size,entries.length);
-  assert.equal(entries.filter(e=>e.kind==='individual'&&e.product.group!=='medicine').length,rows.filter(p=>p.group!=='medicine').length);
+  assert.equal(entries.flatMap(e=>e.kind==='individual'?e.members.filter(p=>p.group!=='medicine'):[]).length,rows.filter(p=>p.group!=='medicine').length);
   for(const e of entries){const rep=compactCardRepresentative(e);if(rep){assert.equal(e.kind,'medicine');assert.ok(e.kind==='medicine'&&e.card.strengths.some(g=>g.members.some(p=>p.key===rep.key)));assert.equal(rep.photoApproved,false);}}
  }
  const entries=compactCatalogEntries(visible);assert.ok(entries.length<visible.length);
  assert.equal(validate(),true);
+});
+
+test('Calcicare duplicate display is exact, filter-aware and fail-closed',()=>{
+ const rows=d.items.filter(p=>['base:kharazmi-calcicare','family:kharazmi-calcicare-200'].includes(p.key));assert.equal(rows.length,2);
+ const entries=compactCatalogEntries(rows);assert.equal(entries.length,1);const e=entries[0];assert.ok(e.kind==='individual');assert.equal(e.product.key,'family:kharazmi-calcicare-200');assert.equal(e.members.length,2);assert.ok(e.members.every(p=>!p.clinicalApproved&&!p.labelVerified&&!p.photoApproved));
+ assert.equal(compactCatalogEntries(rows.slice(0,1)).length,1);assert.equal(compactCatalogEntries(rows,new Set(['base:kharazmi-calcicare'])).length,2);
+ assert.equal(compactCatalogEntries(rows.map(p=>p.origin==='base'?{...p,pack:'150 mL'}:p)).length,2);
 });

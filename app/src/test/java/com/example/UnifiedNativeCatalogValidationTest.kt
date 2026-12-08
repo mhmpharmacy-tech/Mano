@@ -139,10 +139,17 @@ class UnifiedNativeCatalogValidationTest {
   for(group in listOf("all")+rows.map{it.optString("group")}.distinct()){
    val filtered=rows.filter{group=="all"||it.optString("group")==group}
    val entries=com.example.ui.screens.nativeCompactCatalogEntries(filtered,keys,scope)
-   val actual=entries.flatMap{e->e.card?.strengths?.flatMap{it.members}?:listOfNotNull(e.product)}
+   val actual=entries.flatMap{e->e.card?.strengths?.flatMap{it.members}?:e.members}
    assertEquals(filtered.map{it.getString("key")}.sorted(),actual.map{it.getString("key")}.sorted())
-   assertEquals(filtered.count{it.optString("group")!="medicine"},entries.count{it.product!=null&&it.product.optString("group")!="medicine"})
+   assertEquals(filtered.count{it.optString("group")!="medicine"},entries.flatMap{it.members}.count{it.optString("group")!="medicine"})
   }
+  val pair=rows.filter{it.optString("key") in setOf("base:kharazmi-calcicare","family:kharazmi-calcicare-200")}
+  assertEquals(2,pair.size)
+  val compact=com.example.ui.screens.nativeCompactCatalogEntries(pair,keys,scope).single()
+  assertEquals("family:kharazmi-calcicare-200",compact.product?.optString("key"));assertEquals(2,compact.members.size)
+  assertTrue(compact.members.all{it.opt("clinicalApproved")==false&&it.opt("photoApproved")==false&&it.opt("labelVerified")==false})
+  assertEquals(2,com.example.ui.screens.nativeCompactCatalogEntries(pair,keys+setOf("base:kharazmi-calcicare"),scope).size)
+  assertEquals(2,com.example.ui.screens.nativeCompactCatalogEntries(pair.map{if(it.optString("origin")=="base")org.json.JSONObject(it.toString()).put("pack","150 mL") else it},keys,scope).size)
   assertTrue(com.example.ui.screens.nativeCompactCatalogEntries(rows,keys,scope).size<rows.size)
   assertEquals(550,source.size)
  }

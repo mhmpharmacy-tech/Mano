@@ -123,10 +123,10 @@ import org.json.JSONObject
     if(formulationView&&identityRegistryReady&&!exactLookup){
      val exactReferences=remember(context){runCatching{JSONObject(context.assets.open("family-reference-photos.json").bufferedReader().use{it.readText()})}.getOrNull()}
      val formulations=remember(rows,catalogRegistry,ownerScope){nativeCompactCatalogEntries(rows,rows.filter{nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)!=null}.map{it.optString("key")}.toSet(),ownerScope)}
-     Text("${formulations.size} کارت؛ داروها گروه‌بندی شده و سایر فرآورده‌ها مستقل هستند. فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
+     Text("${formulations.size} کارت؛ داروها گروه‌بندی شده‌اند؛ رکوردهای تکراریِ تطبیق‌یافته یک کارت دارند. فقط بازبینی.",style=MaterialTheme.typography.bodySmall)
      formulations.drop(page*12).take(12).forEach{entry->
       val g=entry.card
-      val members=if(g==null)listOfNotNull(entry.product) else g.strengths.flatMap{it.members}
+      val members=if(g==null)entry.members else g.strengths.flatMap{it.members}
       if(g!=null){
        Text(g.title,fontWeight=FontWeight.Bold)
        val representative=nativeCompactCardRepresentative(entry,exactReferences,ownerScope)
@@ -141,7 +141,7 @@ import org.json.JSONObject
        g.additionalStrengths.forEach{v->Text(v.optString("strength")+" · "+v.optString("brand")+" — مرجع سازنده؛ هنوز رکورد مستقل مانو نیست. "+v.optString("source"),style=MaterialTheme.typography.bodySmall)}
        Text("قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.",style=MaterialTheme.typography.bodySmall)
       }
-      if(g==null)PrivateCompactPackshot(members.filter{it.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)==null},emptyList(),quiet=true)
+      if(g==null){PrivateCompactPackshot(listOfNotNull(entry.product).filter{it.optString("sourceStatus")!="conflict"&&nativeCatalogIdentityConflict(it.optString("key"),catalogRegistry)==null},emptyList(),quiet=true);if(members.size>1)Text("یک بسته نمایشی؛ رکوردهای منبع مستقل و تأیید علمی جداگانه محفوظ‌اند.",style=MaterialTheme.typography.bodySmall)}
       members.forEach{p->
        val key=p.getString("key")
        TextButton(onClick={detail=if(detail==key)"" else key},modifier=Modifier.fillMaxWidth()){Text(p.optString("name"),fontWeight=if(g==null)FontWeight.Bold else FontWeight.Normal)}
@@ -780,13 +780,23 @@ internal fun nativeCompactMedicineCards(rows:List<JSONObject>,conflicts:Set<Stri
 }
 
 
-internal data class NativeCompactCatalogEntry(val card:NativeCompactMedicineCard?=null,val product:JSONObject?=null)
+internal data class NativeCompactCatalogEntry(val card:NativeCompactMedicineCard?=null,val product:JSONObject?=null,val members:List<JSONObject> = listOfNotNull(product))
+private fun calcicareNativeDisplayPair(rows:List<JSONObject>,conflicts:Set<String>):List<JSONObject>{
+ val a=rows.firstOrNull{it.optString("key")=="base:kharazmi-calcicare"}?:return emptyList()
+ val b=rows.firstOrNull{it.optString("key")=="family:kharazmi-calcicare-200"}?:return emptyList()
+ if(listOf(a,b).any{it.optString("group")!="supplement"||it.optString("sourceStatus")=="conflict"||it.optString("key") in conflicts})return emptyList()
+ val i=b.optJSONObject("reportedIdentity")?:return emptyList()
+ fun values(p:JSONObject,k:String):List<String>{val v=p.optJSONArray(k)?:return emptyList();return (0 until v.length()).map{v.optString(it)}}
+ if(a.optString("company")!="داروسازی خوارزمی"||a.optString("pack")!="200 mL"||b.optString("company")!="خوارزمی"||i.optString("pack")!="200 میلی‌لیتر"||i.optString("form")!="سوسپانسیون خوراکی"||i.optString("active")!="کلسیم + منیزیم + زینک + ویتامین D3"||values(a,"ingredients")!=listOf("کلسیم","منیزیم","روی","ویتامین D3")||b.optString("key") !in values(a,"duplicateCandidates")||a.optString("key") !in values(b,"duplicateCandidates"))return emptyList()
+ return listOf(b,a)
+}
 internal fun nativeCompactCatalogEntries(rows:List<JSONObject>,conflicts:Set<String>,scope:JSONObject?):List<NativeCompactCatalogEntry>{
  val cards=nativeCompactMedicineCards(rows,conflicts,scope)
  val byKey=mutableMapOf<String,Int>()
  cards.forEachIndexed{index,c->c.strengths.forEach{g->g.members.forEach{p->byKey[p.optString("key")]=index}}}
  val seen=mutableSetOf<Int>()
- return buildList{for(p in rows){val index=byKey[p.optString("key")];if(index==null)add(NativeCompactCatalogEntry(product=p)) else if(seen.add(index))add(NativeCompactCatalogEntry(card=cards[index]))}}
+ val pair=calcicareNativeDisplayPair(rows,conflicts);var pairAdded=false
+ return buildList{for(p in rows){val index=byKey[p.optString("key")];if(index!=null){if(seen.add(index))add(NativeCompactCatalogEntry(card=cards[index]))}else if(pair.any{it.optString("key")==p.optString("key")}){if(!pairAdded){add(NativeCompactCatalogEntry(product=pair.first(),members=pair));pairAdded=true}}else add(NativeCompactCatalogEntry(product=p))}}
 }
 internal fun nativeCompactCardRepresentative(entry:NativeCompactCatalogEntry,references:JSONObject?,scope:JSONObject?):JSONObject?{
  if(references?.optInt("schemaVersion")!=1||references.optString("status")!="exact_product_reference_review_only")return null
