@@ -72,3 +72,7 @@ firebase.web.generated.json
 # V103 private references.
 /docs/review/packshots/20261206-v103private/
 /docs/review/packshots/.v103private-*/
+
+# V105 private review overlay.
+/docs/review/packshots/20261206-v105private/
+/docs/review/packshots/.v105private-*/
