@@ -1,0 +1,32 @@
+name: MANO V122 independent sources (2)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-v122-independent-sources.yml'
+      - 'scripts/photo-review/acquire-v122-independent-sources.py'
+      - 'docs/review/catalog-photo-discovery/20261208-v122-independent-source-review.json'
+permissions:
+  contents: read
+concurrency:
+  group: mano-v122-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  acquire-private-replacements:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python scripts/photo-review/acquire-v122-independent-sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mano-v122-independent-private-candidates
+          path: ${{ runner.temp }}/v122/
+          retention-days: 7
+          if-no-files-found: error
