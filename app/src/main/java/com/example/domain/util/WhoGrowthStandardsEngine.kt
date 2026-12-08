@@ -159,8 +159,8 @@ object WhoGrowthStandardsEngine {
     val ages = mutableListOf<Double>()
     var cur = minMonth.coerceIn(0.0, 60.0)
     val end = maxMonth.coerceIn(cur, 60.0)
-    while (cur <= end + 1e-6) {
-      ages += cur.coerceAtMost(60.0)
+    while (cur < end) {
+      ages += cur
       cur += stepMonths
     }
     if (ages.lastOrNull() != end) ages += end
