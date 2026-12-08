@@ -984,8 +984,14 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
   fun eraseLocalChildHealthData() {
     viewModelScope.launch {
       prefs.eraseAllLocalHealthData()
-      _uiState.update { it.copy(exportedProfileJson = null) }
-      showToast("تمام داده‌های سلامت محلی از دستگاه پاک شدند.")
+      _uiState.update {
+        it.copy(
+          exportedProfileJson = null,
+          symptomWizard = SymptomWizardState(selectedAgeBand = null),
+          askPharmacist = AskPharmacistState(),
+        )
+      }
+      showToast("سوابق آفلاین مانو در DataStore پاک شدند؛ داده‌های ابری و کش Firebase حذف نشده‌اند.")
     }
   }
 
