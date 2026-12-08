@@ -214,3 +214,17 @@ filename = "family--farabiotic-atoflor-drops-5.png"
 entry = dict(productKey=key,file=filename,width=670,height=670,sha256=hashlib.sha256(raw).hexdigest(),originalSha256=hashlib.sha256(original).hexdigest(),processingMethod="background_isolation_only",origin="processed_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v109 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
+
+# V112 is synthetic, never a real package.
+v112 = root / "docs/review/packshots/20261208-v112private"
+if v112.exists():
+    raise SystemExit("Refusing to overwrite V112 private overlay")
+v112.mkdir()
+key = "family:bsk-klevikids-30"
+assert key in by_key
+raw = picture("PRIVATE V112 FIXTURE P")
+filename = "family--bsk-klevikids-30.webp"
+(v112 / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(v112 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
+

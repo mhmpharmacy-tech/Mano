@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stage": "V112",
+  "archive": "MANO-V112-private-correction-batch.zip",
+  "sha256": "cb1713fe5d50b5f4dcf949a931710aec8156b70130eeecb7df39d2ff4f8bc641",
+  "exactVisualMatches": [
+    "family:vanda-bonizom-plus-150",
+    "family:bsk-klevikids-30",
+    "family:majan-rice-135",
+    "family:majan-wheat-honey-135",
+    "family:elvina-kids-sun-spray-150"
+  ],
+  "conditionalModelReferences": [
+    "family:zist-wellgut-eczema-30",
+    "family:zist-wellgut-gum-gut-30",
+    "family:zist-wellgut-multi-kids-30"
+  ],
+  "sourcePages": [
+    "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/",
+    "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/",
+    "https://ebneyamin.ir/Store/zist-takhmir-well-gut-multi-kids-30-tabs/"
+  ],
+  "scope": "Five previously accepted exact references imported into private review only; three conditional model matches excluded from staging; no catalog identity or clinical-link change. V108 and V111 evidence preserved. V110 canonical form correction deferred due to source ledger mismatch.",
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "runtimeImported": 0,
+  "remainingCards": 181
+}

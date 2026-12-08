@@ -80,3 +80,7 @@ firebase.web.generated.json
 # V109 private processed references
 /docs/review/packshots/20261208-v109private/
 /docs/review/packshots/.v109private-*/
+
+# V112 batch private exact references only
+/docs/review/packshots/20261208-v112private/
+/docs/review/packshots/.v112private-*/

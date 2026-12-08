@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "stage": "V111",
+  "scope": "private audit of all remaining held cards",
+  "baseCommit": "b1884ba8dba0b0d6580b9650a8fab28badc81ca3",
+  "reviewedCards": 107,
+  "reviewedProductRecords": 110,
+  "inspectedArchivedReferences": 116,
+  "uniqueReferenceHashes": 113,
+  "cardsWithoutArchivedReference": 3,
+  "exclusivePrimaryOutcomes": {
+    "identityOrCompositionUncertainty": 34,
+    "insufficientLegibility": 24,
+    "printedHumanPhoto": 23,
+    "watermarkOrExternalLogo": 22,
+    "adultOnlyPack": 1,
+    "privateVisualMatch": 3
+  },
+  "privateArchive": "MANO-V111-recovered-packshots.zip",
+  "privateArchiveSha256": "c57d11e380ec7734a75d7861ce9202509f654168540a0289d2b786f69053737a",
+  "newVisualMatches": [
+    {
+      "key": "family:majan-rice-135",
+      "sha256": "f2dbc82801bc57440a0994c901aa66861dfa50ccb61820f6a1de12073324fcae",
+      "file": "assets/family--majan-rice-135.webp",
+      "source": "https://www.davacenter.com/product-category/childcare/baby-foods/",
+      "observation": "135 g legible on original; printed cartoon not a human photograph."
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "sha256": "9ff4b463045f319c2c989543815ac1e413f3e516c8595f5c7c8d32025f30baa7",
+      "file": "assets/family--majan-wheat-honey-135.webp",
+      "source": "https://www.davacenter.com/product/majan-wheat-honey-with-milk-over-12-months-135g/",
+      "observation": "135 g and 12+ month package marking legible; not clinical approval."
+    },
+    {
+      "key": "family:elvina-kids-sun-spray-150",
+      "sha256": "221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531",
+      "file": "assets/family--elvina-kids-sun-spray-150.webp",
+      "source": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+      "observation": "Water Mist, SPF50+ and 150 mL legible on original."
+    }
+  ],
+  "pendingPrivateReviewCards": {
+    "held": 104,
+    "missing": 77,
+    "total": 181
+  },
+  "clinicalApproved": 0,
+  "publicationApproved": 0,
+  "labelVerified": 0,
+  "runtimeImported": 0,
+  "archiveBytesTransferredToRepository": false,
+  "notes": "All 107 cards reviewed against archived references, not a claim of newly verified full labels or fresh manufacturer authorization. No new display loader; preserve actual private archive and integrate after applicable CI. No watermark removal. V109/V110 still pending CI."
+}
