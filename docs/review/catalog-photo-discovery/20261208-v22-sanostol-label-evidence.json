@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_evidence_metadata_only",
+  "productKey": "base:sanostol-omega3",
+  "sourcePage": "https://darunet.com/product/شربت-سانستول-امگا-3-روژین-فارمد/",
+  "sourceArtifactId": 16183108364,
+  "sourceArchiveSha256": "9726ab833c3edff1236c9b37ca756faf99f82677817bf3e3ddb142d2756f5299",
+  "images": [
+    {
+      "file": "sanostol-omega3-155-1-0.jpg",
+      "sha256": "05c877b7e7266a258bb63132062f559ee14d4165c5544d704f4275c477f74306"
+    },
+    {
+      "file": "sanostol-omega3-155-1-1.jpg",
+      "sha256": "80ba513fa6af61db1ef19a2d7bd3132fa44bc88251c0015a3a841dcda5d234c2"
+    }
+  ],
+  "labelCropSha256": "504fdbee1a611e734e4f4000eae225f1920d4ab929074539f69c249067015de6",
+  "observedOnPhotographedPack": {
+    "servingMl": 10,
+    "fishOilMg": 2000,
+    "omega3Mg": 600,
+    "packMl": 155
+  },
+  "scope": "Specific Persian-label package only. Keep generic catalog conflict until reconciled and independently reviewed; do not extrapolate dosing.",
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "labelVerified": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false
+}
