@@ -103,11 +103,12 @@ export function interpolateLms(
         : WHO_LENGTH_GIRLS
       : lmsTableFor(metricId, sex);
 
-  const exact = table.find((p) => Math.abs(p.ageMonths - ageMonths) < 1e-6);
+  const exact = table.find((p) => p.ageMonths === ageMonths);
   if (exact) return exact;
 
   const upperIndex = table.findIndex((p) => p.ageMonths > ageMonths);
-  if (upperIndex <= 0) return table[0];
+  if (upperIndex === 0) return table[0];
+  if (upperIndex < 0) return table[table.length - 1];
   const a = table[upperIndex - 1];
   const b = table[upperIndex];
   const ratio = (ageMonths - a.ageMonths) / (b.ageMonths - a.ageMonths);
@@ -154,6 +155,12 @@ export function buildWhoCurves(
   maxMonth = 60,
   stepMonths = 2,
 ): WhoPercentileCurves {
+  if (!Number.isFinite(stepMonths) || stepMonths < 0.05) {
+    throw new Error('Curve step must be finite and at least 0.05 months');
+  }
+  if (!Number.isFinite(minMonth) || !Number.isFinite(maxMonth) || minMonth > maxMonth) {
+    throw new Error('Curve bounds must be finite and ordered');
+  }
   const ages: number[] = [];
   let cur = Math.min(60, Math.max(0, minMonth));
   const end = Math.min(60, Math.max(cur, maxMonth));
