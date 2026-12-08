@@ -3,6 +3,7 @@ package com.example.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -33,6 +34,15 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.Json
 
 private val Context.manoDataStore: DataStore<Preferences> by preferencesDataStore(name = "mano_kid_prefs")
+
+// Device-wide offline purge includes every previously used account and guest scope.
+// Keep unrelated settings and clinical reference sign-offs intact.
+internal fun clearScopedOfflineHealthData(prefs: MutablePreferences) {
+  val healthPrefixes = listOf("growth_history_", "scoped_profile_", "scoped_consultations_", "scoped_doses_")
+  prefs.asMap().keys.filter { key -> healthPrefixes.any { key.name.startsWith(it) } }
+    .forEach { key -> prefs.remove(key) }
+}
+
 
 class ManoPreferencesRepository(private val context: Context) {
   private val json = Json {
@@ -501,6 +511,9 @@ class ManoPreferencesRepository(private val context: Context) {
 
   suspend fun eraseAllLocalHealthData() {
     context.manoDataStore.edit { prefs ->
+      clearScopedOfflineHealthData(prefs)
+      prefs.remove(keySelectedAgeBand)
+      prefs[keyVaccineReminderSettings] = json.encodeToString(VaccineReminderSettings.serializer(), VaccineReminderSettings(enabled = false))
       prefs.remove(keyChildProfile)
       prefs.remove(keyChildHeightCm)
       prefs.remove(keyChildBirthDateEpochMs)
