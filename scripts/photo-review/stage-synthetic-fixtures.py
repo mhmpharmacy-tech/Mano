@@ -284,3 +284,17 @@ filename = "family--dentikid-barij.webp"
 entry = dict(productKey=key,file=filename,width=640,height=640,sha256=hashlib.sha256(raw).hexdigest(),origin="archived_source_candidate",visualMatchApproved=True,photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
 (v121 / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_bulk_packshot_review_only",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
 
+
+# Check the selected overlay viewer with explicitly synthetic bytes. Never publish.
+selected = root / "docs/review/packshots/20261209-selectedprivate"
+if selected.exists():
+    raise SystemExit("Refusing to overwrite selected private overlay")
+selected.mkdir()
+key = "base:multi-sanostol"
+assert key in by_key
+raw = picture("PRIVATE SELECTED FIXTURE")
+digest = hashlib.sha256(raw).hexdigest()
+filename = digest + ".webp"
+(selected / filename).write_bytes(raw)
+entry = dict(productKey=key,file=filename,width=640,height=640,sha256=digest,origin="historical_visual_match_private",historicalStatus="historical_visual_match",photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False)
+(selected / "manifest.json").write_text(json.dumps(dict(schemaVersion=1,mode="private_selected_reference_review_only",installedFromArchiveSha256="227d7a9148bc7117ce469315ea48689bd870960f7f6217b62a2bbff8971e0e4e",sourceArchiveSha256="2a4170b9b763a0ad453bfadc4c738d7e03cbd8df9e2c413c138f4162b6b6afc0",catalogBlob="ae9c3ceb611aac14d79939e80cccdf5376fca4c3",ownerScopeBlob="6220c216c50ab7848ad97031c3ad12ef84248ad7",entries=[entry],syntheticTestOnly=True),ensure_ascii=False,indent=2)+"\n")
