@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addFollowupRecord, addLabRecord, addChildProfileRevision, workspace } from './records.mjs';
+import { addFollowupRecord, addLabRecord, addChildProfileRevision, addChildTrackingRecord, workspace } from './records.mjs';
 import { CareError } from './errors.mjs';
 
 const familyActor = { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', role: 'family' };
@@ -130,14 +130,14 @@ describe('private care lab and followup records', () => {
 
 describe('private child profile revisions', () => {
   const valid = {id:labId,childId,profileAlias:'Synthetic child',birthDate:'2020-01-01',
-    weightGrams:12345,weightDate:'2021-01-01',allergyStatus:'reported',allergen:'Synthetic allergen',reaction:'Synthetic reaction'};
+    weightGrams:12345,weightDate:'2021-01-01',allergyStatus:'reported',allergies:[{allergen:'Synthetic allergen',reaction:'Synthetic reaction'},{allergen:'Second synthetic allergen',reaction:null}]};
   it('rejects unauthorized roles and inconsistent date, weight or allergy inputs before SQL', async () => {
     const client = {query:async()=>{throw Error('unexpected query');}};
     await assert.rejects(addChildProfileRevision(client,pharmacistActor,valid),e=>e.status===403);
     for (const patch of [
       {birthDate:'2020-02-30'},{birthDate:'2999-01-01'},{weightDate:'2019-12-31'},
       {weightGrams:null},{weightGrams:123.5},{weightGrams:0},{allergyStatus:'none_reported'},
-      {allergen:null},{allergyStatus:'other'},{familyId:familyActor.id},
+      {allergies:[]},{allergies:[{allergen:' ',reaction:null}]},{allergies:[{allergen:'A',reaction:null},{allergen:'a',reaction:null}]},{allergies:Array(21).fill({allergen:'A',reaction:null})},{allergies:[{allergen:'A',reaction:null,unexpected:true}]},{allergyStatus:'other'},{familyId:familyActor.id},
     ]) await assert.rejects(addChildProfileRevision(client,familyActor,{...valid,...patch}),e=>e instanceof CareError&&e.status===400);
   });
   it('preserves old rows and checks identical idempotent retries within family and child scope', async () => {
@@ -148,7 +148,8 @@ describe('private child profile revisions', () => {
     assert.equal(calls.length,3);
     assert.match(calls[0].sql,/INSERT INTO mano_care\.child_profile_revisions/);
     assert.match(calls[0].sql,/c\.id=\$2 AND c\.family_id=\$3/);
-    assert.deepEqual(calls[0].params,[labId,childId,familyActor.id,'Synthetic child','2020-01-01',12345,'2021-01-01','reported','Synthetic allergen','Synthetic reaction']);
+    assert.deepEqual(calls[0].params,[labId,childId,familyActor.id,'Synthetic child','2020-01-01',12345,'2021-01-01','reported','Synthetic allergen','Synthetic reaction',JSON.stringify(valid.allergies)]);
+    assert.match(calls[2].sql,/allergies=\$11::jsonb/);
     await assert.rejects(addChildProfileRevision({query:async()=>({rowCount:0,rows:[]})},familyActor,valid),e=>e.status===409);
   });
   it('never queries private revisions for a pharmacist', async () => {
@@ -156,5 +157,29 @@ describe('private child profile revisions', () => {
     const ws=await workspace({query:async(sql)=>{queries.push(sql);return {rows:[]};}},pharmacistActor);
     assert.deepEqual(ws.profileRevisions,[]);
     assert.equal(queries.some(q=>q.includes('child_profile_revisions')),false);
+  });
+});
+
+describe('private raw child tracking events', () => {
+  const valid={id:labId,childId,kind:'weight',eventDate:'2025-01-01',valueUnits:12345,vaccineLabel:null};
+  it('rejects wrong roles, invalid dates, units and mixed event fields before SQL',async()=>{
+    const client={query:async()=>{throw Error('unexpected query');}};
+    await assert.rejects(addChildTrackingRecord(client,pharmacistActor,valid),e=>e.status===403);
+    for(const patch of [{eventDate:null},{eventDate:'2025-02-30'},{eventDate:'2999-01-01'},{valueUnits:0},{valueUnits:1.1},{kind:'height',valueUnits:2501},{kind:'vaccine'},{vaccineLabel:'unexpected'},{kind:'unknown'},{familyId:familyActor.id},{kind:'vaccine',valueUnits:null,vaccineLabel:' '}]) {
+      await assert.rejects(addChildTrackingRecord(client,familyActor,{...valid,...patch}),e=>e instanceof CareError&&e.status===400);
+    }
+  });
+  it('uses authenticated family and child, exact retry and isolated pharmacist workspace',async()=>{
+    const calls=[];
+    const client={query:async(sql,params)=>{calls.push({sql,params});return {rowCount:calls.length===1?0:1,rows:[]};}};
+    await addChildTrackingRecord(client,familyActor,valid);
+    assert.deepEqual(calls[0].params,[labId,childId,familyActor.id,'weight','2025-01-01',12345,null]);
+    assert.ok(calls[0].sql.includes('c.id=$2 AND c.family_id=$3'));
+    assert.ok(calls[1].sql.includes('value_units IS NOT DISTINCT FROM $6::integer'));
+    await assert.rejects(addChildTrackingRecord({query:async()=>({rowCount:0,rows:[]})},familyActor,valid),e=>e.status===409);
+    const queries=[];
+    const ws=await workspace({query:async(sql)=>{queries.push(sql);return {rows:[]};}},pharmacistActor);
+    assert.deepEqual(ws.trackingRecords,[]);
+    assert.equal(queries.some(q=>q.includes('child_tracking_records')),false);
   });
 });
