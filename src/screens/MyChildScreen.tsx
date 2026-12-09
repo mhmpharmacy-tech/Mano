@@ -823,7 +823,7 @@ const LegacyMyChildScreen: React.FC = () => {
           className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-6 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
         >
           <Save className="h-4 w-4" />
-          <span>ذخیره پرونده کامل کودک</span>
+          <span>ذخیره مشخصات کودک</span>
         </button>
       </form>
 
