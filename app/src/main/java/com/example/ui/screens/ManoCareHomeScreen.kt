@@ -170,7 +170,8 @@ fun ManoCareHomeScreen(
       family = colors.lavender,
       testTag = "home_ask_pharmacist",
       onClick = onAskPharmacist,
-      HomeCareToolItem(
+    ),
+    HomeCareToolItem(
       titleFa = "بررسی علائم",
       subtitleFa = "مرور آموزشی علائم و نشانه‌های خطر",
       icon = Icons.Rounded.HealthAndSafety,
