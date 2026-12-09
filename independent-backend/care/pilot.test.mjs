@@ -595,6 +595,9 @@ try{
     return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
   });
   assert.equal(freshData.children.length,2);
+  assert.equal(freshData.profileRevisions.length,2);
+  assert.ok(freshData.profileRevisions.every(rev=>rev.childId===lostId));
+  assert.equal(freshData.profileRevisions[0].profileAlias,'ویرایش دوم آزمایشی');
   assert.equal(freshData.cases.length,2);
   assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
   assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
@@ -608,9 +611,12 @@ try{
     const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
     const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
       body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
-    return {children:ws.children.length,cases:ws.cases.length,status:denied.status};
+    const deniedRevision=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergen:null,reaction:null})});
+    return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
-  assert.deepEqual(isolation,{children:0,cases:0,status:409});
+  assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409});
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.child_profile_revisions WHERE child_id=$1',[lostId])).rows[0].n,2);
   // Exercise both absolute and inactivity expiry without waiting or touching real records.
   for(const expiry of ['idle','absolute']){
     const expiredToken=randomBytes(32).toString('base64url');
