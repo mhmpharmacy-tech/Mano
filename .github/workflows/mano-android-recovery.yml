@@ -7,6 +7,7 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - 'scripts/android-review-smoke.py'
+      - 'scripts/test-android-offline-readiness.py'
       - 'scripts/verify-android-release-apk.py'
       - 'scripts/test-android-release-apk.py'
       - 'scripts/prepare-android-review.py'
@@ -40,6 +41,8 @@ jobs:
           cache-disabled: true
       - name: Verify signed release evidence parser with synthetic fixtures
         run: python3 scripts/test-android-release-apk.py
+      - name: Test fail-closed emulator network preparation
+        run: python3 scripts/test-android-offline-readiness.py
       - name: Prefetch exact Robolectric Android runtimes with checksum verification
         run: bash scripts/prefetch-robolectric.sh "$RUNNER_TEMP/mano-robolectric"
       - name: Build and run Android unit tests with synthetic configuration
