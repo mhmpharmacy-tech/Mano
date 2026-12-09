@@ -210,18 +210,8 @@ export function recommendCheckpointWindow(ageMonths: number | null): Development
   if (ageMonths === null || !Number.isFinite(ageMonths) || ageMonths < 0) {
     return DEVELOPMENTAL_AGE_WINDOWS.find((w) => w.months === 12) ?? DEVELOPMENTAL_AGE_WINDOWS[0];
   }
-  if (ageMonths < 3) return DEVELOPMENTAL_AGE_WINDOWS[0]; // 2m
-  if (ageMonths < 5) return DEVELOPMENTAL_AGE_WINDOWS[1]; // 4m
-  if (ageMonths < 7.5) return DEVELOPMENTAL_AGE_WINDOWS[2]; // 6m
-  if (ageMonths < 10.5) return DEVELOPMENTAL_AGE_WINDOWS[3]; // 9m
-  if (ageMonths < 13.5) return DEVELOPMENTAL_AGE_WINDOWS[4]; // 12m
-  if (ageMonths < 16.5) return DEVELOPMENTAL_AGE_WINDOWS[5]; // 15m
-  if (ageMonths < 21) return DEVELOPMENTAL_AGE_WINDOWS[6]; // 18m
-  if (ageMonths < 27) return DEVELOPMENTAL_AGE_WINDOWS[7]; // 24m
-  if (ageMonths < 33) return DEVELOPMENTAL_AGE_WINDOWS[8]; // 30m
-  if (ageMonths < 42) return DEVELOPMENTAL_AGE_WINDOWS[9]; // 36m
-  if (ageMonths < 54) return DEVELOPMENTAL_AGE_WINDOWS[10]; // 48m
-  return DEVELOPMENTAL_AGE_WINDOWS[11]; // 60m
+  // For ages between checkpoints, use the last attained checklist age.
+  return [...DEVELOPMENTAL_AGE_WINDOWS].reverse().find((w) => w.months <= ageMonths) ?? DEVELOPMENTAL_AGE_WINDOWS[0];
 }
 
 export function getCheckpointWindowById(windowId: string): DevelopmentalAgeWindow {
@@ -256,7 +246,7 @@ export function summarizeWindowCheckpoints(
 
   if (state.regressionConcern) {
     summaryLinesFa.push(
-      'اولویت گفتگو با پزشک: والد نگرانی از افت یا از دست رفتن مهارت قبلی ثبت کرده است (نیازمند ارزیابی دقیق در ویزیت).',
+      'والد نگرانی از افت یا از دست رفتن مهارت قبلی ثبت کرده است؛ هرچه زودتر با پزشک اطفال تماس بگیرید و منتظر ویزیت دوره‌ای بعدی نمانید.',
     );
   }
   if (discussPrompts.length > 0) {
