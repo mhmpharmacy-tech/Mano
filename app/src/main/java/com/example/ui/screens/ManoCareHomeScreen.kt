@@ -162,6 +162,15 @@ fun ManoCareHomeScreen(
 
   val coreTools = listOf(
     HomeCareToolItem(
+      titleFa = "پرسش دارویی",
+      subtitleFa = "ثبت پیش‌نویس پرسش برای داروساز یا پزشک",
+      icon = Icons.Rounded.LocalPharmacy,
+      glyphKey = "NotebookPen",
+      group = "ابزارهای کلیدی",
+      family = colors.lavender,
+      testTag = "home_ask_pharmacist",
+      onClick = onAskPharmacist,
+      HomeCareToolItem(
       titleFa = "بررسی علائم",
       subtitleFa = "مرور آموزشی علائم و نشانه‌های خطر",
       icon = Icons.Rounded.HealthAndSafety,
@@ -274,18 +283,6 @@ fun ManoCareHomeScreen(
         family = colors.coral,
         testTag = "home_menu_skin",
         onClick = onSkin,
-      )
-    )
-    add(
-      HomeCareToolItem(
-        titleFa = "پرسش دارویی",
-        subtitleFa = "ثبت پیش‌نویس پرسش برای داروساز یا پزشک",
-        icon = Icons.Rounded.LocalPharmacy,
-        glyphKey = "NotebookPen",
-        group = "بیشتر",
-        family = colors.lavender,
-        testTag = "home_ask_pharmacist",
-        onClick = onAskPharmacist,
       )
     )
     if (onOpenCareCards != null) {
