@@ -63,6 +63,27 @@ def build(root=ROOT):
             path=mf.parent/r["file"]
             require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r["sha256"],"archive checksum mismatch")
             archives[key].append(str(path.relative_to(root)))
+    # Explicit historical private archive reports are evidence of reported acquisition,
+    # not locally validated bytes or permission to display. Do not change status precedence.
+    private_reports=defaultdict(list)
+    for report in (
+        "20261208-v119-batch03-result.json",
+        "20261208-v121-batch04-result.json",
+    ):
+        report_path=root/"docs/review/catalog-photo-discovery"/report
+        if not report_path.is_file():
+            continue
+        evidence=read(report_path)
+        require(all(type(evidence.get(k)) is int and evidence[k]==0 for k in
+                    ("clinicalApproved","publicationApproved","runtimeImported")),
+                "private report cannot claim approval")
+        require(evidence["accepted"]==len(evidence["entries"]),"private report count mismatch")
+        for entry in evidence["entries"]:
+            key=entry["productKey"]
+            require(key in by_key,"unknown private report product")
+            digest=entry.get("sha256")
+            require(isinstance(digest,str) and len(digest)==64 and all(ch in "0123456789abcdef" for ch in digest),"invalid private reported hash")
+            private_reports[key].append(dict(report=report,reportedSha256=digest,bytesVerifiedByInventory=False))
     screened={r["id"]:r["image"] for r in read(review/"family-photo-visual-screen.json")["entries"] if r["status"]=="single_product_packshot_candidate"}
     rows=[]
     for group,members in groups.items():
@@ -75,10 +96,10 @@ def build(root=ROOT):
                "archived_reference" if evidence else
                "screened_link" if any(r["visuallyScreened"] for r in links) else
                "unreviewed_link" if links else "needs_source")
-        rows.append(dict(group=list(group),members=[dict(key=p["key"],name=p["name"],category=p["group"],company=p.get("company"),productPages=list(dict.fromkeys(u for u in p["sources"] if https(u) and urlparse(u).hostname!="github.com")),sourceImage=sources[p["key"]],archiveFiles=archives.get(p["key"],[])) for p in members],status=state,imageLinks=links))
+        rows.append(dict(group=list(group),members=[dict(key=p["key"],name=p["name"],category=p["group"],company=p.get("company"),productPages=list(dict.fromkeys(u for u in p["sources"] if https(u) and urlparse(u).hostname!="github.com")),sourceImage=sources[p["key"]],archiveFiles=archives.get(p["key"],[]),privateArchiveReports=private_reports.get(p["key"],[])) for p in members],status=state,imageLinks=links))
     counts=Counter(r["status"] for r in rows)
     require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
-    return dict(schemaVersion=1,mode="source_acquisition_review_only",catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
+    return dict(schemaVersion=1,mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. needs_source means no source in these registries, not proof of no image.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
