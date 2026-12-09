@@ -199,3 +199,16 @@ export function compactCardRepresentative(entry:CompactCatalogEntry):UnifiedProd
  const preferred=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys;
  return exact.find(p=>preferred.includes(p.key))??exact[0];
 }
+
+/** Clinical linkage counts for the owner-visible internal desk only, never approval counts. */
+export function ownerScopedClinicalCoverage() {
+ if(!registryValid)return null;
+ const rows=unifiedProductReview.items;
+ const visible=ownerCatalogVisibleProducts(rows);
+ const eligible=rows.filter(p=>['medicine','supplement','cough'].includes(p.group));
+ const active=eligible.filter(p=>isOwnerCatalogVisible(p.key));
+ const excluded=eligible.filter(p=>!isOwnerCatalogVisible(p.key));
+ const linked=active.filter(p=>ingredientReviewFor(p)!==null).length;
+ const excludedLinked=excluded.filter(p=>ingredientReviewFor(p)!==null).length;
+ return {sourceRecords:rows.length,visibleRecords:visible.length,excludedRecords:rows.length-visible.length,eligible:active.length,linked,pending:active.length-linked,excludedLinked,excludedPending:excluded.length-excludedLinked};
+}
