@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -103,8 +104,8 @@ fun FeverDoseCalculatorScreen(
     mutableStateOf(childProfile?.weightKgText ?: "")
   }
   var doseNoteText by remember { mutableStateOf("") }
-  var actualDoseAmount by remember(selectedFormulation) { mutableStateOf("") }
-  var actualDoseTime by remember(selectedFormulation) { mutableStateOf("") }
+  var actualDoseAmount by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf("") }
+  var actualDoseTime by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf("") }
 
   LaunchedEffect(prefillFormulationId) {
     val found = LiquidFormulationId.entries.firstOrNull { it.id == prefillFormulationId }
@@ -122,6 +123,7 @@ fun FeverDoseCalculatorScreen(
       )
     }
 
+  var labelConfirmed by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf(false) }
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -155,7 +157,7 @@ fun FeverDoseCalculatorScreen(
       item {
         ManoCarePageIntro(
           titleFa = "اندازه‌گیری دقیق با سرنگ مدرج",
-          descriptionFa = "محاسبه کاملاً قطعی بر اساس سن، وزن و غلظت بطری؛ جایگزین دستور پزشک نیست.",
+          descriptionFa = "نمایش آموزشی بر اساس سن، وزن و غلظت تأییدشده بطری؛ جایگزین دستور پزشک نیست.",
           icon = Icons.Rounded.Medication,
           accent = tealAccent,
         )
@@ -247,6 +249,21 @@ fun FeverDoseCalculatorScreen(
       }
 
       if (!evaluation.isBlocked) {
+        item {
+          SectionCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Checkbox(
+                checked = labelConfirmed,
+                onCheckedChange = { labelConfirmed = it },
+                modifier = Modifier.testTag("dose_calc_confirm_label"),
+              )
+              Text("سن، وزن اندازه‌گیری‌شده و غلظت واقعی روی بطری را تطبیق داده‌ام.", style = MaterialTheme.typography.bodySmall)
+            }
+          }
+        }
+      }
+
+      if (!evaluation.isBlocked && labelConfirmed) {
         item {
           SectionCard(modifier = Modifier.testTag("dose_calc_syringe_preview_card")) {
             Text(
