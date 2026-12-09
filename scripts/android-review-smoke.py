@@ -29,6 +29,7 @@ def capture_failure(path):
     for suffix, command in [
         (".anr.txt", ("shell", "dumpsys", "activity", "lastanr")),
         (".focus.txt", ("shell", "dumpsys", "window", "windows")),
+        (".connectivity.txt", ("shell", "dumpsys", "connectivity")),
         (".events.txt", ("logcat", "-d", "-b", "events", "-b", "crash",
                          "-s", "am_anr", "am_crash", "AndroidRuntime")),
     ]:
@@ -83,23 +84,33 @@ def wait_for_device_ready():
     raise RuntimeError("Android UI readiness was not established before APK install")
 
 
+def offline_state(airplane, wifi, connectivity):
+    # mobile_data is a saved user preference, not proof of an active radio.
+    # Airplane mode plus disabled Wi-Fi and no active default network is
+    # required. Missing or ambiguous connectivity output is a failure.
+    defaults = [line.partition(":")[2].strip()
+                for line in connectivity.splitlines()
+                if line.strip().lower().startswith("active default network:")]
+    return (airplane.strip() == "1" and wifi.strip() == "0"
+            and len(defaults) == 1 and defaults[0].strip().lower() == "none")
+
+
 def disable_network():
-    # Android's telephony service can still be initializing after boot.
-    # Require both commands to succeed and both settings to confirm disabled.
-    # Never continue with an unverified network state.
     last_error = "network state not confirmed"
     for attempt in range(3):
         try:
+            adb("shell", "cmd", "connectivity", "airplane-mode", "enable", timeout=15)
             adb("shell", "svc", "wifi", "disable", timeout=15)
-            adb("shell", "svc", "data", "disable", timeout=15)
             for _ in range(5):
-                wifi = adb("shell", "settings", "get", "global", "wifi_on", timeout=8).strip()
-                data = adb("shell", "settings", "get", "global", "mobile_data", timeout=8).strip()
-                if wifi == "0" and data == "0":
-                    print("Wi-Fi and mobile data disabled and verified", flush=True)
+                airplane = adb("shell", "settings", "get", "global", "airplane_mode_on", timeout=8)
+                wifi = adb("shell", "settings", "get", "global", "wifi_on", timeout=8)
+                connectivity = adb("shell", "dumpsys", "connectivity", timeout=15)
+                if offline_state(airplane, wifi, connectivity):
+                    print("Airplane mode, disabled Wi-Fi and no active default network verified", flush=True)
                     return
+                last_error = ("Offline state unconfirmed: airplane=" + repr(airplane.strip())
+                              + ", wifi=" + repr(wifi.strip()))
                 time.sleep(2)
-            last_error = "Wi-Fi or mobile data setting did not confirm disabled"
         except (subprocess.SubprocessError, OSError) as error:
             last_error = str(error)
         if attempt < 2:

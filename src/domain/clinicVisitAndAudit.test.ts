@@ -13,6 +13,7 @@ import {
   buildVerificationAuditDigestFa,
   filterMedicationVerificationAudit,
 } from './medicationVerificationAudit.ts';
+import { buildTimelineSnapshot } from './feverDoseTimelineEngine.ts';
 import { buildPharmacyClinicSummary, type PharmacyClinicSummaryData } from './pharmacyClinicSummary.ts';
 import type { ChildProfile, TimelineDosePoint, TimelineTempPoint } from './models.ts';
 
@@ -236,29 +237,7 @@ test('buildPharmacyClinicSummary and buildClinicVisitSheet include and escape pa
   const summary = buildPharmacyClinicSummary({
     childProfile: profile,
     birthDateEpochMs: null,
-    timelineSnapshot: {
-      tempPoints: [],
-      dosePoints: [],
-      peakTemp24h: null,
-      acetaminophenStatus: {
-        medFamilyLabelFa: 'استامینوفن',
-        dosesLast24h: 0,
-        maxDoses24h: 4,
-        nextSafeDoseTimeLabelFa: null,
-        statusMessageFa: '',
-        recordedMass: { status: 'none', mg: null, labelFa: '' },
-        recordedWeightMass: { status: 'none', mgPerKg: null, labelFa: '' },
-      },
-      ibuprofenStatus: {
-        medFamilyLabelFa: 'ایبوپروفن',
-        dosesLast24h: 0,
-        maxDoses24h: 3,
-        nextSafeDoseTimeLabelFa: null,
-        statusMessageFa: '',
-        recordedMass: { status: 'none', mg: null, labelFa: '' },
-        recordedWeightMass: { status: 'none', mgPerKg: null, labelFa: '' },
-      },
-    },
+    timelineSnapshot: buildTimelineSnapshot([], [], Date.UTC(2026, 11, 8, 12, 0, 0)),
   });
 
   assert.ok(summary.pastMedicalHistoryFa?.includes('تشنج تب‌دار قبلی'));

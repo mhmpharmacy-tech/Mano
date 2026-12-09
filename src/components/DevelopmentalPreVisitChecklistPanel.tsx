@@ -82,6 +82,10 @@ export const DevelopmentalPreVisitChecklistPanel: React.FC<{
     [activeWindow, state],
   );
 
+  if (childAgeMonths === null || !Number.isFinite(childAgeMonths) || childAgeMonths < 2 || childAgeMonths >= 72) {
+    return <p role="note" className="text-xs leading-6 text-[var(--mano-muted)]">برای چک‌لیست تکامل، سن معتبر ۲ ماه تا پایان ۵ سالگی لازم است. اگر درباره تکامل یا از دست رفتن مهارت نگرانی دارید، هرچه زودتر با پزشک اطفال تماس بگیرید.</p>;
+  }
+
   return (
     <section
       className="space-y-4 rounded-[22px] border border-[var(--mano-info-border)] bg-[var(--mano-surface)] p-5 shadow-sm"
@@ -97,7 +101,7 @@ export const DevelopmentalPreVisitChecklistPanel: React.FC<{
             آماده‌سازی مشاهده‌های والد برای معاینه دوره {activeWindow.labelFa}
           </h2>
           <p className="text-xs leading-6 text-[var(--mano-muted)]">
-            {summary.nonDiagnosticDisclaimerFa}
+            {summary.nonDiagnosticDisclaimerFa} برای کودکی که بیش از سه هفته زودتر متولد شده، سن اصلاح‌شده باید با پزشک تعیین شود. این فهرست گزیده است و معادل ابزار استاندارد غربالگری نیست.
           </p>
         </div>
 
@@ -115,7 +119,7 @@ export const DevelopmentalPreVisitChecklistPanel: React.FC<{
       {/* Age Checkpoint Window Chips */}
       <div className="space-y-1.5">
         <div className="text-xs font-bold text-[var(--mano-ink)]">
-          انتخاب پنجره سنی ویزیت ({childAgeMonths !== null ? `پیشنهاد خودکار بر اساس سن ${toPersianDigits(Math.round(childAgeMonths))} ماه: ${recommendedWindow.labelFa}` : 'پنجره مناسب سن کودک را انتخاب کنید'}):
+          انتخاب پنجره سنی ویزیت ({childAgeMonths !== null ? `پیشنهاد خودکار بر اساس سن ${toPersianDigits(Math.floor(childAgeMonths))} ماه: ${recommendedWindow.labelFa}` : 'پنجره مناسب سن کودک را انتخاب کنید'}):
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1">
           {DEVELOPMENTAL_AGE_WINDOWS.map((win) => {
@@ -190,7 +194,7 @@ export const DevelopmentalPreVisitChecklistPanel: React.FC<{
         <SeverityAlert
           severity="danger"
           title="اولویت طرح در ویزیت پزشک ثبت شد"
-          body="پسرفت یا از دست رفتن مهارت قبلی با تأخیر عادی متفاوت است؛ توصیه می‌شود در اولین نوبت پزشک اطفال این مورد را به‌طور مشخص مطرح کنید. این هشدار به برگه ویزیت PDF اضافه می‌شود."
+          body="پسرفت یا از دست رفتن مهارت قبلی با تأخیر عادی متفاوت است؛ هرچه زودتر با پزشک اطفال تماس بگیرید و منتظر ویزیت دوره‌ای بعدی نمانید. این هشدار به برگه ویزیت PDF اضافه می‌شود."
           testId="developmental-regression-alert"
         />
       ) : null}

@@ -25,28 +25,43 @@ class NetworkReadinessTests(unittest.TestCase):
                 evidence.assert_not_called()
             return adb
 
-    def test_confirms_both_disabled(self):
-        adb = self.run_case(["", "", "0", "0"])
-        self.assertEqual(adb.call_count, 4)
+    def test_confirms_offline_state(self):
+        adb = self.run_case(["", "", "1", "0", "Active default network: none\n"])
+        self.assertEqual(adb.call_count, 5)
 
-    def test_retries_unavailable_telephony_service(self):
-        error = subprocess.CalledProcessError(20, ["adb", "shell", "svc", "data", "disable"])
-        adb = self.run_case(["", error, "", "", "0", "0"])
+    def test_retries_unavailable_service(self):
+        error = subprocess.CalledProcessError(20, ["adb"])
+        adb = self.run_case([error, "", "", "1", "0", "Active default network: none"])
         self.assertEqual(adb.call_count, 6)
 
-    def test_rejects_unconfirmed_mobile_data(self):
+    def test_rejects_active_default(self):
+        self.assertFalse(smoke.offline_state("1", "0", "Active default network: 100"))
+
+    def test_rejects_missing_or_ambiguous_connectivity(self):
+        for output in ["", "Permission Denial", "Active default network: none\nActive default network: 100"]:
+            self.assertFalse(smoke.offline_state("1", "0", output))
+
+    def test_rejects_enabled_wifi_or_unconfirmed_airplane_mode(self):
+        for airplane, wifi in [("1", "1"), ("0", "0"), ("null", "0"), ("1", "null")]:
+            self.assertFalse(smoke.offline_state(airplane, wifi, "Active default network: none"))
+
+    def test_rejects_persistent_active_default(self):
         def respond(*args, **kwargs):
-            return "null" if args[-1] == "mobile_data" else "0"
+            if args[-1] == "airplane_mode_on":
+                return "1"
+            if args[-1] == "wifi_on":
+                return "0"
+            if args[-2:] == ("dumpsys", "connectivity"):
+                return "Active default network: 100"
+            return ""
         adb = self.run_case(respond, expected_failure=True)
-        self.assertEqual(adb.call_count, 36)
+        self.assertEqual(adb.call_count, 51)
 
     def test_rejects_repeated_command_failure(self):
         def respond(*args, **kwargs):
-            if args == ("shell", "svc", "data", "disable"):
-                raise subprocess.CalledProcessError(20, ["adb"])
-            return ""
+            raise subprocess.CalledProcessError(20, ["adb"])
         adb = self.run_case(respond, expected_failure=True)
-        self.assertEqual(adb.call_count, 6)
+        self.assertEqual(adb.call_count, 3)
 
 
 if __name__ == "__main__":

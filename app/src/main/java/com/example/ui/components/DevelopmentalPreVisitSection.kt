@@ -60,6 +60,10 @@ fun DevelopmentalPreVisitSection(
   onAttachToVisitPdf: (digestTitleFa: String, linesFa: List<String>) -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  if (childAgeMonths == null || !childAgeMonths.isFinite() || childAgeMonths < 2.0 || childAgeMonths >= 72.0) {
+    Text("برای چک‌لیست تکامل، سن معتبر ۲ ماه تا پایان ۵ سالگی لازم است. در صورت نگرانی از تکامل یا از دست رفتن مهارت، هرچه زودتر با پزشک اطفال تماس بگیرید.", style = MaterialTheme.typography.bodySmall, modifier = modifier)
+    return
+  }
   val recommendedWindow = remember(childAgeMonths) { DevelopmentalCheckpoints.recommendWindow(childAgeMonths) }
   var selectedWindowId by rememberSaveable(recommendedWindow.id) { mutableStateOf(recommendedWindow.id) }
   val activeWindow = remember(selectedWindowId) { DevelopmentalCheckpoints.windowById(selectedWindowId) }
@@ -84,7 +88,7 @@ fun DevelopmentalPreVisitSection(
           fontWeight = FontWeight.ExtraBold,
         )
         Text(
-          text = summary.nonDiagnosticDisclaimerFa,
+          text = summary.nonDiagnosticDisclaimerFa + " برای کودکی که بیش از سه هفته زودتر متولد شده، سن اصلاح‌شده باید با پزشک تعیین شود. این فهرست گزیده است و معادل ابزار استاندارد غربالگری نیست.",
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -231,7 +235,7 @@ fun DevelopmentalPreVisitSection(
       SeverityAlert(
         severity = AlertSeverity.DANGER,
         title = "اولویت طرح در ویزیت پزشک ثبت شد",
-        body = "از دست رفتن مهارت قبلی با تأخیر معمول متفاوت است؛ حتماً در اولین نوبت با پزشک اطفال مطرح شود.",
+        body = "از دست رفتن مهارت قبلی با تأخیر معمول متفاوت است؛ هرچه زودتر با پزشک اطفال تماس بگیرید و منتظر ویزیت دوره‌ای بعدی نمانید.",
         modifier = Modifier.testTag("developmental_regression_alert"),
       )
     }
