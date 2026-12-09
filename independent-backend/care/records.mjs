@@ -70,6 +70,25 @@ export async function addChildProfileRevision(client, actor, body) {
     AND allergen IS NOT DISTINCT FROM $9::text AND reaction IS NOT DISTINCT FROM $10::text AND allergies=$11::jsonb`,values);
 }
 
+export async function addChildTrackingRecord(client, actor, body) {
+  requireValue(actor.role === 'family',403,'NOT_ALLOWED');
+  fields(body,['id','childId','kind','eventDate','valueUnits','vaccineLabel']);
+  requireValue(['weight','height','vaccine'].includes(body.kind));
+  const eventDate=optionalProfileDate(body.eventDate);
+  requireValue(eventDate!==null);
+  const measurement=body.valueUnits;
+  const vaccine=body.kind==='vaccine';
+  requireValue(vaccine ? measurement===null : Number.isInteger(measurement) && measurement>=1 && measurement<=(body.kind==='weight'?300000:2500));
+  requireValue(vaccine || body.vaccineLabel===null);
+  const label=vaccine?textField(body.vaccineLabel,120):null;
+  const values=[idField(body.id),idField(body.childId),actor.id,body.kind,eventDate,measurement,label];
+  const inserted=await client.query(`INSERT INTO mano_care.child_tracking_records(id,child_id,family_id,kind,event_date,value_units,vaccine_label)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7 FROM mano_care.children c WHERE c.id=$2 AND c.family_id=$3
+    ON CONFLICT(id) DO NOTHING`,values);
+  await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.child_tracking_records WHERE id=$1 AND child_id=$2 AND family_id=$3
+    AND kind=$4 AND event_date=$5::date AND value_units IS NOT DISTINCT FROM $6::integer AND vaccine_label IS NOT DISTINCT FROM $7::text`,values);
+}
+
 export async function requestCare(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
   fields(body, ['id','childId','pharmacyId','question','consent']);
@@ -256,5 +275,10 @@ export async function workspace(client, actor) {
       created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
       FROM mano_care.child_profile_revisions WHERE family_id=$1) recent
     WHERE rank<=5 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];
-  return { children, pharmacies, cases, labs, followups, profileRevisions };
+  const trackingRecords = actor.role==='family' ? (await client.query(`SELECT id,"childId",kind,"eventDate","valueUnits","vaccineLabel","createdAt"
+    FROM (SELECT id,child_id AS "childId",kind,event_date::text AS "eventDate",value_units AS "valueUnits",vaccine_label AS "vaccineLabel",
+      created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
+      FROM mano_care.child_tracking_records WHERE family_id=$1) recent
+    WHERE rank<=30 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];
+  return { children, pharmacies, cases, labs, followups, profileRevisions, trackingRecords };
 }
