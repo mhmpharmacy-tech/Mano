@@ -254,11 +254,27 @@ try{
   assert.equal((await retryRequest).postDataJSON().id,lostId);
   await profile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
   await profile.getByText('افزودن فرزند دیگر',{exact:true}).waitFor();
+  await profile.getByText(/تاریخ ثبت سن:/).waitFor();
+  const recordedAge = await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+    return ws.children[0].ageRecordedAt;
+  });
+  const storedAge = (await admin.query('SELECT created_at FROM mano_care.children WHERE id=$1',[lostId])).rows[0].created_at;
+  assert.equal(new Date(recordedAge).toISOString(),new Date(storedAge).toISOString());
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
   console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
+  const caseAgeRecordedAt = await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+    return ws.cases[0].ageRecordedAt;
+  });
+  assert.equal(new Date(caseAgeRecordedAt).toISOString(),new Date(recordedAge).toISOString());
   // A verified pharmacist in another pharmacy must not see or modify an active case.
   const otherPharmacy=await operate(admin,'pharmacy',{name:'داروخانه دوم آزمایشی'});
   const otherStaff=await operate(admin,'pharmacist',{label:'داروساز دوم آزمایشی',pharmacyId:otherPharmacy.id,verificationRef:'TEST-ONLY'});
