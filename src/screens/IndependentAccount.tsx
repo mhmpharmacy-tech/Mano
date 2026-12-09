@@ -356,10 +356,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.weightDate = weightDate;
       body.birthDate = String(body.birthDate ?? '').trim() || null;
       body.profileAlias = String(body.profileAlias ?? '').trim();
-      body.allergen = body.allergyStatus === 'reported' ? String(body.allergen ?? '').trim() : null;
-      body.reaction = body.allergyStatus === 'reported' ? String(body.reaction ?? '').trim() || null : null;
+      const entries = new FormData(form);
+      const names = entries.getAll('allergen').map(value=>String(value).trim());
+      const reactions = entries.getAll('reaction').map(value=>String(value).trim() || null);
+      const allergies = body.allergyStatus === 'reported' ? names.map((allergen,i)=>({allergen,reaction:reactions[i] ?? null})) : [];
+      if (!body.profileAlias || (body.allergyStatus === 'reported' && (allergies.length<1 || allergies.length>20 || names.length!==reactions.length || allergies.some(item=>!item.allergen)))) { setNotice('لقب و نام تمام مواد حساسیت‌زا را وارد کنید.'); return; }
+      if (new Set(allergies.map(item=>item.allergen.normalize('NFKC').toLocaleLowerCase('fa-IR'))).size!==allergies.length) { setNotice('مواد حساسیت‌زا را بدون تکرار ثبت کنید.'); return; }
+      body.allergies = allergies;
+      delete body.allergen;
+      delete body.reaction;
       delete body.weightKg;
-      if (!body.profileAlias || (body.allergyStatus === 'reported' && !body.allergen)) { setNotice('لقب و در صورت گزارش حساسیت، ماده حساسیت‌زا را وارد کنید.'); return; }
     }
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
