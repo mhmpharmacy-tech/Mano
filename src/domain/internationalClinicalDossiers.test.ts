@@ -18,6 +18,7 @@ test('83 pending keys have exactly one locked review-only dossier; 327 linked pr
   assert.equal(queue.counts.pending, 83);
   assert.equal(registry.dossiers.length, 33);
   assert.equal(new Set(actual).size, 83);
+  assert.ok(registry.policy.includes(`${new Set(actual).size} pending product keys, ${registry.dossiers.length} draft dossiers.`));
   assert.deepEqual(actual, expected);
   assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
   const pending = new Set(expected);
