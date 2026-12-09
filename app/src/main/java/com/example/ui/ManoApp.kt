@@ -1856,7 +1856,7 @@ fun ManoApp(
                   },
                   onSetParentVerified = syrupScannerVm::setParentVerified,
                   onRefreshChildContext = { syrupScannerVm.refreshChildContext(effectiveChildProfile, resolvedChildBirthDateEpochMs) },
-                  onConfirmSaveAndOpen3D = { formulationId, drugNameFa, _ ->
+                  onConfirmSaveAndOpen3D = { formulationId, _, _ ->
                     val confirmedScan = syrupScannerVm.buildConfirmedSavedScan()
                     if (confirmedScan != null) {
                       viewModel.saveLocalSyrupScan(confirmedScan, toastFa = "")
@@ -1864,14 +1864,17 @@ fun ManoApp(
                       if (currentUser != null && activeCloudVm != null) {
                         activeCloudVm.upsertSyrupScan(confirmedScan)
                       }
-                    }
-                    navController.navigate(
-                      FeverDoseCalculatorRoute(
-                        prefillFormulationId = formulationId,
-                        prefillScannedDrugFa = drugNameFa,
-                      )
-                    ) {
-                      launchSingleTop = true
+                      if (confirmedScan.matchedFormulationId == formulationId &&
+                        com.example.domain.util.LiquidFormulationId.entries.any { it.id == formulationId }) {
+                        navController.navigate(
+                          FeverDoseCalculatorRoute(
+                            prefillFormulationId = formulationId,
+                            prefillScannedDrugFa = confirmedScan.drugNameFa,
+                          )
+                        ) {
+                          launchSingleTop = true
+                        }
+                      }
                     }
                   },
                   onConfirmSaveOnly = {
