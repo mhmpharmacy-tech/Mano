@@ -88,8 +88,9 @@ def offline_state(airplane, wifi, connectivity):
     # mobile_data is a saved user preference, not proof of an active radio.
     # Airplane mode plus disabled Wi-Fi and no active default network is
     # required. Missing or ambiguous connectivity output is a failure.
-    defaults = re.findall(r"^\\s*Active default network:\\s*([^\\r\\n]+)$",
-                          connectivity, flags=re.MULTILINE | re.IGNORECASE)
+    defaults = [line.partition(":")[2].strip()
+                for line in connectivity.splitlines()
+                if line.strip().lower().startswith("active default network:")]
     return (airplane.strip() == "1" and wifi.strip() == "0"
             and len(defaults) == 1 and defaults[0].strip().lower() == "none")
 
