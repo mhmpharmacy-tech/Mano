@@ -176,6 +176,45 @@ class ManoSyrupScannerViewModelTest {
   }
 
   @Test
+  fun mismatchedStrengthAndFormNeverSelectCalibratedDose() {
+    val vm = ManoSyrupScannerViewModel(gateway = ManoRestrictedAiGateway(transport = object : AiGatewayTransport {
+      override suspend fun generateStructuredJson(request: AiTransportRequest): String = "{}"
+    }))
+    vm.selectCalibratedPreset(LiquidFormulationId.CETIRIZINE_SYRUP_5_5, sampleChild, null)
+    vm.updateStrength(10.0, 5.0, sampleChild, null)
+    var review = (vm.uiState.value as SyrupScannerUiState.Review).analysis
+    assertEquals("CUSTOM_UNVERIFIED", review.matchedFormulationId)
+    assertNull(review.dosePreview)
+    vm.updateStrength(5.0, 5.0, sampleChild, null)
+    vm.editExtraction(dosageForm = "UNKNOWN", childProfile = sampleChild)
+    review = (vm.uiState.value as SyrupScannerUiState.Review).analysis
+    assertEquals("CUSTOM_UNVERIFIED", review.matchedFormulationId)
+    vm.updateStrength(Double.POSITIVE_INFINITY, 5.0, sampleChild, null)
+    vm.setParentVerified(true)
+    assertNull(vm.buildConfirmedSavedScan())
+  }
+
+  @Test
+  fun savedScanRatioMustAgreeAndChildContextInvalidatesConfirmation() {
+    val vm = ManoSyrupScannerViewModel(gateway = ManoRestrictedAiGateway(transport = object : AiGatewayTransport {
+      override suspend fun generateStructuredJson(request: AiTransportRequest): String = "{}"
+    }))
+    vm.selectCalibratedPreset(LiquidFormulationId.CETIRIZINE_SYRUP_5_5, sampleChild, null)
+    vm.setParentVerified(true)
+    val saved = requireNotNull(vm.buildConfirmedSavedScan())
+    vm.refreshChildContext(sampleChild.copy(weightKgText = "13"), null)
+    assertFalse((vm.uiState.value as SyrupScannerUiState.Review).analysis.parentVerified)
+    assertNull(vm.buildConfirmedSavedScan())
+    vm.loadSavedScan(saved.copy(mgPerMl = 2.0), sampleChild, null)
+    val review = (vm.uiState.value as SyrupScannerUiState.Review).analysis
+    assertEquals("CUSTOM_UNVERIFIED", review.matchedFormulationId)
+    assertNull(review.mgPerMl)
+    assertNull(review.dosePreview)
+    vm.setParentVerified(true)
+    assertNull(vm.buildConfirmedSavedScan())
+  }
+
+  @Test
   fun modelCatalog_defaultsToGemini4HydrogenAndSupportsLiteFallback() {
     val catalog = ModelCatalog()
     assertEquals("gemini-4-hydrogen", ModelCatalog.DEFAULT_VISION_MODEL)
