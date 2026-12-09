@@ -81,6 +81,13 @@ class ExpectedRecoveryAndPhase2Test {
     val verified = ProductDisambiguation.resolveAssetProvenance("var_iron_sideral")
     assertEquals(AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
 
+    val quarantinedFerrofort = ProductDisambiguation.resolveAssetProvenance("var_iron_ferrofort", hasEducationalDrawable = true)
+    assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, quarantinedFerrofort.kind)
+    assertTrue(quarantinedFerrofort.detailFa.contains("واترمارک"))
+
+    val quarantinedPediabest = ProductDisambiguation.resolveAssetProvenance("supp_iron_pediabest", hasEducationalDrawable = true)
+    assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, quarantinedPediabest.kind)
+
     val educational =
       ProductDisambiguation.resolveAssetProvenance(
         productIdOrSlug = "acetaminophen-pediatric",

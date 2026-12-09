@@ -3,6 +3,11 @@ import { Copy, FileText, Loader2, Save, XCircle } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { buildChildContextSummaryFa, buildDoctorVisitPrompt } from '../domain/promptBuilders.ts';
 import { formatTempC } from '../domain/feverDoseTimelineEngine.ts';
+import { resolveClinicalAge } from '../domain/clinicalAge.ts';
+import {
+  recommendCheckpointWindow,
+  summarizeWindowCheckpoints,
+} from '../domain/developmentalCheckpoints.ts';
 import type { GatewayResponseMeta } from '../domain/aiGatewayContracts.ts';
 import {
   ApiClientError,
@@ -21,7 +26,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
   defaultComplaintFa = '',
   selectedSymptomsFa = [],
 }) => {
-  const { childProfile, timelineSnapshot, saveVisitDraft, notify } = useMano();
+  const { childProfile, vaccineBirthDateEpochMs, timelineSnapshot, developmentalPreVisit, saveVisitDraft, notify } = useMano();
   const [complaint, setComplaint] = useState(defaultComplaintFa);
   const [parentNotes, setParentNotes] = useState('');
   const [loading, setLoading] = useState(false);
@@ -144,6 +149,25 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
             placeholder="مثلاً زمان شروع علائم، میزان ادرار یا سوال درباره تغییر شربت..."
             className="mt-1.5 w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm"
           />
+          {Object.keys(developmentalPreVisit.statuses).length > 0 ||
+          developmentalPreVisit.regressionConcern ? (
+            <button
+              type="button"
+              onClick={() => {
+                const age = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+                const summary = summarizeWindowCheckpoints(
+                  recommendCheckpointWindow(age.ageMonths),
+                  developmentalPreVisit,
+                );
+                const snippet = summary.summaryLinesFa.slice(0, 3).join(' | ');
+                setParentNotes((prev) => (prev.trim() ? `${prev.trim()}\n${snippet}` : snippet));
+                notify('خلاصه چک‌لیست تکامل به یادداشت ویزیت اضافه شد.', 'success');
+              }}
+              className="mt-2 inline-flex min-h-[38px] items-center rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)]"
+            >
+              درج خلاصه چک‌لیست تکامل ثبت‌شده در یادداشت
+            </button>
+          ) : null}
         </div>
 
         <div className="flex flex-wrap gap-2">

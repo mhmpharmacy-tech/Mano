@@ -112,6 +112,12 @@ test('preview entry avoids innerHTML and dangerous DOM string sinks', () => {
 test('my child profile exposes privacy notice, local backup, visit drafts, scan counters, and quick navigation actions', async () => {
   const myChild = await readFile(new URL('../src/screens/MyChildScreen.tsx', import.meta.url), 'utf8');
   assert.match(myChild, /data-testid="my-child-screen"/);
+  assert.match(myChild, /data-testid="child-past-history-input"/);
+  assert.match(myChild, /data-testid="child-current-meds-input"/);
+  assert.match(myChild, /data-testid="child-birthdate-input"/);
+  assert.match(myChild, /testId="child-weight-error"/);
+  assert.match(myChild, /ALLERGY_QUICK_CHIPS_FA/);
+  assert.match(myChild, /PAST_HISTORY_QUICK_CHIPS_FA/);
   assert.match(myChild, /<LocalBackupPanel\b/);
   assert.match(myChild, /<OnlineAccountPanel\b/);
   assert.match(myChild, /toPersianDigits\(savedVisitDrafts\.length\)/);

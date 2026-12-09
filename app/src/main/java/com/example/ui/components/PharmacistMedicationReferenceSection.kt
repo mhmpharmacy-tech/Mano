@@ -378,5 +378,7 @@ fun PharmacistMedicationReferenceContent(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
     }
+
+    MedicationVerificationAuditCard(onShowFeedback = {})
   }
 }

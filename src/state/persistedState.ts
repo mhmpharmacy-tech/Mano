@@ -1,4 +1,5 @@
 import type { CareCardEntry, ChildProfile, GrowthMeasurementEntry, NutritionPlan, PharmacistConsultation, SavedCareFollowUpRecord, SavedLabReviewRecord, SavedSyrupScan, SavedVisitDraft, TimelineDosePoint, TimelineTempPoint, VaccineRecord, VaccineReminderSettings } from '../domain/models.ts';
+import type { DevelopmentalPreVisitState } from '../domain/developmentalCheckpoints.ts';
 import type { ClinicalSignOffRecord } from '../domain/pharmacotherapyKb.ts';
 import { createDefaultTreatmentPlan, normalizePlanForToday, type PediatricTreatmentPlan } from '../domain/treatmentPlan.ts';
 import { currentStorageEpoch, LEGACY_EPOCH, readLocalSnapshot, type LocalStoragePort } from './localPersistence.ts';
@@ -37,6 +38,7 @@ export interface PersistedState {
   savedLabReviews: SavedLabReviewRecord[];
   savedCareFollowUps: SavedCareFollowUpRecord[];
   clinicalSignOffs: ClinicalSignOffRecord[];
+  developmentalPreVisit?: DevelopmentalPreVisitState;
 }
 
 function defaultChildProfile(): ChildProfile {
@@ -50,6 +52,8 @@ function defaultChildProfile(): ChildProfile {
     birthDateEpochMs: null,
     weightKgText: '',
     allergiesFa: '',
+    pastMedicalHistoryFa: '',
+    currentMedsFa: '',
     updatedAtLabelFa: 'پروفایل آماده ثبت',
   };
 }
@@ -83,6 +87,11 @@ export function createInitialPersistedState(storageEpoch = LEGACY_EPOCH): Persis
     savedLabReviews: [],
     savedCareFollowUps: [],
     clinicalSignOffs: [],
+    developmentalPreVisit: {
+      statuses: {},
+      regressionConcern: false,
+      parentNotesFa: '',
+    },
   };
 }
 
@@ -141,6 +150,8 @@ const persistedShape = shape({
     weightKgText: 'string', allergiesFa: 'string', updatedAtLabelFa: 'string',
     ageMonthsExact: optional(nullable('number')), sex: optional(nullable('string')),
     birthDateEpochMs: optional(nullable('number')),
+    pastMedicalHistoryFa: optional('string'),
+    currentMedsFa: optional('string'),
   }),
   feverLogs: list(shape({ id: 'string', tempCelsius: 'number', timestampMs: 'number', timeLabelFa: 'string', siteFa: 'string', caregiverFa: 'string', noteFa: 'string', recordedAtMs: optional('number'), isSyncedCloud: optional('boolean') })),
   doseLogs: list(shape({ id: 'string', medicationSlug: 'string', medicationNameFa: 'string', dosageFormFa: 'string', volumeMlText: 'string', reportedLiquidLabel: optional(nullable(shape({ ingredient: 'string', strengthMg: 'number', perMl: 'number', provenance: 'string', weightAtDoseKg: optional('number') }))), timestampMs: 'number', givenAtLabelFa: 'string', noteFa: 'string', recordedAtMs: optional('number'), isSyncedCloud: optional('boolean') })),
@@ -161,6 +172,7 @@ const persistedShape = shape({
   savedLabReviews: optional(list(shape({ id: 'string', panelId: 'string', panelTitleFa: 'string', urgency: 'string', headlineFa: 'string', childAliasFa: 'string', labDateFa: 'string', summaryTextFa: 'string', activeRedFlagsFa: stringList, createdAtMs: 'number', createdAtLabelFa: 'string' }))),
   savedCareFollowUps: optional(list(shape({ id: 'string', careCardTitleFa: 'string', symptomTrend: 'string', adherence: 'string', actionLevel: 'string', headlineFa: 'string', adverseFlagsFa: stringList, parentNoteFa: 'string', handoffSummaryFa: 'string', sentToPharmacistQueue: 'boolean', createdAtMs: 'number', createdAtLabelFa: 'string' }))),
   clinicalSignOffs: optional(list(shape({ id: 'string', drugId: 'string', kbRevision: 'string', contentFingerprint: 'string', reviewerNameFa: 'string', reviewerRoleFa: 'string', reviewerLicenseId: 'string', decision: 'string', reviewNoteFa: 'string', signedAtIso: 'string', signedAtLabelFa: 'string' }))),
+  developmentalPreVisit: optional(shape({ statuses: { record: 'string' }, regressionConcern: 'boolean', parentNotesFa: 'string', updatedAtLabelFa: optional('string') })),
 });
 
 export function loadPersistedState(options: {
@@ -185,6 +197,7 @@ export function loadPersistedState(options: {
     if (parsed.treatmentPlan !== undefined) assertShape(parsed.treatmentPlan, planShape);
     const search = options.search ?? (typeof window === 'undefined' ? '' : window.location.search);
     const autostart = new URLSearchParams(search).get('autostart') === '1';
+    if (parsed.developmentalPreVisit !== undefined) assertObject(parsed.developmentalPreVisit);
     const merged: PersistedState = {
       ...fresh,
       ...parsed,
@@ -192,6 +205,12 @@ export function loadPersistedState(options: {
       childProfile: {
         ...fresh.childProfile,
         ...(parsed.childProfile || {}),
+      },
+      developmentalPreVisit: {
+        statuses: {},
+        regressionConcern: false,
+        parentNotesFa: '',
+        ...(parsed.developmentalPreVisit || {}),
       },
       treatmentPlan: normalizePlanForToday(parsed.treatmentPlan || fresh.treatmentPlan),
       onboardingSeen: autostart ? true : Boolean(parsed.onboardingSeen),

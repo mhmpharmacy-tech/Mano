@@ -564,6 +564,8 @@ data class FeverDoseTimelineSnapshot(
   val acetaminophenCount24h: Int,
   val ibuprofenCount24h: Int,
   val hasFeverAlert: Boolean,
+  val tempPoints72h: List<TimelineTempPoint> = tempPoints,
+  val dosePoints72h: List<TimelineDosePoint> = dosePoints,
 ) {
   val latestTempTimeFa: String get() = tempPoints.lastOrNull()?.timeLabelFa ?: ""
 }
@@ -647,9 +649,13 @@ object FeverDoseTimelineEngine {
 
     // Same bounded window as web; persisted logs remain untouched.
     val cutoff24h = nowMs - 24L * 3600L * 1000L
+    val cutoff72h = nowMs - 72L * 3600L * 1000L
     val window = cutoff24h..(nowMs + 60_000L)
+    val window72 = cutoff72h..(nowMs + 60_000L)
     val temps24 = mergedTemps.filter { it.timestampMs in window }
     val doses24 = mergedDoses.filter { it.timestampMs in window }
+    val temps72 = mergedTemps.filter { it.timestampMs in window72 }
+    val doses72 = mergedDoses.filter { it.timestampMs in window72 }
     val peak24 = temps24.maxOfOrNull { it.tempCelsius }
     val latest = temps24.lastOrNull()?.tempCelsius
     val acetCount = doses24.count {
@@ -670,6 +676,8 @@ object FeverDoseTimelineEngine {
       acetaminophenCount24h = acetCount,
       ibuprofenCount24h = ibuCount,
       hasFeverAlert = (latest ?: 0f) >= HIGH_FEVER_ALERT_THRESHOLD_C,
+      tempPoints72h = temps72,
+      dosePoints72h = doses72,
     )
   }
 

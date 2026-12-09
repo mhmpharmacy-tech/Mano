@@ -21,6 +21,7 @@ import {
 import { useOnline } from '../online/context.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from './SeverityAlert.tsx';
+import { MedicationVerificationAuditCard } from './MedicationVerificationAuditCard.tsx';
 
 interface PharmacistMedicationReferenceTabProps {
   slug: string;
@@ -300,6 +301,8 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
         <span className="font-bold text-[var(--mano-ink)]">وضعیت ممیزی تصویر و برچسب: </span>
         {bundle.unresolvedVerificationNoteFa}
       </section>
+
+      <MedicationVerificationAuditCard compact />
     </div>
   );
 };

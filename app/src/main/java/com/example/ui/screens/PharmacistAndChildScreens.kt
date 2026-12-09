@@ -114,6 +114,7 @@ import com.example.domain.util.AssetLinksCheckSeverity
 import com.example.domain.util.AssetLinksDomainReport
 import com.example.domain.util.AssetLinksVerifier
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.ManoBackupSummary
 import com.example.domain.util.ManoDomainLinks
 import com.example.domain.util.ManoLocalBackupEngine
@@ -752,12 +753,58 @@ fun AskPharmacistScreen(
   }
 }
 
+private val CHILD_AGE_MONTH_PRESETS = listOf(2, 6, 12, 18, 24, 36, 60)
+private const val NO_ALLERGY_LABEL_FA = "فاقد حساسیت دارویی"
+private val CHILD_ALLERGY_QUICK_CHIPS =
+  listOf(
+    "پنی‌سیلین / آموکسی‌سیلین",
+    "ایبوپروفن (NSAID)",
+    "کوتریموکسازول / سولفا",
+    "فاویسم (G6PD)",
+    "پروتئین شیر گاو",
+    NO_ALLERGY_LABEL_FA,
+  )
+private const val NO_HISTORY_LABEL_FA = "بدون سابقه بیماری خاص"
+private val CHILD_PAST_HISTORY_QUICK_CHIPS =
+  listOf(
+    "تشنج تب‌دار قبلی",
+    "آسم یا خس‌خس مکرر",
+    "فاویسم (G6PD)",
+    "ریفلاکس / گوارشی",
+    "بیماری کلیوی یا کبدی",
+    "کم‌خونی / تالاسمی",
+    "تولد نارس",
+    NO_HISTORY_LABEL_FA,
+  )
+
+private fun splitChildTagsFa(raw: String): List<String> =
+  raw.split('،', ',', '\n').map { it.trim() }.filter { it.isNotEmpty() }
+
+private fun toggleChildProfileTagFa(current: String, tag: String, noneLabel: String): String {
+  val tokens = splitChildTagsFa(current)
+  if (tag == noneLabel) {
+    return if (tokens.size == 1 && tokens.first() == noneLabel) "" else noneLabel
+  }
+  val active = tokens.filter { it != noneLabel }
+  val updated = if (tag in active) active.filter { it != tag } else active + tag
+  return updated.joinToString("، ")
+}
+
+private fun childAgeBandFromMonths(months: Int): AgeBand =
+  when {
+    months < 3 -> AgeBand.NEWBORN
+    months < 12 -> AgeBand.INFANT_3_12M
+    months < 36 -> AgeBand.TODDLER_1_3Y
+    months < 72 -> AgeBand.PRESCHOOL_3_6Y
+    else -> AgeBand.SCHOOL_6_PLUS
+  }
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MyChildScreen(
   profile: ChildProfileDemo?,
   exportedJson: String?,
-  onSaveProfile: (String, String, AgeBand, String, String, String, String, Boolean) -> Unit,
+  onSaveProfile: (String, String, AgeBand, String, String, String, String, Boolean, String) -> Unit,
   onExportSummary: () -> Unit,
   onDeleteProfile: () -> Unit,
   onEraseLocalData: () -> Unit = {},
@@ -816,9 +863,11 @@ fun MyChildScreen(
   var weightKg by remember(profile) { mutableStateOf(profile?.weightKgText ?: "") }
   var weightDate by remember(profile) { mutableStateOf(profile?.weightDateFa ?: "") }
   var allergies by remember(profile) { mutableStateOf(profile?.allergiesFa ?: "") }
+  var pastMedicalHistory by remember(profile) { mutableStateOf(profile?.pastMedicalHistoryFa ?: "") }
   var currentMeds by remember(profile) { mutableStateOf(profile?.currentMedsFa ?: "") }
   var consent by remember(profile) { mutableStateOf(profile?.consentGranted ?: false) }
   var weightErrorFa by remember(profile) { mutableStateOf<String?>(null) }
+  var birthOrAgeErrorFa by remember(profile) { mutableStateOf<String?>(null) }
   var showProfileDeleteConfirmation by remember { mutableStateOf(false) }
   var showLocalEraseConfirmation by remember { mutableStateOf(false) }
   var showArchiveDetails by remember { mutableStateOf(false) }
@@ -1285,6 +1334,38 @@ fun MyChildScreen(
                 accentColor = ManoTheme.colors.coral.accent,
                 modifier = Modifier.weight(1f),
               )
+            }
+          }
+
+          val pastHistoryDisplay = profile?.pastMedicalHistoryFa?.trim().orEmpty()
+          val currentMedsDisplay = profile?.currentMedsFa?.trim().orEmpty()
+          if (pastHistoryDisplay.isNotEmpty() || currentMedsDisplay.isNotEmpty()) {
+            Surface(
+              color = ManoTheme.colors.elevated,
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(1.dp, manoBorderColor()),
+              shadowElevation = 0.dp,
+              modifier = Modifier.fillMaxWidth().testTag("child_overview_clinical_history"),
+            ) {
+              Column(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+              ) {
+                if (pastHistoryDisplay.isNotEmpty()) {
+                  Text(
+                    text = "سابقه بیماری‌های قبلی: $pastHistoryDisplay",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ManoTheme.colors.ink,
+                  )
+                }
+                if (currentMedsDisplay.isNotEmpty()) {
+                  Text(
+                    text = "داروهای فعلی: $currentMedsDisplay",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ManoTheme.colors.muted,
+                  )
+                }
+              }
             }
           }
         }
@@ -1797,11 +1878,34 @@ fun MyChildScreen(
       }
 
       item {
-        SectionCard {
+        val normalizedBirthOrAgeForParse =
+          remember(birthOrAge) { birthOrAge.trim().replace("ماهه", "ماه") }
+        val parsedExactMonths =
+          remember(normalizedBirthOrAgeForParse, parsedBirthEpochMs) {
+            LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+              profile = null,
+              birthDateEpochMs = parsedBirthEpochMs,
+            ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(normalizedBirthOrAgeForParse)
+          }
+        val allergyTokens = remember(allergies) { splitChildTagsFa(allergies).toSet() }
+        val pastHistoryTokens = remember(pastMedicalHistory) { splitChildTagsFa(pastMedicalHistory).toSet() }
+
+        SectionCard(modifier = Modifier.testTag("child_profile_form_card")) {
+          Text(
+            text = "فرم کامل پرونده پزشکی کودک",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = ManoTheme.colors.ink,
+          )
+          Text(
+            text = "ثبت سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی برای محاسبه ایمن دارو و گزارش پزشک",
+            style = MaterialTheme.typography.bodySmall,
+            color = ManoTheme.colors.muted,
+          )
           ManoInput(
             value = alias,
             onValueChange = { alias = it },
-            label = "نام مستعار کودک (مثلاً کودک ۱)",
+            label = "نام مستعار کودک (مثلاً مهراد)",
             testTag = "child_alias_input",
           )
           Text("گروه سنی:", style = MaterialTheme.typography.labelLarge)
@@ -1812,14 +1916,49 @@ fun MyChildScreen(
           }
           ManoInput(
             value = birthOrAge,
-            onValueChange = { birthOrAge = it },
-            label = "سن دقیق یا تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲ یا ۱۴ ماهه)",
-            supportingText = parsedBirthEpochMs?.let { epoch ->
-              "تاریخ تولد معتبر (${VaccinationScheduleEngine.formatPersianDate(epoch)}) — با تقویم واکسن و سرنگ mL همگام می‌شود."
+            onValueChange = { nextValue ->
+              birthOrAge = nextValue
+              birthOrAgeErrorFa = null
+              val nextBirthMs = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(nextValue)
+              val nextMonths =
+                LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+                  profile = null,
+                  birthDateEpochMs = nextBirthMs,
+                ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(nextValue.trim().replace("ماهه", "ماه"))
+              if (nextMonths != null) {
+                ageBand = childAgeBandFromMonths(nextMonths)
+              }
             },
-            isSuccess = parsedBirthEpochMs != null,
+            label = "سن دقیق یا تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲ یا ۱۴ ماه)",
+            supportingText =
+              when {
+                parsedBirthEpochMs != null ->
+                  "تاریخ تولد معتبر (${VaccinationScheduleEngine.formatPersianDate(parsedBirthEpochMs)}) — معادل ${
+                    parsedExactMonths?.let { "${PersianNormalizer.toPersianDigits(it.toString())} ماه" } ?: ""
+                  }"
+                parsedExactMonths != null ->
+                  "سن دقیق محاسبه‌شده: ${PersianNormalizer.toPersianDigits(parsedExactMonths.toString())} ماه (${childAgeBandFromMonths(parsedExactMonths).labelFa})"
+                else -> null
+              },
+            errorText = birthOrAgeErrorFa,
+            isSuccess = parsedBirthEpochMs != null || parsedExactMonths != null,
             testTag = "child_birth_or_age_input",
           )
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CHILD_AGE_MONTH_PRESETS.forEach { months ->
+              val chipLabel = "${PersianNormalizer.toPersianDigits(months.toString())} ماه"
+              SymptomChip(
+                label = "${chipLabel}ه",
+                selected = parsedExactMonths == months,
+                onClick = {
+                  birthOrAge = chipLabel
+                  birthOrAgeErrorFa = null
+                  ageBand = childAgeBandFromMonths(months)
+                },
+                modifier = Modifier.testTag("child_age_preset_$months"),
+              )
+            }
+          }
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ManoInput(
               value = weightKg,
@@ -1827,7 +1966,7 @@ fun MyChildScreen(
                 weightKg = PersianNormalizer.toAsciiDigits(raw).replace("٫", ".").replace(",", ".").filter { ch -> ch.isDigit() || ch == '.' }.take(5)
                 weightErrorFa = null
               },
-              label = "وزن (kg)",
+              label = "وزن دقیق (kg)",
               placeholder = "مثلاً 11.5",
               forceLtrValue = true,
               errorText = weightErrorFa,
@@ -1847,14 +1986,44 @@ fun MyChildScreen(
           ManoInput(
             value = allergies,
             onValueChange = { allergies = it },
-            label = "حساسیت‌های شناخته‌شده (اختیاری)",
+            label = "حساسیت‌های دارویی، غذایی یا فاویسم (اختیاری)",
+            placeholder = "مثلاً پنی‌سیلین، ایبوپروفن یا فاقد حساسیت دارویی",
             singleLine = false,
             testTag = "child_allergies_input",
           )
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CHILD_ALLERGY_QUICK_CHIPS.forEach { tag ->
+              SymptomChip(
+                label = tag,
+                selected = tag in allergyTokens,
+                onClick = { allergies = toggleChildProfileTagFa(allergies, tag, NO_ALLERGY_LABEL_FA) },
+              )
+            }
+          }
+          ManoInput(
+            value = pastMedicalHistory,
+            onValueChange = { pastMedicalHistory = it },
+            label = "سابقه بیماری‌های قبلی، بستری یا شرایط زمینه‌ای (اختیاری)",
+            placeholder = "مثلاً تشنج تب‌دار، آسم/خس‌خس، فاویسم، ریفلاکس یا بدون سابقه بیماری خاص",
+            singleLine = false,
+            testTag = "child_past_history_input",
+          )
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CHILD_PAST_HISTORY_QUICK_CHIPS.forEach { tag ->
+              SymptomChip(
+                label = tag,
+                selected = tag in pastHistoryTokens,
+                onClick = {
+                  pastMedicalHistory = toggleChildProfileTagFa(pastMedicalHistory, tag, NO_HISTORY_LABEL_FA)
+                },
+              )
+            }
+          }
           ManoInput(
             value = currentMeds,
             onValueChange = { currentMeds = it },
-            label = "داروهای فعلی (اختیاری)",
+            label = "داروها و مکمل‌های مصرفی فعلی (اختیاری)",
+            placeholder = "مثلاً قطره آهن سیدرال، ویتامین D۳ یا اسپری سالبوتامول",
             singleLine = false,
             testTag = "child_meds_input",
           )
@@ -1867,8 +2036,13 @@ fun MyChildScreen(
           )
 
           ManoButton(
-            text = "ذخیره پروفایل کودک",
+            text = "ذخیره پرونده کامل کودک",
             onClick = {
+              val trimmedBirthOrAge = birthOrAge.trim()
+              if (trimmedBirthOrAge.isNotEmpty() && parsedBirthEpochMs == null && parsedExactMonths == null) {
+                birthOrAgeErrorFa = "فرمت معتبر وارد کنید: تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲) یا سن به ماه (مثلاً ۱۸ ماه)."
+                return@ManoButton
+              }
               val trimmedWeight = weightKg.trim()
               if (trimmedWeight.isNotEmpty()) {
                 val parsedKg = PersianNormalizer.normalize(trimmedWeight).replace("٫", ".").replace(",", ".").toDoubleOrNull()
@@ -1877,8 +2051,19 @@ fun MyChildScreen(
                   return@ManoButton
                 }
               }
+              birthOrAgeErrorFa = null
               weightErrorFa = null
-              onSaveProfile(alias, birthOrAge, ageBand, trimmedWeight, weightDate, allergies, currentMeds, consent)
+              onSaveProfile(
+                alias,
+                trimmedBirthOrAge,
+                ageBand,
+                trimmedWeight,
+                weightDate,
+                allergies,
+                currentMeds,
+                consent,
+                pastMedicalHistory,
+              )
             },
             variant = ManoButtonVariant.Primary,
             fullWidth = true,
@@ -1892,6 +2077,12 @@ fun MyChildScreen(
           SectionCard {
             Text("خلاصه پروفایل فعال: ${profile.aliasFa}", style = MaterialTheme.typography.titleMedium)
             Text("سن: ${profile.birthDateOrAgeFa} • وزن: ${profile.weightKgText.ifEmpty { "ثبت نشده" }}", style = MaterialTheme.typography.bodyMedium)
+            if (profile.allergiesFa.isNotBlank()) {
+              Text("حساسیت‌های دارویی/غذایی: ${profile.allergiesFa}", style = MaterialTheme.typography.bodySmall)
+            }
+            if (profile.pastMedicalHistoryFa.isNotBlank()) {
+              Text("سابقه بیماری‌های قبلی: ${profile.pastMedicalHistoryFa}", style = MaterialTheme.typography.bodySmall)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
               ManoButton(
                 text = "خروجی خلاصه",

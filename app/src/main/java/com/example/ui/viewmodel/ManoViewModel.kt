@@ -898,6 +898,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     allergiesFa: String,
     currentMedsFa: String,
     consentGranted: Boolean,
+    pastMedicalHistoryFa: String = "",
   ): Pair<ChildProfileDemo, Long?>? {
     if (!consentGranted) {
       showToast("برای ذخیره پرونده کودک، تایید رضایت‌نامه والدین الزامی است.")
@@ -908,7 +909,11 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
       return null
     }
     val parsedBirthMs = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(birthDateOrAgeFa)
-    val parsedAgeMonths = LiquidDoseVisualizerEngine.parseAgeMonthsFromText(birthDateOrAgeFa)
+    val parsedAgeMonths =
+      LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+        profile = null,
+        birthDateEpochMs = parsedBirthMs,
+      ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(birthDateOrAgeFa)
     val profile =
       ChildProfileDemo(
         aliasFa = aliasFa.trim(),
@@ -920,6 +925,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
         currentMedsFa = currentMedsFa.trim(),
         consentGranted = true,
         ageMonthsExact = parsedAgeMonths,
+        pastMedicalHistoryFa = pastMedicalHistoryFa.trim(),
       )
     return profile to parsedBirthMs
   }
@@ -942,6 +948,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     allergiesFa: String,
     currentMedsFa: String,
     consentGranted: Boolean,
+    pastMedicalHistoryFa: String = "",
   ) {
     val resolved =
       resolveValidatedChildProfile(
@@ -953,6 +960,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
         allergiesFa,
         currentMedsFa,
         consentGranted,
+        pastMedicalHistoryFa,
       ) ?: return
     val (profile, parsedBirthMs) = resolved
     viewModelScope.launch {

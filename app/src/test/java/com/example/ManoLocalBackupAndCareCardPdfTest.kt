@@ -275,7 +275,7 @@ class ManoLocalBackupAndCareCardPdfTest {
         MyChildScreen(
           profile = null,
           exportedJson = null,
-          onSaveProfile = { _, _, _, _, _, _, _, _ -> },
+          onSaveProfile = { _, _, _, _, _, _, _, _, _ -> },
           onExportSummary = {},
           onDeleteProfile = {},
         )

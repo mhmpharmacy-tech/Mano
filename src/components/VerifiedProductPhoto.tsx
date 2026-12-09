@@ -43,10 +43,16 @@ function getDosageVisualStyle(dosageFormFa: string) {
 
 export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProductVariant }) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
-  const review = photoReview.records.find((record) => record.id === variant.id);
+  const review = photoReview.records.find((record) => record.id === variant.id) as
+    | ((typeof photoReview.records)[number] & {
+        watermarkAudit?: { status?: string; detectedWatermark?: string };
+      })
+    | undefined;
+  const watermarkFlagged = review?.watermarkAudit?.status === 'retail-watermark-flagged';
   const dedicated = /^\/assets\/images\/products\/[a-z0-9-]+\.webp$/.test(variant.photoPath);
   const approved =
     review?.status === 'approved' &&
+    !watermarkFlagged &&
     review.localPath === variant.photoPath &&
     typeof review.approvedSha256 === 'string' &&
     /^[a-f0-9]{64}$/.test(review.approvedSha256);
@@ -66,9 +72,11 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
           <Icon aria-hidden="true" className="h-4.5 w-4.5" />
         </span>
         <span className="text-xs font-bold leading-4 opacity-90">
-          {review?.status === 'requires-exact-variant'
-            ? 'بسته‌بندی وابسته به برند • در انتظار تایید'
-            : 'نشان برند • در انتظار تایید عکس'}
+          {watermarkFlagged
+            ? 'در انتظار عکس تمیز تولیدکننده'
+            : review?.status === 'requires-exact-variant'
+              ? 'بسته‌بندی وابسته به برند • در انتظار تایید'
+              : 'نشان برند • در انتظار تایید عکس'}
         </span>
       </div>
     );

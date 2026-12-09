@@ -50,6 +50,7 @@ service cloud.firestore {
              data.weightDateFa is string && data.weightDateFa.size() <= 40 &&
              data.allergiesFa is string && data.allergiesFa.size() <= 300 &&
              data.currentMedsFa is string && data.currentMedsFa.size() <= 300 &&
+             (!('pastMedicalHistoryFa' in data) || (data.pastMedicalHistoryFa is string && data.pastMedicalHistoryFa.size() <= 400)) &&
              data.consentGranted is bool && data.consentGranted == true;
     }
 
@@ -162,7 +163,7 @@ service cloud.firestore {
                        incoming().keys().hasOnly([
                          'userId', 'aliasFa', 'birthDateOrAgeFa', 'ageBandId',
                          'weightKgText', 'weightDateFa', 'allergiesFa', 'currentMedsFa',
-                         'consentGranted', 'createdAt', 'updatedAt'
+                         'pastMedicalHistoryFa', 'consentGranted', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().createdAt is timestamp &&
                        incoming().createdAt <= request.time &&
@@ -180,7 +181,7 @@ service cloud.firestore {
                        incoming().diff(existing()).affectedKeys().hasOnly([
                          'aliasFa', 'birthDateOrAgeFa', 'ageBandId',
                          'weightKgText', 'weightDateFa', 'allergiesFa', 'currentMedsFa',
-                         'consentGranted', 'updatedAt'
+                         'pastMedicalHistoryFa', 'consentGranted', 'updatedAt'
                        ]);
 
       allow delete: if isOwner(userId) && isValidId(profileId);

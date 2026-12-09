@@ -20,6 +20,7 @@ import type {
   VaccineReminderSettings,
 } from '../domain/models.ts';
 import type { ClinicalSignOffRecord } from '../domain/pharmacotherapyKb.ts';
+import type { CheckpointObservationStatus, DevelopmentalPreVisitState } from '../domain/developmentalCheckpoints.ts';
 import {
   buildTimelineSnapshot,
   formatTempC,
@@ -85,6 +86,10 @@ interface ManoContextValue {
   deleteGrowthMeasurement: (id: string) => void;
   checkedMilestones: string[];
   toggleMilestone: (id: string) => void;
+  developmentalPreVisit: DevelopmentalPreVisitState;
+  setDevelopmentalCheckpointStatus: (itemId: string, status: CheckpointObservationStatus | null) => void;
+  setDevelopmentalRegressionConcern: (concern: boolean) => void;
+  setDevelopmentalParentNotes: (notesFa: string) => void;
   vaccineBirthDateEpochMs: number | null;
   setVaccineBirthDateEpochMs: (epochMs: number | null) => void;
   vaccineRecords: Record<string, VaccineRecord>;
@@ -416,6 +421,75 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     });
   }, [setState]);
+
+  const setDevelopmentalCheckpointStatus = useCallback(
+    (itemId: string, status: CheckpointObservationStatus | null) => {
+      setState((prev) => {
+        const cur = prev.developmentalPreVisit ?? {
+          statuses: {},
+          regressionConcern: false,
+          parentNotesFa: '',
+        };
+        const nextStatuses = { ...cur.statuses };
+        if (status === null) {
+          delete nextStatuses[itemId];
+        } else {
+          nextStatuses[itemId] = status;
+        }
+        return {
+          ...prev,
+          developmentalPreVisit: {
+            ...cur,
+            statuses: nextStatuses,
+            updatedAtLabelFa: `امروز ${currentTimeFa()}`,
+          },
+        };
+      });
+    },
+    [setState],
+  );
+
+  const setDevelopmentalRegressionConcern = useCallback(
+    (concern: boolean) => {
+      setState((prev) => {
+        const cur = prev.developmentalPreVisit ?? {
+          statuses: {},
+          regressionConcern: false,
+          parentNotesFa: '',
+        };
+        return {
+          ...prev,
+          developmentalPreVisit: {
+            ...cur,
+            regressionConcern: concern,
+            updatedAtLabelFa: `امروز ${currentTimeFa()}`,
+          },
+        };
+      });
+    },
+    [setState],
+  );
+
+  const setDevelopmentalParentNotes = useCallback(
+    (notesFa: string) => {
+      setState((prev) => {
+        const cur = prev.developmentalPreVisit ?? {
+          statuses: {},
+          regressionConcern: false,
+          parentNotesFa: '',
+        };
+        return {
+          ...prev,
+          developmentalPreVisit: {
+            ...cur,
+            parentNotesFa: notesFa.slice(0, 1500),
+            updatedAtLabelFa: `امروز ${currentTimeFa()}`,
+          },
+        };
+      });
+    },
+    [setState],
+  );
 
   const setVaccineBirthDateEpochMs = useCallback(
     (epochMs: number | null) => {
@@ -776,6 +850,11 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       savedLabReviews: reviewed.savedLabReviews ?? [],
       savedCareFollowUps: reviewed.savedCareFollowUps ?? [],
       clinicalSignOffs: reviewed.clinicalSignOffs ?? [],
+      developmentalPreVisit: reviewed.developmentalPreVisit ?? {
+        statuses: {},
+        regressionConcern: false,
+        parentNotesFa: '',
+      },
       storageEpoch: crypto.randomUUID(),
       onboardingSeen: true,
       treatmentPlan: normalizePlanForToday(reviewed.treatmentPlan),
@@ -813,6 +892,14 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     deleteGrowthMeasurement,
     checkedMilestones: state.checkedMilestones,
     toggleMilestone,
+    developmentalPreVisit: state.developmentalPreVisit ?? {
+      statuses: {},
+      regressionConcern: false,
+      parentNotesFa: '',
+    },
+    setDevelopmentalCheckpointStatus,
+    setDevelopmentalRegressionConcern,
+    setDevelopmentalParentNotes,
     vaccineBirthDateEpochMs: state.vaccineBirthDateEpochMs,
     setVaccineBirthDateEpochMs,
     vaccineRecords: state.vaccineRecords,

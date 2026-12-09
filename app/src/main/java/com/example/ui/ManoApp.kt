@@ -2093,7 +2093,7 @@ fun ManoApp(
                 MyChildScreen(
                   profile = effectiveChildProfile,
                   exportedJson = uiState.exportedProfileJson,
-                  onSaveProfile = { alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent ->
+                  onSaveProfile = { alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent, pastHistory ->
                     val activeCloudVm = cloudVm
                     if (currentUser != null && activeCloudVm != null) {
                       val resolved =
@@ -2106,6 +2106,7 @@ fun ManoApp(
                           allergiesFa = allergies,
                           currentMedsFa = meds,
                           consentGranted = consent,
+                          pastMedicalHistoryFa = pastHistory,
                         )
                       if (resolved != null) {
                         val (validatedProfile, parsedBirthEpochMs) = resolved
@@ -2113,7 +2114,7 @@ fun ManoApp(
                         viewModel.syncChildMetadataFromProfile(band, parsedBirthEpochMs)
                       }
                     } else {
-                      viewModel.saveChildProfileDemo(alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent)
+                      viewModel.saveChildProfileDemo(alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent, pastHistory)
                     }
                   },
                   onExportSummary = {

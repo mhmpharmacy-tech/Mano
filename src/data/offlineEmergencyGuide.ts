@@ -98,6 +98,7 @@ export function buildEmergencyChildSummaryTextFa(params: {
     'خلاصه فوری کودک برای اورژانس ۱۱۵ / پزشک (مانو کید)',
     `نام/لقب: ${summary.childAliasFa} | سن: ${summary.ageLabelFa} | وزن: ${summary.weightLabelFa}`,
     `حساسیت دارویی: ${summary.allergiesFa}`,
+    `سابقه بیماری‌های قبلی: ${summary.pastMedicalHistoryFa ?? 'ثبت‌نشده'}`,
     `داروهای فعلی: ${summary.currentMedsFa}`,
     `آخرین تب ۲۴س: ${summary.latestFeverLabelFa}${summary.peakFeverLabelFa ? ` (بیشینه: ${summary.peakFeverLabelFa})` : ''}`,
     summary.recentDosesSummaryFa.length > 0

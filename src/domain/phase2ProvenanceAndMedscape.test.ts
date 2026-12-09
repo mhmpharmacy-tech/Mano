@@ -31,6 +31,19 @@ test('resolveAssetProvenance cleanly separates verified packshots, educational i
   const pendingFormula = resolveAssetProvenance('bebelac-3', null);
   assert.equal(pendingFormula.kind, 'PENDING_VERIFICATION');
 
+  const quarantinedFerrofort = resolveAssetProvenance(
+    'var_iron_ferrofort',
+    '/assets/images/products/ferro-fort-children.webp',
+  );
+  assert.equal(quarantinedFerrofort.kind, 'PENDING_VERIFICATION');
+  assert.match(quarantinedFerrofort.detailFa, /واترمارک/);
+
+  const quarantinedPediabest = resolveAssetProvenance(
+    'supp_iron_pediabest',
+    '/assets/images/products/pediabest-iron.webp',
+  );
+  assert.equal(quarantinedPediabest.kind, 'PENDING_VERIFICATION');
+
   const pendingCatalogSku = resolveAssetProvenance('var_vit_ad_drops', null);
   assert.equal(pendingCatalogSku.kind, 'PENDING_VERIFICATION');
 

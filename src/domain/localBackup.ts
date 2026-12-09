@@ -15,6 +15,7 @@ import type {
   VaccineRecord,
   VaccineReminderSettings,
 } from './models.ts';
+import type { CheckpointObservationStatus, DevelopmentalPreVisitState } from './developmentalCheckpoints.ts';
 import type { ClinicalSignOffRecord } from './pharmacotherapyKb.ts';
 import type { PediatricTreatmentPlan, TreatmentMedicationItem } from './treatmentPlan.ts';
 
@@ -43,6 +44,7 @@ export interface LocalBackupSnapshot {
   savedLabReviews?: SavedLabReviewRecord[];
   savedCareFollowUps?: SavedCareFollowUpRecord[];
   clinicalSignOffs?: ClinicalSignOffRecord[];
+  developmentalPreVisit?: DevelopmentalPreVisitState;
 }
 
 export const LOCAL_BACKUP_FORMAT = 'mano-local-backup';
@@ -201,6 +203,7 @@ const childProfile = object<ChildProfile>({
   birthDateEpochMs: optional(nullable(pastTimestamp)),
   weightKgText: text(64),
   allergiesFa: text(4_000),
+  pastMedicalHistoryFa: optional(text(4_000)),
   currentMedsFa: optional(text(4_000)),
   updatedAtLabelFa: text(256),
 });
@@ -440,6 +443,31 @@ const clinicalSignOff = object<ClinicalSignOffRecord>({
   signedAtLabelFa: text(256),
 });
 
+const checkpointStatus = enumeration<CheckpointObservationStatus>([
+  'OBSERVED',
+  'NOT_YET',
+  'DISCUSS_WITH_DOCTOR',
+]);
+
+const checkpointStatusesMap: Parser<Record<string, CheckpointObservationStatus>> = (input, context) => {
+  bump(context);
+  const source = plainObject(input);
+  if (Object.keys(source).length > 500) return invalid();
+  const result: Record<string, CheckpointObservationStatus> = {};
+  for (const key of Object.keys(source)) {
+    id(key, context);
+    result[key] = checkpointStatus(source[key], context);
+  }
+  return result;
+};
+
+const developmentalPreVisitParser = object<DevelopmentalPreVisitState>({
+  statuses: checkpointStatusesMap,
+  regressionConcern: bool,
+  parentNotesFa: text(2_000),
+  updatedAtLabelFa: optional(text(256)),
+});
+
 const snapshot = object<LocalBackupSnapshot>({
   theme: enumeration(['light', 'dark']),
   homeViewStyle: enumeration(['calm', 'orbital']),
@@ -464,6 +492,7 @@ const snapshot = object<LocalBackupSnapshot>({
   savedLabReviews: optional(records(savedLabReview, 500)),
   savedCareFollowUps: optional(records(savedCareFollowUp, 500)),
   clinicalSignOffs: optional(records(clinicalSignOff, 500)),
+  developmentalPreVisit: optional(developmentalPreVisitParser),
 });
 
 /** Strict JSON allowlist. Invalid values fail the whole backup; no records are truncated. */

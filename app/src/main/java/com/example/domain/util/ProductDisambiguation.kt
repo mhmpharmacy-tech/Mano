@@ -34,10 +34,14 @@ object ProductDisambiguation {
     mapOf(
       "supp_iron_sideral" to "asset-sideral-gocce-pack",
       "var_iron_sideral" to "asset-sideral-gocce-pack",
-      "supp_iron_ferrofort" to "asset-ferrofort-children-pack",
-      "var_iron_ferrofort" to "asset-ferrofort-children-pack",
-      "supp_iron_pediabest" to "asset-pediabest-iron-pack",
-      "var_iron_pediabest" to "asset-pediabest-iron-pack",
+    )
+
+  private val WATERMARK_QUARANTINED_IDS: Map<String, String> =
+    mapOf(
+      "supp_iron_ferrofort" to "asset-quarantine-ferrofort-baby-daroo",
+      "var_iron_ferrofort" to "asset-quarantine-ferrofort-baby-daroo",
+      "supp_iron_pediabest" to "asset-quarantine-pediabest-darutamin",
+      "var_iron_pediabest" to "asset-quarantine-pediabest-darutamin",
     )
 
   private val PENDING_LOCKED_IDS: Map<String, String> =
@@ -205,6 +209,15 @@ object ProductDisambiguation {
         labelFa = "بسته‌بندی اصلی تأییدشده",
         detailFa = "تطبیق‌شده در ثبت مرکزی تصاویر با اثرانگشت SHA-256 — نام و غلظت بطری خود را جداگانه بررسی کنید.",
         assetId = verifiedAssetId,
+      )
+    }
+    val quarantinedAssetId = WATERMARK_QUARANTINED_IDS[canonicalKey]
+    if (quarantinedAssetId != null) {
+      return AssetProvenanceBadge(
+        kind = AssetProvenanceKind.PENDING_VERIFICATION,
+        labelFa = "در انتظار عکس تمیز",
+        detailFa = "تصویر فعلی به دلیل وجود واترمارک فروشگاهی مخفی شده است؛ در انتظار عکس بدون واترمارک تولیدکننده.",
+        assetId = quarantinedAssetId,
       )
     }
     val pendingAssetId = PENDING_LOCKED_IDS[canonicalKey]

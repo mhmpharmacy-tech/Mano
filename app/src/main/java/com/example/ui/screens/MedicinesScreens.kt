@@ -107,6 +107,7 @@ import com.example.domain.util.RecordedLiquidLabel
 import com.example.domain.util.parseReportedLiquidLabel
 import com.example.domain.util.parseActualDoseTimeMs
 import com.example.domain.util.isRecordedDoseAmountValid
+import com.example.domain.util.DevelopmentalPreVisitState
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.ManoDomainLinks
 import com.example.domain.util.DosageFormFilter
@@ -204,6 +205,7 @@ fun MedicinesScreen(
   onCloudAuthError: (String) -> Unit = {},
   onSignedOut: () -> Unit = {},
   openTemperatureEntry: Boolean = false,
+  developmentalPreVisit: DevelopmentalPreVisitState = DevelopmentalPreVisitState(),
 ) {
   val context = LocalContext.current
   val bridgeManifest = remember(context) {
@@ -764,6 +766,7 @@ fun MedicinesScreen(
               childProfile = childProfile,
               timelineSnapshot = timelineSnapshot,
               childBirthDateEpochMs = childBirthDateEpochMs,
+              developmentalPreVisit = developmentalPreVisit,
             )
           }
 

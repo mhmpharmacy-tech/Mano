@@ -2,10 +2,13 @@ package com.example
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import com.example.domain.model.AgeBand
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.SavedSyrupScan
@@ -52,7 +55,7 @@ class ManoChildArchiveCardTest {
               consentGranted = true,
             ),
           exportedJson = null,
-          onSaveProfile = { _, _, _, _, _, _, _, _ -> },
+          onSaveProfile = { _, _, _, _, _, _, _, _, _ -> },
           onExportSummary = {},
           onDeleteProfile = {},
           onOpenVaccinesSchedule = { vaccinesOpened++ },
@@ -133,5 +136,68 @@ class ManoChildArchiveCardTest {
     assertEquals(1, followUpOpened)
     assertEquals(1, vaccinesOpened)
     assertEquals(1, cardsOpened)
+  }
+
+  @Test
+  fun myChildScreen_completeProfileForm_capturesExactAgeWeightAllergiesAndPastMedicalHistory() {
+    var savedAlias = ""
+    var savedAge = ""
+    var savedWeight = ""
+    var savedAllergies = ""
+    var savedMeds = ""
+    var savedPastHistory = ""
+    var savedConsent = false
+
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        MyChildScreen(
+          profile = null,
+          exportedJson = null,
+          onSaveProfile = { alias, birthOrAge, _, weightKg, _, allergies, meds, consent, pastHistory ->
+            savedAlias = alias
+            savedAge = birthOrAge
+            savedWeight = weightKg
+            savedAllergies = allergies
+            savedMeds = meds
+            savedConsent = consent
+            savedPastHistory = pastHistory
+          },
+          onExportSummary = {},
+          onDeleteProfile = {},
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("child_alias_input"))
+    composeTestRule.onNodeWithTag("child_alias_input").performTextReplacement("آراد")
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("child_age_preset_18"))
+    composeTestRule.onNodeWithTag("child_age_preset_18").performClick()
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("child_weight_input"))
+    composeTestRule.onNodeWithTag("child_weight_input").performTextReplacement("11.5")
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("child_allergies_input"))
+    composeTestRule.onNodeWithTag("child_allergies_input").performTextReplacement("پنی‌سیلین")
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("child_past_history_input"))
+    composeTestRule.onNodeWithTag("child_past_history_input").performTextReplacement("تشنج تب‌دار قبلی")
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("child_meds_input"))
+    composeTestRule.onNodeWithTag("child_meds_input").performTextReplacement("قطره آهن")
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("consent_checkbox_row"))
+    composeTestRule.onNodeWithTag("consent_checkbox_row").performClick()
+
+    composeTestRule.onNodeWithTag("my_child_list").performScrollToNode(hasTestTag("save_child_profile_btn"))
+    composeTestRule.onNodeWithTag("save_child_profile_btn").performClick()
+
+    assertEquals("آراد", savedAlias)
+    assertEquals("۱۸ ماه", savedAge)
+    assertEquals("11.5", savedWeight)
+    assertEquals("پنی‌سیلین", savedAllergies)
+    assertEquals("تشنج تب‌دار قبلی", savedPastHistory)
+    assertEquals("قطره آهن", savedMeds)
+    assertEquals(true, savedConsent)
   }
 }
