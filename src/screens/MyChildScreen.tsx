@@ -1,6 +1,6 @@
 import {LabRangeWorksheet} from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertOctagon,
   Baby,
@@ -122,7 +122,19 @@ const LegacyMyChildScreen: React.FC = () => {
   const [noteBodyFa, setNoteBodyFa] = useState('');
   const aliasInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  // Reset only when the saved profile fields change, not on unrelated store renders.
+  // A guarded render-phase adjustment keeps the editor in sync before children render.
+  const savedProfileKey = JSON.stringify([
+    childProfile.id, childProfile.aliasFa, childProfile.ageMonthsExact,
+    activeBirthEpochMs, childProfile.sex, childProfile.weightKgText,
+    childProfile.allergiesFa, childProfile.pastMedicalHistoryFa, childProfile.currentMedsFa,
+  ]);
+  const [previousProfileKey, setPreviousProfileKey] = useState(savedProfileKey);
+  if (savedProfileKey !== previousProfileKey) {
+    setPreviousProfileKey(savedProfileKey);
+    setClearBirthDate(false);
+    setAgeError(null);
+    setWeightError(null);
     setAliasFa(childProfile.aliasFa);
     setAgeMonthsStr(
       childProfile.ageMonthsExact !== null && childProfile.ageMonthsExact !== undefined
@@ -135,7 +147,7 @@ const LegacyMyChildScreen: React.FC = () => {
     setAllergiesFa(childProfile.allergiesFa);
     setPastMedicalHistoryFa(childProfile.pastMedicalHistoryFa ?? '');
     setCurrentMedsFa(childProfile.currentMedsFa ?? '');
-  }, [childProfile, activeBirthEpochMs]);
+  }
 
   const currentAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   const hasBirthDate = childProfile.birthDateEpochMs != null || vaccineBirthDateEpochMs != null;
