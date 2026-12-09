@@ -144,6 +144,8 @@ object LiquidDoseVisualizerEngine {
     if (parts.groupValues[1].isEmpty() && parts.groupValues[2].isEmpty()) return null
     val years = parts.groupValues[1].toIntOrNull() ?: 0
     val months = parts.groupValues[2].toIntOrNull() ?: 0
+    if (parts.groupValues[1].isNotEmpty() && months !in 0..11) return null
+    if (parts.groupValues[1].isEmpty() && clean.startsWith("و")) return null
     return (years * 12 + months).takeIf { it in 0..144 }
   }
 
@@ -182,7 +184,23 @@ object LiquidDoseVisualizerEngine {
     weightKg: Float?,
     customMgPerMl: Float? = null,
   ): ClinicalDoseCalculationResult {
-    val effectiveMgPerMl = (customMgPerMl ?: formulation.mgPerMl).coerceAtLeast(0.1f)
+    fun blocked(title: String, body: String) = ClinicalDoseCalculationResult(
+      formulation = formulation,
+      isBlocked = true,
+      isWeightBased = false,
+      recommendedMl = 0f,
+      minSafeMl = 0f,
+      maxSafeMl = 0f,
+      recommendedMg = 0,
+      alertSeverity = AlertSeverity.CAUTION,
+      alertTitleFa = title,
+      alertBodyFa = body,
+    )
+    // A different concentration is a different formulation, not an arithmetic override.
+    if (customMgPerMl != null && (!customMgPerMl.isFinite() || customMgPerMl != formulation.mgPerMl)) {
+      return blocked("غلظت فرآورده مطابقت ندارد", "غلظت ثبت‌شده باید دقیقاً با فرآورده انتخاب‌شده یکسان باشد. برای غلظت متفاوت از داروساز راهنمایی بگیرید.")
+    }
+    val effectiveMgPerMl = formulation.mgPerMl
     if (ageMonths == null || ageMonths !in 0..144) {
       return ClinicalDoseCalculationResult(
         formulation = formulation,
@@ -230,7 +248,7 @@ object LiquidDoseVisualizerEngine {
 
     if (formulation == LiquidFormulationId.CETIRIZINE_SYRUP_5_5) {
       val targetMg = if (ageMonths < 72) 2.5f else 5.0f
-      val targetMl = (targetMg / effectiveMgPerMl).coerceIn(0.5f, formulation.maxSyringeMl)
+      val targetMl = targetMg / effectiveMgPerMl
       return ClinicalDoseCalculationResult(
         formulation = formulation,
         isBlocked = false,
@@ -252,18 +270,30 @@ object LiquidDoseVisualizerEngine {
     val maxMg = (weightKg * formulation.maxMgPerKg).coerceAtMost(
       if (formulation.ingredientKey == "ACETAMINOPHEN") 500f else 400f
     )
-    val recMl = ((rawRecMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
-    val minMl = ((minMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
-    val maxMl = ((maxMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
+    // Never clip an unrepresentable target to the syringe capacity.
+    val stepMl = if (formulation == LiquidFormulationId.ACETAMINOPHEN_DROPS_100) 0.1 else 0.5
+    val stepMg = stepMl * effectiveMgPerMl.toDouble()
+    val lowerTick = kotlin.math.ceil(minMg / stepMg - 1e-6).toInt()
+    val upperTick = kotlin.math.floor(maxMg / stepMg + 1e-6).toInt()
+    val capacityTick = kotlin.math.floor(formulation.maxSyringeMl / stepMl + 1e-6).toInt()
+    val representableUpperTick = minOf(upperTick, capacityTick)
+    if (lowerTick > representableUpperTick || rawRecMg / effectiveMgPerMl > formulation.maxSyringeMl) {
+      return blocked("حجم هدف با ابزار سازگار نیست", "برای انتخاب ابزار اندازه‌گیری یا شکل دارویی مناسب با داروساز مشورت کنید؛ حجم تخمینی نمایش داده نمی‌شود.")
+    }
+    val targetTick = (rawRecMg / stepMg).roundToInt().coerceIn(lowerTick, representableUpperTick)
+    val recMl = (targetTick * stepMl).toFloat()
+    val minMl = (lowerTick * stepMl).toFloat()
+    val maxMl = (representableUpperTick * stepMl).toFloat()
+    val actualMg = (recMl * effectiveMgPerMl).roundToInt()
 
     return ClinicalDoseCalculationResult(
       formulation = formulation,
       isBlocked = false,
       isWeightBased = true,
-      recommendedMl = recMl.coerceIn(0.2f, formulation.maxSyringeMl),
-      minSafeMl = minMl.coerceIn(0.2f, formulation.maxSyringeMl),
-      maxSafeMl = maxMl.coerceIn(0.2f, formulation.maxSyringeMl),
-      recommendedMg = rawRecMg.roundToInt(),
+      recommendedMl = recMl,
+      minSafeMl = minMl,
+      maxSafeMl = maxMl,
+      recommendedMg = actualMg,
       alertSeverity = AlertSeverity.SUCCESS,
       alertTitleFa = "نمایش آموزشی سرنگ بر اساس وزن و غلظت انتخاب‌شده",
       alertBodyFa = "پیش از کشیدن دارو، غلظت روی جعبه دارو را با ${formulation.shortTagFa} مطابقت دهید و فاصله و سقف روزانه متناسب با همان دارو و سن کودک را رعایت کنید.",
