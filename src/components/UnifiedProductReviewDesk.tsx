@@ -13,7 +13,7 @@ import {internationalDossierFor} from '../domain/internationalClinicalDossiers.t
 import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.ts';
 import {InlineIranianSyringeCalculator,CatalogHiddenOverlapPanel} from './IranianDosingAndOverlapPanels.tsx';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
-import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,compactCatalogEntries,compactCardRepresentative,reportedBrandLabels,ownerCatalogVisibleProducts,isOwnerCatalogVisible,ownerCatalogDisplayProduct,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
+import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,compactCatalogEntries,compactCardRepresentative,reportedBrandLabels,ownerCatalogVisibleProducts,isOwnerCatalogVisible,ownerCatalogDisplayProduct,ownerScopedClinicalCoverage,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='mano-input';
 const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
@@ -222,6 +222,7 @@ export function UnifiedProductReviewDesk(){
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[status,setStatus]=useState('all'),[photo,setPhoto]=useState('all'),[gap,setGap]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState<string[]>([]),[detail,setDetail]=useState('');
  const [formulationView,setFormulationView]=useState(true);
  const valid=useMemo(()=>validateUnifiedProductReview(),[]);
+ const clinicalCoverage=useMemo(()=>ownerScopedClinicalCoverage(),[]);
  const results=useMemo(()=>ownerCatalogVisibleProducts(searchUnifiedProducts(query,group,status,photo,gap)),[query,group,status,photo,gap]);
  const identityRegistryReady=useMemo(()=>readIdentityConflictKeys(data.items)!==null,[]);
  const conflictSelection=!identityRegistryReady||selected.some(k=>!isOwnerCatalogVisible(k)||!!catalogIdentityConflict(k)||data.items.find(p=>p.key===k)?.sourceStatus==='conflict');
@@ -236,6 +237,7 @@ export function UnifiedProductReviewDesk(){
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
  {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
  <p className="text-sm leading-6">{ownerCatalogVisibleProducts(data.items).length.toLocaleString('fa-IR')} رکورد نمایشی، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>
+ {clinicalCoverage&&<p className="text-xs leading-6" data-testid="owner-scoped-clinical-coverage">دامنه نمایشی دارو، مکمل و سرفه: {clinicalCoverage.linked.toLocaleString('fa-IR')} از {clinicalCoverage.eligible.toLocaleString('fa-IR')} رکورد دارای اتصال علمی؛ {clinicalCoverage.pending.toLocaleString('fa-IR')} در صف تکمیل اتصال. {clinicalCoverage.excludedRecords.toLocaleString('fa-IR')} رکورد خارج از نمایش، در سوابق منبع حفظ شده‌اند. اتصال علمی به معنی تأیید بالینی نیست.</p>}
  <div className="grid gap-2 sm:grid-cols-2"><label className="text-xs">جست‌وجو<input className={field} maxLength={100} placeholder="نام، ترکیب، غلظت، شرکت" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label><label className="text-xs">گروه<select className={field} value={group} onChange={e=>{setGroup(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(data.groups).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">شواهد<select className={field} value={status} onChange={e=>{setStatus(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(sourceStatusLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">مرجع عکس<select className={field} value={photo} onChange={e=>{setPhoto(e.target.value);reset();}}><option value="all">همه</option><option value="linked">مرجع ثبت‌شده</option><option value="missing">بدون مرجع ثبت‌شده</option></select></label><label className="text-xs">صف بازبینی<select className={field} value={gap} onChange={e=>{setGap(e.target.value);reset();}}>{Object.entries(reviewGapLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></div>
  <p className="text-xs leading-6">صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.</p>
  {!identityRegistryReady&&<p role="alert">رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.</p>}
