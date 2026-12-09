@@ -6,6 +6,7 @@ import {
   validateTimelineDose,
   parseReportedLiquidLabel,
   validateTimelineTemperature,
+  validateActualLiquidAdministration,
 } from './timelineEntryInput.ts';
 
 const now = new Date(2026, 10, 27, 12, 31).getTime();
@@ -55,4 +56,10 @@ test('label transcription requires an explicit confirmation and strict positive 
   const base = {medication:'acetaminophen',strengthMg:'۱۲۰',perMl:'۵',confirmed:true};
   assert.deepEqual(parseReportedLiquidLabel(base),{ingredient:'acetaminophen',strengthMg:120,perMl:5,provenance:'caregiver-reported'});
   for (const edit of [{confirmed:false},{strengthMg:'1 20'},{strengthMg:'-1'},{perMl:'0'},{perMl:''},{medication:'unknown'},{perMl:'Infinity'}]) assert.equal(parseReportedLiquidLabel({...base,...edit}),null);
+});
+
+test('actual liquid administration requires explicit volume and time and preserves fractional volume', () => {
+  for (const amount of ['', '0', '-1', '1 2', '1e2', '2 mL', 'NaN', 'Infinity', '9007199254740992']) assert.equal(validateActualLiquidAdministration(amount, actualTime, now), null, amount);
+  for (const time of ['', '2026-11-27T12:32', '2026-02-30T12:30']) assert.equal(validateActualLiquidAdministration('2.75', time, now), null, time);
+  assert.deepEqual(validateActualLiquidAdministration('۲٫۷۵', actualTime, now), { amountMl: 2.75, amountText: '2.75 mL', administeredAtMs: actualMs });
 });
