@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-03.1",
+  "registryVersion": "2026-12-09.1",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -38,18 +38,18 @@
       "androidAssetPath": null,
       "sha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01); subsequent retail-watermark audit in docs/product-photo-review.json requires quarantine",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
         "therapeuticEquivalenceClaim": false,
         "bioequivalenceClaim": false,
-        "disclosureFa": null
+        "disclosureFa": "واترمارک فروشگاهی گزارش شده است؛ عکس تمیز و تطبیق مجدد بسته‌بندی لازم است."
       },
-      "reviewVersion": "2026-12-01.1",
-      "reviewedAt": "2026-12-01",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-09.quarantine",
+      "reviewedAt": "2026-12-09",
+      "displayAllowed": false
     },
     {
       "productId": "var_iron_pediabest",
@@ -59,18 +59,18 @@
       "androidAssetPath": null,
       "sha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied original packaging WebP verified in docs/product-photo-review.json (2026-12-01); subsequent retail-watermark audit in docs/product-photo-review.json requires quarantine",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
         "therapeuticEquivalenceClaim": false,
         "bioequivalenceClaim": false,
-        "disclosureFa": null
+        "disclosureFa": "واترمارک فروشگاهی گزارش شده است؛ عکس تمیز و تطبیق مجدد بسته‌بندی لازم است."
       },
-      "reviewVersion": "2026-12-01.1",
-      "reviewedAt": "2026-12-01",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-09.quarantine",
+      "reviewedAt": "2026-12-09",
+      "displayAllowed": false
     },
     {
       "productId": "guide_abdominal_pain",
