@@ -53,6 +53,9 @@ export async function verifyDatabase(pool) {
       AND NOT EXISTS (SELECT 1 FROM (VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),('lab_records'),('followup_records'),('child_profile_revisions')) AS clinical(name)
         WHERE has_table_privilege(current_user,format('mano_care.%I',clinical.name),'DELETE,TRUNCATE'))
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='cards' AND column_name='review' AND data_type='jsonb' AND is_nullable='NO')
+      AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='allergies' AND data_type='jsonb')
+      AND has_column_privilege(current_user,'mano_care.child_profile_revisions','allergies','INSERT')
+      AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='mano_care.child_profile_revisions'::regclass AND conname='child_profile_allergies_valid' AND convalidated)
       AND (SELECT count(*)=10 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
            WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','lab_records','followup_records','child_profile_revisions')
              AND c.relrowsecurity AND c.relowner<>r.oid
