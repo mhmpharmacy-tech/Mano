@@ -235,7 +235,7 @@ export function evaluateLiquidDose(
   // 2. Age-banded non-mg/kg dosing (Cetirizine 5 mg / 5 mL)
   if (formulation.key === 'CETIRIZINE_SYRUP_5_5') {
     const ml = safeAge < 72 ? 2.5 : 5.0;
-    const maxMl = safeAge < 72 ? 2.5 : 10.0;
+    const maxMl = ml; // Display only the existing age-based educational target, not an unsupervised escalation.
     const mg = ml * formulation.mgPerMl;
     return {
       formulation,
@@ -260,7 +260,10 @@ export function evaluateLiquidDose(
 
   const stepMg = formulation.stepMl * formulation.mgPerMl;
   const lowerTick = Math.ceil(rawMinMg / stepMg - 0.000001);
-  const upperTick = Math.floor(rawMaxMg / stepMg + 0.000001);
+  const upperTick = Math.min(
+    Math.floor(rawMaxMg / stepMg + 0.000001),
+    Math.floor(formulation.maxSyringeScaleMl / formulation.stepMl + 0.000001),
+  );
   const targetTick = Math.round(rawTargetMg / stepMg);
 
   if (lowerTick > upperTick || rawTargetMg / formulation.mgPerMl > formulation.maxSyringeScaleMl) {
