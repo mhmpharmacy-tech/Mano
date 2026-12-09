@@ -11,7 +11,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from PIL import Image
 
-PIN = "227d7a9148bc7117ce469315ea48689bd870960f7f6217b62a2bbff8971e0e4e"
+PIN = "bca5c6c530e370c36905bfc7ae710cbf782849c608a902d2f6967f2a76f02a31"
 SOURCE = "2a4170b9b763a0ad453bfadc4c738d7e03cbd8df9e2c413c138f4162b6b6afc0"
 CATALOG = "ae9c3ceb611aac14d79939e80cccdf5376fca4c3"
 SCOPE = "6220c216c50ab7848ad97031c3ad12ef84248ad7"
