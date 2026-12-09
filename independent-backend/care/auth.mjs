@@ -7,16 +7,16 @@ import { CareError, requireValue, transaction } from './database.mjs';
 const denied = () => new CareError(401, 'AUTH_FAILED');
 const token = () => randomBytes(32).toString('base64url');
 
-export async function beginAuthentication(pool, site, purpose, invite, previous) {
+export async function beginAuthentication(pool, site, purpose, invite, previous, expectedRole) {
   let account;
   let invitation = null;
   if (purpose === 'register') {
     if (typeof invite !== 'string' || !/^[a-f0-9]{32}$/.test(invite)) throw denied();
     invitation = digest(invite);
-    const result = await pool.query(`SELECT a.id,a.label FROM mano_care.eligible_accounts a
+    const result = await pool.query(`SELECT a.id,a.label,a.role FROM mano_care.eligible_accounts a
       JOIN mano_care.invitations i ON i.account_id=a.id WHERE i.digest=$1 AND i.expires_at>now()
       AND NOT EXISTS(SELECT 1 FROM mano_care.credentials k WHERE k.account_id=a.id)`, [invitation]);
-    if (!(account = result.rows[0])) throw denied();
+    if (!(account = result.rows[0]) || (expectedRole && account.role !== expectedRole)) throw denied();
   }
   const options = account ? await generateRegistrationOptions({
     rpName: 'MANO Kid', rpID: site.hostname, userID: Buffer.from(account.id), userName: account.label,
@@ -32,7 +32,7 @@ export async function beginAuthentication(pool, site, purpose, invite, previous)
   return { options, flow };
 }
 
-export async function finishAuthentication(pool, site, purpose, flow, response, previousSession) {
+export async function finishAuthentication(pool, site, purpose, flow, response, previousSession, expectedRole) {
   if (!tokenPattern.test(flow) || !response || typeof response.id !== 'string' || response.id.length > 2048) throw denied();
   // Consume in autocommit. A failed verification cannot resurrect the ceremony.
   const { rows: [ceremony] } = await pool.query(`DELETE FROM mano_care.challenges
@@ -49,8 +49,8 @@ export async function finishAuthentication(pool, site, purpose, flow, response, 
     await transaction(pool, async client => {
       await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[ceremony.account_id]);
       const result = await client.query(`DELETE FROM mano_care.invitations i USING mano_care.eligible_accounts a
-        WHERE i.digest=$1 AND i.account_id=$2 AND i.account_id=a.id AND i.expires_at>now() RETURNING i.account_id`,
-      [ceremony.invitation_digest, ceremony.account_id]);
+        WHERE i.digest=$1 AND i.account_id=$2 AND i.account_id=a.id AND i.expires_at>now() AND ($3::text IS NULL OR a.role=$3) RETURNING i.account_id`,
+      [ceremony.invitation_digest, ceremony.account_id, expectedRole ?? null]);
       if (!result.rowCount) throw denied();
       await client.query('INSERT INTO mano_care.credentials(id,account_id,public_key,counter) VALUES ($1,$2,$3,$4)',
         [key.id, ceremony.account_id, Buffer.from(key.publicKey), key.counter]);
@@ -61,9 +61,9 @@ export async function finishAuthentication(pool, site, purpose, flow, response, 
     const { rows: [binding] } = await client.query('SELECT account_id FROM mano_care.credentials WHERE id=$1',[response.id]);
     if (!binding) throw denied();
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[binding.account_id]);
-    const { rows: [key] } = await client.query(`SELECT k.* FROM mano_care.credentials k
+    const { rows: [key] } = await client.query(`SELECT k.*,a.role AS account_role FROM mano_care.credentials k
       JOIN mano_care.eligible_accounts a ON a.id=k.account_id WHERE k.id=$1 FOR UPDATE OF k`, [response.id]);
-    if (!key || response.response?.userHandle !== Buffer.from(key.account_id).toString('base64url')) throw denied();
+    if (!key || (expectedRole && key.account_role !== expectedRole) || response.response?.userHandle !== Buffer.from(key.account_id).toString('base64url')) throw denied();
     let auth;
     try {
       auth = await verifyAuthenticationResponse({ ...checks, response, credential: {
