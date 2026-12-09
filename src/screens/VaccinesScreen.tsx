@@ -1,3 +1,4 @@
+import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import { Bell, Calendar, CheckCircle2, Clock, RotateCcw, Syringe } from 'lucide-react';
 import type { VaccineFilter } from '../domain/models.ts';
@@ -57,6 +58,10 @@ export const VaccinesScreen: React.FC = () => {
 
   return (
     <div className="space-y-6" data-testid="vaccines-screen">
+      {privateCareEnabled && <aside className="mano-card p-4 space-y-2 text-sm" data-testid="local-tracking-separation">
+        <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
+        <button type="button" className="mano-btn-outline" onClick={()=>navigate({name:'my-child'})}>ثبت خصوصی در پرونده فرزند انتخاب‌شده</button>
+      </aside>}
       <ManoPageHeader
         accentTone="olive"
         eyebrowFa="برنامه ایمن‌سازی کشوری"
