@@ -96,6 +96,11 @@ import org.json.JSONObject
    if(items.isEmpty())Text("رجیستر در دسترس یا معتبر نیست.")
    else {
     Text("${items.size} رکورد نمایشی؛ نه تعداد محصولات یکتای تأییدشده",style=MaterialTheme.typography.bodySmall)
+    clinicalGaps?.get("clinical_unlinked")?.let { unlinked ->
+     val eligible=items.filter{it.optString("group") in setOf("medicine","supplement","cough")}
+     val pending=eligible.count{it.optString("key") in unlinked}
+     Text("دامنه نمایشی دارو، مکمل و سرفه: ${eligible.size-pending} از ${eligible.size} رکورد دارای اتصال علمی؛ ${pending} در صف تکمیل اتصال. ${sourceItems.size-items.size} رکورد خارج از نمایش در سوابق منبع حفظ شده‌اند. اتصال علمی به معنی تأیید بالینی نیست.",style=MaterialTheme.typography.bodySmall,modifier=Modifier.testTag("owner_scoped_clinical_coverage"))
+    }
     OutlinedTextField(query,{query=it.take(100);page=0;detail=""},label={Text("جست‌وجوی نام، ترکیب، غلظت یا شرکت")},modifier=Modifier.fillMaxWidth(),singleLine=true)
     Box{OutlinedButton(onClick={menu=true}){Text(groups[group]?:group)};DropdownMenu(expanded=menu,onDismissRequest={menu=false}){groups.forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={group=key;page=0;detail="";menu=false})}}}
     Box{OutlinedButton(onClick={statusMenu=true}){Text("شواهد: "+(states[status]?:"همه"))};DropdownMenu(expanded=statusMenu,onDismissRequest={statusMenu=false}){(mapOf("all" to "همه")+states).forEach{(key,label)->DropdownMenuItem(text={Text(label)},onClick={status=key;page=0;detail="";statusMenu=false})}}}
