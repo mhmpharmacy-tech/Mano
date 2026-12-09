@@ -178,6 +178,7 @@ function FollowupRecordForm({ children, cases, onSubmit }: {
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate } = useMano();
   const [user, setUser] = useState<Account | null>(null);
+  const [entryRole, setEntryRole] = useState<Account['role']>('family');
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -218,7 +219,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         clear();
         if (error.code === 'SESSION_CHANGED') setSessionCheck('unavailable');
       }
-      if (response.status === 401) throw Object.assign(Error('ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
+      if (response.status === 401) throw Object.assign(Error(path.startsWith('auth/') ? 'ورود یا دعوت‌نامه برای مسیر انتخاب‌شده تأیید نشد. نوع حساب و کلید عبور را بررسی کنید.' : 'ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
       if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
       if (error.code === 'REVIEW_INCOMPLETE') throw Error('بازبینی داروساز یا ثبت مرجع کامل نیست.');
@@ -314,7 +315,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   async function login() {
     const optionsJSON = await api<Parameters<typeof startAuthentication>[0]['optionsJSON']>('auth/login/begin', {});
     const response = await startAuthentication({ optionsJSON });
-    await api('auth/login/finish', { response });
+    await api('auth/login/finish', { response, role: entryRole });
     await load();
   }
 
@@ -323,9 +324,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     const form = event.currentTarget;
     const invitation = new FormData(form).get('invitation');
     void run(async () => {
-      const optionsJSON = await api<Parameters<typeof startRegistration>[0]['optionsJSON']>('auth/register/begin', { invitation });
+      const optionsJSON = await api<Parameters<typeof startRegistration>[0]['optionsJSON']>('auth/register/begin', { invitation, role: entryRole });
       const response = await startRegistration({ optionsJSON });
-      await api('auth/register/finish', { response });
+      await api('auth/register/finish', { response, role: entryRole });
       form.reset();
       if (active.current) setNotice('کلید ثبت شد. ورود با کلید عبور را انتخاب کنید.');
     });
@@ -437,14 +438,22 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       {!user ? <>
         {sessionCheck === 'checking' && <p role="status" data-testid="private-session-checking">در حال بررسی وضعیت حساب…</p>}
         {sessionCheck === 'unavailable' && <div className={section} data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => { setSessionCheck('checking'); void run(load); }}>بررسی دوباره وضعیت حساب</button></div>}
-        <div className="space-y-2"><h3 className="text-base font-extrabold">ورود یا فعال‌سازی حساب خانواده</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">اگر قبلاً حساب خود را فعال کرده‌اید، وارد شوید. برای شروع، کد دعوت آزمایشی را از داروخانه دریافت کنید؛ برای هر فرزند حساب جداگانه لازم نیست.</p></div>
+        <div className="space-y-2">
+          <h3 className="text-base font-extrabold">نوع حساب خود را انتخاب کنید</h3>
+          <div role="group" aria-label="نوع حساب" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button type="button" aria-pressed={entryRole === 'family'} data-testid="care-entry-family" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'family' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('family'); setNotice(''); }}><span>ورود بیمار و خانواده</span><span className="text-xs font-normal">پرونده فرزندان و کارت مراقبت</span></button>
+            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('pharmacist'); setNotice(''); }}><span>ورود داروخانه و داروساز</span><span className="text-xs font-normal">صندوق درخواست‌ها و صدور کارت</span></button>
+          </div>
+          <h4 className="text-sm font-bold">{entryRole === 'family' ? 'ورود یا فعال‌سازی حساب خانواده' : 'ورود یا فعال‌سازی حساب داروساز'}</h4>
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان؛ کد دعوت آزمایشی را از داروخانه دریافت کنید.' : 'فقط حساب داروساز دارای مجوز دعوت از اپراتور؛ انتخاب این مسیر به‌تنهایی دسترسی حرفه‌ای ایجاد نمی‌کند.'}</p>
+        </div>
         <button type="button" disabled={sessionCheck !== 'signed-out'} className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
-        <form onSubmit={register} className="no-print">
-          <label>کد دعوت داروخانه<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
+        <form key={entryRole} onSubmit={register} className="no-print">
+          <label>{entryRole === 'family' ? 'کد دعوت داروخانه' : 'کد دعوت داروساز'}<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
           <button disabled={sessionCheck !== 'signed-out'} className={button}>ثبت کلید عبور</button>
         </form>
       </> : <>
-        <p>{user.label} · {family ? 'خانواده' : 'داروساز تأییدشده'}</p>
+        <p className="font-bold">{family ? 'حساب بیمار و خانواده' : 'پنل داروخانه و داروساز'} · {user.label}</p>
         <div className="no-print flex flex-wrap gap-2">
           <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
           <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>

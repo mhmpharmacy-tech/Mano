@@ -147,7 +147,7 @@ try{
   console.log('PASS: read-only database TLS, HTTPS trust and fail-closed API connection preflight');
   const pin=createHash('sha256').update(new X509Certificate(cert).publicKey.export({type:'spki',format:'der'})).digest('base64');
   browser=await chromium.launch({executablePath:env.MANO_CHROMIUM,args:['--ignore-certificate-errors-spki-list='+pin]});
-  async function account(invitation,mobile){
+  async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
     const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
     await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true}});
@@ -155,8 +155,19 @@ try{
     const accountSurface=page.getByTestId(mobile?'private-care-profile':'private-care-desk');
     await accountSurface.waitFor();
     assert.equal(await page.locator('form').count(),1,'Private route must not mount legacy profile or consultation forms');
-    await page.getByLabel('کد دعوت داروخانه').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
+    await page.getByTestId(role==='family'?'care-entry-pharmacy':'care-entry-family').click();
+    const wrongInvite=await page.evaluate(async invitation=>(await fetch('/api/care/auth/register/begin',{method:'POST',headers:{'x-mano-care':'1','content-type':'application/json'},body:JSON.stringify({invitation,role:document.querySelector('[data-testid=care-entry-family]').getAttribute('aria-pressed')==='true'?'family':'pharmacist'})})).status,invitation);
+    assert.equal(wrongInvite,401,'An invitation cannot be registered in the other role');
+    await page.getByTestId(role==='family'?'care-entry-family':'care-entry-pharmacy').click();
+    await page.getByLabel(role==='family'?'کد دعوت داروخانه':'کد دعوت داروساز').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
     await page.getByText(/کلید ثبت شد/).waitFor();
+    await page.getByTestId(role==='family'?'care-entry-pharmacy':'care-entry-family').click();
+    const wrongLogin=page.waitForResponse(r=>r.url().endsWith('/api/care/auth/login/finish'));
+    await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();
+    assert.equal((await wrongLogin).status(),401,'A passkey cannot sign into the other role');
+    await page.getByText(/مسیر انتخاب‌شده تأیید نشد/).waitFor();
+    assert.equal(await page.evaluate(async()=> (await fetch('/api/care/session',{headers:{'x-mano-care':'1'}})).status),401);
+    await page.getByTestId(role==='family'?'care-entry-family':'care-entry-pharmacy').click();
     await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();await page.getByRole('button',{name:'خروج از حساب مستقل'}).waitFor();
     return page;
   }
