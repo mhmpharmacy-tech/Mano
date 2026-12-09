@@ -159,6 +159,9 @@ const SyrupScannerForProfile: React.FC = () => {
   };
 
   const startManualEntry = (keepPhoto: boolean) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setScanning(false);
     setHasActiveReview(true);
     setShowManualFallback(false);
     if (!keepPhoto) {
@@ -177,6 +180,9 @@ const SyrupScannerForProfile: React.FC = () => {
   };
 
   const applyPreset = (f: LiquidFormulation) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setScanning(false);
     setHasActiveReview(true);
     setShowManualFallback(false);
     setPresetOverride(f);
@@ -203,6 +209,9 @@ const SyrupScannerForProfile: React.FC = () => {
   };
 
   const loadSavedBottle = (scan: SavedSyrupScan) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setScanning(false);
     const matched = LIQUID_FORMULATION_LIST.find((f) => f.id === scan.matchedFormulationIdRaw) ?? null;
     setHasActiveReview(true);
     setPreviewUrl(null);
@@ -235,14 +244,31 @@ const SyrupScannerForProfile: React.FC = () => {
     setParentVerified(false);
     setZoomPreview(false);
     setShowManualFallback(false);
+    // Clear the previous bottle immediately, even if the new file cannot be read.
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setDrugNameFa('');
+    setIngredientKey('UNKNOWN');
+    setDosageForm('UNKNOWN');
+    setMgAmountText('');
+    setPerMlAmountText('');
+    setPresetOverride(null);
+    setConfidence('LOW');
+    setAiSafetyNote('');
+    setPreviewUrl(null);
+    setScanning(true);
 
     const reader = new FileReader();
     reader.onload = async () => {
       const dataUrl = typeof reader.result === 'string' ? reader.result : '';
-      if (!dataUrl) return;
-      abortRef.current?.abort();
-      const controller = new AbortController();
-      abortRef.current = controller;
+      if (abortRef.current !== controller || controller.signal.aborted) return;
+      if (!dataUrl) {
+        abortRef.current = null;
+        setScanning(false);
+        setScanError('خواندن فایل تصویر ممکن نبود؛ برچسب را دستی وارد کنید.');
+        return;
+      }
 
       setPreviewUrl(dataUrl);
       setHasActiveReview(true);
@@ -254,6 +280,7 @@ const SyrupScannerForProfile: React.FC = () => {
           childContextSummaryFa: buildChildContextSummaryFa(childProfile),
           signal: controller.signal,
         });
+        if (abortRef.current !== controller || controller.signal.aborted) return;
         const rec = reconcileFromAiPayload(result.data, childProfile, vaccineBirthDateEpochMs);
         setPresetOverride(rec.matchedFormulation);
         setDrugNameFa(rec.drugNameFa);
@@ -267,6 +294,7 @@ const SyrupScannerForProfile: React.FC = () => {
         setPolicyError(result.policyError ?? null);
         setParentVerified(false);
       } catch (err) {
+        if (abortRef.current !== controller) return;
         if (isRequestCancelledError(err)) {
           setScanError('تحلیل تصویر توسط کاربر لغو شد.');
         } else {
@@ -279,9 +307,15 @@ const SyrupScannerForProfile: React.FC = () => {
       } finally {
         if (abortRef.current === controller) {
           abortRef.current = null;
+          setScanning(false);
         }
-        setScanning(false);
       }
+    };
+    reader.onerror = () => {
+      if (abortRef.current !== controller) return;
+      abortRef.current = null;
+      setScanning(false);
+      setScanError('خواندن فایل تصویر ممکن نبود؛ برچسب را دستی وارد کنید.');
     };
     reader.readAsDataURL(file);
   };
