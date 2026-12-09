@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addFollowupRecord, addLabRecord, workspace } from './records.mjs';
+import { addFollowupRecord, addLabRecord, addChildProfileRevision, workspace } from './records.mjs';
 import { CareError } from './errors.mjs';
 
 const familyActor = { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', role: 'family' };
@@ -125,5 +125,36 @@ describe('private care lab and followup records', () => {
     assert.match(labPolicy, /role='family'/);
     assert.doesNotMatch(labPolicy, /pharmacist/);
     assert.match(schema, /CREATE POLICY followup_read ON followup_records FOR SELECT[\s\S]*c\.id=followup_records\.case_id[\s\S]*c\.withdrawn_at IS NULL[\s\S]*c\.pharmacy_id IN \(SELECT pharmacy_id FROM actor\(\) WHERE role='pharmacist'\)/);
+  });
+});
+
+describe('private child profile revisions', () => {
+  const valid = {id:labId,childId,profileAlias:'Synthetic child',birthDate:'2020-01-01',
+    weightGrams:12345,weightDate:'2021-01-01',allergyStatus:'reported',allergen:'Synthetic allergen',reaction:'Synthetic reaction'};
+  it('rejects unauthorized roles and inconsistent date, weight or allergy inputs before SQL', async () => {
+    const client = {query:async()=>{throw Error('unexpected query');}};
+    await assert.rejects(addChildProfileRevision(client,pharmacistActor,valid),e=>e.status===403);
+    for (const patch of [
+      {birthDate:'2020-02-30'},{birthDate:'2999-01-01'},{weightDate:'2019-12-31'},
+      {weightGrams:null},{weightGrams:123.5},{weightGrams:0},{allergyStatus:'none_reported'},
+      {allergen:null},{allergyStatus:'other'},{familyId:familyActor.id},
+    ]) await assert.rejects(addChildProfileRevision(client,familyActor,{...valid,...patch}),e=>e instanceof CareError&&e.status===400);
+  });
+  it('preserves old rows and checks identical idempotent retries within family and child scope', async () => {
+    const calls=[];
+    const client={query:async(sql,params)=>{calls.push({sql,params});return {rowCount:calls.length===2?0:1,rows:[]};}};
+    await addChildProfileRevision(client,familyActor,valid);
+    await addChildProfileRevision(client,familyActor,valid);
+    assert.equal(calls.length,3);
+    assert.match(calls[0].sql,/INSERT INTO mano_care\.child_profile_revisions/);
+    assert.match(calls[0].sql,/c\.id=\$2 AND c\.family_id=\$3/);
+    assert.deepEqual(calls[0].params,[labId,childId,familyActor.id,'Synthetic child','2020-01-01',12345,'2021-01-01','reported','Synthetic allergen','Synthetic reaction']);
+    await assert.rejects(addChildProfileRevision({query:async()=>({rowCount:0,rows:[]})},familyActor,valid),e=>e.status===409);
+  });
+  it('never queries private revisions for a pharmacist', async () => {
+    const queries=[];
+    const ws=await workspace({query:async(sql)=>{queries.push(sql);return {rows:[]};}},pharmacistActor);
+    assert.deepEqual(ws.profileRevisions,[]);
+    assert.equal(queries.some(q=>q.includes('child_profile_revisions')),false);
   });
 });

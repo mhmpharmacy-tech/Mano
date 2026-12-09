@@ -30,6 +30,41 @@ export async function addChild(client, actor, body) {
     VALUES ($1,$2,$3,$4) ON CONFLICT(id) DO NOTHING`, values);
   await matchesRetry(client, inserted, 'SELECT 1 FROM mano_care.children WHERE id=$1 AND family_id=$2 AND alias=$3 AND age_months=$4', values);
 }
+function optionalProfileDate(value) {
+  if (value === null) return null;
+  requireValue(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value));
+  const date = new Date(value + 'T00:00:00Z');
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const today = ['year','month','day'].map(k => parts.find(p => p.type===k).value).join('-');
+  requireValue(Number.isFinite(date.getTime()) && date.toISOString().slice(0,10)===value && value >= '1900-01-01' && value <= today);
+  return value;
+}
+
+export async function addChildProfileRevision(client, actor, body) {
+  requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
+  fields(body, ['id','childId','profileAlias','birthDate','weightGrams','weightDate','allergyStatus','allergen','reaction']);
+  const birth = optionalProfileDate(body.birthDate);
+  const measured = optionalProfileDate(body.weightDate);
+  const grams = body.weightGrams;
+  requireValue((grams === null && measured === null) ||
+    (Number.isInteger(grams) && grams >= 1 && grams <= 300000 && measured !== null));
+  requireValue(!birth || !measured || measured >= birth);
+  requireValue(['unknown','none_reported','reported'].includes(body.allergyStatus));
+  requireValue(body.allergyStatus === 'reported' || (body.allergen === null && body.reaction === null));
+  const allergen = body.allergyStatus === 'reported' ? textField(body.allergen,120) : null;
+  const reaction = body.reaction === null ? null : textField(body.reaction,240);
+  const values = [idField(body.id),idField(body.childId),actor.id,textField(body.profileAlias,80),birth,grams,measured,body.allergyStatus,allergen,reaction];
+  const inserted = await client.query(`INSERT INTO mano_care.child_profile_revisions
+    (id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8,$9,$10 FROM mano_care.children c
+    WHERE c.id=$2 AND c.family_id=$3 ON CONFLICT(id) DO NOTHING`, values);
+  await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.child_profile_revisions
+    WHERE id=$1 AND child_id=$2 AND family_id=$3 AND profile_alias=$4
+    AND birth_date IS NOT DISTINCT FROM $5::date AND weight_grams IS NOT DISTINCT FROM $6::integer
+    AND weight_date IS NOT DISTINCT FROM $7::date AND allergy_status=$8
+    AND allergen IS NOT DISTINCT FROM $9::text AND reaction IS NOT DISTINCT FROM $10::text`,values);
+}
+
 export async function requestCare(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
   fields(body, ['id','childId','pharmacyId','question','consent']);
@@ -172,10 +207,10 @@ export async function addFollowupRecord(client, actor, body) {
 export async function workspace(client, actor) {
   // Explicit application-level tenant scope in addition to PostgreSQL RLS.
   requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
-  const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
+  const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths",created_at AS "ageRecordedAt"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
-  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
+  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",h.created_at AS "ageRecordedAt",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
@@ -208,5 +243,11 @@ export async function workspace(client, actor) {
     WHERE ($1::text='family' AND r.family_id=$2::uuid)
        OR ($1::text='pharmacist' AND linked.pharmacy_id=$3::uuid AND linked.withdrawn_at IS NULL)
     ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.role,actor.id,actor.pharmacy_id??null])).rows;
-  return { children, pharmacies, cases, labs, followups };
+  const profileRevisions = actor.role === 'family' ? (await client.query(`SELECT id,"childId","profileAlias","birthDate","weightGrams","weightDate","allergyStatus",allergen,reaction,"createdAt"
+    FROM (SELECT id,child_id AS "childId",profile_alias AS "profileAlias",birth_date::text AS "birthDate",
+      weight_grams AS "weightGrams",weight_date::text AS "weightDate",allergy_status AS "allergyStatus",allergen,reaction,
+      created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
+      FROM mano_care.child_profile_revisions WHERE family_id=$1) recent
+    WHERE rank<=5 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];
+  return { children, pharmacies, cases, labs, followups, profileRevisions };
 }
