@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "mode": "international_reference_dossier_review_only",
   "reviewDate": "2026-12-04",
-  "policy": "INTERNAL REVIEW ONLY. 75 pending product keys, 30 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. 57 imported group mappings and 18 additional mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
+  "policy": "INTERNAL REVIEW ONLY. 83 pending product keys, 33 draft dossiers. Source links are review candidates, not independently verified evidence or approval of local formulation, indication, dose, storage or advice. All mappings remain subject to source-by-source pharmacist review. No executable dosing. Display only in internal review builds.",
   "dossiers": [
     {
       "id": "pediatric_multivitamin_general_zinc",
