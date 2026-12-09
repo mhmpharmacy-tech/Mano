@@ -87,6 +87,7 @@ export async function runLiaraVerification(options = {}) {
     ? validateVerifyTargetUrl(options.careUrl, { allowLocalHttp: true })
     : null;
   const timeoutMs = options.timeoutMs ?? 10_000;
+  const allowReviewWithoutDatabaseTls = options.allowReviewWithoutDatabaseTls === true;
 
   const passed = [];
   const warnings = [];
@@ -234,14 +235,20 @@ export async function runLiaraVerification(options = {}) {
     try {
       const res = await fetchChecked(
         `${careOrigin}/api/care/ready`,
-        { headers: { 'x-mano-care': '1' } },
+        { headers: { 'x-mano-care': '1' }, redirect: 'error' },
         timeoutMs,
       );
       const data = await res.json();
-      if (res.status === 200 && data?.ready === true && data?.contract === 'mano-care-v1') {
-        passed.push(`Independent Care Backend ready (contract=${data.contract}, databaseTls=${String(data.databaseTls)})`);
+      if (res.status !== 200 || data?.ready !== true || data?.contract !== 'mano-care-v1' || typeof data.databaseTls !== 'boolean') {
+        failed.push(`Independent Care readiness contract rejected (HTTP ${res.status}).`);
+      } else if (!data.databaseTls) {
+        if (allowReviewWithoutDatabaseTls) {
+          warnings.push('SYNTHETIC REVIEW ONLY: database TLS is absent; real patient records remain blocked.');
+        } else {
+          failed.push('Independent Care database TLS absent; not ready for real patient records.');
+        }
       } else {
-        failed.push(`Independent Care /api/care/ready returned HTTP ${res.status} (${JSON.stringify(data)}).`);
+        passed.push('Independent Care Backend ready (contract=mano-care-v1, databaseTls=true); not a production approval');
       }
     } catch {
       failed.push('Independent Care Backend /api/care/ready check failed.');
@@ -250,6 +257,7 @@ export async function runLiaraVerification(options = {}) {
 
   return {
     ok: failed.length === 0,
+    reviewOnly: allowReviewWithoutDatabaseTls,
     passed,
     warnings,
     failed,
@@ -262,15 +270,17 @@ if (isDirectRun) {
   const webUrl = args.find((a) => !a.startsWith('--'));
   const careArg = args.find((a) => a.startsWith('--care-url='));
   const careUrl = careArg ? careArg.slice('--care-url='.length) : undefined;
+  const allowReviewWithoutDatabaseTls = args.includes('--synthetic-review-only');
 
   if (!webUrl) {
     console.error('Usage: npm run verify:liara -- https://your-app.liara.run [--care-url=https://care.manokid.com]');
     process.exit(1);
   }
 
-  runLiaraVerification({ webUrl, careUrl })
+  runLiaraVerification({ webUrl, careUrl, allowReviewWithoutDatabaseTls })
     .then((report) => {
       console.log('=== MANO Kid Liara Post-Deploy Verification ===');
+      if (report.reviewOnly) console.warn('[WARN] Synthetic review only; no production authorization.');
       for (const item of report.passed) console.log(`[PASS] ${item}`);
       for (const warn of report.warnings) console.warn(`[WARN] ${warn}`);
       for (const err of report.failed) console.error(`[FAIL] ${err}`);

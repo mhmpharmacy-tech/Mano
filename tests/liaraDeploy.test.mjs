@@ -95,6 +95,7 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
   assert.equal(evaluatePharmacistCsp("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'").ok, true);
   assert.equal(evaluatePharmacistCsp("default-src 'self'; script-src 'self' 'unsafe-inline'").ok, false);
 
+  let carePayload = { ready: true, contract: 'mano-care-v1', databaseTls: true };
   // Spin up ephemeral local HTTP server simulating a compliant Liara dual-app deployment
   const server = http.createServer((req, res) => {
     const url = req.url || '/';
@@ -145,7 +146,7 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
     }
     if (url === '/api/care/ready' && req.headers['x-mano-care'] === '1') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ready: true, contract: 'mano-care-v1', databaseTls: true }));
+      res.end(JSON.stringify(carePayload));
       return;
     }
     res.writeHead(404);
@@ -160,6 +161,20 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
     const report = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl });
     assert.equal(report.ok, true, `Expected verification pass, got failures: ${report.failed.join('; ')}`);
     assert.ok(report.passed.some((p) => p.includes('Independent Care Backend ready')));
+    assert.equal(report.reviewOnly, false);
+    carePayload = { ready: true, contract: 'mano-care-v1', databaseTls: false };
+    const blocked = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl });
+    assert.equal(blocked.ok, false);
+    assert.ok(blocked.failed.some(p => p.includes('database TLS absent')));
+    const review = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl, allowReviewWithoutDatabaseTls: true });
+    assert.equal(review.ok, true);
+    assert.equal(review.reviewOnly, true);
+    assert.ok(review.warnings.some(p => p.includes('SYNTHETIC REVIEW ONLY')));
+    assert.ok(!review.passed.some(p => p.includes('Independent Care Backend ready')));
+    carePayload = { ready: true, contract: 'mano-care-v1', databaseTls: 'true', private: 'SYNTHETIC_SECRET_MARKER' };
+    const malformed = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl, allowReviewWithoutDatabaseTls: true });
+    assert.equal(malformed.ok, false);
+    assert.doesNotMatch(JSON.stringify(malformed), /SYNTHETIC_SECRET_MARKER/);
   } finally {
     server.close();
   }
