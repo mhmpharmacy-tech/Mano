@@ -141,6 +141,7 @@ import com.example.ui.components.SymptomChip
 import com.example.ui.auth.CloudSyncAuthCard
 import com.example.ui.theme.AquaSurface
 import com.example.ui.theme.ManoColorFamily
+import com.example.ui.components.ManoIconScale
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.CautionAmber
 import com.example.ui.theme.CautionSurface
@@ -633,7 +634,7 @@ fun AskPharmacistScreen(
                       imageVector = Icons.Rounded.VerifiedUser,
                       contentDescription = null,
                       tint = MaterialTheme.colorScheme.primary,
-                      modifier = Modifier.size(14.dp),
+                      modifier = Modifier.size(ManoIconScale.Xs),
                     )
                     LtrText(
                       text =
@@ -1194,17 +1195,16 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(48.dp)
+                  .size(ManoIconScale.MedallionXl)
                   .clip(CircleShape)
-                  .background(ManoTheme.colors.sage.container)
-                  .border(1.dp, ManoTheme.colors.sage.border, CircleShape),
+                  .background(ManoTheme.colors.sage.container),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
                 imageVector = Icons.Rounded.ChildCare,
                 contentDescription = null,
                 tint = ManoTheme.colors.sage.accent,
-                modifier = Modifier.size(26.dp),
+                modifier = Modifier.size(ManoIconScale.Xl),
               )
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1228,7 +1228,6 @@ fun MyChildScreen(
               onClick = { backupScope.launch { listState.animateScrollToItem(6) } },
               color = ManoTheme.colors.sage.container,
               shape = RoundedCornerShape(50),
-              border = BorderStroke(1.dp, ManoTheme.colors.sage.border),
               shadowElevation = 0.dp,
               modifier = Modifier.minimumInteractiveComponentSize().testTag("child_overview_edit_btn"),
             ) {
@@ -1241,7 +1240,7 @@ fun MyChildScreen(
                   imageVector = Icons.Rounded.Edit,
                   contentDescription = null,
                   tint = ManoTheme.colors.sage.accentInk,
-                  modifier = Modifier.size(15.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 Text(
                   text = "ویرایش پروفایل",
@@ -1254,9 +1253,8 @@ fun MyChildScreen(
           }
 
           Surface(
-            color = ManoTheme.colors.background,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, manoBorderColor()),
+            color = ManoTheme.colors.elevated,
+            shape = RoundedCornerShape(16.dp),
             shadowElevation = 0.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -1425,17 +1423,16 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(40.dp)
-                  .clip(RoundedCornerShape(12.dp))
-                  .background(ManoTheme.colors.olive.container)
-                  .border(1.dp, ManoTheme.colors.olive.border, RoundedCornerShape(12.dp)),
+                  .size(ManoIconScale.MedallionMd)
+                  .clip(CircleShape)
+                  .background(ManoTheme.colors.olive.container),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
                 imageVector = Icons.Rounded.NoteAdd,
                 contentDescription = null,
                 tint = ManoTheme.colors.olive.accent,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(ManoIconScale.Md),
               )
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1461,7 +1458,6 @@ fun MyChildScreen(
               },
               color = ManoTheme.colors.olive.container,
               shape = RoundedCornerShape(50),
-              border = BorderStroke(1.dp, ManoTheme.colors.olive.border),
               shadowElevation = 0.dp,
               modifier = Modifier.minimumInteractiveComponentSize().testTag("child_parent_note_toggle_btn"),
             ) {
@@ -1474,7 +1470,7 @@ fun MyChildScreen(
                   imageVector = Icons.Rounded.Add,
                   contentDescription = null,
                   tint = ManoTheme.colors.olive.accentInk,
-                  modifier = Modifier.size(16.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 Text(
                   text = if (noteComposerOpen) "بستن" else "ثبت جدید",
@@ -1488,9 +1484,8 @@ fun MyChildScreen(
 
           if (noteComposerOpen && onSaveParentNote != null) {
             Surface(
-              color = ManoTheme.colors.background,
-              shape = RoundedCornerShape(14.dp),
-              border = BorderStroke(1.dp, manoBorderColor()),
+              color = ManoTheme.colors.elevated,
+              shape = RoundedCornerShape(16.dp),
               shadowElevation = 0.dp,
               modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1535,9 +1530,8 @@ fun MyChildScreen(
           }
 
           Surface(
-            color = ManoTheme.colors.background,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, manoBorderColor()),
+            color = ManoTheme.colors.elevated,
+            shape = RoundedCornerShape(16.dp),
             shadowElevation = 0.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -2216,9 +2210,8 @@ private fun ArchiveCounterTile(
 ) {
   val isEmpty = count <= 0
   Surface(
-    color = if (isEmpty) manoCardSurface() else accentColor.copy(alpha = 0.08f),
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, if (isEmpty) manoBorderColor() else accentColor.copy(alpha = 0.35f)),
+    color = if (isEmpty) ManoTheme.colors.elevated else accentColor.copy(alpha = 0.09f),
+    shape = RoundedCornerShape(16.dp),
     modifier = modifier.semantics(mergeDescendants = true) {},
   ) {
     Column(
@@ -2261,7 +2254,7 @@ private fun ChildOverviewMetricColumn(
         imageVector = icon,
         contentDescription = null,
         tint = accentColor,
-        modifier = Modifier.size(14.dp),
+        modifier = Modifier.size(ManoIconScale.Xs),
       )
       Text(
         text = labelFa,
@@ -2292,9 +2285,8 @@ private fun ChildQuickHubTile(
 ) {
   Surface(
     onClick = onClick,
-    color = ManoTheme.colors.card,
-    shape = RoundedCornerShape(18.dp),
-    border = BorderStroke(1.dp, family.border),
+    color = ManoTheme.colors.elevated,
+    shape = RoundedCornerShape(20.dp),
     shadowElevation = 0.dp,
     modifier = modifier.minimumInteractiveComponentSize().heightIn(min = 82.dp),
   ) {
@@ -2306,8 +2298,8 @@ private fun ChildQuickHubTile(
       Box(
         modifier =
           Modifier
-            .size(38.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .size(ManoIconScale.MedallionMd)
+            .clip(CircleShape)
             .background(family.container),
         contentAlignment = Alignment.Center,
       ) {
@@ -2315,7 +2307,7 @@ private fun ChildQuickHubTile(
           imageVector = icon,
           contentDescription = null,
           tint = family.accent,
-          modifier = Modifier.size(20.dp),
+          modifier = Modifier.size(ManoIconScale.Md),
         )
       }
       Column(
@@ -2342,7 +2334,7 @@ private fun ChildQuickHubTile(
         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
         contentDescription = null,
         tint = ManoTheme.colors.muted,
-        modifier = Modifier.size(18.dp),
+        modifier = Modifier.size(ManoIconScale.Sm),
       )
     }
   }

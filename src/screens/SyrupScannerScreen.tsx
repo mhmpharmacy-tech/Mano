@@ -361,10 +361,12 @@ const SyrupScannerForProfile: React.FC = () => {
       />
 
       {/* Step 1: Focused Camera-First Capture Card */}
-      <section className="mano-card space-y-4 p-5">
-        <div className="relative rounded-2xl border-2 border-dashed border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/50 p-5 text-center">
+      <section className="mano-band-sage space-y-4 p-5">
+        <div className="relative rounded-2xl border border-dashed border-[var(--mano-info-border)] bg-[var(--mano-surface)]/80 p-5 text-center dark:bg-[var(--mano-surface-soft)]/70">
           <div className="mx-auto flex max-w-md flex-col items-center gap-2.5">
-            <Camera className="h-8 w-8 text-[var(--mano-info)]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
+              <Camera className="h-6 w-6 shrink-0" />
+            </div>
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               ۱. عکاسی از برچسب بطری دارو
             </h2>
@@ -378,7 +380,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 onClick={() => openFilePicker(true)}
                 className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
               >
-                <Camera className="h-4 w-4" />
+                <Camera className="h-4 w-4 shrink-0" />
                 <span>عکس با دوربین</span>
               </button>
               <button
@@ -387,7 +389,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 onClick={() => openFilePicker(false)}
                 className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]"
               >
-                <ImageIcon className="h-4 w-4" />
+                <ImageIcon className="h-4 w-4 shrink-0" />
                 <span>انتخاب از گالری</span>
               </button>
             </div>
@@ -396,7 +398,7 @@ const SyrupScannerForProfile: React.FC = () => {
           {scanning ? (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--mano-info)]">
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                 <span>در حال آماده‌سازی تصویر برچسب...</span>
               </span>
               <button
@@ -404,7 +406,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 onClick={handleCancelScan}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
               >
-                <XCircle className="h-4 w-4" />
+                <XCircle className="h-4 w-4 shrink-0" />
                 <span>لغو اسکن تصویر</span>
               </button>
             </div>
@@ -421,7 +423,7 @@ const SyrupScannerForProfile: React.FC = () => {
             className="flex min-h-[46px] w-full items-center justify-between px-4 py-2.5 text-xs font-bold text-[var(--mano-muted)]"
           >
             <span>دوربین ندارید؟ ورود دستی یا انتخاب غلظت استاندارد</span>
-            {showManualFallback ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            {showManualFallback ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
           </button>
 
           {showManualFallback ? (
@@ -432,7 +434,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 onClick={() => startManualEntry(false)}
                 className="mano-btn-outline w-full text-xs"
               >
-                <Edit3 className="h-4 w-4" />
+                <Edit3 className="h-4 w-4 shrink-0" />
                 <span>ورود دستی عدد mg و mL</span>
               </button>
               <div className="text-xs font-bold text-[var(--mano-muted)]">
@@ -473,7 +475,7 @@ const SyrupScannerForProfile: React.FC = () => {
       ) : (
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Editable Fields + Local Photo Reference */}
-          <div className="mano-card space-y-4 p-5 lg:col-span-6">
+          <div className="mano-editorial-open space-y-4 py-1 lg:col-span-6">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 ۲. تطبیق و ویرایش مقادیر برچسب
@@ -483,7 +485,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 onClick={resetScanner}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-muted)]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4 shrink-0" />
                 <span>اسکن جدید</span>
               </button>
             </div>
@@ -497,7 +499,7 @@ const SyrupScannerForProfile: React.FC = () => {
                     onClick={() => setZoomPreview((z) => !z)}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-ink)]"
                   >
-                    {zoomPreview ? <ZoomOut className="h-3.5 w-3.5" /> : <ZoomIn className="h-3.5 w-3.5" />}
+                    {zoomPreview ? <ZoomOut className="h-4 w-4 shrink-0" /> : <ZoomIn className="h-4 w-4 shrink-0" />}
                     <span>{zoomPreview ? 'نمای عادی' : 'بزرگ‌نمایی'}</span>
                   </button>
                 </div>
@@ -621,7 +623,7 @@ const SyrupScannerForProfile: React.FC = () => {
 
           {/* Step 3: Verification, Mix-Up Warnings & Syringe Preview */}
           <div className="space-y-4 lg:col-span-6">
-            <div className="mano-card space-y-4 p-5">
+            <div className="mano-focal-anchor space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {reconciled.drugNameFa}
@@ -670,7 +672,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 onClick={handleOpenCalculator}
                 className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45"
               >
-                <Calculator className="h-4 w-4" />
+                <Calculator className="h-4 w-4 shrink-0" />
                 <span>تأیید و انتقال به محاسبه‌گر سرنگ</span>
               </button>
             </div>
@@ -679,7 +681,7 @@ const SyrupScannerForProfile: React.FC = () => {
       )}
 
       {savedSyrupScans.length > 0 ? (
-        <section className="mano-card space-y-2 p-4">
+        <section className="mano-band-warm space-y-2 p-5">
           <h3 className="text-xs font-extrabold text-[var(--mano-muted)]">
             آخرین بطری‌های تأییدشدهٔ کودک
           </h3>

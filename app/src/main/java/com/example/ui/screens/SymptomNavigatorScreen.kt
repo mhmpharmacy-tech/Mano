@@ -72,6 +72,7 @@ import com.example.ui.components.ClinicalNote
 import com.example.ui.components.ExpectedRecoveryCard
 import com.example.ui.components.LtrText
 import com.example.ui.components.ManoFramedIllustration
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.ManoPoseAvatar
 import com.example.ui.components.PharmacistCtaCard
 import com.example.ui.components.ProgressTimeline
@@ -381,9 +382,9 @@ fun SymptomNavigatorScreen(
                 currentFlow.redFlags.forEach { flag ->
                   val checked = flag.id in wizard.selectedRedFlagIds
                   Surface(
-                    color = if (checked) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f) else MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    color = if (checked) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f) else ManoTheme.colors.elevated,
+                    shape = RoundedCornerShape(14.dp),
+                    border = if (checked) BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)) else null,
                     modifier =
                       Modifier
                         .fillMaxWidth()
@@ -646,7 +647,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
         imageVector = Icons.Rounded.AutoAwesome,
         contentDescription = null,
         tint = sageAccent,
-        modifier = Modifier.size(22.dp),
+        modifier = Modifier.size(ManoIconScale.Lg),
       )
     }
 
@@ -721,8 +722,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
         if (payload.immediateEmergencySignsFa.isNotEmpty()) {
           Surface(
             color = manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 0.85f, darkAlpha = 0.16f),
-            shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, dangerAccent.copy(alpha = 0.4f)),
+            shape = RoundedCornerShape(14.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -756,8 +756,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
         if (payload.sameDayPediatricianVisitSignsFa.isNotEmpty()) {
           Surface(
             color = manoTintedSurface(CautionSurface, DarkGold, lightAlpha = 0.75f, darkAlpha = 0.16f),
-            shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, cautionAccent.copy(alpha = 0.4f)),
+            shape = RoundedCornerShape(14.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -791,8 +790,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
         if (payload.homeMonitoringChecklistFa.isNotEmpty()) {
           Surface(
             color = manoTintedSurface(SuccessSurface, DarkSage, lightAlpha = 0.65f, darkAlpha = 0.14f),
-            shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, sageAccent.copy(alpha = 0.35f)),
+            shape = RoundedCornerShape(14.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -843,7 +841,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
             imageVector = Icons.Rounded.VerifiedUser,
             contentDescription = null,
             tint = sageAccent,
-            modifier = Modifier.size(16.dp),
+            modifier = Modifier.size(ManoIconScale.Xs),
           )
           Text(
             text = payload.clinicalSourceCitationFa,

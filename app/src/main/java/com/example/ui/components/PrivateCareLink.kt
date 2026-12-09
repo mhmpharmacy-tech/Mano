@@ -54,7 +54,7 @@ private fun PrivateCareLink(destination: PrivateCareDestination) {
   val context = LocalContext.current
   val url = privateCareUrl(BuildConfig.CARE_REVIEW_ORIGIN, destination)
   SectionCard(modifier = Modifier.testTag("private_care_review_${destination.path}")) {
-    Text("نسخه آزمایشی خصوصی — فقط داده ساختگی", style = MaterialTheme.typography.titleSmall)
+    Text("حساب مستقل و خصوصی مراقبت مانو", style = MaterialTheme.typography.titleSmall)
     Text("حساب مستقل در مرورگر امن باز می‌شود؛ هیچ اطلاعات یا توکنی از پرونده محلی ارسال نمی‌شود.")
     if (url == null) {
       Text("نشانی سرور خصوصی هنوز تنظیم نشده است.")

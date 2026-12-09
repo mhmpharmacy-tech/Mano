@@ -79,6 +79,7 @@ import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoComponentDefaults
 import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.TreatmentHeaderEditorSheet
 import com.example.ui.components.TreatmentMedicationEditorSheet
 import com.example.ui.theme.DangerCrimson
@@ -143,8 +144,8 @@ fun TreatmentPlanScreen(
       Surface(
           color = cardShellBg,
           shape = ManoComponentDefaults.CardShape,
-          border = BorderStroke(1.2.dp, cardShellBorder),
-          shadowElevation = 0.dp,
+          border = BorderStroke(1.dp, cardShellBorder.copy(alpha = 0.72f)),
+          shadowElevation = if (isDark) 0.dp else 4.dp,
           modifier = Modifier.fillMaxWidth().testTag("treatment_plan_card"),
         ) {
           Column(modifier = Modifier.fillMaxWidth()) {
@@ -212,7 +213,7 @@ fun TreatmentPlanScreen(
                       imageVector = Icons.Rounded.Verified,
                       contentDescription = null,
                       tint = headerAccent,
-                      modifier = Modifier.size(14.dp),
+                      modifier = Modifier.size(ManoIconScale.Xs),
                     )
                     Text(
                       text = plan.pharmacistBadgeFa,
@@ -321,7 +322,7 @@ fun TreatmentPlanScreen(
                       imageVector = Icons.Rounded.Shield,
                       contentDescription = null,
                       tint = headerAccent,
-                      modifier = Modifier.size(15.dp),
+                      modifier = Modifier.size(ManoIconScale.Xs),
                     )
                     Text(
                       text = allergySummaryFa,
@@ -382,7 +383,7 @@ fun TreatmentPlanScreen(
                   imageVector = Icons.Rounded.Straighten,
                   contentDescription = null,
                   tint = sageAccent,
-                  modifier = Modifier.size(16.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 Text(
                   text = "راهنمای ایمن پیمانه (استاندارد کودکان):",
@@ -432,12 +433,21 @@ fun TreatmentPlanScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                   ) {
-                    Icon(
-                      imageVector = Icons.Rounded.Medication,
-                      contentDescription = null,
-                      tint = sageAccent,
-                      modifier = Modifier.size(34.dp),
-                    )
+                    Box(
+                      modifier =
+                        Modifier
+                          .size(ManoIconScale.MedallionXl)
+                          .clip(CircleShape)
+                          .background(colors.sage.container),
+                      contentAlignment = Alignment.Center,
+                    ) {
+                      Icon(
+                        imageVector = Icons.Rounded.Medication,
+                        contentDescription = null,
+                        tint = sageAccent,
+                        modifier = Modifier.size(ManoIconScale.Xl),
+                      )
+                    }
                     Text(
                       text = "هنوز دارویی در این نسخه ثبت نشده است",
                       style = MaterialTheme.typography.titleSmall,
@@ -818,7 +828,7 @@ private fun TreatmentMedicationCard(
               imageVector = Icons.Rounded.Schedule,
               contentDescription = null,
               tint = sageAccent,
-              modifier = Modifier.size(14.dp),
+              modifier = Modifier.size(ManoIconScale.Xs),
             )
             Text(
               text = item.scheduleLabelFa,
@@ -880,7 +890,7 @@ private fun TreatmentMedicationCard(
                 imageVector = Icons.Rounded.CheckCircle,
                 contentDescription = null,
                 tint = if (isDone) MaterialTheme.colorScheme.onPrimary else mutedText.copy(alpha = 0.65f),
-                modifier = Modifier.size(15.dp),
+                modifier = Modifier.size(ManoIconScale.Xs),
               )
               Text(
                 text = if (isDone) "نوبت $slotFa • $checkedTime" else "ثبت نوبت $slotFa",

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
@@ -512,9 +513,8 @@ fun VerifiedInfantFormulaGuideCard(
   val visibleGroups = PediatricSuspensionAndFormulaCatalog.filterFormulaGroups(activeFormulaFilter)
 
   Surface(
-    color = manoCardSurface(),
-    shape = ManoComponentDefaults.CardShape,
-    border = BorderStroke(1.dp, manoBorderColor()),
+    color = colors.sage.container.copy(alpha = 0.45f),
+    shape = RoundedCornerShape(22.dp),
     shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("verified_infant_formula_guide_card"),
   ) {
@@ -527,15 +527,15 @@ fun VerifiedInfantFormulaGuideCard(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
       ) {
         Surface(
-          color = colors.olive.container,
-          shape = RoundedCornerShape(12.dp),
-          modifier = Modifier.size(40.dp),
+          color = manoCardSurface(),
+          shape = CircleShape,
+          modifier = Modifier.size(ManoIconScale.MedallionLg),
         ) {
           Icon(
             imageVector = Icons.Rounded.BabyChangingStation,
             contentDescription = null,
             tint = colors.olive.accent,
-            modifier = Modifier.padding(8.dp),
+            modifier = Modifier.padding(10.dp).size(ManoIconScale.Lg),
           )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -549,6 +549,31 @@ fun VerifiedInfantFormulaGuideCard(
             text = "مرور علمی پایه‌های ۱ تا ۳ و شیرخشک‌های تخصصی AR، کامفورت و ضدحساسیت با اصول آماده‌سازی ایمن",
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
+          )
+        }
+      }
+
+      Surface(
+        color = colors.gold.container,
+        shape = RoundedCornerShape(50),
+        modifier = Modifier.fillMaxWidth().testTag("formula_pending_packshot_notice"),
+      ) {
+        Row(
+          modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Icon(
+            imageVector = Icons.Rounded.HealthAndSafety,
+            contentDescription = null,
+            tint = colors.gold.accentInk,
+            modifier = Modifier.size(ManoIconScale.Xs),
+          )
+          Text(
+            text = "تصویر بسته‌بندی برخی اقلام (مانند ببلاک ۳ و سوپرامیل ۲) در انتظار تأیید رسمی است",
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.gold.accentInk,
           )
         }
       }
@@ -569,7 +594,7 @@ fun VerifiedInfantFormulaGuideCard(
           FilterChip(
             selected = selected,
             onClick = { selectedFormulaFilterId = f.id },
-            leadingIcon = { Icon(chipIcon, contentDescription = null, modifier = Modifier.size(16.dp)) },
+            leadingIcon = { Icon(chipIcon, contentDescription = null, modifier = Modifier.size(ManoIconScale.Xs)) },
             label = {
               Text(
                 text = f.labelFa,
@@ -590,16 +615,15 @@ fun VerifiedInfantFormulaGuideCard(
         val displayChild = childAliasFa?.takeIf { it.isNotBlank() } ?: "کودک"
         Surface(
           color = colors.cyan.container,
-          shape = RoundedCornerShape(12.dp),
-          border = BorderStroke(1.dp, colors.cyan.border),
+          shape = RoundedCornerShape(14.dp),
           modifier = Modifier.fillMaxWidth().testTag("formula_child_stage_highlight"),
         ) {
           Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Icon(Icons.Rounded.Info, contentDescription = null, tint = colors.cyan.accent, modifier = Modifier.size(16.dp))
+            Icon(Icons.Rounded.Info, contentDescription = null, tint = colors.cyan.accent, modifier = Modifier.size(ManoIconScale.Xs))
             Text(
               text = "رده سنی فعال $displayChild (${SupplementAgeContext.formatAgeLabelFa(childAgeMonths)}): رده سنی تجاری برجسته شده؛ این به معنی انتخاب مناسب یا نیاز به تغییر شیرخشک نیست.",
               style = MaterialTheme.typography.labelSmall,
@@ -613,13 +637,14 @@ fun VerifiedInfantFormulaGuideCard(
       visibleGroups.forEach { group ->
         val isMatch = group.id == recommendedId
         Surface(
-          color = if (isMatch) colors.sage.container.copy(alpha = 0.55f) else colors.background,
-          shape = RoundedCornerShape(16.dp),
-          border = BorderStroke(if (isMatch) 1.5.dp else 1.dp, if (isMatch) colors.sage.accent else manoBorderColor()),
+          color = if (isMatch) manoCardSurface() else manoCardSurface().copy(alpha = 0.88f),
+          shape = RoundedCornerShape(18.dp),
+          border = if (isMatch) BorderStroke(1.5.dp, colors.sage.accent) else null,
+          shadowElevation = if (isMatch) 2.dp else 0.dp,
           modifier = Modifier.fillMaxWidth().testTag("formula_group_${group.id}"),
         ) {
           Column(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
           ) {
             Row(
@@ -642,14 +667,14 @@ fun VerifiedInfantFormulaGuideCard(
               ) {
                 Surface(
                   color = if (group.requiresClinicianOrder) colors.gold.container else colors.sage.container,
-                  shape = RoundedCornerShape(9.dp),
-                  modifier = Modifier.size(28.dp),
+                  shape = CircleShape,
+                  modifier = Modifier.size(ManoIconScale.MedallionSm),
                 ) {
                   Icon(
                     imageVector = groupIcon,
                     contentDescription = null,
                     tint = if (group.requiresClinicianOrder) colors.gold.accentInk else colors.sage.accent,
-                    modifier = Modifier.padding(5.dp),
+                    modifier = Modifier.padding(7.dp).size(ManoIconScale.Xs),
                   )
                 }
                 Text(
@@ -663,14 +688,14 @@ fun VerifiedInfantFormulaGuideCard(
               Spacer(Modifier.width(6.dp))
               Surface(
                 color = if (group.requiresClinicianOrder) colors.gold.container else colors.sage.container,
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(50),
               ) {
                 Text(
                   text = if (group.requiresClinicianOrder) "نیازمند نظر پزشک" else group.ageRangeFa,
                   style = MaterialTheme.typography.labelSmall,
                   fontWeight = FontWeight.Bold,
                   color = if (group.requiresClinicianOrder) colors.gold.accentInk else colors.sage.accentInk,
-                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                 )
               }
             }
@@ -681,16 +706,15 @@ fun VerifiedInfantFormulaGuideCard(
             ) {
               group.exampleBrandsFa.forEach { brand ->
                 Surface(
-                  color = manoCardSurface(),
-                  shape = RoundedCornerShape(8.dp),
-                  border = BorderStroke(0.75.dp, manoBorderColor()),
+                  color = colors.elevated,
+                  shape = RoundedCornerShape(50),
                 ) {
                   Text(
                     text = brand,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.ink,
-                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                   )
                 }
               }
@@ -711,13 +735,12 @@ fun VerifiedInfantFormulaGuideCard(
       }
 
       Surface(
-        color = colors.gold.container.copy(alpha = 0.7f),
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, colors.gold.border),
+        color = colors.gold.container.copy(alpha = 0.72f),
+        shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth(),
       ) {
         Column(
-          modifier = Modifier.padding(11.dp),
+          modifier = Modifier.padding(12.dp),
           verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
           Text(

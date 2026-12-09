@@ -1,7 +1,7 @@
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import {
-  AlertOctagon, ArrowLeft, Calculator, ChevronDown, ChevronLeft, Moon, Search, ShieldAlert, Sparkles, Stethoscope, Sun,
+  AlertOctagon, ArrowLeft, Calculator, ChevronDown, ChevronLeft, Search, ShieldAlert, Sparkles, Stethoscope,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { initialAgeMonthsFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
@@ -56,7 +56,7 @@ const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
 
 export const HomeScreen: React.FC = () => {
   const {
-    navigate, theme, toggleTheme, childProfile, vaccineBirthDateEpochMs,
+    navigate, childProfile, vaccineBirthDateEpochMs,
     treatmentPlan, vaccineSummary, setSearchOpen,
   } = useMano();
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
@@ -75,18 +75,16 @@ export const HomeScreen: React.FC = () => {
         type="button"
         onClick={() => navigate(feature.route)}
         data-testid={`home-tool-${id}`}
-        className={`group grid min-h-[62px] w-full min-w-0 grid-cols-[44px_minmax(0,1fr)_28px] items-center gap-[10px] rounded-[16px] border border-transparent px-[10px] py-[9px] text-right transition-colors duration-150 hover:border-[var(--mano-border)] hover:bg-[var(--mano-surface-soft)]/65 dark:hover:bg-[var(--mano-surface-soft)] focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]`}
+        className="group grid min-h-[64px] w-full min-w-0 grid-cols-[40px_minmax(0,1fr)_24px] items-center gap-3 border-b border-[var(--mano-hairline)] px-1.5 py-3 text-right transition-colors duration-150 hover:bg-[var(--mano-band-sage)]/55 focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
       >
-        <span className={`flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[14px] ${family.iconTileClass}`}>
-          <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[22px] w-[22px]" />
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] ${family.iconTileClass}`}>
+          <ManoFeatureGlyph iconKey={feature.iconKey} className="h-5 w-5 shrink-0" />
         </span>
         <span className="min-w-0 [overflow-wrap:anywhere]">
           <span className="font-display-fa block text-sm font-bold leading-[1.4] text-[var(--mano-ink)]">{feature.labelFa}</span>
           <span className="mt-0.5 block text-xs leading-[1.5] text-[var(--mano-muted)]">{feature.descriptionFa}</span>
         </span>
-        <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[var(--mano-bg)]/85 text-[var(--mano-muted)] transition-all group-hover:bg-[var(--mano-primary-soft)] group-hover:text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-          <ChevronLeft aria-hidden="true" className="h-[15px] w-[15px] transition-transform group-hover:-translate-x-0.5" />
-        </span>
+        <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5 group-hover:text-[var(--mano-primary)]" />
       </button>
     );
   };
@@ -106,13 +104,13 @@ export const HomeScreen: React.FC = () => {
         />
       </div>
 
-      {/* Main Orbit Care Plus Workspace */}
-      <div className="min-w-0 space-y-4 sm:space-y-6 xl:col-span-9">
-      {/* BESPOKE ILLUSTRATED DEEP-GRADIENT HERO BANNER (Orbit Care Plus — Parent-Facing Title + Trust Strip) */}
+      {/* Main Editorial Organic Workspace */}
+      <div className="min-w-0 space-y-6 sm:space-y-8 xl:col-span-9">
+      {/* ATMOSPHERIC EDITORIAL HERO SANCTUARY (Seamless Organic Wash — Zero Heavy Box Border) */}
       <section
         aria-labelledby="home-heading"
         data-testid="home-hero-banner"
-        className="relative isolate overflow-clip rounded-[20px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-4 text-[var(--mano-family-hero-ink)] dark:border-[var(--mano-primary-border)] sm:p-7"
+        className="relative isolate overflow-clip rounded-[26px] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] sm:p-8"
       >
         {/* Custom Illustrated Pediatric Sanctuary Backdrop */}
         <img
@@ -137,7 +135,7 @@ export const HomeScreen: React.FC = () => {
           <div className="min-w-0 space-y-3 md:col-span-7 md:space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)] backdrop-blur-md">
-                <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
+                <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
                 <span>دستیار سلامت کودک و خانواده مانو</span>
               </span>
             </div>
@@ -196,22 +194,22 @@ export const HomeScreen: React.FC = () => {
                 type="button"
                 onClick={() => navigate(FEATURES['my-child'].route)}
                 data-testid="home-child-profile-btn"
-                className="flex min-w-0 min-h-[52px] w-full items-center gap-3 rounded-[14px] border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface)]/75 px-3 py-1.5 text-right text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:border-white/15 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] md:w-auto md:min-w-[290px]"
+                className="flex min-w-0 min-h-[52px] w-full items-center gap-3 rounded-full bg-[var(--mano-surface)]/80 px-3.5 py-2 text-right text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-colors hover:bg-[var(--mano-surface)] dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] md:w-auto md:min-w-[290px]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-1">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)]/80 p-1.5 dark:bg-white/15">
                   <img
                     src="/assets/images/mano-orbit-transparent.png"
                     alt=""
-                    className="h-full w-full object-contain"
+                    className="h-6 w-6 object-contain"
                     referrerPolicy="no-referrer"
                   />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-bold text-[var(--mano-family-hero-ink)]">
-                    {privateCareEnabled ? 'ورود به حساب خانواده و ایجاد پرونده' : profileHasDetails ? `پروفایل محلی آزمایشی — ${childProfile.aliasFa}` : 'ایجاد پروفایل محلی آزمایشی کودک'}
+                    {privateCareEnabled ? 'ورود به حساب خانواده و ایجاد پرونده' : profileHasDetails ? `پرونده فعال کودک — ${childProfile.aliasFa}` : 'ایجاد پرونده کودک'}
                   </span>
                   <span data-testid="home-child-age" className="mt-0.5 block text-xs text-[var(--mano-family-hero-muted)]">
-                    {privateCareEnabled ? 'ثبت و مرور فرزندان در حساب مستقل آزمایشی' : `${ageLabel}${childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}`}
+                    {privateCareEnabled ? 'ثبت و مرور فرزندان در حساب مستقل مراقبت' : `${ageLabel}${childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}`}
                   </span>
                 </span>
                 <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-family-hero-muted)]" />
@@ -222,20 +220,10 @@ export const HomeScreen: React.FC = () => {
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   data-testid="home-search-btn"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]/65 px-3 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:border-white/25 dark:bg-white/12 dark:text-[var(--mano-family-hero-ink)]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--mano-surface)]/70 px-4 text-xs font-bold text-[var(--mano-family-hero-ink)] backdrop-blur-sm transition-colors hover:bg-[var(--mano-surface)] dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)]"
                 >
-                  <Search aria-hidden="true" className="h-4 w-4 text-[var(--mano-primary)]" />
+                  <Search aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[var(--mano-primary)]" />
                   <span>جست‌وجو</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  data-testid="home-theme-toggle-btn"
-                  aria-label={theme === 'dark' ? 'تغییر به حالت روز' : 'تغییر به حالت شب کم‌نور'}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface)]/65 px-3 text-xs font-bold text-[var(--mano-family-hero-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)]"
-                >
-                  {theme === 'dark' ? <Sun aria-hidden="true" className="h-4 w-4 text-[var(--mano-gold)]" /> : <Moon aria-hidden="true" className="h-4 w-4 text-[var(--mano-family-hero-muted)]" />}
-                  <span>{theme === 'dark' ? 'روز' : 'شب کم‌نور'}</span>
                 </button>
               </div>
             </div>
@@ -266,7 +254,7 @@ export const HomeScreen: React.FC = () => {
           className="mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-4 text-xs font-bold text-[var(--mano-gold-ink)] hover:border-[var(--mano-gold)]"
         >
           <span>ادامهٔ مراقبت داروخانه (کارت مراقبت)</span>
-          <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+          <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
         </button>
       )}
 
@@ -285,73 +273,78 @@ export const HomeScreen: React.FC = () => {
         onNavigate={navigate}
       />
 
-      {/* MAIN WORKSPACE: 8-col Curated 6-Family Tools Card + 4-col Live 24h Fever & Dose Timeline Card */}
-      <div className="mano-flow-band grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8">
+      {/* MAIN EDITORIAL WORKSPACE: Open Hairline Tools Canvas (8 cols) + Single Elevated Focal Anchor Timeline (4 cols) */}
+      <div className="mano-editorial-open grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         <section
           aria-labelledby="home-daily-tools-heading"
-          className="mano-flow-section min-w-0 space-y-4 p-[12px] sm:p-5 lg:col-span-8"
+          className="min-w-0 space-y-4 lg:col-span-8"
         >
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-            <h2 id="home-daily-tools-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-              ابزارهای کاربردی مراقبت امروز
-            </h2>
-            <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)]">
+            <div>
+              <p className="text-[11px] font-bold tracking-wide text-[var(--mano-primary)]">کاربردی و روزمره</p>
+              <h2 id="home-daily-tools-heading" className="font-display-fa mt-0.5 text-lg font-bold text-[var(--mano-ink)]">
+                ابزارهای کاربردی مراقبت امروز
+              </h2>
+            </div>
+            <span className="rounded-full bg-[var(--mano-band-sage)] px-3 py-1 text-xs font-bold text-[var(--mano-primary)]">
               {toPersianDigits(PRACTICAL_TOOL_IDS.length)} ابزار کلیدی
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
             {PRACTICAL_TOOL_IDS.map(renderFeature)}
           </div>
         </section>
 
-        <div className="min-w-0 lg:col-span-4">
+        <div className="mano-focal-anchor min-w-0 overflow-hidden p-1 lg:col-span-4">
           <FeverDoseTimelineCard compact />
         </div>
       </div>
 
-      {/* BOTTOM SUMMARY ROW: Safety Monitoring Summary Card + Supplements Highlights Card */}
-      <div className="mano-flow-band grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8">
+      {/* EDITORIAL TINTED ORGANIC BANDS: Coral Safety Wash (5 cols) + Warm Sand Supplements Wash (7 cols) */}
+      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
         <section
           aria-labelledby="home-records-heading"
-          className="mano-flow-section min-w-0 space-y-3.5 p-3 sm:p-5 lg:col-span-5"
+          className="mano-band-coral min-w-0 space-y-4 p-5 sm:p-6 lg:col-span-5"
         >
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
               پشتیبانی فوری و گزارش کلینیک
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-danger)]">
-              <ShieldAlert aria-hidden="true" className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mano-danger-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-danger)]">
+              <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>آماده در شرایط فوری</span>
             </span>
           </div>
 
-          <p className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/85 px-3.5 py-2.5 text-xs leading-6 text-[var(--mano-danger)] dark:text-[var(--mano-danger-ink)]">
+          <p className="border-r-2 border-[var(--mano-danger)] pr-3 text-xs leading-6 text-[var(--mano-danger-ink)]">
             در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا علائم شدید (تنگی نفس، بی‌حالی، تشنج)، بدون معطلی به اورژانس مراجعه کنید.
           </p>
 
-          <button
-            type="button"
-            onClick={() => setEmergencyOpen(true)}
-            data-testid="open-offline-emergency-btn"
-            aria-haspopup="dialog"
-            className="flex min-h-[50px] w-full items-center justify-between gap-3 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 py-2.5 text-right text-xs font-bold text-[var(--mano-danger-ink)] transition-colors hover:bg-[var(--mano-danger-soft-hover)]"
-          >
-            <span className="flex items-center gap-2">
-              <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span>راهنمای علائم خطر و تماس ۱۱۵</span>
-            </span>
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </button>
+          <div className="space-y-2.5">
+            <button
+              type="button"
+              onClick={() => setEmergencyOpen(true)}
+              data-testid="open-offline-emergency-btn"
+              aria-haspopup="dialog"
+              className="flex min-h-[50px] w-full items-center justify-between gap-3 rounded-full bg-[var(--mano-danger-solid)] px-4 py-2.5 text-right text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
+            >
+              <span className="flex items-center gap-2">
+                <AlertOctagon aria-hidden="true" className="h-5 w-5 shrink-0" />
+                <span>راهنمای علائم خطر و تماس ۱۱۵</span>
+              </span>
+              <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setComfortSheetOpen(true)}
-            data-testid="home-fever-comfort-btn"
-            className="flex min-h-[46px] w-full items-center justify-between gap-3 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] px-4 py-2.5 text-right text-xs font-bold text-[var(--mano-primary)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-primary-soft)]"
-          >
-            <span>راهنمای مراقبت غیردارویی تب در خانه</span>
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setComfortSheetOpen(true)}
+              data-testid="home-fever-comfort-btn"
+              className="flex min-h-[46px] w-full items-center justify-between gap-3 rounded-full bg-[var(--mano-surface)]/85 px-4 py-2.5 text-right text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-surface)]"
+            >
+              <span>راهنمای مراقبت غیردارویی تب در خانه</span>
+              <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </button>
+          </div>
 
           <PharmacyClinicSummaryCard compact />
         </section>
@@ -359,12 +352,12 @@ export const HomeScreen: React.FC = () => {
         <section
           aria-labelledby="home-supplements-heading"
           data-testid="home-supplements-card"
-          className="mano-flow-section min-w-0 space-y-4 p-3 sm:p-5 lg:col-span-7"
+          className="mano-band-warm min-w-0 space-y-4 p-5 sm:p-6 lg:col-span-7"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
-                <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
+                <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5 shrink-0" />
               </span>
               <div>
                 <h2 id="home-supplements-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
@@ -378,14 +371,14 @@ export const HomeScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate({ name: 'supplements-hygiene' })}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3.5 text-xs font-bold text-[var(--mano-gold-ink)] transition-colors hover:bg-[var(--mano-gold-soft-hover)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--mano-surface)]/85 px-4 text-xs font-bold text-[var(--mano-gold-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:text-[var(--mano-gold)]"
             >
               <span>اطلاعات بیشتر</span>
-              <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+              <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
             {SUPPLEMENT_HIGHLIGHTS.map((item) => (
               <button
                 key={item.id}
@@ -398,38 +391,39 @@ export const HomeScreen: React.FC = () => {
                     initialGuideId: SUPPLEMENT_HIGHLIGHT_GUIDE_IDS[item.id],
                   })
                 }
-                className="flex min-h-[60px] min-w-0 items-center gap-3 border-b border-[var(--mano-border)]/70 px-2 py-2 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/60 dark:hover:bg-[var(--mano-surface-soft)]"
+                className="group flex min-h-[60px] min-w-0 items-center gap-3 border-b border-[var(--mano-hairline)] px-1.5 py-2.5 text-right transition-colors hover:bg-[var(--mano-surface)]/55"
               >
                 <ManoSupplementGlyph productId={item.id} />
                 <div className="min-w-0 flex-1">
                   <div className="break-words text-xs font-extrabold leading-[1.45] text-[var(--mano-ink)]">{item.categoryTagFa}</div>
                   <div className="mt-0.5 break-words text-xs leading-[1.55] text-[var(--mano-muted)]">{item.ageHintFa}</div>
                 </div>
-                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5" />
               </button>
             ))}
           </div>
         </section>
       </div>
 
-      {/* Expandable Secondary Guides */}
+      {/* Expandable Secondary Guides — Open Editorial Canvas (Zero Box Container) */}
       {GUIDE_GROUPS.length > 0 ? (
         <section
           aria-labelledby="home-guides-heading"
-          className="mano-card min-w-0 space-y-3 p-4 sm:p-5"
+          className="mano-editorial-open min-w-0 space-y-3"
         >
           <div>
-            <h2 id="home-guides-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">راهنماهای تکمیلی</h2>
+            <p className="text-[11px] font-bold tracking-wide text-[var(--mano-primary)]">مطالعه تکمیلی</p>
+            <h2 id="home-guides-heading" className="font-display-fa mt-0.5 text-base font-bold text-[var(--mano-ink)]">راهنماهای تکمیلی</h2>
             <p className="mt-0.5 text-xs leading-6 text-[var(--mano-muted)]">سایر بخش‌های آموزشی، تغذیه، پوست و تجهیزات خانگی کودک</p>
           </div>
-          <div className="grid grid-cols-1 divide-y divide-[var(--mano-border)]/80">
+          <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)]">
             {GUIDE_GROUPS.map((group) => (
               <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group min-w-0">
-                <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-2 py-2.5 text-sm font-bold text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-3 px-1 py-3 text-sm font-bold text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
                   <span>{group.titleFa}</span>
                   <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-open:rotate-180" />
                 </summary>
-                <div className="grid min-w-0 grid-cols-1 gap-2.5 pb-3 pt-1 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
+                <div className="grid min-w-0 grid-cols-1 gap-x-6 pb-4 pt-1 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
               </details>
             ))}
           </div>

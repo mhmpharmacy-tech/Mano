@@ -22,7 +22,7 @@ function RevisionEditor({ child, latest, onSubmit }: {
   return <form data-testid="private-profile-revision-form" className="space-y-3" onSubmit={onSubmit}>
     <input type="hidden" name="childId" value={child.id}/>
     <p className="text-sm font-bold">ثبت نسخه جدید برای {child.alias}</p>
-    <label className={labelClass}>لقب آزمایشی جدید
+    <label className={labelClass}>نام مستعار جدید
       <input name="profileAlias" className={inputClass} required maxLength={80} defaultValue={latest?.profileAlias ?? child.alias}/>
     </label>
     <label className={labelClass}>تاریخ تولد (میلادی، اختیاری)
@@ -42,14 +42,14 @@ function RevisionEditor({ child, latest, onSubmit }: {
       </select>
     </label>
     {status === 'reported' && <>
-      <label className={labelClass}>ماده حساسیت‌زا (نمونه آزمایشی)
+      <label className={labelClass}>ماده حساسیت‌زا
         <input name="allergen" className={inputClass} required maxLength={120} defaultValue={latest?.allergen ?? ''}/>
       </label>
       <label className={labelClass}>شرح واکنش گزارش‌شده (اختیاری)
         <input name="reaction" className={inputClass} maxLength={240} defaultValue={latest?.reaction ?? ''}/>
       </label>
     </>}
-    <p className="text-xs leading-6 text-[var(--mano-muted)]">این نسخه، داده خوداظهاری آزمایشی است؛ ثبت یک مورد حساسیت یا گزارش نشدن حساسیت، به معنی بررسی کامل یا رد حساسیت نیست. وزن همراه تاریخ لازم است؛ داده خالی نامشخص می‌ماند. ثبت جدید، سوابق قبلی و کارت مراقبت را تغییر نمی‌دهد.</p>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">این نسخه، اطلاعات خوداظهاری والد است؛ ثبت یک مورد حساسیت یا گزارش نشدن حساسیت، به معنی بررسی کامل یا رد حساسیت نیست. وزن همراه تاریخ لازم است؛ داده خالی نامشخص می‌ماند. ثبت جدید، سوابق قبلی و کارت مراقبت را تغییر نمی‌دهد.</p>
     <button type="submit" className="min-h-[44px] rounded-xl bg-[var(--mano-primary)] px-4 py-2 text-sm font-bold text-[var(--mano-on-primary)]">ذخیره نسخه جدید مشخصات</button>
   </form>;
 }
@@ -63,7 +63,7 @@ export function ChildProfileRevisionPanel({children, revisions, onSubmit}: {
   const latest = history[0];
   return <section data-testid="private-profile-revision-panel" className="no-print space-y-4 rounded-2xl border border-[var(--mano-border)] p-4">
     <h3 className="text-base font-extrabold">به‌روزرسانی مشخصات خصوصی فرزند</h3>
-    <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط داده ساختگی وارد کنید. این بخش مخصوص حساب خانواده است؛ اطلاعات جدید به داروخانه ارسال نمی‌شود و مبنای خودکار دوز یا تشخیص نیست.</p>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">این بخش مخصوص حساب خانواده است؛ اطلاعات جدید به داروخانه ارسال نمی‌شود و مبنای خودکار دوز یا تشخیص نیست.</p>
     <label className={labelClass}>انتخاب صریح فرزند برای ویرایش
       <select data-testid="private-profile-child-select" className={inputClass} value={child?.id ?? ''} onChange={e=>setSelected(e.target.value)}>
         <option value="">انتخاب کنید</option>

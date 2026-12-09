@@ -87,16 +87,16 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
   return (
     <header
       data-testid={testId}
-      className={`rounded-[18px] border ${tone.borderClass} ${tone.gradientClass} p-4 sm:p-5 ${className}`}
+      className={`-mx-3 sm:-mx-4 border-b border-[var(--mano-hairline)] ${tone.gradientClass} px-4 py-5 sm:px-6 sm:py-6 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-3.5">
           <span aria-hidden="true" className={`h-11 w-1 shrink-0 rounded-full ${tone.barClass}`} />
 
           {withMascot ? (
             <span
               aria-hidden="true"
-              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-[15px] border p-1.5 sm:flex ${tone.mascotBoxClass}`}
+              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-full p-2 sm:flex ${tone.mascotBoxClass}`}
             >
               <img
                 src="/assets/images/mano-orbit-transparent.png"
@@ -123,9 +123,9 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           <button
             type="button"
             onClick={onBackHome}
-            className="mano-btn-outline text-xs font-bold"
+            className="mano-btn-outline rounded-full text-xs font-bold"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
             <span>{backLabelFa}</span>
           </button>
         </div>

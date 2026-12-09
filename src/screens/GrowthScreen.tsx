@@ -149,7 +149,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
           {/* Measurement Form */}
           <form
             onSubmit={handleRecordMeasurement}
-            className="mano-card p-5 space-y-4"
+            className="mano-band-sage p-5 space-y-4"
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -258,7 +258,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   data-testid="growth-save-btn"
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4 shrink-0" />
                   <span>ثبت و رسم روی نمودار</span>
                 </button>
               </div>
@@ -307,9 +307,9 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
           )}
 
           {/* Recorded Growth History */}
-          <section className="mano-card p-5 space-y-3">
+          <section className="mano-band-warm p-5 space-y-3">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-              <Scale className="h-4 w-4 text-[var(--mano-info)]" />
+              <Scale className="h-5 w-5 shrink-0 text-[var(--mano-info)]" />
               <span>تاریخچه اندازه‌گیری‌های ثبت‌شده ({toPersianDigits(growthMeasurements.length)})</span>
             </h2>
             {growthMeasurements.length === 0 ? (
@@ -336,7 +336,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                       aria-label="حذف اندازه‌گیری"
                       className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--mano-muted)] hover:text-[var(--mano-danger)]"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4 shrink-0" />
                     </button>
                   </li>
                 ))}
@@ -358,7 +358,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
               return (
                 <article
                   key={ms.id}
-                  className="mano-card p-5 space-y-3"
+                  className="mano-band-warm p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -378,7 +378,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                           : 'border-[var(--mano-border)] text-[var(--mano-muted)]'
                       }`}
                     >
-                      <CheckSquare className="h-4 w-4" />
+                      <CheckSquare className="h-4 w-4 shrink-0" />
                       <span>{checked ? 'مشاهده شد' : 'علامت‌گذاری'}</span>
                     </button>
                   </div>
@@ -400,11 +400,11 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         </div>
       )}
 
-      <section className="space-y-2.5 rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/45 p-5 dark:bg-[var(--mano-surface-soft)]">
+      <section className="mano-band-sage space-y-2.5 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
-              <MoonStar className="h-4 w-4 shrink-0" />
+              <MoonStar className="h-5 w-5 shrink-0" />
               <span>راهنمای جامع خواب ایمن نوزاد و روتین خواب کودک</span>
             </h2>
             <p className="text-xs leading-6 text-[var(--mano-muted)]">
@@ -417,7 +417,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
             onClick={() => navigate({ name: 'topic-detail', slug: 'safe-sleep-and-routine' })}
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
           >
-            <MoonStar className="h-4 w-4" />
+            <MoonStar className="h-4 w-4 shrink-0" />
             <span>مطالعه راهنمای خواب ایمن</span>
           </button>
         </div>

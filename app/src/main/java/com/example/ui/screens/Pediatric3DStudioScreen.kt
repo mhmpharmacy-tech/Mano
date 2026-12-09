@@ -658,7 +658,7 @@ fun Pediatric3DStudioScreen(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
           ) {
             if (isTargetMatched) {
-              Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = successAccent, modifier = Modifier.size(15.dp))
+              Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = successAccent, modifier = Modifier.size(com.example.ui.components.ManoIconScale.Xs))
             }
             val doseSummary =
               syncedTargetMl?.let {

@@ -63,7 +63,7 @@ import { SupplementTimingSummaryCard } from '../components/SupplementTimingSumma
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 
-function SupplementTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { iconKey: SupplementTopicIconKey; className?: string }) {
+function SupplementTopicIcon({ iconKey, className = 'h-4 w-4 shrink-0' }: { iconKey: SupplementTopicIconKey; className?: string }) {
   switch (iconKey) {
     case 'all':
       return <LayoutGrid className={className} aria-hidden="true" />;
@@ -80,7 +80,7 @@ function SupplementTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { 
   }
 }
 
-function HygieneTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { iconKey: HygieneTopicIconKey; className?: string }) {
+function HygieneTopicIcon({ iconKey, className = 'h-4 w-4 shrink-0' }: { iconKey: HygieneTopicIconKey; className?: string }) {
   switch (iconKey) {
     case 'all':
       return <LayoutGrid className={className} aria-hidden="true" />;
@@ -103,7 +103,7 @@ function HygieneTopicIcon({ iconKey, className = 'h-3.5 w-3.5 shrink-0' }: { ico
   }
 }
 
-function GuideTopicIcon({ guideId, className = 'h-3.5 w-3.5 shrink-0' }: { guideId: string; className?: string }) {
+function GuideTopicIcon({ guideId, className = 'h-4 w-4 shrink-0' }: { guideId: string; className?: string }) {
   switch (guideId) {
     case 'supp_vit_ad_d3':
       return <SupplementTopicIcon iconKey="sun" className={className} />;
@@ -138,13 +138,13 @@ function GuideTopicIcon({ guideId, className = 'h-3.5 w-3.5 shrink-0' }: { guide
 function AgeFilterIcon({ id }: { id: AgeFilter }) {
   switch (id) {
     case 'ALL':
-      return <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />;
     case '0_6m':
-      return <Baby className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <Baby className="h-4 w-4 shrink-0" aria-hidden="true" />;
     case '6_24m':
-      return <Smile className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <Smile className="h-4 w-4 shrink-0" aria-hidden="true" />;
     case '2_6y':
-      return <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />;
   }
 }
 
@@ -230,8 +230,8 @@ export const SupplementsHygieneScreen: React.FC<{
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Step 1: Tabs + Age Filter + Search */}
-      <section className="mano-flow-section space-y-3.5 px-3 py-4 sm:px-5">
+      {/* Step 1: Tabs + Age Filter + Search — Soft Sage Organic Band */}
+      <section className="mano-band-sage space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-1 text-xs font-extrabold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
             گام ۱ از ۳ · انتخاب بخش، سن کودک و جست‌وجو
@@ -441,7 +441,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   ) : null}
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
-                      <GuideTopicIcon guideId={guide.id} className="h-3.5 w-3.5 shrink-0" />
+                      <GuideTopicIcon guideId={guide.id} className="h-4 w-4 shrink-0" />
                       <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
                     </div>
                     <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
@@ -461,7 +461,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
                     <span>جزئیات</span>
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-4 w-4 shrink-0" />
                   </span>
                 </button>
               );

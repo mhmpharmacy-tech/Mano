@@ -52,7 +52,7 @@ import {
 
 function ClinicalCategoryIcon({
   categoryId,
-  className = 'h-3.5 w-3.5 shrink-0',
+  className = 'h-4 w-4 shrink-0',
 }: {
   categoryId: MedicationClinicalCategoryId;
   className?: string;
@@ -77,7 +77,7 @@ function ClinicalCategoryIcon({
 
 function DosageFormIcon({
   formId,
-  className = 'h-3.5 w-3.5 shrink-0',
+  className = 'h-4 w-4 shrink-0',
 }: {
   formId: DosageFormFilterId;
   className?: string;
@@ -157,10 +157,12 @@ export const MedicinesScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Pairwise Overlap Checker */}
-      <section className="mano-card space-y-4 p-5">
-        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
-          <ArrowLeftRight className="h-5 w-5" />
+      {/* Pairwise Overlap Checker — Soft Sage Editorial Band */}
+      <section className="mano-band-sage space-y-4">
+        <div className="font-display-fa flex items-center gap-2.5 text-sm font-extrabold text-[var(--mano-primary)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)] text-[var(--mano-primary)]">
+            <ArrowLeftRight className="h-5 w-5 shrink-0" />
+          </span>
           <span>بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو</span>
         </div>
 
@@ -170,7 +172,7 @@ export const MedicinesScreen: React.FC = () => {
             <select
               value={firstSlug}
               onChange={(e) => setFirstSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
             >
               {ALL_MEDICATIONS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -184,7 +186,7 @@ export const MedicinesScreen: React.FC = () => {
             <select
               value={secondSlug}
               onChange={(e) => setSecondSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
             >
               {ALL_MEDICATIONS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -203,10 +205,10 @@ export const MedicinesScreen: React.FC = () => {
         />
       </section>
 
-      {/* Calm Anti-Self-Medication Guard Banner */}
+      {/* Calm Anti-Self-Medication Editorial Note */}
       <div
         data-testid="parent-medication-guard-banner"
-        className="rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/55 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
+        className="border-r-[3px] border-[var(--mano-primary)] py-1 pr-4 text-xs leading-6 text-[var(--mano-ink)]"
       >
         <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -324,7 +326,7 @@ export const MedicinesScreen: React.FC = () => {
                 type="button"
                 data-testid={`med-card-${med.slug}`}
                 onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-                className="mano-card flex items-start justify-between gap-3 p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
+                className="flex items-start justify-between gap-3 rounded-[20px] bg-[var(--mano-surface)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/45"
               >
                 <div className="flex items-start gap-3">
                   {med.photoPath ? (
@@ -333,16 +335,16 @@ export const MedicinesScreen: React.FC = () => {
                       alt={`تصویر نمونه داروی ${med.nameFa}`}
                       loading="lazy"
                       decoding="async"
-                      className="h-20 w-24 shrink-0 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] object-cover"
+                      className="h-20 w-24 shrink-0 rounded-2xl bg-[var(--mano-surface-soft)] object-cover"
                     />
                   ) : (
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-                      <Pill className="h-5 w-5" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+                      <Pill className="h-5 w-5 shrink-0" />
                     </span>
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
-                      <ClinicalCategoryIcon categoryId={clinicalCategory} className="h-3.5 w-3.5 shrink-0 text-[var(--mano-primary)]" />
+                      <ClinicalCategoryIcon categoryId={clinicalCategory} className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
                       <span>{med.categoryFa} · {med.genericNameEn}</span>
                     </div>
                     <h3 className="font-display-fa mt-1 text-base font-extrabold text-[var(--mano-ink)]">
@@ -393,7 +395,7 @@ export const MedicinesScreen: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
+                <ChevronLeft className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
               </button>
             );
           })}
@@ -429,12 +431,12 @@ export const MedicinesScreen: React.FC = () => {
       {/* Active G6PD / Favism Shield */}
       <G6pdActiveShieldCard />
 
-      {/* 8-Step Medication Safety Checklist */}
-      <section className="mano-card p-5 space-y-4">
+      {/* 8-Step Medication Safety Checklist — Warm Sand Organic Band */}
+      <section className="mano-band-warm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold">
-              <ShieldCheck className="h-5 w-5 text-[var(--mano-success)]" />
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--mano-success)]" />
               <span>چک‌لیست ۸ مرحله‌ای ایمنی مصرف دارو</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
@@ -457,16 +459,14 @@ export const MedicinesScreen: React.FC = () => {
           {MEDICATION_CHECK_CATEGORIES.map((cat) => (
             <div key={cat.id} className="space-y-2">
               <h3 className="text-xs font-extrabold text-[var(--mano-primary)]">{cat.labelFa}</h3>
-              <div className="space-y-2">
+              <div className="divide-y divide-[var(--mano-hairline)]">
                 {MEDICATION_SAFETY_CHECKLIST_ITEMS.filter((i) => i.category === cat.id).map((item) => {
                   const checked = checkedMedSafetyIds.includes(item.id);
                   return (
                     <label
                       key={item.id}
-                      className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3 text-xs leading-5 ${
-                        checked
-                          ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]'
-                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)]'
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl px-2.5 py-3 text-xs leading-5 transition-colors ${
+                        checked ? 'bg-[var(--mano-success-soft)]/70' : 'hover:bg-[var(--mano-surface)]/55'
                       }`}
                     >
                       <input
@@ -477,7 +477,7 @@ export const MedicinesScreen: React.FC = () => {
                       />
                       <div>
                         <div className="font-bold text-[var(--mano-ink)]">
-                          <CheckSquare className="ml-1 inline h-3.5 w-3.5 text-[var(--mano-success)]" />
+                          <CheckSquare className="ml-1 inline h-4 w-4 shrink-0 text-[var(--mano-success)]" />
                           {item.stepNumberFa}: {item.titleFa}
                         </div>
                         <div className="mt-0.5 text-[var(--mano-muted)]">{item.detailTipFa}</div>

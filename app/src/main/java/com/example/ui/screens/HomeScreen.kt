@@ -163,6 +163,7 @@ import com.example.ui.theme.DeepTeal
 import com.example.ui.theme.DeepTealGlass
 import com.example.ui.theme.KidLime
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.components.ManoIconScale
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.MetallicSilver
 import com.example.ui.theme.PureWhite
@@ -736,7 +737,7 @@ private fun FeverDoseQuickEntryCard(
           imageVector = Icons.Rounded.DeviceThermostat,
           contentDescription = null,
           tint = MaterialTheme.colorScheme.primary,
-          modifier = Modifier.size(26.dp),
+          modifier = Modifier.size(ManoIconScale.Xl),
         )
       }
       Column(

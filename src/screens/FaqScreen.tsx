@@ -139,11 +139,11 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
       />
 
       {/* Grounded Documented AI Q&A Card */}
-      <section className="mano-card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)] bg-gradient-to-l from-[var(--mano-primary-soft)]/80 to-[var(--mano-surface-soft)]/60 px-5 py-4 dark:from-[var(--mano-surface-soft)] dark:to-[var(--mano-surface)]">
+      <section className="mano-band-sage overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)]/70 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
-              <Sparkles className="h-5 w-5" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
+              <Sparkles className="h-5 w-5 shrink-0" />
             </span>
             <div>
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
@@ -177,7 +177,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               disabled={aiLoading || !aiQuestion.trim()}
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
-              {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+              {aiLoading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}
               <span>{aiLoading ? 'در حال جست‌وجو و تنظیم...' : 'دریافت پاسخ مستند'}</span>
             </button>
             {aiLoading ? (
@@ -186,7 +186,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
                 onClick={handleCancelQa}
                 className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 text-xs font-bold text-[var(--mano-danger)]"
               >
-                <XCircle className="h-4 w-4" />
+                <XCircle className="h-4 w-4 shrink-0" />
                 <span>لغو</span>
               </button>
             ) : null}
@@ -252,10 +252,10 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
       </section>
 
       {/* Search & Filters */}
-      <section className="mano-card space-y-3 p-5">
+      <section className="mano-editorial-open space-y-3 py-1">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 text-[var(--mano-muted)]" />
+            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
@@ -304,15 +304,15 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
           <button
             type="button"
             onClick={() => navigate({ name: 'ask-pharmacist' })}
-            className="inline-flex items-center gap-1 font-bold text-[var(--mano-primary)] hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-[var(--mano-primary)] hover:underline"
           >
-            <Stethoscope className="h-3.5 w-3.5" />
+            <Stethoscope className="h-4 w-4 shrink-0" />
             <span>طرح پرسش در بخش داروساز</span>
           </button>
         </div>
 
         {filteredFaqs.length === 0 ? (
-          <div className="mano-card p-8 text-center text-sm text-[var(--mano-muted)]">
+          <div className="mano-editorial-open p-8 text-center text-sm text-[var(--mano-muted)]">
             موردی با فیلترهای انتخابی پیدا نشد. عبارت جست‌وجو یا رده سنی را تغییر دهید.
           </div>
         ) : (
@@ -321,7 +321,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             return (
               <article
                 key={faq.id}
-                className="mano-card overflow-hidden"
+                className={`${isOpen ? 'mano-focal-anchor' : 'rounded-[20px] bg-[var(--mano-surface-soft)]/70 border border-[var(--mano-border)]/45'} overflow-hidden transition-colors`}
               >
                 <button
                   type="button"
@@ -331,13 +331,13 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
                 >
                   <div className="flex items-start gap-3">
                     <span
-                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                         faq.isHighRisk
                           ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
                           : 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]'
                       }`}
                     >
-                      <HelpCircle className="h-4 w-4" />
+                      <HelpCircle className="h-4 w-4 shrink-0" />
                     </span>
                     <div>
                       <div className="text-xs font-semibold text-[var(--mano-muted)]">

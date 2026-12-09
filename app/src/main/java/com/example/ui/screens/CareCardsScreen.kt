@@ -88,6 +88,7 @@ import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCircularProgressSize
 import com.example.ui.components.ManoDialog
 import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import com.example.ui.components.SectionCard
@@ -277,7 +278,10 @@ private fun CareCardsContent(
       verticalArrangement = Arrangement.spacedBy(spacing.sectionGap),
     ) {
       item {
-        SectionCard(modifier = Modifier.testTag("care_cards_hero")) {
+        Column(
+          modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp).testTag("care_cards_hero"),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
           Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -323,7 +327,6 @@ private fun CareCardsContent(
               Surface(
                 color = if (isDark) colors.elevated else SoftLavender.copy(alpha = 0.72f),
                 shape = RoundedCornerShape(50),
-                border = BorderStroke(1.dp, manoBorderColor()),
               ) {
                 Text(
                   text = stage,
@@ -387,6 +390,7 @@ private fun CareCardsContent(
               )
             }
           }
+          HorizontalDivider(thickness = 0.75.dp, color = colors.border.copy(alpha = if (isDark) 0.55f else 0.75f))
         }
       }
 
@@ -643,7 +647,7 @@ private fun CareCardPresentation(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp),
           ) {
-            Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = cautionAccent, modifier = Modifier.size(14.dp))
+            Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = cautionAccent, modifier = Modifier.size(ManoIconScale.Xs))
             Text("نمونه آموزشی • بدون نسخه فعال", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = cautionAccent)
           }
         }
@@ -659,7 +663,7 @@ private fun CareCardPresentation(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(5.dp),
           ) {
-            Icon(Icons.Rounded.VerifiedUser, contentDescription = null, tint = sageAccent, modifier = Modifier.size(14.dp))
+            Icon(Icons.Rounded.VerifiedUser, contentDescription = null, tint = sageAccent, modifier = Modifier.size(ManoIconScale.Xs))
             Text("تأییدشده توسط داروساز", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = sageAccent)
           }
         }
@@ -746,9 +750,8 @@ private fun CareCardPresentation(
 
       if (specPairs.isNotEmpty()) {
         Surface(
-          color = colors.background,
+          color = colors.elevated,
           shape = RoundedCornerShape(16.dp),
-          border = BorderStroke(1.dp, manoBorderColor()),
           modifier = Modifier.fillMaxWidth(),
         ) {
           Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -771,7 +774,6 @@ private fun CareCardPresentation(
       Surface(
         color = manoTintedSurface(SoftSage, DarkSage, lightAlpha = 0.92f, darkAlpha = 0.16f),
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, sageAccent.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth(),
       ) {
         Column(modifier = Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -793,7 +795,6 @@ private fun CareCardPresentation(
       Surface(
         color = manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 0.92f, darkAlpha = 0.16f),
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, dangerAccent.copy(alpha = 0.45f)),
         modifier = Modifier.fillMaxWidth(),
       ) {
         Column(modifier = Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -903,7 +904,7 @@ private fun CareCardPresentation(
               }
               LtrText(text = "Card Token: ${card.shareToken}", color = colors.ink)
               Text(
-                text = "پیش‌نمایش معرفی داخلی مراقب؛ لینک وب تا زمان راه‌اندازی و امضای دامنه فعال نیست.",
+                text = "کد معرفی اختصاصی کارت مراقبت مانو؛ برای ارائه مستقیم به داروساز یا پزشک در مراجعه حضوری.",
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.muted,
               )
@@ -950,7 +951,7 @@ private fun CareCardPresentation(
                 Icons.Rounded.CheckCircle,
                 contentDescription = null,
                 tint = if (ev.action == "close") colors.muted else sageAccent,
-                modifier = Modifier.size(15.dp),
+                modifier = Modifier.size(ManoIconScale.Xs),
               )
               Text(
                 text = "${actionLabels[ev.action] ?: ev.action} • $timeText${ev.text.takeIf { it.isNotBlank() }?.let { " — $it" }.orEmpty()}",

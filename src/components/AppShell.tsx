@@ -19,6 +19,7 @@ import { GlobalSearchModal } from './GlobalSearchModal.tsx';
 import { HighFeverUrgentAlertDialog } from './HighFeverUrgentAlertDialog.tsx';
 import { ManoOnboardingOverlay } from './ManoOnboardingOverlay.tsx';
 import { OfflineEmergencyModal } from './OfflineEmergencyModal.tsx';
+import { DayNightCapsule } from './DayNightCapsule.tsx';
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
@@ -143,21 +144,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Editorial Top Header Bar */}
       <header ref={headerRef} className="sticky top-0 z-30 border-b border-[var(--mano-border)]/85 bg-[var(--mano-bg)]/95 backdrop-blur-lg">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
-          {/* Brand Lockup: Framed MANO Mascot + Readex Pro Wordmark */}
+          {/* Brand Lockup: Balanced 36px MANO Mascot + Wordmark */}
           <button
             type="button"
             onClick={() => navigate({ name: 'home' })}
             className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-[14px] py-1 text-[var(--mano-primary)]"
           >
-            <span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center">
               <img
                 src="/assets/images/mano-orbit-transparent.png"
                 alt=""
-                className="h-full w-full shrink-0 object-contain"
+                className="h-9 w-9 shrink-0 object-contain"
                 referrerPolicy="no-referrer"
               />
             </span>
-            <span className="font-display-fa text-xl font-bold tracking-tight text-[var(--mano-primary)] dark:text-[var(--mano-ink)]">مانو کید</span>
+            <span className="font-display-fa text-lg font-bold tracking-tight text-[var(--mano-primary)] sm:text-xl dark:text-[var(--mano-ink)]">مانو کید</span>
           </button>
 
           {/* Desktop Quick Nav Links */}
@@ -179,8 +180,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </button>
           </nav>
 
-          {/* End Actions: Solid Emerald-Teal "ابزارها و پرونده" Pill + Iris-Tinted Profile Button */}
-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+          {/* End Actions: Persistent Sun/Moon Day/Night Capsule + Hub Pill + Profile */}
+          <div className="flex min-w-0 max-w-full items-center gap-2">
+            <DayNightCapsule theme={theme} onToggle={toggleTheme} />
+
             <button
               type="button"
               onClick={() => setHubOpen(true)}
@@ -188,10 +191,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)] sm:px-4"
             >
-              <LayoutGrid aria-hidden="true" className="h-[16px] w-[16px] shrink-0" />
-              <span className="min-w-0 break-words">ابزارها و پرونده</span>
+              <LayoutGrid aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
+              <span className="hidden min-w-0 sm:inline">ابزارها و پرونده</span>
+              <span className="min-w-0 sm:hidden">ابزارها</span>
             </button>
 
             <button
@@ -199,9 +203,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               onClick={() => navigate({ name: 'my-child' })}
               data-testid="header-profile-btn"
               aria-label="پرونده کودک"
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)] sm:inline-flex"
+              className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)] sm:inline-flex"
             >
-              <User className="h-5 w-5" />
+              <User className="h-[18px] w-[18px] shrink-0" />
             </button>
           </div>
         </div>
@@ -216,11 +220,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
             <div className="flex-1 text-center text-xs font-medium leading-5">
-              <span>پیش‌نمایش داخلی و آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود. </span>
+              <span>همراه آموزشی مراقبت کودک مانو کید؛ جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست. </span>
               <details className="inline-block">
-                <summary className="cursor-pointer font-bold underline underline-offset-4">درباره این پیش‌نمایش</summary>
+                <summary className="cursor-pointer font-bold underline underline-offset-4">راهنمای استفاده ایمن</summary>
                 <p className="mx-auto max-w-2xl pt-1 text-xs leading-5 opacity-90">
-                  اطلاعات نمونه در مرورگر همین دستگاه ذخیره می‌شود. این ابزار آموزشی جایگزین معاینه پزشک یا اورژانس نیست.
+                  سوابق و یادداشت‌های کودک به‌صورت خصوصی روی همین دستگاه ذخیره می‌شوند. این ابزار آموزشی جایگزین معاینه پزشک یا اورژانس ۱۱۵ نیست.
                 </p>
               </details>
             </div>
@@ -298,7 +302,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 hubVisible ? `w-5 ${HARMONIC_FAMILIES.iris.accentBarClass}` : 'w-0 bg-transparent'
               }`}
             />
-            <ManoFeatureGlyph iconKey="GridView" className={`h-[20px] w-[20px] transition-transform ${hubVisible ? 'scale-[1.06]' : ''}`} />
+            <ManoFeatureGlyph iconKey="GridView" className={`h-[22px] w-[22px] shrink-0 transition-transform ${hubVisible ? 'scale-[1.06]' : ''}`} />
             <span className="max-w-full [overflow-wrap:anywhere]">همه</span>
           </button>
         </div>
@@ -393,8 +397,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     }}
                     className={`group flex min-h-[48px] items-start gap-2.5 rounded-[16px] p-3 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/60 dark:hover:bg-[var(--mano-surface-soft)] ${family.cardHoverClass}`}
                   >
-                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
-                      <ManoFeatureGlyph iconKey={dest.iconKey} className="h-[20px] w-[20px]" />
+                    <span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
+                      <ManoFeatureGlyph iconKey={dest.iconKey} className="h-5 w-5 shrink-0" />
                     </span>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-[var(--mano-ink)]">{dest.labelFa}</div>
@@ -417,8 +421,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   className="flex items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 p-3.5 text-right transition-colors hover:border-[var(--mano-plum)]"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
-                      <ShieldCheck className="h-4 w-4" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
+                      <ShieldCheck className="h-5 w-5 shrink-0" />
                     </span>
                     <div>
                       <div className="text-xs font-extrabold text-[var(--mano-ink)]">

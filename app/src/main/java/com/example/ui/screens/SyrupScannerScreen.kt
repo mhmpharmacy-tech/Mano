@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -87,6 +88,7 @@ import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
 import com.example.ui.components.ManoCircularProgressSize
 import com.example.ui.components.ManoIconButton
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoTurquoiseLoadingRing
 import com.example.ui.components.SectionCard
@@ -262,12 +264,21 @@ fun SyrupScannerScreen(
               horizontalAlignment = Alignment.CenterHorizontally,
               verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-              Icon(
-                imageVector = Icons.Rounded.PhotoCamera,
-                contentDescription = null,
-                tint = colors.sky.accent,
-                modifier = Modifier.size(34.dp),
-              )
+              Box(
+                modifier =
+                  Modifier
+                    .size(ManoIconScale.MedallionXl)
+                    .clip(CircleShape)
+                    .background(colors.sky.container),
+                contentAlignment = Alignment.Center,
+              ) {
+                Icon(
+                  imageVector = Icons.Rounded.PhotoCamera,
+                  contentDescription = null,
+                  tint = colors.sky.accent,
+                  modifier = Modifier.size(ManoIconScale.Xl),
+                )
+              }
               Text(
                 text = "۱. عکاسی از برچسب بطری دارو",
                 style = MaterialTheme.typography.titleSmall,
@@ -308,9 +319,8 @@ fun SyrupScannerScreen(
 
           // Secondary collapsible manual fallback (keeps scanner distinct from Drug Guide)
           Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = manoCardSurface(),
-            border = BorderStroke(1.dp, manoBorderColor()),
+            shape = RoundedCornerShape(14.dp),
+            color = colors.elevated,
             modifier =
               Modifier
                 .fillMaxWidth()
@@ -563,9 +573,8 @@ fun SyrupScannerScreen(
 
               analysis.dosePreview?.let { preview ->
                 Surface(
-                  color = manoCardSurface(),
-                  shape = RoundedCornerShape(12.dp),
-                  border = BorderStroke(1.dp, manoBorderColor()),
+                  color = colors.elevated,
+                  shape = RoundedCornerShape(14.dp),
                   modifier = Modifier.fillMaxWidth(),
                 ) {
                   Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

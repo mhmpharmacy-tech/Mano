@@ -26,7 +26,7 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
   if (compact) {
     return (
       <div className={`flex flex-wrap items-center gap-2 text-xs text-[var(--mano-muted)] ${className}`}>
-        <BookOpenCheck className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
+        <BookOpenCheck className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
         <span>{sources.length > 0 ? sources.map((s) => s.organization).join(' · ') : 'منابع استاندارد اطفال'}</span>
         <span aria-hidden="true">·</span>
         <span>{statusText}</span>
@@ -69,7 +69,7 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
                   className="inline-flex items-center gap-1 font-medium text-[var(--mano-primary)] underline-offset-4 hover:underline"
                 >
                   <span>مشاهده مرجع</span>
-                  <ExternalLink className="h-3 w-3" />
+                  <ExternalLink className="h-4 w-4 shrink-0" />
                 </a>
               ) : null}
             </li>

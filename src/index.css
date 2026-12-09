@@ -159,8 +159,21 @@
   --mano-radius-dock: 20px;
   --mano-touch-min: 48px;
   --mano-shadow-card: 0 1px 2px rgba(18, 43, 42, 0.03);
-  --mano-shadow-elevated: 0 2px 8px rgba(15, 92, 88, 0.06);
-  --mano-shadow-nav: 0 -1px 6px rgba(18, 43, 42, 0.04);
+  --mano-shadow-elevated: 0 4px 16px rgba(15, 92, 88, 0.07);
+  --mano-shadow-focal: 0 12px 32px -8px rgba(15, 92, 88, 0.13), 0 2px 6px rgba(18, 43, 42, 0.04);
+  --mano-shadow-nav: 0 -1px 8px rgba(18, 43, 42, 0.05);
+  /* Editorial Organic Band Surfaces (Day) */
+  --mano-band-sage: #EDF6F3;
+  --mano-band-warm: #F6F0E4;
+  --mano-band-coral: #FBF1EE;
+  --mano-band-lavender: #F3EFFA;
+  --mano-hairline: rgba(18, 43, 42, 0.10);
+  /* Calibrated Optical Icon Scale Tokens */
+  --mano-icon-xs: 16px;
+  --mano-icon-sm: 18px;
+  --mano-icon-md: 20px;
+  --mano-icon-lg: 22px;
+  --mano-icon-xl: 24px;
 }
 
 .dark {
@@ -227,8 +240,15 @@
   --mano-plum-border: #423861;
   --mano-overlay: #0F1413;
   --mano-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.16);
-  --mano-shadow-elevated: 0 2px 8px rgba(0, 0, 0, 0.24);
-  --mano-shadow-nav: 0 -1px 6px rgba(0, 0, 0, 0.28);
+  --mano-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --mano-shadow-focal: 0 14px 36px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(88, 191, 179, 0.16);
+  --mano-shadow-nav: 0 -1px 8px rgba(0, 0, 0, 0.32);
+  /* Editorial Organic Band Surfaces (Night — Low-Glare Midnight Pine) */
+  --mano-band-sage: #13201E;
+  --mano-band-warm: #1A1B16;
+  --mano-band-coral: #211615;
+  --mano-band-lavender: #1A1726;
+  --mano-hairline: rgba(234, 230, 220, 0.11);
 }
 
 @layer base {
@@ -376,21 +396,56 @@
 }
 /* The underlying packaging pixels are never recolored or masked. */
 .mano-flow-page { isolation: isolate; }
-.mano-flow-section { border-block-start: 1px solid var(--mano-border); }
+.mano-flow-section { border-block-start: 1px solid var(--mano-hairline); }
 .mano-flow-band {
-  border-radius: var(--mano-radius-card);
-  border: 1px solid var(--mano-border);
-  background-color: var(--mano-surface);
+  border-radius: 0;
+  border: 0;
+  border-block-start: 1px solid var(--mano-hairline);
+  background-color: transparent;
   box-shadow: none;
 }
 .mano-flow-band > .mano-flow-section { border-block-start: 0; }
-@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--mano-border); } }
+@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--mano-hairline); } }
 @media (prefers-reduced-motion: reduce) { .mano-flow-page * { scroll-behavior: auto; } }
 
-.mano-card {
-  border-radius: var(--mano-radius-card);
-  border: 1px solid var(--mano-border);
+/* Editorial Organic Full-Width Surfaces (Breaking Box-After-Box Monotony) */
+.mano-editorial-open {
+  background: transparent;
+  border: 0;
+  border-block-start: 1px solid var(--mano-hairline);
+  padding-block: 1.5rem;
+}
+
+.mano-band-sage {
+  border-radius: 24px;
+  background-color: var(--mano-band-sage);
+  border: 1px solid color-mix(in srgb, var(--mano-primary-border) 55%, transparent);
+}
+
+.mano-band-warm {
+  border-radius: 24px;
+  background-color: var(--mano-band-warm);
+  border: 1px solid color-mix(in srgb, var(--mano-gold-border) 52%, transparent);
+}
+
+.mano-band-coral {
+  border-radius: 24px;
+  background-color: var(--mano-band-coral);
+  border: 1px solid color-mix(in srgb, var(--mano-danger-border) 60%, transparent);
+}
+
+.mano-focal-anchor {
+  border-radius: 22px;
+  border: 1px solid var(--mano-primary-border);
   background-color: var(--mano-surface);
+  color: var(--mano-ink);
+  box-shadow: var(--mano-shadow-focal);
+}
+
+.mano-card {
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--mano-border) 72%, transparent);
+  background-color: color-mix(in srgb, var(--mano-surface) 88%, var(--mano-bg));
   color: var(--mano-ink);
   box-shadow: none;
 }
@@ -459,10 +514,16 @@
   background-color: var(--mano-danger-solid-hover);
 }
 
-/* Editorial finishing: retain the clinical grouping; remove only decorative nested boxes. */
-.mano-compact-summary > .grid > div { background: transparent; border: 0; border-block-end: 1px solid var(--mano-border); border-radius: 0; }
+/* Editorial finishing: seamless atmospheric page headers & hairline groupings without decorative boxes */
+.mano-compact-summary > .grid > div { background: transparent; border: 0; border-block-end: 1px solid var(--mano-hairline); border-radius: 0; }
 .mano-compact-summary > .grid > div:last-child { border-block-end: 0; }
-.mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 1px solid var(--mano-border); }
-@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 0; border-inline-start: 1px solid var(--mano-border); } }
-.mano-page-intro { border: 1px solid var(--mano-border); border-radius: var(--mano-radius-card); box-shadow: none; }
+.mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 1px solid var(--mano-hairline); }
+@media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + div > .mano-flow-section { border-block-start: 0; border-inline-start: 1px solid var(--mano-hairline); } }
+.mano-page-intro {
+  border: 0;
+  border-block-end: 1px solid var(--mano-hairline);
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--mano-band-sage) 0%, transparent 88%);
+  box-shadow: none;
+}
 @media print { .mano-page-intro { background: transparent !important; box-shadow: none !important; } }

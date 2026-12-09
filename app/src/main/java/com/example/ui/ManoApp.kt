@@ -178,9 +178,11 @@ import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.components.ManoAtmosphericBackdrop
 import com.example.ui.components.ManoBrandCrest
 import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoDayNightCapsule
 import com.example.ui.components.ManoDeviceTiltProvider
 import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoIconMedallion
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoKidWordmark
 import com.example.ui.components.ManoOnboardingOverlay
@@ -927,8 +929,8 @@ fun ManoApp(
                   icon = item.icon,
                   accentColor = item.accentRole.resolveAccentColor(),
                   iconKind = item.iconKind,
-                  containerSize = 36.dp,
-                  iconSize = 19.dp,
+                  containerSize = ManoIconScale.MedallionSm,
+                  iconSize = ManoIconScale.Sm,
                   cornerRadius = 11.dp,
                 )
               },
@@ -954,8 +956,8 @@ fun ManoApp(
                 icon = Icons.Rounded.AutoAwesome,
                 accentColor = TopicAccentRole.TEAL.resolveAccentColor(),
                 iconKind = PediatricIconKind.FAMILY,
-                containerSize = 36.dp,
-                iconSize = 19.dp,
+                containerSize = ManoIconScale.MedallionSm,
+                iconSize = ManoIconScale.Sm,
                 cornerRadius = 11.dp,
               )
             },
@@ -1077,7 +1079,7 @@ fun ManoApp(
                       painter = painterResource(R.drawable.img_mano_orbit_hero),
                       contentDescription = "نشان مانو کید",
                       contentScale = ContentScale.Fit,
-                      modifier = Modifier.size(32.dp),
+                      modifier = Modifier.size(ManoIconScale.BrandHeader),
                     )
                     Text(
                       text = "مانو کید",
@@ -1089,29 +1091,39 @@ fun ManoApp(
                   }
                 },
                 actions = {
+                  ManoDayNightCapsule(
+                    isDark = isDark,
+                    onToggle = { viewModel.toggleDayNightTheme(isDark) },
+                    showLabels = useNavigationRail,
+                    modifier = Modifier.padding(end = 4.dp),
+                    testTag = "topbar_theme_toggle",
+                  )
                   Surface(
                     onClick = { scope.launch { drawerState.open() } },
                     color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(50),
                     modifier =
                       Modifier
-                        .padding(end = 6.dp)
+                        .padding(end = 4.dp)
                         .minimumInteractiveComponentSize()
                         .testTag("topbar_menu"),
                   ) {
                     Row(
-                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                      modifier = Modifier.padding(
+                        horizontal = if (useNavigationRail) 13.dp else 10.dp,
+                        vertical = 9.dp,
+                      ),
                       verticalAlignment = Alignment.CenterVertically,
-                      horizontalArrangement = Arrangement.spacedBy(6.dp),
+                      horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                       Icon(
                         imageVector = Icons.Rounded.GridView,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(ManoIconScale.Sm),
                       )
                       Text(
-                        text = "ابزارها و پرونده",
+                        text = if (useNavigationRail) "ابزارها و پرونده" else "ابزارها",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimary,
@@ -1125,13 +1137,6 @@ fun ManoApp(
                       contentDescription = "جست‌وجوی سراسری",
                       onClick = { showGlobalSearchSheet = true },
                       testTag = "topbar_search",
-                    )
-                    ManoIconButton(
-                      icon = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                      contentDescription = if (isDark) "تغییر به حالت روز" else "تغییر به حالت شب",
-                      onClick = { viewModel.toggleDayNightTheme(isDark) },
-                      tint = if (isDark) MinimalGoldDark else MaterialTheme.colorScheme.primary,
-                      testTag = "topbar_theme_toggle",
                     )
                   }
                   ManoIconButton(
@@ -1162,7 +1167,7 @@ fun ManoApp(
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                       Text(
-                        text = "پیش‌نمایش داخلی و آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود.",
+                        text = "همراه آموزشی مراقبت کودک مانو کید؛ جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست.",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Medium,
                         color = colors.previewBanner.accentInk,

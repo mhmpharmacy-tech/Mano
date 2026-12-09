@@ -174,8 +174,8 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
       ) : (
         <>
           {med.photoPath ? (
-            <section className="mano-card grid grid-cols-1 items-center gap-4 p-4 sm:grid-cols-12">
-              <div className="overflow-hidden rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] sm:col-span-5">
+            <section className="mano-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
+              <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface)] sm:col-span-5">
                 {!imageFailed ? (
                   <img
                     src={med.photoPath}
@@ -187,13 +187,13 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 ) : (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1 p-4 text-center text-xs text-[var(--mano-muted)]">
-                    <Stethoscope className="h-6 w-6 text-[var(--mano-primary)]" />
+                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-[var(--mano-muted)]">
+                    <Stethoscope className="h-6 w-6 shrink-0 text-[var(--mano-primary)]" />
                     <span>تصویر نمونه در دسترس نیست؛ به نام ژنریک روی بطری بسنده کنید.</span>
                   </div>
                 )}
               </div>
-              <div className="space-y-2 sm:col-span-7">
+              <div className="space-y-2.5 sm:col-span-7">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
                     data-testid={`med-detail-provenance-${med.slug}`}
@@ -221,7 +221,7 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
           {med.parentPracticalTipFa ? (
             <section
               data-testid="med-detail-practical-tip"
-              className="rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/50 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
+              className="border-r-[3px] border-[var(--mano-primary)] py-1 pr-4 text-xs leading-6 text-[var(--mano-ink)]"
             >
               <div className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
                 خلاصه ساده و کاربردی برای والدین

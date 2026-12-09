@@ -154,12 +154,12 @@ const LegacyMyChildScreen: React.FC = () => {
       <section
         aria-label="خلاصه پروفایل کودک"
         data-testid="child-profile-overview-card"
-        className="mano-card space-y-4 p-4 sm:p-5"
+        className="mano-focal-anchor space-y-4 p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
-              <Baby aria-hidden="true" className="h-6 w-6" />
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+              <Baby aria-hidden="true" className="h-6 w-6 shrink-0" />
             </span>
             <div className="min-w-0">
               <h2 className="font-display-fa truncate text-lg font-extrabold text-[var(--mano-ink)]">
@@ -174,17 +174,17 @@ const LegacyMyChildScreen: React.FC = () => {
             type="button"
             onClick={scrollToProfileEditor}
             data-testid="child-overview-edit-btn"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-3.5 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--mano-primary-soft)] px-4 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
           >
-            <PenLine aria-hidden="true" className="h-3.5 w-3.5" />
+            <PenLine aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>ویرایش پروفایل</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[var(--mano-border)] rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] py-3 text-center dark:bg-[var(--mano-surface-soft)]">
+        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[var(--mano-border)]/70 rounded-[18px] bg-[var(--mano-surface-soft)]/80 py-3.5 text-center">
           <div className="space-y-1 px-2">
-            <div className="inline-flex items-center justify-center gap-1 text-xs font-bold text-[var(--mano-muted)]">
-              <Scale aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
+              <Scale aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
               <span>وزن</span>
             </div>
             <div className="text-xs font-extrabold tabular-nums text-[var(--mano-ink)]">
@@ -192,8 +192,8 @@ const LegacyMyChildScreen: React.FC = () => {
             </div>
           </div>
           <div className="space-y-1 px-2">
-            <div className="inline-flex items-center justify-center gap-1 text-xs font-bold text-[var(--mano-muted)]">
-              <Ruler aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-info)]" />
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
+              <Ruler aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-info)]" />
               <span>قد</span>
             </div>
             <div className="text-xs font-extrabold tabular-nums text-[var(--mano-ink)]">
@@ -201,8 +201,8 @@ const LegacyMyChildScreen: React.FC = () => {
             </div>
           </div>
           <div className="space-y-1 px-2">
-            <div className="inline-flex items-center justify-center gap-1 text-xs font-bold text-[var(--mano-muted)]">
-              <ShieldAlert aria-hidden="true" className="h-3.5 w-3.5 text-[var(--mano-danger)]" />
+            <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
+              <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
               <span>حساسیت</span>
             </div>
             <div className="truncate text-xs font-extrabold text-[var(--mano-ink)]">
@@ -218,11 +218,11 @@ const LegacyMyChildScreen: React.FC = () => {
           type="button"
           onClick={() => navigate({ name: 'treatment-plan' })}
           data-testid="child-hub-meds"
-          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/45"
+          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[20px] bg-[var(--mano-surface-soft)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/55"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
-              <Pill aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+              <Pill aria-hidden="true" className="h-5 w-5 shrink-0" />
             </span>
             <div className="min-w-0">
               <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">داروها و برنامه درمانی</div>
@@ -240,11 +240,11 @@ const LegacyMyChildScreen: React.FC = () => {
           type="button"
           onClick={() => navigate({ name: 'medicines' })}
           data-testid="child-hub-allergies"
-          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] p-4 text-right transition-colors hover:bg-[var(--mano-danger-soft)]/35"
+          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[20px] bg-[var(--mano-surface-soft)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-danger-soft)]/45"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]">
-              <ShieldAlert aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]">
+              <ShieldAlert aria-hidden="true" className="h-5 w-5 shrink-0" />
             </span>
             <div className="min-w-0">
               <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">آلرژی‌ها و فاویسم</div>
@@ -260,11 +260,11 @@ const LegacyMyChildScreen: React.FC = () => {
           type="button"
           onClick={() => navigate({ name: 'vaccines' })}
           data-testid="child-hub-vaccines"
-          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-info-border)] bg-[var(--mano-surface)] p-4 text-right transition-colors hover:bg-[var(--mano-info-soft)]/45"
+          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[20px] bg-[var(--mano-surface-soft)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-info-soft)]/55"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
-              <Syringe aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
+              <Syringe aria-hidden="true" className="h-5 w-5 shrink-0" />
             </span>
             <div className="min-w-0">
               <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">واکسن‌ها</div>
@@ -282,11 +282,11 @@ const LegacyMyChildScreen: React.FC = () => {
           type="button"
           onClick={() => navigate({ name: 'growth' })}
           data-testid="child-hub-visits-growth"
-          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4 text-right transition-colors hover:bg-[var(--mano-surface-soft)]/65"
+          className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[20px] bg-[var(--mano-surface-soft)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-plum-soft)]/45"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
-              <CalendarClock aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
+              <CalendarClock aria-hidden="true" className="h-5 w-5 shrink-0" />
             </span>
             <div className="min-w-0">
               <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">رشد و سوابق ویزیت</div>
@@ -329,12 +329,12 @@ const LegacyMyChildScreen: React.FC = () => {
       <section
         aria-label="یادداشت والدین"
         data-testid="child-parent-notes-card"
-        className="mano-card space-y-3 p-4 sm:p-5"
+        className="mano-band-sage space-y-3 p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-success-soft)] text-[var(--mano-success)]">
-              <NotebookPen aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)] text-[var(--mano-success)]">
+              <NotebookPen aria-hidden="true" className="h-5 w-5 shrink-0" />
             </span>
             <div>
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">یادداشت والدین</h2>
@@ -345,22 +345,22 @@ const LegacyMyChildScreen: React.FC = () => {
             type="button"
             onClick={() => setNoteComposerOpen((open) => !open)}
             data-testid="child-parent-note-toggle-btn"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] px-3.5 text-xs font-bold text-[var(--mano-success)] transition-colors hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-success)] transition-colors hover:opacity-90"
           >
-            <Plus aria-hidden="true" className="h-4 w-4" />
+            <Plus aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>{noteComposerOpen ? 'بستن' : 'ثبت جدید'}</span>
           </button>
         </div>
 
         {noteComposerOpen ? (
-          <form onSubmit={handleSaveQuickNote} className="space-y-2.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 dark:bg-[var(--mano-surface-soft)]">
+          <form onSubmit={handleSaveQuickNote} className="space-y-2.5 rounded-[16px] bg-[var(--mano-surface)] p-3.5">
             <input
               type="text"
               value={noteTitleFa}
               onChange={(e) => setNoteTitleFa(e.target.value)}
               placeholder="عنوان کوتاه (مثلاً شروع سرفه خفیف)"
               data-testid="child-parent-note-title-input"
-              className="min-h-[44px] w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs text-[var(--mano-ink)]"
+              className="min-h-[44px] w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs text-[var(--mano-ink)]"
             />
             <textarea
               rows={2}
@@ -368,7 +368,7 @@ const LegacyMyChildScreen: React.FC = () => {
               onChange={(e) => setNoteBodyFa(e.target.value)}
               placeholder="توضیح مشاهده یا نکته مهم برای پزشک و داروساز..."
               data-testid="child-parent-note-body-input"
-              className="w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-xs leading-6 text-[var(--mano-ink)]"
+              className="w-full rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-xs leading-6 text-[var(--mano-ink)]"
             />
             <button
               type="submit"
@@ -376,13 +376,13 @@ const LegacyMyChildScreen: React.FC = () => {
               data-testid="child-parent-note-save-btn"
               className="mano-btn-primary text-xs font-bold disabled:opacity-50"
             >
-              <Save aria-hidden="true" className="h-4 w-4" />
+              <Save aria-hidden="true" className="h-4 w-4 shrink-0" />
               <span>ذخیره یادداشت در پرونده</span>
             </button>
           </form>
         ) : null}
 
-        <div className="rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3.5 py-3 dark:bg-[var(--mano-surface-soft)]">
+        <div className="rounded-[16px] bg-[var(--mano-surface)]/85 px-4 py-3">
           {latestNote ? (
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--mano-ink)]">
@@ -402,11 +402,11 @@ const LegacyMyChildScreen: React.FC = () => {
       {/* Profile Editor */}
       <form
         onSubmit={handleSaveProfile}
-        className="mano-card space-y-4 p-5"
+        className="mano-band-warm space-y-4 p-5"
       >
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-plum)]">
-            <Baby className="h-5 w-5" />
+            <Baby className="h-5 w-5 shrink-0" />
             <span>ویرایش مشخصات پایه کودک</span>
           </h2>
           <span className="text-xs text-[var(--mano-muted)]">{childProfile.updatedAtLabelFa}</span>
@@ -538,13 +538,13 @@ const LegacyMyChildScreen: React.FC = () => {
       <SeverityAlert
         severity="info"
         title="سوابق و پیش‌نویس‌ها در مرورگر همین دستگاه ذخیره می‌شوند"
-        body="این پرونده مستقل از حساب آنلاین است. ورود یا خروج از حساب، این ثبت‌ها را به سرور منتقل یا از دستگاه پاک نمی‌کند. در دستگاه مشترک، از اطلاعات واقعی بیمار استفاده نکنید. ارسال آنلاین فقط از فرم جداگانه و با رضایت شما انجام می‌شود؛ پاسخ هوش مصنوعی در این نسخه فعال نیست."
+        body="این پرونده به‌صورت محلی روی همین دستگاه نگهداری می‌شود و مستقل از حساب آنلاین است. ورود یا خروج از حساب، ثبت‌های محلی را بدون درخواست شما منتقل یا پاک نمی‌کند. روی دستگاه مشترک، پس از پایان کار از دکمه پاک‌سازی داده‌های محلی استفاده کنید."
       />
 
       {/* Bookmarks */}
-      <section className="mano-card space-y-3 p-5">
+      <section className="mano-editorial-open space-y-3 py-1">
         <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
-          <Bookmark className="h-4 w-4 text-[var(--mano-primary)]" />
+          <Bookmark className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
           <span>مطالب و داروهای نشان‌شده ({toPersianDigits(bookmarkedSlugs.length)})</span>
         </h2>
 
@@ -561,7 +561,7 @@ const LegacyMyChildScreen: React.FC = () => {
               return (
                 <div
                   key={slug}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 py-2.5"
+                  className="flex items-center justify-between gap-2 rounded-2xl bg-[var(--mano-surface-soft)] px-3.5 py-2.5"
                 >
                   <button
                     type="button"
@@ -574,7 +574,7 @@ const LegacyMyChildScreen: React.FC = () => {
                     }
                     className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)] hover:underline"
                   >
-                    {art ? <BookOpen className="h-4 w-4" /> : <Pill className="h-4 w-4" />}
+                    {art ? <BookOpen className="h-4 w-4 shrink-0" /> : <Pill className="h-4 w-4 shrink-0" />}
                     <span>{label}</span>
                   </button>
                   <button
@@ -583,7 +583,7 @@ const LegacyMyChildScreen: React.FC = () => {
                     aria-label="حذف نشان"
                     className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-xs text-[var(--mano-danger)] hover:bg-[var(--mano-danger-soft)]"
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-4 w-4 shrink-0" />
                   </button>
                 </div>
               );
@@ -594,9 +594,9 @@ const LegacyMyChildScreen: React.FC = () => {
 
       {/* Saved Visit Drafts & Nutrition Plans & Syrup Scans */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="mano-card space-y-3 p-5">
+        <section className="mano-band-sage space-y-3 p-5">
           <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-            <FileText className="h-4 w-4 text-[var(--mano-primary)]" />
+            <FileText className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
             <span>پیش‌نویس‌های ویزیت پزشک ({toPersianDigits(savedVisitDrafts.length)})</span>
           </h2>
           {savedVisitDrafts.length === 0 ? (
@@ -608,7 +608,7 @@ const LegacyMyChildScreen: React.FC = () => {
               {savedVisitDrafts.map((d) => (
                 <div
                   key={d.id}
-                  className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-xs leading-5"
+                  className="rounded-2xl bg-[var(--mano-surface)]/85 p-3 text-xs leading-5"
                 >
                   <div className="flex items-center justify-between font-bold">
                     <span>{d.titleFa}</span>
@@ -618,7 +618,7 @@ const LegacyMyChildScreen: React.FC = () => {
                       aria-label="حذف پیش‌نویس"
                       className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-[var(--mano-danger)] hover:bg-[var(--mano-danger-soft)]"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-4 w-4 shrink-0" />
                     </button>
                   </div>
                   <p className="mt-1 whitespace-pre-line text-[var(--mano-muted)]">{d.draftTextFa}</p>
@@ -628,17 +628,17 @@ const LegacyMyChildScreen: React.FC = () => {
           )}
         </section>
 
-        <section className="mano-card space-y-3 p-5">
+        <section className="mano-band-warm space-y-3 p-5">
           <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-            <Utensils className="h-4 w-4 text-[var(--mano-primary)]" />
+            <Utensils className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
             <span>تاریخچه تغذیه و اسکن شربت</span>
           </h2>
           <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between rounded-2xl bg-[var(--mano-surface-soft)] p-3">
+            <div className="flex items-center justify-between rounded-2xl bg-[var(--mano-surface)]/85 p-3">
               <span>برنامه‌های غذایی ذخیره‌شده:</span>
               <strong className="tabular-nums">{toPersianDigits(nutritionPlans.length)} مورد</strong>
             </div>
-            <div className="flex items-center justify-between rounded-2xl bg-[var(--mano-surface-soft)] p-3">
+            <div className="flex items-center justify-between rounded-2xl bg-[var(--mano-surface)]/85 p-3">
               <span>بطری‌های شربت اسکن‌شده و تاییدشده:</span>
               <strong className="tabular-nums">{toPersianDigits(savedSyrupScans.length)} مورد</strong>
             </div>
@@ -663,9 +663,9 @@ const LegacyMyChildScreen: React.FC = () => {
       </div>
 
       {/* Clear Local Data */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-5">
+      <section className="mano-band-coral flex flex-wrap items-center justify-between gap-3 p-5">
         <div className="flex items-center gap-2.5 text-xs">
-          <ShieldCheck className="h-5 w-5 text-[var(--mano-danger)]" />
+          <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--mano-danger)]" />
           <span>پاک‌سازی کامل داده‌های ذخیره‌شده کودک روی همین مرورگر</span>
         </div>
 

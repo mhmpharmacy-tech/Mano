@@ -48,38 +48,32 @@ fun ManoCarePageIntro(
 ) {
   val colors = ManoTheme.colors
   val dark = colors.isDark
-  val cardShape = ManoComponentDefaults.CardShape
-  val borderColor = accent.copy(alpha = if (dark) 0.36f else 0.26f)
+  val washShape = RoundedCornerShape(22.dp)
 
-  Surface(
-    color = colors.card,
-    shape = cardShape,
-    border = BorderStroke(1.dp, borderColor),
-    shadowElevation = 0.dp,
-    modifier = modifier.fillMaxWidth(),
-  ) {
+  Column(modifier = modifier.fillMaxWidth()) {
     Box(
       modifier =
         Modifier
           .fillMaxWidth()
+          .clip(washShape)
           .background(
             Brush.horizontalGradient(
               colors = listOf(
-                accent.copy(alpha = if (dark) 0.16f else 0.10f),
-                colors.card,
+                accent.copy(alpha = if (dark) 0.16f else 0.11f),
+                if (dark) colors.background.copy(alpha = 0.0f) else colors.background.copy(alpha = 0.25f),
               )
             )
           ),
     ) {
       Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 14.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
       ) {
         Box(
           modifier =
             Modifier
-              .width(4.dp)
+              .width(3.5.dp)
               .height(44.dp)
               .clip(RoundedCornerShape(50))
               .background(accent),
@@ -104,15 +98,15 @@ fun ManoCarePageIntro(
           Box(
             modifier =
               Modifier
-                .size(64.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(if (dark) colors.elevated else accent.copy(alpha = 0.08f))
-                .border(1.2.dp, accent.copy(alpha = if (dark) 0.45f else 0.28f), RoundedCornerShape(18.dp)),
+                .size(56.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (dark) colors.elevated.copy(alpha = 0.85f) else accent.copy(alpha = 0.08f)),
+            contentAlignment = Alignment.Center,
           ) {
             Image(
               painter = painterResource(R.drawable.img_mano_orbit_hero),
               contentDescription = "مانو، شخصیت اصلی برنامه",
-              modifier = Modifier.fillMaxSize().padding(4.dp),
+              modifier = Modifier.size(40.dp),
               contentScale = ContentScale.Fit,
             )
           }
@@ -120,16 +114,20 @@ fun ManoCarePageIntro(
           Box(
             modifier =
               Modifier
-                .size(48.dp)
+                .size(ManoIconScale.MedallionXl)
                 .clip(RoundedCornerShape(15.dp))
-                .background(accent.copy(alpha = if (dark) 0.22f else 0.12f))
-                .border(1.dp, accent.copy(alpha = if (dark) 0.40f else 0.24f), RoundedCornerShape(15.dp)),
+                .background(accent.copy(alpha = if (dark) 0.20f else 0.12f)),
             contentAlignment = Alignment.Center,
           ) {
-            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(24.dp))
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(ManoIconScale.Xl))
           }
         }
       }
     }
+    androidx.compose.material3.HorizontalDivider(
+      thickness = 0.75.dp,
+      color = colors.border.copy(alpha = if (dark) 0.55f else 0.72f),
+      modifier = Modifier.padding(top = 8.dp),
+    )
   }
 }

@@ -67,16 +67,15 @@ fun ManoCompactScreenHeader(
   trailingAction: @Composable () -> Unit = {},
 ) {
   Surface(
-    color = manoCardSurface(),
-    shape = ManoComponentDefaults.CardShape,
-    border = BorderStroke(1.dp, accentColor.copy(alpha = 0.28f)),
+    color = accentColor.copy(alpha = 0.08f),
+    shape = RoundedCornerShape(20.dp),
     shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth(),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(10.dp),
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       if (illustrationResId != null) {
         Image(
@@ -85,24 +84,23 @@ fun ManoCompactScreenHeader(
           contentScale = ContentScale.Crop,
           modifier =
             Modifier
-              .size(48.dp)
-              .clip(RoundedCornerShape(14.dp))
-              .border(1.dp, accentColor.copy(alpha = 0.35f), RoundedCornerShape(14.dp)),
+              .size(ManoIconScale.MedallionXl)
+              .clip(CircleShape),
         )
       } else if (icon != null) {
         Box(
           contentAlignment = Alignment.Center,
           modifier =
             Modifier
-              .size(44.dp)
-              .clip(RoundedCornerShape(14.dp))
+              .size(ManoIconScale.MedallionXl)
+              .clip(CircleShape)
               .background(accentColor.copy(alpha = 0.14f)),
         ) {
           Icon(
             imageVector = icon,
             contentDescription = titleFa,
             tint = accentColor,
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(ManoIconScale.Xl),
           )
         }
       }
@@ -165,7 +163,7 @@ fun ManoFlowchartStepperBar(
               imageVector = step.icon,
               contentDescription = null,
               tint = if (active) accentColor else MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.size(14.dp),
+              modifier = Modifier.size(ManoIconScale.Xs),
             )
             Spacer(Modifier.width(4.dp))
             Text(

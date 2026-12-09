@@ -13,8 +13,8 @@ android {
         applicationId = "com.aistudio.manokids.rnkvpx"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
-        versionName = "17.0"
+        versionCode = 18
+        versionName = "18.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CARE_REVIEW_ORIGIN", "\"\"")
         buildConfigField("boolean", "CARE_REVIEW_BUILD", "false")

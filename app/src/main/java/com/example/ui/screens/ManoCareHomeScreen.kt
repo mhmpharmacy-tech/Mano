@@ -85,6 +85,9 @@ import com.example.ui.components.CatalogIconSpec
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoEditorialBand
+import com.example.ui.components.ManoEditorialBandTone
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoColorFamily
@@ -286,30 +289,31 @@ fun ManoCareHomeScreen(
     LazyColumn(
       state = listState,
       modifier = Modifier.fillMaxSize().testTag("home_list"),
-      contentPadding = PaddingValues(
-        horizontal = if (isExpanded) 24.dp else 16.dp,
-        vertical = 14.dp,
-      ),
-      verticalArrangement = Arrangement.spacedBy(10.dp),
+      contentPadding = PaddingValues(top = 0.dp, bottom = 20.dp),
+      verticalArrangement = Arrangement.spacedBy(0.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-      // 1. Bespoke Illustrated Deep-Gradient Hero Banner (Mobile + Expanded Desktop/Tablet)
+      // 1. Atmospheric Edge-to-Edge Hero Sanctuary (Borderless)
       item {
-        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
-          BespokeIllustratedHeroBanner(
-            childProfile = childProfile,
-            isExpanded = isExpanded,
-            isDark = isDark,
-            onCheckSymptoms = onCheckSymptoms,
-            onFeverCalculator = onFeverCalculator,
-            onOpenChild = onOpenChild,
-          )
-        }
+        BespokeIllustratedHeroBanner(
+          childProfile = childProfile,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          isDark = isDark,
+          onCheckSymptoms = onCheckSymptoms,
+          onFeverCalculator = onFeverCalculator,
+          onOpenChild = onOpenChild,
+        )
       }
 
-      // 1a. Orbit Care Plus 5-Card Core Action Strip
+      // 2. Open Canvas Band: 5-Action Quick Strip + Active Safety Digest + Optional Continuity
       item(key = "orbit_five_action_strip") {
-        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.Open,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          verticalPadding = 16.dp,
+        ) {
           OrbitCareFiveActionStrip(
             isExpanded = isExpanded,
             onAskPharmacist = onAskPharmacist,
@@ -321,9 +325,13 @@ fun ManoCareHomeScreen(
         }
       }
 
-      // 1b. Live Active Safety & Suspension Digest Card
       item(key = "home_active_safety_digest") {
-        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.Open,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          verticalPadding = 6.dp,
+        ) {
           com.example.ui.components.HomeActiveSafetyDigestCard(
             onOpenMedicines = onMedicines,
             onOpenSymptoms = onCheckSymptoms,
@@ -331,9 +339,87 @@ fun ManoCareHomeScreen(
         }
       }
 
-      // 1c. Orbit Care Plus 3-Card Status Row (Safety Tips + Corrected 4-Step Care Stepper + Latest Guidance)
+      // Optional Continuity Row if there is a previous care record
+      if (previousCare != null) {
+        item {
+          ManoEditorialBand(
+            tone = ManoEditorialBandTone.Open,
+            isExpanded = isExpanded,
+            contentMaxWidth = contentMaxWidth,
+            verticalPadding = 8.dp,
+          ) {
+            Surface(
+              onClick = { onContinueCare(previousCare) },
+              shape = RoundedCornerShape(18.dp),
+              color = colors.sage.container.copy(alpha = if (isDark) 0.55f else 0.78f),
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .minimumInteractiveComponentSize()
+                  .testTag("home_continue_care"),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+              ) {
+                Box(
+                  modifier =
+                    Modifier
+                      .size(ManoIconScale.MedallionMd)
+                      .clip(CircleShape)
+                      .background(colors.card),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.DeviceThermostat,
+                    contentDescription = null,
+                    tint = colors.sage.accent,
+                    modifier = Modifier.size(ManoIconScale.Md),
+                  )
+                }
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                  Text(
+                    text = "ادامه مراقبت قبلی",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.ink,
+                  )
+                  Text(
+                    text = when (previousCare) {
+                      is PreviousCare.Temperature ->
+                        "آخرین دما: ${measurementNumberFa(previousCare.celsius)} درجه — بازگشت به خط زمانی"
+                      is PreviousCare.Growth ->
+                        "آخرین پایش رشد: ${previousCare.measurement.summaryFa()}"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.muted,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                }
+                Icon(
+                  imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                  contentDescription = null,
+                  tint = colors.sage.accent,
+                  modifier = Modifier.size(ManoIconScale.Xs),
+                )
+              }
+            }
+          }
+        }
+      }
+
+      // 3. Soft Sage Organic Band: Unified 3-Status Monitoring Row
       item(key = "orbit_three_status_row") {
-        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.SageWash,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          showTopHairline = true,
+          showBottomHairline = true,
+          verticalPadding = 20.dp,
+        ) {
           OrbitCareThreeStatusCards(
             isExpanded = isExpanded,
             treatmentPlanMedCount = treatmentPlanMedCount,
@@ -347,129 +433,80 @@ fun ManoCareHomeScreen(
         }
       }
 
-      // Optional Continuity Row if there is a previous care record
-      if (previousCare != null) {
+      // 4. Open Editorial Band: Borderless Hairline Tools + Single Elevated Focal Anchor (Fever Timeline)
+      if (isExpanded) {
         item {
-          Surface(
-            onClick = { onContinueCare(previousCare) },
-            shape = RoundedCornerShape(18.dp),
-            color = colors.sage.container,
-            border = BorderStroke(1.dp, colors.sage.border),
-            modifier =
-              Modifier
-                .fillMaxWidth()
-                .widthIn(max = contentMaxWidth)
-                .minimumInteractiveComponentSize()
-                .testTag("home_continue_care"),
+          ManoEditorialBand(
+            tone = ManoEditorialBandTone.Open,
+            isExpanded = isExpanded,
+            contentMaxWidth = contentMaxWidth,
+            verticalPadding = 22.dp,
           ) {
             Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 13.dp),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(12.dp),
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(22.dp),
+              verticalAlignment = Alignment.Top,
             ) {
-              Box(
-                modifier =
-                  Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(colors.card)
-                    .border(1.dp, colors.sage.border, RoundedCornerShape(13.dp)),
-                contentAlignment = Alignment.Center,
+              Column(
+                modifier = Modifier.weight(1.65f),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
               ) {
-                Icon(
-                  imageVector = Icons.Rounded.DeviceThermostat,
-                  contentDescription = null,
-                  tint = colors.sage.accent,
-                  modifier = Modifier.size(21.dp),
+                HomeSectionHeader(
+                  titleFa = "ابزارهای کاربردی مراقبت امروز",
+                  actionLabelFa = "جست‌وجو",
+                  onAction = onOpenGlobalSearch,
+                )
+                Column(
+                  modifier = Modifier.fillMaxWidth().testTag("home_specialized_strip"),
+                  verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                  PracticalCareToolGroups(practicalTools, glyphs)
+                }
+              }
+              Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+              ) {
+                FeverTimelineOverviewCard(
+                  snapshot = timelineSnapshot,
+                  onOpenTimeline = onOpenFeverTimeline,
                 )
               }
-              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                  text = "ادامه مراقبت قبلی",
-                  style = MaterialTheme.typography.titleSmall,
-                  fontWeight = FontWeight.Bold,
-                  color = colors.ink,
-                )
-                Text(
-                  text = when (previousCare) {
-                    is PreviousCare.Temperature ->
-                      "آخرین دما: ${measurementNumberFa(previousCare.celsius)} درجه — بازگشت به خط زمانی"
-                    is PreviousCare.Growth ->
-                      "آخرین پایش رشد: ${previousCare.measurement.summaryFa()}"
-                  },
-                  style = MaterialTheme.typography.bodySmall,
-                  color = colors.muted,
-                  maxLines = 2,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
-              Icon(
-                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-                contentDescription = null,
-                tint = colors.sage.accent,
-                modifier = Modifier.size(22.dp),
-              )
             }
           }
         }
-      }
-
-      // 2. Practical Care Tools (Curated 6-Family Harmonic Icons) + Live 24h Fever & Dose Timeline
-      if (isExpanded) {
+      } else {
         item {
-          Row(
-            modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth),
-            horizontalArrangement = Arrangement.spacedBy(18.dp),
-            verticalAlignment = Alignment.Top,
+          ManoEditorialBand(
+            tone = ManoEditorialBandTone.Open,
+            isExpanded = isExpanded,
+            contentMaxWidth = contentMaxWidth,
+            verticalPadding = 20.dp,
           ) {
             Column(
-              modifier = Modifier.weight(1.65f),
-              verticalArrangement = Arrangement.spacedBy(12.dp),
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .testTag("home_specialized_strip"),
+              verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
               HomeSectionHeader(
                 titleFa = "ابزارهای کاربردی مراقبت امروز",
                 actionLabelFa = "جست‌وجو",
                 onAction = onOpenGlobalSearch,
               )
-              Column(
-                modifier = Modifier.fillMaxWidth().testTag("home_specialized_strip"),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-              ) {
-                PracticalCareToolGroups(practicalTools, glyphs)
-              }
+              PracticalCareToolGroups(practicalTools, glyphs)
             }
-            Column(
-              modifier = Modifier.weight(1f),
-              verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-              FeverTimelineOverviewCard(
-                snapshot = timelineSnapshot,
-                onOpenTimeline = onOpenFeverTimeline,
-              )
-            }
-          }
-        }
-      } else {
-        item {
-          Column(
-            modifier =
-              Modifier
-                .fillMaxWidth()
-                .widthIn(max = contentMaxWidth)
-                .testTag("home_specialized_strip"),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-          ) {
-            HomeSectionHeader(
-              titleFa = "ابزارهای کاربردی مراقبت امروز",
-              actionLabelFa = "جست‌وجو",
-              onAction = onOpenGlobalSearch,
-            )
-            PracticalCareToolGroups(practicalTools, glyphs)
           }
         }
 
         item {
-          Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+          ManoEditorialBand(
+            tone = ManoEditorialBandTone.Open,
+            isExpanded = isExpanded,
+            contentMaxWidth = contentMaxWidth,
+            verticalPadding = 10.dp,
+          ) {
             FeverTimelineOverviewCard(
               snapshot = timelineSnapshot,
               onOpenTimeline = onOpenFeverTimeline,
@@ -478,110 +515,124 @@ fun ManoCareHomeScreen(
         }
       }
 
-      // 3. Supplements & Pediatric Hygiene Card
+      // 5. Warm Sand Organic Band: Supplements & Pediatric Hygiene
       item {
-        Box(
-          modifier =
-            Modifier
-              .fillMaxWidth()
-              .widthIn(max = contentMaxWidth)
-              .testTag("supplements_home_card"),
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.WarmSandWash,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          showTopHairline = true,
+          showBottomHairline = true,
+          verticalPadding = 20.dp,
         ) {
-          SupplementsHygieneRecommendedCard(
-            onAskPharmacist = onAskPharmacistCategory,
-            onOpenAllGuides = onOpenSupplementsHygiene,
-            onNavigateSkinCare = onSkin,
-            onNavigateNutrition = onNutrition,
-            modifier = Modifier.fillMaxWidth(),
-          )
-        }
-      }
-
-      // 4. Safety Monitoring Summary Card ("خلاصه پایش ایمنی کودک")
-      item {
-        Surface(
-          onClick = onCheckSymptoms,
-          shape = ManoComponentDefaults.CardShape,
-          color = colors.card,
-          border = BorderStroke(1.dp, colors.coral.border),
-          shadowElevation = 0.dp,
-          modifier =
-            Modifier
-              .fillMaxWidth()
-              .widthIn(max = contentMaxWidth)
-              .testTag("home_safety_notice"),
-        ) {
-          Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .testTag("supplements_home_card"),
           ) {
-            Row(
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-              Box(
-                modifier =
-                  Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(13.dp))
-                    .background(colors.coral.container)
-                    .border(1.dp, colors.coral.border, RoundedCornerShape(13.dp)),
-                contentAlignment = Alignment.Center,
-              ) {
-                Icon(
-                  imageVector = Icons.Rounded.VerifiedUser,
-                  contentDescription = null,
-                  tint = colors.coral.accent,
-                  modifier = Modifier.size(22.dp),
-                )
-              }
-              Column(modifier = Modifier.weight(1f)) {
-                Text(
-                  text = "پشتیبانی فوری و آمادگی اورژانس",
-                  style = MaterialTheme.typography.titleMedium,
-                  fontWeight = FontWeight.Bold,
-                  color = colors.ink,
-                )
-                Text(
-                  text = "اقدام سریع هنگام تب و علائم هشدار",
-                  style = MaterialTheme.typography.labelMedium,
-                  color = colors.muted,
-                )
-              }
-            }
-            Surface(
-              shape = RoundedCornerShape(14.dp),
-              color = colors.coral.container.copy(alpha = if (isDark) 0.72f else 0.78f),
-              border = BorderStroke(1.dp, colors.coral.border),
+            SupplementsHygieneRecommendedCard(
+              onAskPharmacist = onAskPharmacistCategory,
+              onOpenAllGuides = onOpenSupplementsHygiene,
+              onNavigateSkinCare = onSkin,
+              onNavigateNutrition = onNutrition,
               modifier = Modifier.fillMaxWidth(),
-            ) {
-              Text(
-                text = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا در هر سنی با علائم هشدار (تنگی نفس، بی‌حالی شدید، تشنج یا کم‌آبی)، بدون معطلی به اورژانس مراجعه کنید.",
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.ink,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-              )
-            }
-            ManoButton(
-              text = "راهنمای علائم خطر و تماس ۱۱۵",
-              onClick = { showEmergencyDialog = true },
-              variant = ManoButtonVariant.Outlined,
-              fullWidth = true,
-              leadingIcon = Icons.Rounded.HealthAndSafety,
-              testTag = "emergency_crisis_btn",
             )
           }
         }
       }
 
-      // 5. One-Tap Pharmacy & Clinic Summary Card
+      // 6. Calm Coral Safety Band: Emergency Guidance + Pharmacy/Clinic Summary
       item {
-        Box(
-          modifier =
-            Modifier
-              .fillMaxWidth()
-              .widthIn(max = contentMaxWidth),
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.CoralWash,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          showBottomHairline = true,
+          verticalPadding = 20.dp,
         ) {
+          Surface(
+            onClick = onCheckSymptoms,
+            shape = RoundedCornerShape(16.dp),
+            color = Color.Transparent,
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .testTag("home_safety_notice"),
+          ) {
+            Column(
+              modifier = Modifier.fillMaxWidth(),
+              verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+              ) {
+                Box(
+                  modifier =
+                    Modifier
+                      .size(ManoIconScale.MedallionMd)
+                      .clip(CircleShape)
+                      .background(colors.coral.container),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.VerifiedUser,
+                    contentDescription = null,
+                    tint = colors.coral.accent,
+                    modifier = Modifier.size(ManoIconScale.Md),
+                  )
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = "پشتیبانی فوری و آمادگی اورژانس",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.ink,
+                  )
+                  Text(
+                    text = "اقدام سریع هنگام تب و علائم هشدار",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.muted,
+                  )
+                }
+              }
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+              ) {
+                Box(
+                  modifier =
+                    Modifier
+                      .width(3.dp)
+                      .height(48.dp)
+                      .clip(CircleShape)
+                      .background(colors.coral.accent),
+                )
+                Text(
+                  text = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا در هر سنی با علائم هشدار (تنگی نفس، بی‌حالی شدید، تشنج یا کم‌آبی)، بدون معطلی به اورژانس مراجعه کنید.",
+                  style = MaterialTheme.typography.bodySmall,
+                  color = colors.ink,
+                  modifier = Modifier.weight(1f),
+                )
+              }
+              ManoButton(
+                text = "راهنمای علائم خطر و تماس ۱۱۵",
+                onClick = { showEmergencyDialog = true },
+                variant = ManoButtonVariant.Outlined,
+                fullWidth = true,
+                leadingIcon = Icons.Rounded.HealthAndSafety,
+                testTag = "emergency_crisis_btn",
+              )
+            }
+          }
+
+          HorizontalDivider(
+            thickness = 0.75.dp,
+            color = colors.coral.border.copy(alpha = 0.5f),
+            modifier = Modifier.padding(vertical = 4.dp),
+          )
+
           PharmacyClinicSummaryCard(
             childProfile = childProfile,
             timelineSnapshot = timelineSnapshot,
@@ -589,9 +640,14 @@ fun ManoCareHomeScreen(
         }
       }
 
-      // 6. Orbit Care Plus Bottom 7-Topic Quick-Category Pill Bar
+      // 7. Open Editorial Band: Bottom 7-Topic Quick-Category Bar
       item(key = "orbit_topic_category_bar") {
-        Box(modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth)) {
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.Open,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          verticalPadding = 16.dp,
+        ) {
           OrbitCareTopicCategoryBar(
             isExpanded = isExpanded,
             onOpenSupplementsHygiene = onOpenSupplementsHygiene,
@@ -627,180 +683,121 @@ fun ManoCareHomeScreen(
 private fun BespokeIllustratedHeroBanner(
   childProfile: ChildProfileDemo?,
   isExpanded: Boolean,
+  contentMaxWidth: androidx.compose.ui.unit.Dp,
   isDark: Boolean,
   onCheckSymptoms: () -> Unit,
   onFeverCalculator: () -> Unit,
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
-  val heroShape = ManoTheme.shapes.heroCard
   val primaryText = if (isDark) colors.heroOnDark else colors.ink
   val secondaryText = if (isDark) colors.heroOnDarkMuted else colors.muted
 
-  Surface(
-    shape = heroShape,
-    color = if (isDark) colors.heroDeepStart else colors.background,
-    border = BorderStroke(
-      1.dp,
-      if (isDark) colors.heroGlow.copy(alpha = 0.34f) else colors.sage.border,
-    ),
-    shadowElevation = 0.dp,
+  Column(
     modifier = Modifier.fillMaxWidth().testTag("home_hero_card"),
   ) {
-    Box(modifier = Modifier.fillMaxWidth().clip(heroShape)) {
+    Box(
+      modifier = Modifier.fillMaxWidth(),
+      contentAlignment = Alignment.Center,
+    ) {
       // Background Layer 1: Bespoke Generated Editorial Illustration
       Image(
         painter = painterResource(id = R.drawable.img_mano_hero_banner),
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        alpha = if (isDark) 0.30f else 0.06f,
+        alpha = if (isDark) 0.28f else 0.06f,
         modifier = Modifier.matchParentSize(),
       )
 
-      // Background Layer 2: Calm Warm-Paper-to-Sage Wash (Light) / Deep Emerald Lagoon (Dark)
+      // Background Layer 2: Seamless Atmospheric Wash (No boxed border)
       Box(
         modifier =
           Modifier
             .matchParentSize()
             .background(
-              Brush.horizontalGradient(
+              Brush.verticalGradient(
                 colors =
                   if (isDark) {
                     listOf(
-                      colors.heroDeepEnd.copy(alpha = 0.72f),
-                      colors.heroDeepMid.copy(alpha = 0.80f),
-                      colors.heroDeepStart.copy(alpha = 0.92f),
+                      colors.heroDeepEnd.copy(alpha = 0.78f),
+                      colors.heroDeepMid.copy(alpha = 0.86f),
+                      colors.background,
                     )
                   } else {
                     listOf(
-                      colors.sage.container.copy(alpha = 0.92f),
-                      colors.elevated.copy(alpha = 0.94f),
-                      colors.background.copy(alpha = 0.96f),
+                      colors.sage.container.copy(alpha = 0.90f),
+                      colors.elevated.copy(alpha = 0.72f),
+                      colors.background,
                     )
                   },
               )
             )
       )
 
-      // Foreground Content
-      if (isExpanded) {
-        Row(
-          modifier = Modifier.fillMaxWidth().padding(horizontal = 26.dp, vertical = 24.dp),
-          horizontalArrangement = Arrangement.spacedBy(24.dp),
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Column(
-            modifier = Modifier.weight(1.38f),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-          ) {
-            HeroKickerBadge(isDark = isDark)
-            Text(
-              text = "همراه دارویی و مراقبت ایمن کودک مانو",
-              style = MaterialTheme.typography.displayMedium,
-              fontWeight = FontWeight.Bold,
-              color = primaryText,
-            )
-            Text(
-              text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
-              style = MaterialTheme.typography.bodyMedium,
-              color = secondaryText,
-            )
-            OrbitCareHeroTrustStrip(isDark = isDark)
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-              HeroPrimaryActionButton(
-                isDark = isDark,
-                onClick = onCheckSymptoms,
-                modifier = Modifier.weight(1f),
-              )
-              HeroSecondaryGlassButton(
-                isDark = isDark,
-                onClick = onFeverCalculator,
-                modifier = Modifier.weight(1f),
-              )
-            }
-            HeroGlassChildProfileStrip(
-              childProfile = childProfile,
-              isDark = isDark,
-              onOpenChild = onOpenChild,
-            )
-          }
-
-          // Radiant Floating MANO Robot Medallion on Expanded Hero
-          Box(
-            modifier = Modifier.size(196.dp),
-            contentAlignment = Alignment.Center,
-          ) {
-            Box(
-              modifier =
-                Modifier
-                  .size(186.dp)
-                  .clip(CircleShape)
-                  .background(
-                    Brush.radialGradient(
-                      colors = listOf(
-                        colors.heroGlow.copy(alpha = if (isDark) 0.42f else 0.24f),
-                        colors.heroWarmHalo.copy(alpha = if (isDark) 0.18f else 0.14f),
-                        Color.Transparent,
-                      )
-                    )
-                  )
-            )
-            Surface(
-              shape = CircleShape,
-              color = Color.Transparent,
-              modifier = Modifier.size(156.dp),
-            ) {
-              Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(10.dp)) {
-                Image(
-                  painter = painterResource(R.drawable.img_mano_orbit_hero),
-                  contentDescription = "ربات دستیار سلامت کودک مانو کید",
-                  contentScale = ContentScale.Fit,
-                  modifier = Modifier.fillMaxSize(),
-                )
-              }
-            }
-          }
-        }
-      } else {
-        // Mobile Hero Banner: High-impact illustrated header row with MANO mascot + stacked CTAs + glass profile bar
-        Column(
-          modifier = Modifier.fillMaxWidth().padding(16.dp),
-          verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
+      // Foreground Content constrained to editorial measure
+      Box(
+        modifier = Modifier.fillMaxWidth().widthIn(max = contentMaxWidth),
+      ) {
+        if (isExpanded) {
           Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Column(
-              modifier = Modifier.weight(1f),
-              verticalArrangement = Arrangement.spacedBy(8.dp),
+              modifier = Modifier.weight(1.38f),
+              verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
               HeroKickerBadge(isDark = isDark)
               Text(
                 text = "همراه دارویی و مراقبت ایمن کودک مانو",
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.displayMedium,
                 fontWeight = FontWeight.Bold,
                 color = primaryText,
               )
+              Text(
+                text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = secondaryText,
+              )
+              OrbitCareHeroTrustStrip(isDark = isDark)
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+              ) {
+                HeroPrimaryActionButton(
+                  isDark = isDark,
+                  onClick = onCheckSymptoms,
+                  modifier = Modifier.weight(1f),
+                )
+                HeroSecondaryGlassButton(
+                  isDark = isDark,
+                  onClick = onFeverCalculator,
+                  modifier = Modifier.weight(1f),
+                )
+              }
+              HeroGlassChildProfileStrip(
+                childProfile = childProfile,
+                isDark = isDark,
+                onOpenChild = onOpenChild,
+              )
             }
+
+            // Radiant Floating MANO Robot Medallion on Expanded Hero
             Box(
-              modifier = Modifier.size(86.dp),
+              modifier = Modifier.size(196.dp),
               contentAlignment = Alignment.Center,
             ) {
               Box(
                 modifier =
                   Modifier
-                    .size(84.dp)
+                    .size(186.dp)
                     .clip(CircleShape)
                     .background(
                       Brush.radialGradient(
                         colors = listOf(
-                          colors.heroGlow.copy(alpha = if (isDark) 0.48f else 0.26f),
-                          colors.heroWarmHalo.copy(alpha = if (isDark) 0.22f else 0.14f),
+                          colors.heroGlow.copy(alpha = if (isDark) 0.42f else 0.24f),
+                          colors.heroWarmHalo.copy(alpha = if (isDark) 0.18f else 0.14f),
                           Color.Transparent,
                         )
                       )
@@ -809,9 +806,9 @@ private fun BespokeIllustratedHeroBanner(
               Surface(
                 shape = CircleShape,
                 color = Color.Transparent,
-                modifier = Modifier.size(74.dp),
+                modifier = Modifier.size(156.dp),
               ) {
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(6.dp)) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(10.dp)) {
                   Image(
                     painter = painterResource(R.drawable.img_mano_orbit_hero),
                     contentDescription = "ربات دستیار سلامت کودک مانو کید",
@@ -822,29 +819,89 @@ private fun BespokeIllustratedHeroBanner(
               }
             }
           }
+        } else {
+          // Mobile Atmospheric Hero Sanctuary
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                HeroKickerBadge(isDark = isDark)
+                Text(
+                  text = "همراه دارویی و مراقبت ایمن کودک مانو",
+                  style = MaterialTheme.typography.headlineSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = primaryText,
+                )
+              }
+              Box(
+                modifier = Modifier.size(84.dp),
+                contentAlignment = Alignment.Center,
+              ) {
+                Box(
+                  modifier =
+                    Modifier
+                      .size(82.dp)
+                      .clip(CircleShape)
+                      .background(
+                        Brush.radialGradient(
+                          colors = listOf(
+                            colors.heroGlow.copy(alpha = if (isDark) 0.48f else 0.26f),
+                            colors.heroWarmHalo.copy(alpha = if (isDark) 0.22f else 0.14f),
+                            Color.Transparent,
+                          )
+                        )
+                      )
+                )
+                Surface(
+                  shape = CircleShape,
+                  color = Color.Transparent,
+                  modifier = Modifier.size(72.dp),
+                ) {
+                  Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(6.dp)) {
+                    Image(
+                      painter = painterResource(R.drawable.img_mano_orbit_hero),
+                      contentDescription = "ربات دستیار سلامت کودک مانو کید",
+                      contentScale = ContentScale.Fit,
+                      modifier = Modifier.fillMaxSize(),
+                    )
+                  }
+                }
+              }
+            }
 
-          OrbitCareHeroTrustStrip(modifier = Modifier.fillMaxWidth(), isDark = isDark)
+            OrbitCareHeroTrustStrip(modifier = Modifier.fillMaxWidth(), isDark = isDark)
 
-          HeroPrimaryActionButton(
-            isDark = isDark,
-            onClick = onCheckSymptoms,
-            modifier = Modifier.fillMaxWidth(),
-          )
+            HeroPrimaryActionButton(
+              isDark = isDark,
+              onClick = onCheckSymptoms,
+              modifier = Modifier.fillMaxWidth(),
+            )
 
-          HeroSecondaryGlassButton(
-            isDark = isDark,
-            onClick = onFeverCalculator,
-            modifier = Modifier.fillMaxWidth(),
-          )
+            HeroSecondaryGlassButton(
+              isDark = isDark,
+              onClick = onFeverCalculator,
+              modifier = Modifier.fillMaxWidth(),
+            )
 
-          HeroGlassChildProfileStrip(
-            childProfile = childProfile,
-            isDark = isDark,
-            onOpenChild = onOpenChild,
-          )
+            HeroGlassChildProfileStrip(
+              childProfile = childProfile,
+              isDark = isDark,
+              onOpenChild = onOpenChild,
+            )
+          }
         }
       }
     }
+    HorizontalDivider(thickness = 0.75.dp, color = colors.border.copy(alpha = if (isDark) 0.45f else 0.65f))
   }
 }
 
@@ -854,7 +911,7 @@ private fun HeroKickerBadge(isDark: Boolean) {
   Surface(
     shape = RoundedCornerShape(50),
     color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.88f),
-    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
+    border = BorderStroke(0.75.dp, if (isDark) colors.heroGlassBorder else colors.sage.border.copy(alpha = 0.7f)),
   ) {
     Row(
       modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -865,7 +922,7 @@ private fun HeroKickerBadge(isDark: Boolean) {
         imageVector = Icons.Rounded.AutoAwesome,
         contentDescription = null,
         tint = if (isDark) colors.heroGlow else colors.sage.accent,
-        modifier = Modifier.size(14.dp),
+        modifier = Modifier.size(ManoIconScale.Xs),
       )
       Text(
         text = "دستیار سلامت کودک و خانواده مانو",
@@ -983,8 +1040,8 @@ private fun HeroGlassChildProfileStrip(
   Surface(
     onClick = onOpenChild,
     shape = ManoComponentDefaults.ButtonShape,
-    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.84f),
-    border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
+    color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.80f),
+    border = BorderStroke(0.75.dp, if (isDark) colors.heroGlassBorder else colors.sage.border.copy(alpha = 0.65f)),
     modifier =
       Modifier
         .fillMaxWidth()
@@ -999,7 +1056,7 @@ private fun HeroGlassChildProfileStrip(
       Box(
         modifier =
           Modifier
-            .size(38.dp)
+            .size(ManoIconScale.MedallionMd)
             .clip(CircleShape)
             .background(if (isDark) colors.heroOnDark.copy(alpha = 0.92f) else colors.sage.container),
         contentAlignment = Alignment.Center,
@@ -1008,7 +1065,7 @@ private fun HeroGlassChildProfileStrip(
           painter = painterResource(R.drawable.img_mano_orbit_hero),
           contentDescription = null,
           contentScale = ContentScale.Fit,
-          modifier = Modifier.size(31.dp),
+          modifier = Modifier.size(ManoIconScale.Xl),
         )
       }
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1033,7 +1090,7 @@ private fun HeroGlassChildProfileStrip(
         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
         contentDescription = "ورود به پرونده کودک",
         tint = if (isDark) colors.heroOnDarkMuted else colors.muted,
-        modifier = Modifier.size(20.dp),
+        modifier = Modifier.size(ManoIconScale.Xs),
       )
     }
   }
@@ -1101,49 +1158,40 @@ private fun PracticalCareToolGroups(tools: List<HomeCareToolItem>, glyphs: Map<S
     if (items.isEmpty()) null else Triple(group, accentFamily, items)
   }
 
-  Surface(
-    color = colors.card,
-    shape = ManoComponentDefaults.CardShape,
-    border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
-    shadowElevation = 0.dp,
-    modifier = Modifier.fillMaxWidth(),
-  ) {
-    Column(modifier = Modifier.padding(vertical = 6.dp)) {
-      groupedTools.forEachIndexed { groupIndex, (group, accentFamily, items) ->
-        if (groupIndex > 0) {
+  // Open editorial list directly on canvas — whisper hairlines instead of a bordered box
+  Column(modifier = Modifier.fillMaxWidth()) {
+    groupedTools.forEachIndexed { groupIndex, (group, accentFamily, items) ->
+      if (groupIndex > 0) {
+        Spacer(Modifier.height(10.dp))
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Box(
+          modifier =
+            Modifier
+              .size(7.dp)
+              .clip(CircleShape)
+              .background(accentFamily.accent),
+        )
+        Text(
+          text = group,
+          style = MaterialTheme.typography.labelLarge,
+          fontWeight = FontWeight.Bold,
+          color = accentFamily.accent,
+        )
+      }
+      items.forEachIndexed { index, tool ->
+        if (index > 0) {
           HorizontalDivider(
-            color = colors.border.copy(alpha = 0.7f),
-            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
+            thickness = 0.75.dp,
+            color = colors.border.copy(alpha = if (colors.isDark) 0.45f else 0.55f),
+            modifier = Modifier.padding(horizontal = 4.dp),
           )
         }
-        Row(
-          modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp, bottom = 2.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-          Box(
-            modifier =
-              Modifier
-                .size(7.dp)
-                .clip(CircleShape)
-                .background(accentFamily.accent),
-          )
-          Text(
-            text = group,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = accentFamily.accent,
-          )
-        }
-        items.forEachIndexed { index, tool ->
-          if (index > 0) {
-            HorizontalDivider(
-              color = colors.border.copy(alpha = 0.45f),
-              modifier = Modifier.padding(horizontal = 14.dp),
-            )
-          }
-          PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
-        }
+        PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
       }
     }
   }
@@ -1156,7 +1204,6 @@ private fun PracticalCareToolCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val tileShape = RoundedCornerShape(12.dp)
   Surface(
     onClick = tool.onClick,
     color = Color.Transparent,
@@ -1164,23 +1211,27 @@ private fun PracticalCareToolCard(
     modifier = modifier.minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Box(
         modifier =
           Modifier
-            .size(40.dp)
-            .clip(tileShape)
-            .background(tool.family.container)
-            .border(1.dp, tool.family.border.copy(alpha = 0.8f), tileShape),
+            .size(ManoIconScale.MedallionMd)
+            .clip(CircleShape)
+            .background(tool.family.container),
         contentAlignment = Alignment.Center,
       ) {
         if (glyph != null) {
-          CatalogCategoryIcon(glyph, Modifier.size(20.dp), tint = tool.family.accent)
+          CatalogCategoryIcon(glyph, Modifier.size(ManoIconScale.Md), tint = tool.family.accent)
         } else {
-          Icon(imageVector = tool.icon, contentDescription = null, tint = tool.family.accent, modifier = Modifier.size(20.dp))
+          Icon(
+            imageVector = tool.icon,
+            contentDescription = null,
+            tint = tool.family.accent,
+            modifier = Modifier.size(ManoIconScale.Md),
+          )
         }
       }
       Column(
@@ -1205,7 +1256,7 @@ private fun PracticalCareToolCard(
         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
         contentDescription = null,
         tint = colors.muted,
-        modifier = Modifier.size(18.dp),
+        modifier = Modifier.size(ManoIconScale.Xs),
       )
     }
   }
@@ -1218,11 +1269,12 @@ private fun FeverTimelineOverviewCard(
 ) {
   val colors = ManoTheme.colors
   val cardShape = ManoComponentDefaults.CardShape
+  // Single elevated focal anchor on the Home screen
   Surface(
     color = colors.card,
     shape = cardShape,
-    border = BorderStroke(1.dp, colors.gold.border.copy(alpha = if (colors.isDark) 0.7f else 0.8f)),
-    shadowElevation = 0.dp,
+    border = BorderStroke(1.dp, colors.sage.border.copy(alpha = if (colors.isDark) 0.72f else 0.88f)),
+    shadowElevation = if (colors.isDark) 0.dp else 4.dp,
     modifier = Modifier.fillMaxWidth().testTag("home_fever_timeline_card"),
   ) {
     Column(
@@ -1232,7 +1284,7 @@ private fun FeverTimelineOverviewCard(
           .background(
             Brush.verticalGradient(
               colors = listOf(
-                colors.gold.container.copy(alpha = if (colors.isDark) 0.24f else 0.34f),
+                colors.gold.container.copy(alpha = if (colors.isDark) 0.22f else 0.30f),
                 colors.card,
               )
             )
@@ -1248,17 +1300,16 @@ private fun FeverTimelineOverviewCard(
         Box(
           modifier =
             Modifier
-              .size(40.dp)
-              .clip(RoundedCornerShape(12.dp))
-              .background(colors.gold.container)
-              .border(1.dp, colors.gold.border, RoundedCornerShape(12.dp)),
+              .size(ManoIconScale.MedallionMd)
+              .clip(CircleShape)
+              .background(colors.gold.container),
           contentAlignment = Alignment.Center,
         ) {
           Icon(
             imageVector = Icons.Rounded.DeviceThermostat,
             contentDescription = null,
             tint = colors.gold.accent,
-            modifier = Modifier.size(20.dp),
+            modifier = Modifier.size(ManoIconScale.Md),
           )
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
