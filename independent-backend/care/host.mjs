@@ -8,7 +8,7 @@ import { connectDatabase, verifyDatabase, transaction, setSession, requireValue,
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
 import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
-import { addFollowupRecord, addChild, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
+import { addFollowupRecord, addChild, addChildProfileRevision, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 
 export function careApp(pool, site, dist) {
@@ -90,6 +90,7 @@ export function careApp(pool, site, dist) {
       }
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
+      else if(req.path==='/child-profile-revisions') await addChildProfileRevision(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
