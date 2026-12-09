@@ -7,6 +7,8 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - 'scripts/android-review-smoke.py'
+      - 'scripts/verify-android-release-apk.py'
+      - 'scripts/test-android-release-apk.py'
       - 'scripts/prepare-android-review.py'
       - 'scripts/verify-android-shared-assets.py'
       - 'scripts/verify-family-photo-library.py'
@@ -36,6 +38,8 @@ jobs:
         with:
           gradle-version: '9.3.1'
           cache-disabled: true
+      - name: Verify signed release evidence parser with synthetic fixtures
+        run: python3 scripts/test-android-release-apk.py
       - name: Prefetch exact Robolectric Android runtimes with checksum verification
         run: bash scripts/prefetch-robolectric.sh "$RUNNER_TEMP/mano-robolectric"
       - name: Build and run Android unit tests with synthetic configuration
@@ -64,6 +68,17 @@ jobs:
           test -n "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
           python3 scripts/verify-android-shared-assets.py --standard "$apk"
+          # Even a matching fingerprint must not let the actual debug APK pass as a release.
+          sdk_tools="$ANDROID_HOME/build-tools/36.0.0"
+          cert="$("$sdk_tools/apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          version_code="$("$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest version-code "$apk")"
+          evidence_log="$(mktemp)"
+          if python3 scripts/verify-android-release-apk.py "$apk" --expected-sha256 "$cert" --version-code "$version_code" > "$evidence_log" 2>&1; then
+            echo "Debug APK incorrectly passed release evidence verification" >&2
+            exit 1
+          fi
+          grep -Eq 'FAIL: (Android debug certificate is not a release certificate|APK is debuggable, test-only, or cannot be confirmed non-debuggable)' "$evidence_log"
+          rm -f "$evidence_log"
       - name: Build isolated installable review APK with synthetic origin
         run: |
           set -euo pipefail
