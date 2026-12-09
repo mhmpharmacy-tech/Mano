@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
 import { DEVELOPMENTAL_MILESTONES } from '../data/contentRepository.ts';
 import {
@@ -16,9 +16,15 @@ import { WhoGrowthChartCard } from '../components/WhoGrowthChartCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 
-export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({
-  initialTab = 'chart',
-}) => {
+export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({ initialTab = 'chart' }) => {
+  const { childProfile, vaccineBirthDateEpochMs } = useMano();
+  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+  // A new child context remounts the local form synchronously; no stale measurement state.
+  const profileKey = JSON.stringify([childProfile.id, childProfile.sex, profileAge.status, profileAge.ageMonths]);
+  return <GrowthScreenForProfile key={profileKey} initialTab={initialTab} />;
+};
+
+const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> = ({ initialTab }) => {
   const {
     childProfile,
     vaccineBirthDateEpochMs,
@@ -44,29 +50,19 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
   );
   const [measuredValueText, setMeasuredValueText] = useState('');
   const [heightMethodConfirmed, setHeightMethodConfirmed] = useState(false);
-  const profileKey = JSON.stringify([childProfile.id, childProfile.sex, profileAge.status, profileAge.ageMonths]);
-  const [measurementProfileKey, setMeasurementProfileKey] = useState(profileKey);
-  const currentProfileMatches = measurementProfileKey === profileKey;
-  useEffect(() => {
-    setMeasurementProfileKey(profileKey);
-    setSelectedSex(childProfile.sex ?? null);
-    setAgeMonthsText(profileAge.ageMonths === null ? '' : String(profileAge.ageMonths));
-    setMeasuredValueText('');
-    setHeightMethodConfirmed(false);
-  }, [profileKey]);
+
 
   const parsedAge = parseClinicalDecimal(ageMonthsText);
   const parsedVal = parseClinicalDecimal(measuredValueText);
 
   const currentAssessment = useMemo(() => {
-    if (!currentProfileMatches || ageConflict || !selectedSex || parsedAge === null || parsedVal === null) return null;
+    if (ageConflict || !selectedSex || parsedAge === null || parsedVal === null) return null;
     if (metricId === 'height_for_age' && !heightMethodConfirmed) return null;
     return evaluateWhoGrowth(metricId, selectedSex, parsedAge, parsedVal);
-  }, [currentProfileMatches, ageConflict, selectedSex, metricId, parsedAge, parsedVal, heightMethodConfirmed]);
+  }, [ageConflict, selectedSex, metricId, parsedAge, parsedVal, heightMethodConfirmed]);
 
   const handleRecordMeasurement = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!currentProfileMatches) return;
     if (ageConflict) {
       notify(profileAge.messageFa || 'ابتدا اختلاف سن پرونده کودک را اصلاح کنید.', 'danger');
       return;
@@ -272,7 +268,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
               <label className="flex items-start gap-2.5 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-xs font-bold text-[var(--mano-gold-ink)]">
                 <input
                   type="checkbox"
-                  checked={heightMethodConfirmed && currentProfileMatches}
+                  checked={heightMethodConfirmed}
                   data-testid="growth-height-method-confirm"
                   onChange={(e) => setHeightMethodConfirmed(e.target.checked)}
                   className="mt-0.5 h-5 w-5 accent-[var(--mano-primary)]"
