@@ -19,10 +19,10 @@ import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
-type Child = { id: string; alias: string; ageMonths: number };
+type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
-  id: string; childId: string; alias: string; ageMonths: number; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
+  id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
@@ -57,6 +57,11 @@ const trendLabels: Record<FollowupRecord['symptomTrend'], string> = { improving:
 const adherenceLabels: Record<FollowupRecord['adherence'], string> = { as_directed: 'طبق دستور مصرف شده', missed_or_partial: 'نوبت فراموش‌شده یا ناقص', refused_or_vomited: 'امتناع یا استفراغ پس از مصرف', not_started: 'هنوز شروع نشده' };
 const actionLabels: Record<FollowupRecord['actionLevel'], string> = { continue_home_monitoring: 'ادامه پایش در منزل', pharmacist_review: 'مشورت با داروساز', physician_today: 'ویزیت پزشک امروز', emergency_115: 'مراجعه فوری / ۱۱۵' };
 const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' });
+const ageDateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'Asia/Tehran' });
+function ageRecordedLabel(value?: string) {
+  const date = value ? new Date(value) : null;
+  return date && Number.isFinite(date.getTime()) ? `تاریخ ثبت سن: ${ageDateFormat.format(date)}` : 'تاریخ ثبت سن نامشخص است';
+}
 
 function getLabUrgencyBadgeClass(urgency: LabRecord['urgency']): string {
   switch (urgency) {
@@ -128,7 +133,7 @@ function FollowupRecordForm({ children, cases, onSubmit }: {
         setCaseId('');
       }}>
         <option value="">انتخاب کودک</option>
-        {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+        {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}
       </select>
     </label>
     {children.length > 1 && <p className="text-xs text-[var(--mano-muted)]">تغییر کودک، پیش‌نویس این فرم را پاک می‌کند.</p>}
@@ -398,8 +403,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         {surface === 'profile' && family && data && <>
           <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت فقط لقب آزمایشی و سن هنگام ثبت را وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           <section aria-label="فرزندان حساب خانواده" className={section}>
-            <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3>
-            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
+            <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
+            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
           <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
@@ -429,7 +434,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <h3>{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
           {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
           {data.cases.map(c => <article className={section} key={c.id}>
-            <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
+            <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
@@ -539,7 +544,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <label className="block text-sm">کودک
                   <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
                     <option value="">انتخاب کودک</option>
-                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}
                   </select>
                 </label>
                 <label className="block text-sm">گروه آزمایش
