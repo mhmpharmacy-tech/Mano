@@ -1075,7 +1075,7 @@ const LegacyMyChildScreen: React.FC = () => {
       <G6pdQuickCheckModal
         open={g6pdModalOpen}
         shieldEnabled={g6pdShieldEnabled}
-        currentMedsFa={childProfile.currentMedsFa}
+        currentMedsFa={childProfile.currentMedsFa ?? ''}
         treatmentMedNamesFa={treatmentMedNamesFa}
         onToggleShield={handleToggleG6pdShield}
         onClose={() => setG6pdModalOpen(false)}
