@@ -286,6 +286,9 @@ try{
   await revisionForm.locator('[name=allergyStatus]').selectOption('reported');
   await revisionForm.locator('[name=allergen]').fill('ماده ساختگی');
   await revisionForm.locator('[name=reaction]').fill('واکنش ساختگی');
+  await revisionForm.getByRole('button',{name:'افزودن حساسیت'}).click();
+  await revisionForm.locator('[name=allergen]').nth(1).fill('ماده دوم ساختگی');
+  await revisionForm.locator('[name=reaction]').nth(1).fill('واکنش دوم ساختگی');
   await revisionForm.getByRole('button',{name:'ذخیره نسخه جدید مشخصات'}).click();
   await revisionPanel.getByTestId('private-profile-revision-history').getByText('کودک تکمیلی آزمایشی',{exact:true}).waitFor();
   await revisionForm.locator('[name=profileAlias]').fill('ویرایش دوم آزمایشی');
@@ -301,13 +304,17 @@ try{
   assert.equal(privateProfiles.revisions.length,2);
   assert.equal(privateProfiles.revisions[0].weightGrams,12345);
   assert.equal(privateProfiles.revisions[0].childId,lostId);
+  for(const revision of privateProfiles.revisions) {
+    assert.deepEqual(revision.allergies,[{allergen:'ماده ساختگی',reaction:'واکنش ساختگی'},{allergen:'ماده دوم ساختگی',reaction:'واکنش دوم ساختگی'}]);
+    assert.equal(revision.legacyAllergySnapshot,false);
+  }
   const deniedProfile=await s.evaluate(async childId=>{
     const headers={'x-mano-care':'1'};
     const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
     const context={...headers,'x-mano-context':account.context};
     const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
     const res=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
-      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergen:null,reaction:null})});
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
     return {revisions:ws.profileRevisions,status:res.status};
   },lostId);
   assert.deepEqual(deniedProfile,{revisions:[],status:403});
@@ -598,6 +605,7 @@ try{
   assert.equal(freshData.profileRevisions.length,2);
   assert.ok(freshData.profileRevisions.every(rev=>rev.childId===lostId));
   assert.equal(freshData.profileRevisions[0].profileAlias,'ویرایش دوم آزمایشی');
+  assert.equal(freshData.profileRevisions[0].allergies.length,2);
   assert.equal(freshData.cases.length,2);
   assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
   assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
@@ -612,7 +620,7 @@ try{
     const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
       body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
     const deniedRevision=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
-      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergen:null,reaction:null})});
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
   assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409});
