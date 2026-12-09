@@ -57,7 +57,7 @@ def install(package, root, destination=None):
             k, name, digest = s["key"], s["asset"], s["sha256"]
             require(k in keys and k not in selected_keys and all(s[f] is False for f in FLAGS), "invalid selected representative")
             selected_keys.add(k)
-            require(re.fullmatch(r"assets/[a-f0-9]{64}\\.(png|webp|jpg|jpeg)", name) and Path(name).stem == digest, "unsafe asset path")
+            require(re.fullmatch(r"assets/[a-f0-9]{64}[.](png|webp|jpg|jpeg)", name) and Path(name).stem == digest, "unsafe asset path")
             raw = z.read(name)
             require(sha(raw) == digest and digest not in seen_hashes and len(raw) <= 8*1024*1024, "invalid or duplicate asset")
             seen_hashes.add(digest)
