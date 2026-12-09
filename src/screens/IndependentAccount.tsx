@@ -238,7 +238,6 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
 
   async function load() {
     const version = ++revision.current;
-    setSessionCheck('checking');
     let account: Account;
     try {
       account = await api<Account>('session');
@@ -397,7 +396,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
         {sessionCheck === 'checking' && <p role="status" data-testid="private-session-checking">در حال بررسی وضعیت حساب…</p>}
-        {sessionCheck === 'unavailable' && <div className={section} data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => void run(load)}>بررسی دوباره وضعیت حساب</button></div>}
+        {sessionCheck === 'unavailable' && <div className={section} data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => { setSessionCheck('checking'); void run(load); }}>بررسی دوباره وضعیت حساب</button></div>}
         <div className="space-y-2"><h3 className="text-base font-extrabold">ورود یا فعال‌سازی حساب خانواده</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">اگر قبلاً حساب خود را فعال کرده‌اید، وارد شوید. برای شروع، کد دعوت آزمایشی را از داروخانه دریافت کنید؛ برای هر فرزند حساب جداگانه لازم نیست.</p></div>
         <button type="button" disabled={sessionCheck !== 'signed-out'} className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         <form onSubmit={register} className="no-print">
