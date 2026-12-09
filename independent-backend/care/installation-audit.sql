@@ -33,7 +33,7 @@ WITH expected_tables(name) AS (
     ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT'),
     ('child_profile_revisions','id','INSERT'),('child_profile_revisions','child_id','INSERT'),('child_profile_revisions','family_id','INSERT'),
     ('child_profile_revisions','profile_alias','INSERT'),('child_profile_revisions','birth_date','INSERT'),('child_profile_revisions','weight_grams','INSERT'),
-    ('child_profile_revisions','weight_date','INSERT'),('child_profile_revisions','allergy_status','INSERT'),('child_profile_revisions','allergen','INSERT'),('child_profile_revisions','reaction','INSERT')
+    ('child_profile_revisions','weight_date','INSERT'),('child_profile_revisions','allergy_status','INSERT'),('child_profile_revisions','allergen','INSERT'),('child_profile_revisions','reaction','INSERT'),('child_profile_revisions','allergies','INSERT')
 ), actual_tables AS (
   SELECT c.relname::text AS name,c.relrowsecurity,c.relforcerowsecurity,c.relowner
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
