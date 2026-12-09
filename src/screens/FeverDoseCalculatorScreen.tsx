@@ -19,7 +19,20 @@ import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
-export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({
+export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({ prefillFormulationId }) => {
+  const { childProfile, vaccineBirthDateEpochMs } = useMano();
+  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+  // Remount the entire draft when the child, saved measurements or scanner prefill changes.
+  // A prior label or administration confirmation must never follow a different child.
+  const profileKey = JSON.stringify([
+    childProfile.id, childProfile.birthDateEpochMs, childProfile.birthDateOrAgeFa,
+    childProfile.ageMonthsExact, childProfile.weightKgText, vaccineBirthDateEpochMs,
+    profileAge.status, profileAge.ageMonths, prefillFormulationId,
+  ]);
+  return <FeverDoseCalculatorForProfile key={profileKey} prefillFormulationId={prefillFormulationId} />;
+};
+
+const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }> = ({
   prefillFormulationId,
 }) => {
   const { childProfile, vaccineBirthDateEpochMs, addDoseLog, navigate, notify } = useMano();
@@ -77,7 +90,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
           : 'acetaminophen',
       medicationNameFa: formulation.shortLabelFa,
       dosageFormFa: formulation.concentrationLabelFa,
-      volumeMlText: `${result.recommendedMl.toFixed(1)} mL (${Math.round(result.recommendedMg)} mg)`,
+      volumeMlText: `${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
       noteFa: 'ثبت از محاسبه‌گر وزن مانو کید با سرنگ مدرج',
       administeredAtMs: Date.now(),
     });
@@ -90,8 +103,8 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       `نمایش آموزشی حجم داروی مایع — مانو کید`,
       `فرآورده: ${formulation.titleFa}`,
       `سن: ${formatAgeFa(ageMonths)} | وزن: ${formatKg(weightKg)}`,
-      `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${Math.round(result.recommendedMg)} mg)`,
-      `بازه محاسبه‌شده بر پایه وزن: ${result.minSafeMl.toFixed(1)} تا ${result.maxSafeMl.toFixed(1)} mL`,
+      `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
+      `بازه محاسبه‌شده آموزشی: ${result.minSafeMl.toFixed(1)} تا ${result.maxSafeMl.toFixed(1)} mL`,
       `فاصله مصرف: ${formulation.intervalFa}`,
       `هشدار: فقط با سرنگ مدرج mL و پس از تطبیق برچسب دارو مصرف شود.`,
     ].join('\n');
@@ -306,11 +319,11 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-ink)]">
                 {toPersianDigits(result.recommendedMl.toFixed(1))} mL{' '}
                 <span className="text-sm font-semibold text-[var(--mano-muted)]">
-                  (معادل {toPersianDigits(Math.round(result.recommendedMg))} میلی‌گرم)
+                  (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
                 </span>
               </div>
               <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
-                بازه مجاز بر پایه وزن: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
+                بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
                 {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
               </div>
             </div>
