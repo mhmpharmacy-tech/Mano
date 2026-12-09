@@ -286,6 +286,9 @@ try{
   await revisionForm.locator('[name=allergyStatus]').selectOption('reported');
   await revisionForm.locator('[name=allergen]').fill('ماده ساختگی');
   await revisionForm.locator('[name=reaction]').fill('واکنش ساختگی');
+  await revisionForm.getByRole('button',{name:'افزودن حساسیت'}).click();
+  await revisionForm.locator('[name=allergen]').nth(1).fill('ماده دوم ساختگی');
+  await revisionForm.locator('[name=reaction]').nth(1).fill('واکنش دوم ساختگی');
   await revisionForm.getByRole('button',{name:'ذخیره نسخه جدید مشخصات'}).click();
   await revisionPanel.getByTestId('private-profile-revision-history').getByText('کودک تکمیلی آزمایشی',{exact:true}).waitFor();
   await revisionForm.locator('[name=profileAlias]').fill('ویرایش دوم آزمایشی');
@@ -301,13 +304,17 @@ try{
   assert.equal(privateProfiles.revisions.length,2);
   assert.equal(privateProfiles.revisions[0].weightGrams,12345);
   assert.equal(privateProfiles.revisions[0].childId,lostId);
+  for(const revision of privateProfiles.revisions) {
+    assert.deepEqual(revision.allergies,[{allergen:'ماده ساختگی',reaction:'واکنش ساختگی'},{allergen:'ماده دوم ساختگی',reaction:'واکنش دوم ساختگی'}]);
+    assert.equal(revision.legacyAllergySnapshot,false);
+  }
   const deniedProfile=await s.evaluate(async childId=>{
     const headers={'x-mano-care':'1'};
     const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
     const context={...headers,'x-mano-context':account.context};
     const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
     const res=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
-      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergen:null,reaction:null})});
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
     return {revisions:ws.profileRevisions,status:res.status};
   },lostId);
   assert.deepEqual(deniedProfile,{revisions:[],status:403});
@@ -381,6 +388,46 @@ try{
   await profile.getByRole('region',{name:'فرزندان حساب خانواده'}).getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت',{exact:true}).waitFor();
   const secondChildId = (await admin.query('SELECT id FROM mano_care.children WHERE family_id=$1 AND alias=$2',
     [family.accountId, 'کودک دوم آزمایشی'])).rows[0].id;
+  // Seed the old single-allergy shape in the disposable database only.
+  await admin.query(`INSERT INTO mano_care.child_profile_revisions(id,child_id,family_id,profile_alias,allergy_status,allergen,reaction)
+    VALUES (gen_random_uuid(),$1,$2,'سابقه قدیمی کودک دوم','reported','ماده قدیمی ساختگی',NULL)`,[secondChildId,family.accountId]);
+  await f.reload();
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(lostId);
+  await revisionForm.locator('[name=allergen]').first().fill('پیش‌نویس ذخیره‌نشده');
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(secondChildId);
+  await revisionPanel.getByText('سابقه قدیمی فقط یک مورد را پشتیبانی می‌کرد؛ فهرست را دوباره بررسی کنید.',{exact:true}).waitFor();
+  assert.equal(await revisionForm.locator('[name=allergen]').count(),1);
+  assert.equal(await revisionForm.locator('[name=allergen]').inputValue(),'ماده قدیمی ساختگی');
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(lostId);
+  assert.equal(await revisionForm.locator('[name=allergen]').count(),2);
+  assert.equal(await revisionForm.locator('[name=allergen]').first().inputValue(),'ماده ساختگی');
+  const tracking=profile.getByTestId('private-tracking-panel');
+  const trackingForm=tracking.getByTestId('private-tracking-form');
+  await tracking.getByTestId('private-tracking-child').selectOption(lostId);
+  await trackingForm.locator('[name=eventDate]').fill('2025-01-01');
+  await trackingForm.locator('[name=measurement]').fill('12.345');
+  await trackingForm.getByRole('button',{name:'ثبت رویداد خصوصی'}).click();
+  await tracking.getByTestId('private-tracking-history').getByText(/۱۲٫۳۴۵ کیلوگرم/).waitFor();
+  await trackingForm.locator('[name=measurement]').fill('13');
+  await tracking.getByTestId('private-tracking-child').selectOption(secondChildId);
+  assert.equal(await trackingForm.locator('[name=measurement]').inputValue(),'');
+  assert.equal(await tracking.getByTestId('private-tracking-history').getByText(/۱۲٫۳۴۵ کیلوگرم/).count(),0);
+  await trackingForm.locator('[name=kind]').selectOption('vaccine');
+  await trackingForm.locator('[name=eventDate]').fill('2025-02-01');
+  await trackingForm.locator('[name=vaccineLabel]').fill('واکسن ساختگی نوبت یک');
+  await trackingForm.getByRole('button',{name:'ثبت رویداد خصوصی'}).click();
+  await tracking.getByTestId('private-tracking-history').getByText(/واکسن ساختگی نوبت یک/).waitFor();
+  await tracking.getByTestId('private-tracking-child').selectOption(lostId);
+  assert.equal(await tracking.getByTestId('private-tracking-history').getByText(/واکسن ساختگی نوبت یک/).count(),0);
+  const deniedTracking=await s.evaluate(async childId=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    const res=await fetch('/api/care/child-tracking-records',{method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),childId,kind:'weight',eventDate:'2025-01-01',valueUnits:12000,vaccineLabel:null})});
+    return {records:ws.trackingRecords,status:res.status};
+  },lostId);
+  assert.deepEqual(deniedTracking,{records:[],status:403});
   await profile.getByRole('button',{name:'مشاهده کارت‌ها و پیگیری'}).click();
 
   const rejectedSibling = await f.evaluate(async ({ caseId, childId }) => {
@@ -595,9 +642,18 @@ try{
     return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
   });
   assert.equal(freshData.children.length,2);
-  assert.equal(freshData.profileRevisions.length,2);
-  assert.ok(freshData.profileRevisions.every(rev=>rev.childId===lostId));
-  assert.equal(freshData.profileRevisions[0].profileAlias,'ویرایش دوم آزمایشی');
+  assert.equal(freshData.trackingRecords.length,2);
+  assert.equal(freshData.trackingRecords.find(r=>r.childId===lostId).valueUnits,12345);
+  assert.equal(freshData.trackingRecords.find(r=>r.childId===secondChildId).vaccineLabel,'واکسن ساختگی نوبت یک');
+  assert.equal(freshData.profileRevisions.length,3);
+  const recoveredFirst = freshData.profileRevisions.filter(rev=>rev.childId===lostId);
+  const recoveredSecond = freshData.profileRevisions.filter(rev=>rev.childId===secondChildId);
+  assert.equal(recoveredFirst.length,2);
+  assert.equal(recoveredFirst[0].profileAlias,'ویرایش دوم آزمایشی');
+  assert.equal(recoveredFirst[0].allergies.length,2);
+  assert.equal(recoveredSecond.length,1);
+  assert.equal(recoveredSecond[0].legacyAllergySnapshot,true);
+  assert.deepEqual(recoveredSecond[0].allergies,[{allergen:'ماده قدیمی ساختگی',reaction:null}]);
   assert.equal(freshData.cases.length,2);
   assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
   assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
@@ -612,10 +668,11 @@ try{
     const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
       body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
     const deniedRevision=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
-      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergen:null,reaction:null})});
-    return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status};
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
+    const deniedTracking=await fetch('/api/care/child-tracking-records',{method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),childId,kind:'weight',eventDate:'2025-01-01',valueUnits:12000,vaccineLabel:null})});
+    return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status,tracking:ws.trackingRecords.length,trackingStatus:deniedTracking.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
-  assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409});
+  assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409,tracking:0,trackingStatus:409});
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.child_profile_revisions WHERE child_id=$1',[lostId])).rows[0].n,2);
   // Exercise both absolute and inactivity expiry without waiting or touching real records.
   for(const expiry of ['idle','absolute']){
