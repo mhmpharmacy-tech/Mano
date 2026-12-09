@@ -11,6 +11,7 @@ import {
 } from '../domain/liquidDoseVisualizerEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
+import { validateActualLiquidAdministration, formatTimelineDateTimeInput, parseReportedLiquidLabel } from '../domain/timelineEntryInput.ts';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
@@ -54,6 +55,13 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   });
   const [confirmedInputKey, setConfirmedInputKey] = useState<string | null>(null);
   const [administeredConfirmed, setAdministeredConfirmed] = useState(false);
+  const [actualVolume, setActualVolume] = useState('');
+  const [actualTime, setActualTime] = useState('');
+  const clearAdministration = () => {
+    setAdministeredConfirmed(false);
+    setActualVolume('');
+    setActualTime('');
+  };
   const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
   const weightKg = parseClinicalDecimal(weightInput);
   const canAdjustAge = profileAge.status === 'unknown' && ageMonths !== null && ageMonths >= 0 && ageMonths <= 144;
@@ -62,12 +70,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const updateAge = (value: string) => {
     setAgeInput(value);
     setConfirmedInputKey(null);
-    setAdministeredConfirmed(false);
+    clearAdministration();
   };
   const updateWeight = (value: string) => {
     setWeightInput(value);
     setConfirmedInputKey(null);
-    setAdministeredConfirmed(false);
+    clearAdministration();
   };
 
   const result = useMemo(
@@ -80,21 +88,28 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const canRevealDose = labelConfirmed;
   const setLabelConfirmed = (confirmed: boolean) => setConfirmedInputKey(confirmed ? inputKey : null);
 
+  const actualAdministration = validateActualLiquidAdministration(actualVolume, actualTime);
   const handleSaveToTimeline = () => {
-    if (!canRevealDose || !administeredConfirmed) return;
+    const validated = validateActualLiquidAdministration(actualVolume, actualTime);
+    if (!canRevealDose || !administeredConfirmed || !validated) return;
+    const medicationSlug = formulation.key.startsWith('IBUPROFEN')
+      ? 'ibuprofen'
+      : formulation.key.startsWith('CETIRIZINE')
+        ? 'cetirizine'
+        : 'acetaminophen';
     addDoseLog({
-      medicationSlug: formulation.key.startsWith('IBUPROFEN')
-        ? 'ibuprofen'
-        : formulation.key.startsWith('CETIRIZINE')
-          ? 'cetirizine'
-          : 'acetaminophen',
+      medicationSlug,
       medicationNameFa: formulation.shortLabelFa,
       dosageFormFa: formulation.concentrationLabelFa,
-      volumeMlText: `${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
-      noteFa: 'ثبت از محاسبه‌گر وزن مانو کید با سرنگ مدرج',
-      administeredAtMs: Date.now(),
+      volumeMlText: validated.amountText,
+      // The label is caregiver-confirmed; current weight is not necessarily weight at administration.
+      reportedLiquidLabel: parseReportedLiquidLabel({
+        medication: medicationSlug, strengthMg: String(formulation.mgPerMl), perMl: '1', confirmed: labelConfirmed,
+      }),
+      noteFa: 'مقدار و زمان واقعی مصرف به گزارش مراقب؛ نه حجم پیشنهادی محاسبه‌گر',
+      administeredAtMs: validated.administeredAtMs,
     });
-    setAdministeredConfirmed(false);
+    clearAdministration();
   };
 
   const handleCopyCaregiverShare = async () => {
@@ -142,7 +157,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                 onClick={() => {
                   setFormulation(item);
                   setConfirmedInputKey(null);
-                  setAdministeredConfirmed(false);
+                  clearAdministration();
                 }}
                 className={`rounded-2xl border p-3.5 text-right transition-colors ${
                   active
@@ -287,7 +302,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
               checked={labelConfirmed}
               onChange={(e) => {
                 setLabelConfirmed(e.target.checked);
-                setAdministeredConfirmed(false);
+                clearAdministration();
               }}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
             />
@@ -332,7 +347,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
               <button
                 type="button"
                 data-testid="dose-save-timeline-btn"
-                disabled={!administeredConfirmed}
+                disabled={!administeredConfirmed || !actualAdministration}
                 onClick={handleSaveToTimeline}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-40"
               >
@@ -350,10 +365,28 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             </div>
           </div>
 
-          <label className="flex items-start gap-2 text-xs font-bold leading-6">
-            <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
-            <span>این مقدار همین اکنون به کودک داده شده است؛ فقط مصرف انجام‌شده در خط زمانی ثبت شود.</span>
-          </label>
+          <div className="space-y-3 border-t border-[var(--mano-border)] pt-4">
+            <h3 className="text-sm font-bold">ثبت مصرف انجام‌شده (مستقل از محاسبه آموزشی)</h3>
+            <p className="text-xs leading-5">فقط مقدار واقعاً داده‌شده و زمان واقعی مصرف را وارد کنید؛ حتی اگر با مقدار محاسبه‌شده متفاوت باشد. ثبت مصرف به معنی تأیید ایمنی آن نیست.</p>
+            <label className="block space-y-1 text-xs font-bold">
+              <span>حجم واقعی مصرف‌شده (mL)</span>
+              <input data-testid="dose-actual-volume" type="text" inputMode="decimal" dir="ltr" value={actualVolume}
+                onChange={(e) => { setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
+                className="mano-input w-full min-w-0" placeholder="مقدار واقعی به میلی‌لیتر" />
+            </label>
+            <label className="block space-y-1 text-xs font-bold">
+              <span>تاریخ و ساعت واقعی مصرف (زمان محلی)</span>
+              <input data-testid="dose-actual-time" type="datetime-local" dir="ltr" value={actualTime}
+                max={formatTimelineDateTimeInput(Date.now())}
+                onChange={(e) => { setActualTime(e.target.value); setAdministeredConfirmed(false); }}
+                className="mano-input w-full min-w-0" />
+            </label>
+            <label className="flex items-start gap-2 text-xs font-bold leading-6">
+              <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} disabled={!actualAdministration}
+                onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
+              <span>تأیید می‌کنم این حجم در تاریخ و ساعت واردشده واقعاً به همین کودک داده شده است.</span>
+            </label>
+          </div>
 
           <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
             <CheckSquare className="ml-1 inline h-3.5 w-3.5" />
