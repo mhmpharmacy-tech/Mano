@@ -174,6 +174,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
   const [showLabForm, setShowLabForm] = useState(false);
   const [showFollowupForm, setShowFollowupForm] = useState(false);
   const active = useRef(true);
@@ -188,6 +189,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     current.current = '';
     setUser(null);
     setData(null);
+    setSessionCheck('signed-out');
     setShowLabForm(false);
     setShowFollowupForm(false);
   }
@@ -205,8 +207,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     }
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
-      if (active.current && current.current === context && (response.status === 401 || error.code === 'SESSION_CHANGED')) clear();
-      if (response.status === 401) throw Error('ورود یا دعوت‌نامه معتبر لازم است.');
+      if (path !== 'session' && active.current && current.current === context && (response.status === 401 || error.code === 'SESSION_CHANGED')) {
+        clear();
+        if (error.code === 'SESSION_CHANGED') setSessionCheck('unavailable');
+      }
+      if (response.status === 401) throw Object.assign(Error('ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
       if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
       if (error.code === 'REVIEW_INCOMPLETE') throw Error('بازبینی داروساز یا ثبت مرجع کامل نیست.');
@@ -233,7 +238,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
 
   async function load() {
     const version = ++revision.current;
-    const account = await api<Account>('session');
+    let account: Account;
+    try {
+      account = await api<Account>('session');
+      if (!account || !['family', 'pharmacist'].includes(account.role) || typeof account.label !== 'string' || typeof account.context !== 'string' || !account.context) throw Error('Invalid session');
+    } catch (error) {
+      if (!active.current || document.visibilityState === 'hidden' || version !== revision.current) return;
+      clear();
+      const signedOut = error instanceof Error && 'status' in error && error.status === 401;
+      setSessionCheck(signedOut ? 'signed-out' : 'unavailable');
+      return;
+    }
     if (!active.current || document.visibilityState === 'hidden' || version !== revision.current) return;
     if (current.current !== account.context) {
       setData(null);
@@ -242,6 +257,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     }
     current.current = account.context;
     setUser(account);
+    setSessionCheck('confirmed');
     await refresh();
   }
 
@@ -249,15 +265,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     active.current = true;
     void load().catch(() => {});
     const check = () => {
-      if (document.visibilityState === 'hidden') { clear(); setNotice(''); }
+      if (document.visibilityState === 'hidden') { clear(); setSessionCheck('checking'); setNotice(''); }
       else void load().catch(() => {});
     };
     document.addEventListener('visibilitychange', check);
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible' && current.current) void refresh().catch(() => {});
     }, 30000);
-    const offline = () => { revision.current++; setData(null); setNotice('اتصال قطع است؛ اعتبار کارت مراقبت قابل بررسی نیست.'); };
-    const online = () => { if (document.visibilityState === 'visible' && current.current) void refresh().catch(() => {}); };
+    const offline = () => { revision.current++; setData(null); if (!current.current) setSessionCheck('unavailable'); setNotice('اتصال قطع است؛ اعتبار کارت مراقبت قابل بررسی نیست.'); };
+    const online = () => { if (document.visibilityState === 'visible') { if (current.current) void refresh().catch(() => {}); else void load().catch(() => {}); } };
     window.addEventListener('offline', offline);
     window.addEventListener('online', online);
     return () => {
@@ -379,11 +395,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     {notice && <p role="status" className="no-print rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
+        {sessionCheck === 'checking' && <p role="status" data-testid="private-session-checking">در حال بررسی وضعیت حساب…</p>}
+        {sessionCheck === 'unavailable' && <div className={section} data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => { setSessionCheck('checking'); void run(load); }}>بررسی دوباره وضعیت حساب</button></div>}
         <div className="space-y-2"><h3 className="text-base font-extrabold">ورود یا فعال‌سازی حساب خانواده</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">اگر قبلاً حساب خود را فعال کرده‌اید، وارد شوید. برای شروع، کد دعوت آزمایشی را از داروخانه دریافت کنید؛ برای هر فرزند حساب جداگانه لازم نیست.</p></div>
-        <button type="button" className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+        <button type="button" disabled={sessionCheck !== 'signed-out'} className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         <form onSubmit={register} className="no-print">
-          <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className={inputStyle} /></label>
-          <button className={button}>ثبت کلید عبور</button>
+          <label>کد دعوت داروخانه<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
+          <button disabled={sessionCheck !== 'signed-out'} className={button}>ثبت کلید عبور</button>
         </form>
       </> : <>
         <p>{user.label} · {family ? 'خانواده' : 'داروساز تأییدشده'}</p>
