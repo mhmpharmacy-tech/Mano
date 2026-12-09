@@ -1042,11 +1042,40 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
   await openRoute(page, "syrup-scanner", "syrup-scanner-screen");
+  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  await page.getByTestId("scanner-manual-btn").click();
+  const scannerMg = page.locator("#scanner-mg-input");
+  const scannerMl = page.locator("#scanner-perml-input");
+  const scannerConfirm = page.getByTestId("scanner-parent-verify-checkbox");
+  const scannerForward = page.getByTestId("scanner-forward-calculator-btn");
+  assert.equal(await scannerMg.inputValue(), "", "Manual entry must not invent a numerator");
+  assert.equal(await scannerMl.inputValue(), "", "Manual entry must not invent a denominator");
+  assert.ok(await scannerForward.isDisabled());
+  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  await page.getByTestId("scanner-preset-cetirizine_syrup_5_5").click();
+  await scannerMg.fill("5.05");
+  await scannerConfirm.check();
+  assert.ok(await scannerForward.isDisabled(), "A near-match concentration must not open the dose calculator");
+  await scannerMg.fill("۵");
+  await scannerMl.fill("۵");
+  assert.equal(await scannerConfirm.isChecked(), false, "Editing the label revokes confirmation");
+  await scannerConfirm.check();
+  assert.equal(await scannerForward.isDisabled(), false, "An exact localized concentration can enter the separate confirmation screen");
+  await scannerMl.fill("۵ ۰");
+  await scannerConfirm.check();
+  assert.ok(await scannerForward.isDisabled(), "Separated digits are invalid label input");
+  await scannerMl.fill("۵");
+  await scannerConfirm.check();
+  assert.equal(await scannerForward.isDisabled(), false);
   await page.locator('input[type="file"]').setInputFiles({
     name: "synthetic-pixel.png", mimeType: "image/png",
     buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "base64"),
   });
   await page.getByText(localAiError).first().waitFor();
+  assert.equal(await scannerMg.inputValue(), "", "A new photo clears the preceding bottle numerator even when local AI is disabled");
+  assert.equal(await scannerMl.inputValue(), "", "A new photo clears the preceding bottle denominator");
+  assert.equal(await scannerConfirm.isChecked(), false);
+  assert.ok(await scannerForward.isDisabled(), "The new bottle requires fresh label review");
   assert.deepEqual(browserAiRequests, [], "Every browser AI action must reject locally without even attempting a POST or sending child context");
   console.log("Browser AI privacy checks passed: five real UI actions, zero AI network requests or sensitive bodies.");
   await context.close();
