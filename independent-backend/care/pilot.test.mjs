@@ -256,6 +256,17 @@ try{
   await profile.getByText('افزودن فرزند دیگر',{exact:true}).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
   console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
+  // An unavailable session endpoint must not masquerade as a signed-out family.
+  await f.route('**/api/care/session', route=>route.fulfill({status:503,contentType:'application/json',body:'{}'}), {times:1});
+  await f.reload();
+  await profile.getByTestId('private-session-unavailable').waitFor();
+  assert.equal(await profile.getByRole('button',{name:'ورود با کلید عبور',exact:true}).isEnabled(),false);
+  assert.equal(await profile.getByTestId('private-child-create-form').count(),0);
+  await profile.getByRole('button',{name:'بررسی دوباره وضعیت حساب'}).click();
+  await profile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت',{exact:true}).waitFor();
+  assert.equal(await profile.getByTestId('private-session-unavailable').count(),0);
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
+  console.log('PASS: session outage is distinct from logout; retry restores the existing family without creating another child');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
