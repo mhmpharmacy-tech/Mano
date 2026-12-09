@@ -388,6 +388,19 @@ try{
   await profile.getByRole('region',{name:'فرزندان حساب خانواده'}).getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت',{exact:true}).waitFor();
   const secondChildId = (await admin.query('SELECT id FROM mano_care.children WHERE family_id=$1 AND alias=$2',
     [family.accountId, 'کودک دوم آزمایشی'])).rows[0].id;
+  // Seed the old single-allergy shape in the disposable database only.
+  await admin.query(`INSERT INTO mano_care.child_profile_revisions(id,child_id,family_id,profile_alias,allergy_status,allergen,reaction)
+    VALUES (gen_random_uuid(),$1,$2,'سابقه قدیمی کودک دوم','reported','ماده قدیمی ساختگی',NULL)`,[secondChildId,family.accountId]);
+  await f.reload();
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(lostId);
+  await revisionForm.locator('[name=allergen]').first().fill('پیش‌نویس ذخیره‌نشده');
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(secondChildId);
+  await revisionPanel.getByText('سابقه قدیمی فقط یک مورد را پشتیبانی می‌کرد؛ فهرست را دوباره بررسی کنید.',{exact:true}).waitFor();
+  assert.equal(await revisionForm.locator('[name=allergen]').count(),1);
+  assert.equal(await revisionForm.locator('[name=allergen]').inputValue(),'ماده قدیمی ساختگی');
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(lostId);
+  assert.equal(await revisionForm.locator('[name=allergen]').count(),2);
+  assert.equal(await revisionForm.locator('[name=allergen]').first().inputValue(),'ماده ساختگی');
   await profile.getByRole('button',{name:'مشاهده کارت‌ها و پیگیری'}).click();
 
   const rejectedSibling = await f.evaluate(async ({ caseId, childId }) => {
@@ -602,10 +615,15 @@ try{
     return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
   });
   assert.equal(freshData.children.length,2);
-  assert.equal(freshData.profileRevisions.length,2);
-  assert.ok(freshData.profileRevisions.every(rev=>rev.childId===lostId));
-  assert.equal(freshData.profileRevisions[0].profileAlias,'ویرایش دوم آزمایشی');
-  assert.equal(freshData.profileRevisions[0].allergies.length,2);
+  assert.equal(freshData.profileRevisions.length,3);
+  const recoveredFirst = freshData.profileRevisions.filter(rev=>rev.childId===lostId);
+  const recoveredSecond = freshData.profileRevisions.filter(rev=>rev.childId===secondChildId);
+  assert.equal(recoveredFirst.length,2);
+  assert.equal(recoveredFirst[0].profileAlias,'ویرایش دوم آزمایشی');
+  assert.equal(recoveredFirst[0].allergies.length,2);
+  assert.equal(recoveredSecond.length,1);
+  assert.equal(recoveredSecond[0].legacyAllergySnapshot,true);
+  assert.deepEqual(recoveredSecond[0].allergies,[{allergen:'ماده قدیمی ساختگی',reaction:null}]);
   assert.equal(freshData.cases.length,2);
   assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
   assert.equal(freshData.cases.find(c=>c.question==='درخواست اصلاح آزمایشی').card,null);
