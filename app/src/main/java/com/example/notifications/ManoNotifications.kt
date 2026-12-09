@@ -33,7 +33,7 @@ internal fun NotificationCompat.Builder.withPrivateHealthContent(
   val publicNotice = NotificationCompat.Builder(context, channelId)
     .setSmallIcon(iconRes)
     .setContentTitle(if (urgent) "هشدار فوری مانو" else "یادآور مانو")
-    .setContentText(if (urgent) "برای بررسی اقدام لازم، مانو را باز کنید." else "برای مشاهده جزئیات، مانو را باز کنید.")
+    .setContentText(if (urgent) "هشدار سلامت نیازمند توجه فوری است؛ در صورت علائم خطر منتظر برنامه نمانید." else "برای مشاهده جزئیات، مانو را باز کنید.")
     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
     .build()
   return setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(publicNotice)

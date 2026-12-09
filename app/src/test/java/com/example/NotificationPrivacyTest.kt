@@ -34,6 +34,7 @@ class NotificationPrivacyTest {
       val public = notice.publicVersion
       assertNotNull(public)
       assertEquals(if (urgent) "هشدار فوری مانو" else "یادآور مانو", public.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+      if (urgent) org.junit.Assert.assertTrue(public.extras.getCharSequence(Notification.EXTRA_TEXT).toString().contains("منتظر برنامه نمانید"))
       val redacted = public.extras.toString()
       assertFalse(redacted.contains("Synthetic"))
       assertFalse(redacted.contains("125 mg"))
