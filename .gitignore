@@ -100,3 +100,6 @@ firebase.web.generated.json
 # V121 private exact references
 /docs/review/packshots/20261208-v121private/
 /docs/review/packshots/.v121private-*/
+
+# Checksum-pinned local reference selection; never commit private image bytes.
+/docs/review/packshots/20261209-selectedprivate/
