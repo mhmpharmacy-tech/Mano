@@ -83,6 +83,31 @@ def wait_for_device_ready():
     raise RuntimeError("Android UI readiness was not established before APK install")
 
 
+def disable_network():
+    # Android's telephony service can still be initializing after boot.
+    # Require both commands to succeed and both settings to confirm disabled.
+    # Never continue with an unverified network state.
+    last_error = "network state not confirmed"
+    for attempt in range(3):
+        try:
+            adb("shell", "svc", "wifi", "disable", timeout=15)
+            adb("shell", "svc", "data", "disable", timeout=15)
+            for _ in range(5):
+                wifi = adb("shell", "settings", "get", "global", "wifi_on", timeout=8).strip()
+                data = adb("shell", "settings", "get", "global", "mobile_data", timeout=8).strip()
+                if wifi == "0" and data == "0":
+                    print("Wi-Fi and mobile data disabled and verified", flush=True)
+                    return
+                time.sleep(2)
+            last_error = "Wi-Fi or mobile data setting did not confirm disabled"
+        except (subprocess.SubprocessError, OSError) as error:
+            last_error = str(error)
+        if attempt < 2:
+            time.sleep(4)
+    capture_failure("offline-network-readiness")
+    raise RuntimeError("Cannot establish offline emulator: " + last_error)
+
+
 def check_screen(path, label):
     adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d",
         "https://manokid.ir/" + path, "-n", ACTIVITY)
@@ -119,9 +144,8 @@ def check_screen(path, label):
 
 if __name__ == "__main__":
     apk, = Path(sys.argv[1]).glob("*.apk")
-    adb("shell", "svc", "wifi", "disable")
-    adb("shell", "svc", "data", "disable")
     wait_for_device_ready()
+    disable_network()
     adb("install", "-r", str(apk), timeout=120)
     adb("shell", "pm", "clear", PACKAGE)
     adb("shell", "am", "start", "-W", "-n", ACTIVITY)
