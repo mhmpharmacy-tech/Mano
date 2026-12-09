@@ -63,27 +63,67 @@ def build(root=ROOT):
             path=mf.parent/r["file"]
             require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r["sha256"],"archive checksum mismatch")
             archives[key].append(str(path.relative_to(root)))
-    # Explicit historical private archive reports are evidence of reported acquisition,
-    # not locally validated bytes or permission to display. Do not change status precedence.
+    # Explicit allowlist of historical private evidence. Never infer approval or current
+    # byte availability from a report, even when the historical hash is known.
     private_reports=defaultdict(list)
+    def remember_report(report, entry, key_field="productKey", require_digest=True):
+        key=entry.get(key_field)
+        require(key in by_key,"unknown private report product")
+        digest=entry.get("sha256")
+        if require_digest or digest is not None:
+            require(isinstance(digest,str) and len(digest)==64 and all(ch in "0123456789abcdef" for ch in digest),"invalid private reported hash")
+        private_reports[key].append(dict(report=report,reportedSha256=digest,bytesVerifiedByInventory=False))
+    def read_report(report):
+        return read(root/"docs/review/catalog-photo-discovery"/report)
+    def zero_gates(evidence, fields):
+        require(all(type(evidence.get(k)) is int and evidence[k]==0 for k in fields),
+                "private report cannot claim approval")
+    def false_gates(evidence, fields):
+        require(all(evidence.get(k) is False for k in fields),"private report cannot claim approval")
     for report in (
+        "20261208-v113-sabular.json",
+        "20261208-v115-melatonight-private-reference.json",
         "20261208-v119-batch03-result.json",
         "20261208-v121-batch04-result.json",
     ):
-        report_path=root/"docs/review/catalog-photo-discovery"/report
-        if not report_path.is_file():
-            continue
-        evidence=read(report_path)
-        require(all(type(evidence.get(k)) is int and evidence[k]==0 for k in
-                    ("clinicalApproved","publicationApproved","runtimeImported")),
-                "private report cannot claim approval")
-        require(evidence["accepted"]==len(evidence["entries"]),"private report count mismatch")
+        evidence=read_report(report)
+        zero_gates(evidence,("clinicalApproved","publicationApproved","runtimeImported"))
+        if "accepted" in evidence:
+            require(evidence["accepted"]==len(evidence["entries"]),"private report count mismatch")
         for entry in evidence["entries"]:
-            key=entry["productKey"]
-            require(key in by_key,"unknown private report product")
-            digest=entry.get("sha256")
-            require(isinstance(digest,str) and len(digest)==64 and all(ch in "0123456789abcdef" for ch in digest),"invalid private reported hash")
-            private_reports[key].append(dict(report=report,reportedSha256=digest,bytesVerifiedByInventory=False))
+            remember_report(report,entry)
+    report="20261207-v102-background-corrections.json"
+    evidence=read_report(report)
+    zero_gates(evidence,("clinicalApproved","productionApproved"))
+    false_gates(evidence,("archiveBytesTransferredToRepository",))
+    for entry in evidence["entries"]:
+        remember_report(report,entry)
+    report="20261207-v100-recovered-evidence.json"
+    evidence=read_report(report)
+    false_gates(evidence,("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed","archiveBytesTransferredToRepository"))
+    for entry in evidence["entries"]:
+        if entry["status"]=="internal_visual_match_only":
+            remember_report(report,entry,"key")
+    report="20261208-v111-complete-held-card-audit.json"
+    evidence=read_report(report)
+    zero_gates(evidence,("clinicalApproved","publicationApproved","labelVerified","runtimeImported"))
+    false_gates(evidence,("archiveBytesTransferredToRepository",))
+    require(evidence["exclusivePrimaryOutcomes"]["privateVisualMatch"]==len(evidence["newVisualMatches"]),"private report count mismatch")
+    for entry in evidence["newVisualMatches"]:
+        remember_report(report,entry,"key")
+    report="20261207-v59-supplement-visual-review.json"
+    evidence=read_report(report)
+    matches=[entry for entry in evidence["rows"] if entry["decision"]=="visual_identity_pass_existing" and entry["visualMatchApproved"] is True]
+    require(len(matches)==evidence["counts"]["visualIdentityPassed"],"private report count mismatch")
+    for entry in matches:
+        false_gates(entry,("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed"))
+        remember_report(report,entry,"key")
+    report="20261208-v112-private-correction-batch.json"
+    evidence=read_report(report)
+    zero_gates(evidence,("clinicalApproved","publicationApproved","runtimeImported"))
+    for key in evidence["exactVisualMatches"]:
+        # This report pins a whole ZIP, not an individual image hash.
+        remember_report(report,dict(key=key),"key",require_digest=False)
     screened={r["id"]:r["image"] for r in read(review/"family-photo-visual-screen.json")["entries"] if r["status"]=="single_product_packshot_candidate"}
     rows=[]
     for group,members in groups.items():
