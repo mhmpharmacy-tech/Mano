@@ -1,4 +1,5 @@
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
+import { ChildProfileRevisionPanel, type ProfileRevision } from '../components/ChildProfileRevisionPanel.tsx';
 import { UnifiedProductReviewDesk } from '../components/UnifiedProductReviewDesk.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
@@ -19,10 +20,10 @@ import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
-type Child = { id: string; alias: string; ageMonths: number };
+type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
 type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
 type Row = {
-  id: string; childId: string; alias: string; ageMonths: number; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
+  id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
@@ -39,7 +40,7 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[] };
+type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت لقب کودک، کلید عبور و ارتباط مستقیم پرونده در محیط مستقل آزمایشی',
@@ -57,6 +58,11 @@ const trendLabels: Record<FollowupRecord['symptomTrend'], string> = { improving:
 const adherenceLabels: Record<FollowupRecord['adherence'], string> = { as_directed: 'طبق دستور مصرف شده', missed_or_partial: 'نوبت فراموش‌شده یا ناقص', refused_or_vomited: 'امتناع یا استفراغ پس از مصرف', not_started: 'هنوز شروع نشده' };
 const actionLabels: Record<FollowupRecord['actionLevel'], string> = { continue_home_monitoring: 'ادامه پایش در منزل', pharmacist_review: 'مشورت با داروساز', physician_today: 'ویزیت پزشک امروز', emergency_115: 'مراجعه فوری / ۱۱۵' };
 const dateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'short', timeStyle: 'short' });
+const ageDateFormat = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'Asia/Tehran' });
+function ageRecordedLabel(value?: string) {
+  const date = value ? new Date(value) : null;
+  return date && Number.isFinite(date.getTime()) ? `تاریخ ثبت سن: ${ageDateFormat.format(date)}` : 'تاریخ ثبت سن نامشخص است';
+}
 
 function getLabUrgencyBadgeClass(urgency: LabRecord['urgency']): string {
   switch (urgency) {
@@ -128,7 +134,7 @@ function FollowupRecordForm({ children, cases, onSubmit }: {
         setCaseId('');
       }}>
         <option value="">انتخاب کودک</option>
-        {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+        {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}
       </select>
     </label>
     {children.length > 1 && <p className="text-xs text-[var(--mano-muted)]">تغییر کودک، پیش‌نویس این فرم را پاک می‌کند.</p>}
@@ -340,6 +346,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.ageMonths = age;
       body.alias = alias;
     }
+    if (path === 'child-profile-revisions') {
+      const kg = String(body.weightKg ?? '').trim();
+      if (kg && !/^\d{1,3}(?:\.\d{1,3})?$/.test(kg)) { setNotice('وزن را با حداکثر سه رقم اعشار به کیلوگرم وارد کنید.'); return; }
+      const grams = kg ? Math.round(Number(kg)*1000) : null;
+      const weightDate = String(body.weightDate ?? '').trim() || null;
+      if ((grams === null) !== (weightDate === null) || (grams !== null && (grams < 1 || grams > 300000))) { setNotice('وزن معتبر و تاریخ اندازه‌گیری باید با هم ثبت شوند.'); return; }
+      body.weightGrams = grams;
+      body.weightDate = weightDate;
+      body.birthDate = String(body.birthDate ?? '').trim() || null;
+      body.profileAlias = String(body.profileAlias ?? '').trim();
+      body.allergen = body.allergyStatus === 'reported' ? String(body.allergen ?? '').trim() : null;
+      body.reaction = body.allergyStatus === 'reported' ? String(body.reaction ?? '').trim() || null : null;
+      delete body.weightKg;
+      if (!body.profileAlias || (body.allergyStatus === 'reported' && !body.allergen)) { setNotice('لقب و در صورت گزارش حساسیت، ماده حساسیت‌زا را وارد کنید.'); return; }
+    }
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
@@ -353,7 +374,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
     }
-    if (path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
+    if (path === 'child-profile-revisions' || path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
       if (attempt?.signature !== signature) {
@@ -369,7 +390,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       attempts.current.delete(form);
       if (path === 'labs') setShowLabForm(false);
       if (path === 'followups') setShowFollowupForm(false);
-      setNotice(path === 'children' ? 'پرونده کودک در حساب ثبت شد.' : 'ثبت شد.');
+      setNotice(path === 'children' ? 'پرونده کودک در حساب ثبت شد.' : path === 'child-profile-revisions' ? 'نسخه جدید مشخصات خصوصی ثبت شد.' : 'ثبت شد.');
       try { await refresh(); }
       catch {
         if (active.current && current.current === context) setNotice('ثبت انجام شد، اما نمایش پرونده به‌روز نشد. پس از اتصال، پرونده‌ها را به‌روزرسانی کنید؛ دوباره ثبت نکنید.');
@@ -416,8 +437,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         {surface === 'profile' && family && data && <>
           <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت فقط لقب آزمایشی و سن هنگام ثبت را وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           <section aria-label="فرزندان حساب خانواده" className={section}>
-            <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3>
-            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
+            <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
+            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
           <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
@@ -425,6 +446,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
+          {data.children.length > 0 && Array.isArray(data.profileRevisions) && <ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} />}
           <LabRangeWorksheet key={user.context} />
         </>}
         <div className="no-print flex flex-wrap gap-2">
@@ -447,7 +469,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <h3>{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
           {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
           {data.cases.map(c => <article className={section} key={c.id}>
-            <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p>{c.question}</p>
+            <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
@@ -557,7 +579,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <label className="block text-sm">کودک
                   <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
                     <option value="">انتخاب کودک</option>
-                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه</option>)}
+                    {data.children.map((c) => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}
                   </select>
                 </label>
                 <label className="block text-sm">گروه آزمایش
