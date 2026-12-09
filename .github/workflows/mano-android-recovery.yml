@@ -7,6 +7,8 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - 'scripts/android-review-smoke.py'
+      - 'scripts/verify-android-release-apk.py'
+      - 'scripts/test-android-release-apk.py'
       - 'scripts/prepare-android-review.py'
       - 'scripts/verify-android-shared-assets.py'
       - 'scripts/verify-family-photo-library.py'
@@ -36,6 +38,8 @@ jobs:
         with:
           gradle-version: '9.3.1'
           cache-disabled: true
+      - name: Verify signed release evidence parser with synthetic fixtures
+        run: python3 scripts/test-android-release-apk.py
       - name: Prefetch exact Robolectric Android runtimes with checksum verification
         run: bash scripts/prefetch-robolectric.sh "$RUNNER_TEMP/mano-robolectric"
       - name: Build and run Android unit tests with synthetic configuration
