@@ -56,13 +56,15 @@ export function careApp(pool, site, dist) {
     const {purpose,step}=req.params;
     requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
     const fields=step==='finish'?['response']:purpose==='register'?['invitation']:[];
-    requireValue(exactBodyFields(req.body,fields),400,'INVALID_INPUT');
+    const role=req.body?.role;
+    const hasRole=Object.hasOwn(req.body??{},'role');
+    requireValue(exactBodyFields(req.body,hasRole?[...fields,'role']:fields) && (!hasRole || ['family','pharmacist'].includes(role)),400,'INVALID_INPUT');
     const flow=cookie(req,'__Host-mano-flow');
     if(step==='begin') {
-      const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow);
+      const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow,role);
       res.cookie('__Host-mano-flow',result.flow,{...cookieOptions,maxAge:180000}).json(result.options);
     } else {
-      const token=await finishAuthentication(pool,site,purpose,flow,req.body.response,cookie(req,'__Host-mano-care'));
+      const token=await finishAuthentication(pool,site,purpose,flow,req.body.response,cookie(req,'__Host-mano-care'),role);
       res.clearCookie('__Host-mano-flow',cookieOptions);
       if(token) res.cookie('__Host-mano-care',token,{...cookieOptions,maxAge:8*3600000});
       res.json({ok:true});
