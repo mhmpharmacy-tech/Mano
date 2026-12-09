@@ -59,7 +59,7 @@ function RevisionEditor({ child, latest, onSubmit }: {
         </label>
         {allergies.length>1 && <button type="button" className="min-h-[44px] text-sm underline" onClick={()=>{setAllergies(items=>items.filter((_,i)=>i!==index));setEntryKeys(keys=>keys.filter((_,i)=>i!==index));}}>حذف این مورد از نسخه جدید</button>}
       </fieldset>)}
-      <button type="button" disabled={allergies.length>=20} className="min-h-[44px] text-sm underline" onClick={()=>{setAllergies(items=>[...items,{allergen:'',reaction:null}]);setEntryKeys(keys=>[...keys,nextKey.current++]);}}>افزودن حساسیت</button>
+      <button type="button" disabled={allergies.length>=20} className="min-h-[44px] text-sm underline" onClick={()=>{const key=nextKey.current++;setAllergies(items=>[...items,{allergen:'',reaction:null}]);setEntryKeys(keys=>[...keys,key]);}}>افزودن حساسیت</button>
     </div>}
     {latest?.legacyAllergySnapshot && <p className="text-xs">سابقه قدیمی فقط یک مورد را پشتیبانی می‌کرد؛ فهرست را دوباره بررسی کنید.</p>}
     <p className="text-xs leading-6 text-[var(--mano-muted)]">این نسخه، داده خوداظهاری آزمایشی است؛ ثبت موارد حساسیت یا گزارش نشدن حساسیت، به معنی بررسی کامل یا رد حساسیت نیست. وزن همراه تاریخ لازم است؛ داده خالی نامشخص می‌ماند. ثبت جدید، سوابق قبلی و کارت مراقبت را تغییر نمی‌دهد.</p>
