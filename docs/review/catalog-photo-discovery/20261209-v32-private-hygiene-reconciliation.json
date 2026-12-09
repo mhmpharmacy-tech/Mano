@@ -113,5 +113,35 @@
     }
   ],
   "archiveBytesTransferredToRepository": false,
-  "reusePermission": "not_verified"
+  "reusePermission": "not_verified",
+  "followUpSourceReview": {
+    "date": "2026-12-09",
+    "scope": "Public retail text and international image comparisons; no newly acquired image bytes.",
+    "entries": [
+      {
+        "productKey": "family:zist-wellgut-one-15",
+        "additionalSources": [
+          "https://daroomaroo.com/product/قطره-ول-گات-وان-15-میلی-لیتر-ولگات-well-gut-one-15-ml-drop/",
+          "https://lifepulsepharma.com/product-category/mother-and-child/baby-food-supplements/digestive-supplement-for-children/"
+        ],
+        "observation": "Two additional retail listings agree on product name and 15 mL drops; no primary readable strain/CFU or prebiotic label recovered. Volume is corroborated retail metadata, not label verification.",
+        "disposition": "retain_private_front_reference_hold"
+      },
+      {
+        "productKey": "base:aptamil-pepti-1",
+        "additionalSources": [
+          "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-1-aptamil-pepti-1-milk-powder/",
+          "https://www.pharmacy2u.co.uk/shop/products/Aptamil-Pepti-1-From-Birth-400g_0099572",
+          "https://iraqaptaadvice.com/product/aptamil-pepti/"
+        ],
+        "observation": "Iranian retailer identifies Nutricia Netherlands and importer Poodre Shir Mashhad, without verifying 400 g artwork. UK English-only 400 g and Iraqi Arabic/English fronts are distinct market references; Iraqi reference has external website mark. Neither clears Iranian front-image hold.",
+        "disposition": "reject_cross_market_image_substitution"
+      }
+    ],
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false,
+    "productionDisplayAllowed": false
+  }
 }
