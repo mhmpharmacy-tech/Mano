@@ -172,10 +172,10 @@ export async function addFollowupRecord(client, actor, body) {
 export async function workspace(client, actor) {
   // Explicit application-level tenant scope in addition to PostgreSQL RLS.
   requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
-  const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
+  const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths",created_at AS "ageRecordedAt"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
-  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
+  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",h.created_at AS "ageRecordedAt",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
