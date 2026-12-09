@@ -1,0 +1,49 @@
+{
+  "mode": "private_selection_only",
+  "baseline": "1086ef2afd7e2e57a25abd25a9933989b6dd811c",
+  "archive": "MANO-private-selected-library.zip",
+  "archiveSha256": "2a4170b9b763a0ad453bfadc4c738d7e03cbd8df9e2c413c138f4162b6b6afc0",
+  "archiveBytes": 20316519,
+  "catalogBlob": "ae9c3ceb611aac14d79939e80cccdf5376fca4c3",
+  "ownerScopeBlob": "6220c216c50ab7848ad97031c3ad12ef84248ad7",
+  "sourceRecords": 550,
+  "visibleRecords": 538,
+  "historicalUnits": 393,
+  "selectedImages": 250,
+  "locallyRecheckedImageHashes": 250,
+  "remainingHistoricalUnits": 143,
+  "remainingBreakdown": {
+    "noRecoveredReference": 128,
+    "heldOrSpecificPackOnly": 15
+  },
+  "selectedAdditionalHolds": [
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "reason": "unresolved source conflict"
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "reason": "unresolved source conflict"
+    },
+    {
+      "key": "family:metromax-tehranchemie",
+      "reason": "historical owner-approved reconstruction preview, not original packshot"
+    },
+    {
+      "key": "family:salbutamol-jaber-mdi-200",
+      "reason": "historical owner-approved reconstruction preview, not original packshot"
+    },
+    {
+      "key": "family:mahbaflu-75",
+      "reason": "historical owner-approved reconstruction preview, not original packshot"
+    }
+  ],
+  "ownerHashMatchedPreviewsPreserved": 5,
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "archiveBytesTransferredToRepository": false,
+  "scope": "Prior visual decisions retained. Exact-key private reference staging only. No new visual or clinical approval; no automatic brand alias. Counts are historical units, not current runtime coverage. The installer separately checks current exact formulations and unresolved conflicts."
+}
