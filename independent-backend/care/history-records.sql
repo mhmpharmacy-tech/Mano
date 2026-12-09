@@ -94,6 +94,31 @@ CREATE TABLE IF NOT EXISTS child_profile_revisions (
       AND (reaction IS NULL OR length(trim(reaction)) BETWEEN 1 AND 240))
     OR (allergy_status IN ('unknown','none_reported') AND allergen IS NULL AND reaction IS NULL))
 );
+-- NULL distinguishes old single-allergy snapshots; new API writes an explicit list.
+ALTER TABLE child_profile_revisions ADD COLUMN IF NOT EXISTS allergies jsonb;
+CREATE OR REPLACE FUNCTION valid_profile_allergy_list(items jsonb, status text, first_allergen text, first_reaction text)
+RETURNS boolean LANGUAGE plpgsql IMMUTABLE SET search_path = pg_catalog AS $
+DECLARE item jsonb;
+BEGIN
+  IF items IS NULL THEN RETURN true; END IF;
+  IF jsonb_typeof(items) <> 'array' THEN RETURN false; END IF;
+  IF status <> 'reported' THEN RETURN jsonb_array_length(items)=0; END IF;
+  IF jsonb_array_length(items) NOT BETWEEN 1 AND 20 THEN RETURN false; END IF;
+  FOR item IN SELECT value FROM jsonb_array_elements(items) LOOP
+    IF jsonb_typeof(item) <> 'object' THEN RETURN false; END IF;
+    IF NOT (item ? 'allergen' AND item ? 'reaction') OR item - 'allergen' - 'reaction' <> '{}'::jsonb
+      OR jsonb_typeof(item->'allergen') IS DISTINCT FROM 'string'
+      OR length(trim(item->>'allergen')) NOT BETWEEN 1 AND 120
+      OR jsonb_typeof(item->'reaction') NOT IN ('null','string')
+      OR (jsonb_typeof(item->'reaction')='string' AND length(trim(item->>'reaction')) NOT BETWEEN 1 AND 240)
+    THEN RETURN false; END IF;
+  END LOOP;
+  RETURN (items->0->>'allergen') IS NOT DISTINCT FROM first_allergen
+    AND (items->0->>'reaction') IS NOT DISTINCT FROM first_reaction;
+END $;
+ALTER TABLE child_profile_revisions DROP CONSTRAINT IF EXISTS child_profile_allergies_valid;
+ALTER TABLE child_profile_revisions ADD CONSTRAINT child_profile_allergies_valid
+  CHECK (mano_care.valid_profile_allergy_list(allergies,allergy_status,allergen,reaction));
 CREATE INDEX IF NOT EXISTS child_profile_revisions_child_latest_idx ON child_profile_revisions(family_id,child_id,created_at DESC,id DESC);
 ALTER TABLE child_profile_revisions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE child_profile_revisions FORCE ROW LEVEL SECURITY;
@@ -107,7 +132,7 @@ CREATE POLICY child_profile_create ON child_profile_revisions FOR INSERT WITH CH
 );
 REVOKE ALL ON child_profile_revisions FROM PUBLIC, mano_care_app;
 GRANT SELECT ON child_profile_revisions TO mano_care_app;
-GRANT INSERT(id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction)
+GRANT INSERT(id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction,allergies)
   ON child_profile_revisions TO mano_care_app;
 
 COMMIT;
