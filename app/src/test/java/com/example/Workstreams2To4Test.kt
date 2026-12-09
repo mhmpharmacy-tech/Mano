@@ -84,7 +84,15 @@ class Workstreams2To4Test {
     assertEquals(2, DevelopmentalCheckpoints.recommendWindow(2.0).months)
     assertEquals(18, DevelopmentalCheckpoints.recommendWindow(18.0).months)
     assertEquals(60, DevelopmentalCheckpoints.recommendWindow(60.0).months)
-    assertEquals(12, DevelopmentalCheckpoints.recommendWindow(null).months)
+    assertEquals(12, DevelopmentalCheckpoints.recommendWindow(null).months) // internal placeholder only
+    assertEquals(2, DevelopmentalCheckpoints.recommendWindow(3.0).months)
+    assertEquals(9, DevelopmentalCheckpoints.recommendWindow(10.0).months)
+    assertEquals(18, DevelopmentalCheckpoints.recommendWindow(20.0).months)
+    assertEquals(36, DevelopmentalCheckpoints.recommendWindow(47.0).months)
+    for (halfMonth in 4..143) {
+      val age = halfMonth / 2.0
+      assertTrue(DevelopmentalCheckpoints.recommendWindow(age).months <= age)
+    }
 
     val win18 = DevelopmentalCheckpoints.recommendWindow(18.0)
     val summary = DevelopmentalCheckpoints.summarize(
@@ -104,6 +112,7 @@ class Workstreams2To4Test {
     assertEquals(1, summary.discussCount)
     assertEquals(1, summary.notYetCount)
     assertTrue(summary.regressionConcern)
+    assertTrue(summary.summaryLinesFa.any { it.contains("منتظر ویزیت دوره‌ای بعدی نمانید") })
     assertTrue(summary.nonDiagnosticDisclaimerFa.contains("تشخیص یا نمره‌دهی پزشکی محسوب نمی‌شود"))
     assertTrue(summary.summaryLinesFa.any { it.contains("افت یا از دست رفتن مهارت قبلی") })
     assertTrue(summary.summaryLinesFa.any { it.contains("نیاز به مرور کلمات ساده") })
