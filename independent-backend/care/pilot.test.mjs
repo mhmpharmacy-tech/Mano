@@ -581,8 +581,8 @@ try{
   assert.equal((await oldAssertion).status(),401);
   const fresh=await account(recovered.invitation,true);
   const freshProfile=fresh.getByTestId('private-care-profile');
-  await freshProfile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
-  await freshProfile.getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت', {exact:true}).waitFor();
+  await freshProfile.getByRole('region',{name:'فرزندان حساب خانواده'}).getByText('کودک نمونه · ۱۲ ماه هنگام ثبت',{exact:true}).waitFor();
+  await freshProfile.getByRole('region',{name:'فرزندان حساب خانواده'}).getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت',{exact:true}).waitFor();
   await freshProfile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   const freshDesk=fresh.getByTestId('private-care-desk');
   await freshDesk.locator('[name=childId]').waitFor();
