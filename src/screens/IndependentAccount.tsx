@@ -313,7 +313,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     const form = event.currentTarget;
     const context = current.current;
     const body: Record<string, unknown> = Object.fromEntries(new FormData(form));
-    if ('ageMonths' in body) body.ageMonths = Number(body.ageMonths);
+    if ('ageMonths' in body) {
+      const rawAge = String(body.ageMonths).trim();
+      const age = Number(rawAge);
+      const alias = String(body.alias ?? '').trim();
+      if (!rawAge || !Number.isInteger(age) || age < 0 || age > 215 || !alias || alias.length > 80) {
+        setNotice('لقب آزمایشی و سن صحیح از ۰ تا ۲۱۵ ماه را وارد کنید.');
+        return;
+      }
+      body.ageMonths = age;
+      body.alias = alias;
+    }
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
@@ -343,7 +353,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       attempts.current.delete(form);
       if (path === 'labs') setShowLabForm(false);
       if (path === 'followups') setShowFollowupForm(false);
-      setNotice('ثبت شد.');
+      setNotice(path === 'children' ? 'پرونده کودک در حساب ثبت شد.' : 'ثبت شد.');
       try { await refresh(); }
       catch {
         if (active.current && current.current === context) setNotice('ثبت انجام شد، اما نمایش پرونده به‌روز نشد. پس از اتصال، پرونده‌ها را به‌روزرسانی کنید؛ دوباره ثبت نکنید.');
@@ -369,9 +379,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     {notice && <p role="status" className="no-print rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">{notice}</p>}
     <fieldset disabled={busy} className="space-y-4">
       {!user ? <>
+        <div className="space-y-2"><h3 className="text-base font-extrabold">ورود یا فعال‌سازی حساب خانواده</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">اگر قبلاً حساب خود را فعال کرده‌اید، وارد شوید. برای شروع، کد دعوت آزمایشی را از داروخانه دریافت کنید؛ برای هر فرزند حساب جداگانه لازم نیست.</p></div>
         <button type="button" className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         <form onSubmit={register} className="no-print">
-          <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className="m-2 border bg-transparent" /></label>
+          <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className={inputStyle} /></label>
           <button className={button}>ثبت کلید عبور</button>
         </form>
       </> : <>
@@ -383,14 +394,20 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         {surface === 'desk' && !family && data && <UnifiedProductReviewDesk />}
         {surface === 'desk' && !family && data && <PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
+        {surface === 'profile' && family && !data && <p role="status" className="text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
         {surface === 'profile' && family && data && <>
-          <LabRangeWorksheet key={user.context} />
           <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت فقط لقب آزمایشی و سن هنگام ثبت را وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
-          {data.children.length > 0 && <ul>{data.children.map(c => <li key={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</li>)}</ul>}
-          <form className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
-            <Field name="alias" max={80} /><Field name="ageMonths" max={3} />
-            <button className={button}>ثبت کودک در حساب</button>
+          <section aria-label="فرزندان حساب خانواده" className={section}>
+            <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3>
+            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
+          </section>
+          <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
+            <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
+            <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط لقب ساختگی و سن هنگام ثبت را وارد کنید. این پرونده آزمایشی در حساب مستقل ذخیره می‌شود و به‌طور خودکار به داروخانه ارسال نمی‌شود.</p>
+            <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
+            <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
+          <LabRangeWorksheet key={user.context} />
         </>}
         <div className="no-print flex flex-wrap gap-2">
           {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}

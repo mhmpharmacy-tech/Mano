@@ -124,10 +124,10 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
         </span>
         <span className="min-w-0 flex-1">
           <span className="font-display-fa block truncate text-sm font-bold text-[var(--mano-ink)]">
-            {hasProfileDetails ? (childAliasFa.trim() || 'کودک من') : 'ثبت مشخصات کودک'}
+            {privateCareEnabled ? 'حساب خانواده' : hasProfileDetails ? (childAliasFa.trim() || 'کودک من') : 'ثبت مشخصات آزمایشی کودک'}
           </span>
           <span className="mt-0.5 block truncate text-xs font-medium text-[var(--mano-muted)]">
-            {ageLabel}{weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}
+            {privateCareEnabled ? 'ایجاد و مرور پرونده در حساب مستقل' : `${ageLabel}${weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}`}
           </span>
         </span>
         <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
@@ -141,7 +141,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
         className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--mano-border)] bg-[var(--mano-bg)]/80 px-3 py-2 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-primary-soft)]/50 hover:text-[var(--mano-primary)]"
       >
         <Plus aria-hidden="true" className="h-4 w-4 text-[var(--mano-primary)]" />
-        <span>ویرایش و تکمیل پرونده کودک</span>
+        <span>{privateCareEnabled ? 'ورود یا ایجاد پرونده کودک' : 'ویرایش پروفایل محلی آزمایشی'}</span>
       </button>
 
       <hr className="border-[var(--mano-border)]/80" />

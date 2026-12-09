@@ -208,10 +208,10 @@ export const HomeScreen: React.FC = () => {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-bold text-[var(--mano-family-hero-ink)]">
-                    {profileHasDetails ? `پرونده فعال کودک — ${childProfile.aliasFa}` : 'پرونده فعال کودک — ثبت مشخصات'}
+                    {privateCareEnabled ? 'ورود به حساب خانواده و ایجاد پرونده' : profileHasDetails ? `پروفایل محلی آزمایشی — ${childProfile.aliasFa}` : 'ایجاد پروفایل محلی آزمایشی کودک'}
                   </span>
                   <span data-testid="home-child-age" className="mt-0.5 block text-xs text-[var(--mano-family-hero-muted)]">
-                    {ageLabel}{childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}
+                    {privateCareEnabled ? 'ثبت و مرور فرزندان در حساب مستقل آزمایشی' : `${ageLabel}${childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}`}
                   </span>
                 </span>
                 <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-family-hero-muted)]" />
