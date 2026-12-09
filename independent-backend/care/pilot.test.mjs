@@ -401,6 +401,33 @@ try{
   await revisionPanel.getByTestId('private-profile-child-select').selectOption(lostId);
   assert.equal(await revisionForm.locator('[name=allergen]').count(),2);
   assert.equal(await revisionForm.locator('[name=allergen]').first().inputValue(),'ماده ساختگی');
+  const tracking=profile.getByTestId('private-tracking-panel');
+  const trackingForm=tracking.getByTestId('private-tracking-form');
+  await tracking.getByTestId('private-tracking-child').selectOption(lostId);
+  await trackingForm.locator('[name=eventDate]').fill('2025-01-01');
+  await trackingForm.locator('[name=measurement]').fill('12.345');
+  await trackingForm.getByRole('button',{name:'ثبت رویداد خصوصی'}).click();
+  await tracking.getByTestId('private-tracking-history').getByText(/۱۲٫۳۴۵ کیلوگرم/).waitFor();
+  await trackingForm.locator('[name=measurement]').fill('13');
+  await tracking.getByTestId('private-tracking-child').selectOption(secondChildId);
+  assert.equal(await trackingForm.locator('[name=measurement]').inputValue(),'');
+  assert.equal(await tracking.getByTestId('private-tracking-history').getByText(/۱۲٫۳۴۵ کیلوگرم/).count(),0);
+  await trackingForm.locator('[name=kind]').selectOption('vaccine');
+  await trackingForm.locator('[name=eventDate]').fill('2025-02-01');
+  await trackingForm.locator('[name=vaccineLabel]').fill('واکسن ساختگی نوبت یک');
+  await trackingForm.getByRole('button',{name:'ثبت رویداد خصوصی'}).click();
+  await tracking.getByTestId('private-tracking-history').getByText(/واکسن ساختگی نوبت یک/).waitFor();
+  await tracking.getByTestId('private-tracking-child').selectOption(lostId);
+  assert.equal(await tracking.getByTestId('private-tracking-history').getByText(/واکسن ساختگی نوبت یک/).count(),0);
+  const deniedTracking=await s.evaluate(async childId=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    const res=await fetch('/api/care/child-tracking-records',{method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),childId,kind:'weight',eventDate:'2025-01-01',valueUnits:12000,vaccineLabel:null})});
+    return {records:ws.trackingRecords,status:res.status};
+  },lostId);
+  assert.deepEqual(deniedTracking,{records:[],status:403});
   await profile.getByRole('button',{name:'مشاهده کارت‌ها و پیگیری'}).click();
 
   const rejectedSibling = await f.evaluate(async ({ caseId, childId }) => {
@@ -615,6 +642,9 @@ try{
     return fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
   });
   assert.equal(freshData.children.length,2);
+  assert.equal(freshData.trackingRecords.length,2);
+  assert.equal(freshData.trackingRecords.find(r=>r.childId===lostId).valueUnits,12345);
+  assert.equal(freshData.trackingRecords.find(r=>r.childId===secondChildId).vaccineLabel,'واکسن ساختگی نوبت یک');
   assert.equal(freshData.profileRevisions.length,3);
   const recoveredFirst = freshData.profileRevisions.filter(rev=>rev.childId===lostId);
   const recoveredSecond = freshData.profileRevisions.filter(rev=>rev.childId===secondChildId);
@@ -639,9 +669,10 @@ try{
       body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
     const deniedRevision=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
       body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
-    return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status};
+    const deniedTracking=await fetch('/api/care/child-tracking-records',{method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),childId,kind:'weight',eventDate:'2025-01-01',valueUnits:12000,vaccineLabel:null})});
+    return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status,tracking:ws.trackingRecords.length,trackingStatus:deniedTracking.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});
-  assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409});
+  assert.deepEqual(isolation,{children:0,cases:0,status:409,revisions:0,revisionStatus:409,tracking:0,trackingStatus:409});
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.child_profile_revisions WHERE child_id=$1',[lostId])).rows[0].n,2);
   // Exercise both absolute and inactivity expiry without waiting or touching real records.
   for(const expiry of ['idle','absolute']){
