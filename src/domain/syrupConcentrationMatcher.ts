@@ -54,7 +54,7 @@ export function matchCalibratedFormulation(
             ? dosageForm === 'SYRUP'
             : dosageForm === 'SYRUP' || dosageForm === 'SUSPENSION';
 
-      const tolerance = Math.max(0.02, formulation.mgPerMl * 0.005);
+      const tolerance = 1e-9; // Floating-point epsilon only, not a concentration tolerance.
       return (
         ingredientKey === expectedIngredient &&
         matchingForm &&
@@ -133,7 +133,7 @@ export function reconcileEditableSyrup(params: {
     : null;
 
   const matchedFormulation =
-    independentlyMatched && (!presetOverride || presetOverride.id === independentlyMatched.id)
+    independentlyMatched && isPediatricFeverOrAllergyLiquid && (!presetOverride || presetOverride.id === independentlyMatched.id)
       ? independentlyMatched
       : null;
 
@@ -245,13 +245,12 @@ export function reconcileFromAiPayload(
       : 0;
 
   const measuredRatio = effectiveMg > 0 && effectivePerMl > 0 ? effectiveMg / effectivePerMl : 0;
-  const separatelyReadRatio =
-    Number.isFinite(payload.mgPerMl) && payload.mgPerMl > 0 ? payload.mgPerMl : null;
+  const separatelyReadRatio = payload.mgPerMl;
 
   const inconsistentOcr =
-    separatelyReadRatio !== null &&
-    (measuredRatio <= 0 ||
-      Math.abs(separatelyReadRatio - measuredRatio) > Math.max(0.02, measuredRatio * 0.005));
+    separatelyReadRatio !== null && separatelyReadRatio !== undefined &&
+    (!Number.isFinite(separatelyReadRatio) || separatelyReadRatio <= 0 || measuredRatio <= 0 ||
+      Math.abs(separatelyReadRatio - measuredRatio) > 1e-9);
 
   const presetHint = LIQUID_FORMULATION_LIST.find((f) => f.id === payload.matchedFormulationId) ?? null;
 
@@ -259,14 +258,14 @@ export function reconcileFromAiPayload(
     drugNameFa: (payload.detectedDrugNameFa || '').trim() || 'داروی مایع اسکن‌شده',
     ingredientKey,
     dosageForm,
-    mgAmount: effectiveMg,
-    perMlAmount: effectivePerMl,
+    mgAmount: inconsistentOcr ? 0 : effectiveMg,
+    perMlAmount: inconsistentOcr ? 0 : effectivePerMl,
     confidence: inconsistentOcr ? 'LOW' : confidence,
     aiSafetyNoteFa: inconsistentOcr
       ? 'دو عدد غلظت خوانده‌شده از برچسب با هم تناقض دارند؛ ورود دستی و بررسی داروساز لازم است.'
       : payload.safetyNoteFa || '',
     presetOverride: presetHint,
-    isPediatricFeverOrAllergyLiquid: Boolean(payload.isPediatricFeverOrAllergyLiquid || presetHint),
+    isPediatricFeverOrAllergyLiquid: Boolean(payload.isPediatricFeverOrAllergyLiquid),
     childProfile,
     birthDateEpochMs,
   });
