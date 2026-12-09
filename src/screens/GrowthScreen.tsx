@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
 import { DEVELOPMENTAL_MILESTONES } from '../data/contentRepository.ts';
 import {
@@ -44,18 +44,29 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
   );
   const [measuredValueText, setMeasuredValueText] = useState('');
   const [heightMethodConfirmed, setHeightMethodConfirmed] = useState(false);
+  const profileKey = JSON.stringify([childProfile.id, childProfile.sex, profileAge.status, profileAge.ageMonths]);
+  const [measurementProfileKey, setMeasurementProfileKey] = useState(profileKey);
+  const currentProfileMatches = measurementProfileKey === profileKey;
+  useEffect(() => {
+    setMeasurementProfileKey(profileKey);
+    setSelectedSex(childProfile.sex ?? null);
+    setAgeMonthsText(profileAge.ageMonths === null ? '' : String(profileAge.ageMonths));
+    setMeasuredValueText('');
+    setHeightMethodConfirmed(false);
+  }, [profileKey]);
 
   const parsedAge = parseClinicalDecimal(ageMonthsText);
   const parsedVal = parseClinicalDecimal(measuredValueText);
 
   const currentAssessment = useMemo(() => {
-    if (ageConflict || !selectedSex || parsedAge === null || parsedVal === null) return null;
+    if (!currentProfileMatches || ageConflict || !selectedSex || parsedAge === null || parsedVal === null) return null;
     if (metricId === 'height_for_age' && !heightMethodConfirmed) return null;
     return evaluateWhoGrowth(metricId, selectedSex, parsedAge, parsedVal);
-  }, [ageConflict, selectedSex, metricId, parsedAge, parsedVal, heightMethodConfirmed]);
+  }, [currentProfileMatches, ageConflict, selectedSex, metricId, parsedAge, parsedVal, heightMethodConfirmed]);
 
   const handleRecordMeasurement = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!currentProfileMatches) return;
     if (ageConflict) {
       notify(profileAge.messageFa || 'ابتدا اختلاف سن پرونده کودک را اصلاح کنید.', 'danger');
       return;
@@ -105,7 +116,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
       ) : null}
       <ManoPageHeader
         titleFa="پایش رشد WHO و نقاط عطف تکامل کودک"
-        descriptionFa="منحنی رسمی سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
+        descriptionFa="تقریب آموزشی جداول ماهانه سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
         accentTone="sky"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
@@ -153,7 +164,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     data-testid="growth-sex-boy"
-                    onClick={() => setSelectedSex('boy')}
+                    onClick={() => { if (selectedSex !== 'boy') { setSelectedSex('boy'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'boy'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
@@ -165,7 +176,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     data-testid="growth-sex-girl"
-                    onClick={() => setSelectedSex('girl')}
+                    onClick={() => { if (selectedSex !== 'girl') { setSelectedSex('girl'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'girl'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
@@ -183,6 +194,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     onClick={() => {
+                      if (metricId !== 'weight_for_age') setMeasuredValueText('');
                       setMetricId('weight_for_age');
                       setHeightMethodConfirmed(false);
                     }}
@@ -197,6 +209,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     onClick={() => {
+                      if (metricId !== 'height_for_age') setMeasuredValueText('');
                       setMetricId('height_for_age');
                       setHeightMethodConfirmed(false);
                     }}
@@ -223,7 +236,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   type="text"
                   inputMode="decimal"
                   value={ageMonthsText}
-                  onChange={(e) => setAgeMonthsText(e.target.value)}
+                  onChange={(e) => { setAgeMonthsText(e.target.value); setHeightMethodConfirmed(false); }}
                   placeholder="مثلاً 12"
                   className="mano-input mt-1.5 tabular-nums"
                 />
@@ -238,7 +251,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   type="text"
                   inputMode="decimal"
                   value={measuredValueText}
-                  onChange={(e) => setMeasuredValueText(e.target.value)}
+                  onChange={(e) => { setMeasuredValueText(e.target.value); setHeightMethodConfirmed(false); }}
                   placeholder={metricId === 'weight_for_age' ? 'مثلاً 9.5' : 'مثلاً 75.5'}
                   className="mano-input mt-1.5 tabular-nums"
                 />
@@ -259,12 +272,13 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
               <label className="flex items-start gap-2.5 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-xs font-bold text-[var(--mano-gold-ink)]">
                 <input
                   type="checkbox"
-                  checked={heightMethodConfirmed}
+                  checked={heightMethodConfirmed && currentProfileMatches}
+                  data-testid="growth-height-method-confirm"
                   onChange={(e) => setHeightMethodConfirmed(e.target.checked)}
                   className="mt-0.5 h-5 w-5 accent-[var(--mano-primary)]"
                 />
                 <span>
-                  تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و بالای ۲۴ ماه به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
+                  تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و از ۲۴ ماهگی به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
                 </span>
               </label>
             ) : null}
