@@ -256,6 +256,42 @@ try{
   await profile.getByText('افزودن فرزند دیگر',{exact:true}).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
   console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
+  const revisionPanel=profile.getByTestId('private-profile-revision-panel');
+  await revisionPanel.getByTestId('private-profile-child-select').selectOption(lostId);
+  const revisionForm=revisionPanel.getByTestId('private-profile-revision-form');
+  await revisionForm.locator('[name=profileAlias]').fill('کودک تکمیلی آزمایشی');
+  await revisionForm.locator('[name=birthDate]').fill('2024-01-01');
+  await revisionForm.locator('[name=weightKg]').fill('12.345');
+  await revisionForm.locator('[name=weightDate]').fill('2025-01-01');
+  await revisionForm.locator('[name=allergyStatus]').selectOption('reported');
+  await revisionForm.locator('[name=allergen]').fill('ماده ساختگی');
+  await revisionForm.locator('[name=reaction]').fill('واکنش ساختگی');
+  await revisionForm.getByRole('button',{name:'ذخیره نسخه جدید مشخصات'}).click();
+  await revisionPanel.getByTestId('private-profile-revision-history').getByText('کودک تکمیلی آزمایشی',{exact:true}).waitFor();
+  await revisionForm.locator('[name=profileAlias]').fill('ویرایش دوم آزمایشی');
+  await revisionForm.getByRole('button',{name:'ذخیره نسخه جدید مشخصات'}).click();
+  await revisionPanel.getByTestId('private-profile-revision-history').getByText('ویرایش دوم آزمایشی',{exact:true}).waitFor();
+  const privateProfiles=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':account.context}}).then(r=>r.json());
+    return {revisions:ws.profileRevisions, original:ws.children[0].alias};
+  });
+  assert.equal(privateProfiles.original,'کودک نمونه');
+  assert.equal(privateProfiles.revisions.length,2);
+  assert.equal(privateProfiles.revisions[0].weightGrams,12345);
+  assert.equal(privateProfiles.revisions[0].childId,lostId);
+  const deniedProfile=await s.evaluate(async childId=>{
+    const headers={'x-mano-care':'1'};
+    const account=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const context={...headers,'x-mano-context':account.context};
+    const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
+    const res=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergen:null,reaction:null})});
+    return {revisions:ws.profileRevisions,status:res.status};
+  },lostId);
+  assert.deepEqual(deniedProfile,{revisions:[],status:403});
+  console.log('PASS: explicit child profile revisions retain original data and are inaccessible to pharmacist');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
   await request.locator('[name=pharmacyId]').selectOption(pharmacy.id);await request.locator('[name=question]').fill('پرسش آزمایشی');await request.locator('[name=consent]').check();
   await request.getByRole('button',{name:'ارسال درخواست مراقبت'}).click();await request.getByText('پرسش آزمایشی',{exact:true}).waitFor();
