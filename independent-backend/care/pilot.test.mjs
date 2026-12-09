@@ -170,6 +170,8 @@ try{
   assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
   const desk=s.getByTestId('private-care-desk');
+  await profile.getByText('ایجاد اولین پرونده کودک',{exact:true}).waitFor();
+  await profile.getByText('هنوز پرونده‌ای در این حساب ثبت نشده است.',{exact:true}).waitFor();
   const privacy=profile.getByTestId('private-care-privacy-notice');
   await privacy.locator('summary').click();
   await privacy.getByText(/حذف دائمی داده، مدت نگهداری/).waitFor();
@@ -251,6 +253,7 @@ try{
   await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
   assert.equal((await retryRequest).postDataJSON().id,lostId);
   await profile.getByText('کودک نمونه · ۱۲ ماه هنگام ثبت', {exact:true}).waitFor();
+  await profile.getByText('افزودن فرزند دیگر',{exact:true}).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.children WHERE family_id=$1',[family.accountId])).rows[0].n,1);
   console.log('PASS: committed child creation survives lost HTTP response and identical retry without duplicates');
   await profile.getByRole('button',{name:'درخواست از داروخانه'}).click();
