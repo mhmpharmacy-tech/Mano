@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_local_transfer_only",
+  "baselineMain": "8e6c442d8f951c2a4b6bcb154c631e2793c840c0",
+  "archive": "MANO-internal-review-transfer.zip",
+  "archiveSha256": "227d7a9148bc7117ce469315ea48689bd870960f7f6217b62a2bbff8971e0e4e",
+  "archiveBytes": 17567503,
+  "manifestSha256": "09fde2d17ac97408bd8b5228adffefef44452b1a50e07b49de296f8451a6fc50",
+  "sourceSelectedArchiveSha256": "2a4170b9b763a0ad453bfadc4c738d7e03cbd8df9e2c413c138f4162b6b6afc0",
+  "catalogBlob": "ae9c3ceb611aac14d79939e80cccdf5376fca4c3",
+  "ownerScopeBlob": "6220c216c50ab7848ad97031c3ad12ef84248ad7",
+  "localArchiveHashesVerified": 242,
+  "sourceSelectionCount": 250,
+  "historicalVisualMatch": 240,
+  "ownerProcessedPreview": 2,
+  "selectedMultiBrandUnits": 16,
+  "held": 8,
+  "heldKeys": [
+    "base:eurhovital-kinder-multivitamin",
+    "base:biogaia-drops",
+    "base:irox-sweet-sleep-shampoo",
+    "base:nan-ha-1",
+    "base:supramil-2",
+    "family:metromax-tehranchemie",
+    "family:salbutamol-jaber-mdi-200",
+    "family:mahbaflu-75"
+  ],
+  "reviewDestination": "docs/review/packshots/20261209-selectedprivate",
+  "installScript": "scripts/photo-review/stage-selected-private-overlay.py",
+  "reviewOnly": true,
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "archiveBytesTransferredToRepository": false,
+  "limits": [
+    "The real ZIP was locally verified and prepared, not installed on a repository checkout or deployed to a server.",
+    "Current conflicts, excluded keys, excluded image hashes, formulation consistency, existing local references and git-ignore status must be rechecked by the installer at the target checkout.",
+    "Recovered gap evidence remains separate; no new visual approval is implied.",
+    "Source URL is not available for nine entries; source archive provenance is retained instead."
+  ]
+}
