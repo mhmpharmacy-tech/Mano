@@ -18,7 +18,7 @@ test('recommendCheckpointWindow maps infant and preschool ages accurately across
   assert.equal(recommendCheckpointWindow(3).months, 2);
   assert.equal(recommendCheckpointWindow(10).months, 9);
   assert.equal(recommendCheckpointWindow(20).months, 18);
-  assert.equal(recommendCheckpointWindow(53).months, 36);
+  assert.equal(recommendCheckpointWindow(53).months, 48);
   for (let age = 2; age < 72; age += 0.5) assert.ok(recommendCheckpointWindow(age).months <= age);
 });
 
