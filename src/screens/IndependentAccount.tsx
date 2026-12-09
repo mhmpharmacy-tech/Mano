@@ -383,7 +383,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <button type="button" className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         <form onSubmit={register} className="no-print">
           <label>کد دعوت داروخانه<input name="invitation" required autoComplete="off" className={inputStyle} /></label>
-          <button className={button}>فعال‌سازی حساب با کلید عبور</button>
+          <button className={button}>ثبت کلید عبور</button>
         </form>
       </> : <>
         <p>{user.label} · {family ? 'خانواده' : 'داروساز تأییدشده'}</p>
@@ -399,7 +399,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت فقط لقب آزمایشی و سن هنگام ثبت را وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           <section aria-label="فرزندان حساب خانواده" className={section}>
             <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3>
-            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias}</span><span className="block text-xs text-[var(--mano-muted)]">{c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
+            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
           <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
@@ -407,7 +407,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
-          {data.children.length > 0 && <details className={section}><summary className="cursor-pointer font-bold text-sm">کاربرگ آموزشی آزمایش کودک</summary><LabRangeWorksheet key={user.context} /></details>}
+          <LabRangeWorksheet key={user.context} />
         </>}
         <div className="no-print flex flex-wrap gap-2">
           {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}
