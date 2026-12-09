@@ -135,4 +135,34 @@ GRANT SELECT ON child_profile_revisions TO mano_care_app;
 GRANT INSERT(id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction,allergies)
   ON child_profile_revisions TO mano_care_app;
 
+-- Parent-reported raw events, never a diagnosis or a certified vaccination record.
+CREATE TABLE IF NOT EXISTS child_tracking_records (
+  id uuid PRIMARY KEY,
+  child_id uuid NOT NULL,
+  family_id uuid NOT NULL REFERENCES accounts,
+  kind text NOT NULL CHECK(kind IN ('weight','height','vaccine')),
+  event_date date NOT NULL CHECK(event_date >= DATE '1900-01-01'),
+  value_units integer,
+  vaccine_label text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY(child_id,family_id) REFERENCES children(id,family_id),
+  CHECK((kind='weight' AND value_units IS NOT NULL AND value_units BETWEEN 1 AND 300000 AND vaccine_label IS NULL)
+    OR (kind='height' AND value_units IS NOT NULL AND value_units BETWEEN 1 AND 2500 AND vaccine_label IS NULL)
+    OR (kind='vaccine' AND value_units IS NULL AND vaccine_label IS NOT NULL AND length(trim(vaccine_label)) BETWEEN 1 AND 120))
+);
+CREATE INDEX IF NOT EXISTS child_tracking_latest_idx ON child_tracking_records(family_id,child_id,created_at DESC,id DESC);
+ALTER TABLE child_tracking_records ENABLE ROW LEVEL SECURITY;
+ALTER TABLE child_tracking_records FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS child_tracking_read ON child_tracking_records;
+CREATE POLICY child_tracking_read ON child_tracking_records FOR SELECT USING (
+  family_id IN (SELECT id FROM actor() WHERE role='family')
+);
+DROP POLICY IF EXISTS child_tracking_create ON child_tracking_records;
+CREATE POLICY child_tracking_create ON child_tracking_records FOR INSERT WITH CHECK (
+  family_id IN (SELECT id FROM actor() WHERE role='family')
+);
+REVOKE ALL ON child_tracking_records FROM PUBLIC, mano_care_app;
+GRANT SELECT ON child_tracking_records TO mano_care_app;
+GRANT INSERT(id,child_id,family_id,kind,event_date,value_units,vaccine_label) ON child_tracking_records TO mano_care_app;
+
 COMMIT;
