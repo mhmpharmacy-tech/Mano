@@ -1,3 +1,4 @@
+import { ChildTrackingPanel, type TrackingRecord } from '../components/ChildTrackingPanel.tsx';
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
 import { ChildProfileRevisionPanel, type ProfileRevision } from '../components/ChildProfileRevisionPanel.tsx';
 import { UnifiedProductReviewDesk } from '../components/UnifiedProductReviewDesk.tsx';
@@ -40,7 +41,7 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[] };
+type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت نام مستعار کودک، کلید عبور و ارتباط مستقیم پرونده در حساب مستقل مراقبت',
@@ -356,10 +357,28 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.weightDate = weightDate;
       body.birthDate = String(body.birthDate ?? '').trim() || null;
       body.profileAlias = String(body.profileAlias ?? '').trim();
-      body.allergen = body.allergyStatus === 'reported' ? String(body.allergen ?? '').trim() : null;
-      body.reaction = body.allergyStatus === 'reported' ? String(body.reaction ?? '').trim() || null : null;
+      const entries = new FormData(form);
+      const names = entries.getAll('allergen').map(value=>String(value).trim());
+      const reactions = entries.getAll('reaction').map(value=>String(value).trim() || null);
+      const allergies = body.allergyStatus === 'reported' ? names.map((allergen,i)=>({allergen,reaction:reactions[i] ?? null})) : [];
+      if (!body.profileAlias || (body.allergyStatus === 'reported' && (allergies.length<1 || allergies.length>20 || names.length!==reactions.length || allergies.some(item=>!item.allergen)))) { setNotice('لقب و نام تمام مواد حساسیت‌زا را وارد کنید.'); return; }
+      if (new Set(allergies.map(item=>item.allergen.normalize('NFKC').toLocaleLowerCase('fa-IR'))).size!==allergies.length) { setNotice('مواد حساسیت‌زا را بدون تکرار ثبت کنید.'); return; }
+      body.allergies = allergies;
+      delete body.allergen;
+      delete body.reaction;
       delete body.weightKg;
-      if (!body.profileAlias || (body.allergyStatus === 'reported' && !body.allergen)) { setNotice('لقب و در صورت گزارش حساسیت، ماده حساسیت‌زا را وارد کنید.'); return; }
+    }
+    if (path === 'child-tracking-records') {
+      const kind=body.kind;
+      const raw=String(body.measurement??'').trim();
+      const vaccine=kind==='vaccine';
+      if (!vaccine && (kind!=='weight' && kind!=='height' || !(kind==='weight'?/^\d{1,3}(?:\.\d{1,3})?$/:/^\d{1,3}(?:\.\d)?$/).test(raw))) { setNotice('مقدار اندازه‌گیری را به‌درستی وارد کنید.'); return; }
+      const units=vaccine?null:Math.round(Number(raw)*(kind==='weight'?1000:10));
+      if (!vaccine && (units===null || units<1 || units>(kind==='weight'?300000:2500))) {setNotice('مقدار اندازه‌گیری خارج از محدوده ثبت است.');return;}
+      body.valueUnits=units;
+      body.vaccineLabel=vaccine?String(body.vaccineLabel??'').trim():null;
+      delete body.measurement;
+      if (!body.eventDate || (vaccine&&!body.vaccineLabel)) {setNotice('تاریخ و نام دقیق واکسن را ثبت کنید.');return;}
     }
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
@@ -374,7 +393,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
     }
-    if (path === 'child-profile-revisions' || path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
+    if (path === 'child-tracking-records' || path === 'child-profile-revisions' || path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
       if (attempt?.signature !== signature) {
@@ -447,6 +466,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
           {data.children.length > 0 && Array.isArray(data.profileRevisions) && <ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} />}
+          {data.children.length > 0 && Array.isArray(data.trackingRecords) && <ChildTrackingPanel key={user.context} children={data.children} records={data.trackingRecords} onSubmit={e=>send(e,'child-tracking-records')} />}
           <LabRangeWorksheet key={user.context} />
         </>}
         <div className="no-print flex flex-wrap gap-2">
