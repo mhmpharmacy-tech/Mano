@@ -569,11 +569,11 @@ fun SyrupScannerScreen(
                   modifier = Modifier.fillMaxWidth(),
                 ) {
                   Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("پیش‌نمایش قطعی سرنگ (محاسبهٔ مستقل از هوش مصنوعی):", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text("وضعیت بررسی آموزشی (نمایش حجم فقط در محاسبه‌گر پس از تأیید):", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                     Text(
                       text =
                         if (preview.isBlocked) preview.alertTitleFa
-                        else "${LiquidDoseVisualizerEngine.formatMl(preview.recommendedMl)} • ${preview.alertTitleFa}",
+                        else "برای نمایش حجم، سن، وزن و برچسب را در محاسبه‌گر تأیید کنید.",
                       style = MaterialTheme.typography.bodySmall,
                     )
                   }
@@ -604,7 +604,8 @@ fun SyrupScannerScreen(
                 }
               }
 
-              val canSave = analysis.parentVerified && analysis.mgPerMl != null && analysis.mgPerMl > 0.0
+              val canSave = analysis.parentVerified && analysis.mgPerMl != null && analysis.mgPerMl.isFinite() && analysis.mgPerMl > 0.0
+              val canOpenDose = canSave && LiquidFormulationId.entries.any { it.id == analysis.matchedFormulationId }
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ManoButton(
                   text = if (isCloudSignedIn) "ذخیره ابری" else "ذخیره محلی",
@@ -620,9 +621,9 @@ fun SyrupScannerScreen(
                   text = "تأیید و محاسبه سرنگ",
                   onClick = {
                     val mgPerMl = analysis.mgPerMl ?: return@ManoButton
-                    onConfirmSaveAndOpen3D(analysis.matchedFormulationId, analysis.drugNameFa, mgPerMl)
+                    if (canOpenDose) onConfirmSaveAndOpen3D(analysis.matchedFormulationId, analysis.drugNameFa, mgPerMl)
                   },
-                  enabled = canSave,
+                  enabled = canOpenDose,
                   leadingIcon = Icons.Rounded.Medication,
                   contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                   modifier = Modifier.weight(1f),
