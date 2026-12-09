@@ -57,10 +57,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const [administeredConfirmed, setAdministeredConfirmed] = useState(false);
   const [actualVolume, setActualVolume] = useState('');
   const [actualTime, setActualTime] = useState('');
+  const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
   const clearAdministration = () => {
     setAdministeredConfirmed(false);
     setActualVolume('');
     setActualTime('');
+    setEntryNowMs(Date.now());
   };
   const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
   const weightKg = parseClinicalDecimal(weightInput);
@@ -88,7 +90,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const canRevealDose = labelConfirmed;
   const setLabelConfirmed = (confirmed: boolean) => setConfirmedInputKey(confirmed ? inputKey : null);
 
-  const actualAdministration = validateActualLiquidAdministration(actualVolume, actualTime);
+  const actualAdministration = validateActualLiquidAdministration(actualVolume, actualTime, entryNowMs);
   const handleSaveToTimeline = () => {
     const validated = validateActualLiquidAdministration(actualVolume, actualTime);
     if (!canRevealDose || !administeredConfirmed || !validated) return;
@@ -371,14 +373,15 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             <label className="block space-y-1 text-xs font-bold">
               <span>حجم واقعی مصرف‌شده (mL)</span>
               <input data-testid="dose-actual-volume" type="text" inputMode="decimal" dir="ltr" value={actualVolume}
-                onChange={(e) => { setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
+                onChange={(e) => { setEntryNowMs(Date.now()); setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
                 className="mano-input w-full min-w-0" placeholder="مقدار واقعی به میلی‌لیتر" />
             </label>
             <label className="block space-y-1 text-xs font-bold">
               <span>تاریخ و ساعت واقعی مصرف (زمان محلی)</span>
               <input data-testid="dose-actual-time" type="datetime-local" dir="ltr" value={actualTime}
-                max={formatTimelineDateTimeInput(Date.now())}
-                onChange={(e) => { setActualTime(e.target.value); setAdministeredConfirmed(false); }}
+                max={formatTimelineDateTimeInput(entryNowMs)}
+                onFocus={() => setEntryNowMs(Date.now())}
+                onChange={(e) => { setEntryNowMs(Date.now()); setActualTime(e.target.value); setAdministeredConfirmed(false); }}
                 className="mano-input w-full min-w-0" />
             </label>
             <label className="flex items-start gap-2 text-xs font-bold leading-6">
