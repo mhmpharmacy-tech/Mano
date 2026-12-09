@@ -23,6 +23,8 @@ export function parseAgeMonthsFromText(raw: string): number | null {
   if (/\d+\s*(?:تا|الی|-|–|to)\s*\d+/i.test(clean)) return null;
   const match = clean.match(/^(?:(\d{1,2})\s*سال)?(?:\s*(?:و\s*)?(\d{1,3})\s*ماه)?$/);
   if (!match || (!match[1] && !match[2])) return null;
+  if (!match[1] && clean.startsWith("و")) return null;
+  if (match[1] && match[2] && Number(match[2]) > 11) return null;
   const total = Number(match[1] || 0) * 12 + Number(match[2] || 0);
   return ageBandFromMonths(total) === null ? null : total;
 }
