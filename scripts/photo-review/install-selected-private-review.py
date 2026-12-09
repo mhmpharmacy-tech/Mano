@@ -34,7 +34,7 @@ def install(package, root, destination=None):
     items = {p["key"]: p for p in catalog["items"]}
     visible = set(items) - set(scope["excludedKeys"])
     conflicts |= {k for k,p in items.items() if p["sourceStatus"] == "conflict"}
-    seen_keys, seen_hashes, selected_keys = set(), set(), set()
+    seen_keys, seen_hashes, selected_keys, seen_pixels = set(), set(), set(), set()
     eligible, holds, files = [], [], {}
     def signature(key):
         p = items[key]
@@ -64,6 +64,9 @@ def install(package, root, destination=None):
             with Image.open(io.BytesIO(raw)) as im:
                 require(im.format in ("PNG","WEBP","JPEG") and list(im.size) == s["size"] and getattr(im,"n_frames",1) == 1, "invalid image")
                 im.load()
+                pixel_digest = sha(f"{im.width}x{im.height}:".encode() + im.convert("RGBA").tobytes())
+                require(pixel_digest not in seen_pixels, "duplicate decoded image")
+                seen_pixels.add(pixel_digest)
             reasons = []
             if keys & conflicts:
                 reasons.append("unresolved catalog identity")
