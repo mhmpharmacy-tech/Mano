@@ -295,7 +295,7 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
 
   const regressionHtml =
     includeDevelopmentalChecklist && input.developmentalSummary?.regressionConcern
-      ? `<div class="alert warn"><strong>نگرانی از افت مهارت تکاملی (پیشنهاد مرور در ویزیت):</strong> والد افت یا از دست رفتن مهارتی که کودک قبلاً داشته را علامت‌گذاری کرده است.</div>`
+      ? `<div class="alert warn"><strong>نگرانی از افت مهارت تکاملی:</strong> والد افت یا از دست رفتن مهارتی که کودک قبلاً داشته را علامت‌گذاری کرده است؛ هرچه زودتر با پزشک اطفال تماس بگیرید و منتظر ویزیت دوره‌ای بعدی نمانید.</div>`
       : '';
 
   const overlapHtml =
