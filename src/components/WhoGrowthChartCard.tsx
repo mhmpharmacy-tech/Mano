@@ -220,7 +220,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
       </div>
 
       {assessment ? (
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div data-testid="who-growth-assessment" className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-3">
             <div className="text-xs text-[var(--mano-muted)]">محدوده روی نمودار WHO</div>
             <div className="mt-1 text-sm font-extrabold text-[var(--mano-success)]">
