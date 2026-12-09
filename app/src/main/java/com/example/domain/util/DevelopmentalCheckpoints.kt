@@ -220,20 +220,7 @@ object DevelopmentalCheckpoints {
     if (ageMonths == null || !ageMonths.isFinite() || ageMonths < 0.0) {
       return WINDOWS.firstOrNull { it.months == 12 } ?: WINDOWS.first()
     }
-    return when {
-      ageMonths < 3.0 -> WINDOWS[0]
-      ageMonths < 5.0 -> WINDOWS[1]
-      ageMonths < 7.5 -> WINDOWS[2]
-      ageMonths < 10.5 -> WINDOWS[3]
-      ageMonths < 13.5 -> WINDOWS[4]
-      ageMonths < 16.5 -> WINDOWS[5]
-      ageMonths < 21.0 -> WINDOWS[6]
-      ageMonths < 27.0 -> WINDOWS[7]
-      ageMonths < 33.0 -> WINDOWS[8]
-      ageMonths < 42.0 -> WINDOWS[9]
-      ageMonths < 54.0 -> WINDOWS[10]
-      else -> WINDOWS[11]
-    }
+    return WINDOWS.lastOrNull { it.months <= ageMonths } ?: WINDOWS.first()
   }
 
   fun windowById(windowId: String): DevelopmentalAgeWindow =
@@ -267,7 +254,7 @@ object DevelopmentalCheckpoints {
     val lines = mutableListOf<String>()
     lines += "پنجره سنی چک‌لیست تکامل پیش از ویزیت: ${window.labelFa} ($observedCount از ${window.items.size} مورد مشاهده‌شده)"
     if (state.regressionConcern) {
-      lines += "اولویت گفتگو با پزشک: والد نگرانی از افت یا از دست رفتن مهارت قبلی ثبت کرده است (نیازمند ارزیابی دقیق در ویزیت)."
+      lines += "والد نگرانی از افت یا از دست رفتن مهارت قبلی ثبت کرده است؛ هرچه زودتر با پزشک اطفال تماس بگیرید و منتظر ویزیت دوره‌ای بعدی نمانید."
     }
     if (discussPrompts.isNotEmpty()) {
       lines += "موارد انتخاب‌شده برای طرح در ویزیت پزشک: ${discussPrompts.joinToString(" | ")}"
