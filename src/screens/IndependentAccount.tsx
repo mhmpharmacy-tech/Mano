@@ -1,4 +1,5 @@
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
+import { ChildProfileRevisionPanel, type ProfileRevision } from '../components/ChildProfileRevisionPanel.tsx';
 import { UnifiedProductReviewDesk } from '../components/UnifiedProductReviewDesk.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
@@ -39,7 +40,7 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[] };
+type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت لقب کودک، کلید عبور و ارتباط مستقیم پرونده در محیط مستقل آزمایشی',
@@ -324,6 +325,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.ageMonths = age;
       body.alias = alias;
     }
+    if (path === 'child-profile-revisions') {
+      const kg = String(body.weightKg ?? '').trim();
+      if (kg && !/^\d{1,3}(?:\.\d{1,3})?$/.test(kg)) { setNotice('وزن را با حداکثر سه رقم اعشار به کیلوگرم وارد کنید.'); return; }
+      const grams = kg ? Math.round(Number(kg)*1000) : null;
+      const weightDate = String(body.weightDate ?? '').trim() || null;
+      if ((grams === null) !== (weightDate === null) || (grams !== null && (grams < 1 || grams > 300000))) { setNotice('وزن معتبر و تاریخ اندازه‌گیری باید با هم ثبت شوند.'); return; }
+      body.weightGrams = grams;
+      body.weightDate = weightDate;
+      body.birthDate = String(body.birthDate ?? '').trim() || null;
+      body.profileAlias = String(body.profileAlias ?? '').trim();
+      body.allergen = body.allergyStatus === 'reported' ? String(body.allergen ?? '').trim() : null;
+      body.reaction = body.allergyStatus === 'reported' ? String(body.reaction ?? '').trim() || null : null;
+      delete body.weightKg;
+      if (!body.profileAlias || (body.allergyStatus === 'reported' && !body.allergen)) { setNotice('لقب و در صورت گزارش حساسیت، ماده حساسیت‌زا را وارد کنید.'); return; }
+    }
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
@@ -337,7 +353,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
     }
-    if (path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
+    if (path === 'child-profile-revisions' || path === 'children' || path === 'cases' || path === 'labs' || path === 'followups' || path.endsWith('/message') || path.endsWith('/replacement')) {
       const signature = JSON.stringify([context, path, body]);
       let attempt = attempts.current.get(form);
       if (attempt?.signature !== signature) {
@@ -353,7 +369,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       attempts.current.delete(form);
       if (path === 'labs') setShowLabForm(false);
       if (path === 'followups') setShowFollowupForm(false);
-      setNotice(path === 'children' ? 'پرونده کودک در حساب ثبت شد.' : 'ثبت شد.');
+      setNotice(path === 'children' ? 'پرونده کودک در حساب ثبت شد.' : path === 'child-profile-revisions' ? 'نسخه جدید مشخصات خصوصی ثبت شد.' : 'ثبت شد.');
       try { await refresh(); }
       catch {
         if (active.current && current.current === context) setNotice('ثبت انجام شد، اما نمایش پرونده به‌روز نشد. پس از اتصال، پرونده‌ها را به‌روزرسانی کنید؛ دوباره ثبت نکنید.');
@@ -407,6 +423,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
+          {data.children.length > 0 && Array.isArray(data.profileRevisions) && <ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} />}
           <LabRangeWorksheet key={user.context} />
         </>}
         <div className="no-print flex flex-wrap gap-2">
