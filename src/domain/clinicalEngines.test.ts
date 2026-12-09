@@ -28,7 +28,7 @@ import {
   resolveVaccineSchedule,
 } from './vaccinationScheduleEngine.ts';
 import { evaluateMedicationOverlap } from './medicationOverlapEngine.ts';
-import { reconcileEditableSyrup, reconcileFromAiPayload } from './syrupConcentrationMatcher.ts';
+import { reconcileEditableSyrup, reconcileFromAiPayload, matchCalibratedFormulation } from './syrupConcentrationMatcher.ts';
 import { buildTimelineSnapshot, evaluateHighFeverAlert } from './feverDoseTimelineEngine.ts';
 import type { MedicationMonograph, SymptomFlow } from './models.ts';
 
@@ -314,6 +314,9 @@ describe('MedicationOverlapEngine & SyrupConcentrationMatcher', () => {
     });
     assert.equal(rec.confidence, 'LOW');
     assert.equal(rec.canAutoFillSyringe, false);
+    assert.equal(rec.matchedFormulation, null);
+    assert.equal(rec.dosePreview, null);
+    assert.equal(rec.mgAmount, 0);
   });
 
   it('matches calibrated acetaminophen drops and warns on high concentration', () => {
@@ -443,3 +446,11 @@ it('legacy fever calculator rejects invalid weights rather than clamping them', 
   assert.equal(badAge.isBlocked, true);
   assert.equal(badAge.recommendedMl, 0);
 });
+
+  it('rejects near-match concentrations and unsupported forms', () => {
+    assert.equal(matchCalibratedFormulation('CETIRIZINE', 'SYRUP', 1.01), null);
+    assert.equal(matchCalibratedFormulation('ACETAMINOPHEN', 'SYRUP', 24.1), null);
+    assert.equal(matchCalibratedFormulation('ACETAMINOPHEN', 'UNKNOWN', 24), null);
+    assert.equal(matchCalibratedFormulation('ACETAMINOPHEN', 'DROPS', 24), null);
+    assert.equal(matchCalibratedFormulation('CETIRIZINE', 'SYRUP', 1)?.id, 'cetirizine_syrup_5_5');
+  });
