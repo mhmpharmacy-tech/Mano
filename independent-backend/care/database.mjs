@@ -48,18 +48,20 @@ export async function verifyDatabase(pool) {
       AND NOT has_any_column_privilege(current_user,'mano_care.sessions','UPDATE')
       AND NOT has_table_privilege(current_user,'mano_care.sessions','DELETE,TRUNCATE')
       AND NOT has_any_column_privilege(current_user,'mano_care.cards','UPDATE')
-      AND NOT EXISTS (SELECT 1 FROM (VALUES ('lab_records'),('followup_records'),('child_profile_revisions')) AS history(name)
+      AND NOT EXISTS (SELECT 1 FROM (VALUES ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')) AS history(name)
         WHERE has_any_column_privilege(current_user,format('mano_care.%I',history.name),'UPDATE'))
-      AND NOT EXISTS (SELECT 1 FROM (VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),('lab_records'),('followup_records'),('child_profile_revisions')) AS clinical(name)
+      AND NOT EXISTS (SELECT 1 FROM (VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')) AS clinical(name)
         WHERE has_table_privilege(current_user,format('mano_care.%I',clinical.name),'DELETE,TRUNCATE'))
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='cards' AND column_name='review' AND data_type='jsonb' AND is_nullable='NO')
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='allergies' AND data_type='jsonb')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','allergies','INSERT')
       AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='mano_care.child_profile_revisions'::regclass AND conname='child_profile_allergies_valid' AND convalidated)
-      AND (SELECT count(*)=10 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-           WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','lab_records','followup_records','child_profile_revisions')
+      AND has_table_privilege(current_user,'mano_care.child_tracking_records','SELECT')
+      AND NOT EXISTS (SELECT 1 FROM unnest(ARRAY['id','child_id','family_id','kind','event_date','value_units','vaccine_label']) AS col(name) WHERE NOT has_column_privilege(current_user,'mano_care.child_tracking_records',col.name,'INSERT'))
+      AND (SELECT count(*)=11 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+           WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','lab_records','followup_records','child_profile_revisions','child_tracking_records')
              AND c.relrowsecurity AND c.relowner<>r.oid
-             AND (c.relname NOT IN ('lab_records','followup_records','child_profile_revisions') OR c.relforcerowsecurity)) AS ok
+             AND (c.relname NOT IN ('lab_records','followup_records','child_profile_revisions','child_tracking_records') OR c.relforcerowsecurity)) AS ok
     FROM pg_roles r CROSS JOIN pg_stat_ssl t WHERE r.rolname=current_user AND t.pid=pg_backend_pid()`);
   const expectedTls = transportByPool.get(pool) !== 'liara-private';
   if (!r?.ok || r.database_tls !== expectedTls) throw new Error('Care database transport, schema or runtime grants are unsuitable');
