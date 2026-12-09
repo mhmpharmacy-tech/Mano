@@ -16,9 +16,15 @@ import { WhoGrowthChartCard } from '../components/WhoGrowthChartCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 
-export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({
-  initialTab = 'chart',
-}) => {
+export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({ initialTab = 'chart' }) => {
+  const { childProfile, vaccineBirthDateEpochMs } = useMano();
+  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+  // A new child context remounts the local form synchronously; no stale measurement state.
+  const profileKey = JSON.stringify([childProfile.id, childProfile.sex, profileAge.status, profileAge.ageMonths]);
+  return <GrowthScreenForProfile key={profileKey} initialTab={initialTab} />;
+};
+
+const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> = ({ initialTab }) => {
   const {
     childProfile,
     vaccineBirthDateEpochMs,
@@ -44,6 +50,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
   );
   const [measuredValueText, setMeasuredValueText] = useState('');
   const [heightMethodConfirmed, setHeightMethodConfirmed] = useState(false);
+
 
   const parsedAge = parseClinicalDecimal(ageMonthsText);
   const parsedVal = parseClinicalDecimal(measuredValueText);
@@ -105,7 +112,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
       ) : null}
       <ManoPageHeader
         titleFa="پایش رشد WHO و نقاط عطف تکامل کودک"
-        descriptionFa="منحنی رسمی سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
+        descriptionFa="تقریب آموزشی جداول ماهانه سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
         accentTone="sky"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
@@ -153,7 +160,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     data-testid="growth-sex-boy"
-                    onClick={() => setSelectedSex('boy')}
+                    onClick={() => { if (selectedSex !== 'boy') { setSelectedSex('boy'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'boy'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
@@ -165,7 +172,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     data-testid="growth-sex-girl"
-                    onClick={() => setSelectedSex('girl')}
+                    onClick={() => { if (selectedSex !== 'girl') { setSelectedSex('girl'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'girl'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
@@ -183,6 +190,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     onClick={() => {
+                      if (metricId !== 'weight_for_age') setMeasuredValueText('');
                       setMetricId('weight_for_age');
                       setHeightMethodConfirmed(false);
                     }}
@@ -197,6 +205,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     onClick={() => {
+                      if (metricId !== 'height_for_age') setMeasuredValueText('');
                       setMetricId('height_for_age');
                       setHeightMethodConfirmed(false);
                     }}
@@ -223,7 +232,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   type="text"
                   inputMode="decimal"
                   value={ageMonthsText}
-                  onChange={(e) => setAgeMonthsText(e.target.value)}
+                  onChange={(e) => { setAgeMonthsText(e.target.value); setHeightMethodConfirmed(false); }}
                   placeholder="مثلاً 12"
                   className="mano-input mt-1.5 tabular-nums"
                 />
@@ -238,7 +247,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   type="text"
                   inputMode="decimal"
                   value={measuredValueText}
-                  onChange={(e) => setMeasuredValueText(e.target.value)}
+                  onChange={(e) => { setMeasuredValueText(e.target.value); setHeightMethodConfirmed(false); }}
                   placeholder={metricId === 'weight_for_age' ? 'مثلاً 9.5' : 'مثلاً 75.5'}
                   className="mano-input mt-1.5 tabular-nums"
                 />
@@ -260,11 +269,12 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                 <input
                   type="checkbox"
                   checked={heightMethodConfirmed}
+                  data-testid="growth-height-method-confirm"
                   onChange={(e) => setHeightMethodConfirmed(e.target.checked)}
                   className="mt-0.5 h-5 w-5 accent-[var(--mano-primary)]"
                 />
                 <span>
-                  تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و بالای ۲۴ ماه به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
+                  تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و از ۲۴ ماهگی به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
                 </span>
               </label>
             ) : null}

@@ -655,6 +655,28 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.match(syringeText, /mL/);
   assert.doesNotMatch(syringeText, /قطره استاندارد|۲۰\s*قطره|20\s*(?:drops|قطره)/, "Generic drops-per-mL conversions must not appear even on the drops formulation");
 
+  await openRoute(page, "growth", "growth-screen");
+  await page.getByTestId("growth-sex-boy").click();
+  await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
+  await page.getByTestId("growth-age-input").fill("23");
+  await page.getByTestId("growth-value-input").fill("84");
+  const method = page.getByTestId("growth-height-method-confirm");
+  const assessment = page.getByTestId("who-growth-assessment");
+  assert.equal(await page.getByTestId("who-growth-reference-segment").count(), 2, "Height curve must not bridge measurement methods");
+  assert.equal(await assessment.count(), 0, "Height requires method confirmation");
+  await method.check();
+  await assessment.waitFor();
+  await page.getByTestId("growth-age-input").fill("24");
+  assert.equal(await method.isChecked(), false, "Changing age must invalidate height method confirmation");
+  assert.equal(await assessment.count(), 0);
+  await method.check();
+  await assessment.waitFor();
+  await page.getByTestId("growth-value-input").fill("85");
+  assert.equal(await method.isChecked(), false, "Changing height invalidates the previous method confirmation");
+  await page.getByRole("button", { name: "وزن برای سن (kg)", exact: true }).click();
+  assert.equal(await page.getByTestId("growth-value-input").inputValue(), "", "Height must never be reused as weight");
+  assert.equal(await assessment.count(), 0);
+
   await openRoute(page, "home", "home-screen");
   for (const group of ["care", "tracking", "learn"]) {
     const details = page.getByTestId(`home-guide-group-${group}`);
