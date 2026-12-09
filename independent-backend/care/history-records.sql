@@ -72,4 +72,42 @@ CREATE POLICY followup_create ON followup_records FOR INSERT WITH CHECK (
 REVOKE ALL ON followup_records FROM PUBLIC;
 GRANT SELECT ON followup_records TO mano_care_app;
 GRANT INSERT(id,child_id,family_id,case_id,symptom_trend,adherence,action_level,note_text) ON followup_records TO mano_care_app;
+
+-- Family-only, append-only synthetic profile revisions. Original child and care card
+-- identity/age are not overwritten and nothing is shared with the pharmacy.
+CREATE TABLE IF NOT EXISTS child_profile_revisions (
+  id uuid PRIMARY KEY,
+  child_id uuid NOT NULL,
+  family_id uuid NOT NULL REFERENCES accounts,
+  profile_alias text NOT NULL CHECK(length(trim(profile_alias)) BETWEEN 1 AND 80),
+  birth_date date,
+  weight_grams integer CHECK(weight_grams BETWEEN 1 AND 300000),
+  weight_date date,
+  allergy_status text NOT NULL CHECK(allergy_status IN ('unknown','none_reported','reported')),
+  allergen text,
+  reaction text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY(child_id,family_id) REFERENCES children(id,family_id),
+  CHECK((weight_grams IS NULL) = (weight_date IS NULL)),
+  CHECK(birth_date IS NULL OR weight_date IS NULL OR weight_date >= birth_date),
+  CHECK((allergy_status='reported' AND allergen IS NOT NULL AND length(trim(allergen)) BETWEEN 1 AND 120
+      AND (reaction IS NULL OR length(trim(reaction)) BETWEEN 1 AND 240))
+    OR (allergy_status IN ('unknown','none_reported') AND allergen IS NULL AND reaction IS NULL))
+);
+CREATE INDEX IF NOT EXISTS child_profile_revisions_child_latest_idx ON child_profile_revisions(family_id,child_id,created_at DESC,id DESC);
+ALTER TABLE child_profile_revisions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE child_profile_revisions FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS child_profile_read ON child_profile_revisions;
+CREATE POLICY child_profile_read ON child_profile_revisions FOR SELECT USING (
+  family_id IN (SELECT id FROM actor() WHERE role='family')
+);
+DROP POLICY IF EXISTS child_profile_create ON child_profile_revisions;
+CREATE POLICY child_profile_create ON child_profile_revisions FOR INSERT WITH CHECK (
+  family_id IN (SELECT id FROM actor() WHERE role='family')
+);
+REVOKE ALL ON child_profile_revisions FROM PUBLIC, mano_care_app;
+GRANT SELECT ON child_profile_revisions TO mano_care_app;
+GRANT INSERT(id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction)
+  ON child_profile_revisions TO mano_care_app;
+
 COMMIT;
