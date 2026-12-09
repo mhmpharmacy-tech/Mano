@@ -34,7 +34,7 @@ def install(package, root, destination=None):
     items = {p["key"]: p for p in catalog["items"]}
     visible = set(items) - set(scope["excludedKeys"])
     conflicts |= {k for k,p in items.items() if p["sourceStatus"] == "conflict"}
-    seen_keys, seen_hashes, selected_keys = set(), set(), set()
+    seen_keys, seen_hashes, selected_keys, seen_pixels = set(), set(), set(), set()
     eligible, holds, files = [], [], {}
     def signature(key):
         p = items[key]
@@ -57,13 +57,16 @@ def install(package, root, destination=None):
             k, name, digest = s["key"], s["asset"], s["sha256"]
             require(k in keys and k not in selected_keys and all(s[f] is False for f in FLAGS), "invalid selected representative")
             selected_keys.add(k)
-            require(re.fullmatch(r"assets/[a-f0-9]{64}\\.(png|webp|jpg|jpeg)", name) and Path(name).stem == digest, "unsafe asset path")
+            require(re.fullmatch(r"assets/[a-f0-9]{64}[.](png|webp|jpg|jpeg)", name) and Path(name).stem == digest, "unsafe asset path")
             raw = z.read(name)
             require(sha(raw) == digest and digest not in seen_hashes and len(raw) <= 8*1024*1024, "invalid or duplicate asset")
             seen_hashes.add(digest)
             with Image.open(io.BytesIO(raw)) as im:
                 require(im.format in ("PNG","WEBP","JPEG") and list(im.size) == s["size"] and getattr(im,"n_frames",1) == 1, "invalid image")
                 im.load()
+                pixel_digest = sha(f"{im.width}x{im.height}:".encode() + im.convert("RGBA").tobytes())
+                require(pixel_digest not in seen_pixels, "duplicate decoded image")
+                seen_pixels.add(pixel_digest)
             reasons = []
             if keys & conflicts:
                 reasons.append("unresolved catalog identity")
