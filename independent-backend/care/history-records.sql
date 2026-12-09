@@ -97,7 +97,7 @@ CREATE TABLE IF NOT EXISTS child_profile_revisions (
 -- NULL distinguishes old single-allergy snapshots; new API writes an explicit list.
 ALTER TABLE child_profile_revisions ADD COLUMN IF NOT EXISTS allergies jsonb;
 CREATE OR REPLACE FUNCTION valid_profile_allergy_list(items jsonb, status text, first_allergen text, first_reaction text)
-RETURNS boolean LANGUAGE plpgsql IMMUTABLE SET search_path = pg_catalog AS $
+RETURNS boolean LANGUAGE plpgsql IMMUTABLE SET search_path = pg_catalog AS $allergy_list$
 DECLARE item jsonb;
 BEGIN
   IF items IS NULL THEN RETURN true; END IF;
@@ -115,7 +115,7 @@ BEGIN
   END LOOP;
   RETURN (items->0->>'allergen') IS NOT DISTINCT FROM first_allergen
     AND (items->0->>'reaction') IS NOT DISTINCT FROM first_reaction;
-END $;
+END $allergy_list$;
 ALTER TABLE child_profile_revisions DROP CONSTRAINT IF EXISTS child_profile_allergies_valid;
 ALTER TABLE child_profile_revisions ADD CONSTRAINT child_profile_allergies_valid
   CHECK (mano_care.valid_profile_allergy_list(allergies,allergy_status,allergen,reaction));
