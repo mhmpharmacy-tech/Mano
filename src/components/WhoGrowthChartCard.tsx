@@ -21,7 +21,10 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   assessment,
   historyPoints,
 }) => {
-  const curves = buildWhoCurves(metricId, sex, 0, 60, 2);
+  // Separate supine length and standing height so no line or band bridges the method change.
+  const segments = metricId === 'height_for_age'
+    ? [buildWhoCurves(metricId, sex, 0, 23.999999, 2), buildWhoCurves(metricId, sex, 24, 60, 2)]
+    : [buildWhoCurves(metricId, sex, 0, 60, 2)];
 
   const width = 620;
   const height = 280;
@@ -32,7 +35,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
 
-  const allVals = [...curves.p3, ...curves.p97];
+  const allVals = segments.flatMap(curves => [...curves.p3, ...curves.p97]);
   if (assessment) allVals.push(assessment.measuredValue);
   historyPoints
     .filter((h) => h.metricId === metricId && h.sex === sex)
@@ -45,7 +48,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   const xForMonth = (m: number) => padLeft + (m / 60) * plotW;
   const yForVal = (v: number) => padTop + plotH - ((v - minVal) / valRange) * plotH;
 
-  const buildPath = (arr: number[]) =>
+  const buildPath = (curves: ReturnType<typeof buildWhoCurves>, arr: number[]) =>
     arr
       .map((v, idx) => {
         const m = curves.agesMonths[idx];
@@ -53,7 +56,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
       })
       .join(' ');
 
-  const areaP15P85 = [
+  const areaP15P85 = (curves: ReturnType<typeof buildWhoCurves>) => [
     ...curves.p85.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xForMonth(curves.agesMonths[i]).toFixed(1)} ${yForVal(v).toFixed(1)}`),
     ...[...curves.p15]
       .reverse()
@@ -81,7 +84,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
             {sex === 'boy' ? 'پسر' : 'دختر'})
           </h3>
           <p className="text-xs text-[var(--mano-muted)]">
-            خطوط P3 تا P97 · ناحیه سبز: محدوده میانی P15–P85 · قضاوت رشد بر پایه روند چندنوبته است
+            تقریب آموزشی جداول ماهانه LMS · خطوط P3 تا P97 · ناحیه سبز: P15–P85 · قضاوت رشد بر پایه روند چندنوبته است
           </p>
         </div>
       </div>
@@ -141,30 +144,34 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
             </g>
           ) : null}
 
-          {/* P15-P85 Shaded Band */}
-          <path d={areaP15P85} className="fill-[var(--mano-success)]/15" />
-
-          {/* Curves P3, P50, P97 */}
-          <path
-            d={buildPath(curves.p3)}
-            fill="none"
-            className="stroke-[var(--mano-danger)]/70"
-            strokeWidth="1.5"
-            strokeDasharray="4 3"
-          />
-          <path
-            d={buildPath(curves.p50)}
-            fill="none"
-            className="stroke-[var(--mano-success)]"
-            strokeWidth="2.2"
-          />
-          <path
-            d={buildPath(curves.p97)}
-            fill="none"
-            className="stroke-[var(--mano-gold)]/75"
-            strokeWidth="1.5"
-            strokeDasharray="4 3"
-          />
+          {segments.map((curves, index) => (
+            <g key={index} data-testid="who-growth-reference-segment">
+              {/* P15-P85 Shaded Band */}
+              <path d={areaP15P85(curves)} className="fill-[var(--mano-success)]/15" />
+    
+              {/* Curves P3, P50, P97 */}
+              <path
+                d={buildPath(curves, curves.p3)}
+                fill="none"
+                className="stroke-[var(--mano-danger)]/70"
+                strokeWidth="1.5"
+                strokeDasharray="4 3"
+              />
+              <path
+                d={buildPath(curves, curves.p50)}
+                fill="none"
+                className="stroke-[var(--mano-success)]"
+                strokeWidth="2.2"
+              />
+              <path
+                d={buildPath(curves, curves.p97)}
+                fill="none"
+                className="stroke-[var(--mano-gold)]/75"
+                strokeWidth="1.5"
+                strokeDasharray="4 3"
+              />
+            </g>
+          ))}
 
           {/* X-axis months */}
           {xMonthsTicks.map((m) => (
