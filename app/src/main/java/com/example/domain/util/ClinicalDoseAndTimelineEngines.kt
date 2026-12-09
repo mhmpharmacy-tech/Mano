@@ -127,7 +127,7 @@ data class ClinicalDoseCalculationResult(
   val recommendedMl: Float,
   val minSafeMl: Float,
   val maxSafeMl: Float,
-  val recommendedMg: Int,
+  val recommendedMg: Float,
   val alertSeverity: AlertSeverity,
   val alertTitleFa: String,
   val alertBodyFa: String,
@@ -191,7 +191,7 @@ object LiquidDoseVisualizerEngine {
       recommendedMl = 0f,
       minSafeMl = 0f,
       maxSafeMl = 0f,
-      recommendedMg = 0,
+      recommendedMg = 0f,
       alertSeverity = AlertSeverity.CAUTION,
       alertTitleFa = title,
       alertBodyFa = body,
@@ -209,7 +209,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = 0f,
         minSafeMl = 0f,
         maxSafeMl = 0f,
-        recommendedMg = 0,
+        recommendedMg = 0f,
         alertSeverity = AlertSeverity.CAUTION,
         alertTitleFa = "سن کودک برای بررسی ایمنی ضروری است",
         alertBodyFa = "پیش از نمایش حجم روی سرنگ، سن کودک را به ماه وارد کنید تا منع سنی (مثل زیر ۳ یا ۶ ماه) بررسی شود.",
@@ -224,7 +224,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = 0f,
         minSafeMl = 0f,
         maxSafeMl = 0f,
-        recommendedMg = 0,
+        recommendedMg = 0f,
         alertSeverity = AlertSeverity.DANGER,
         alertTitleFa = "محدودیت سنی — نیازمند نظر پزشک",
         alertBodyFa = "برای کودک زیر ${PersianNormalizer.toPersianDigits(formulation.minSafeAgeMonths.toString())} ماه، محاسبه خانگی این فرآورده قفل است؛ حتماً با پزشک یا داروساز مشورت کنید.",
@@ -239,7 +239,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = 0f,
         minSafeMl = 0f,
         maxSafeMl = 0f,
-        recommendedMg = 0,
+        recommendedMg = 0f,
         alertSeverity = AlertSeverity.CAUTION,
         alertTitleFa = "وزن معتبر کودک ثبت نشده است",
         alertBodyFa = "برای نمایش محدوده آموزشی بر حسب میلی‌لیتر، وزن دقیق کودک (کیلوگرم) را وارد کنید.",
@@ -256,7 +256,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = targetMl,
         minSafeMl = targetMl,
         maxSafeMl = targetMl,
-        recommendedMg = targetMg.roundToInt(),
+        recommendedMg = targetMg,
         alertSeverity = AlertSeverity.INFO,
         alertTitleFa = "الگوی آموزشی ستیریزین بر اساس رده سنی",
         alertBodyFa = "این مقدار صرفاً نمایش آموزشی استاندارد بر اساس غلظت ۵mg/5mL است و جایگزین دستور پزشک یا داروساز نیست.",
@@ -284,7 +284,7 @@ object LiquidDoseVisualizerEngine {
     val recMl = (targetTick * stepMl).toFloat()
     val minMl = (lowerTick * stepMl).toFloat()
     val maxMl = (representableUpperTick * stepMl).toFloat()
-    val actualMg = (recMl * effectiveMgPerMl).roundToInt()
+    val actualMg = ((recMl * effectiveMgPerMl) * 10f).roundToInt() / 10f
 
     return ClinicalDoseCalculationResult(
       formulation = formulation,
