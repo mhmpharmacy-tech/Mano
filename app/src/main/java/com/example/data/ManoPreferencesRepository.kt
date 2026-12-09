@@ -56,6 +56,7 @@ class ManoPreferencesRepository(private val context: Context) {
   private val keyOnboardingDone = booleanPreferencesKey("onboarding_done")
   private val keySelectedAgeBand = stringPreferencesKey("selected_age_band")
   private val keyChildProfile = stringPreferencesKey("child_profile_demo")
+  private val keyChildG6pdStatus = stringPreferencesKey("child_g6pd_status")
   private val keyChildHeightCm = doublePreferencesKey("child_height_cm")
   private val keyChildBirthDateEpochMs = longPreferencesKey("child_birth_date_epoch_ms")
   private val keyBookmarks = stringSetPreferencesKey("bookmarked_slugs")
@@ -113,6 +114,9 @@ class ManoPreferencesRepository(private val context: Context) {
         runCatching { json.decodeFromString<ChildProfileDemo>(raw) }.getOrNull()
       }
     }
+
+  val childG6pdStatusId: Flow<String?> =
+    context.manoDataStore.data.map { prefs -> prefs[keyChildG6pdStatus] }
 
   val childHeightCm: Flow<Double?> =
     context.manoDataStore.data.map { prefs -> prefs[keyChildHeightCm] }
@@ -509,12 +513,19 @@ class ManoPreferencesRepository(private val context: Context) {
     }
   }
 
+  suspend fun setChildG6pdStatusId(statusId: String) {
+    context.manoDataStore.edit { prefs ->
+      prefs[keyChildG6pdStatus] = statusId
+    }
+  }
+
   suspend fun eraseAllLocalHealthData() {
     context.manoDataStore.edit { prefs ->
       clearScopedOfflineHealthData(prefs)
       prefs.remove(keySelectedAgeBand)
       prefs[keyVaccineReminderSettings] = json.encodeToString(VaccineReminderSettings.serializer(), VaccineReminderSettings(enabled = false))
       prefs.remove(keyChildProfile)
+      prefs.remove(keyChildG6pdStatus)
       prefs.remove(keyChildHeightCm)
       prefs.remove(keyChildBirthDateEpochMs)
       prefs.remove(keyOfflineQuestions)

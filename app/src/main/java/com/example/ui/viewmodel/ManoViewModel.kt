@@ -40,6 +40,7 @@ import com.example.domain.model.TreatmentMedicationItem
 import com.example.domain.model.TriageEvaluationResult
 import com.example.domain.model.VaccineRecord
 import com.example.domain.model.VaccineReminderSettings
+import com.example.domain.util.ChildG6pdStatus
 import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
@@ -127,6 +128,10 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     prefs.selectedAgeBand.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
   val localChildProfile: StateFlow<ChildProfileDemo?> =
     prefs.childProfile.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+  val childG6pdStatus: StateFlow<ChildG6pdStatus> =
+    prefs.childG6pdStatusId
+      .map { ChildG6pdStatus.fromId(it) }
+      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ChildG6pdStatus.UNKNOWN)
   val localFeverLogs: StateFlow<List<TimelineTempPoint>> =
     prefs.localFeverLogs.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
   val localDoseLogs: StateFlow<List<TimelineDosePoint>> =
@@ -968,6 +973,13 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
       prefs.setSelectedAgeBand(ageBand)
       if (parsedBirthMs != null) prefs.setChildBirthDateEpochMs(parsedBirthMs)
       showToast("پروفایل کودک روی دستگاه ذخیره شد.")
+    }
+  }
+
+  fun setChildG6pdStatus(status: ChildG6pdStatus) {
+    viewModelScope.launch {
+      prefs.setChildG6pdStatusId(status.id)
+      showToast("وضعیت فاویسم (G6PD) در برگه ویزیت به‌روزرسانی شد.")
     }
   }
 

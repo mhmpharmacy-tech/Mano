@@ -336,6 +336,9 @@ fun HomeScreen(
   // Opt-in from ManoApp; legacy home remains available for regression tests.
   useCareHomeDesign: Boolean = false,
   childProfile: ChildProfileDemo? = null,
+  g6pdShieldEnabled: Boolean? = null,
+  treatmentPlanMedNamesFa: List<String> = emptyList(),
+  onToggleG6pdShield: ((Boolean) -> Unit)? = null,
 ) {
   if (useCareHomeDesign) {
     ManoCareHomeScreen(
@@ -362,6 +365,9 @@ fun HomeScreen(
       onTreatmentPlan = onNavigateTreatmentPlan,
       onFaq = onNavigateFaq,
       onOpenGlobalSearch = onOpenGlobalSearch,
+      g6pdShieldEnabled = g6pdShieldEnabled,
+      treatmentPlanMedNamesFa = treatmentPlanMedNamesFa,
+      onToggleG6pdShield = onToggleG6pdShield,
       scrollToTopTrigger = scrollToTopTrigger,
     )
     return

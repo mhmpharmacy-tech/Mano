@@ -67,6 +67,7 @@ import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PersonOutline
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
@@ -208,6 +209,7 @@ import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.SkyCare
 import com.example.ui.navigation.AskPharmacistRoute
 import com.example.ui.navigation.CareCardsRoute
+import com.example.ui.navigation.ClinicalVisitSheetRoute
 import com.example.ui.navigation.DevicesRoute
 import com.example.ui.navigation.FaqRoute
 import com.example.ui.navigation.FeverDoseCalculatorRoute
@@ -232,6 +234,7 @@ import com.example.ui.navigation.TreatmentPlanRoute
 import com.example.ui.navigation.VaccinesRoute
 import com.example.ui.screens.AskPharmacistScreen
 import com.example.ui.screens.CareCardsScreen
+import com.example.ui.screens.ClinicalVisitSheetScreen
 import com.example.ui.screens.DevicesScreen
 import com.example.ui.screens.FaqScreen
 import com.example.ui.screens.FeverDoseCalculatorScreen
@@ -329,6 +332,25 @@ fun ManoApp(
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
   val localChildProfile by viewModel.localChildProfile.collectAsStateWithLifecycle()
+  val childG6pdStatus by viewModel.childG6pdStatus.collectAsStateWithLifecycle()
+  val effectiveG6pdShieldEnabled =
+    childG6pdStatus == com.example.domain.util.ChildG6pdStatus.CONFIRMED_DEFICIENT ||
+      (childG6pdStatus == com.example.domain.util.ChildG6pdStatus.UNKNOWN &&
+        com.example.ui.components.G6pdActiveShieldEngine.isEnabled(context))
+  fun toggleG6pdShieldSynced(enabled: Boolean) {
+    com.example.ui.components.G6pdActiveShieldEngine.setEnabled(context, enabled)
+    viewModel.setChildG6pdStatus(
+      if (enabled) com.example.domain.util.ChildG6pdStatus.CONFIRMED_DEFICIENT
+      else com.example.domain.util.ChildG6pdStatus.UNKNOWN,
+    )
+    viewModel.showToast(
+      if (enabled) {
+        "سپر فعال فاویسم (G6PD) روشن شد — هشدار خودکار در خانه، کمد دارویی و برگه ویزیت فعال است."
+      } else {
+        "سپر فعال فاویسم (G6PD) غیرفعال شد."
+      },
+    )
+  }
   val localFeverLogs by viewModel.localFeverLogs.collectAsStateWithLifecycle()
   val localDoseLogs by viewModel.localDoseLogs.collectAsStateWithLifecycle()
   val checkedMilestoneIds by viewModel.checkedMilestoneIds.collectAsStateWithLifecycle()
@@ -875,6 +897,7 @@ fun ManoApp(
 
           val drawerLinks =
             listOf(
+              DrawerNavItem("برگه قابل چاپ ویزیت کودک (G6PD و حساسیت)", Icons.Rounded.Print, ClinicalVisitSheetRoute, TopicAccentRole.CORAL, PediatricIconKind.SAFETY_SHIELD, testTag = "drawer_visit_sheet_item"),
               DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
               DrawerNavItem("بررسی ساختاریافته آزمایش کودک", Icons.AutoMirrored.Rounded.Assignment, LabsRoute, TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB, testTag = "drawer_labs_item"),
               DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.PLUM, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
@@ -898,6 +921,7 @@ fun ManoApp(
           drawerLinks.forEach { item ->
             val isItemSelected =
               when (item.route) {
+                is ClinicalVisitSheetRoute -> currentDest?.hasRoute<ClinicalVisitSheetRoute>() == true
                 is CareCardsRoute -> currentDest?.hasRoute<CareCardsRoute>() == true
                 is LabsRoute -> currentDest?.hasRoute<LabsRoute>() == true
                 is TreatmentPlanRoute -> currentDest?.hasRoute<TreatmentPlanRoute>() == true
@@ -1435,6 +1459,11 @@ fun ManoApp(
                   hapticIntensity = hapticIntensity,
                   onNavigateTreatmentPlan = { navController.navigate(TreatmentPlanRoute) { launchSingleTop = true } },
                   treatmentPlanMedCount = treatmentPlan.medications.size,
+                  treatmentPlanMedNamesFa = remember(treatmentPlan.medications) {
+                    treatmentPlan.medications.map { it.nameWithStrengthFa }
+                  },
+                  g6pdShieldEnabled = effectiveG6pdShieldEnabled,
+                  onToggleG6pdShield = ::toggleG6pdShieldSynced,
                   onNavigateFaq = { navController.navigate(FaqRoute()) { launchSingleTop = true } },
                 )
               }
@@ -2053,6 +2082,7 @@ fun ManoApp(
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
                   onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
+                  onOpenVisitSheet = { navController.navigate(ClinicalVisitSheetRoute) { launchSingleTop = true } },
                 )
               }
 
@@ -2146,6 +2176,35 @@ fun ManoApp(
                   isSyncingOfflineQueue = isSyncingOfflineQueue,
                   onRetryCloudSync = { cloudVm?.retryChildProfileSync() },
                   profileSyncDiagnostic = profileSyncDiagnostic,
+                  onOpenVisitSheet = { navController.navigate(ClinicalVisitSheetRoute) { launchSingleTop = true } },
+                  g6pdShieldEnabled = effectiveG6pdShieldEnabled,
+                  treatmentPlanMedNamesFa = remember(treatmentPlan.medications) {
+                    treatmentPlan.medications.map { it.nameWithStrengthFa }
+                  },
+                  onToggleG6pdShield = ::toggleG6pdShieldSynced,
+                )
+              }
+
+              composable<ClinicalVisitSheetRoute> {
+                ClinicalVisitSheetScreen(
+                  profile = effectiveChildProfile,
+                  g6pdStatus = childG6pdStatus,
+                  onSelectG6pdStatus = { status ->
+                    viewModel.setChildG6pdStatus(status)
+                    com.example.ui.components.G6pdActiveShieldEngine.setEnabled(
+                      context,
+                      status == com.example.domain.util.ChildG6pdStatus.CONFIRMED_DEFICIENT,
+                    )
+                  },
+                  timelineSnapshot = timelineSnapshot,
+                  treatmentPlan = treatmentPlan,
+                  heightCmText = effectiveChildHeightCm,
+                  birthDateEpochMs = resolvedChildBirthDateEpochMs,
+                  recentSyrupScans = effectiveSyrupScans,
+                  recentLabReviews = if (currentUser == null) savedLabReviews else emptyList(),
+                  recentVisitDrafts = effectiveSavedVisitDrafts,
+                  onOpenMyChildProfile = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
+                  onShowFeedback = viewModel::showToast,
                 )
               }
 

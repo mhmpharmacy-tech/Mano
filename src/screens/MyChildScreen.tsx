@@ -1,6 +1,6 @@
 import {LabRangeWorksheet} from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
   Baby,
@@ -30,12 +30,30 @@ import { formatPersianDate, parseFlexibleDateToEpochMs } from '../domain/vaccina
 import { getArticleBySlug, getMedicationBySlug } from '../data/contentRepository.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
+import {
+  auditSavedMedicationsForG6pd,
+  detectG6pdProfileHint,
+  loadG6pdShieldEnabled,
+  saveG6pdShieldEnabled,
+} from '../domain/g6pdActiveShield.ts';
+import {
+  type HomeAuditItemState,
+  evaluateHomeReadiness,
+  loadHomeAuditStates,
+  resetHomeAuditStates,
+  saveHomeAuditStates,
+} from '../domain/g6pdHouseholdAudit.ts';
+import { loadHomeMedicineCabinet } from '../domain/homeMedicineCabinet.ts';
+import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { LocalBackupPanel } from '../components/LocalBackupPanel.tsx';
 import { OnlineAccountPanel } from '../components/OnlineAccountPanel.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
+import { HeroG6pdShieldStrip } from '../components/HeroG6pdShieldStrip.tsx';
+import { G6pdQuickCheckModal } from '../components/G6pdQuickCheckModal.tsx';
+import { G6pdHouseholdAuditModal } from '../components/G6pdHouseholdAuditModal.tsx';
 
 const EXACT_AGE_MONTH_PRESETS = [2, 6, 12, 18, 24, 36, 60] as const;
 const NO_ALLERGY_LABEL_FA = 'فاقد حساسیت دارویی';
@@ -95,6 +113,7 @@ const LegacyMyChildScreen: React.FC = () => {
     toggleBookmark,
     clearAllSavedLocalData,
     navigate,
+    notify,
   } = useMano();
 
   const [aliasFa, setAliasFa] = useState(childProfile.aliasFa);
@@ -117,24 +136,66 @@ const LegacyMyChildScreen: React.FC = () => {
   const [ageError, setAgeError] = useState<string | null>(null);
   const [weightError, setWeightError] = useState<string | null>(null);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
+  const [g6pdModalOpen, setG6pdModalOpen] = useState(false);
+  const [householdAuditOpen, setHouseholdAuditOpen] = useState(false);
   const [noteComposerOpen, setNoteComposerOpen] = useState(false);
   const [noteTitleFa, setNoteTitleFa] = useState('');
   const [noteBodyFa, setNoteBodyFa] = useState('');
   const aliasInputRef = useRef<HTMLInputElement>(null);
 
-  // Reset only when the saved profile fields change, not on unrelated store renders.
-  // A guarded render-phase adjustment keeps the editor in sync before children render.
-  const savedProfileKey = JSON.stringify([
-    childProfile.id, childProfile.aliasFa, childProfile.ageMonthsExact,
-    activeBirthEpochMs, childProfile.sex, childProfile.weightKgText,
-    childProfile.allergiesFa, childProfile.pastMedicalHistoryFa, childProfile.currentMedsFa,
-  ]);
-  const [previousProfileKey, setPreviousProfileKey] = useState(savedProfileKey);
-  if (savedProfileKey !== previousProfileKey) {
-    setPreviousProfileKey(savedProfileKey);
-    setClearBirthDate(false);
-    setAgeError(null);
-    setWeightError(null);
+  const safetyTick = useSafetyClock();
+  const g6pdShieldEnabled = useMemo(() => loadG6pdShieldEnabled(), [safetyTick]);
+  const [householdAuditStates, setHouseholdAuditStates] = useState<Record<string, HomeAuditItemState>>(
+    () => loadHomeAuditStates(),
+  );
+  const homeReadinessSummary = useMemo(
+    () => evaluateHomeReadiness(householdAuditStates),
+    [householdAuditStates],
+  );
+  const profileG6pdHint = useMemo(
+    () =>
+      detectG6pdProfileHint(
+        [childProfile.allergiesFa, childProfile.pastMedicalHistoryFa ?? ''].filter(Boolean).join(' '),
+        childProfile.currentMedsFa,
+      ),
+    [childProfile.allergiesFa, childProfile.pastMedicalHistoryFa, childProfile.currentMedsFa],
+  );
+  const treatmentMedNamesFa = useMemo(
+    () => treatmentPlan.medications.map((med) => med.nameWithStrengthFa),
+    [treatmentPlan.medications],
+  );
+  const flaggedSavedG6pdCount = useMemo(() => {
+    if (!g6pdShieldEnabled) return 0;
+    return auditSavedMedicationsForG6pd({
+      cabinetItems: loadHomeMedicineCabinet(),
+      treatmentMedNamesFa,
+      currentMedsFa: childProfile.currentMedsFa,
+    }).filter((item) => item.severity === 'critical' || item.severity === 'caution').length;
+  }, [g6pdShieldEnabled, safetyTick, treatmentMedNamesFa, childProfile.currentMedsFa]);
+
+  const handleToggleG6pdShield = (next: boolean) => {
+    saveG6pdShieldEnabled(next);
+    notify(
+      next
+        ? 'سپر فعال فاویسم (G6PD) روشن شد — هشدار خودکار در پرونده کودک، کمد دارویی و برگه ویزیت فعال است.'
+        : 'سپر فعال فاویسم (G6PD) غیرفعال شد.',
+      next ? 'success' : 'info',
+    );
+  };
+
+  const handleSetHouseholdAuditItem = (itemId: string, state: HomeAuditItemState) => {
+    setHouseholdAuditStates((prev) => {
+      const next = { ...prev, [itemId]: state };
+      return saveHomeAuditStates(next);
+    });
+  };
+
+  const handleResetHouseholdAudit = () => {
+    setHouseholdAuditStates(resetHomeAuditStates());
+    notify('چک‌لیست پایش محرک‌های خانگی بازنشانی شد.', 'info');
+  };
+
+  useEffect(() => {
     setAliasFa(childProfile.aliasFa);
     setAgeMonthsStr(
       childProfile.ageMonthsExact !== null && childProfile.ageMonthsExact !== undefined
@@ -147,7 +208,7 @@ const LegacyMyChildScreen: React.FC = () => {
     setAllergiesFa(childProfile.allergiesFa);
     setPastMedicalHistoryFa(childProfile.pastMedicalHistoryFa ?? '');
     setCurrentMedsFa(childProfile.currentMedsFa ?? '');
-  }
+  }, [childProfile, activeBirthEpochMs]);
 
   const currentAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   const hasBirthDate = childProfile.birthDateEpochMs != null || vaccineBirthDateEpochMs != null;
@@ -354,6 +415,19 @@ const LegacyMyChildScreen: React.FC = () => {
         ) : null}
       </section>
 
+      {/* Relocated G6PD Favism Safety Hub (Toggle + Drug Check + Home & Food Audit) */}
+      <section aria-label="سپر ایمنی فاویسم (G6PD)" data-testid="child-g6pd-safety-hub">
+        <HeroG6pdShieldStrip
+          shieldEnabled={g6pdShieldEnabled}
+          profileHintDetected={profileG6pdHint}
+          flaggedSavedCount={flaggedSavedG6pdCount}
+          homeReadinessSummary={homeReadinessSummary}
+          onToggleShield={handleToggleG6pdShield}
+          onOpenQuickCheck={() => setG6pdModalOpen(true)}
+          onOpenHouseholdAudit={() => setHouseholdAuditOpen(true)}
+        />
+      </section>
+
       {/* 2x2 Child Profile Quick Access Hub */}
       <section aria-label="دسترسی سریع بخش‌های پرونده" data-testid="child-quick-hub" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <button
@@ -380,7 +454,7 @@ const LegacyMyChildScreen: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => navigate({ name: 'medicines' })}
+          onClick={() => setG6pdModalOpen(true)}
           data-testid="child-hub-allergies"
           className="group flex min-h-[76px] items-center justify-between gap-3 rounded-[20px] bg-[var(--mano-surface-soft)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-danger-soft)]/45"
         >
@@ -391,7 +465,7 @@ const LegacyMyChildScreen: React.FC = () => {
             <div className="min-w-0">
               <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">آلرژی‌ها و فاویسم</div>
               <div className="mt-0.5 truncate text-xs text-[var(--mano-muted)]">
-                {childProfile.allergiesFa.trim() || 'موارد حساسیت و بررسی سپر G6PD'}
+                {childProfile.allergiesFa.trim() || 'بررسی فوری دارو و سپر G6PD'}
               </div>
             </div>
           </div>
@@ -823,7 +897,7 @@ const LegacyMyChildScreen: React.FC = () => {
           className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-6 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
         >
           <Save className="h-4 w-4" />
-          <span>ذخیره مشخصات کودک</span>
+          <span>ذخیره پرونده کامل کودک</span>
         </button>
       </form>
 
@@ -998,6 +1072,22 @@ const LegacyMyChildScreen: React.FC = () => {
       </section>
 
       <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
+      <G6pdQuickCheckModal
+        open={g6pdModalOpen}
+        shieldEnabled={g6pdShieldEnabled}
+        currentMedsFa={childProfile.currentMedsFa}
+        treatmentMedNamesFa={treatmentMedNamesFa}
+        onToggleShield={handleToggleG6pdShield}
+        onClose={() => setG6pdModalOpen(false)}
+      />
+      <G6pdHouseholdAuditModal
+        open={householdAuditOpen}
+        auditStates={householdAuditStates}
+        readiness={homeReadinessSummary}
+        onSetItemState={handleSetHouseholdAuditItem}
+        onResetAudit={handleResetHouseholdAudit}
+        onClose={() => setHouseholdAuditOpen(false)}
+      />
     </div>
   );
 };

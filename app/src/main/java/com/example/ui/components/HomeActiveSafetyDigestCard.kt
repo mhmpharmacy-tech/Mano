@@ -46,12 +46,13 @@ private data class DigestAlertRow(
 fun HomeActiveSafetyDigestCard(
   onOpenMedicines: () -> Unit,
   onOpenSymptoms: () -> Unit,
+  g6pdShieldEnabledOverride: Boolean? = null,
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
   val context = LocalContext.current
 
-  val (urgent, caution, active) = remember {
+  val (urgent, caution, active) = remember(g6pdShieldEnabledOverride) {
     val now = System.currentTimeMillis()
     val toFa = SuspensionDiscardTrackerEngine::toPersianDigits
     val suspensions = SuspensionDiscardTrackerEngine.loadFromPreferences(context)
@@ -59,7 +60,7 @@ fun HomeActiveSafetyDigestCard(
     val cabinetItems = HomeMedicineCabinetEngine.loadFromPreferences(context)
     val cabinetAudit = HomeMedicineCabinetEngine.audit(cabinetItems, now)
     val latestOrs = PediatricOrsEngine.loadLatestFromPreferences(context, now)
-    val g6pdEnabled = G6pdActiveShieldEngine.isEnabled(context)
+    val g6pdEnabled = g6pdShieldEnabledOverride ?: G6pdActiveShieldEngine.isEnabled(context)
     val g6pdFlags = G6pdActiveShieldEngine.auditCabinet(cabinetItems, g6pdEnabled)
 
     val urgentList = mutableListOf<DigestAlertRow>()
