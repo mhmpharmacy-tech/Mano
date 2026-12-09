@@ -42,8 +42,12 @@ function optionalProfileDate(value) {
 
 export async function addChildProfileRevision(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
-  fields(body, ['id','childId','profileAlias','birthDate','weightGrams','weightDate','allergyStatus','allergies']);
+  fields(body, ['id','childId','profileAlias','birthDate','exactAgeMonths','weightGrams','weightDate','allergyStatus','allergies','pastHistoryStatus','pastMedicalHistory']);
   const birth = optionalProfileDate(body.birthDate);
+  if (body.exactAgeMonths !== null) {
+    requireValue(Number.isInteger(body.exactAgeMonths) && body.exactAgeMonths >= 0 && body.exactAgeMonths <= 215);
+  }
+  const exactAgeMonths = body.exactAgeMonths;
   const measured = optionalProfileDate(body.weightDate);
   const grams = body.weightGrams;
   requireValue((grams === null && measured === null) ||
@@ -56,18 +60,27 @@ export async function addChildProfileRevision(client, actor, body) {
     return {allergen:textField(item.allergen,120),reaction:item.reaction === null ? null : textField(item.reaction,240)};
   });
   requireValue(new Set(allergies.map(item=>item.allergen.normalize('NFKC').toLocaleLowerCase('fa-IR'))).size===allergies.length);
+  requireValue(['unknown','none_reported','reported'].includes(body.pastHistoryStatus));
+  let pastMedicalHistory = null;
+  if (body.pastHistoryStatus === 'reported') {
+    pastMedicalHistory = textField(body.pastMedicalHistory, 600);
+  } else {
+    requireValue(body.pastMedicalHistory === null);
+  }
   const allergen = allergies[0]?.allergen ?? null;
   const reaction = allergies[0]?.reaction ?? null;
-  const values = [idField(body.id),idField(body.childId),actor.id,textField(body.profileAlias,80),birth,grams,measured,body.allergyStatus,allergen,reaction,JSON.stringify(allergies)];
+  const values = [idField(body.id),idField(body.childId),actor.id,textField(body.profileAlias,80),birth,exactAgeMonths,grams,measured,body.allergyStatus,allergen,reaction,JSON.stringify(allergies),body.pastHistoryStatus,pastMedicalHistory];
   const inserted = await client.query(`INSERT INTO mano_care.child_profile_revisions
-    (id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction,allergies)
-    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8,$9,$10,$11::jsonb FROM mano_care.children c
+    (id,child_id,family_id,profile_alias,birth_date,exact_age_months,weight_grams,weight_date,allergy_status,allergen,reaction,allergies,past_history_status,past_medical_history)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14 FROM mano_care.children c
     WHERE c.id=$2 AND c.family_id=$3 ON CONFLICT(id) DO NOTHING`, values);
   await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.child_profile_revisions
     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND profile_alias=$4
-    AND birth_date IS NOT DISTINCT FROM $5::date AND weight_grams IS NOT DISTINCT FROM $6::integer
-    AND weight_date IS NOT DISTINCT FROM $7::date AND allergy_status=$8
-    AND allergen IS NOT DISTINCT FROM $9::text AND reaction IS NOT DISTINCT FROM $10::text AND allergies=$11::jsonb`,values);
+    AND birth_date IS NOT DISTINCT FROM $5::date AND exact_age_months IS NOT DISTINCT FROM $6::integer
+    AND weight_grams IS NOT DISTINCT FROM $7::integer
+    AND weight_date IS NOT DISTINCT FROM $8::date AND allergy_status=$9
+    AND allergen IS NOT DISTINCT FROM $10::text AND reaction IS NOT DISTINCT FROM $11::text AND allergies=$12::jsonb
+    AND past_history_status=$13 AND past_medical_history IS NOT DISTINCT FROM $14::text`,values);
 }
 
 export async function addChildTrackingRecord(client, actor, body) {
@@ -267,11 +280,14 @@ export async function workspace(client, actor) {
     WHERE ($1::text='family' AND r.family_id=$2::uuid)
        OR ($1::text='pharmacist' AND linked.pharmacy_id=$3::uuid AND linked.withdrawn_at IS NULL)
     ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.role,actor.id,actor.pharmacy_id??null])).rows;
-  const profileRevisions = actor.role === 'family' ? (await client.query(`SELECT id,"childId","profileAlias","birthDate","weightGrams","weightDate","allergyStatus",allergen,reaction,allergies,"legacyAllergySnapshot","createdAt"
+  const profileRevisions = actor.role === 'family' ? (await client.query(`SELECT id,"childId","profileAlias","birthDate","exactAgeMonths","weightGrams","weightDate","allergyStatus",allergen,reaction,allergies,"legacyAllergySnapshot","pastHistoryStatus","pastMedicalHistory","createdAt"
     FROM (SELECT id,child_id AS "childId",profile_alias AS "profileAlias",birth_date::text AS "birthDate",
+      exact_age_months AS "exactAgeMonths",
       weight_grams AS "weightGrams",weight_date::text AS "weightDate",allergy_status AS "allergyStatus",allergen,reaction,
       COALESCE(allergies,CASE WHEN allergy_status='reported' THEN jsonb_build_array(jsonb_build_object('allergen',allergen,'reaction',reaction)) ELSE '[]'::jsonb END) AS allergies,
       allergies IS NULL AS "legacyAllergySnapshot",
+      past_history_status AS "pastHistoryStatus",
+      past_medical_history AS "pastMedicalHistory",
       created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
       FROM mano_care.child_profile_revisions WHERE family_id=$1) recent
     WHERE rank<=5 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];

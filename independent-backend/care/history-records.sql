@@ -96,6 +96,9 @@ CREATE TABLE IF NOT EXISTS child_profile_revisions (
 );
 -- NULL distinguishes old single-allergy snapshots; new API writes an explicit list.
 ALTER TABLE child_profile_revisions ADD COLUMN IF NOT EXISTS allergies jsonb;
+ALTER TABLE child_profile_revisions ADD COLUMN IF NOT EXISTS exact_age_months integer;
+ALTER TABLE child_profile_revisions ADD COLUMN IF NOT EXISTS past_history_status text NOT NULL DEFAULT 'unknown';
+ALTER TABLE child_profile_revisions ADD COLUMN IF NOT EXISTS past_medical_history text;
 CREATE OR REPLACE FUNCTION valid_profile_allergy_list(items jsonb, status text, first_allergen text, first_reaction text)
 RETURNS boolean LANGUAGE plpgsql IMMUTABLE SET search_path = pg_catalog AS $allergy_list$
 DECLARE item jsonb;
@@ -119,6 +122,15 @@ END $allergy_list$;
 ALTER TABLE child_profile_revisions DROP CONSTRAINT IF EXISTS child_profile_allergies_valid;
 ALTER TABLE child_profile_revisions ADD CONSTRAINT child_profile_allergies_valid
   CHECK (mano_care.valid_profile_allergy_list(allergies,allergy_status,allergen,reaction));
+ALTER TABLE child_profile_revisions DROP CONSTRAINT IF EXISTS child_profile_exact_age_valid;
+ALTER TABLE child_profile_revisions ADD CONSTRAINT child_profile_exact_age_valid
+  CHECK (exact_age_months IS NULL OR exact_age_months BETWEEN 0 AND 215);
+ALTER TABLE child_profile_revisions DROP CONSTRAINT IF EXISTS child_profile_past_history_valid;
+ALTER TABLE child_profile_revisions ADD CONSTRAINT child_profile_past_history_valid
+  CHECK (
+    (past_history_status='reported' AND past_medical_history IS NOT NULL AND length(trim(past_medical_history)) BETWEEN 1 AND 600)
+    OR (past_history_status IN ('unknown','none_reported') AND past_medical_history IS NULL)
+  );
 CREATE INDEX IF NOT EXISTS child_profile_revisions_child_latest_idx ON child_profile_revisions(family_id,child_id,created_at DESC,id DESC);
 ALTER TABLE child_profile_revisions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE child_profile_revisions FORCE ROW LEVEL SECURITY;
@@ -132,7 +144,7 @@ CREATE POLICY child_profile_create ON child_profile_revisions FOR INSERT WITH CH
 );
 REVOKE ALL ON child_profile_revisions FROM PUBLIC, mano_care_app;
 GRANT SELECT ON child_profile_revisions TO mano_care_app;
-GRANT INSERT(id,child_id,family_id,profile_alias,birth_date,weight_grams,weight_date,allergy_status,allergen,reaction,allergies)
+GRANT INSERT(id,child_id,family_id,profile_alias,birth_date,exact_age_months,weight_grams,weight_date,allergy_status,allergen,reaction,allergies,past_history_status,past_medical_history)
   ON child_profile_revisions TO mano_care_app;
 
 -- Parent-reported raw events, never a diagnosis or a certified vaccination record.

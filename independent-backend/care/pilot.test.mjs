@@ -292,6 +292,7 @@ try{
   const revisionForm=revisionPanel.getByTestId('private-profile-revision-form');
   await revisionForm.locator('[name=profileAlias]').fill('کودک تکمیلی آزمایشی');
   await revisionForm.locator('[name=birthDate]').fill('2024-01-01');
+  await revisionForm.locator('[name=exactAgeMonths]').fill('18');
   await revisionForm.locator('[name=weightKg]').fill('12.345');
   await revisionForm.locator('[name=weightDate]').fill('2025-01-01');
   await revisionForm.locator('[name=allergyStatus]').selectOption('reported');
@@ -300,6 +301,8 @@ try{
   await revisionForm.getByRole('button',{name:'افزودن حساسیت'}).click();
   await revisionForm.locator('[name=allergen]').nth(1).fill('ماده دوم ساختگی');
   await revisionForm.locator('[name=reaction]').nth(1).fill('واکنش دوم ساختگی');
+  await revisionForm.locator('[name=pastHistoryStatus]').selectOption('reported');
+  await revisionForm.locator('[name=pastMedicalHistory]').fill('سابقه تشنج تب‌دار آزمایشی');
   await revisionForm.getByRole('button',{name:'ذخیره نسخه جدید مشخصات'}).click();
   await revisionPanel.getByTestId('private-profile-revision-history').getByText('کودک تکمیلی آزمایشی',{exact:true}).waitFor();
   await revisionForm.locator('[name=profileAlias]').fill('ویرایش دوم آزمایشی');
@@ -313,7 +316,10 @@ try{
   });
   assert.equal(privateProfiles.original,'کودک نمونه');
   assert.equal(privateProfiles.revisions.length,2);
+  assert.equal(privateProfiles.revisions[0].exactAgeMonths,18);
   assert.equal(privateProfiles.revisions[0].weightGrams,12345);
+  assert.equal(privateProfiles.revisions[0].pastHistoryStatus,'reported');
+  assert.equal(privateProfiles.revisions[0].pastMedicalHistory,'سابقه تشنج تب‌دار آزمایشی');
   assert.equal(privateProfiles.revisions[0].childId,lostId);
   for(const revision of privateProfiles.revisions) {
     assert.deepEqual(revision.allergies,[{allergen:'ماده ساختگی',reaction:'واکنش ساختگی'},{allergen:'ماده دوم ساختگی',reaction:'واکنش دوم ساختگی'}]);
@@ -325,7 +331,7 @@ try{
     const context={...headers,'x-mano-context':account.context};
     const ws=await fetch('/api/care/workspace',{headers:context}).then(r=>r.json());
     const res=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
-      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic',birthDate:null,exactAgeMonths:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[],pastHistoryStatus:'unknown',pastMedicalHistory:null})});
     return {revisions:ws.profileRevisions,status:res.status};
   },lostId);
   assert.deepEqual(deniedProfile,{revisions:[],status:403});
@@ -661,9 +667,15 @@ try{
   const recoveredSecond = freshData.profileRevisions.filter(rev=>rev.childId===secondChildId);
   assert.equal(recoveredFirst.length,2);
   assert.equal(recoveredFirst[0].profileAlias,'ویرایش دوم آزمایشی');
+  assert.equal(recoveredFirst[0].exactAgeMonths,18);
+  assert.equal(recoveredFirst[0].pastHistoryStatus,'reported');
+  assert.equal(recoveredFirst[0].pastMedicalHistory,'سابقه تشنج تب‌دار آزمایشی');
   assert.equal(recoveredFirst[0].allergies.length,2);
   assert.equal(recoveredSecond.length,1);
   assert.equal(recoveredSecond[0].legacyAllergySnapshot,true);
+  assert.equal(recoveredSecond[0].exactAgeMonths,null);
+  assert.equal(recoveredSecond[0].pastHistoryStatus,'unknown');
+  assert.equal(recoveredSecond[0].pastMedicalHistory,null);
   assert.deepEqual(recoveredSecond[0].allergies,[{allergen:'ماده قدیمی ساختگی',reaction:null}]);
   assert.equal(freshData.cases.length,2);
   assert.equal(freshData.cases.find(c=>c.question==='پرسش آزمایشی').recall.reason,'بازبینی ایمنی آزمایشی');
@@ -679,7 +691,7 @@ try{
     const denied=await fetch('/api/care/cases',{method:'POST',headers:{...context,'content-type':'application/json'},
       body:JSON.stringify({id:crypto.randomUUID(),childId,pharmacyId,question:'Synthetic isolation check',consent:'care-v1'})});
     const deniedRevision=await fetch('/api/care/child-profile-revisions',{method:'POST',headers:{...context,'content-type':'application/json'},
-      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[]})});
+      body:JSON.stringify({id:crypto.randomUUID(),childId,profileAlias:'Synthetic isolation check',birthDate:null,exactAgeMonths:null,weightGrams:null,weightDate:null,allergyStatus:'unknown',allergies:[],pastHistoryStatus:'unknown',pastMedicalHistory:null})});
     const deniedTracking=await fetch('/api/care/child-tracking-records',{method:'POST',headers:{...context,'content-type':'application/json'},body:JSON.stringify({id:crypto.randomUUID(),childId,kind:'weight',eventDate:'2025-01-01',valueUnits:12000,vaccineLabel:null})});
     return {children:ws.children.length,cases:ws.cases.length,status:denied.status,revisions:ws.profileRevisions.length,revisionStatus:deniedRevision.status,tracking:ws.trackingRecords.length,trackingStatus:deniedTracking.status};
   },{childId:freshData.children[0].id,pharmacyId:pharmacy.id});

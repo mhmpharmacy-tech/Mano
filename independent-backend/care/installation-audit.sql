@@ -32,8 +32,10 @@ WITH expected_tables(name) AS (
     ('followup_records','case_id','INSERT'),('followup_records','symptom_trend','INSERT'),('followup_records','adherence','INSERT'),
     ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT'),
     ('child_profile_revisions','id','INSERT'),('child_profile_revisions','child_id','INSERT'),('child_profile_revisions','family_id','INSERT'),
-    ('child_profile_revisions','profile_alias','INSERT'),('child_profile_revisions','birth_date','INSERT'),('child_profile_revisions','weight_grams','INSERT'),
-    ('child_profile_revisions','weight_date','INSERT'),('child_profile_revisions','allergy_status','INSERT'),('child_profile_revisions','allergen','INSERT'),('child_profile_revisions','reaction','INSERT'),('child_profile_revisions','allergies','INSERT'),
+    ('child_profile_revisions','profile_alias','INSERT'),('child_profile_revisions','birth_date','INSERT'),('child_profile_revisions','exact_age_months','INSERT'),
+    ('child_profile_revisions','weight_grams','INSERT'),('child_profile_revisions','weight_date','INSERT'),
+    ('child_profile_revisions','allergy_status','INSERT'),('child_profile_revisions','allergen','INSERT'),('child_profile_revisions','reaction','INSERT'),('child_profile_revisions','allergies','INSERT'),
+    ('child_profile_revisions','past_history_status','INSERT'),('child_profile_revisions','past_medical_history','INSERT'),
     ('child_tracking_records','id','INSERT'),('child_tracking_records','child_id','INSERT'),('child_tracking_records','family_id','INSERT'),('child_tracking_records','kind','INSERT'),('child_tracking_records','event_date','INSERT'),('child_tracking_records','value_units','INSERT'),('child_tracking_records','vaccine_label','INSERT')
 ), actual_tables AS (
   SELECT c.relname::text AS name,c.relrowsecurity,c.relforcerowsecurity,c.relowner

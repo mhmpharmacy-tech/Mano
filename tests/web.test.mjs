@@ -130,6 +130,7 @@ test('my child profile exposes privacy notice, local backup, visit drafts, scan 
 
 test('private care account uses ManoPageHeader, semantic badges, lab summaries, and printable view', async () => {
   const account = await readFile(new URL('../src/screens/IndependentAccount.tsx', import.meta.url), 'utf8');
+  const revisionPanel = await readFile(new URL('../src/components/ChildProfileRevisionPanel.tsx', import.meta.url), 'utf8');
   assert.match(account, /<ManoPageHeader\b/);
   assert.match(account, /getLabUrgencyBadgeClass/);
   assert.match(account, /getTrendBadgeClass/);
@@ -138,6 +139,15 @@ test('private care account uses ManoPageHeader, semantic badges, lab summaries, 
   assert.match(account, /send\(e,\s*'labs'\)/);
   assert.match(account, /send\(e,\s*'followups'\)/);
   assert.match(account, /window\.print\(\)/);
+  assert.match(account, /body\.exactAgeMonths/);
+  assert.match(account, /body\.pastHistoryStatus/);
+  assert.match(account, /body\.pastMedicalHistory/);
+  assert.match(revisionPanel, /name="exactAgeMonths"/);
+  assert.match(revisionPanel, /name="weightKg"/);
+  assert.match(revisionPanel, /DRUG_ALLERGY_CHIPS/);
+  assert.match(revisionPanel, /PAST_HISTORY_CHIPS/);
+  assert.match(revisionPanel, /name="pastHistoryStatus"/);
+  assert.match(revisionPanel, /name="pastMedicalHistory"/);
 });
 
 test('unapproved product photos render branded dosage-form emblem cards instead of plain gray text', async () => {

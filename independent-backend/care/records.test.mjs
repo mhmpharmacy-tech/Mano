@@ -129,15 +129,20 @@ describe('private care lab and followup records', () => {
 });
 
 describe('private child profile revisions', () => {
-  const valid = {id:labId,childId,profileAlias:'Synthetic child',birthDate:'2020-01-01',
-    weightGrams:12345,weightDate:'2021-01-01',allergyStatus:'reported',allergies:[{allergen:'Synthetic allergen',reaction:'Synthetic reaction'},{allergen:'Second synthetic allergen',reaction:null}]};
-  it('rejects unauthorized roles and inconsistent date, weight or allergy inputs before SQL', async () => {
+  const valid = {
+    id: labId, childId, profileAlias: 'Synthetic child', birthDate: '2020-01-01', exactAgeMonths: 18,
+    weightGrams: 12345, weightDate: '2021-01-01', allergyStatus: 'reported',
+    allergies: [{ allergen: 'Synthetic allergen', reaction: 'Synthetic reaction' }, { allergen: 'Second synthetic allergen', reaction: null }],
+    pastHistoryStatus: 'reported', pastMedicalHistory: 'سابقه تشنج تب‌دار آزمایشی',
+  };
+  it('rejects unauthorized roles and inconsistent date, age, weight, allergy or past history inputs before SQL', async () => {
     const client = {query:async()=>{throw Error('unexpected query');}};
     await assert.rejects(addChildProfileRevision(client,pharmacistActor,valid),e=>e.status===403);
     for (const patch of [
-      {birthDate:'2020-02-30'},{birthDate:'2999-01-01'},{weightDate:'2019-12-31'},
-      {weightGrams:null},{weightGrams:123.5},{weightGrams:0},{allergyStatus:'none_reported'},
-      {allergies:[]},{allergies:[{allergen:' ',reaction:null}]},{allergies:[{allergen:'A',reaction:null},{allergen:'a',reaction:null}]},{allergies:Array(21).fill({allergen:'A',reaction:null})},{allergies:[{allergen:'A',reaction:null,unexpected:true}]},{allergyStatus:'other'},{familyId:familyActor.id},
+      {birthDate:'2020-02-30'},{birthDate:'2999-01-01'},{exactAgeMonths:-1},{exactAgeMonths:216},{exactAgeMonths:12.5},{exactAgeMonths:'18'},
+      {weightDate:'2019-12-31'},{weightGrams:null},{weightGrams:123.5},{weightGrams:0},{allergyStatus:'none_reported'},
+      {allergies:[]},{allergies:[{allergen:' ',reaction:null}]},{allergies:[{allergen:'A',reaction:null},{allergen:'a',reaction:null}]},{allergies:Array(21).fill({allergen:'A',reaction:null})},{allergies:[{allergen:'A',reaction:null,unexpected:true}]},{allergyStatus:'other'},
+      {pastHistoryStatus:'other'},{pastHistoryStatus:'none_reported'},{pastHistoryStatus:'unknown'},{pastMedicalHistory:null},{pastMedicalHistory:' '},{pastMedicalHistory:'x'.repeat(601)},{familyId:familyActor.id},
     ]) await assert.rejects(addChildProfileRevision(client,familyActor,{...valid,...patch}),e=>e instanceof CareError&&e.status===400);
   });
   it('preserves old rows and checks identical idempotent retries within family and child scope', async () => {
@@ -148,8 +153,9 @@ describe('private child profile revisions', () => {
     assert.equal(calls.length,3);
     assert.match(calls[0].sql,/INSERT INTO mano_care\.child_profile_revisions/);
     assert.match(calls[0].sql,/c\.id=\$2 AND c\.family_id=\$3/);
-    assert.deepEqual(calls[0].params,[labId,childId,familyActor.id,'Synthetic child','2020-01-01',12345,'2021-01-01','reported','Synthetic allergen','Synthetic reaction',JSON.stringify(valid.allergies)]);
-    assert.match(calls[2].sql,/allergies=\$11::jsonb/);
+    assert.deepEqual(calls[0].params,[labId,childId,familyActor.id,'Synthetic child','2020-01-01',18,12345,'2021-01-01','reported','Synthetic allergen','Synthetic reaction',JSON.stringify(valid.allergies),'reported','سابقه تشنج تب‌دار آزمایشی']);
+    assert.match(calls[2].sql,/allergies=\$12::jsonb/);
+    assert.match(calls[2].sql,/past_history_status=\$13/);
     await assert.rejects(addChildProfileRevision({query:async()=>({rowCount:0,rows:[]})},familyActor,valid),e=>e.status===409);
   });
   it('never queries private revisions for a pharmacist', async () => {

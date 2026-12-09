@@ -349,7 +349,23 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.alias = alias;
     }
     if (path === 'child-profile-revisions') {
-      const kg = String(body.weightKg ?? '').trim();
+      const toAscii = (value: string) =>
+        value
+          .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+          .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+          .replace(/[٫،]/g, '.');
+      const rawExactAge = toAscii(String(body.exactAgeMonths ?? '').trim());
+      if (rawExactAge) {
+        const parsedAge = Number(rawExactAge);
+        if (!/^\d{1,3}$/.test(rawExactAge) || !Number.isInteger(parsedAge) || parsedAge < 0 || parsedAge > 215) {
+          setNotice('سن دقیق را با عدد صحیح از ۰ تا ۲۱۵ ماه وارد کنید.');
+          return;
+        }
+        body.exactAgeMonths = parsedAge;
+      } else {
+        body.exactAgeMonths = null;
+      }
+      const kg = toAscii(String(body.weightKg ?? '').trim());
       if (kg && !/^\d{1,3}(?:\.\d{1,3})?$/.test(kg)) { setNotice('وزن را با حداکثر سه رقم اعشار به کیلوگرم وارد کنید.'); return; }
       const grams = kg ? Math.round(Number(kg)*1000) : null;
       const weightDate = String(body.weightDate ?? '').trim() || null;
@@ -365,6 +381,18 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       if (!body.profileAlias || (body.allergyStatus === 'reported' && (allergies.length<1 || allergies.length>20 || names.length!==reactions.length || allergies.some(item=>!item.allergen)))) { setNotice('لقب و نام تمام مواد حساسیت‌زا را وارد کنید.'); return; }
       if (new Set(allergies.map(item=>item.allergen.normalize('NFKC').toLocaleLowerCase('fa-IR'))).size!==allergies.length) { setNotice('مواد حساسیت‌زا را بدون تکرار ثبت کنید.'); return; }
       body.allergies = allergies;
+      const pastHistoryStatus = String(body.pastHistoryStatus ?? 'unknown');
+      if (!['unknown', 'none_reported', 'reported'].includes(pastHistoryStatus)) {
+        setNotice('وضعیت سابقه بیماری‌های قبلی معتبر نیست.');
+        return;
+      }
+      const pastMedicalHistory = String(body.pastMedicalHistory ?? '').trim();
+      if (pastHistoryStatus === 'reported' && (!pastMedicalHistory || pastMedicalHistory.length > 600)) {
+        setNotice('شرح سابقه بیماری‌های قبلی را وارد کنید (حداکثر ۶۰۰ نویسه).');
+        return;
+      }
+      body.pastHistoryStatus = pastHistoryStatus;
+      body.pastMedicalHistory = pastHistoryStatus === 'reported' ? pastMedicalHistory : null;
       delete body.allergen;
       delete body.reaction;
       delete body.weightKg;
@@ -470,7 +498,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           </section>
           <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
-            <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط لقب ساختگی و سن هنگام ثبت را وارد کنید. این پرونده آزمایشی در حساب مستقل ذخیره می‌شود و به‌طور خودکار به داروخانه ارسال نمی‌شود.</p>
+            <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط لقب ساختگی و سن هنگام ثبت را وارد کنید. پس از ثبت کودک، می‌توانید سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی را در بخش پرونده تکمیلی پایین ثبت کنید.</p>
             <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
