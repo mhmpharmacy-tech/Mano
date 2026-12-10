@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/photo-review/**'
       - 'docs/review/packshots/**'
+      - 'docs/product-photo-review.json'
       - 'scripts/*photo*'
       - 'src/data/catalog-review/**'
       - 'src/data/clinical-rules/**'
