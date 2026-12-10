@@ -122,7 +122,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "notes": "Primary manufacturer source (BSK) confirms Liposofer oral drops, 30 mL, liposomal iron 7 mg/mL. Manufacturer page contains product imagery, but explicit redistribution permission and exact clean asset file are not established; no local image approved.",
       "approvedSha256": null
     },
     {
@@ -282,8 +282,8 @@
       "name": "قطره مولتی‌ویتامین پدیابست (PediaBest Multivitamin)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://sabads.com/product/pedia-best-multivitamin-drops/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "candidateSource": "https://www.pediabest.com/multivitamin-drop/",
+      "notes": "Primary brand source confirms PediaBest Multivitamin Drops, 30 mL, and stated age range. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
       "approvedSha256": null
     },
     {
@@ -292,7 +292,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "notes": "Primary manufacturer source confirms Adzir oral drops and 30 mL pack size. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
       "approvedSha256": null
     },
     {
