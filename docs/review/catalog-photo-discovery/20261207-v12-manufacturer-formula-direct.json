@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "mode": "manufacturer_direct_reference_only",
+  "baselineArchive": "MANO-262-triaged-v12-review.zip",
+  "baselineSha256": "97bcf17d522f6054190ef201299b3e89053c67dc1dfbf1e316c85a491f56a708",
+  "rows": [
+    {
+      "productKey": "family:pre-nan-400",
+      "page": "https://www.nestle.ir/fa/brands/pre-nan",
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/pre-nan.png",
+      "scope": "Pre-NAN 400 g; Persian market artwork, manufacturer page specifies Netherlands and 400 g; front visually inspected via official image.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "page": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-comfort.png",
+      "scope": "NAN EXPERTpro Comfort 400 g Persian front; verify old held reference and variant, do not count same original as new without comparison.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "page": "https://www.nestle.ir/fa/brands/nan-ar",
+      "directImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "scope": "NAN AR Iran 370 g per official page; direct standalone image path exposed but image bytes not yet verified; no banner fallback.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "reusePermission": "not_verified"
+    }
+  ],
+  "notes": "Two direct official standalone product images were visually inspected via public source (Pre-NAN and Comfort); AR standalone URL returned access error, only banner and logo visible. Do not substitute banner/logo. No local source bytes acquired before CI."
+}
