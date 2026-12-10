@@ -11,22 +11,15 @@ export default defineConfig(({ mode }) => {
   plugins: [{
     name: 'exclude-review-photo-assets',
     enforce: 'pre',
-    resolveId(source) {
-      const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
-      if (!review && source.includes('reviewPhotoAssets')) return '\\0mano-empty-review-photo-assets';
-    },
-    load(id) {
-      if (id === '\\0mano-empty-review-photo-assets') return 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
-    },
     transform(_code, id) {
       const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
-      const normalizedId = id.replaceAll('\\\\', '/');
+      const normalizedId = id.split('?')[0].replaceAll('\\\\', '/');
       const emptyReviewModule = 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
-      if (!review && normalizedId.endsWith('/src/components/reviewPhotoAssets.ts')) {
+      if (!review && normalizedId.includes('/src/components/reviewPhotoAssets.ts')) {
         return { code: emptyReviewModule, map: null };
       }
-      if (!review && normalizedId.endsWith('/src/components/ApprovedPackagePhoto.tsx')) {
-        const code = _code.replace(/^const files = .*?;$/m, 'const files = {};');
+      if (!review && normalizedId.includes('/src/components/ApprovedPackagePhoto.tsx')) {
+        const code = _code.replace(/^const files = .*;$/m, 'const files = {};');
         if (code === _code) throw new Error('Could not exclude direct review photo glob from regular build');
         return { code, map: null };
       }
