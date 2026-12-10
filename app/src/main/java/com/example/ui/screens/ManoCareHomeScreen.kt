@@ -280,7 +280,7 @@ fun ManoCareHomeScreen(
         titleFa = "مراقبت پوست کودک",
         subtitleFa = "ادرارسوختگی، خشکی پوست و ضدآفتاب",
         icon = Icons.Rounded.Spa,
-        glyphKey = "Sparkles",
+        glyphKey = "Shield",
         group = "بیشتر",
         family = colors.coral,
         testTag = "home_menu_skin",
