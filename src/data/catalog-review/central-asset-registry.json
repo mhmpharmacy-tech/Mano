@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-10.2",
+  "registryVersion": "2026-12-10.3",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -139,12 +139,12 @@
       "productId": "var_iron_ferrofort",
       "displayNameFa": "قطره آهن فروفورت کودکان (FerroFort — دکتر عبیدی)",
       "category": "iron",
-      "webPath": "/assets/images/products/ferro-fort-children.webp",
+      "webPath": null,
       "androidAssetPath": null,
       "sha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
       "imageOrigin": "original_packaging",
       "confidenceTier": "review_candidate",
-      "sourceReference": "Quarantined due to BABYDAROO.COM retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement",
+      "sourceReference": "Prior BABYDAROO.COM-watermarked binary removed from public assets. No verified clean exact manufacturer packshot or reuse permission yet. Do not display.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -152,20 +152,20 @@
         "bioequivalenceClaim": false,
         "disclosureFa": "تصویر به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود."
       },
-      "reviewVersion": "2026-12-01.quarantined",
-      "reviewedAt": "2026-12-01",
+      "reviewVersion": "2026-12-10.3",
+      "reviewedAt": "2026-12-10",
       "displayAllowed": false
     },
     {
       "productId": "var_iron_pediabest",
       "displayNameFa": "قطره آهن پدیابست (PediaBest Iron)",
       "category": "iron",
-      "webPath": "/assets/images/products/pediabest-iron.webp",
+      "webPath": null,
       "androidAssetPath": null,
       "sha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
       "imageOrigin": "original_packaging",
       "confidenceTier": "review_candidate",
-      "sourceReference": "Quarantined due to DARUTAMIN retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement",
+      "sourceReference": "Prior DARUTAMIN-watermarked binary removed from public assets. Manufacturer-hosted clean packshot identified as a candidate only; binary SHA-256 and reuse permission not verified. Do not display.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -173,8 +173,8 @@
         "bioequivalenceClaim": false,
         "disclosureFa": "تصویر به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود."
       },
-      "reviewVersion": "2026-12-01.quarantined",
-      "reviewedAt": "2026-12-01",
+      "reviewVersion": "2026-12-10.3",
+      "reviewedAt": "2026-12-10",
       "displayAllowed": false
     },
     {
