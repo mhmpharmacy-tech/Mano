@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_irc_packaging_candidates",
+  "archive": {
+    "filename": "MANO-243-static-review.zip",
+    "sha256": "a90127f5351274cbeb58f4bb6e3af584fbdb8372f2e2c9d54f6148ae4621ba6c",
+    "count": 243,
+    "imageBytes": 8366266,
+    "independentDecodeCount": 243,
+    "uniqueHashes": 243,
+    "approved": 0
+  },
+  "recovered": [
+    {
+      "key": "family:rhinop-spray-065",
+      "sha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166"
+    },
+    {
+      "key": "family:dentikid-barij",
+      "sha256": "14f3cd648c3d05e5d6f4554ec7647525af4913094bccce3df5dccd30f4620a87"
+    }
+  ],
+  "rows": [
+    {
+      "key": "family:tylofen-exir",
+      "page": "https://pillix.ir/medicine/med-b161",
+      "identity": "Acetaminophen oral suspension 120 mg/5 mL 120 mL",
+      "urls": [
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4df0c414-b728-435a-b832-35854c5f06a7"
+      ]
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "page": "https://pillix.ir/medicine/med-94u6",
+      "identity": "Ibuprofen oral suspension 100 mg/5 mL 120 mL",
+      "urls": [
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6e44def-a380-4ef5-8fa8-39556d52a05e",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=34b487a3-93cd-47cc-9192-ac23e442e7ae"
+      ]
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "page": "https://pillix.ir/medicine/med-ea9p",
+      "identity": "Ketotifen syrup 1 mg/5 mL 120 mL",
+      "urls": [
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=00db7ece-9b94-44a8-8eeb-54abf3d7c405",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f2e02352-b015-432e-aaf7-67ef1ca426b1",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=aeb5176f-e3c5-43e8-8de0-f528a01c5b9e"
+      ]
+    }
+  ],
+  "limitations": "Direct IRC attachment URLs extracted from exact product packaging galleries, but no bytes accessible during review. Neither regulatory approval nor current packaging nor reuse permission implied. Private review only."
+}
