@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 
 const primary = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const preview = await readFile(new URL("../preview/index.html", import.meta.url), "utf8");
@@ -71,10 +71,19 @@ test('dedicated packaging photos are installed with valid WebP headers before re
     "var_multi_vivakids_drops":"vivakids-multivitamin-drops-30",
     "var_multi_fefol_kids_immunity":"fefol-kids-immunity-120",
   };
+  const review=JSON.parse(await readFile(new URL('../docs/product-photo-review.json',import.meta.url),'utf8'));
   for(const [id,name] of Object.entries(products)){
     const path='/assets/images/products/'+name+'.webp';
     const segment=catalog.slice(catalog.indexOf("id: '"+id+"'"));
     assert.ok(segment.slice(0,segment.indexOf('servingUnitFa')).includes(path), 'Wrong packaging association: '+id);
+    const record=review.records.find(r=>r.id===id);
+    assert.ok(record, 'Missing photo-review record: '+id);
+    if(record.status==='rejected-watermark-quarantined'){
+      assert.equal(record.photoApproved,false, 'Quarantined photo must not be approved: '+id);
+      assert.equal(record.productionDisplayAllowed,false, 'Quarantined photo must not be displayable: '+id);
+      await assert.rejects(access(new URL('../public'+path,import.meta.url)), {code:'ENOENT'}, 'Quarantined packshot must be absent from public assets: '+id);
+      continue;
+    }
     const bytes=await readFile(new URL('../public'+path,import.meta.url));
     assert.equal(bytes.subarray(0,4).toString(),'RIFF');
     assert.equal(bytes.subarray(8,12).toString(),'WEBP');
