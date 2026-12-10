@@ -11,14 +11,16 @@ export default defineConfig(({ mode }) => {
   plugins: [{
     name: 'exclude-review-photo-assets',
     enforce: 'pre',
-    resolveId(source, importer) {
-      const review = loadEnv(mode, process.cwd(), 'VITE_').VITE_MANO_CATALOG_REVIEW === 'true';
-      if (!review && (importer?.endsWith('/src/components/ApprovedPackagePhoto.tsx') || importer?.endsWith('/src/components/PreservedPackshotEvidence.tsx')) && source === './reviewPhotoAssets.ts') {
-        return '\0mano-empty-review-photo-assets';
-      }
+    resolveId(source) {
+      const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
+      if (!review && source.includes('reviewPhotoAssets')) return '\0mano-empty-review-photo-assets';
     },
     load(id) {
-      if (id === '\0mano-empty-review-photo-assets') return 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
+      const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
+      const emptyReviewModule = 'export const approvedFiles = {}, candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
+      if (!review && (id === '\0mano-empty-review-photo-assets' || id.includes('reviewPhotoAssets.ts'))) {
+        return emptyReviewModule;
+      }
     },
   }, react(), tailwindcss()],
   build: {

@@ -55,7 +55,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "فرآورده گیاهی تسکین سرفه • تطبیق سن روی جعبه",
         safetyBadgeFa = "مشورت با داروساز / پزشک",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_zingavish_syrup_120,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "goldaru-tussian-kids",
@@ -63,7 +63,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "فرآورده گیاهی آویشن کودکان • بررسی سن مجاز روی برچسب",
         safetyBadgeFa = "مشورت با داروساز / پزشک",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_goldaru_tussian_kids_60,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "pediabest-colic-drops",
@@ -71,7 +71,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "ضدنفخ و کولیک شیرخواران • استفاده با قطره‌چکان اختصاصی",
         safetyBadgeFa = "مشورت با داروساز / پزشک",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_pediabest_colic_drops_30,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "vitaviva-melatonight",
@@ -79,7 +79,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "مکمل خواب کودک • هرگز بدون بررسی پزشک اطفال مصرف نشود",
         safetyBadgeFa = "فقط با نظر پزشک اطفال",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_vitaviva_melatonight_drops_30,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "restanex-mometasone-spray",
@@ -87,7 +87,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "کورتیکواستروئید موضعی بینی • رینیت آلرژیک با تجویز پزشک",
         safetyBadgeFa = "نیازمند نسخه پزشک (Rx)",
         requiresPrescription = true,
-        photoResId = R.drawable.pack_restanex_mometasone_spray_20,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "hydrocortisone-1-ointment",
@@ -95,7 +95,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "کورتون موضعی ضعیف • مصرف کوتاه‌مدت و محدود با تجویز پزشک",
         safetyBadgeFa = "نیازمند نسخه پزشک (Rx)",
         requiresPrescription = true,
-        photoResId = R.drawable.pack_hydrocortisone_1_ointment_15g,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "cetadin-dc-solution",
@@ -103,13 +103,14 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "محلول موضعی/پاک‌کننده درماتولوژیک • مصرف دقیقاً طبق نسخه",
         safetyBadgeFa = "نیازمند نسخه پزشک (Rx)",
         requiresPrescription = true,
-        photoResId = R.drawable.pack_cetadin_dc_solution_200,
+        photoResId = 0,
       ),
     )
 }
 
 /**
- * Educational gallery of 7 verified watermark-free pediatric OTC & prescription packaging photos.
+ * Educational catalog of pediatric OTC and prescription products.
+ * Exact packaging photos appear only when a verified local asset exists; missing images remain explicit.
  * Strictly visual identification aid — never recommends or calculates doses from packaging photos.
  */
 @Composable
@@ -150,7 +151,7 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
             color = colors.ink,
           )
           Text(
-            text = "تصاویر بسته‌بندی اصلی تأییدشده برای کاهش خطای انتخاب در داروخانه و منزل",
+            text = "تصویر بسته‌بندی فقط در صورت وجود مرجع دقیق و تأییدشده نمایش داده می‌شود.",
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
           )
@@ -180,12 +181,22 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
                   modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
                 ) {
                   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Image(
-                      painter = painterResource(id = item.photoResId),
-                      contentDescription = item.nameFa,
-                      contentScale = ContentScale.Fit,
-                      modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
-                    )
+                    if (item.photoResId != 0) {
+                      Image(
+                        painter = painterResource(id = item.photoResId),
+                        contentDescription = item.nameFa,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
+                      )
+                    } else {
+                      Text(
+                        text = "تصویر دقیق بسته‌بندی موجود نیست",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.muted,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.padding(8.dp),
+                      )
+                    }
                   }
                 }
                 Text(

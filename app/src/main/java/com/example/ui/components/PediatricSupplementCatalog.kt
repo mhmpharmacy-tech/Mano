@@ -555,7 +555,7 @@ object PediatricSupplementCatalog {
             brandMakerFa = "دکتر مایر / عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
             dosageFormFa = "شربت مولتی‌ویتامین + آهن و زینک",
             ageRangeFa = "۱ تا ۱۲ سال",
-            photoResId = R.drawable.pack_mimorange_liquid_200,
+            photoResId = 0,
             servingUnitFa = "در هر ۵ میلی‌لیتر (نصف پیمانه ۱۰ میلی‌لیتری برچسب)",
             elementalPerMlFa = "۱٫۸ mg آهن + ۰٫۷۵ mg زینک در ۱ mL",
             ingredients =
@@ -621,7 +621,7 @@ object PediatricSupplementCatalog {
             brandMakerFa = "لابراتوارهای رازک • ایران (۱۲۰ میلی‌لیتر)",
             dosageFormFa = "شربت روی (زینک)",
             ageRangeFa = "۶ ماه تا ۱۲ سال",
-            photoResId = R.drawable.pack_razak_zinc_sulfate_5mg_120,
+            photoResId = 0,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
             elementalPerMlFa = "۱ mg زینک خالص در ۱ mL",
             ingredients =
@@ -755,7 +755,7 @@ object PediatricSupplementCatalog {
             brandMakerFa = "پدیابست • داروخانه‌ای ایران (۱۵۰ میلی‌لیتر)",
             dosageFormFa = "شربت خوراکی تصفیه‌شده",
             ageRangeFa = "۲ تا ۶ سال به بالا",
-            photoResId = R.drawable.pack_pediabest_omega3_150,
+            photoResId = 0,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه مرجع)",
             elementalPerMlFa = "۲۰–۳۰ mg DHA در ۱ mL",
             openedShelfLifeFa = "پس از باز شدن: نگهداری در یخچال تا حدود ۴۵–۶۰ روز",
