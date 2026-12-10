@@ -18,9 +18,13 @@ test('shared feature and navigation glyphs cover every destination consistently'
   }
   const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
   const androidKeys = [...androidHome.matchAll(/glyphKey = "([^"]+)"/g)].map(m => m[1]);
-  assert.equal(androidKeys.length, 10);
+  assert.deepEqual(androidKeys.slice().sort(), ['NotebookPen', 'Stethoscope', 'Calculator', 'ScanLine', 'Pill', 'ClipboardList', 'Syringe', 'Scale', 'Droplets', 'Utensils', 'Sparkles', 'FileText', 'HelpCircle'].sort());
   assert.ok(androidKeys.every(k => Object.hasOwn(spec.icons,k)));
-  assert.match(androidHome, /PracticalCareToolGroups\(practicalTools, glyphs\)/);
+  assert.match(androidHome, /CoreCareToolList\(coreTools, glyphs\)/);
+  assert.match(androidHome, /MoreToolsExpandableSection\(/);
+  assert.match(androidHome, /SupplementsHygieneRecommendedCard\(/);
+  assert.match(androidHome, /testTag\("supplements_home_card"\)/);
+  assert.match(androidHome, /testTag = "home_ask_pharmacist"/);
   assert.doesNotMatch(androidHome, /ارسال پرسش غیرفوری دارویی و پیگیری با داروساز تاییدشده|محاسبه دقیق دوز بر اساس وزن/);
   const app = readFileSync(new URL('../../app/src/main/java/com/example/ui/ManoApp.kt', import.meta.url), 'utf8');
   const navKeys = [...app.matchAll(/NavTab\("[^"]+", "([^"]+)"/g)].map(m => m[1]);
