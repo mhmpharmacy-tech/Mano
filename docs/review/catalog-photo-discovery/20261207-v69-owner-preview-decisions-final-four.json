@@ -1,0 +1,38 @@
+{
+  "stage": "V69",
+  "scope": "Owner approval of final four displayed replacement previews, not file or hash approval",
+  "rows": [
+    {
+      "displayNumber": 25,
+      "product": "Aptamil Pepti 1",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null
+    },
+    {
+      "displayNumber": 26,
+      "product": "Bebelac 3",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null
+    },
+    {
+      "displayNumber": 5,
+      "product": "Bebelac AR",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null
+    },
+    {
+      "displayNumber": 6,
+      "product": "Bebelac LF",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null
+    }
+  ],
+  "totalOwnerApprovedPreviews": 30,
+  "clearedHolds": 0,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": false
+}

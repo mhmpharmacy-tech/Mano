@@ -1,0 +1,30 @@
+{
+  "stage": "V66",
+  "scope": "Owner decisions for V65 displayed previews, not approval of original bytes or clinical/reuse approval",
+  "ownerApprovedPreviewKeys": [
+    "base:alhavi-neo-zinc",
+    "base:alhavi-vitokid",
+    "base:aptamil-1",
+    "base:arsham-baby-sleep",
+    "base:multi-sanostol",
+    "base:nan-ha-1",
+    "base:hihealth-zinc-sulfate-drops"
+  ],
+  "replacementRequestedKeys": [
+    "base:bebelac-ar",
+    "base:bebelac-lf"
+  ],
+  "previousRejectionRetained": [
+    "base:intrapharm-fefol-kids"
+  ],
+  "newCandidate": {
+    "key": "base:hihealth-zinc-sulfate-drops",
+    "url": "https://www.technolife.com/image/color_image_TLP-171265_ac48d0d0-ea76-4901-b812-861a774a567b.png",
+    "status": "remote_visual_only_download_failed",
+    "sha256": null,
+    "ownerPreviewDecision": "approved_preview_only"
+  },
+  "replacementFilesStored": 0,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": false
+}

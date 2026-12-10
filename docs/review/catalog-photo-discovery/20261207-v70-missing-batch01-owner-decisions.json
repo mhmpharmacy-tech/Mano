@@ -1,0 +1,190 @@
+{
+  "stage": "V70",
+  "scope": "Owner decisions for first 20 missing group previews, identified by displayed sequence only; exact catalog keys and image bytes still need reconciliation",
+  "rows": [
+    {
+      "displayNumber": 1,
+      "product": "Aptamil Pepti 2",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 2,
+      "product": "Bebelac Comfort",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 3,
+      "product": "Biomil 2",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 4,
+      "product": "Adsol Kharazmi 30 mL",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 5,
+      "product": "Mustela 1-2-3 50 mL",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 6,
+      "product": "AL110",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 7,
+      "product": "Acetaminophen drops 100 mg/mL (displayed Estagrofen)",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 8,
+      "product": "Acetaminophen suppository 125 mg",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 9,
+      "product": "Ibuprofen suspension 100 mg/5 mL",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 10,
+      "product": "Albendazole chewable 400 mg",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 11,
+      "product": "Aptamil FMS",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 12,
+      "product": "Aptamil HA1",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 13,
+      "product": "Oseltamivir capsule 75 mg",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 14,
+      "product": "Bebelac HA",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 15,
+      "product": "Betamethasone cream 0.1%",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 16,
+      "product": "Betamethasone ointment 0.1%",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 17,
+      "product": "Bromhexine oral solution 4 mg/5 mL",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 18,
+      "product": "Carbomer eye gel 0.2%",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 19,
+      "product": "Katosin Plus 25/125",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 20,
+      "product": "Cephalexin suspension 125 mg/5 mL",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "ownerApprovedPreviewCount": 13,
+  "replacementRequestedCount": 7,
+  "unreviewedMissingGroups": 75,
+  "acquiredImages": 0
+}
