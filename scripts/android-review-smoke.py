@@ -70,6 +70,27 @@ def wait_for_device_ready():
             continue
         title = system_anr_title(root)
         if title:
+            # The disposable API 35 emulator can briefly surface a Pixel
+            # Launcher ANR during first boot. This is an emulator-shell
+            # startup fault, not an application failure. Tap only the
+            # system-provided "Wait" action, with a strict retry budget;
+            # every other system dialog remains fail-closed.
+            wait_nodes = [n for n in root.iter("node")
+                          if n.get("package") == "android"
+                          and n.get("resource-id") == "android:id/aerr_wait"
+                          and n.get("clickable") == "true"]
+            if title == "Pixel Launcher isn't responding" and wait_nodes:
+                bounds = re.fullmatch(r"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]",
+                                      wait_nodes[0].get("bounds", ""))
+                if bounds:
+                    x1, y1, x2, y2 = map(int, bounds.groups())
+                    adb("shell", "input", "tap", str((x1 + x2) // 2),
+                        str((y1 + y2) // 2), timeout=8)
+                    print("Transient Pixel Launcher ANR: selected Android Wait; retrying readiness",
+                          flush=True)
+                    time.sleep(3)
+                    stable = 0
+                    continue
             capture_failure("device-readiness")
             raise RuntimeError("Android system dialog before APK install: " + title)
         if any(n.get("package") for n in root.iter("node")):
