@@ -608,7 +608,8 @@
       "referenceCandidates": [
         "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
         "https://mastercorporate.nestlehealthscience.com/brands/althera-alfare-alfamino/althera?page=3",
-        "https://mastercorporate.nestlehealthscience.com/home/health-management/food-allergy/hydrolysis"
+        "https://mastercorporate.nestlehealthscience.com/home/health-management/food-allergy/hydrolysis",
+        "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/althera"
       ],
       "photoReference": null,
       "referenceImageInspected": false,
@@ -622,6 +623,14 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "additionalReview": {
+        "reviewDate": "2026-12-05",
+        "source": "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/althera",
+        "observed": "UK manufacturer lists hydrolysed milk whey protein and lactose. Supports existing warning against interpreting Althera as devoid of milk-derived protein or as lactose-free; not confirmation of the Iranian variant. No foreign packshot substituted.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false
       }
     },
     {
@@ -994,7 +1003,7 @@
         "https://www.nestle.ir/fa/brands/nan-ar"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
       "status": "MANUFACTURER_REFERENCE_RECORDED_ORIGINAL_ACQUISITION_BLOCKED",
