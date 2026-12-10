@@ -113,56 +113,56 @@
     {
       "id": "var_calc_coral_citrate",
       "name": "شربت کلسیم سیترات + ویتامین D3 کورال (Coral Citrate — ۱۸۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/coral-citrate-calcium-d3-180.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (coral-citrate-calcium-d3-180.webp)",
-      "notes": "Clean watermark-free Coral Citrate Calcium+D3 180 mL packshot verified on Web and Android.",
-      "approvedSha256": "35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702"
+      "notes": "Clean watermark-free Coral Citrate Calcium+D3 180 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/coral-citrate-calcium-d3-180.webp is absent from this repository revision; prior hash 35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_calc_osteocare_liquid",
       "name": "شربت استئوکر ویتابیوتیکس (Vitabiotics Osteocare Liquid)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vitabiotics-osteocare-liquid.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (vitabiotics-osteocare-liquid.webp)",
-      "notes": "Clean watermark-free Vitabiotics Osteocare Liquid packshot verified on Web and Android.",
-      "approvedSha256": "5199344e3d9de3682cd7b263204e651566caf8057f538d5ea279fb4aa772813c"
+      "notes": "Clean watermark-free Vitabiotics Osteocare Liquid packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vitabiotics-osteocare-liquid.webp is absent from this repository revision; prior hash 5199344e3d9de3682cd7b263204e651566caf8057f538d5ea279fb4aa772813c is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_growth_argitall_syrup",
       "name": "شربت آرژیتال هلث اید (HealthAid Argitall L-Arginine — ۲۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/healthaid-argitall-syrup-250.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (healthaid-argitall-syrup-250.webp)",
-      "notes": "Clean watermark-free HealthAid Argitall Syrup 250 mL packshot verified on Web and Android.",
-      "approvedSha256": "3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108"
+      "notes": "Clean watermark-free HealthAid Argitall Syrup 250 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/healthaid-argitall-syrup-250.webp is absent from this repository revision; prior hash 3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_growth_smartymax_arginine",
       "name": "شربت ال-آرژینین و لیزین اسمارتی‌مکس (Smarty Max — ۱۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/smartymax-arginine-lysine-150.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (smartymax-arginine-lysine-150.webp)",
-      "notes": "Clean watermark-free Smarty Max Arginine+Lysine 150 mL packshot verified on Web and Android.",
-      "approvedSha256": "2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018"
+      "notes": "Clean watermark-free Smarty Max Arginine+Lysine 150 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/smartymax-arginine-lysine-150.webp is absent from this repository revision; prior hash 2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_adzofer",
       "name": "قطره آدزوفر ب‌اس‌کا (BSK Adzofer A+D+Zinc+Iron — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/bsk-adzofer-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (bsk-adzofer-drops-30.webp)",
-      "notes": "Clean watermark-free BSK Adzofer Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2"
+      "notes": "Clean watermark-free BSK Adzofer Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/bsk-adzofer-drops-30.webp is absent from this repository revision; prior hash 2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_felip_fort",
       "name": "مکمل آهن فلیپ فورت کودک های‌هلث (HiHealth Felip Fort)",
-      "status": "approved",
-      "localPath": "/assets/images/products/hihealth-felip-fort-children.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (hihealth-felip-fort-children.webp)",
-      "notes": "Clean watermark-free HiHealth Felip Fort packshot verified on Web and Android.",
-      "approvedSha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae"
+      "notes": "Clean watermark-free HiHealth Felip Fort packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/hihealth-felip-fort-children.webp is absent from this repository revision; prior hash 2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_feroglobin",
@@ -213,20 +213,20 @@
     {
       "id": "var_iron_lipiferr_forte",
       "name": "قطره آهن لیپوزومال لیپیفر فورت (Lipiferr Forte — رازی ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/lipiferr-forte-razi-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Lipiferr Forte Razi 30 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/lipiferr-forte-razi-30.webp is absent from this repository revision; prior hash 8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_lipoferrous",
       "name": "قطره آهن لیپوفروس (LipoFerrous Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/lipoferrous-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean LipoFerrous Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/lipoferrous-drops-30.webp is absent from this repository revision; prior hash 7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_liposofer",
@@ -255,11 +255,11 @@
     {
       "id": "var_iron_liposofer_multi",
       "name": "قطره مولتی‌ویتامین و آهن لیپوزوفر مولتی (BSK Liposofer Multi — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/bsk-liposofer-multi-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (bsk-liposofer-multi-drops-30.webp)",
-      "notes": "Clean watermark-free BSK Liposofer Multi Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495"
+      "notes": "Clean watermark-free BSK Liposofer Multi Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/bsk-liposofer-multi-drops-30.webp is absent from this repository revision; prior hash 256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_iron_pediabest",
@@ -316,11 +316,11 @@
     {
       "id": "var_iron_vivakids_ferosis",
       "name": "شربت آهن لیپوزومال فروسیس ویواکیدز (VivaKids Ferosis Liquid — ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vivakids-ferosis-liquid-200.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean VivaKids Ferosis Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vivakids-ferosis-liquid-200.webp is absent from this repository revision; prior hash 246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_adzir",
@@ -334,29 +334,29 @@
     {
       "id": "var_multi_dearbear_gummies",
       "name": "پاستیل مولتی‌ویتامین کودکان دیر بر (Dear Bear Multivitamin — ۶۰ عدد)",
-      "status": "approved",
-      "localPath": "/assets/images/products/dearbear-multivitamin-gummies-60.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (dearbear-multivitamin-gummies-60.webp)",
-      "notes": "Clean watermark-free Dear Bear Multivitamin Gummies packshot verified on Web and Android.",
-      "approvedSha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7"
+      "notes": "Clean watermark-free Dear Bear Multivitamin Gummies packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/dearbear-multivitamin-gummies-60.webp is absent from this repository revision; prior hash 393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_eurhovital_babyjuice",
       "name": "قطره مولتی‌ویتامین بیبی‌جویس یوروویتال (EuRho Vital BabyJuice — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/eurhovital-babyjuice-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (eurhovital-babyjuice-drops-30.webp)",
-      "notes": "Clean watermark-free EuRho Vital BabyJuice Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db"
+      "notes": "Clean watermark-free EuRho Vital BabyJuice Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/eurhovital-babyjuice-drops-30.webp is absent from this repository revision; prior hash 41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_eurhovital_kinder",
       "name": "شربت مولتی‌ویتامین کیندر یوروویتال (EuRho Vital Kinder Multivitamin — ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/eurhovital-kinder-multivitamin-200.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean EuRho Vital Kinder Multivitamin 200 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "7881b1cec66c488781992a6256b54de37f0aa14aae247f6acb9bcd74cafe4628"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/eurhovital-kinder-multivitamin-200.webp is absent from this repository revision; prior hash 7881b1cec66c488781992a6256b54de37f0aa14aae247f6acb9bcd74cafe4628 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_fefol_kids_immunity",
@@ -370,11 +370,11 @@
     {
       "id": "var_multi_mim_zinc",
       "name": "شربت میم اورنج (Mim Orange — دکتر مایر ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/mimorange-liquid-200.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (mimorange-liquid-200.webp)",
-      "notes": "Clean watermark-free MIM Orange Liquid 200 mL packshot verified on Web and Android.",
-      "approvedSha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c"
+      "notes": "Clean watermark-free MIM Orange Liquid 200 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/mimorange-liquid-200.webp is absent from this repository revision; prior hash 5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_pediabest_drops",
@@ -388,11 +388,11 @@
     {
       "id": "var_multi_pediabest_syrup",
       "name": "شربت مولتی‌ویتامین پدیابست بالای ۲ سال (PediaBest Multivitamin Syrup — ۱۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/pediabest-multivitamin-syrup-150.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (pediabest-multivitamin-syrup-150.webp)",
-      "notes": "Clean watermark-free PediaBest Multivitamin Syrup 150 mL packshot verified on Web and Android.",
-      "approvedSha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa"
+      "notes": "Clean watermark-free PediaBest Multivitamin Syrup 150 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/pediabest-multivitamin-syrup-150.webp is absent from this repository revision; prior hash 30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_sanostol",
@@ -406,20 +406,20 @@
     {
       "id": "var_multi_sanostol_plus_zinc",
       "name": "شربت مولتی سانستول پلاس زینک (Multi-Sanostol Plus Zinc)",
-      "status": "approved",
-      "localPath": "/assets/images/products/sanostol-plus-zinc-syrup.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Multi-Sanostol Plus Zinc packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "f38188e7e05264f5e44a75438af2c2d836584c6fd99420cb6222bbbcb6b114a2"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/sanostol-plus-zinc-syrup.webp is absent from this repository revision; prior hash f38188e7e05264f5e44a75438af2c2d836584c6fd99420cb6222bbbcb6b114a2 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_vitokid_drops",
       "name": "قطره مولتی‌ویتامین ویتوکید (VitoKid Multivitamin Drops — ۱۵ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vitokid-multivitamin-drops-15.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean VitoKid Multivitamin Drops 15 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vitokid-multivitamin-drops-15.webp is absent from this repository revision; prior hash 9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_multi_vivakids_drops",
@@ -433,38 +433,38 @@
     {
       "id": "var_multi_vivakids_liquid",
       "name": "شربت مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Liquid — ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vivakids-multivitamin-liquid-200.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean VivaKids Multivitamin Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vivakids-multivitamin-liquid-200.webp is absent from this repository revision; prior hash 72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_omega3_eurhovital_kids_zink",
       "name": "شربت امگا-۳ پلاس زینک کیدز یوروویتال (EuRho Vital Omega-3 + Zink KIDS — ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/eurhovital-omega3-zink-kids-200.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (eurhovital-omega3-zink-kids-200.webp)",
-      "notes": "Clean watermark-free EuRho Vital Omega-3+Zink KIDS 200 mL packshot verified on Web and Android.",
-      "approvedSha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"
+      "notes": "Clean watermark-free EuRho Vital Omega-3+Zink KIDS 200 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/eurhovital-omega3-zink-kids-200.webp is absent from this repository revision; prior hash 53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_omega3_liposomeg",
       "name": "شربت امگا-۳ لیپوزومال لیپوزومگ (Nova Health Liposomeg — ۱۲۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/novahealth-liposomeg-omega3-120.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (novahealth-liposomeg-omega3-120.webp)",
-      "notes": "Clean watermark-free Nova Health Liposomeg Omega-3 120 mL packshot verified on Web and Android.",
-      "approvedSha256": "4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a"
+      "notes": "Clean watermark-free Nova Health Liposomeg Omega-3 120 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/novahealth-liposomeg-omega3-120.webp is absent from this repository revision; prior hash 4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_omega3_syrup",
       "name": "شربت امگا-۳ و DHA کودک پدیابست (PediaBest Omega-3 +3y — ۱۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/pediabest-omega3-150.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (pediabest-omega3-150.webp)",
-      "notes": "Clean watermark-free PediaBest Omega-3 Syrup 150 mL packshot verified on Web and Android.",
-      "approvedSha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526"
+      "notes": "Clean watermark-free PediaBest Omega-3 Syrup 150 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/pediabest-omega3-150.webp is absent from this repository revision; prior hash 4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_biokid",
@@ -505,56 +505,56 @@
     {
       "id": "var_prob_wellgut_eczema",
       "name": "پروبیوتیک ول‌گات اگزما پرزیست (Prozist Wellgut Eczema — زیست‌تخمیر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/prozist-wellgut-eczema.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (prozist-wellgut-eczema.webp)",
-      "notes": "Clean watermark-free Prozist Wellgut Eczema packshot verified on Web and Android.",
-      "approvedSha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66"
+      "notes": "Clean watermark-free Prozist Wellgut Eczema packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/prozist-wellgut-eczema.webp is absent from this repository revision; prior hash 24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_wellgut_gg",
       "name": "پروبیوتیک ول‌گات GG پرزیست (Prozist Wellgut Gum & Gut — زیست‌تخمیر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/prozist-wellgut-gg.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (prozist-wellgut-gg.webp)",
-      "notes": "Clean watermark-free Prozist Wellgut GG packshot verified on Web and Android.",
-      "approvedSha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d"
+      "notes": "Clean watermark-free Prozist Wellgut GG packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/prozist-wellgut-gg.webp is absent from this repository revision; prior hash 4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_prob_yomogi_caps",
       "name": "کپسول پروبیوتیک یوموگی ۲۵۰ میلی‌گرم (Yomogi Saccharomyces boulardii — ۲۰ کپسول)",
-      "status": "approved",
-      "localPath": "/assets/images/products/yomogi-250mg-20-caps.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (yomogi-250mg-20-caps.webp)",
-      "notes": "Clean watermark-free Yomogi 250mg 20 Capsules packshot verified on Web and Android.",
-      "approvedSha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296"
+      "notes": "Clean watermark-free Yomogi 250mg 20 Capsules packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/yomogi-250mg-20-caps.webp is absent from this repository revision; prior hash 31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_adokid",
       "name": "قطره ویتامین آ+د آدوکید (Adokid A+D — الحاوی ۱۵ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/adokid-alhavi-ad-drops-15.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Adokid A+D Drops 15 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/adokid-alhavi-ad-drops-15.webp is absent from this repository revision; prior hash 9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_camvit",
       "name": "قطره ویتامین آ+د کم‌ویت (Camvit A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/camvit-ad-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (camvit-ad-drops-30.webp)",
-      "notes": "Clean watermark-free Camvit A+D Drops 30 mL original packaging WebP verified on Web and Android.",
-      "approvedSha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9"
+      "notes": "Clean watermark-free Camvit A+D Drops 30 mL original packaging WebP verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/camvit-ad-drops-30.webp is absent from this repository revision; prior hash 51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_dayonix",
       "name": "قطره ویتامین آ+د کیدزسی دایونیکس (Dayonix Kidssi A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/dayonix-kidssi-ad-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Dayonix Kidssi A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/dayonix-kidssi-ad-drops-30.webp is absent from this repository revision; prior hash 2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_drops",
@@ -568,56 +568,56 @@
     {
       "id": "var_vit_ad_eurhovital",
       "name": "قطره ویتامین آ+د یوروویتال (EuRho Vital A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/eurhovital-ad-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (eurhovital-ad-drops-30.webp)",
-      "notes": "Clean watermark-free EuRho Vital A+D Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c"
+      "notes": "Clean watermark-free EuRho Vital A+D Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/eurhovital-ad-drops-30.webp is absent from this repository revision; prior hash 41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_hph",
       "name": "قطره ویتامین آ+د اچ‌پی‌اچ (HPH Vitamin A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/hph-ad-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean HPH Vitamin A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/hph-ad-drops-30.webp is absent from this repository revision; prior hash 858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_pediabest",
       "name": "قطره ویتامین آ+د پدیابست (PediaBest A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/pediabest-ad-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean PediaBest A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/pediabest-ad-drops-30.webp is absent from this repository revision; prior hash 73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_ad_vivakids",
       "name": "قطره ویتامین آ+د ویواکیدز (VivaKids A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vivakids-ad-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (vivakids-ad-drops-30.webp)",
-      "notes": "Clean watermark-free VivaKids A+D Drops 30 mL original packaging WebP verified on Web and Android.",
-      "approvedSha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18"
+      "notes": "Clean watermark-free VivaKids A+D Drops 30 mL original packaging WebP verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vivakids-ad-drops-30.webp is absent from this repository revision; prior hash 2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_adc_vitane_kidsplus",
       "name": "قطره کیدز پلاس A+D+C ویتان (Vitane Kids Plus — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vitane-kids-plus-adc-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (vitane-kids-plus-adc-30.webp)",
-      "notes": "Clean watermark-free Vitane Kids Plus A+D+C Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f"
+      "notes": "Clean watermark-free Vitane Kids Plus A+D+C Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vitane-kids-plus-adc-30.webp is absent from this repository revision; prior hash 38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_d3_dearbear",
       "name": "پاستیل ویتامین D3 دیر بر (Dear Bear Vitamin D3 — ۶۰ عدد)",
-      "status": "approved",
-      "localPath": "/assets/images/products/dearbear-vitd3-gummies-60.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (dearbear-vitd3-gummies-60.webp)",
-      "notes": "Clean watermark-free Dear Bear Vitamin D3 Gummies packshot verified on Web and Android.",
-      "approvedSha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b"
+      "notes": "Clean watermark-free Dear Bear Vitamin D3 Gummies packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/dearbear-vitd3-gummies-60.webp is absent from this repository revision; prior hash 2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_vit_d3_drops",
@@ -631,74 +631,74 @@
     {
       "id": "var_zinc_alborz_5mg_syrup",
       "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر البرز دارو (Alborz Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/alborz-zinc-sulfate-5mg-120.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Alborz Darou Zinc Sulfate 5mg/5mL 120 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/alborz-zinc-sulfate-5mg-120.webp is absent from this repository revision; prior hash c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_liqozinc_syrup",
       "name": "شربت لایکوزینک (Liqozinc Zinc Supplement — ۲۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/liqozinc-syrup-250.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Liqozinc Syrup 250 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/liqozinc-syrup-250.webp is absent from this repository revision; prior hash a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_neozinc_syrup",
       "name": "شربت نئوزینک الحاوی (NeoZinc Zinc Gluconate — ۱۲۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/neozinc-alhavi-syrup-120.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean NeoZinc Alhavi Syrup 120 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "4d66c903e5fda78a7a6341309020c93011c0b8d8091e17a1bffccd1101fefa43"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/neozinc-alhavi-syrup-120.webp is absent from this repository revision; prior hash 4d66c903e5fda78a7a6341309020c93011c0b8d8091e17a1bffccd1101fefa43 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_quatrekids_drops",
       "name": "قطره کاترکیدز فولات + زینک + ویتامین C (QuatreKids — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/quatrekids-folate-zinc-c-drops-30.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (quatrekids-folate-zinc-c-drops-30.webp)",
-      "notes": "Clean watermark-free QuatreKids Folate+Zinc+Vitamin C Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
+      "notes": "Clean watermark-free QuatreKids Folate+Zinc+Vitamin C Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/quatrekids-folate-zinc-c-drops-30.webp is absent from this repository revision; prior hash 310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_razak_10mg_syrup",
       "name": "شربت زینک سولفات ۱۰ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 10 mg/5 mL — ۱۲۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/razak-zinc-sulfate-10mg-120.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Razak Zinc Sulfate 10mg/5mL 120 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "49b9f00a953747974ece100e07d96520c51b2ed8bf42e72dbb1daf62bb2bf1f6"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/razak-zinc-sulfate-10mg-120.webp is absent from this repository revision; prior hash 49b9f00a953747974ece100e07d96520c51b2ed8bf42e72dbb1daf62bb2bf1f6 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_sandrous_syrup",
       "name": "شربت مولتی‌ویتامین زینک پلاس کلسیم و آهن سندروس (Sandrous Plus Zinc — شکلاتی)",
-      "status": "approved",
-      "localPath": "/assets/images/products/sandrous-plus-zinc-chocolate.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean Sandrous Plus Zinc Chocolate packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "cd12f845dec0f0ce4d3920f7b2d3a850d7b9321d07fbac1a38bdf64c2a721f0f"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/sandrous-plus-zinc-chocolate.webp is absent from this repository revision; prior hash cd12f845dec0f0ce4d3920f7b2d3a850d7b9321d07fbac1a38bdf64c2a721f0f is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_sulfate_syrup",
       "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/razak-zinc-sulfate-5mg-120.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "owner-submitted clean packshot (razak-zinc-sulfate-5mg-120.webp)",
-      "notes": "Clean watermark-free Razak Zinc Sulfate 5mg/5mL 120 mL packshot verified on Web and Android.",
-      "approvedSha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0"
+      "notes": "Clean watermark-free Razak Zinc Sulfate 5mg/5mL 120 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/razak-zinc-sulfate-5mg-120.webp is absent from this repository revision; prior hash 40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     },
     {
       "id": "var_zinc_vivakids_plus",
       "name": "شربت زینک پلاس ویواکیدز (VivaKids Zinc Plus Liquid — ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vivakids-zinc-plus-liquid-200.webp",
+      "status": "source-required",
+      "localPath": null,
       "candidateSource": "Owner-submitted clean VivaKids Zinc Plus Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
-      "approvedSha256": "1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376"
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vivakids-zinc-plus-liquid-200.webp is absent from this repository revision; prior hash 1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
     }
   ]
 }
