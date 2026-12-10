@@ -599,6 +599,10 @@ fun MedicinesScreen(
             PediatricSuspensionReferenceCard()
           }
 
+          item(key = "verified_otc_packaging_gallery") {
+            com.example.ui.components.VerifiedPediatricOtcPackagingCard()
+          }
+
           item(key = "home_medicine_cabinet") {
             com.example.ui.components.HomeMedicineCabinetCard()
           }

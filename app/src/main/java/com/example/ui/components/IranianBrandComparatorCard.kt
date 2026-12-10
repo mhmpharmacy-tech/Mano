@@ -514,6 +514,7 @@ private fun CompareProductHeaderTile(
       verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       Surface(
+        color = androidx.compose.ui.graphics.Color.White,
         shape = RoundedCornerShape(10.dp),
         border = BorderStroke(1.dp, manoBorderColor()),
         modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
@@ -522,13 +523,14 @@ private fun CompareProductHeaderTile(
           Image(
             painter = painterResource(id = variant.photoResId),
             contentDescription = variant.nameFa,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)),
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(8.dp)),
           )
         } else {
           Text(
             text = "بدون تصویر بسته",
             style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(8.dp),
           )
         }

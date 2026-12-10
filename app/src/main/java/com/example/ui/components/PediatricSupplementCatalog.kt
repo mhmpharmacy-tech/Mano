@@ -182,10 +182,16 @@ object SupplementAgeContext {
         badgeFa = "زیر ۶ ماه: شروع آهن تنها با نظر پزشک (به‌ویژه نوزاد نارس)",
       )
     }
-    if (variantId == "var_omega3_syrup" && ageMonths < 24) {
+    if ((variantId == "var_vit_d3_dearbear" || variantId == "var_multi_dearbear_gummies") && ageMonths < 36) {
       return SupplementVariantAgeSuitability(
         status = SupplementVariantAgeStatus.CAUTION,
-        badgeFa = "زیر ۲ سال: مصرف شربت امگا-۳ تنها با نظر پزشک کودک",
+        badgeFa = "زیر ۳ سال: فرم پاستیلی خطر خفگی دارد — تنها بالای ۳ سال با نظارت کامل والد",
+      )
+    }
+    if ((variantId.startsWith("var_omega3_") || variantId == "var_multi_pediabest_syrup") && ageMonths < 24) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.CAUTION,
+        badgeFa = "زیر ۲ سال: مصرف این شربت تنها با نظر پزشک کودک و بررسی برچسب",
       )
     }
     if (variantId == "var_prob_kidilact_sachet" && ageMonths < 12) {
@@ -194,7 +200,7 @@ object SupplementAgeContext {
         badgeFa = "شیرخوار زیر ۱ سال: قطره پدی‌لاکت یا پروکید معمولاً ساده‌تر از ساشه است",
       )
     }
-    if (variantId == "var_zinc_syrup" && ageMonths < 6) {
+    if ((variantId == "var_zinc_syrup" || variantId == "var_zinc_sulfate_syrup") && ageMonths < 6) {
       return SupplementVariantAgeSuitability(
         status = SupplementVariantAgeStatus.CAUTION,
         badgeFa = "زیر ۶ ماه: مصرف شربت زینک تنها با تجویز پزشک",
@@ -269,7 +275,7 @@ object PediatricSupplementCatalog {
             overlapWarningFa = "دقت حیاتی: پیش از چکاندن، برچسب «۴۰۰ IU در ۱ قطره» یا «۴۰۰ IU در ۱ میلی‌لیتر» را حتماً چک کنید.",
             searchAliases = "ویتامین دی۳ D3 پدیابست ویتان دانا قطره دی",
           ),
-        ),
+        ) + PediatricSupplementVerifiedVariantsData.VERIFIED_VITAMIN_VARIANTS,
     )
 
   val IRON_DROPS_AND_SYRUPS =
@@ -463,7 +469,7 @@ object PediatricSupplementCatalog {
             overlapWarningFa = "از مصرف هم‌زمان با فروگلوبین، قطره آهن یا سایر مولتی‌ویتامین‌های آهن‌دار و زینک‌دار پرهیز کنید.",
             searchAliases = "ویتاگلوبین ویتان Vitaglobin Vitane شربت تونیک آهن ۲۰۰ میل",
           ),
-        ),
+        ) + PediatricSupplementVerifiedVariantsData.VERIFIED_IRON_VARIANTS,
     )
 
   val MULTIVITAMIN_AND_ZINC =
@@ -545,11 +551,11 @@ object PediatricSupplementCatalog {
           ),
           PediatricPharmacyProductVariant(
             id = "var_multi_mim_zinc",
-            nameFa = "شربت میم اورنج (Mim Orange — ویتابیوتیکس)",
-            brandMakerFa = "ویتابیوتیکس • داروخانه‌ای ایران",
+            nameFa = "شربت میم اورنج (Mim Orange — دکتر مایر ۲۰۰ میلی‌لیتر)",
+            brandMakerFa = "دکتر مایر / عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
             dosageFormFa = "شربت مولتی‌ویتامین + آهن و زینک",
             ageRangeFa = "۱ تا ۱۲ سال",
-            photoResId = R.drawable.img_prod_multi_syrup,
+            photoResId = R.drawable.pack_mimorange_liquid_200,
             servingUnitFa = "در هر ۵ میلی‌لیتر (نصف پیمانه ۱۰ میلی‌لیتری برچسب)",
             elementalPerMlFa = "۱٫۸ mg آهن + ۰٫۷۵ mg زینک در ۱ mL",
             ingredients =
@@ -611,11 +617,11 @@ object PediatricSupplementCatalog {
           ),
           PediatricPharmacyProductVariant(
             id = "var_zinc_sulfate_syrup",
-            nameFa = "شربت زینک سولفات / زینک پلاس کودک (الحاوی / ایران‌دارو / دانا)",
-            brandMakerFa = "شرکت‌های دارویی ایران",
+            nameFa = "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
+            brandMakerFa = "لابراتوارهای رازک • ایران (۱۲۰ میلی‌لیتر)",
             dosageFormFa = "شربت روی (زینک)",
             ageRangeFa = "۶ ماه تا ۱۲ سال",
-            photoResId = R.drawable.img_prod_multi_syrup,
+            photoResId = R.drawable.pack_razak_zinc_sulfate_5mg_120,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه)",
             elementalPerMlFa = "۱ mg زینک خالص در ۱ mL",
             ingredients =
@@ -629,9 +635,9 @@ object PediatricSupplementCatalog {
             timingFa = "بعد از غذا برای کاهش تهوع؛ با ۱ تا ۲ ساعت فاصله از قطره/شربت آهن و لبنیات.",
             storageOrSafetyNoteFa = "مصرف مزمن بیش از سقف سنی (۴ تا ۱۲ mg/روز) می‌تواند جذب مس را مختل کند.",
             overlapWarningFa = "در مصرف هم‌زمان با آهن جذب هر دو کاهش می‌یابد؛ حداقل ۱ تا ۲ ساعت فاصله بگذارید.",
-            searchAliases = "زینک سولفات زینک پلاس شربت روی الحاوی ایران دارو دانا اسهال",
+            searchAliases = "زینک سولفات رازک Razak زینک پلاس شربت روی الحاوی ایران دارو دانا اسهال ۱۲۰ میل",
           ),
-        ),
+        ) + PediatricSupplementVerifiedVariantsData.VERIFIED_MULTI_ZINC_CALC_GROWTH_VARIANTS,
     )
 
   val PROBIOTICS_DROPS_AND_SACHETS =
@@ -732,7 +738,7 @@ object PediatricSupplementCatalog {
               "در جای خشک و خنک (ترجیحاً در یخچال برای ماندگاری بیشتر)؛ در نوزادان نارس یا نقص ایمنی فقط با تأیید مستقیم پزشک.",
             searchAliases = "کیدی لاکت کیدی‌لاکت KidiLact ساشه پروکید زیست تخمیر سین بیوتیک",
           ),
-        ),
+        ) + PediatricSupplementVerifiedVariantsData.VERIFIED_PROBIOTIC_VARIANTS,
     )
 
   val OMEGA3_SYRUP =
@@ -745,11 +751,11 @@ object PediatricSupplementCatalog {
         listOf(
           PediatricPharmacyProductVariant(
             id = "var_omega3_syrup",
-            nameFa = "شربت امگا-۳ و DHA کودک (پدیابست / یوروویتال / ول‌کید)",
-            brandMakerFa = "عرضه استاندارد داروخانه‌ای ایران",
+            nameFa = "شربت امگا-۳ و DHA کودک پدیابست (PediaBest Omega-3 +3y — ۱۵۰ میلی‌لیتر)",
+            brandMakerFa = "پدیابست • داروخانه‌ای ایران (۱۵۰ میلی‌لیتر)",
             dosageFormFa = "شربت خوراکی تصفیه‌شده",
             ageRangeFa = "۲ تا ۶ سال به بالا",
-            photoResId = R.drawable.img_supp_omega3,
+            photoResId = R.drawable.pack_pediabest_omega3_150,
             servingUnitFa = "در هر ۵ میلی‌لیتر (۱ پیمانه مرجع)",
             elementalPerMlFa = "۲۰–۳۰ mg DHA در ۱ mL",
             openedShelfLifeFa = "پس از باز شدن: نگهداری در یخچال تا حدود ۴۵–۶۰ روز",
@@ -766,9 +772,9 @@ object PediatricSupplementCatalog {
             storageOrSafetyNoteFa =
               "پس از باز شدن در بطری، در یخچال نگهداری شود تا اکسید نشود و طعم ماهی نگیرد.",
             overlapWarningFa = "در آلرژی به ماهی منع مصرف دارد؛ در صورت وجود ویتامین A+D در برخی برندها با مولتی‌ویتامین تداخل بررسی شود.",
-            searchAliases = "امگا ۳ امگا۳ شربت امگا Omega3 DHA EPA پدیابست یوروویتال ول کید روغن ماهی",
+            searchAliases = "امگا ۳ امگا۳ شربت امگا Omega3 DHA EPA پدیابست یوروویتال ول کید روغن ماهی ۱۵۰ میل",
           ),
-        ),
+        ) + PediatricSupplementVerifiedVariantsData.VERIFIED_OMEGA3_VARIANTS,
     )
 
   fun forGuideId(id: String): PediatricSupplementUsageGuide? =
@@ -950,6 +956,7 @@ fun PediatricPharmacyProductVariantsCard(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Surface(
+                color = Color.White,
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, manoBorderColor()),
                 modifier =
@@ -962,13 +969,14 @@ fun PediatricPharmacyProductVariantsCard(
                   Image(
                     painter = painterResource(id = variant.photoResId),
                     contentDescription = variant.nameFa,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize().padding(4.dp).clip(RoundedCornerShape(8.dp)),
                   )
                 } else {
                   Text(
                     text = "بدون تصویر بسته",
                     style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(8.dp),
                   )
                 }

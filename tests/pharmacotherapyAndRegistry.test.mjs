@@ -188,10 +188,10 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 20);
-  assert.equal(report.pendingCount, 5);
+  assert.equal(report.verifiedCount, 73);
+  assert.equal(report.pendingCount, 4);
 
-  // Verify Bebelac 3 & Supramil 2 remain blocked from erroneous reconstructions
+  // Verify Bebelac 3 remains blocked while Supramil 2 uses verified original packaging (never reconstruction)
   const registry = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalog-review', 'central-asset-registry.json'), 'utf8'),
   );
@@ -214,12 +214,16 @@ test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence,
     assert.equal(asset.sha256, record.approvedSha256);
     assert.equal(asset.webPath, record.localPath);
   }
-  for (const formulaId of ['bebelac-3', 'supramil-2']) {
-    const rec = registry.assets.find((a) => a.productId === formulaId);
-    assert.ok(rec, `Missing formula record ${formulaId}`);
-    assert.equal(rec.displayAllowed, false);
-    assert.notEqual(rec.imageOrigin, 'controlled_reconstruction');
-  }
+  const bebelac3 = registry.assets.find((a) => a.productId === 'bebelac-3');
+  assert.ok(bebelac3, 'Missing formula record bebelac-3');
+  assert.equal(bebelac3.displayAllowed, false);
+  assert.notEqual(bebelac3.imageOrigin, 'controlled_reconstruction');
+
+  const supramil2 = registry.assets.find((a) => a.productId === 'supramil-2');
+  assert.ok(supramil2, 'Missing formula record supramil-2');
+  assert.equal(supramil2.displayAllowed, true);
+  assert.equal(supramil2.imageOrigin, 'original_packaging');
+  assert.equal(supramil2.confidenceTier, 'approved_original');
 });
 
 test('validateCentralAssetRegistry rejects hotlinks, equivalence claims, and formula reconstructions', () => {

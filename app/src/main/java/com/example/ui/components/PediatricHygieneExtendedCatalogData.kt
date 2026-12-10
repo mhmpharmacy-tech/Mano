@@ -138,7 +138,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "ایران آوندفر (ایروکس) • ایران",
         dosageFormFa = "شامپو سر و بدن بدون سولفات و پارابن",
         ageRangeFa = "نوزادی تا ۶ سال",
-        photoResId = R.drawable.img_hyg_irox_sweet_sleep,
+        photoResId = R.drawable.pack_irox_sweet_sleep_shampoo,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
@@ -262,6 +262,42 @@ object PediatricHygieneExtendedCatalogData {
           "هنگام اسپری‌کردن مراقب چشم و دهان کودک باشید و از پاشیدن مستقیم روی کف زمین (خطر لغزندگی) خودداری کنید.",
         searchAliases = "فیروز اسپری گره باز کن نرم کننده مو کودک Firooz Detangling Spray آبی سبز ۳۰۰ میل",
       ),
+      PediatricPharmacyProductVariant(
+        id = "hyg_irox_body_lotion_100",
+        nameFa = "لوسیون مرطوب‌کننده بدن کودک ایروکس (Irox Baby Body Lotion — ۱۰۰ میلی‌لیتر)",
+        brandMakerFa = "ایران آوندفر (ایروکس) • ایران (۱۰۰ میلی‌لیتر)",
+        dosageFormFa = "لوسیون مرطوب‌کننده سبک بدن کودک",
+        ageRangeFa = "نوزادان و کودکان (بدو تولد+)",
+        photoResId = R.drawable.pack_irox_baby_body_lotion_100,
+        servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+        ingredients =
+          listOf(
+            PediatricIngredientRow("مرطوب‌کننده‌های ملایم کودک (طبق برچسب)", "حجم ۱۰۰ میلی‌لیتر", "حفظ رطوبت پوست نازک کودک پس از حمام بدون ایجاد چربی سنگین"),
+          ),
+        highlightsFa = listOf("تیوپ ۱۰۰ میلی‌لیتری ایروکس", "تصویر بسته‌بندی اصلی تأییدشده", "مصرف ظرف ۳ دقیقه پس از حمام"),
+        howToUseFa = "پس از خشک‌کردن ضربه‌ای پوست کودک با حوله نرم، لایه نازکی از لوسیون را به آرامی روی بدن ماساژ دهید.",
+        timingFa = "ظرف ۳ دقیقه پس از حمام و در هوای خشک برای جلوگیری از پوسته‌ریزی.",
+        storageOrSafetyNoteFa = "فقط برای مصرف خارجی؛ از تماس با چشم و دهان کودک خودداری شود.",
+        searchAliases = "ایروکس لوسیون بدن کودک ۱۰۰ میل Irox Baby Body Lotion",
+      ),
+      PediatricPharmacyProductVariant(
+        id = "hyg_matilda_gentle_shampoo",
+        nameFa = "شامپو ملایم کودک ماتیلدا (Matilda Baby Gentle Shampoo — ۲۰۰ میلی‌لیتر)",
+        brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
+        dosageFormFa = "شامپو سر و موی ملایم بدون اشک کودک",
+        ageRangeFa = "نوزادان و کودکان",
+        photoResId = R.drawable.pack_matilda_baby_gentle_shampoo_200,
+        servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+        ingredients =
+          listOf(
+            PediatricIngredientRow("سورفکتانت‌های بسیار ملایم بدون سوزش چشم", "۰٪ پارابن و صابون • ۲۰۰ mL", "شست‌وشوی ملایم پوست سر و موی نوزاد بدون خشکی"),
+          ),
+        highlightsFa = listOf("بطری ۲۰۰ میلی‌لیتری ماتیلدا", "فرمول ملایم هیپوآلرژنیک بدون اشک", "تصویر بسته‌بندی اصلی تأییدشده"),
+        howToUseFa = "مقدار کمی را روی مو و پوست سر مرطوب کودک به آرامی ماساژ دهید و با آب ولرم حدود ۳۷ درجه کاملاً آبکشی کنید.",
+        timingFa = "در نوبت‌های حمام کودک (۲ تا ۳ بار در هفته).",
+        storageOrSafetyNoteFa = "در دمای اتاق و دور از دسترس کودک نگهداری شود.",
+        searchAliases = "ماتیلدا Matilda Baby Gentle Shampoo شامپو کودک ۲۰۰ میل",
+      ),
     )
 
   val EXTENDED_ORAL_TEETH_VARIANTS: List<PediatricPharmacyProductVariant> =
@@ -352,6 +388,24 @@ object PediatricHygieneExtendedCatalogData {
         storageOrSafetyNoteFa =
           "قطعه کوچک است؛ در کودکان زیر ۳ سال فقط توسط والدین باز و بسته شود تا خطر بلع یا گذاشتن در دهان وجود نداشته باشد.",
         searchAliases = "محافظ مسواک درپوش سر مسواک کودک عروسکی Doctorsmade Toothbrush Protector",
+      ),
+      PediatricPharmacyProductVariant(
+        id = "hyg_misswake_kids_toothpaste",
+        nameFa = "خمیردندان کودک میسویک طعم توت‌فرنگی (Misswake Kids Toothpaste Strawberry)",
+        brandMakerFa = "میسویک (Misswake) • ایران",
+        dosageFormFa = "خمیردندان ژلی/کرمی کودک",
+        ageRangeFa = "کودکان (میزان مصرف و فلوراید مطابق سن و برچسب)",
+        photoResId = R.drawable.pack_misswake_kids_toothpaste_strawberry,
+        servingUnitFa = "ویژگی‌های بهداشت دهان کودک",
+        ingredients =
+          listOf(
+            PediatricIngredientRow("فرمولاسیون ملایم مخصوص دندان‌های شیری (طعم توت‌فرنگی)", "بررسی مقدار فلوراید (ppm) روی جعبه", "تمیزکردن ملایم مینای دندان شیری بدون سایندگی شدید"),
+          ),
+        highlightsFa = listOf("طعم توت‌فرنگی کودک‌پسند", "تصویر بسته‌بندی اصلی تأییدشده", "مقدار دانه برنج (<۳ سال) یا نخود (۳+ سال)"),
+        howToUseFa = "برای زیر ۳ سال به اندازه یک دانه برنج و برای ۳ تا ۶ سال به اندازه یک نخود کوچک زیر نظر والدین مسواک زده شود و به کودک آموزش تف‌کردن کف داده شود.",
+        timingFa = "روزی ۲ بار (صبح و شب درست پیش از خواب).",
+        storageOrSafetyNoteFa = "دور از دسترس کودک نگهداری شود تا کودک به دلیل طعم میوه‌ای، خمیردندان را نبلعد.",
+        searchAliases = "میسویک Misswake Kids Toothpaste خمیردندان کودک توت فرنگی",
       ),
     )
 
@@ -449,6 +503,96 @@ object PediatricHygieneExtendedCatalogData {
             storageOrSafetyNoteFa =
               "هرگز پوسته‌های چسبیده به سر نوزاد را با ناخن نکنید؛ در صورت قرمزی شدید، بوی نامطبوع یا گسترش به صورت و گوش، به پزشک مراجعه کنید.",
             searchAliases = "شامپو ضد شوره اطفال ایروکس اکتوپیروکس Octopirox کلاهک گهواره ای سبوره نوزاد",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "hyg_hydroderm_sunblock_cream",
+            nameFa = "کرم ضدآفتاب کودکان هیدرودرم SPF 30 (Hydroderm Children Sunblock Cream)",
+            brandMakerFa = "پارس حیان (هیدرودرم) • ایران",
+            dosageFormFa = "کرم ضدآفتاب کودکان SPF 30",
+            ageRangeFa = "کودکان ۶ ماه به بالا",
+            photoResId = R.drawable.pack_hydroderm_children_sunblock_spf30,
+            servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("فیلترهای محافظ UVA/UVB کودک", "SPF 30 • مقاوم در برابر آب و تعریق", "محافظت پوست حساس کودک زیر آفتاب با حداقل تحریک"),
+              ),
+            highlightsFa = listOf("ضدآفتاب کرمی کودک SPF 30", "تصویر بسته‌بندی اصلی تأییدشده", "تمدید هر ۲ ساعت زیر آفتاب"),
+            howToUseFa = "۱۵ دقیقه پیش از خروج در آفتاب روی پوست صورت و نواحی باز بدن بزنید و هر ۲ ساعت یا پس از تعریق و آب‌بازی تمدید کنید.",
+            timingFa = "پیش از قرارگیری در آفتاب (به‌ویژه ۱۰ صبح تا ۴ عصر).",
+            storageOrSafetyNoteFa = "در نوزادان زیر ۶ ماه اولویت با سایه، کلاه و لباس پوشیده است؛ از تماس با چشم پرهیز شود.",
+            searchAliases = "هیدرودرم Hydroderm Children Sunblock SPF 30 کرم ضدآفتاب کودکان",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "hyg_hydroderm_sunblock_spray",
+            nameFa = "اسپری ضدآفتاب کودک هیدرودرم SPF 30 (Hydroderm Baby Sunblock Spray)",
+            brandMakerFa = "پارس حیان (هیدرودرم) • ایران",
+            dosageFormFa = "اسپری ضدآفتاب کودک SPF 30",
+            ageRangeFa = "کودکان ۶ ماه به بالا (با احتیاط عدم استنشاق)",
+            photoResId = R.drawable.pack_hydroderm_baby_sunblock_spray_spf30,
+            servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("فیلترهای محافظ UVA/UVB در فرم اسپری", "SPF 30", "پخش سریع و یکنواخت روی بدن کودک پرجنب‌وجوش"),
+              ),
+            highlightsFa = listOf("فرم اسپری SPF 30 هیدرودرم", "هرگز مستقیم روی صورت اسپری نشود", "تصویر بسته‌بندی اصلی تأییدشده"),
+            howToUseFa = "برای استفاده روی صورت کودک، ابتدا اسپری را روی کف دست والد بزنید و سپس به آرامی روی صورت کودک بمالید تا خطر استنشاق یا ورود به چشم وجود نداشته باشد.",
+            timingFa = "۱۵ دقیقه قبل از آفتاب و تمدید هر ۲ ساعت.",
+            storageOrSafetyNoteFa = "در محیط بسته یا باد شدید نزدیک دهان و بینی کودک اسپری نکنید؛ در زیر ۶ ماه اولویت با سایه است.",
+            searchAliases = "هیدرودرم اسپری ضدآفتاب کودک Hydroderm Baby Sunblock Spray SPF 30",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "hyg_matilda_sun_rollon",
+            nameFa = "رول‌آن ضدآفتاب کودک ماتیلدا SPF 50 (Matilda Baby Sun Roll-On)",
+            brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران",
+            dosageFormFa = "رول‌آن ضدآفتاب کودک SPF 50",
+            ageRangeFa = "کودکان ۶ ماه به بالا",
+            photoResId = R.drawable.pack_matilda_baby_sun_rollon_spf50,
+            servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("محافظت بالا UVA/UVB در اپلیکاتور رول‌آن", "SPF 50", "کاربرد تمیز و بدون پاشش تنفسی برای صورت و بدن کودک"),
+              ),
+            highlightsFa = listOf("رول‌آن SPF 50 بدون خطر استنشاق", "مناسب کیف سفر و مهدکودک", "تصویر بسته‌بندی اصلی تأییدشده"),
+            howToUseFa = "۱۵ دقیقه پیش از آفتاب با رول‌آن روی نواحی باز پوست بکشید و با دست یکنواخت پخش کنید؛ هر ۲ ساعت تمدید شود.",
+            timingFa = "پیش از قرارگیری در معرض آفتاب با تمدید منظم هر ۲ ساعت.",
+            storageOrSafetyNoteFa = "در زیر ۶ ماه اولویت با سایه و پوشش فیزیکی است؛ پس از هر استفاده درپوش را ببندید.",
+            searchAliases = "ماتیلدا رول آن ضدآفتاب کودک Matilda Baby Sun Roll-On SPF 50",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "hyg_ardene_solaris_kids",
+            nameFa = "لوسیون ضدآفتاب کودک سولاریس آردن SPF 50 (Ardene Solaris Kids — ۱۰۰ میلی‌لیتر)",
+            brandMakerFa = "پارس حیان (آردن سولاریس) • ایران (۱۰۰ میلی‌لیتر)",
+            dosageFormFa = "لوسیون ضدآفتاب کودک SPF 50",
+            ageRangeFa = "کودکان ۶ ماه به بالا",
+            photoResId = R.drawable.pack_ardene_solaris_kids_spf50_100,
+            servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("محافظت طیف وسیع UVA/UVB کودک", "SPF 50 • حجم ۱۰۰ mL", "لوسیون مقاوم در برابر آب برای فعالیت بیرون از منزل"),
+              ),
+            highlightsFa = listOf("لوسیون SPF 50 سولاریس ۱۰۰ میل", "تصویر بسته‌بندی اصلی تأییدشده", "تمدید هر ۲ ساعت و پس از شنا"),
+            howToUseFa = "۱۵ دقیقه قبل از آفتاب مقدار کافی روی پوست کودک بمالید و هر ۲ ساعت یا پس از شنا و تعریق تمدید کنید.",
+            timingFa = "در ساعات آفتابی روز (۱۰ تا ۱۶) همراه کلاه و عینک مناسب.",
+            storageOrSafetyNoteFa = "در زیر ۶ ماه اولویت اصلی سایه و لباس نخی پوشیده است؛ از تماس با چشم پرهیز شود.",
+            searchAliases = "آردن سولاریس Ardene Solaris Kids SPF 50 ضدآفتاب کودک ۱۰۰ میل",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "hyg_matilda_atopic_cleansing",
+            nameFa = "کرم شوینده پوست آتوپیک و خشک ماتیلدا (Matilda Atopic Cleansing Cream — ۲۰۰ میلی‌لیتر)",
+            brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
+            dosageFormFa = "کرم شوینده غیرصابونی پوست خشک و مستعد اگزما",
+            ageRangeFa = "نوزادان و کودکان با پوست خشک و آتوپیک",
+            photoResId = R.drawable.pack_matilda_atopic_cleansing_cream_200,
+            servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("پایه کرمی شوینده غیرصابونی محافظ سد پوستی", "۲۰۰ میلی‌لیتر • فاقد صابون خشن", "پاکسازی ملایم پوست خشک و حساس بدون تشدید خارش پس از حمام"),
+              ),
+            highlightsFa = listOf("مخصوص پوست خشک و آتوپیک (۲۰۰ میل)", "تصویر بسته‌بندی اصلی تأییدشده", "مرطوب‌سازی فوری پس از حمام"),
+            howToUseFa = "مقدار مناسبی را روی پوست مرطوب کودک با آب ولرم (نه داغ) به آرامی بشویید، کامل آبکشی کنید و ظرف ۳ دقیقه مرطوب‌کننده بدون عطر بزنید.",
+            timingFa = "در حمام‌های کوتاه ولرم (۵ تا ۱۰ دقیقه) ویژه پوست خشک و اگزمایی.",
+            storageOrSafetyNoteFa = "جایگزین درمان پزشکی در شعله‌وری شدید یا عفونت پوستی اگزما نیست.",
+            searchAliases = "ماتیلدا آتوپیک کرم شوینده Matilda Atopic Cleansing Cream ۲۰۰ میل اگزما پوست خشک",
           ),
         ),
     )

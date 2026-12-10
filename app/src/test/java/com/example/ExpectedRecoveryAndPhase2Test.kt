@@ -85,6 +85,23 @@ class ExpectedRecoveryAndPhase2Test {
       "var_iron_vitaglobin_tonic",
       "var_multi_vivakids_drops",
       "var_multi_fefol_kids_immunity",
+      "var_vit_ad_camvit",
+      "var_vit_ad_vivakids",
+      "var_vit_d3_dearbear",
+      "var_iron_felip_fort",
+      "var_multi_mim_zinc",
+      "var_zinc_sulfate_syrup",
+      "var_prob_yomogi_caps",
+      "var_omega3_syrup",
+      "hyg_irox_sweet_sleep",
+      "hyg_matilda_gentle_shampoo",
+      "hyg_ardene_solaris_kids",
+      "biomil-plus-1",
+      "supramil-2",
+      "cerelac-rice",
+      "cerelac-wheat-honey",
+      "zingavish-syrup",
+      "restanex-mometasone-spray",
     ).forEach { id ->
       val verified = ProductDisambiguation.resolveAssetProvenance(id)
       assertEquals("Expected VERIFIED_PACKAGING for $id", AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
@@ -96,6 +113,9 @@ class ExpectedRecoveryAndPhase2Test {
 
     val quarantinedPediabest = ProductDisambiguation.resolveAssetProvenance("supp_iron_pediabest", hasEducationalDrawable = true)
     assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, quarantinedPediabest.kind)
+
+    val pendingBebelac3 = ProductDisambiguation.resolveAssetProvenance("bebelac-3", hasEducationalDrawable = false)
+    assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, pendingBebelac3.kind)
 
     val educational =
       ProductDisambiguation.resolveAssetProvenance(

@@ -1,12 +1,17 @@
 package com.example.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,10 +48,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
@@ -76,6 +86,14 @@ data class VerifiedInfantFormulaGroup(
   val requiresClinicianOrder: Boolean,
   val preparationRuleFa: String,
   val safetyNoteFa: String,
+)
+
+data class VerifiedNutritionPackshotItem(
+  val id: String,
+  val titleFa: String,
+  val stageOrAgeFa: String,
+  @DrawableRes val photoResId: Int,
+  val honeyUnder12mBlocked: Boolean = false,
 )
 
 enum class FormulaCategoryFilter(val id: String, val labelFa: String) {
@@ -271,6 +289,64 @@ object PediatricSuspensionAndFormulaCatalog {
       "قوطی پودر را در جای خشک و خنک با در بسته نگهداری کنید؛ مدت مصرف پس از بازشدن و شرایط دقیق نگهداری از برچسب همان محصول تعیین می‌شود. تاریخ بازشدن را ثبت کنید.",
       "برای گروه‌های پرخطر، شیرخشک مایع آماده مصرف (RTF) در صورت مناسب‌بودن و دسترسی گزینه‌ای برای کاهش خطر آلودگی پودر است؛ فرمول تخصصی فقط با تیم درمان انتخاب شود.",
       "دست‌ها و تجهیزات تغذیه را تمیز کنید؛ برای گروه‌های پرخطر ضدعفونی تجهیزات اهمیت ویژه دارد. پس از آماده‌سازی با آب داغ، پیش از تغذیه آن را تا دمای مناسب خنک کنید؛ از مایکروویو استفاده نکنید.",
+    )
+
+  val VERIFIED_FORMULA_PACKSHOTS_BY_STAGE: Map<String, List<VerifiedNutritionPackshotItem>> =
+    mapOf(
+      "stage_1_0_6m" to listOf(
+        VerifiedNutritionPackshotItem(
+          id = "biomil-plus-1",
+          titleFa = "بیومیل پلاس ۱",
+          stageOrAgeFa = "۰ تا ۶ ماه",
+          photoResId = R.drawable.pack_biomil_plus_1,
+        ),
+      ),
+      "stage_2_6_12m" to listOf(
+        VerifiedNutritionPackshotItem(
+          id = "aptamil-2",
+          titleFa = "آپتامیل ۲",
+          stageOrAgeFa = "۶ تا ۱۲ ماه",
+          photoResId = R.drawable.pack_aptamil_2,
+        ),
+        VerifiedNutritionPackshotItem(
+          id = "supramil-2",
+          titleFa = "سوپرامیل ۲",
+          stageOrAgeFa = "۶ تا ۱۲ ماه",
+          photoResId = R.drawable.pack_supramil_2,
+        ),
+      ),
+      "stage_3_12m_plus" to listOf(
+        VerifiedNutritionPackshotItem(
+          id = "aptakid-3-plus",
+          titleFa = "آپتاکید ۳ پلاس",
+          stageOrAgeFa = "۱۲ ماه+",
+          photoResId = R.drawable.pack_aptakid_3_plus,
+        ),
+        VerifiedNutritionPackshotItem(
+          id = "truevital-3",
+          titleFa = "تروویتال ۳",
+          stageOrAgeFa = "۱۲ ماه+",
+          photoResId = R.drawable.pack_truevital_3,
+        ),
+      ),
+    )
+
+  val VERIFIED_BABY_CEREAL_PACKSHOTS: List<VerifiedNutritionPackshotItem> =
+    listOf(
+      VerifiedNutritionPackshotItem("cerelac-rice", "سرلاک برنج (فرنی)", "۶ ماه به بالا", R.drawable.pack_cerelac_rice),
+      VerifiedNutritionPackshotItem("cerelac-almond", "سرلاک بادام", "۶ ماه به بالا", R.drawable.pack_cerelac_almond),
+      VerifiedNutritionPackshotItem("truevital-cereal-rice-milk", "سرلاک برنج و شیر تروویتال", "۶ ماه به بالا", R.drawable.pack_truevital_cereal_rice_milk),
+      VerifiedNutritionPackshotItem("cerelac-wheat", "سرلاک گندم", "۶ ماه به بالا", R.drawable.pack_cerelac_wheat),
+      VerifiedNutritionPackshotItem("cerelac-wheat-apple", "سرلاک گندم و سیب", "۸ ماه به بالا", R.drawable.pack_cerelac_wheat_apple),
+      VerifiedNutritionPackshotItem(
+        id = "cerelac-wheat-honey",
+        titleFa = "سرلاک گندم و عسل",
+        stageOrAgeFa = "ممنوع زیر ۱۲ ماه (عسل)",
+        photoResId = R.drawable.pack_cerelac_wheat_honey,
+        honeyUnder12mBlocked = true,
+      ),
+      VerifiedNutritionPackshotItem("cerelac-multigrain-fruits", "سرلاک چندغله و میوه", "۱۲ ماه به بالا", R.drawable.pack_cerelac_multigrain_fruits),
+      VerifiedNutritionPackshotItem("cerelac-nutribiscuit-wheat", "نوتری‌بیسکویت گندمی سرلاک", "۱۲ ماه به بالا", R.drawable.pack_cerelac_nutribiscuit_wheat),
     )
 
   fun recommendFormulaGroupId(ageMonths: Int?): String? =
@@ -570,7 +646,7 @@ fun VerifiedInfantFormulaGuideCard(
             modifier = Modifier.size(ManoIconScale.Xs),
           )
           Text(
-            text = "تصویر بسته‌بندی برخی اقلام (مانند ببلاک ۳ و سوپرامیل ۲) در انتظار تأیید رسمی است",
+            text = "تصاویر تأییدشده تنها برای تطبیق ظاهری است؛ قوطی‌های فاقد تصویر تأییدشده (مانند ببلاک ۳) نمایش داده نمی‌شوند — همیشه مرحله روی قوطی را بررسی کنید",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = colors.gold.accentInk,
@@ -719,6 +795,24 @@ fun VerifiedInfantFormulaGuideCard(
                 }
               }
             }
+            val stagePackshots = PediatricSuspensionAndFormulaCatalog.VERIFIED_FORMULA_PACKSHOTS_BY_STAGE[group.id].orEmpty()
+            if (stagePackshots.isNotEmpty()) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                stagePackshots.forEach { pack ->
+                  VerifiedNutritionPackshotTile(
+                    item = pack,
+                    testTagPrefix = "formula_packshot_",
+                    modifier = Modifier.weight(1f),
+                  )
+                }
+                if (stagePackshots.size == 1) {
+                  Spacer(Modifier.weight(1f))
+                }
+              }
+            }
             Text(
               text = "دستور نیازمند تطبیق: ${group.preparationRuleFa}",
               style = MaterialTheme.typography.labelSmall,
@@ -730,6 +824,68 @@ fun VerifiedInfantFormulaGuideCard(
               style = MaterialTheme.typography.labelSmall,
               color = colors.muted,
             )
+          }
+        }
+      }
+
+      // Verified Baby Cereals Gallery (8 approved packshots)
+      Surface(
+        color = manoCardSurface(),
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, manoBorderColor()),
+        modifier = Modifier.fillMaxWidth().testTag("verified_baby_cereals_gallery"),
+      ) {
+        Column(
+          modifier = Modifier.padding(14.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Surface(
+              color = colors.sage.container,
+              shape = CircleShape,
+              modifier = Modifier.size(ManoIconScale.MedallionSm),
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.Restaurant,
+                contentDescription = null,
+                tint = colors.sage.accent,
+                modifier = Modifier.padding(7.dp).size(ManoIconScale.Xs),
+              )
+            }
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+              Text(
+                text = "غلات کمکی کودک (بسته‌بندی‌های تأییدشده)",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = colors.ink,
+              )
+              Text(
+                text = "شروع غذای کمکی از پایان ۶ ماهگی؛ سرلاک حاوی عسل برای زیر ۱۲ ماه ممنوع است (خطر بوتولیسم).",
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.muted,
+              )
+            }
+          }
+
+          PediatricSuspensionAndFormulaCatalog.VERIFIED_BABY_CEREAL_PACKSHOTS.chunked(2).forEach { rowItems ->
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              rowItems.forEach { cereal ->
+                VerifiedNutritionPackshotTile(
+                  item = cereal,
+                  testTagPrefix = "cereal_packshot_",
+                  modifier = Modifier.weight(1f),
+                )
+              }
+              if (rowItems.size == 1) {
+                Spacer(Modifier.weight(1f))
+              }
+            }
           }
         }
       }
@@ -758,6 +914,64 @@ fun VerifiedInfantFormulaGuideCard(
           }
           androidx.compose.foundation.text.selection.SelectionContainer { Text("منابع عمومی، نه تأیید برچسب ایران:\nCDC: https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html\nWHO: https://www.who.int/publications/i/item/9789241595414\nFDA: https://www.fda.gov/food/buy-store-serve-safe-food/handling-infant-formula-safely-what-you-need-know", style = MaterialTheme.typography.labelSmall, color = colors.muted) }
         }
+      }
+    }
+  }
+}
+
+@Composable
+private fun VerifiedNutritionPackshotTile(
+  item: VerifiedNutritionPackshotItem,
+  testTagPrefix: String,
+  modifier: Modifier = Modifier,
+) {
+  val colors = ManoTheme.colors
+  Surface(
+    color = colors.background,
+    shape = RoundedCornerShape(14.dp),
+    border = BorderStroke(1.dp, if (item.honeyUnder12mBlocked) colors.coral.border else manoBorderColor()),
+    modifier = modifier.testTag("$testTagPrefix${item.id}"),
+  ) {
+    Column(
+      modifier = Modifier.padding(8.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      Surface(
+        color = Color.White,
+        shape = RoundedCornerShape(10.dp),
+        border = BorderStroke(0.8.dp, manoBorderColor()),
+        modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
+      ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+          Image(
+            painter = painterResource(id = item.photoResId),
+            contentDescription = item.titleFa,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
+          )
+        }
+      }
+      Text(
+        text = item.titleFa,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.Bold,
+        color = colors.ink,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+      )
+      Surface(
+        color = if (item.honeyUnder12mBlocked) colors.coral.container else colors.sage.container,
+        shape = RoundedCornerShape(8.dp),
+      ) {
+        Text(
+          text = item.stageOrAgeFa,
+          style = MaterialTheme.typography.labelSmall,
+          fontWeight = FontWeight.Bold,
+          color = if (item.honeyUnder12mBlocked) colors.coral.accentInk else colors.sage.accentInk,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+        )
       }
     }
   }
